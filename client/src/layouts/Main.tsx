@@ -6,16 +6,17 @@ import {
   UserUpdateSettingsRequest,
 } from '@labrute/core';
 import {
-  Add, AdminPanelSettings, Event,
-  Info, Logout, Menu, MilitaryTech,
+  Add, AdminPanelSettings, Event, Fullscreen, FullscreenExit, Home,
+  Info, Language, Logout, Menu, MilitaryTech,
   MoreHoriz, MusicNote, NewReleases, Palette, Person, PersonSearch, Policy, RssFeed,
-  Speed, SportsKabaddi, Tune,
+  Settings, Speed, SportsKabaddi, Tune, VolumeUp,
 } from '@mui/icons-material';
 import {
-  Badge, Box, Button, ButtonGroup, Drawer, GlobalStyles,
+  Badge, Box, Button, ButtonGroup, Chip, Drawer, GlobalStyles,
   IconButton, List, ListItem, ListItemIcon,
-  ListItemText, ListSubheader, Alert as MuiAlert,
-  Switch, ThemeProvider, Tooltip, useMediaQuery, useTheme,
+  ListItemText, ListSubheader, MenuItem, Alert as MuiAlert,
+  Select, SelectChangeEvent, Stack, Switch, ThemeProvider, Tooltip,
+  useMediaQuery, useTheme,
 } from '@mui/material';
 import React, {
   useCallback, useEffect, useMemo, useState,
@@ -39,9 +40,28 @@ import { useFingerprint } from '../hooks/useFingerprint';
 import { useServer } from '../hooks/useServer';
 import { catchError } from '../utils/catchError';
 import { LanguageSwitch } from '../components/LanguageSwitch';
-import { LS_KEY_FIGHT_SPEED } from '../utils/constants';
-import { formatFightSpeedLabel, normalizeFightSpeed } from '../pantheon/fightSpeed';
+import { useLanguage } from '../hooks/useLanguage';
+import { Lang } from '@labrute/prisma';
+import {
+  LS_KEY_FIGHT_BACKGROUND_MUSIC,
+  LS_KEY_FIGHT_SFX,
+  LS_KEY_FIGHT_SPEED,
+} from '../utils/constants';
+import {
+  formatFightSpeedLabel,
+  normalizeFightSpeed,
+  parseStoredFightSpeed,
+} from '../pantheon/fightSpeed';
 import { AuthDialog } from '../pantheon/AuthDialog';
+
+const LANGUAGE_LABELS: Record<Lang, string> = {
+  [Lang.es]: 'Español',
+  [Lang.en]: 'English',
+  [Lang.fr]: 'Français',
+  [Lang.de]: 'Deutsch',
+  [Lang.pt]: 'Português',
+  [Lang.ru]: 'Русский',
+};
 
 const ThemeSettingsLink = ({ onClick }: { onClick: () => void }) => {
   const { t } = useTranslation('gameTheme');
@@ -72,6 +92,7 @@ export const Main = () => {
 
   const Alert = useAlert();
   const { t } = useTranslation();
+  const { language, setLanguage } = useLanguage();
   const navigate = useNavigate();
   const { brute } = useBrute();
   const smallScreen = useMediaQuery('(max-width: 935px)');
@@ -81,16 +102,49 @@ export const Main = () => {
   const Server = useServer();
 
   const [open, setOpen] = useState(false);
+  const [sfxEnabled, setSfxEnabled] = useState(() => localStorage.getItem(LS_KEY_FIGHT_SFX) !== 'false');
+  const [isFullscreen, setIsFullscreen] = useState(() => Boolean(document.fullscreenElement));
 
-  const [settings, setSettings] = useState<UserUpdateSettingsRequest>({
-    fightSpeed: 2,
-    backgroundMusic: true,
+  const [settings, setSettings] = useState<UserUpdateSettingsRequest>(() => ({
+    fightSpeed: parseStoredFightSpeed(localStorage.getItem(LS_KEY_FIGHT_SPEED)),
+    backgroundMusic: localStorage.getItem(LS_KEY_FIGHT_BACKGROUND_MUSIC) !== 'false',
     displayVersusPage: true,
     alwaysDisplayScrubber: false,
     displayOpponentDetails: false,
-  });
+  }));
 
   const favoriteCount = user?.brutes.filter((b) => b.favorite).length || 0;
+
+  // Keep fullscreen toggle synced with ESC / browser controls
+  useEffect(() => {
+    const onFullscreenChange = () => {
+      setIsFullscreen(Boolean(document.fullscreenElement));
+    };
+
+    document.addEventListener('fullscreenchange', onFullscreenChange);
+
+    return () => {
+      document.removeEventListener('fullscreenchange', onFullscreenChange);
+    };
+  }, []);
+
+  // Sync audio switches when toggled inside FightComponent
+  useEffect(() => {
+    const onAudioSettings = () => {
+      setSfxEnabled(localStorage.getItem(LS_KEY_FIGHT_SFX) !== 'false');
+      setSettings((prev) => ({
+        ...prev,
+        fightSpeed: parseStoredFightSpeed(localStorage.getItem(LS_KEY_FIGHT_SPEED)),
+        backgroundMusic: localStorage.getItem(LS_KEY_FIGHT_BACKGROUND_MUSIC) !== 'false',
+      }));
+    };
+
+    window.addEventListener('pantheon-audio-settings', onAudioSettings);
+
+    return () => {
+      window.removeEventListener('pantheon-audio-settings', onAudioSettings);
+    };
+  }, []);
 
   // Sync settings with user
   useEffect(() => {
@@ -151,6 +205,11 @@ export const Main = () => {
 
     setSettings(newSettings);
     localStorage.setItem(LS_KEY_FIGHT_SPEED, String(speed));
+    window.dispatchEvent(new window.Event('pantheon-audio-settings'));
+
+    if (!user) {
+      return;
+    }
 
     try {
       await Server.User.updateSettings(newSettings);
@@ -158,6 +217,47 @@ export const Main = () => {
         ...d,
         fightSpeed: speed,
       } : null));
+    } catch (error) {
+      catchError(Alert, error);
+    }
+  };
+
+  // Language selector handler with visible labels
+  const handleLanguageChange = async (event: SelectChangeEvent<Lang>) => {
+    const nextLang = event.target.value as Lang;
+
+    setLanguage(nextLang);
+
+    if (user && user.lang !== nextLang) {
+      try {
+        await Server.User.changeLanguage(nextLang);
+        updateData((d) => (d ? {
+          ...d,
+          lang: nextLang,
+        } : null));
+      } catch (error) {
+        catchError(Alert, error);
+      }
+    }
+  };
+
+  // Toggle fight SFX (persisted locally)
+  const toggleSfx = () => {
+    const nextValue = !sfxEnabled;
+
+    setSfxEnabled(nextValue);
+    localStorage.setItem(LS_KEY_FIGHT_SFX, String(nextValue));
+    window.dispatchEvent(new window.Event('pantheon-audio-settings'));
+  };
+
+  // Toggle browser fullscreen
+  const toggleFullscreen = async () => {
+    try {
+      if (document.fullscreenElement) {
+        await document.exitFullscreen();
+      } else {
+        await document.documentElement.requestFullscreen();
+      }
     } catch (error) {
       catchError(Alert, error);
     }
@@ -180,6 +280,15 @@ export const Main = () => {
     }
 
     setSettings(newSettings);
+
+    if (key === 'backgroundMusic') {
+      localStorage.setItem(LS_KEY_FIGHT_BACKGROUND_MUSIC, String(newSettings.backgroundMusic));
+      window.dispatchEvent(new window.Event('pantheon-audio-settings'));
+    }
+
+    if (!user) {
+      return;
+    }
 
     try {
       await Server.User.updateSettings(newSettings);
@@ -293,6 +402,41 @@ export const Main = () => {
           },
         }}
         >
+          {smallScreen ? (
+            <Tooltip title={t('pantheon.nav.homeCreateBrute')}>
+              <IconButton
+                component={RouterLink}
+                to="/"
+                size="small"
+                sx={{
+                  color: theme.palette.topbar.contrast,
+                  mr: 0.5,
+                }}
+              >
+                <Home fontSize="small" />
+              </IconButton>
+            </Tooltip>
+          ) : (
+            <Button
+              component={RouterLink}
+              to="/"
+              size="small"
+              variant="contained"
+              color="warning"
+              startIcon={<Home fontSize="small" />}
+              sx={{
+                mr: 1,
+                px: 1,
+                py: 0.125,
+                minWidth: 'auto',
+                fontSize: 11,
+                fontWeight: 700,
+                flexShrink: 0,
+              }}
+            >
+              {t('pantheon.nav.homeCreateBrute')}
+            </Button>
+          )}
           {user?.brutes.slice(0, favoriteCount || 3).map((b) => (
             <Box
               key={b.id}
@@ -362,6 +506,16 @@ export const Main = () => {
               </Button>
             </Tooltip>
           )}
+          <Tooltip title={t('settings')}>
+            <IconButton
+              onClick={toggleDrawer(true)}
+              size="small"
+              aria-label={t('settings')}
+              sx={{ color: theme.palette.topbar.color }}
+            >
+              <Settings fontSize="small" />
+            </IconButton>
+          </Tooltip>
           {renderAccountButton()}
         </Box>
       </Box>
@@ -500,6 +654,65 @@ export const Main = () => {
                 <BruteSearch />
               </Box>
             )}
+            {/* Quick navigation to home & player's own brutes */}
+            <Box sx={{
+              px: 1.5,
+              py: 1,
+              bgcolor: theme.palette.topbar.backgroundLight,
+              borderBottom: '1px solid rgba(255,255,255,0.12)',
+            }}
+            >
+              <Button
+                component={RouterLink}
+                to="/"
+                onClick={toggleDrawer(false)}
+                fullWidth
+                size="small"
+                variant="contained"
+                color="warning"
+                startIcon={<Add />}
+                sx={{
+                  fontWeight: 700,
+                  mb: user.brutes.length > 0 ? 1 : 0,
+                }}
+              >
+                {t('pantheon.nav.homeCreateBrute')}
+              </Button>
+              {user.brutes.length > 0 && (
+                <Stack direction="row" flexWrap="wrap" gap={0.5}>
+                  {user.brutes.slice(0, 6).map((b) => (
+                    <Chip
+                      key={b.id}
+                      label={b.name}
+                      size="small"
+                      clickable
+                      onClick={() => {
+                        toggleDrawer(false)();
+                        navigate(`/${b.name}/cell`);
+                      }}
+                      sx={{
+                        bgcolor: theme.palette.topbar.contrast,
+                        color: theme.palette.topbar.colorLight,
+                        fontWeight: 600,
+                      }}
+                    />
+                  ))}
+                  {user.brutes.length > 6 && (
+                    <Chip
+                      label={t('pantheon.nav.allBrutes')}
+                      size="small"
+                      clickable
+                      onClick={() => {
+                        toggleDrawer(false)();
+                        navigate('/hall');
+                      }}
+                      variant="outlined"
+                      sx={{ color: theme.palette.topbar.colorLight }}
+                    />
+                  )}
+                </Stack>
+              )}
+            </Box>
             {/* Notifs */}
             <Box sx={{
               display: 'flex',
@@ -552,104 +765,198 @@ export const Main = () => {
               )) : (
                 <Text center color={theme.palette.topbar.colorDark} sx={{ py: 2 }}>{t('noNotifications')}</Text>
               )}
-              <List
-                dense
-                subheader={<ListSubheader sx={{
-                  lineHeight: 'inherit',
-                  py: 1,
-                }}>{t('settings')}</ListSubheader>}
-              >
-                <ListItem>
-                  <ListItemIcon>
-                    <Speed />
-                  </ListItemIcon>
-                  <ListItemText id="switch-fightSpeed" primary={t('fasterFights')} />
-                  <ButtonGroup
-                    size="small"
-                    variant="outlined"
-                    aria-labelledby="switch-fightSpeed"
-                  >
-                    {PANTHEON_FIGHT_SPEEDS.map((speedOption) => (
-                      <Button
-                        key={speedOption}
-                        variant={normalizeFightSpeed(settings.fightSpeed) === speedOption ? 'contained' : 'outlined'}
-                        color={normalizeFightSpeed(settings.fightSpeed) === speedOption ? 'success' : 'inherit'}
-                        onClick={selectFightSpeed(speedOption)}
-                        sx={{
-                          minWidth: 34,
-                          px: 0.75,
-                          fontSize: 11,
-                        }}
-                      >
-                        {formatFightSpeedLabel(speedOption)}
-                      </Button>
-                    ))}
-                  </ButtonGroup>
-                </ListItem>
-                <ListItem>
-                  <ListItemIcon>
-                    <MusicNote />
-                  </ListItemIcon>
-                  <ListItemText id="switch-backgroundMusic" primary={t('enableBackgroundMusic')} />
-                  <Switch
-                    edge="end"
-                    size="small"
-                    onChange={toggle('backgroundMusic')}
-                    checked={settings.backgroundMusic}
-                    inputProps={{
-                      'aria-labelledby': 'switch-backgroundMusic',
-                    }}
-                  />
-                </ListItem>
-                <ListItem>
-                  <ListItemIcon>
-                    <SportsKabaddi />
-                  </ListItemIcon>
-                  <ListItemText id="switch-displayVersusPage" primary={t('displayVersusPage')} />
-                  <Switch
-                    edge="end"
-                    size="small"
-                    onChange={toggle('displayVersusPage')}
-                    checked={settings.displayVersusPage}
-                    inputProps={{
-                      'aria-labelledby': 'switch-displayVersusPage',
-                    }}
-                  />
-                </ListItem>
-                <ListItem>
-                  <ListItemIcon>
-                    <Tune />
-                  </ListItemIcon>
-                  <ListItemText id="switch-alwaysDisplayScrubber" primary={t('alwaysDisplayScrubber')} />
-                  <Switch
-                    edge="end"
-                    size="small"
-                    onChange={toggle('alwaysDisplayScrubber')}
-                    checked={settings.alwaysDisplayScrubber}
-                    inputProps={{
-                      'aria-labelledby': 'switch-alwaysDisplayScrubber',
-                    }}
-                  />
-                </ListItem>
-                <ListItem>
-                  <ListItemIcon>
-                    <PersonSearch />
-                  </ListItemIcon>
-                  <ListItemText id="switch-displayOpponentDetails" primary={t('displayOpponentDetails')} />
-                  <Switch
-                    edge="end"
-                    size="small"
-                    onChange={toggle('displayOpponentDetails')}
-                    checked={settings.displayOpponentDetails}
-                    inputProps={{
-                      'aria-labelledby': 'switch-displayOpponentDetails',
-                    }}
-                  />
-                </ListItem>
-              </List>
             </ThemeProvider>
           </>
         )}
+        {!user && (
+          <Box sx={{
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            px: 2,
+            py: 1,
+            bgcolor: theme.palette.topbar.contrast,
+            color: theme.palette.topbar.colorLight,
+          }}>
+            <Text h3 bold>{t('settings')}</Text>
+            <IconButton
+              onClick={toggleDrawer(false)}
+              size="small"
+              sx={{ color: theme.palette.topbar.colorLight }}
+            >
+              <Menu />
+            </IconButton>
+          </Box>
+        )}
+        <ThemeProvider theme={dark}>
+          <List
+            dense
+            subheader={<ListSubheader sx={{
+              lineHeight: 'inherit',
+              py: 1,
+            }}>{t('settings')}</ListSubheader>}
+          >
+            <ListItem>
+              <ListItemIcon>
+                <Language />
+              </ListItemIcon>
+              <ListItemText id="select-language" primary={t('pantheon.settings.language')} />
+              <Select<Lang>
+                size="small"
+                value={language}
+                onChange={(event) => {
+                  void handleLanguageChange(event);
+                }}
+                aria-labelledby="select-language"
+                sx={{
+                  minWidth: 120,
+                  fontSize: 12,
+                }}
+              >
+                {Object.values(Lang).map((lang) => (
+                  <MenuItem key={lang} value={lang}>
+                    <Box sx={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: 1,
+                    }}>
+                      <Box
+                        component="img"
+                        src={`/images/${lang}/flag.svg`}
+                        alt={lang}
+                        sx={{ width: 16 }}
+                      />
+                      <span>{LANGUAGE_LABELS[lang]}</span>
+                    </Box>
+                  </MenuItem>
+                ))}
+              </Select>
+            </ListItem>
+            <ListItem>
+              <ListItemIcon>
+                <Speed />
+              </ListItemIcon>
+              <ListItemText id="switch-fightSpeed" primary={t('fasterFights')} />
+              <ButtonGroup
+                size="small"
+                variant="outlined"
+                aria-labelledby="switch-fightSpeed"
+              >
+                {PANTHEON_FIGHT_SPEEDS.map((speedOption) => (
+                  <Button
+                    key={speedOption}
+                    variant={normalizeFightSpeed(settings.fightSpeed) === speedOption ? 'contained' : 'outlined'}
+                    color={normalizeFightSpeed(settings.fightSpeed) === speedOption ? 'success' : 'inherit'}
+                    onClick={selectFightSpeed(speedOption)}
+                    sx={{
+                      minWidth: 34,
+                      px: 0.75,
+                      fontSize: 11,
+                    }}
+                  >
+                    {formatFightSpeedLabel(speedOption)}
+                  </Button>
+                ))}
+              </ButtonGroup>
+            </ListItem>
+            <ListItem>
+              <ListItemIcon>
+                <MusicNote />
+              </ListItemIcon>
+              <ListItemText id="switch-backgroundMusic" primary={t('enableBackgroundMusic')} />
+              <Switch
+                edge="end"
+                size="small"
+                onChange={toggle('backgroundMusic')}
+                checked={settings.backgroundMusic}
+                inputProps={{
+                  'aria-labelledby': 'switch-backgroundMusic',
+                }}
+              />
+            </ListItem>
+            <ListItem>
+              <ListItemIcon>
+                <VolumeUp />
+              </ListItemIcon>
+              <ListItemText id="switch-sfx" primary={t('pantheon.settings.sfx')} />
+              <Switch
+                edge="end"
+                size="small"
+                onChange={toggleSfx}
+                checked={sfxEnabled}
+                inputProps={{
+                  'aria-labelledby': 'switch-sfx',
+                }}
+              />
+            </ListItem>
+            <ListItem>
+              <ListItemIcon>
+                {isFullscreen ? <FullscreenExit /> : <Fullscreen />}
+              </ListItemIcon>
+              <ListItemText id="switch-fullscreen" primary={t('pantheon.settings.fullscreen')} />
+              <Switch
+                edge="end"
+                size="small"
+                onChange={() => {
+                  void toggleFullscreen();
+                }}
+                checked={isFullscreen}
+                inputProps={{
+                  'aria-labelledby': 'switch-fullscreen',
+                }}
+              />
+            </ListItem>
+            {user && (
+            <>
+              <ListItem>
+                <ListItemIcon>
+                  <SportsKabaddi />
+                </ListItemIcon>
+                <ListItemText id="switch-displayVersusPage" primary={t('displayVersusPage')} />
+                <Switch
+                  edge="end"
+                  size="small"
+                  onChange={toggle('displayVersusPage')}
+                  checked={settings.displayVersusPage}
+                  inputProps={{
+                    'aria-labelledby': 'switch-displayVersusPage',
+                  }}
+                />
+              </ListItem>
+              <ListItem>
+                <ListItemIcon>
+                  <Tune />
+                </ListItemIcon>
+                <ListItemText id="switch-alwaysDisplayScrubber" primary={t('alwaysDisplayScrubber')} />
+                <Switch
+                  edge="end"
+                  size="small"
+                  onChange={toggle('alwaysDisplayScrubber')}
+                  checked={settings.alwaysDisplayScrubber}
+                  inputProps={{
+                    'aria-labelledby': 'switch-alwaysDisplayScrubber',
+                  }}
+                />
+              </ListItem>
+              <ListItem>
+                <ListItemIcon>
+                  <PersonSearch />
+                </ListItemIcon>
+                <ListItemText id="switch-displayOpponentDetails" primary={t('displayOpponentDetails')} />
+                <Switch
+                  edge="end"
+                  size="small"
+                  onChange={toggle('displayOpponentDetails')}
+                  checked={settings.displayOpponentDetails}
+                  inputProps={{
+                    'aria-labelledby': 'switch-displayOpponentDetails',
+                  }}
+                />
+              </ListItem>
+            </>
+            )}
+          </List>
+        </ThemeProvider>
       </Drawer>
       <Box sx={{
         height: 1,

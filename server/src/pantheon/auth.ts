@@ -5,6 +5,7 @@ import {
   ForbiddenError,
   isValidPantheonEmail,
   isValidPantheonUsername,
+  LANGUAGE_HEADER,
   normalizePantheonEmail,
   normalizePantheonUsername,
   PANTHEON_MAX_PASSWORD_LENGTH,
@@ -14,7 +15,7 @@ import {
   Version,
 } from '@labrute/core';
 import {
-  InventoryItemType, Prisma, PrismaClient, UserLogType,
+  InventoryItemType, Lang, Prisma, PrismaClient, UserLogType,
 } from '@labrute/prisma';
 import type { Request, Response } from 'express';
 import { LOGGER } from '../context.js';
@@ -211,6 +212,12 @@ export const PantheonAuth = {
 
       const passwordHash = await hashPassword(password);
 
+      const rawLangHeader = req.headers[LANGUAGE_HEADER];
+
+      const requestedLang = typeof rawLangHeader === 'string' && rawLangHeader in Lang
+        ? rawLangHeader as Lang
+        : Lang.es;
+
       let user;
 
       try {
@@ -223,6 +230,7 @@ export const PantheonAuth = {
               username: normalizedUsername,
               email: normalizedEmail,
               passwordHash,
+              lang: requestedLang,
               termsAccepted: true,
               fingerprints: [fingerprint],
               // 5 free favorite fights matching legacy account creation.

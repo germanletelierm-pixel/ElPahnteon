@@ -637,5 +637,10 @@
   "pantheon.adSlot.cell.body": "Unlock divine trees at level 50 with 20 levels per God, pet synergies, lightning strikes, and Supreme Skills.",
   "pantheon.adSlot.fight.badge": "Combat 2.0",
   "pantheon.adSlot.fight.title": "El Bruto: Pantheon",
-  "pantheon.adSlot.fight.body": "Use x1/x2/x3 speed from the top bar, test builds on the Training Dummy, and watch critical screen shake in action."
+  "pantheon.adSlot.fight.body": "Use x1/x2/x3 speed from the top bar, test builds on the Training Dummy, and watch critical screen shake in action.",
+  "pantheon.nav.homeCreateBrute": "Home / Create Brute",
+  "pantheon.nav.allBrutes": "All my brutes",
+  "pantheon.settings.language": "Language",
+  "pantheon.settings.sfx": "Sound effects (SFX)",
+  "pantheon.settings.fullscreen": "Fullscreen"
 }

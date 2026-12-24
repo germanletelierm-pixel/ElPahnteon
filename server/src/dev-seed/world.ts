@@ -60,6 +60,7 @@ export const seedWorld = async (
     update: {
       admin: true,
       moderator: true,
+      lang: Lang.es,
       gold: 100000,
       bruteLimit: 100,
       termsAccepted: true,
@@ -70,6 +71,7 @@ export const seedWorld = async (
     create: {
       id: userId,
       name: 'Dev Admin',
+      lang: Lang.es,
       username: 'admin',
       email: 'admin@elbruto.local',
       passwordHash: adminPasswordHash,

@@ -637,5 +637,10 @@
   "pantheon.adSlot.cell.body": "Desbloquea árboles divinos al nivel 50 con 20 niveles por Dios, sinergia de mascotas, rayos y habilidades supremas.",
   "pantheon.adSlot.fight.badge": "Combate 2.0",
   "pantheon.adSlot.fight.title": "El Bruto: Panteón",
-  "pantheon.adSlot.fight.body": "Activa velocidad x1/x2/x3 arriba, prueba builds en el Muñeco de Entrenamiento y disfruta del sacudón en críticos."
+  "pantheon.adSlot.fight.body": "Activa velocidad x1/x2/x3 arriba, prueba builds en el Muñeco de Entrenamiento y disfruta del sacudón en críticos.",
+  "pantheon.nav.homeCreateBrute": "Inicio / Crear Bruto",
+  "pantheon.nav.allBrutes": "Todos mis brutos",
+  "pantheon.settings.language": "Idioma",
+  "pantheon.settings.sfx": "Efectos de sonido (SFX)",
+  "pantheon.settings.fullscreen": "Pantalla completa"
 }

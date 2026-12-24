@@ -8,6 +8,7 @@ export const LS_KEY_LANGUAGE = 'language';
 export const LS_KEY_FINGERPRINT_LOG = 'x-fp-l';
 export const LS_KEY_FIGHT_SPEED = 'fightSpeed';
 export const LS_KEY_FIGHT_BACKGROUND_MUSIC = 'fightBackgroundMusic';
+export const LS_KEY_FIGHT_SFX = 'fightSfx';
 export const LS_KEY_PREFIX_EVENT_ROUND_WATCHED = 'eventRoundWatched-';
 
 // Helper functions for dynamic localStorage keys

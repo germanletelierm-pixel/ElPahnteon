@@ -22,7 +22,11 @@ import React, {
   useCallback, useEffect, useMemo, useRef, useState,
 } from 'react';
 import { Trans, useTranslation } from 'react-i18next';
-import { LS_KEY_FIGHT_BACKGROUND_MUSIC, LS_KEY_FIGHT_SPEED } from '../../utils/constants';
+import {
+  LS_KEY_FIGHT_BACKGROUND_MUSIC,
+  LS_KEY_FIGHT_SFX,
+  LS_KEY_FIGHT_SPEED,
+} from '../../utils/constants';
 import { useAlert } from '../../hooks/useAlert';
 import { useAuth } from '../../hooks/useAuth';
 import { useRenderer } from '../../hooks/useRenderer';
@@ -184,9 +188,10 @@ export const FightComponent = ({
   const speedRef = useRef<PantheonFightSpeed>(initialSpeed);
   const [speed, setSpeed] = useState<PantheonFightSpeed>(initialSpeed);
 
-  // Fight sound
-  const soundRef = useRef(false);
-  const [soundOn, setSoundOn] = useState(false);
+  // Fight sound (SFX persisted independently from background music)
+  const initialSfxOn = localStorage.getItem(LS_KEY_FIGHT_SFX) !== 'false';
+  const soundRef = useRef(initialSfxOn);
+  const [soundOn, setSoundOn] = useState(initialSfxOn);
   const backgroundMusicRef = useRef(localStorage.getItem(LS_KEY_FIGHT_BACKGROUND_MUSIC) !== 'false');
   const [backgroundMusicOn, setBackgroundMusicOn] = useState(backgroundMusicRef.current);
 
@@ -268,6 +273,32 @@ export const FightComponent = ({
     setBackgroundMusicOn(user.backgroundMusic);
     backgroundMusicRef.current = user.backgroundMusic;
   }, [user]);
+
+  // Live-sync audio/speed changes made from the Settings drawer while a fight is mounted
+  useEffect(() => {
+    const handleAudioSettings = () => {
+      const nextSfx = localStorage.getItem(LS_KEY_FIGHT_SFX) !== 'false';
+      const nextMusic = localStorage.getItem(LS_KEY_FIGHT_BACKGROUND_MUSIC) !== 'false';
+      const nextSpeed = parseStoredFightSpeed(localStorage.getItem(LS_KEY_FIGHT_SPEED));
+
+      soundRef.current = nextSfx;
+      setSoundOn(nextSfx);
+      sound.volume('sfx', nextSfx ? 1 : 0);
+
+      backgroundMusicRef.current = nextMusic;
+      setBackgroundMusicOn(nextMusic);
+      sound.volume('background', nextMusic ? 1 : 0);
+
+      speedRef.current = nextSpeed;
+      setSpeed(nextSpeed);
+    };
+
+    window.addEventListener('pantheon-audio-settings', handleAudioSettings);
+
+    return () => {
+      window.removeEventListener('pantheon-audio-settings', handleAudioSettings);
+    };
+  }, []);
 
   // Renderer setup
   useEffect(() => {
@@ -398,9 +429,9 @@ export const FightComponent = ({
         });
       }
 
-      // Mute all sounds
-      sound.volumeAll = targetStep > 0 || !soundRef.current ? 0 : 1;
-      // Background music
+      // Keep master volume muted only while seeking; SFX and music have independent volumes.
+      sound.volumeAll = targetStep > 0 ? 0 : 1;
+      sound.volume('sfx', soundRef.current ? 1 : 0);
       sound.volume('background', backgroundMusicRef.current ? 1 : 0);
 
       if (disposed) {
@@ -427,7 +458,9 @@ export const FightComponent = ({
               return;
             }
 
-            sound.volumeAll = soundRef.current ? 1 : 0;
+            sound.volumeAll = 1;
+            sound.volume('sfx', soundRef.current ? 1 : 0);
+            sound.volume('background', backgroundMusicRef.current ? 1 : 0);
             setReady(true);
           },
           onStep: (index) => {
@@ -529,14 +562,16 @@ export const FightComponent = ({
     }
   }, [Alert, Server.User, updateData, user]);
 
-  // Sound
+  // Sound (SFX toggle)
   const toggleSound = useCallback(() => {
     const newSound = !soundRef.current;
 
     soundRef.current = newSound;
     setSoundOn(newSound);
-    sound.volumeAll = ready && newSound ? 1 : 0;
-  }, [ready]);
+    sound.volume('sfx', newSound ? 1 : 0);
+    localStorage.setItem(LS_KEY_FIGHT_SFX, newSound.toString());
+    window.dispatchEvent(new Event('pantheon-audio-settings'));
+  }, []);
 
   const toggleBackgroundMusic = useCallback(async () => {
     const newBackgroundMusic = !backgroundMusicRef.current;
@@ -545,6 +580,7 @@ export const FightComponent = ({
     setBackgroundMusicOn(newBackgroundMusic);
     sound.volume('background', newBackgroundMusic ? 1 : 0);
     localStorage.setItem(LS_KEY_FIGHT_BACKGROUND_MUSIC, newBackgroundMusic.toString());
+    window.dispatchEvent(new Event('pantheon-audio-settings'));
 
     // Update user settings
     if (!user) {
