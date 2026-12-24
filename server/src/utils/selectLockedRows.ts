@@ -20,6 +20,7 @@ const arrayFields: Partial<Record<keyof LockedModels, ReadonlySet<string>>> = {
     'pets',
     'skills',
     'weapons',
+    'weaponBelt',
     'ascendedPets',
     'ascendedSkills',
     'ascendedWeapons',

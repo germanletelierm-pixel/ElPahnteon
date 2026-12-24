@@ -219,6 +219,7 @@ exports.Prisma.BruteScalarFieldEnum = {
   body: 'body',
   colors: 'colors',
   weapons: 'weapons',
+  weaponBelt: 'weaponBelt',
   skills: 'skills',
   pets: 'pets',
   ascensions: 'ascensions',
@@ -237,6 +238,7 @@ exports.Prisma.BruteScalarFieldEnum = {
   eventTournamentWatchedDate: 'eventTournamentWatchedDate',
   eventTournamentRoundWatched: 'eventTournamentRoundWatched',
   lastFight: 'lastFight',
+  lastFightAt: 'lastFightAt',
   fightsLeft: 'fightsLeft',
   victories: 'victories',
   losses: 'losses',
@@ -248,6 +250,14 @@ exports.Prisma.BruteScalarFieldEnum = {
   eventId: 'eventId',
   resets: 'resets',
   clanRoleId: 'clanRoleId'
+};
+
+exports.Prisma.BrutePetScalarFieldEnum = {
+  id: 'id',
+  bruteId: 'bruteId',
+  pet: 'pet',
+  level: 'level',
+  xp: 'xp'
 };
 
 exports.Prisma.BruteStartingStatsScalarFieldEnum = {
@@ -1082,6 +1092,7 @@ exports.Prisma.ModelName = {
   AccountObservation: 'AccountObservation',
   UserLog: 'UserLog',
   Brute: 'Brute',
+  BrutePet: 'BrutePet',
   BruteStartingStats: 'BruteStartingStats',
   UnlockedColors: 'UnlockedColors',
   Fight: 'Fight',

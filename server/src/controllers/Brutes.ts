@@ -279,6 +279,13 @@ export const Brutes = {
               count: true,
             },
           },
+          brutePets: {
+            select: {
+              pet: true,
+              level: true,
+              xp: true,
+            },
+          },
         },
       }));
 

@@ -39,6 +39,11 @@ export type UserLog = $Result.DefaultSelection<Prisma.$UserLogPayload>
  */
 export type Brute = $Result.DefaultSelection<Prisma.$BrutePayload>
 /**
+ * Model BrutePet
+ * 
+ */
+export type BrutePet = $Result.DefaultSelection<Prisma.$BrutePetPayload>
+/**
  * Model BruteStartingStats
  * 
  */
@@ -988,6 +993,16 @@ export class PrismaClient<
   get brute(): Prisma.BruteDelegate<ExtArgs, ClientOptions>;
 
   /**
+   * `prisma.brutePet`: Exposes CRUD operations for the **BrutePet** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more BrutePets
+    * const brutePets = await prisma.brutePet.findMany()
+    * ```
+    */
+  get brutePet(): Prisma.BrutePetDelegate<ExtArgs, ClientOptions>;
+
+  /**
    * `prisma.bruteStartingStats`: Exposes CRUD operations for the **BruteStartingStats** model.
     * Example usage:
     * ```ts
@@ -1852,6 +1867,7 @@ export namespace Prisma {
     AccountObservation: 'AccountObservation',
     UserLog: 'UserLog',
     Brute: 'Brute',
+    BrutePet: 'BrutePet',
     BruteStartingStats: 'BruteStartingStats',
     UnlockedColors: 'UnlockedColors',
     Fight: 'Fight',
@@ -1912,7 +1928,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "user" | "accountActivitySample" | "accountObservation" | "userLog" | "brute" | "bruteStartingStats" | "unlockedColors" | "fight" | "log" | "destinyChoice" | "tournament" | "tournamentAchievement" | "tournamentGold" | "tournamentXp" | "bruteRanking" | "titleRequirement" | "titleProgress" | "achievement" | "bruteReport" | "serverState" | "bannedWord" | "bannedIp" | "bannedFingerprint" | "knownFingerprint" | "sharedBrowser" | "sharedBrowserExemption" | "securityAction" | "bannedBrowser" | "multipleAccountCase" | "multipleAccountCaseAction" | "multipleAccountCaseReview" | "clan" | "clanThread" | "clanPost" | "bossDamage" | "clanWar" | "clanWarFighters" | "inventoryItem" | "release" | "event" | "notification" | "config" | "clanRole" | "userStats" | "bruteStats" | "userLevelUpStat" | "bruteLevelUpStat"
+      modelProps: "user" | "accountActivitySample" | "accountObservation" | "userLog" | "brute" | "brutePet" | "bruteStartingStats" | "unlockedColors" | "fight" | "log" | "destinyChoice" | "tournament" | "tournamentAchievement" | "tournamentGold" | "tournamentXp" | "bruteRanking" | "titleRequirement" | "titleProgress" | "achievement" | "bruteReport" | "serverState" | "bannedWord" | "bannedIp" | "bannedFingerprint" | "knownFingerprint" | "sharedBrowser" | "sharedBrowserExemption" | "securityAction" | "bannedBrowser" | "multipleAccountCase" | "multipleAccountCaseAction" | "multipleAccountCaseReview" | "clan" | "clanThread" | "clanPost" | "bossDamage" | "clanWar" | "clanWarFighters" | "inventoryItem" | "release" | "event" | "notification" | "config" | "clanRole" | "userStats" | "bruteStats" | "userLevelUpStat" | "bruteLevelUpStat"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -2283,6 +2299,80 @@ export namespace Prisma {
           count: {
             args: Prisma.BruteCountArgs<ExtArgs>
             result: $Utils.Optional<BruteCountAggregateOutputType> | number
+          }
+        }
+      }
+      BrutePet: {
+        payload: Prisma.$BrutePetPayload<ExtArgs>
+        fields: Prisma.BrutePetFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.BrutePetFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BrutePetPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.BrutePetFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BrutePetPayload>
+          }
+          findFirst: {
+            args: Prisma.BrutePetFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BrutePetPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.BrutePetFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BrutePetPayload>
+          }
+          findMany: {
+            args: Prisma.BrutePetFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BrutePetPayload>[]
+          }
+          create: {
+            args: Prisma.BrutePetCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BrutePetPayload>
+          }
+          createMany: {
+            args: Prisma.BrutePetCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.BrutePetCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BrutePetPayload>[]
+          }
+          delete: {
+            args: Prisma.BrutePetDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BrutePetPayload>
+          }
+          update: {
+            args: Prisma.BrutePetUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BrutePetPayload>
+          }
+          deleteMany: {
+            args: Prisma.BrutePetDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.BrutePetUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.BrutePetUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BrutePetPayload>[]
+          }
+          upsert: {
+            args: Prisma.BrutePetUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BrutePetPayload>
+          }
+          aggregate: {
+            args: Prisma.BrutePetAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateBrutePet>
+          }
+          groupBy: {
+            args: Prisma.BrutePetGroupByArgs<ExtArgs>
+            result: $Utils.Optional<BrutePetGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.BrutePetCountArgs<ExtArgs>
+            result: $Utils.Optional<BrutePetCountAggregateOutputType> | number
           }
         }
       }
@@ -5495,6 +5585,7 @@ export namespace Prisma {
     accountObservation?: AccountObservationOmit
     userLog?: UserLogOmit
     brute?: BruteOmit
+    brutePet?: BrutePetOmit
     bruteStartingStats?: BruteStartingStatsOmit
     unlockedColors?: UnlockedColorsOmit
     fight?: FightOmit
@@ -5792,6 +5883,7 @@ export namespace Prisma {
    */
 
   export type BruteCountOutputType = {
+    brutePets: number
     pupils: number
     fights: number
     fightsAsAdversary: number
@@ -5820,6 +5912,7 @@ export namespace Prisma {
   }
 
   export type BruteCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    brutePets?: boolean | BruteCountOutputTypeCountBrutePetsArgs
     pupils?: boolean | BruteCountOutputTypeCountPupilsArgs
     fights?: boolean | BruteCountOutputTypeCountFightsArgs
     fightsAsAdversary?: boolean | BruteCountOutputTypeCountFightsAsAdversaryArgs
@@ -5856,6 +5949,13 @@ export namespace Prisma {
      * Select specific fields to fetch from the BruteCountOutputType
      */
     select?: BruteCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * BruteCountOutputType without action
+   */
+  export type BruteCountOutputTypeCountBrutePetsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: BrutePetWhereInput
   }
 
   /**
@@ -11951,6 +12051,7 @@ export namespace Prisma {
     eventTournamentWatchedDate: Date | null
     eventTournamentRoundWatched: number | null
     lastFight: Date | null
+    lastFightAt: Date | null
     fightsLeft: number | null
     victories: number | null
     losses: number | null
@@ -12004,6 +12105,7 @@ export namespace Prisma {
     eventTournamentWatchedDate: Date | null
     eventTournamentRoundWatched: number | null
     lastFight: Date | null
+    lastFightAt: Date | null
     fightsLeft: number | null
     victories: number | null
     losses: number | null
@@ -12047,6 +12149,7 @@ export namespace Prisma {
     body: number
     colors: number
     weapons: number
+    weaponBelt: number
     skills: number
     pets: number
     ascensions: number
@@ -12065,6 +12168,7 @@ export namespace Prisma {
     eventTournamentWatchedDate: number
     eventTournamentRoundWatched: number
     lastFight: number
+    lastFightAt: number
     fightsLeft: number
     victories: number
     losses: number
@@ -12176,6 +12280,7 @@ export namespace Prisma {
     eventTournamentWatchedDate?: true
     eventTournamentRoundWatched?: true
     lastFight?: true
+    lastFightAt?: true
     fightsLeft?: true
     victories?: true
     losses?: true
@@ -12229,6 +12334,7 @@ export namespace Prisma {
     eventTournamentWatchedDate?: true
     eventTournamentRoundWatched?: true
     lastFight?: true
+    lastFightAt?: true
     fightsLeft?: true
     victories?: true
     losses?: true
@@ -12272,6 +12378,7 @@ export namespace Prisma {
     body?: true
     colors?: true
     weapons?: true
+    weaponBelt?: true
     skills?: true
     pets?: true
     ascensions?: true
@@ -12290,6 +12397,7 @@ export namespace Prisma {
     eventTournamentWatchedDate?: true
     eventTournamentRoundWatched?: true
     lastFight?: true
+    lastFightAt?: true
     fightsLeft?: true
     victories?: true
     losses?: true
@@ -12420,6 +12528,7 @@ export namespace Prisma {
     body: string
     colors: string
     weapons: $Enums.WeaponName[]
+    weaponBelt: $Enums.WeaponName[]
     skills: $Enums.SkillName[]
     pets: $Enums.PetName[]
     ascensions: number
@@ -12438,6 +12547,7 @@ export namespace Prisma {
     eventTournamentWatchedDate: Date | null
     eventTournamentRoundWatched: number | null
     lastFight: Date | null
+    lastFightAt: Date | null
     fightsLeft: number
     victories: number
     losses: number
@@ -12500,6 +12610,7 @@ export namespace Prisma {
     body?: boolean
     colors?: boolean
     weapons?: boolean
+    weaponBelt?: boolean
     skills?: boolean
     pets?: boolean
     ascensions?: boolean
@@ -12518,6 +12629,7 @@ export namespace Prisma {
     eventTournamentWatchedDate?: boolean
     eventTournamentRoundWatched?: boolean
     lastFight?: boolean
+    lastFightAt?: boolean
     fightsLeft?: boolean
     victories?: boolean
     losses?: boolean
@@ -12530,6 +12642,7 @@ export namespace Prisma {
     resets?: boolean
     clanRoleId?: boolean
     user?: boolean | Brute$userArgs<ExtArgs>
+    brutePets?: boolean | Brute$brutePetsArgs<ExtArgs>
     master?: boolean | Brute$masterArgs<ExtArgs>
     pupils?: boolean | Brute$pupilsArgs<ExtArgs>
     clan?: boolean | Brute$clanArgs<ExtArgs>
@@ -12596,6 +12709,7 @@ export namespace Prisma {
     body?: boolean
     colors?: boolean
     weapons?: boolean
+    weaponBelt?: boolean
     skills?: boolean
     pets?: boolean
     ascensions?: boolean
@@ -12614,6 +12728,7 @@ export namespace Prisma {
     eventTournamentWatchedDate?: boolean
     eventTournamentRoundWatched?: boolean
     lastFight?: boolean
+    lastFightAt?: boolean
     fightsLeft?: boolean
     victories?: boolean
     losses?: boolean
@@ -12663,6 +12778,7 @@ export namespace Prisma {
     body?: boolean
     colors?: boolean
     weapons?: boolean
+    weaponBelt?: boolean
     skills?: boolean
     pets?: boolean
     ascensions?: boolean
@@ -12681,6 +12797,7 @@ export namespace Prisma {
     eventTournamentWatchedDate?: boolean
     eventTournamentRoundWatched?: boolean
     lastFight?: boolean
+    lastFightAt?: boolean
     fightsLeft?: boolean
     victories?: boolean
     losses?: boolean
@@ -12730,6 +12847,7 @@ export namespace Prisma {
     body?: boolean
     colors?: boolean
     weapons?: boolean
+    weaponBelt?: boolean
     skills?: boolean
     pets?: boolean
     ascensions?: boolean
@@ -12748,6 +12866,7 @@ export namespace Prisma {
     eventTournamentWatchedDate?: boolean
     eventTournamentRoundWatched?: boolean
     lastFight?: boolean
+    lastFightAt?: boolean
     fightsLeft?: boolean
     victories?: boolean
     losses?: boolean
@@ -12761,9 +12880,10 @@ export namespace Prisma {
     clanRoleId?: boolean
   }
 
-  export type BruteOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "nameLower" | "deletedAt" | "createdAt" | "willBeDeletedAt" | "deletionReason" | "destinyPath" | "previousDestinyPath" | "level" | "xp" | "hpStat" | "hpModifier" | "hpValue" | "strengthStat" | "strengthModifier" | "strengthValue" | "agilityStat" | "agilityModifier" | "agilityValue" | "speedStat" | "speedModifier" | "speedValue" | "ranking" | "gender" | "userId" | "body" | "colors" | "weapons" | "skills" | "pets" | "ascensions" | "ascendedWeapons" | "ascendedSkills" | "ascendedPets" | "masterId" | "pupilsCount" | "clanId" | "registeredForTournament" | "nextTournamentDate" | "currentTournamentDate" | "currentTournamentStepWatched" | "globalTournamentWatchedDate" | "globalTournamentRoundWatched" | "eventTournamentWatchedDate" | "eventTournamentRoundWatched" | "lastFight" | "fightsLeft" | "victories" | "losses" | "opponentsGeneratedAt" | "canRankUpSince" | "favorite" | "wantToJoinClanId" | "tournamentWins" | "eventId" | "resets" | "clanRoleId", ExtArgs["result"]["brute"]>
+  export type BruteOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "nameLower" | "deletedAt" | "createdAt" | "willBeDeletedAt" | "deletionReason" | "destinyPath" | "previousDestinyPath" | "level" | "xp" | "hpStat" | "hpModifier" | "hpValue" | "strengthStat" | "strengthModifier" | "strengthValue" | "agilityStat" | "agilityModifier" | "agilityValue" | "speedStat" | "speedModifier" | "speedValue" | "ranking" | "gender" | "userId" | "body" | "colors" | "weapons" | "weaponBelt" | "skills" | "pets" | "ascensions" | "ascendedWeapons" | "ascendedSkills" | "ascendedPets" | "masterId" | "pupilsCount" | "clanId" | "registeredForTournament" | "nextTournamentDate" | "currentTournamentDate" | "currentTournamentStepWatched" | "globalTournamentWatchedDate" | "globalTournamentRoundWatched" | "eventTournamentWatchedDate" | "eventTournamentRoundWatched" | "lastFight" | "lastFightAt" | "fightsLeft" | "victories" | "losses" | "opponentsGeneratedAt" | "canRankUpSince" | "favorite" | "wantToJoinClanId" | "tournamentWins" | "eventId" | "resets" | "clanRoleId", ExtArgs["result"]["brute"]>
   export type BruteInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     user?: boolean | Brute$userArgs<ExtArgs>
+    brutePets?: boolean | Brute$brutePetsArgs<ExtArgs>
     master?: boolean | Brute$masterArgs<ExtArgs>
     pupils?: boolean | Brute$pupilsArgs<ExtArgs>
     clan?: boolean | Brute$clanArgs<ExtArgs>
@@ -12820,6 +12940,7 @@ export namespace Prisma {
     name: "Brute"
     objects: {
       user: Prisma.$UserPayload<ExtArgs> | null
+      brutePets: Prisma.$BrutePetPayload<ExtArgs>[]
       master: Prisma.$BrutePayload<ExtArgs> | null
       pupils: Prisma.$BrutePayload<ExtArgs>[]
       clan: Prisma.$ClanPayload<ExtArgs> | null
@@ -12884,6 +13005,7 @@ export namespace Prisma {
       body: string
       colors: string
       weapons: $Enums.WeaponName[]
+      weaponBelt: $Enums.WeaponName[]
       skills: $Enums.SkillName[]
       pets: $Enums.PetName[]
       ascensions: number
@@ -12902,6 +13024,7 @@ export namespace Prisma {
       eventTournamentWatchedDate: Date | null
       eventTournamentRoundWatched: number | null
       lastFight: Date | null
+      lastFightAt: Date | null
       fightsLeft: number
       victories: number
       losses: number
@@ -13308,6 +13431,7 @@ export namespace Prisma {
   export interface Prisma__BruteClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     user<T extends Brute$userArgs<ExtArgs> = {}>(args?: Subset<T, Brute$userArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    brutePets<T extends Brute$brutePetsArgs<ExtArgs> = {}>(args?: Subset<T, Brute$brutePetsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$BrutePetPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     master<T extends Brute$masterArgs<ExtArgs> = {}>(args?: Subset<T, Brute$masterArgs<ExtArgs>>): Prisma__BruteClient<$Result.GetResult<Prisma.$BrutePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     pupils<T extends Brute$pupilsArgs<ExtArgs> = {}>(args?: Subset<T, Brute$pupilsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$BrutePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     clan<T extends Brute$clanArgs<ExtArgs> = {}>(args?: Subset<T, Brute$clanArgs<ExtArgs>>): Prisma__ClanClient<$Result.GetResult<Prisma.$ClanPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
@@ -13399,6 +13523,7 @@ export namespace Prisma {
     readonly body: FieldRef<"Brute", 'String'>
     readonly colors: FieldRef<"Brute", 'String'>
     readonly weapons: FieldRef<"Brute", 'WeaponName[]'>
+    readonly weaponBelt: FieldRef<"Brute", 'WeaponName[]'>
     readonly skills: FieldRef<"Brute", 'SkillName[]'>
     readonly pets: FieldRef<"Brute", 'PetName[]'>
     readonly ascensions: FieldRef<"Brute", 'Int'>
@@ -13417,6 +13542,7 @@ export namespace Prisma {
     readonly eventTournamentWatchedDate: FieldRef<"Brute", 'DateTime'>
     readonly eventTournamentRoundWatched: FieldRef<"Brute", 'Int'>
     readonly lastFight: FieldRef<"Brute", 'DateTime'>
+    readonly lastFightAt: FieldRef<"Brute", 'DateTime'>
     readonly fightsLeft: FieldRef<"Brute", 'Int'>
     readonly victories: FieldRef<"Brute", 'Int'>
     readonly losses: FieldRef<"Brute", 'Int'>
@@ -13849,6 +13975,30 @@ export namespace Prisma {
      */
     include?: UserInclude<ExtArgs> | null
     where?: UserWhereInput
+  }
+
+  /**
+   * Brute.brutePets
+   */
+  export type Brute$brutePetsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BrutePet
+     */
+    select?: BrutePetSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the BrutePet
+     */
+    omit?: BrutePetOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BrutePetInclude<ExtArgs> | null
+    where?: BrutePetWhereInput
+    orderBy?: BrutePetOrderByWithRelationInput | BrutePetOrderByWithRelationInput[]
+    cursor?: BrutePetWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: BrutePetScalarFieldEnum | BrutePetScalarFieldEnum[]
   }
 
   /**
@@ -14619,6 +14769,1111 @@ export namespace Prisma {
      * Choose, which related nodes to fetch as well
      */
     include?: BruteInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model BrutePet
+   */
+
+  export type AggregateBrutePet = {
+    _count: BrutePetCountAggregateOutputType | null
+    _avg: BrutePetAvgAggregateOutputType | null
+    _sum: BrutePetSumAggregateOutputType | null
+    _min: BrutePetMinAggregateOutputType | null
+    _max: BrutePetMaxAggregateOutputType | null
+  }
+
+  export type BrutePetAvgAggregateOutputType = {
+    level: number | null
+    xp: number | null
+  }
+
+  export type BrutePetSumAggregateOutputType = {
+    level: number | null
+    xp: number | null
+  }
+
+  export type BrutePetMinAggregateOutputType = {
+    id: string | null
+    bruteId: string | null
+    pet: $Enums.PetName | null
+    level: number | null
+    xp: number | null
+  }
+
+  export type BrutePetMaxAggregateOutputType = {
+    id: string | null
+    bruteId: string | null
+    pet: $Enums.PetName | null
+    level: number | null
+    xp: number | null
+  }
+
+  export type BrutePetCountAggregateOutputType = {
+    id: number
+    bruteId: number
+    pet: number
+    level: number
+    xp: number
+    _all: number
+  }
+
+
+  export type BrutePetAvgAggregateInputType = {
+    level?: true
+    xp?: true
+  }
+
+  export type BrutePetSumAggregateInputType = {
+    level?: true
+    xp?: true
+  }
+
+  export type BrutePetMinAggregateInputType = {
+    id?: true
+    bruteId?: true
+    pet?: true
+    level?: true
+    xp?: true
+  }
+
+  export type BrutePetMaxAggregateInputType = {
+    id?: true
+    bruteId?: true
+    pet?: true
+    level?: true
+    xp?: true
+  }
+
+  export type BrutePetCountAggregateInputType = {
+    id?: true
+    bruteId?: true
+    pet?: true
+    level?: true
+    xp?: true
+    _all?: true
+  }
+
+  export type BrutePetAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which BrutePet to aggregate.
+     */
+    where?: BrutePetWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of BrutePets to fetch.
+     */
+    orderBy?: BrutePetOrderByWithRelationInput | BrutePetOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: BrutePetWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` BrutePets from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` BrutePets.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned BrutePets
+    **/
+    _count?: true | BrutePetCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: BrutePetAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: BrutePetSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: BrutePetMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: BrutePetMaxAggregateInputType
+  }
+
+  export type GetBrutePetAggregateType<T extends BrutePetAggregateArgs> = {
+        [P in keyof T & keyof AggregateBrutePet]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateBrutePet[P]>
+      : GetScalarType<T[P], AggregateBrutePet[P]>
+  }
+
+
+
+
+  export type BrutePetGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: BrutePetWhereInput
+    orderBy?: BrutePetOrderByWithAggregationInput | BrutePetOrderByWithAggregationInput[]
+    by: BrutePetScalarFieldEnum[] | BrutePetScalarFieldEnum
+    having?: BrutePetScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: BrutePetCountAggregateInputType | true
+    _avg?: BrutePetAvgAggregateInputType
+    _sum?: BrutePetSumAggregateInputType
+    _min?: BrutePetMinAggregateInputType
+    _max?: BrutePetMaxAggregateInputType
+  }
+
+  export type BrutePetGroupByOutputType = {
+    id: string
+    bruteId: string
+    pet: $Enums.PetName
+    level: number
+    xp: number
+    _count: BrutePetCountAggregateOutputType | null
+    _avg: BrutePetAvgAggregateOutputType | null
+    _sum: BrutePetSumAggregateOutputType | null
+    _min: BrutePetMinAggregateOutputType | null
+    _max: BrutePetMaxAggregateOutputType | null
+  }
+
+  type GetBrutePetGroupByPayload<T extends BrutePetGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<BrutePetGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof BrutePetGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], BrutePetGroupByOutputType[P]>
+            : GetScalarType<T[P], BrutePetGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type BrutePetSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    bruteId?: boolean
+    pet?: boolean
+    level?: boolean
+    xp?: boolean
+    brute?: boolean | BruteDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["brutePet"]>
+
+  export type BrutePetSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    bruteId?: boolean
+    pet?: boolean
+    level?: boolean
+    xp?: boolean
+    brute?: boolean | BruteDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["brutePet"]>
+
+  export type BrutePetSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    bruteId?: boolean
+    pet?: boolean
+    level?: boolean
+    xp?: boolean
+    brute?: boolean | BruteDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["brutePet"]>
+
+  export type BrutePetSelectScalar = {
+    id?: boolean
+    bruteId?: boolean
+    pet?: boolean
+    level?: boolean
+    xp?: boolean
+  }
+
+  export type BrutePetOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "bruteId" | "pet" | "level" | "xp", ExtArgs["result"]["brutePet"]>
+  export type BrutePetInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    brute?: boolean | BruteDefaultArgs<ExtArgs>
+  }
+  export type BrutePetIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    brute?: boolean | BruteDefaultArgs<ExtArgs>
+  }
+  export type BrutePetIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    brute?: boolean | BruteDefaultArgs<ExtArgs>
+  }
+
+  export type $BrutePetPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "BrutePet"
+    objects: {
+      brute: Prisma.$BrutePayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      bruteId: string
+      pet: $Enums.PetName
+      level: number
+      xp: number
+    }, ExtArgs["result"]["brutePet"]>
+    composites: {}
+  }
+
+  type BrutePetGetPayload<S extends boolean | null | undefined | BrutePetDefaultArgs> = $Result.GetResult<Prisma.$BrutePetPayload, S>
+
+  type BrutePetCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<BrutePetFindManyArgs, 'select' | 'include' | 'distinct' | 'omit' | 'relationLoadStrategy'> & {
+      select?: BrutePetCountAggregateInputType | true
+    }
+
+  export interface BrutePetDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['BrutePet'], meta: { name: 'BrutePet' } }
+    /**
+     * Find zero or one BrutePet that matches the filter.
+     * @param {BrutePetFindUniqueArgs} args - Arguments to find a BrutePet
+     * @example
+     * // Get one BrutePet
+     * const brutePet = await prisma.brutePet.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends BrutePetFindUniqueArgs>(args: SelectSubset<T, BrutePetFindUniqueArgs<ExtArgs>>): Prisma__BrutePetClient<$Result.GetResult<Prisma.$BrutePetPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one BrutePet that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {BrutePetFindUniqueOrThrowArgs} args - Arguments to find a BrutePet
+     * @example
+     * // Get one BrutePet
+     * const brutePet = await prisma.brutePet.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends BrutePetFindUniqueOrThrowArgs>(args: SelectSubset<T, BrutePetFindUniqueOrThrowArgs<ExtArgs>>): Prisma__BrutePetClient<$Result.GetResult<Prisma.$BrutePetPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first BrutePet that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {BrutePetFindFirstArgs} args - Arguments to find a BrutePet
+     * @example
+     * // Get one BrutePet
+     * const brutePet = await prisma.brutePet.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends BrutePetFindFirstArgs>(args?: SelectSubset<T, BrutePetFindFirstArgs<ExtArgs>>): Prisma__BrutePetClient<$Result.GetResult<Prisma.$BrutePetPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first BrutePet that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {BrutePetFindFirstOrThrowArgs} args - Arguments to find a BrutePet
+     * @example
+     * // Get one BrutePet
+     * const brutePet = await prisma.brutePet.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends BrutePetFindFirstOrThrowArgs>(args?: SelectSubset<T, BrutePetFindFirstOrThrowArgs<ExtArgs>>): Prisma__BrutePetClient<$Result.GetResult<Prisma.$BrutePetPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more BrutePets that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {BrutePetFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all BrutePets
+     * const brutePets = await prisma.brutePet.findMany()
+     * 
+     * // Get first 10 BrutePets
+     * const brutePets = await prisma.brutePet.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const brutePetWithIdOnly = await prisma.brutePet.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends BrutePetFindManyArgs>(args?: SelectSubset<T, BrutePetFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$BrutePetPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a BrutePet.
+     * @param {BrutePetCreateArgs} args - Arguments to create a BrutePet.
+     * @example
+     * // Create one BrutePet
+     * const BrutePet = await prisma.brutePet.create({
+     *   data: {
+     *     // ... data to create a BrutePet
+     *   }
+     * })
+     * 
+     */
+    create<T extends BrutePetCreateArgs>(args: SelectSubset<T, BrutePetCreateArgs<ExtArgs>>): Prisma__BrutePetClient<$Result.GetResult<Prisma.$BrutePetPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many BrutePets.
+     * @param {BrutePetCreateManyArgs} args - Arguments to create many BrutePets.
+     * @example
+     * // Create many BrutePets
+     * const brutePet = await prisma.brutePet.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends BrutePetCreateManyArgs>(args?: SelectSubset<T, BrutePetCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many BrutePets and returns the data saved in the database.
+     * @param {BrutePetCreateManyAndReturnArgs} args - Arguments to create many BrutePets.
+     * @example
+     * // Create many BrutePets
+     * const brutePet = await prisma.brutePet.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many BrutePets and only return the `id`
+     * const brutePetWithIdOnly = await prisma.brutePet.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends BrutePetCreateManyAndReturnArgs>(args?: SelectSubset<T, BrutePetCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$BrutePetPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a BrutePet.
+     * @param {BrutePetDeleteArgs} args - Arguments to delete one BrutePet.
+     * @example
+     * // Delete one BrutePet
+     * const BrutePet = await prisma.brutePet.delete({
+     *   where: {
+     *     // ... filter to delete one BrutePet
+     *   }
+     * })
+     * 
+     */
+    delete<T extends BrutePetDeleteArgs>(args: SelectSubset<T, BrutePetDeleteArgs<ExtArgs>>): Prisma__BrutePetClient<$Result.GetResult<Prisma.$BrutePetPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one BrutePet.
+     * @param {BrutePetUpdateArgs} args - Arguments to update one BrutePet.
+     * @example
+     * // Update one BrutePet
+     * const brutePet = await prisma.brutePet.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends BrutePetUpdateArgs>(args: SelectSubset<T, BrutePetUpdateArgs<ExtArgs>>): Prisma__BrutePetClient<$Result.GetResult<Prisma.$BrutePetPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more BrutePets.
+     * @param {BrutePetDeleteManyArgs} args - Arguments to filter BrutePets to delete.
+     * @example
+     * // Delete a few BrutePets
+     * const { count } = await prisma.brutePet.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends BrutePetDeleteManyArgs>(args?: SelectSubset<T, BrutePetDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more BrutePets.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {BrutePetUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many BrutePets
+     * const brutePet = await prisma.brutePet.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends BrutePetUpdateManyArgs>(args: SelectSubset<T, BrutePetUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more BrutePets and returns the data updated in the database.
+     * @param {BrutePetUpdateManyAndReturnArgs} args - Arguments to update many BrutePets.
+     * @example
+     * // Update many BrutePets
+     * const brutePet = await prisma.brutePet.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more BrutePets and only return the `id`
+     * const brutePetWithIdOnly = await prisma.brutePet.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends BrutePetUpdateManyAndReturnArgs>(args: SelectSubset<T, BrutePetUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$BrutePetPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one BrutePet.
+     * @param {BrutePetUpsertArgs} args - Arguments to update or create a BrutePet.
+     * @example
+     * // Update or create a BrutePet
+     * const brutePet = await prisma.brutePet.upsert({
+     *   create: {
+     *     // ... data to create a BrutePet
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the BrutePet we want to update
+     *   }
+     * })
+     */
+    upsert<T extends BrutePetUpsertArgs>(args: SelectSubset<T, BrutePetUpsertArgs<ExtArgs>>): Prisma__BrutePetClient<$Result.GetResult<Prisma.$BrutePetPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of BrutePets.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {BrutePetCountArgs} args - Arguments to filter BrutePets to count.
+     * @example
+     * // Count the number of BrutePets
+     * const count = await prisma.brutePet.count({
+     *   where: {
+     *     // ... the filter for the BrutePets we want to count
+     *   }
+     * })
+    **/
+    count<T extends BrutePetCountArgs>(
+      args?: Subset<T, BrutePetCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], BrutePetCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a BrutePet.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {BrutePetAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends BrutePetAggregateArgs>(args: Subset<T, BrutePetAggregateArgs>): Prisma.PrismaPromise<GetBrutePetAggregateType<T>>
+
+    /**
+     * Group by BrutePet.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {BrutePetGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends BrutePetGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: BrutePetGroupByArgs['orderBy'] }
+        : { orderBy?: BrutePetGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, BrutePetGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetBrutePetGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the BrutePet model
+   */
+  readonly fields: BrutePetFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for BrutePet.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__BrutePetClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    brute<T extends BruteDefaultArgs<ExtArgs> = {}>(args?: Subset<T, BruteDefaultArgs<ExtArgs>>): Prisma__BruteClient<$Result.GetResult<Prisma.$BrutePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the BrutePet model
+   */
+  interface BrutePetFieldRefs {
+    readonly id: FieldRef<"BrutePet", 'String'>
+    readonly bruteId: FieldRef<"BrutePet", 'String'>
+    readonly pet: FieldRef<"BrutePet", 'PetName'>
+    readonly level: FieldRef<"BrutePet", 'Int'>
+    readonly xp: FieldRef<"BrutePet", 'Int'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * BrutePet findUnique
+   */
+  export type BrutePetFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BrutePet
+     */
+    select?: BrutePetSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the BrutePet
+     */
+    omit?: BrutePetOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BrutePetInclude<ExtArgs> | null
+    /**
+     * Filter, which BrutePet to fetch.
+     */
+    where: BrutePetWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * BrutePet findUniqueOrThrow
+   */
+  export type BrutePetFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BrutePet
+     */
+    select?: BrutePetSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the BrutePet
+     */
+    omit?: BrutePetOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BrutePetInclude<ExtArgs> | null
+    /**
+     * Filter, which BrutePet to fetch.
+     */
+    where: BrutePetWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * BrutePet findFirst
+   */
+  export type BrutePetFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BrutePet
+     */
+    select?: BrutePetSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the BrutePet
+     */
+    omit?: BrutePetOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BrutePetInclude<ExtArgs> | null
+    /**
+     * Filter, which BrutePet to fetch.
+     */
+    where?: BrutePetWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of BrutePets to fetch.
+     */
+    orderBy?: BrutePetOrderByWithRelationInput | BrutePetOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for BrutePets.
+     */
+    cursor?: BrutePetWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` BrutePets from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` BrutePets.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of BrutePets.
+     */
+    distinct?: BrutePetScalarFieldEnum | BrutePetScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * BrutePet findFirstOrThrow
+   */
+  export type BrutePetFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BrutePet
+     */
+    select?: BrutePetSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the BrutePet
+     */
+    omit?: BrutePetOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BrutePetInclude<ExtArgs> | null
+    /**
+     * Filter, which BrutePet to fetch.
+     */
+    where?: BrutePetWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of BrutePets to fetch.
+     */
+    orderBy?: BrutePetOrderByWithRelationInput | BrutePetOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for BrutePets.
+     */
+    cursor?: BrutePetWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` BrutePets from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` BrutePets.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of BrutePets.
+     */
+    distinct?: BrutePetScalarFieldEnum | BrutePetScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * BrutePet findMany
+   */
+  export type BrutePetFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BrutePet
+     */
+    select?: BrutePetSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the BrutePet
+     */
+    omit?: BrutePetOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BrutePetInclude<ExtArgs> | null
+    /**
+     * Filter, which BrutePets to fetch.
+     */
+    where?: BrutePetWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of BrutePets to fetch.
+     */
+    orderBy?: BrutePetOrderByWithRelationInput | BrutePetOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing BrutePets.
+     */
+    cursor?: BrutePetWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` BrutePets from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` BrutePets.
+     */
+    skip?: number
+    distinct?: BrutePetScalarFieldEnum | BrutePetScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * BrutePet create
+   */
+  export type BrutePetCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BrutePet
+     */
+    select?: BrutePetSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the BrutePet
+     */
+    omit?: BrutePetOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BrutePetInclude<ExtArgs> | null
+    /**
+     * The data needed to create a BrutePet.
+     */
+    data: XOR<BrutePetCreateInput, BrutePetUncheckedCreateInput>
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * BrutePet createMany
+   */
+  export type BrutePetCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many BrutePets.
+     */
+    data: BrutePetCreateManyInput | BrutePetCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * BrutePet createManyAndReturn
+   */
+  export type BrutePetCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BrutePet
+     */
+    select?: BrutePetSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the BrutePet
+     */
+    omit?: BrutePetOmit<ExtArgs> | null
+    /**
+     * The data used to create many BrutePets.
+     */
+    data: BrutePetCreateManyInput | BrutePetCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BrutePetIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * BrutePet update
+   */
+  export type BrutePetUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BrutePet
+     */
+    select?: BrutePetSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the BrutePet
+     */
+    omit?: BrutePetOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BrutePetInclude<ExtArgs> | null
+    /**
+     * The data needed to update a BrutePet.
+     */
+    data: XOR<BrutePetUpdateInput, BrutePetUncheckedUpdateInput>
+    /**
+     * Choose, which BrutePet to update.
+     */
+    where: BrutePetWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * BrutePet updateMany
+   */
+  export type BrutePetUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update BrutePets.
+     */
+    data: XOR<BrutePetUpdateManyMutationInput, BrutePetUncheckedUpdateManyInput>
+    /**
+     * Filter which BrutePets to update
+     */
+    where?: BrutePetWhereInput
+    /**
+     * Limit how many BrutePets to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * BrutePet updateManyAndReturn
+   */
+  export type BrutePetUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BrutePet
+     */
+    select?: BrutePetSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the BrutePet
+     */
+    omit?: BrutePetOmit<ExtArgs> | null
+    /**
+     * The data used to update BrutePets.
+     */
+    data: XOR<BrutePetUpdateManyMutationInput, BrutePetUncheckedUpdateManyInput>
+    /**
+     * Filter which BrutePets to update
+     */
+    where?: BrutePetWhereInput
+    /**
+     * Limit how many BrutePets to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BrutePetIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * BrutePet upsert
+   */
+  export type BrutePetUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BrutePet
+     */
+    select?: BrutePetSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the BrutePet
+     */
+    omit?: BrutePetOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BrutePetInclude<ExtArgs> | null
+    /**
+     * The filter to search for the BrutePet to update in case it exists.
+     */
+    where: BrutePetWhereUniqueInput
+    /**
+     * In case the BrutePet found by the `where` argument doesn't exist, create a new BrutePet with this data.
+     */
+    create: XOR<BrutePetCreateInput, BrutePetUncheckedCreateInput>
+    /**
+     * In case the BrutePet was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<BrutePetUpdateInput, BrutePetUncheckedUpdateInput>
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * BrutePet delete
+   */
+  export type BrutePetDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BrutePet
+     */
+    select?: BrutePetSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the BrutePet
+     */
+    omit?: BrutePetOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BrutePetInclude<ExtArgs> | null
+    /**
+     * Filter which BrutePet to delete.
+     */
+    where: BrutePetWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * BrutePet deleteMany
+   */
+  export type BrutePetDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which BrutePets to delete
+     */
+    where?: BrutePetWhereInput
+    /**
+     * Limit how many BrutePets to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * BrutePet without action
+   */
+  export type BrutePetDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BrutePet
+     */
+    select?: BrutePetSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the BrutePet
+     */
+    omit?: BrutePetOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BrutePetInclude<ExtArgs> | null
   }
 
 
@@ -62396,6 +63651,7 @@ export namespace Prisma {
     body: 'body',
     colors: 'colors',
     weapons: 'weapons',
+    weaponBelt: 'weaponBelt',
     skills: 'skills',
     pets: 'pets',
     ascensions: 'ascensions',
@@ -62414,6 +63670,7 @@ export namespace Prisma {
     eventTournamentWatchedDate: 'eventTournamentWatchedDate',
     eventTournamentRoundWatched: 'eventTournamentRoundWatched',
     lastFight: 'lastFight',
+    lastFightAt: 'lastFightAt',
     fightsLeft: 'fightsLeft',
     victories: 'victories',
     losses: 'losses',
@@ -62428,6 +63685,17 @@ export namespace Prisma {
   };
 
   export type BruteScalarFieldEnum = (typeof BruteScalarFieldEnum)[keyof typeof BruteScalarFieldEnum]
+
+
+  export const BrutePetScalarFieldEnum: {
+    id: 'id',
+    bruteId: 'bruteId',
+    pet: 'pet',
+    level: 'level',
+    xp: 'xp'
+  };
+
+  export type BrutePetScalarFieldEnum = (typeof BrutePetScalarFieldEnum)[keyof typeof BrutePetScalarFieldEnum]
 
 
   export const BruteStartingStatsScalarFieldEnum: {
@@ -63926,6 +65194,7 @@ export namespace Prisma {
     body?: StringFilter<"Brute"> | string
     colors?: StringFilter<"Brute"> | string
     weapons?: EnumWeaponNameNullableListFilter<"Brute">
+    weaponBelt?: EnumWeaponNameNullableListFilter<"Brute">
     skills?: EnumSkillNameNullableListFilter<"Brute">
     pets?: EnumPetNameNullableListFilter<"Brute">
     ascensions?: IntFilter<"Brute"> | number
@@ -63944,6 +65213,7 @@ export namespace Prisma {
     eventTournamentWatchedDate?: DateTimeNullableFilter<"Brute"> | Date | string | null
     eventTournamentRoundWatched?: IntNullableFilter<"Brute"> | number | null
     lastFight?: DateTimeNullableFilter<"Brute"> | Date | string | null
+    lastFightAt?: DateTimeNullableFilter<"Brute"> | Date | string | null
     fightsLeft?: IntFilter<"Brute"> | number
     victories?: IntFilter<"Brute"> | number
     losses?: IntFilter<"Brute"> | number
@@ -63956,6 +65226,7 @@ export namespace Prisma {
     resets?: IntFilter<"Brute"> | number
     clanRoleId?: UuidNullableFilter<"Brute"> | string | null
     user?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
+    brutePets?: BrutePetListRelationFilter
     master?: XOR<BruteNullableScalarRelationFilter, BruteWhereInput> | null
     pupils?: BruteListRelationFilter
     clan?: XOR<ClanNullableScalarRelationFilter, ClanWhereInput> | null
@@ -64021,6 +65292,7 @@ export namespace Prisma {
     body?: SortOrder
     colors?: SortOrder
     weapons?: SortOrder
+    weaponBelt?: SortOrder
     skills?: SortOrder
     pets?: SortOrder
     ascensions?: SortOrder
@@ -64039,6 +65311,7 @@ export namespace Prisma {
     eventTournamentWatchedDate?: SortOrderInput | SortOrder
     eventTournamentRoundWatched?: SortOrderInput | SortOrder
     lastFight?: SortOrderInput | SortOrder
+    lastFightAt?: SortOrderInput | SortOrder
     fightsLeft?: SortOrder
     victories?: SortOrder
     losses?: SortOrder
@@ -64051,6 +65324,7 @@ export namespace Prisma {
     resets?: SortOrder
     clanRoleId?: SortOrderInput | SortOrder
     user?: UserOrderByWithRelationInput
+    brutePets?: BrutePetOrderByRelationAggregateInput
     master?: BruteOrderByWithRelationInput
     pupils?: BruteOrderByRelationAggregateInput
     clan?: ClanOrderByWithRelationInput
@@ -64119,6 +65393,7 @@ export namespace Prisma {
     body?: StringFilter<"Brute"> | string
     colors?: StringFilter<"Brute"> | string
     weapons?: EnumWeaponNameNullableListFilter<"Brute">
+    weaponBelt?: EnumWeaponNameNullableListFilter<"Brute">
     skills?: EnumSkillNameNullableListFilter<"Brute">
     pets?: EnumPetNameNullableListFilter<"Brute">
     ascensions?: IntFilter<"Brute"> | number
@@ -64137,6 +65412,7 @@ export namespace Prisma {
     eventTournamentWatchedDate?: DateTimeNullableFilter<"Brute"> | Date | string | null
     eventTournamentRoundWatched?: IntNullableFilter<"Brute"> | number | null
     lastFight?: DateTimeNullableFilter<"Brute"> | Date | string | null
+    lastFightAt?: DateTimeNullableFilter<"Brute"> | Date | string | null
     fightsLeft?: IntFilter<"Brute"> | number
     victories?: IntFilter<"Brute"> | number
     losses?: IntFilter<"Brute"> | number
@@ -64149,6 +65425,7 @@ export namespace Prisma {
     resets?: IntFilter<"Brute"> | number
     clanRoleId?: UuidNullableFilter<"Brute"> | string | null
     user?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
+    brutePets?: BrutePetListRelationFilter
     master?: XOR<BruteNullableScalarRelationFilter, BruteWhereInput> | null
     pupils?: BruteListRelationFilter
     clan?: XOR<ClanNullableScalarRelationFilter, ClanWhereInput> | null
@@ -64214,6 +65491,7 @@ export namespace Prisma {
     body?: SortOrder
     colors?: SortOrder
     weapons?: SortOrder
+    weaponBelt?: SortOrder
     skills?: SortOrder
     pets?: SortOrder
     ascensions?: SortOrder
@@ -64232,6 +65510,7 @@ export namespace Prisma {
     eventTournamentWatchedDate?: SortOrderInput | SortOrder
     eventTournamentRoundWatched?: SortOrderInput | SortOrder
     lastFight?: SortOrderInput | SortOrder
+    lastFightAt?: SortOrderInput | SortOrder
     fightsLeft?: SortOrder
     victories?: SortOrder
     losses?: SortOrder
@@ -64283,6 +65562,7 @@ export namespace Prisma {
     body?: StringWithAggregatesFilter<"Brute"> | string
     colors?: StringWithAggregatesFilter<"Brute"> | string
     weapons?: EnumWeaponNameNullableListFilter<"Brute">
+    weaponBelt?: EnumWeaponNameNullableListFilter<"Brute">
     skills?: EnumSkillNameNullableListFilter<"Brute">
     pets?: EnumPetNameNullableListFilter<"Brute">
     ascensions?: IntWithAggregatesFilter<"Brute"> | number
@@ -64301,6 +65581,7 @@ export namespace Prisma {
     eventTournamentWatchedDate?: DateTimeNullableWithAggregatesFilter<"Brute"> | Date | string | null
     eventTournamentRoundWatched?: IntNullableWithAggregatesFilter<"Brute"> | number | null
     lastFight?: DateTimeNullableWithAggregatesFilter<"Brute"> | Date | string | null
+    lastFightAt?: DateTimeNullableWithAggregatesFilter<"Brute"> | Date | string | null
     fightsLeft?: IntWithAggregatesFilter<"Brute"> | number
     victories?: IntWithAggregatesFilter<"Brute"> | number
     losses?: IntWithAggregatesFilter<"Brute"> | number
@@ -64312,6 +65593,64 @@ export namespace Prisma {
     eventId?: UuidNullableWithAggregatesFilter<"Brute"> | string | null
     resets?: IntWithAggregatesFilter<"Brute"> | number
     clanRoleId?: UuidNullableWithAggregatesFilter<"Brute"> | string | null
+  }
+
+  export type BrutePetWhereInput = {
+    AND?: BrutePetWhereInput | BrutePetWhereInput[]
+    OR?: BrutePetWhereInput[]
+    NOT?: BrutePetWhereInput | BrutePetWhereInput[]
+    id?: UuidFilter<"BrutePet"> | string
+    bruteId?: UuidFilter<"BrutePet"> | string
+    pet?: EnumPetNameFilter<"BrutePet"> | $Enums.PetName
+    level?: IntFilter<"BrutePet"> | number
+    xp?: IntFilter<"BrutePet"> | number
+    brute?: XOR<BruteScalarRelationFilter, BruteWhereInput>
+  }
+
+  export type BrutePetOrderByWithRelationInput = {
+    id?: SortOrder
+    bruteId?: SortOrder
+    pet?: SortOrder
+    level?: SortOrder
+    xp?: SortOrder
+    brute?: BruteOrderByWithRelationInput
+  }
+
+  export type BrutePetWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    bruteId_pet?: BrutePetBruteIdPetCompoundUniqueInput
+    AND?: BrutePetWhereInput | BrutePetWhereInput[]
+    OR?: BrutePetWhereInput[]
+    NOT?: BrutePetWhereInput | BrutePetWhereInput[]
+    bruteId?: UuidFilter<"BrutePet"> | string
+    pet?: EnumPetNameFilter<"BrutePet"> | $Enums.PetName
+    level?: IntFilter<"BrutePet"> | number
+    xp?: IntFilter<"BrutePet"> | number
+    brute?: XOR<BruteScalarRelationFilter, BruteWhereInput>
+  }, "id" | "id" | "bruteId_pet">
+
+  export type BrutePetOrderByWithAggregationInput = {
+    id?: SortOrder
+    bruteId?: SortOrder
+    pet?: SortOrder
+    level?: SortOrder
+    xp?: SortOrder
+    _count?: BrutePetCountOrderByAggregateInput
+    _avg?: BrutePetAvgOrderByAggregateInput
+    _max?: BrutePetMaxOrderByAggregateInput
+    _min?: BrutePetMinOrderByAggregateInput
+    _sum?: BrutePetSumOrderByAggregateInput
+  }
+
+  export type BrutePetScalarWhereWithAggregatesInput = {
+    AND?: BrutePetScalarWhereWithAggregatesInput | BrutePetScalarWhereWithAggregatesInput[]
+    OR?: BrutePetScalarWhereWithAggregatesInput[]
+    NOT?: BrutePetScalarWhereWithAggregatesInput | BrutePetScalarWhereWithAggregatesInput[]
+    id?: UuidWithAggregatesFilter<"BrutePet"> | string
+    bruteId?: UuidWithAggregatesFilter<"BrutePet"> | string
+    pet?: EnumPetNameWithAggregatesFilter<"BrutePet"> | $Enums.PetName
+    level?: IntWithAggregatesFilter<"BrutePet"> | number
+    xp?: IntWithAggregatesFilter<"BrutePet"> | number
   }
 
   export type BruteStartingStatsWhereInput = {
@@ -67734,6 +69073,7 @@ export namespace Prisma {
     body?: string
     colors?: string
     weapons?: BruteCreateweaponsInput | $Enums.WeaponName[]
+    weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
     ascensions?: number
@@ -67750,6 +69090,7 @@ export namespace Prisma {
     eventTournamentWatchedDate?: Date | string | null
     eventTournamentRoundWatched?: number | null
     lastFight?: Date | string | null
+    lastFightAt?: Date | string | null
     fightsLeft?: number
     victories?: number
     losses?: number
@@ -67759,6 +69100,7 @@ export namespace Prisma {
     tournamentWins?: number
     resets?: number
     user?: UserCreateNestedOneWithoutBrutesInput
+    brutePets?: BrutePetCreateNestedManyWithoutBruteInput
     master?: BruteCreateNestedOneWithoutPupilsInput
     pupils?: BruteCreateNestedManyWithoutMasterInput
     clan?: ClanCreateNestedOneWithoutBrutesInput
@@ -67824,6 +69166,7 @@ export namespace Prisma {
     body?: string
     colors?: string
     weapons?: BruteCreateweaponsInput | $Enums.WeaponName[]
+    weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
     ascensions?: number
@@ -67842,6 +69185,7 @@ export namespace Prisma {
     eventTournamentWatchedDate?: Date | string | null
     eventTournamentRoundWatched?: number | null
     lastFight?: Date | string | null
+    lastFightAt?: Date | string | null
     fightsLeft?: number
     victories?: number
     losses?: number
@@ -67853,6 +69197,7 @@ export namespace Prisma {
     eventId?: string | null
     resets?: number
     clanRoleId?: string | null
+    brutePets?: BrutePetUncheckedCreateNestedManyWithoutBruteInput
     pupils?: BruteUncheckedCreateNestedManyWithoutMasterInput
     fights?: FightUncheckedCreateNestedManyWithoutBrute1Input
     fightsAsAdversary?: FightUncheckedCreateNestedManyWithoutBrute2Input
@@ -67912,6 +69257,7 @@ export namespace Prisma {
     body?: StringFieldUpdateOperationsInput | string
     colors?: StringFieldUpdateOperationsInput | string
     weapons?: BruteUpdateweaponsInput | $Enums.WeaponName[]
+    weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
     ascensions?: IntFieldUpdateOperationsInput | number
@@ -67928,6 +69274,7 @@ export namespace Prisma {
     eventTournamentWatchedDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     eventTournamentRoundWatched?: NullableIntFieldUpdateOperationsInput | number | null
     lastFight?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastFightAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     fightsLeft?: IntFieldUpdateOperationsInput | number
     victories?: IntFieldUpdateOperationsInput | number
     losses?: IntFieldUpdateOperationsInput | number
@@ -67937,6 +69284,7 @@ export namespace Prisma {
     tournamentWins?: IntFieldUpdateOperationsInput | number
     resets?: IntFieldUpdateOperationsInput | number
     user?: UserUpdateOneWithoutBrutesNestedInput
+    brutePets?: BrutePetUpdateManyWithoutBruteNestedInput
     master?: BruteUpdateOneWithoutPupilsNestedInput
     pupils?: BruteUpdateManyWithoutMasterNestedInput
     clan?: ClanUpdateOneWithoutBrutesNestedInput
@@ -68002,6 +69350,7 @@ export namespace Prisma {
     body?: StringFieldUpdateOperationsInput | string
     colors?: StringFieldUpdateOperationsInput | string
     weapons?: BruteUpdateweaponsInput | $Enums.WeaponName[]
+    weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
     ascensions?: IntFieldUpdateOperationsInput | number
@@ -68020,6 +69369,7 @@ export namespace Prisma {
     eventTournamentWatchedDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     eventTournamentRoundWatched?: NullableIntFieldUpdateOperationsInput | number | null
     lastFight?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastFightAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     fightsLeft?: IntFieldUpdateOperationsInput | number
     victories?: IntFieldUpdateOperationsInput | number
     losses?: IntFieldUpdateOperationsInput | number
@@ -68031,6 +69381,7 @@ export namespace Prisma {
     eventId?: NullableStringFieldUpdateOperationsInput | string | null
     resets?: IntFieldUpdateOperationsInput | number
     clanRoleId?: NullableStringFieldUpdateOperationsInput | string | null
+    brutePets?: BrutePetUncheckedUpdateManyWithoutBruteNestedInput
     pupils?: BruteUncheckedUpdateManyWithoutMasterNestedInput
     fights?: FightUncheckedUpdateManyWithoutBrute1NestedInput
     fightsAsAdversary?: FightUncheckedUpdateManyWithoutBrute2NestedInput
@@ -68091,6 +69442,7 @@ export namespace Prisma {
     body?: string
     colors?: string
     weapons?: BruteCreateweaponsInput | $Enums.WeaponName[]
+    weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
     ascensions?: number
@@ -68109,6 +69461,7 @@ export namespace Prisma {
     eventTournamentWatchedDate?: Date | string | null
     eventTournamentRoundWatched?: number | null
     lastFight?: Date | string | null
+    lastFightAt?: Date | string | null
     fightsLeft?: number
     victories?: number
     losses?: number
@@ -68151,6 +69504,7 @@ export namespace Prisma {
     body?: StringFieldUpdateOperationsInput | string
     colors?: StringFieldUpdateOperationsInput | string
     weapons?: BruteUpdateweaponsInput | $Enums.WeaponName[]
+    weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
     ascensions?: IntFieldUpdateOperationsInput | number
@@ -68167,6 +69521,7 @@ export namespace Prisma {
     eventTournamentWatchedDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     eventTournamentRoundWatched?: NullableIntFieldUpdateOperationsInput | number | null
     lastFight?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastFightAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     fightsLeft?: IntFieldUpdateOperationsInput | number
     victories?: IntFieldUpdateOperationsInput | number
     losses?: IntFieldUpdateOperationsInput | number
@@ -68207,6 +69562,7 @@ export namespace Prisma {
     body?: StringFieldUpdateOperationsInput | string
     colors?: StringFieldUpdateOperationsInput | string
     weapons?: BruteUpdateweaponsInput | $Enums.WeaponName[]
+    weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
     ascensions?: IntFieldUpdateOperationsInput | number
@@ -68225,6 +69581,7 @@ export namespace Prisma {
     eventTournamentWatchedDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     eventTournamentRoundWatched?: NullableIntFieldUpdateOperationsInput | number | null
     lastFight?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastFightAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     fightsLeft?: IntFieldUpdateOperationsInput | number
     victories?: IntFieldUpdateOperationsInput | number
     losses?: IntFieldUpdateOperationsInput | number
@@ -68236,6 +69593,61 @@ export namespace Prisma {
     eventId?: NullableStringFieldUpdateOperationsInput | string | null
     resets?: IntFieldUpdateOperationsInput | number
     clanRoleId?: NullableStringFieldUpdateOperationsInput | string | null
+  }
+
+  export type BrutePetCreateInput = {
+    id?: string
+    pet: $Enums.PetName
+    level?: number
+    xp?: number
+    brute: BruteCreateNestedOneWithoutBrutePetsInput
+  }
+
+  export type BrutePetUncheckedCreateInput = {
+    id?: string
+    bruteId: string
+    pet: $Enums.PetName
+    level?: number
+    xp?: number
+  }
+
+  export type BrutePetUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    pet?: EnumPetNameFieldUpdateOperationsInput | $Enums.PetName
+    level?: IntFieldUpdateOperationsInput | number
+    xp?: IntFieldUpdateOperationsInput | number
+    brute?: BruteUpdateOneRequiredWithoutBrutePetsNestedInput
+  }
+
+  export type BrutePetUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    bruteId?: StringFieldUpdateOperationsInput | string
+    pet?: EnumPetNameFieldUpdateOperationsInput | $Enums.PetName
+    level?: IntFieldUpdateOperationsInput | number
+    xp?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type BrutePetCreateManyInput = {
+    id?: string
+    bruteId: string
+    pet: $Enums.PetName
+    level?: number
+    xp?: number
+  }
+
+  export type BrutePetUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    pet?: EnumPetNameFieldUpdateOperationsInput | $Enums.PetName
+    level?: IntFieldUpdateOperationsInput | number
+    xp?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type BrutePetUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    bruteId?: StringFieldUpdateOperationsInput | string
+    pet?: EnumPetNameFieldUpdateOperationsInput | $Enums.PetName
+    level?: IntFieldUpdateOperationsInput | number
+    xp?: IntFieldUpdateOperationsInput | number
   }
 
   export type BruteStartingStatsCreateInput = {
@@ -71946,6 +73358,12 @@ export namespace Prisma {
     isEmpty?: boolean
   }
 
+  export type BrutePetListRelationFilter = {
+    every?: BrutePetWhereInput
+    some?: BrutePetWhereInput
+    none?: BrutePetWhereInput
+  }
+
   export type ClanNullableScalarRelationFilter = {
     is?: ClanWhereInput | null
     isNot?: ClanWhereInput | null
@@ -72049,6 +73467,10 @@ export namespace Prisma {
     none?: BruteLevelUpStatWhereInput
   }
 
+  export type BrutePetOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
   export type LogOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
@@ -72131,6 +73553,7 @@ export namespace Prisma {
     body?: SortOrder
     colors?: SortOrder
     weapons?: SortOrder
+    weaponBelt?: SortOrder
     skills?: SortOrder
     pets?: SortOrder
     ascensions?: SortOrder
@@ -72149,6 +73572,7 @@ export namespace Prisma {
     eventTournamentWatchedDate?: SortOrder
     eventTournamentRoundWatched?: SortOrder
     lastFight?: SortOrder
+    lastFightAt?: SortOrder
     fightsLeft?: SortOrder
     victories?: SortOrder
     losses?: SortOrder
@@ -72230,6 +73654,7 @@ export namespace Prisma {
     eventTournamentWatchedDate?: SortOrder
     eventTournamentRoundWatched?: SortOrder
     lastFight?: SortOrder
+    lastFightAt?: SortOrder
     fightsLeft?: SortOrder
     victories?: SortOrder
     losses?: SortOrder
@@ -72283,6 +73708,7 @@ export namespace Prisma {
     eventTournamentWatchedDate?: SortOrder
     eventTournamentRoundWatched?: SortOrder
     lastFight?: SortOrder
+    lastFightAt?: SortOrder
     fightsLeft?: SortOrder
     victories?: SortOrder
     losses?: SortOrder
@@ -72350,9 +73776,65 @@ export namespace Prisma {
     _max?: NestedEnumGenderFilter<$PrismaModel>
   }
 
+  export type EnumPetNameFilter<$PrismaModel = never> = {
+    equals?: $Enums.PetName | EnumPetNameFieldRefInput<$PrismaModel>
+    in?: $Enums.PetName[] | ListEnumPetNameFieldRefInput<$PrismaModel>
+    notIn?: $Enums.PetName[] | ListEnumPetNameFieldRefInput<$PrismaModel>
+    not?: NestedEnumPetNameFilter<$PrismaModel> | $Enums.PetName
+  }
+
   export type BruteScalarRelationFilter = {
     is?: BruteWhereInput
     isNot?: BruteWhereInput
+  }
+
+  export type BrutePetBruteIdPetCompoundUniqueInput = {
+    bruteId: string
+    pet: $Enums.PetName
+  }
+
+  export type BrutePetCountOrderByAggregateInput = {
+    id?: SortOrder
+    bruteId?: SortOrder
+    pet?: SortOrder
+    level?: SortOrder
+    xp?: SortOrder
+  }
+
+  export type BrutePetAvgOrderByAggregateInput = {
+    level?: SortOrder
+    xp?: SortOrder
+  }
+
+  export type BrutePetMaxOrderByAggregateInput = {
+    id?: SortOrder
+    bruteId?: SortOrder
+    pet?: SortOrder
+    level?: SortOrder
+    xp?: SortOrder
+  }
+
+  export type BrutePetMinOrderByAggregateInput = {
+    id?: SortOrder
+    bruteId?: SortOrder
+    pet?: SortOrder
+    level?: SortOrder
+    xp?: SortOrder
+  }
+
+  export type BrutePetSumOrderByAggregateInput = {
+    level?: SortOrder
+    xp?: SortOrder
+  }
+
+  export type EnumPetNameWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.PetName | EnumPetNameFieldRefInput<$PrismaModel>
+    in?: $Enums.PetName[] | ListEnumPetNameFieldRefInput<$PrismaModel>
+    notIn?: $Enums.PetName[] | ListEnumPetNameFieldRefInput<$PrismaModel>
+    not?: NestedEnumPetNameWithAggregatesFilter<$PrismaModel> | $Enums.PetName
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumPetNameFilter<$PrismaModel>
+    _max?: NestedEnumPetNameFilter<$PrismaModel>
   }
 
   export type BruteStartingStatsCountOrderByAggregateInput = {
@@ -75393,6 +76875,10 @@ export namespace Prisma {
     set: $Enums.WeaponName[]
   }
 
+  export type BruteCreateweaponBeltInput = {
+    set: $Enums.WeaponName[]
+  }
+
   export type BruteCreateskillsInput = {
     set: $Enums.SkillName[]
   }
@@ -75417,6 +76903,13 @@ export namespace Prisma {
     create?: XOR<UserCreateWithoutBrutesInput, UserUncheckedCreateWithoutBrutesInput>
     connectOrCreate?: UserCreateOrConnectWithoutBrutesInput
     connect?: UserWhereUniqueInput
+  }
+
+  export type BrutePetCreateNestedManyWithoutBruteInput = {
+    create?: XOR<BrutePetCreateWithoutBruteInput, BrutePetUncheckedCreateWithoutBruteInput> | BrutePetCreateWithoutBruteInput[] | BrutePetUncheckedCreateWithoutBruteInput[]
+    connectOrCreate?: BrutePetCreateOrConnectWithoutBruteInput | BrutePetCreateOrConnectWithoutBruteInput[]
+    createMany?: BrutePetCreateManyBruteInputEnvelope
+    connect?: BrutePetWhereUniqueInput | BrutePetWhereUniqueInput[]
   }
 
   export type BruteCreateNestedOneWithoutPupilsInput = {
@@ -75636,6 +77129,13 @@ export namespace Prisma {
     connect?: BruteLevelUpStatWhereUniqueInput | BruteLevelUpStatWhereUniqueInput[]
   }
 
+  export type BrutePetUncheckedCreateNestedManyWithoutBruteInput = {
+    create?: XOR<BrutePetCreateWithoutBruteInput, BrutePetUncheckedCreateWithoutBruteInput> | BrutePetCreateWithoutBruteInput[] | BrutePetUncheckedCreateWithoutBruteInput[]
+    connectOrCreate?: BrutePetCreateOrConnectWithoutBruteInput | BrutePetCreateOrConnectWithoutBruteInput[]
+    createMany?: BrutePetCreateManyBruteInputEnvelope
+    connect?: BrutePetWhereUniqueInput | BrutePetWhereUniqueInput[]
+  }
+
   export type BruteUncheckedCreateNestedManyWithoutMasterInput = {
     create?: XOR<BruteCreateWithoutMasterInput, BruteUncheckedCreateWithoutMasterInput> | BruteCreateWithoutMasterInput[] | BruteUncheckedCreateWithoutMasterInput[]
     connectOrCreate?: BruteCreateOrConnectWithoutMasterInput | BruteCreateOrConnectWithoutMasterInput[]
@@ -75850,6 +77350,11 @@ export namespace Prisma {
     push?: $Enums.WeaponName | $Enums.WeaponName[]
   }
 
+  export type BruteUpdateweaponBeltInput = {
+    set?: $Enums.WeaponName[]
+    push?: $Enums.WeaponName | $Enums.WeaponName[]
+  }
+
   export type BruteUpdateskillsInput = {
     set?: $Enums.SkillName[]
     push?: $Enums.SkillName | $Enums.SkillName[]
@@ -75883,6 +77388,20 @@ export namespace Prisma {
     delete?: UserWhereInput | boolean
     connect?: UserWhereUniqueInput
     update?: XOR<XOR<UserUpdateToOneWithWhereWithoutBrutesInput, UserUpdateWithoutBrutesInput>, UserUncheckedUpdateWithoutBrutesInput>
+  }
+
+  export type BrutePetUpdateManyWithoutBruteNestedInput = {
+    create?: XOR<BrutePetCreateWithoutBruteInput, BrutePetUncheckedCreateWithoutBruteInput> | BrutePetCreateWithoutBruteInput[] | BrutePetUncheckedCreateWithoutBruteInput[]
+    connectOrCreate?: BrutePetCreateOrConnectWithoutBruteInput | BrutePetCreateOrConnectWithoutBruteInput[]
+    upsert?: BrutePetUpsertWithWhereUniqueWithoutBruteInput | BrutePetUpsertWithWhereUniqueWithoutBruteInput[]
+    createMany?: BrutePetCreateManyBruteInputEnvelope
+    set?: BrutePetWhereUniqueInput | BrutePetWhereUniqueInput[]
+    disconnect?: BrutePetWhereUniqueInput | BrutePetWhereUniqueInput[]
+    delete?: BrutePetWhereUniqueInput | BrutePetWhereUniqueInput[]
+    connect?: BrutePetWhereUniqueInput | BrutePetWhereUniqueInput[]
+    update?: BrutePetUpdateWithWhereUniqueWithoutBruteInput | BrutePetUpdateWithWhereUniqueWithoutBruteInput[]
+    updateMany?: BrutePetUpdateManyWithWhereWithoutBruteInput | BrutePetUpdateManyWithWhereWithoutBruteInput[]
+    deleteMany?: BrutePetScalarWhereInput | BrutePetScalarWhereInput[]
   }
 
   export type BruteUpdateOneWithoutPupilsNestedInput = {
@@ -76309,6 +77828,20 @@ export namespace Prisma {
     deleteMany?: BruteLevelUpStatScalarWhereInput | BruteLevelUpStatScalarWhereInput[]
   }
 
+  export type BrutePetUncheckedUpdateManyWithoutBruteNestedInput = {
+    create?: XOR<BrutePetCreateWithoutBruteInput, BrutePetUncheckedCreateWithoutBruteInput> | BrutePetCreateWithoutBruteInput[] | BrutePetUncheckedCreateWithoutBruteInput[]
+    connectOrCreate?: BrutePetCreateOrConnectWithoutBruteInput | BrutePetCreateOrConnectWithoutBruteInput[]
+    upsert?: BrutePetUpsertWithWhereUniqueWithoutBruteInput | BrutePetUpsertWithWhereUniqueWithoutBruteInput[]
+    createMany?: BrutePetCreateManyBruteInputEnvelope
+    set?: BrutePetWhereUniqueInput | BrutePetWhereUniqueInput[]
+    disconnect?: BrutePetWhereUniqueInput | BrutePetWhereUniqueInput[]
+    delete?: BrutePetWhereUniqueInput | BrutePetWhereUniqueInput[]
+    connect?: BrutePetWhereUniqueInput | BrutePetWhereUniqueInput[]
+    update?: BrutePetUpdateWithWhereUniqueWithoutBruteInput | BrutePetUpdateWithWhereUniqueWithoutBruteInput[]
+    updateMany?: BrutePetUpdateManyWithWhereWithoutBruteInput | BrutePetUpdateManyWithWhereWithoutBruteInput[]
+    deleteMany?: BrutePetScalarWhereInput | BrutePetScalarWhereInput[]
+  }
+
   export type BruteUncheckedUpdateManyWithoutMasterNestedInput = {
     create?: XOR<BruteCreateWithoutMasterInput, BruteUncheckedCreateWithoutMasterInput> | BruteCreateWithoutMasterInput[] | BruteUncheckedCreateWithoutMasterInput[]
     connectOrCreate?: BruteCreateOrConnectWithoutMasterInput | BruteCreateOrConnectWithoutMasterInput[]
@@ -76681,6 +78214,24 @@ export namespace Prisma {
     update?: BruteLevelUpStatUpdateWithWhereUniqueWithoutBruteInput | BruteLevelUpStatUpdateWithWhereUniqueWithoutBruteInput[]
     updateMany?: BruteLevelUpStatUpdateManyWithWhereWithoutBruteInput | BruteLevelUpStatUpdateManyWithWhereWithoutBruteInput[]
     deleteMany?: BruteLevelUpStatScalarWhereInput | BruteLevelUpStatScalarWhereInput[]
+  }
+
+  export type BruteCreateNestedOneWithoutBrutePetsInput = {
+    create?: XOR<BruteCreateWithoutBrutePetsInput, BruteUncheckedCreateWithoutBrutePetsInput>
+    connectOrCreate?: BruteCreateOrConnectWithoutBrutePetsInput
+    connect?: BruteWhereUniqueInput
+  }
+
+  export type EnumPetNameFieldUpdateOperationsInput = {
+    set?: $Enums.PetName
+  }
+
+  export type BruteUpdateOneRequiredWithoutBrutePetsNestedInput = {
+    create?: XOR<BruteCreateWithoutBrutePetsInput, BruteUncheckedCreateWithoutBrutePetsInput>
+    connectOrCreate?: BruteCreateOrConnectWithoutBrutePetsInput
+    upsert?: BruteUpsertWithoutBrutePetsInput
+    connect?: BruteWhereUniqueInput
+    update?: XOR<XOR<BruteUpdateToOneWithWhereWithoutBrutePetsInput, BruteUpdateWithoutBrutePetsInput>, BruteUncheckedUpdateWithoutBrutePetsInput>
   }
 
   export type BruteCreateNestedOneWithoutStartingStatsInput = {
@@ -78914,6 +80465,23 @@ export namespace Prisma {
     _max?: NestedEnumGenderFilter<$PrismaModel>
   }
 
+  export type NestedEnumPetNameFilter<$PrismaModel = never> = {
+    equals?: $Enums.PetName | EnumPetNameFieldRefInput<$PrismaModel>
+    in?: $Enums.PetName[] | ListEnumPetNameFieldRefInput<$PrismaModel>
+    notIn?: $Enums.PetName[] | ListEnumPetNameFieldRefInput<$PrismaModel>
+    not?: NestedEnumPetNameFilter<$PrismaModel> | $Enums.PetName
+  }
+
+  export type NestedEnumPetNameWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.PetName | EnumPetNameFieldRefInput<$PrismaModel>
+    in?: $Enums.PetName[] | ListEnumPetNameFieldRefInput<$PrismaModel>
+    notIn?: $Enums.PetName[] | ListEnumPetNameFieldRefInput<$PrismaModel>
+    not?: NestedEnumPetNameWithAggregatesFilter<$PrismaModel> | $Enums.PetName
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumPetNameFilter<$PrismaModel>
+    _max?: NestedEnumPetNameFilter<$PrismaModel>
+  }
+
   export type NestedEnumLogTypeFilter<$PrismaModel = never> = {
     equals?: $Enums.LogType | EnumLogTypeFieldRefInput<$PrismaModel>
     in?: $Enums.LogType[] | ListEnumLogTypeFieldRefInput<$PrismaModel>
@@ -79400,6 +80968,7 @@ export namespace Prisma {
     body?: string
     colors?: string
     weapons?: BruteCreateweaponsInput | $Enums.WeaponName[]
+    weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
     ascensions?: number
@@ -79416,6 +80985,7 @@ export namespace Prisma {
     eventTournamentWatchedDate?: Date | string | null
     eventTournamentRoundWatched?: number | null
     lastFight?: Date | string | null
+    lastFightAt?: Date | string | null
     fightsLeft?: number
     victories?: number
     losses?: number
@@ -79424,6 +80994,7 @@ export namespace Prisma {
     favorite?: boolean
     tournamentWins?: number
     resets?: number
+    brutePets?: BrutePetCreateNestedManyWithoutBruteInput
     master?: BruteCreateNestedOneWithoutPupilsInput
     pupils?: BruteCreateNestedManyWithoutMasterInput
     clan?: ClanCreateNestedOneWithoutBrutesInput
@@ -79488,6 +81059,7 @@ export namespace Prisma {
     body?: string
     colors?: string
     weapons?: BruteCreateweaponsInput | $Enums.WeaponName[]
+    weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
     ascensions?: number
@@ -79506,6 +81078,7 @@ export namespace Prisma {
     eventTournamentWatchedDate?: Date | string | null
     eventTournamentRoundWatched?: number | null
     lastFight?: Date | string | null
+    lastFightAt?: Date | string | null
     fightsLeft?: number
     victories?: number
     losses?: number
@@ -79517,6 +81090,7 @@ export namespace Prisma {
     eventId?: string | null
     resets?: number
     clanRoleId?: string | null
+    brutePets?: BrutePetUncheckedCreateNestedManyWithoutBruteInput
     pupils?: BruteUncheckedCreateNestedManyWithoutMasterInput
     fights?: FightUncheckedCreateNestedManyWithoutBrute1Input
     fightsAsAdversary?: FightUncheckedCreateNestedManyWithoutBrute2Input
@@ -79790,6 +81364,7 @@ export namespace Prisma {
     body?: string
     colors?: string
     weapons?: BruteCreateweaponsInput | $Enums.WeaponName[]
+    weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
     ascensions?: number
@@ -79806,6 +81381,7 @@ export namespace Prisma {
     eventTournamentWatchedDate?: Date | string | null
     eventTournamentRoundWatched?: number | null
     lastFight?: Date | string | null
+    lastFightAt?: Date | string | null
     fightsLeft?: number
     victories?: number
     losses?: number
@@ -79815,6 +81391,7 @@ export namespace Prisma {
     tournamentWins?: number
     resets?: number
     user?: UserCreateNestedOneWithoutBrutesInput
+    brutePets?: BrutePetCreateNestedManyWithoutBruteInput
     master?: BruteCreateNestedOneWithoutPupilsInput
     pupils?: BruteCreateNestedManyWithoutMasterInput
     clan?: ClanCreateNestedOneWithoutBrutesInput
@@ -79879,6 +81456,7 @@ export namespace Prisma {
     body?: string
     colors?: string
     weapons?: BruteCreateweaponsInput | $Enums.WeaponName[]
+    weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
     ascensions?: number
@@ -79897,6 +81475,7 @@ export namespace Prisma {
     eventTournamentWatchedDate?: Date | string | null
     eventTournamentRoundWatched?: number | null
     lastFight?: Date | string | null
+    lastFightAt?: Date | string | null
     fightsLeft?: number
     victories?: number
     losses?: number
@@ -79908,6 +81487,7 @@ export namespace Prisma {
     eventId?: string | null
     resets?: number
     clanRoleId?: string | null
+    brutePets?: BrutePetUncheckedCreateNestedManyWithoutBruteInput
     pupils?: BruteUncheckedCreateNestedManyWithoutMasterInput
     fights?: FightUncheckedCreateNestedManyWithoutBrute1Input
     fightsAsAdversary?: FightUncheckedCreateNestedManyWithoutBrute2Input
@@ -80275,6 +81855,7 @@ export namespace Prisma {
     body?: StringFilter<"Brute"> | string
     colors?: StringFilter<"Brute"> | string
     weapons?: EnumWeaponNameNullableListFilter<"Brute">
+    weaponBelt?: EnumWeaponNameNullableListFilter<"Brute">
     skills?: EnumSkillNameNullableListFilter<"Brute">
     pets?: EnumPetNameNullableListFilter<"Brute">
     ascensions?: IntFilter<"Brute"> | number
@@ -80293,6 +81874,7 @@ export namespace Prisma {
     eventTournamentWatchedDate?: DateTimeNullableFilter<"Brute"> | Date | string | null
     eventTournamentRoundWatched?: IntNullableFilter<"Brute"> | number | null
     lastFight?: DateTimeNullableFilter<"Brute"> | Date | string | null
+    lastFightAt?: DateTimeNullableFilter<"Brute"> | Date | string | null
     fightsLeft?: IntFilter<"Brute"> | number
     victories?: IntFilter<"Brute"> | number
     losses?: IntFilter<"Brute"> | number
@@ -81209,6 +82791,7 @@ export namespace Prisma {
     body?: string
     colors?: string
     weapons?: BruteCreateweaponsInput | $Enums.WeaponName[]
+    weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
     ascensions?: number
@@ -81225,6 +82808,7 @@ export namespace Prisma {
     eventTournamentWatchedDate?: Date | string | null
     eventTournamentRoundWatched?: number | null
     lastFight?: Date | string | null
+    lastFightAt?: Date | string | null
     fightsLeft?: number
     victories?: number
     losses?: number
@@ -81234,6 +82818,7 @@ export namespace Prisma {
     tournamentWins?: number
     resets?: number
     user?: UserCreateNestedOneWithoutBrutesInput
+    brutePets?: BrutePetCreateNestedManyWithoutBruteInput
     master?: BruteCreateNestedOneWithoutPupilsInput
     pupils?: BruteCreateNestedManyWithoutMasterInput
     clan?: ClanCreateNestedOneWithoutBrutesInput
@@ -81298,6 +82883,7 @@ export namespace Prisma {
     body?: string
     colors?: string
     weapons?: BruteCreateweaponsInput | $Enums.WeaponName[]
+    weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
     ascensions?: number
@@ -81316,6 +82902,7 @@ export namespace Prisma {
     eventTournamentWatchedDate?: Date | string | null
     eventTournamentRoundWatched?: number | null
     lastFight?: Date | string | null
+    lastFightAt?: Date | string | null
     fightsLeft?: number
     victories?: number
     losses?: number
@@ -81327,6 +82914,7 @@ export namespace Prisma {
     eventId?: string | null
     resets?: number
     clanRoleId?: string | null
+    brutePets?: BrutePetUncheckedCreateNestedManyWithoutBruteInput
     pupils?: BruteUncheckedCreateNestedManyWithoutMasterInput
     fights?: FightUncheckedCreateNestedManyWithoutBrute1Input
     fightsAsAdversary?: FightUncheckedCreateNestedManyWithoutBrute2Input
@@ -81500,6 +83088,7 @@ export namespace Prisma {
     body?: StringFieldUpdateOperationsInput | string
     colors?: StringFieldUpdateOperationsInput | string
     weapons?: BruteUpdateweaponsInput | $Enums.WeaponName[]
+    weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
     ascensions?: IntFieldUpdateOperationsInput | number
@@ -81516,6 +83105,7 @@ export namespace Prisma {
     eventTournamentWatchedDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     eventTournamentRoundWatched?: NullableIntFieldUpdateOperationsInput | number | null
     lastFight?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastFightAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     fightsLeft?: IntFieldUpdateOperationsInput | number
     victories?: IntFieldUpdateOperationsInput | number
     losses?: IntFieldUpdateOperationsInput | number
@@ -81525,6 +83115,7 @@ export namespace Prisma {
     tournamentWins?: IntFieldUpdateOperationsInput | number
     resets?: IntFieldUpdateOperationsInput | number
     user?: UserUpdateOneWithoutBrutesNestedInput
+    brutePets?: BrutePetUpdateManyWithoutBruteNestedInput
     master?: BruteUpdateOneWithoutPupilsNestedInput
     pupils?: BruteUpdateManyWithoutMasterNestedInput
     clan?: ClanUpdateOneWithoutBrutesNestedInput
@@ -81589,6 +83180,7 @@ export namespace Prisma {
     body?: StringFieldUpdateOperationsInput | string
     colors?: StringFieldUpdateOperationsInput | string
     weapons?: BruteUpdateweaponsInput | $Enums.WeaponName[]
+    weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
     ascensions?: IntFieldUpdateOperationsInput | number
@@ -81607,6 +83199,7 @@ export namespace Prisma {
     eventTournamentWatchedDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     eventTournamentRoundWatched?: NullableIntFieldUpdateOperationsInput | number | null
     lastFight?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastFightAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     fightsLeft?: IntFieldUpdateOperationsInput | number
     victories?: IntFieldUpdateOperationsInput | number
     losses?: IntFieldUpdateOperationsInput | number
@@ -81618,6 +83211,7 @@ export namespace Prisma {
     eventId?: NullableStringFieldUpdateOperationsInput | string | null
     resets?: IntFieldUpdateOperationsInput | number
     clanRoleId?: NullableStringFieldUpdateOperationsInput | string | null
+    brutePets?: BrutePetUncheckedUpdateManyWithoutBruteNestedInput
     pupils?: BruteUncheckedUpdateManyWithoutMasterNestedInput
     fights?: FightUncheckedUpdateManyWithoutBrute1NestedInput
     fightsAsAdversary?: FightUncheckedUpdateManyWithoutBrute2NestedInput
@@ -81740,6 +83334,30 @@ export namespace Prisma {
     create: XOR<UserCreateWithoutBrutesInput, UserUncheckedCreateWithoutBrutesInput>
   }
 
+  export type BrutePetCreateWithoutBruteInput = {
+    id?: string
+    pet: $Enums.PetName
+    level?: number
+    xp?: number
+  }
+
+  export type BrutePetUncheckedCreateWithoutBruteInput = {
+    id?: string
+    pet: $Enums.PetName
+    level?: number
+    xp?: number
+  }
+
+  export type BrutePetCreateOrConnectWithoutBruteInput = {
+    where: BrutePetWhereUniqueInput
+    create: XOR<BrutePetCreateWithoutBruteInput, BrutePetUncheckedCreateWithoutBruteInput>
+  }
+
+  export type BrutePetCreateManyBruteInputEnvelope = {
+    data: BrutePetCreateManyBruteInput | BrutePetCreateManyBruteInput[]
+    skipDuplicates?: boolean
+  }
+
   export type BruteCreateWithoutPupilsInput = {
     id?: string
     name: string
@@ -81769,6 +83387,7 @@ export namespace Prisma {
     body?: string
     colors?: string
     weapons?: BruteCreateweaponsInput | $Enums.WeaponName[]
+    weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
     ascensions?: number
@@ -81785,6 +83404,7 @@ export namespace Prisma {
     eventTournamentWatchedDate?: Date | string | null
     eventTournamentRoundWatched?: number | null
     lastFight?: Date | string | null
+    lastFightAt?: Date | string | null
     fightsLeft?: number
     victories?: number
     losses?: number
@@ -81794,6 +83414,7 @@ export namespace Prisma {
     tournamentWins?: number
     resets?: number
     user?: UserCreateNestedOneWithoutBrutesInput
+    brutePets?: BrutePetCreateNestedManyWithoutBruteInput
     master?: BruteCreateNestedOneWithoutPupilsInput
     clan?: ClanCreateNestedOneWithoutBrutesInput
     fights?: FightCreateNestedManyWithoutBrute1Input
@@ -81858,6 +83479,7 @@ export namespace Prisma {
     body?: string
     colors?: string
     weapons?: BruteCreateweaponsInput | $Enums.WeaponName[]
+    weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
     ascensions?: number
@@ -81876,6 +83498,7 @@ export namespace Prisma {
     eventTournamentWatchedDate?: Date | string | null
     eventTournamentRoundWatched?: number | null
     lastFight?: Date | string | null
+    lastFightAt?: Date | string | null
     fightsLeft?: number
     victories?: number
     losses?: number
@@ -81887,6 +83510,7 @@ export namespace Prisma {
     eventId?: string | null
     resets?: number
     clanRoleId?: string | null
+    brutePets?: BrutePetUncheckedCreateNestedManyWithoutBruteInput
     fights?: FightUncheckedCreateNestedManyWithoutBrute1Input
     fightsAsAdversary?: FightUncheckedCreateNestedManyWithoutBrute2Input
     logs?: LogUncheckedCreateNestedManyWithoutCurrentBruteInput
@@ -81950,6 +83574,7 @@ export namespace Prisma {
     body?: string
     colors?: string
     weapons?: BruteCreateweaponsInput | $Enums.WeaponName[]
+    weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
     ascensions?: number
@@ -81966,6 +83591,7 @@ export namespace Prisma {
     eventTournamentWatchedDate?: Date | string | null
     eventTournamentRoundWatched?: number | null
     lastFight?: Date | string | null
+    lastFightAt?: Date | string | null
     fightsLeft?: number
     victories?: number
     losses?: number
@@ -81975,6 +83601,7 @@ export namespace Prisma {
     tournamentWins?: number
     resets?: number
     user?: UserCreateNestedOneWithoutBrutesInput
+    brutePets?: BrutePetCreateNestedManyWithoutBruteInput
     pupils?: BruteCreateNestedManyWithoutMasterInput
     clan?: ClanCreateNestedOneWithoutBrutesInput
     fights?: FightCreateNestedManyWithoutBrute1Input
@@ -82039,6 +83666,7 @@ export namespace Prisma {
     body?: string
     colors?: string
     weapons?: BruteCreateweaponsInput | $Enums.WeaponName[]
+    weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
     ascensions?: number
@@ -82056,6 +83684,7 @@ export namespace Prisma {
     eventTournamentWatchedDate?: Date | string | null
     eventTournamentRoundWatched?: number | null
     lastFight?: Date | string | null
+    lastFightAt?: Date | string | null
     fightsLeft?: number
     victories?: number
     losses?: number
@@ -82067,6 +83696,7 @@ export namespace Prisma {
     eventId?: string | null
     resets?: number
     clanRoleId?: string | null
+    brutePets?: BrutePetUncheckedCreateNestedManyWithoutBruteInput
     pupils?: BruteUncheckedCreateNestedManyWithoutMasterInput
     fights?: FightUncheckedCreateNestedManyWithoutBrute1Input
     fightsAsAdversary?: FightUncheckedCreateNestedManyWithoutBrute2Input
@@ -82384,6 +84014,7 @@ export namespace Prisma {
     body?: string
     colors?: string
     weapons?: BruteCreateweaponsInput | $Enums.WeaponName[]
+    weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
     ascensions?: number
@@ -82400,6 +84031,7 @@ export namespace Prisma {
     eventTournamentWatchedDate?: Date | string | null
     eventTournamentRoundWatched?: number | null
     lastFight?: Date | string | null
+    lastFightAt?: Date | string | null
     fightsLeft?: number
     victories?: number
     losses?: number
@@ -82409,6 +84041,7 @@ export namespace Prisma {
     tournamentWins?: number
     resets?: number
     user?: UserCreateNestedOneWithoutBrutesInput
+    brutePets?: BrutePetCreateNestedManyWithoutBruteInput
     master?: BruteCreateNestedOneWithoutPupilsInput
     pupils?: BruteCreateNestedManyWithoutMasterInput
     clan?: ClanCreateNestedOneWithoutBrutesInput
@@ -82473,6 +84106,7 @@ export namespace Prisma {
     body?: string
     colors?: string
     weapons?: BruteCreateweaponsInput | $Enums.WeaponName[]
+    weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
     ascensions?: number
@@ -82491,6 +84125,7 @@ export namespace Prisma {
     eventTournamentWatchedDate?: Date | string | null
     eventTournamentRoundWatched?: number | null
     lastFight?: Date | string | null
+    lastFightAt?: Date | string | null
     fightsLeft?: number
     victories?: number
     losses?: number
@@ -82502,6 +84137,7 @@ export namespace Prisma {
     eventId?: string | null
     resets?: number
     clanRoleId?: string | null
+    brutePets?: BrutePetUncheckedCreateNestedManyWithoutBruteInput
     pupils?: BruteUncheckedCreateNestedManyWithoutMasterInput
     fights?: FightUncheckedCreateNestedManyWithoutBrute1Input
     fightsAsAdversary?: FightUncheckedCreateNestedManyWithoutBrute2Input
@@ -82565,6 +84201,7 @@ export namespace Prisma {
     body?: string
     colors?: string
     weapons?: BruteCreateweaponsInput | $Enums.WeaponName[]
+    weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
     ascensions?: number
@@ -82581,6 +84218,7 @@ export namespace Prisma {
     eventTournamentWatchedDate?: Date | string | null
     eventTournamentRoundWatched?: number | null
     lastFight?: Date | string | null
+    lastFightAt?: Date | string | null
     fightsLeft?: number
     victories?: number
     losses?: number
@@ -82590,6 +84228,7 @@ export namespace Prisma {
     tournamentWins?: number
     resets?: number
     user?: UserCreateNestedOneWithoutBrutesInput
+    brutePets?: BrutePetCreateNestedManyWithoutBruteInput
     master?: BruteCreateNestedOneWithoutPupilsInput
     pupils?: BruteCreateNestedManyWithoutMasterInput
     clan?: ClanCreateNestedOneWithoutBrutesInput
@@ -82654,6 +84293,7 @@ export namespace Prisma {
     body?: string
     colors?: string
     weapons?: BruteCreateweaponsInput | $Enums.WeaponName[]
+    weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
     ascensions?: number
@@ -82672,6 +84312,7 @@ export namespace Prisma {
     eventTournamentWatchedDate?: Date | string | null
     eventTournamentRoundWatched?: number | null
     lastFight?: Date | string | null
+    lastFightAt?: Date | string | null
     fightsLeft?: number
     victories?: number
     losses?: number
@@ -82683,6 +84324,7 @@ export namespace Prisma {
     eventId?: string | null
     resets?: number
     clanRoleId?: string | null
+    brutePets?: BrutePetUncheckedCreateNestedManyWithoutBruteInput
     pupils?: BruteUncheckedCreateNestedManyWithoutMasterInput
     fights?: FightUncheckedCreateNestedManyWithoutBrute1Input
     fightsAsAdversary?: FightUncheckedCreateNestedManyWithoutBrute2Input
@@ -83531,6 +85173,33 @@ export namespace Prisma {
     levelUpStats?: UserLevelUpStatUncheckedUpdateManyWithoutUserNestedInput
   }
 
+  export type BrutePetUpsertWithWhereUniqueWithoutBruteInput = {
+    where: BrutePetWhereUniqueInput
+    update: XOR<BrutePetUpdateWithoutBruteInput, BrutePetUncheckedUpdateWithoutBruteInput>
+    create: XOR<BrutePetCreateWithoutBruteInput, BrutePetUncheckedCreateWithoutBruteInput>
+  }
+
+  export type BrutePetUpdateWithWhereUniqueWithoutBruteInput = {
+    where: BrutePetWhereUniqueInput
+    data: XOR<BrutePetUpdateWithoutBruteInput, BrutePetUncheckedUpdateWithoutBruteInput>
+  }
+
+  export type BrutePetUpdateManyWithWhereWithoutBruteInput = {
+    where: BrutePetScalarWhereInput
+    data: XOR<BrutePetUpdateManyMutationInput, BrutePetUncheckedUpdateManyWithoutBruteInput>
+  }
+
+  export type BrutePetScalarWhereInput = {
+    AND?: BrutePetScalarWhereInput | BrutePetScalarWhereInput[]
+    OR?: BrutePetScalarWhereInput[]
+    NOT?: BrutePetScalarWhereInput | BrutePetScalarWhereInput[]
+    id?: UuidFilter<"BrutePet"> | string
+    bruteId?: UuidFilter<"BrutePet"> | string
+    pet?: EnumPetNameFilter<"BrutePet"> | $Enums.PetName
+    level?: IntFilter<"BrutePet"> | number
+    xp?: IntFilter<"BrutePet"> | number
+  }
+
   export type BruteUpsertWithoutPupilsInput = {
     update: XOR<BruteUpdateWithoutPupilsInput, BruteUncheckedUpdateWithoutPupilsInput>
     create: XOR<BruteCreateWithoutPupilsInput, BruteUncheckedCreateWithoutPupilsInput>
@@ -83571,6 +85240,7 @@ export namespace Prisma {
     body?: StringFieldUpdateOperationsInput | string
     colors?: StringFieldUpdateOperationsInput | string
     weapons?: BruteUpdateweaponsInput | $Enums.WeaponName[]
+    weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
     ascensions?: IntFieldUpdateOperationsInput | number
@@ -83587,6 +85257,7 @@ export namespace Prisma {
     eventTournamentWatchedDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     eventTournamentRoundWatched?: NullableIntFieldUpdateOperationsInput | number | null
     lastFight?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastFightAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     fightsLeft?: IntFieldUpdateOperationsInput | number
     victories?: IntFieldUpdateOperationsInput | number
     losses?: IntFieldUpdateOperationsInput | number
@@ -83596,6 +85267,7 @@ export namespace Prisma {
     tournamentWins?: IntFieldUpdateOperationsInput | number
     resets?: IntFieldUpdateOperationsInput | number
     user?: UserUpdateOneWithoutBrutesNestedInput
+    brutePets?: BrutePetUpdateManyWithoutBruteNestedInput
     master?: BruteUpdateOneWithoutPupilsNestedInput
     clan?: ClanUpdateOneWithoutBrutesNestedInput
     fights?: FightUpdateManyWithoutBrute1NestedInput
@@ -83660,6 +85332,7 @@ export namespace Prisma {
     body?: StringFieldUpdateOperationsInput | string
     colors?: StringFieldUpdateOperationsInput | string
     weapons?: BruteUpdateweaponsInput | $Enums.WeaponName[]
+    weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
     ascensions?: IntFieldUpdateOperationsInput | number
@@ -83678,6 +85351,7 @@ export namespace Prisma {
     eventTournamentWatchedDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     eventTournamentRoundWatched?: NullableIntFieldUpdateOperationsInput | number | null
     lastFight?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastFightAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     fightsLeft?: IntFieldUpdateOperationsInput | number
     victories?: IntFieldUpdateOperationsInput | number
     losses?: IntFieldUpdateOperationsInput | number
@@ -83689,6 +85363,7 @@ export namespace Prisma {
     eventId?: NullableStringFieldUpdateOperationsInput | string | null
     resets?: IntFieldUpdateOperationsInput | number
     clanRoleId?: NullableStringFieldUpdateOperationsInput | string | null
+    brutePets?: BrutePetUncheckedUpdateManyWithoutBruteNestedInput
     fights?: FightUncheckedUpdateManyWithoutBrute1NestedInput
     fightsAsAdversary?: FightUncheckedUpdateManyWithoutBrute2NestedInput
     logs?: LogUncheckedUpdateManyWithoutCurrentBruteNestedInput
@@ -84577,6 +86252,386 @@ export namespace Prisma {
     updatedAt?: DateTimeFilter<"BruteLevelUpStat"> | Date | string
   }
 
+  export type BruteCreateWithoutBrutePetsInput = {
+    id?: string
+    name: string
+    nameLower?: string
+    deletedAt?: Date | string | null
+    createdAt?: Date | string
+    willBeDeletedAt?: Date | string | null
+    deletionReason?: string | null
+    destinyPath?: BruteCreatedestinyPathInput | $Enums.DestinyChoiceSide[]
+    previousDestinyPath?: BruteCreatepreviousDestinyPathInput | $Enums.DestinyChoiceSide[]
+    level?: number
+    xp?: number
+    hpStat?: number
+    hpModifier?: number
+    hpValue?: number
+    strengthStat?: number
+    strengthModifier?: number
+    strengthValue?: number
+    agilityStat?: number
+    agilityModifier?: number
+    agilityValue?: number
+    speedStat?: number
+    speedModifier?: number
+    speedValue?: number
+    ranking?: number
+    gender: $Enums.Gender
+    body?: string
+    colors?: string
+    weapons?: BruteCreateweaponsInput | $Enums.WeaponName[]
+    weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
+    skills?: BruteCreateskillsInput | $Enums.SkillName[]
+    pets?: BruteCreatepetsInput | $Enums.PetName[]
+    ascensions?: number
+    ascendedWeapons?: BruteCreateascendedWeaponsInput | $Enums.WeaponName[]
+    ascendedSkills?: BruteCreateascendedSkillsInput | $Enums.SkillName[]
+    ascendedPets?: BruteCreateascendedPetsInput | $Enums.PetName[]
+    pupilsCount?: number
+    registeredForTournament?: boolean
+    nextTournamentDate?: Date | string | null
+    currentTournamentDate?: Date | string | null
+    currentTournamentStepWatched?: number | null
+    globalTournamentWatchedDate?: Date | string | null
+    globalTournamentRoundWatched?: number | null
+    eventTournamentWatchedDate?: Date | string | null
+    eventTournamentRoundWatched?: number | null
+    lastFight?: Date | string | null
+    lastFightAt?: Date | string | null
+    fightsLeft?: number
+    victories?: number
+    losses?: number
+    opponentsGeneratedAt?: Date | string | null
+    canRankUpSince?: Date | string | null
+    favorite?: boolean
+    tournamentWins?: number
+    resets?: number
+    user?: UserCreateNestedOneWithoutBrutesInput
+    master?: BruteCreateNestedOneWithoutPupilsInput
+    pupils?: BruteCreateNestedManyWithoutMasterInput
+    clan?: ClanCreateNestedOneWithoutBrutesInput
+    fights?: FightCreateNestedManyWithoutBrute1Input
+    fightsAsAdversary?: FightCreateNestedManyWithoutBrute2Input
+    logs?: LogCreateNestedManyWithoutCurrentBruteInput
+    destinyChoices?: DestinyChoiceCreateNestedManyWithoutBruteInput
+    tournaments?: TournamentCreateNestedManyWithoutParticipantsInput
+    opponents?: BruteCreateNestedManyWithoutOpponentOfInput
+    opponentOf?: BruteCreateNestedManyWithoutOpponentsInput
+    achievements?: AchievementCreateNestedManyWithoutBruteInput
+    titles?: TitleProgressCreateNestedManyWithoutBruteInput
+    reports?: BruteReportCreateNestedManyWithoutBruteInput
+    masterOfClan?: ClanCreateNestedOneWithoutMasterInput
+    clanPosts?: ClanPostCreateNestedManyWithoutAuthorInput
+    wantToJoinClan?: ClanCreateNestedOneWithoutJoinRequestsInput
+    threads?: ClanThreadCreateNestedManyWithoutCreatorInput
+    inventory?: InventoryItemCreateNestedManyWithoutBruteInput
+    tournamentAchievements?: TournamentAchievementCreateNestedManyWithoutBruteInput
+    tournamentXps?: TournamentXpCreateNestedManyWithoutBruteInput
+    startingStats?: BruteStartingStatsCreateNestedOneWithoutBruteInput
+    damageOnBosses?: BossDamageCreateNestedManyWithoutBruteInput
+    followers?: UserCreateNestedManyWithoutFollowingInput
+    inClanWarAttackerFighters?: ClanWarFightersCreateNestedManyWithoutAttackersInput
+    inClanWarDefenderFighters?: ClanWarFightersCreateNestedManyWithoutDefendersInput
+    event?: EventCreateNestedOneWithoutBrutesInput
+    wonEvents?: EventCreateNestedManyWithoutWinnerInput
+    userlogs?: UserLogCreateNestedManyWithoutBruteInput
+    clanRole?: ClanRoleCreateNestedOneWithoutBrutesInput
+    unlockedColors?: UnlockedColorsCreateNestedManyWithoutBruteInput
+    bruteRanking?: BruteRankingCreateNestedOneWithoutBruteInput
+    stats?: BruteStatsCreateNestedManyWithoutBruteInput
+    levelUpStats?: BruteLevelUpStatCreateNestedManyWithoutBruteInput
+  }
+
+  export type BruteUncheckedCreateWithoutBrutePetsInput = {
+    id?: string
+    name: string
+    nameLower?: string
+    deletedAt?: Date | string | null
+    createdAt?: Date | string
+    willBeDeletedAt?: Date | string | null
+    deletionReason?: string | null
+    destinyPath?: BruteCreatedestinyPathInput | $Enums.DestinyChoiceSide[]
+    previousDestinyPath?: BruteCreatepreviousDestinyPathInput | $Enums.DestinyChoiceSide[]
+    level?: number
+    xp?: number
+    hpStat?: number
+    hpModifier?: number
+    hpValue?: number
+    strengthStat?: number
+    strengthModifier?: number
+    strengthValue?: number
+    agilityStat?: number
+    agilityModifier?: number
+    agilityValue?: number
+    speedStat?: number
+    speedModifier?: number
+    speedValue?: number
+    ranking?: number
+    gender: $Enums.Gender
+    userId?: string | null
+    body?: string
+    colors?: string
+    weapons?: BruteCreateweaponsInput | $Enums.WeaponName[]
+    weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
+    skills?: BruteCreateskillsInput | $Enums.SkillName[]
+    pets?: BruteCreatepetsInput | $Enums.PetName[]
+    ascensions?: number
+    ascendedWeapons?: BruteCreateascendedWeaponsInput | $Enums.WeaponName[]
+    ascendedSkills?: BruteCreateascendedSkillsInput | $Enums.SkillName[]
+    ascendedPets?: BruteCreateascendedPetsInput | $Enums.PetName[]
+    masterId?: string | null
+    pupilsCount?: number
+    clanId?: string | null
+    registeredForTournament?: boolean
+    nextTournamentDate?: Date | string | null
+    currentTournamentDate?: Date | string | null
+    currentTournamentStepWatched?: number | null
+    globalTournamentWatchedDate?: Date | string | null
+    globalTournamentRoundWatched?: number | null
+    eventTournamentWatchedDate?: Date | string | null
+    eventTournamentRoundWatched?: number | null
+    lastFight?: Date | string | null
+    lastFightAt?: Date | string | null
+    fightsLeft?: number
+    victories?: number
+    losses?: number
+    opponentsGeneratedAt?: Date | string | null
+    canRankUpSince?: Date | string | null
+    favorite?: boolean
+    wantToJoinClanId?: string | null
+    tournamentWins?: number
+    eventId?: string | null
+    resets?: number
+    clanRoleId?: string | null
+    pupils?: BruteUncheckedCreateNestedManyWithoutMasterInput
+    fights?: FightUncheckedCreateNestedManyWithoutBrute1Input
+    fightsAsAdversary?: FightUncheckedCreateNestedManyWithoutBrute2Input
+    logs?: LogUncheckedCreateNestedManyWithoutCurrentBruteInput
+    destinyChoices?: DestinyChoiceUncheckedCreateNestedManyWithoutBruteInput
+    tournaments?: TournamentUncheckedCreateNestedManyWithoutParticipantsInput
+    opponents?: BruteUncheckedCreateNestedManyWithoutOpponentOfInput
+    opponentOf?: BruteUncheckedCreateNestedManyWithoutOpponentsInput
+    achievements?: AchievementUncheckedCreateNestedManyWithoutBruteInput
+    titles?: TitleProgressUncheckedCreateNestedManyWithoutBruteInput
+    reports?: BruteReportUncheckedCreateNestedManyWithoutBruteInput
+    masterOfClan?: ClanUncheckedCreateNestedOneWithoutMasterInput
+    clanPosts?: ClanPostUncheckedCreateNestedManyWithoutAuthorInput
+    threads?: ClanThreadUncheckedCreateNestedManyWithoutCreatorInput
+    inventory?: InventoryItemUncheckedCreateNestedManyWithoutBruteInput
+    tournamentAchievements?: TournamentAchievementUncheckedCreateNestedManyWithoutBruteInput
+    tournamentXps?: TournamentXpUncheckedCreateNestedManyWithoutBruteInput
+    startingStats?: BruteStartingStatsUncheckedCreateNestedOneWithoutBruteInput
+    damageOnBosses?: BossDamageUncheckedCreateNestedManyWithoutBruteInput
+    followers?: UserUncheckedCreateNestedManyWithoutFollowingInput
+    inClanWarAttackerFighters?: ClanWarFightersUncheckedCreateNestedManyWithoutAttackersInput
+    inClanWarDefenderFighters?: ClanWarFightersUncheckedCreateNestedManyWithoutDefendersInput
+    wonEvents?: EventUncheckedCreateNestedManyWithoutWinnerInput
+    userlogs?: UserLogUncheckedCreateNestedManyWithoutBruteInput
+    unlockedColors?: UnlockedColorsUncheckedCreateNestedManyWithoutBruteInput
+    bruteRanking?: BruteRankingUncheckedCreateNestedOneWithoutBruteInput
+    stats?: BruteStatsUncheckedCreateNestedManyWithoutBruteInput
+    levelUpStats?: BruteLevelUpStatUncheckedCreateNestedManyWithoutBruteInput
+  }
+
+  export type BruteCreateOrConnectWithoutBrutePetsInput = {
+    where: BruteWhereUniqueInput
+    create: XOR<BruteCreateWithoutBrutePetsInput, BruteUncheckedCreateWithoutBrutePetsInput>
+  }
+
+  export type BruteUpsertWithoutBrutePetsInput = {
+    update: XOR<BruteUpdateWithoutBrutePetsInput, BruteUncheckedUpdateWithoutBrutePetsInput>
+    create: XOR<BruteCreateWithoutBrutePetsInput, BruteUncheckedCreateWithoutBrutePetsInput>
+    where?: BruteWhereInput
+  }
+
+  export type BruteUpdateToOneWithWhereWithoutBrutePetsInput = {
+    where?: BruteWhereInput
+    data: XOR<BruteUpdateWithoutBrutePetsInput, BruteUncheckedUpdateWithoutBrutePetsInput>
+  }
+
+  export type BruteUpdateWithoutBrutePetsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    nameLower?: StringFieldUpdateOperationsInput | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    willBeDeletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    deletionReason?: NullableStringFieldUpdateOperationsInput | string | null
+    destinyPath?: BruteUpdatedestinyPathInput | $Enums.DestinyChoiceSide[]
+    previousDestinyPath?: BruteUpdatepreviousDestinyPathInput | $Enums.DestinyChoiceSide[]
+    level?: IntFieldUpdateOperationsInput | number
+    xp?: IntFieldUpdateOperationsInput | number
+    hpStat?: IntFieldUpdateOperationsInput | number
+    hpModifier?: FloatFieldUpdateOperationsInput | number
+    hpValue?: IntFieldUpdateOperationsInput | number
+    strengthStat?: IntFieldUpdateOperationsInput | number
+    strengthModifier?: FloatFieldUpdateOperationsInput | number
+    strengthValue?: IntFieldUpdateOperationsInput | number
+    agilityStat?: IntFieldUpdateOperationsInput | number
+    agilityModifier?: FloatFieldUpdateOperationsInput | number
+    agilityValue?: IntFieldUpdateOperationsInput | number
+    speedStat?: IntFieldUpdateOperationsInput | number
+    speedModifier?: FloatFieldUpdateOperationsInput | number
+    speedValue?: IntFieldUpdateOperationsInput | number
+    ranking?: IntFieldUpdateOperationsInput | number
+    gender?: EnumGenderFieldUpdateOperationsInput | $Enums.Gender
+    body?: StringFieldUpdateOperationsInput | string
+    colors?: StringFieldUpdateOperationsInput | string
+    weapons?: BruteUpdateweaponsInput | $Enums.WeaponName[]
+    weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
+    skills?: BruteUpdateskillsInput | $Enums.SkillName[]
+    pets?: BruteUpdatepetsInput | $Enums.PetName[]
+    ascensions?: IntFieldUpdateOperationsInput | number
+    ascendedWeapons?: BruteUpdateascendedWeaponsInput | $Enums.WeaponName[]
+    ascendedSkills?: BruteUpdateascendedSkillsInput | $Enums.SkillName[]
+    ascendedPets?: BruteUpdateascendedPetsInput | $Enums.PetName[]
+    pupilsCount?: IntFieldUpdateOperationsInput | number
+    registeredForTournament?: BoolFieldUpdateOperationsInput | boolean
+    nextTournamentDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    currentTournamentDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    currentTournamentStepWatched?: NullableIntFieldUpdateOperationsInput | number | null
+    globalTournamentWatchedDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    globalTournamentRoundWatched?: NullableIntFieldUpdateOperationsInput | number | null
+    eventTournamentWatchedDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    eventTournamentRoundWatched?: NullableIntFieldUpdateOperationsInput | number | null
+    lastFight?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastFightAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    fightsLeft?: IntFieldUpdateOperationsInput | number
+    victories?: IntFieldUpdateOperationsInput | number
+    losses?: IntFieldUpdateOperationsInput | number
+    opponentsGeneratedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    canRankUpSince?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    favorite?: BoolFieldUpdateOperationsInput | boolean
+    tournamentWins?: IntFieldUpdateOperationsInput | number
+    resets?: IntFieldUpdateOperationsInput | number
+    user?: UserUpdateOneWithoutBrutesNestedInput
+    master?: BruteUpdateOneWithoutPupilsNestedInput
+    pupils?: BruteUpdateManyWithoutMasterNestedInput
+    clan?: ClanUpdateOneWithoutBrutesNestedInput
+    fights?: FightUpdateManyWithoutBrute1NestedInput
+    fightsAsAdversary?: FightUpdateManyWithoutBrute2NestedInput
+    logs?: LogUpdateManyWithoutCurrentBruteNestedInput
+    destinyChoices?: DestinyChoiceUpdateManyWithoutBruteNestedInput
+    tournaments?: TournamentUpdateManyWithoutParticipantsNestedInput
+    opponents?: BruteUpdateManyWithoutOpponentOfNestedInput
+    opponentOf?: BruteUpdateManyWithoutOpponentsNestedInput
+    achievements?: AchievementUpdateManyWithoutBruteNestedInput
+    titles?: TitleProgressUpdateManyWithoutBruteNestedInput
+    reports?: BruteReportUpdateManyWithoutBruteNestedInput
+    masterOfClan?: ClanUpdateOneWithoutMasterNestedInput
+    clanPosts?: ClanPostUpdateManyWithoutAuthorNestedInput
+    wantToJoinClan?: ClanUpdateOneWithoutJoinRequestsNestedInput
+    threads?: ClanThreadUpdateManyWithoutCreatorNestedInput
+    inventory?: InventoryItemUpdateManyWithoutBruteNestedInput
+    tournamentAchievements?: TournamentAchievementUpdateManyWithoutBruteNestedInput
+    tournamentXps?: TournamentXpUpdateManyWithoutBruteNestedInput
+    startingStats?: BruteStartingStatsUpdateOneWithoutBruteNestedInput
+    damageOnBosses?: BossDamageUpdateManyWithoutBruteNestedInput
+    followers?: UserUpdateManyWithoutFollowingNestedInput
+    inClanWarAttackerFighters?: ClanWarFightersUpdateManyWithoutAttackersNestedInput
+    inClanWarDefenderFighters?: ClanWarFightersUpdateManyWithoutDefendersNestedInput
+    event?: EventUpdateOneWithoutBrutesNestedInput
+    wonEvents?: EventUpdateManyWithoutWinnerNestedInput
+    userlogs?: UserLogUpdateManyWithoutBruteNestedInput
+    clanRole?: ClanRoleUpdateOneWithoutBrutesNestedInput
+    unlockedColors?: UnlockedColorsUpdateManyWithoutBruteNestedInput
+    bruteRanking?: BruteRankingUpdateOneWithoutBruteNestedInput
+    stats?: BruteStatsUpdateManyWithoutBruteNestedInput
+    levelUpStats?: BruteLevelUpStatUpdateManyWithoutBruteNestedInput
+  }
+
+  export type BruteUncheckedUpdateWithoutBrutePetsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    nameLower?: StringFieldUpdateOperationsInput | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    willBeDeletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    deletionReason?: NullableStringFieldUpdateOperationsInput | string | null
+    destinyPath?: BruteUpdatedestinyPathInput | $Enums.DestinyChoiceSide[]
+    previousDestinyPath?: BruteUpdatepreviousDestinyPathInput | $Enums.DestinyChoiceSide[]
+    level?: IntFieldUpdateOperationsInput | number
+    xp?: IntFieldUpdateOperationsInput | number
+    hpStat?: IntFieldUpdateOperationsInput | number
+    hpModifier?: FloatFieldUpdateOperationsInput | number
+    hpValue?: IntFieldUpdateOperationsInput | number
+    strengthStat?: IntFieldUpdateOperationsInput | number
+    strengthModifier?: FloatFieldUpdateOperationsInput | number
+    strengthValue?: IntFieldUpdateOperationsInput | number
+    agilityStat?: IntFieldUpdateOperationsInput | number
+    agilityModifier?: FloatFieldUpdateOperationsInput | number
+    agilityValue?: IntFieldUpdateOperationsInput | number
+    speedStat?: IntFieldUpdateOperationsInput | number
+    speedModifier?: FloatFieldUpdateOperationsInput | number
+    speedValue?: IntFieldUpdateOperationsInput | number
+    ranking?: IntFieldUpdateOperationsInput | number
+    gender?: EnumGenderFieldUpdateOperationsInput | $Enums.Gender
+    userId?: NullableStringFieldUpdateOperationsInput | string | null
+    body?: StringFieldUpdateOperationsInput | string
+    colors?: StringFieldUpdateOperationsInput | string
+    weapons?: BruteUpdateweaponsInput | $Enums.WeaponName[]
+    weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
+    skills?: BruteUpdateskillsInput | $Enums.SkillName[]
+    pets?: BruteUpdatepetsInput | $Enums.PetName[]
+    ascensions?: IntFieldUpdateOperationsInput | number
+    ascendedWeapons?: BruteUpdateascendedWeaponsInput | $Enums.WeaponName[]
+    ascendedSkills?: BruteUpdateascendedSkillsInput | $Enums.SkillName[]
+    ascendedPets?: BruteUpdateascendedPetsInput | $Enums.PetName[]
+    masterId?: NullableStringFieldUpdateOperationsInput | string | null
+    pupilsCount?: IntFieldUpdateOperationsInput | number
+    clanId?: NullableStringFieldUpdateOperationsInput | string | null
+    registeredForTournament?: BoolFieldUpdateOperationsInput | boolean
+    nextTournamentDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    currentTournamentDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    currentTournamentStepWatched?: NullableIntFieldUpdateOperationsInput | number | null
+    globalTournamentWatchedDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    globalTournamentRoundWatched?: NullableIntFieldUpdateOperationsInput | number | null
+    eventTournamentWatchedDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    eventTournamentRoundWatched?: NullableIntFieldUpdateOperationsInput | number | null
+    lastFight?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastFightAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    fightsLeft?: IntFieldUpdateOperationsInput | number
+    victories?: IntFieldUpdateOperationsInput | number
+    losses?: IntFieldUpdateOperationsInput | number
+    opponentsGeneratedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    canRankUpSince?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    favorite?: BoolFieldUpdateOperationsInput | boolean
+    wantToJoinClanId?: NullableStringFieldUpdateOperationsInput | string | null
+    tournamentWins?: IntFieldUpdateOperationsInput | number
+    eventId?: NullableStringFieldUpdateOperationsInput | string | null
+    resets?: IntFieldUpdateOperationsInput | number
+    clanRoleId?: NullableStringFieldUpdateOperationsInput | string | null
+    pupils?: BruteUncheckedUpdateManyWithoutMasterNestedInput
+    fights?: FightUncheckedUpdateManyWithoutBrute1NestedInput
+    fightsAsAdversary?: FightUncheckedUpdateManyWithoutBrute2NestedInput
+    logs?: LogUncheckedUpdateManyWithoutCurrentBruteNestedInput
+    destinyChoices?: DestinyChoiceUncheckedUpdateManyWithoutBruteNestedInput
+    tournaments?: TournamentUncheckedUpdateManyWithoutParticipantsNestedInput
+    opponents?: BruteUncheckedUpdateManyWithoutOpponentOfNestedInput
+    opponentOf?: BruteUncheckedUpdateManyWithoutOpponentsNestedInput
+    achievements?: AchievementUncheckedUpdateManyWithoutBruteNestedInput
+    titles?: TitleProgressUncheckedUpdateManyWithoutBruteNestedInput
+    reports?: BruteReportUncheckedUpdateManyWithoutBruteNestedInput
+    masterOfClan?: ClanUncheckedUpdateOneWithoutMasterNestedInput
+    clanPosts?: ClanPostUncheckedUpdateManyWithoutAuthorNestedInput
+    threads?: ClanThreadUncheckedUpdateManyWithoutCreatorNestedInput
+    inventory?: InventoryItemUncheckedUpdateManyWithoutBruteNestedInput
+    tournamentAchievements?: TournamentAchievementUncheckedUpdateManyWithoutBruteNestedInput
+    tournamentXps?: TournamentXpUncheckedUpdateManyWithoutBruteNestedInput
+    startingStats?: BruteStartingStatsUncheckedUpdateOneWithoutBruteNestedInput
+    damageOnBosses?: BossDamageUncheckedUpdateManyWithoutBruteNestedInput
+    followers?: UserUncheckedUpdateManyWithoutFollowingNestedInput
+    inClanWarAttackerFighters?: ClanWarFightersUncheckedUpdateManyWithoutAttackersNestedInput
+    inClanWarDefenderFighters?: ClanWarFightersUncheckedUpdateManyWithoutDefendersNestedInput
+    wonEvents?: EventUncheckedUpdateManyWithoutWinnerNestedInput
+    userlogs?: UserLogUncheckedUpdateManyWithoutBruteNestedInput
+    unlockedColors?: UnlockedColorsUncheckedUpdateManyWithoutBruteNestedInput
+    bruteRanking?: BruteRankingUncheckedUpdateOneWithoutBruteNestedInput
+    stats?: BruteStatsUncheckedUpdateManyWithoutBruteNestedInput
+    levelUpStats?: BruteLevelUpStatUncheckedUpdateManyWithoutBruteNestedInput
+  }
+
   export type BruteCreateWithoutStartingStatsInput = {
     id?: string
     name: string
@@ -84606,6 +86661,7 @@ export namespace Prisma {
     body?: string
     colors?: string
     weapons?: BruteCreateweaponsInput | $Enums.WeaponName[]
+    weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
     ascensions?: number
@@ -84622,6 +86678,7 @@ export namespace Prisma {
     eventTournamentWatchedDate?: Date | string | null
     eventTournamentRoundWatched?: number | null
     lastFight?: Date | string | null
+    lastFightAt?: Date | string | null
     fightsLeft?: number
     victories?: number
     losses?: number
@@ -84631,6 +86688,7 @@ export namespace Prisma {
     tournamentWins?: number
     resets?: number
     user?: UserCreateNestedOneWithoutBrutesInput
+    brutePets?: BrutePetCreateNestedManyWithoutBruteInput
     master?: BruteCreateNestedOneWithoutPupilsInput
     pupils?: BruteCreateNestedManyWithoutMasterInput
     clan?: ClanCreateNestedOneWithoutBrutesInput
@@ -84695,6 +86753,7 @@ export namespace Prisma {
     body?: string
     colors?: string
     weapons?: BruteCreateweaponsInput | $Enums.WeaponName[]
+    weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
     ascensions?: number
@@ -84713,6 +86772,7 @@ export namespace Prisma {
     eventTournamentWatchedDate?: Date | string | null
     eventTournamentRoundWatched?: number | null
     lastFight?: Date | string | null
+    lastFightAt?: Date | string | null
     fightsLeft?: number
     victories?: number
     losses?: number
@@ -84724,6 +86784,7 @@ export namespace Prisma {
     eventId?: string | null
     resets?: number
     clanRoleId?: string | null
+    brutePets?: BrutePetUncheckedCreateNestedManyWithoutBruteInput
     pupils?: BruteUncheckedCreateNestedManyWithoutMasterInput
     fights?: FightUncheckedCreateNestedManyWithoutBrute1Input
     fightsAsAdversary?: FightUncheckedCreateNestedManyWithoutBrute2Input
@@ -84798,6 +86859,7 @@ export namespace Prisma {
     body?: StringFieldUpdateOperationsInput | string
     colors?: StringFieldUpdateOperationsInput | string
     weapons?: BruteUpdateweaponsInput | $Enums.WeaponName[]
+    weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
     ascensions?: IntFieldUpdateOperationsInput | number
@@ -84814,6 +86876,7 @@ export namespace Prisma {
     eventTournamentWatchedDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     eventTournamentRoundWatched?: NullableIntFieldUpdateOperationsInput | number | null
     lastFight?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastFightAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     fightsLeft?: IntFieldUpdateOperationsInput | number
     victories?: IntFieldUpdateOperationsInput | number
     losses?: IntFieldUpdateOperationsInput | number
@@ -84823,6 +86886,7 @@ export namespace Prisma {
     tournamentWins?: IntFieldUpdateOperationsInput | number
     resets?: IntFieldUpdateOperationsInput | number
     user?: UserUpdateOneWithoutBrutesNestedInput
+    brutePets?: BrutePetUpdateManyWithoutBruteNestedInput
     master?: BruteUpdateOneWithoutPupilsNestedInput
     pupils?: BruteUpdateManyWithoutMasterNestedInput
     clan?: ClanUpdateOneWithoutBrutesNestedInput
@@ -84887,6 +86951,7 @@ export namespace Prisma {
     body?: StringFieldUpdateOperationsInput | string
     colors?: StringFieldUpdateOperationsInput | string
     weapons?: BruteUpdateweaponsInput | $Enums.WeaponName[]
+    weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
     ascensions?: IntFieldUpdateOperationsInput | number
@@ -84905,6 +86970,7 @@ export namespace Prisma {
     eventTournamentWatchedDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     eventTournamentRoundWatched?: NullableIntFieldUpdateOperationsInput | number | null
     lastFight?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastFightAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     fightsLeft?: IntFieldUpdateOperationsInput | number
     victories?: IntFieldUpdateOperationsInput | number
     losses?: IntFieldUpdateOperationsInput | number
@@ -84916,6 +86982,7 @@ export namespace Prisma {
     eventId?: NullableStringFieldUpdateOperationsInput | string | null
     resets?: IntFieldUpdateOperationsInput | number
     clanRoleId?: NullableStringFieldUpdateOperationsInput | string | null
+    brutePets?: BrutePetUncheckedUpdateManyWithoutBruteNestedInput
     pupils?: BruteUncheckedUpdateManyWithoutMasterNestedInput
     fights?: FightUncheckedUpdateManyWithoutBrute1NestedInput
     fightsAsAdversary?: FightUncheckedUpdateManyWithoutBrute2NestedInput
@@ -84974,6 +87041,7 @@ export namespace Prisma {
     body?: string
     colors?: string
     weapons?: BruteCreateweaponsInput | $Enums.WeaponName[]
+    weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
     ascensions?: number
@@ -84990,6 +87058,7 @@ export namespace Prisma {
     eventTournamentWatchedDate?: Date | string | null
     eventTournamentRoundWatched?: number | null
     lastFight?: Date | string | null
+    lastFightAt?: Date | string | null
     fightsLeft?: number
     victories?: number
     losses?: number
@@ -84999,6 +87068,7 @@ export namespace Prisma {
     tournamentWins?: number
     resets?: number
     user?: UserCreateNestedOneWithoutBrutesInput
+    brutePets?: BrutePetCreateNestedManyWithoutBruteInput
     master?: BruteCreateNestedOneWithoutPupilsInput
     pupils?: BruteCreateNestedManyWithoutMasterInput
     clan?: ClanCreateNestedOneWithoutBrutesInput
@@ -85063,6 +87133,7 @@ export namespace Prisma {
     body?: string
     colors?: string
     weapons?: BruteCreateweaponsInput | $Enums.WeaponName[]
+    weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
     ascensions?: number
@@ -85081,6 +87152,7 @@ export namespace Prisma {
     eventTournamentWatchedDate?: Date | string | null
     eventTournamentRoundWatched?: number | null
     lastFight?: Date | string | null
+    lastFightAt?: Date | string | null
     fightsLeft?: number
     victories?: number
     losses?: number
@@ -85092,6 +87164,7 @@ export namespace Prisma {
     eventId?: string | null
     resets?: number
     clanRoleId?: string | null
+    brutePets?: BrutePetUncheckedCreateNestedManyWithoutBruteInput
     pupils?: BruteUncheckedCreateNestedManyWithoutMasterInput
     fights?: FightUncheckedCreateNestedManyWithoutBrute1Input
     fightsAsAdversary?: FightUncheckedCreateNestedManyWithoutBrute2Input
@@ -85166,6 +87239,7 @@ export namespace Prisma {
     body?: StringFieldUpdateOperationsInput | string
     colors?: StringFieldUpdateOperationsInput | string
     weapons?: BruteUpdateweaponsInput | $Enums.WeaponName[]
+    weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
     ascensions?: IntFieldUpdateOperationsInput | number
@@ -85182,6 +87256,7 @@ export namespace Prisma {
     eventTournamentWatchedDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     eventTournamentRoundWatched?: NullableIntFieldUpdateOperationsInput | number | null
     lastFight?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastFightAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     fightsLeft?: IntFieldUpdateOperationsInput | number
     victories?: IntFieldUpdateOperationsInput | number
     losses?: IntFieldUpdateOperationsInput | number
@@ -85191,6 +87266,7 @@ export namespace Prisma {
     tournamentWins?: IntFieldUpdateOperationsInput | number
     resets?: IntFieldUpdateOperationsInput | number
     user?: UserUpdateOneWithoutBrutesNestedInput
+    brutePets?: BrutePetUpdateManyWithoutBruteNestedInput
     master?: BruteUpdateOneWithoutPupilsNestedInput
     pupils?: BruteUpdateManyWithoutMasterNestedInput
     clan?: ClanUpdateOneWithoutBrutesNestedInput
@@ -85255,6 +87331,7 @@ export namespace Prisma {
     body?: StringFieldUpdateOperationsInput | string
     colors?: StringFieldUpdateOperationsInput | string
     weapons?: BruteUpdateweaponsInput | $Enums.WeaponName[]
+    weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
     ascensions?: IntFieldUpdateOperationsInput | number
@@ -85273,6 +87350,7 @@ export namespace Prisma {
     eventTournamentWatchedDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     eventTournamentRoundWatched?: NullableIntFieldUpdateOperationsInput | number | null
     lastFight?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastFightAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     fightsLeft?: IntFieldUpdateOperationsInput | number
     victories?: IntFieldUpdateOperationsInput | number
     losses?: IntFieldUpdateOperationsInput | number
@@ -85284,6 +87362,7 @@ export namespace Prisma {
     eventId?: NullableStringFieldUpdateOperationsInput | string | null
     resets?: IntFieldUpdateOperationsInput | number
     clanRoleId?: NullableStringFieldUpdateOperationsInput | string | null
+    brutePets?: BrutePetUncheckedUpdateManyWithoutBruteNestedInput
     pupils?: BruteUncheckedUpdateManyWithoutMasterNestedInput
     fights?: FightUncheckedUpdateManyWithoutBrute1NestedInput
     fightsAsAdversary?: FightUncheckedUpdateManyWithoutBrute2NestedInput
@@ -85342,6 +87421,7 @@ export namespace Prisma {
     body?: string
     colors?: string
     weapons?: BruteCreateweaponsInput | $Enums.WeaponName[]
+    weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
     ascensions?: number
@@ -85358,6 +87438,7 @@ export namespace Prisma {
     eventTournamentWatchedDate?: Date | string | null
     eventTournamentRoundWatched?: number | null
     lastFight?: Date | string | null
+    lastFightAt?: Date | string | null
     fightsLeft?: number
     victories?: number
     losses?: number
@@ -85367,6 +87448,7 @@ export namespace Prisma {
     tournamentWins?: number
     resets?: number
     user?: UserCreateNestedOneWithoutBrutesInput
+    brutePets?: BrutePetCreateNestedManyWithoutBruteInput
     master?: BruteCreateNestedOneWithoutPupilsInput
     pupils?: BruteCreateNestedManyWithoutMasterInput
     clan?: ClanCreateNestedOneWithoutBrutesInput
@@ -85431,6 +87513,7 @@ export namespace Prisma {
     body?: string
     colors?: string
     weapons?: BruteCreateweaponsInput | $Enums.WeaponName[]
+    weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
     ascensions?: number
@@ -85449,6 +87532,7 @@ export namespace Prisma {
     eventTournamentWatchedDate?: Date | string | null
     eventTournamentRoundWatched?: number | null
     lastFight?: Date | string | null
+    lastFightAt?: Date | string | null
     fightsLeft?: number
     victories?: number
     losses?: number
@@ -85460,6 +87544,7 @@ export namespace Prisma {
     eventId?: string | null
     resets?: number
     clanRoleId?: string | null
+    brutePets?: BrutePetUncheckedCreateNestedManyWithoutBruteInput
     pupils?: BruteUncheckedCreateNestedManyWithoutMasterInput
     fightsAsAdversary?: FightUncheckedCreateNestedManyWithoutBrute2Input
     logs?: LogUncheckedCreateNestedManyWithoutCurrentBruteInput
@@ -85523,6 +87608,7 @@ export namespace Prisma {
     body?: string
     colors?: string
     weapons?: BruteCreateweaponsInput | $Enums.WeaponName[]
+    weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
     ascensions?: number
@@ -85539,6 +87625,7 @@ export namespace Prisma {
     eventTournamentWatchedDate?: Date | string | null
     eventTournamentRoundWatched?: number | null
     lastFight?: Date | string | null
+    lastFightAt?: Date | string | null
     fightsLeft?: number
     victories?: number
     losses?: number
@@ -85548,6 +87635,7 @@ export namespace Prisma {
     tournamentWins?: number
     resets?: number
     user?: UserCreateNestedOneWithoutBrutesInput
+    brutePets?: BrutePetCreateNestedManyWithoutBruteInput
     master?: BruteCreateNestedOneWithoutPupilsInput
     pupils?: BruteCreateNestedManyWithoutMasterInput
     clan?: ClanCreateNestedOneWithoutBrutesInput
@@ -85612,6 +87700,7 @@ export namespace Prisma {
     body?: string
     colors?: string
     weapons?: BruteCreateweaponsInput | $Enums.WeaponName[]
+    weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
     ascensions?: number
@@ -85630,6 +87719,7 @@ export namespace Prisma {
     eventTournamentWatchedDate?: Date | string | null
     eventTournamentRoundWatched?: number | null
     lastFight?: Date | string | null
+    lastFightAt?: Date | string | null
     fightsLeft?: number
     victories?: number
     losses?: number
@@ -85641,6 +87731,7 @@ export namespace Prisma {
     eventId?: string | null
     resets?: number
     clanRoleId?: string | null
+    brutePets?: BrutePetUncheckedCreateNestedManyWithoutBruteInput
     pupils?: BruteUncheckedCreateNestedManyWithoutMasterInput
     fights?: FightUncheckedCreateNestedManyWithoutBrute1Input
     logs?: LogUncheckedCreateNestedManyWithoutCurrentBruteInput
@@ -85904,6 +87995,7 @@ export namespace Prisma {
     body?: StringFieldUpdateOperationsInput | string
     colors?: StringFieldUpdateOperationsInput | string
     weapons?: BruteUpdateweaponsInput | $Enums.WeaponName[]
+    weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
     ascensions?: IntFieldUpdateOperationsInput | number
@@ -85920,6 +88012,7 @@ export namespace Prisma {
     eventTournamentWatchedDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     eventTournamentRoundWatched?: NullableIntFieldUpdateOperationsInput | number | null
     lastFight?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastFightAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     fightsLeft?: IntFieldUpdateOperationsInput | number
     victories?: IntFieldUpdateOperationsInput | number
     losses?: IntFieldUpdateOperationsInput | number
@@ -85929,6 +88022,7 @@ export namespace Prisma {
     tournamentWins?: IntFieldUpdateOperationsInput | number
     resets?: IntFieldUpdateOperationsInput | number
     user?: UserUpdateOneWithoutBrutesNestedInput
+    brutePets?: BrutePetUpdateManyWithoutBruteNestedInput
     master?: BruteUpdateOneWithoutPupilsNestedInput
     pupils?: BruteUpdateManyWithoutMasterNestedInput
     clan?: ClanUpdateOneWithoutBrutesNestedInput
@@ -85993,6 +88087,7 @@ export namespace Prisma {
     body?: StringFieldUpdateOperationsInput | string
     colors?: StringFieldUpdateOperationsInput | string
     weapons?: BruteUpdateweaponsInput | $Enums.WeaponName[]
+    weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
     ascensions?: IntFieldUpdateOperationsInput | number
@@ -86011,6 +88106,7 @@ export namespace Prisma {
     eventTournamentWatchedDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     eventTournamentRoundWatched?: NullableIntFieldUpdateOperationsInput | number | null
     lastFight?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastFightAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     fightsLeft?: IntFieldUpdateOperationsInput | number
     victories?: IntFieldUpdateOperationsInput | number
     losses?: IntFieldUpdateOperationsInput | number
@@ -86022,6 +88118,7 @@ export namespace Prisma {
     eventId?: NullableStringFieldUpdateOperationsInput | string | null
     resets?: IntFieldUpdateOperationsInput | number
     clanRoleId?: NullableStringFieldUpdateOperationsInput | string | null
+    brutePets?: BrutePetUncheckedUpdateManyWithoutBruteNestedInput
     pupils?: BruteUncheckedUpdateManyWithoutMasterNestedInput
     fightsAsAdversary?: FightUncheckedUpdateManyWithoutBrute2NestedInput
     logs?: LogUncheckedUpdateManyWithoutCurrentBruteNestedInput
@@ -86091,6 +88188,7 @@ export namespace Prisma {
     body?: StringFieldUpdateOperationsInput | string
     colors?: StringFieldUpdateOperationsInput | string
     weapons?: BruteUpdateweaponsInput | $Enums.WeaponName[]
+    weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
     ascensions?: IntFieldUpdateOperationsInput | number
@@ -86107,6 +88205,7 @@ export namespace Prisma {
     eventTournamentWatchedDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     eventTournamentRoundWatched?: NullableIntFieldUpdateOperationsInput | number | null
     lastFight?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastFightAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     fightsLeft?: IntFieldUpdateOperationsInput | number
     victories?: IntFieldUpdateOperationsInput | number
     losses?: IntFieldUpdateOperationsInput | number
@@ -86116,6 +88215,7 @@ export namespace Prisma {
     tournamentWins?: IntFieldUpdateOperationsInput | number
     resets?: IntFieldUpdateOperationsInput | number
     user?: UserUpdateOneWithoutBrutesNestedInput
+    brutePets?: BrutePetUpdateManyWithoutBruteNestedInput
     master?: BruteUpdateOneWithoutPupilsNestedInput
     pupils?: BruteUpdateManyWithoutMasterNestedInput
     clan?: ClanUpdateOneWithoutBrutesNestedInput
@@ -86180,6 +88280,7 @@ export namespace Prisma {
     body?: StringFieldUpdateOperationsInput | string
     colors?: StringFieldUpdateOperationsInput | string
     weapons?: BruteUpdateweaponsInput | $Enums.WeaponName[]
+    weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
     ascensions?: IntFieldUpdateOperationsInput | number
@@ -86198,6 +88299,7 @@ export namespace Prisma {
     eventTournamentWatchedDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     eventTournamentRoundWatched?: NullableIntFieldUpdateOperationsInput | number | null
     lastFight?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastFightAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     fightsLeft?: IntFieldUpdateOperationsInput | number
     victories?: IntFieldUpdateOperationsInput | number
     losses?: IntFieldUpdateOperationsInput | number
@@ -86209,6 +88311,7 @@ export namespace Prisma {
     eventId?: NullableStringFieldUpdateOperationsInput | string | null
     resets?: IntFieldUpdateOperationsInput | number
     clanRoleId?: NullableStringFieldUpdateOperationsInput | string | null
+    brutePets?: BrutePetUncheckedUpdateManyWithoutBruteNestedInput
     pupils?: BruteUncheckedUpdateManyWithoutMasterNestedInput
     fights?: FightUncheckedUpdateManyWithoutBrute1NestedInput
     logs?: LogUncheckedUpdateManyWithoutCurrentBruteNestedInput
@@ -86371,6 +88474,7 @@ export namespace Prisma {
     body?: string
     colors?: string
     weapons?: BruteCreateweaponsInput | $Enums.WeaponName[]
+    weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
     ascensions?: number
@@ -86387,6 +88491,7 @@ export namespace Prisma {
     eventTournamentWatchedDate?: Date | string | null
     eventTournamentRoundWatched?: number | null
     lastFight?: Date | string | null
+    lastFightAt?: Date | string | null
     fightsLeft?: number
     victories?: number
     losses?: number
@@ -86396,6 +88501,7 @@ export namespace Prisma {
     tournamentWins?: number
     resets?: number
     user?: UserCreateNestedOneWithoutBrutesInput
+    brutePets?: BrutePetCreateNestedManyWithoutBruteInput
     master?: BruteCreateNestedOneWithoutPupilsInput
     pupils?: BruteCreateNestedManyWithoutMasterInput
     clan?: ClanCreateNestedOneWithoutBrutesInput
@@ -86460,6 +88566,7 @@ export namespace Prisma {
     body?: string
     colors?: string
     weapons?: BruteCreateweaponsInput | $Enums.WeaponName[]
+    weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
     ascensions?: number
@@ -86478,6 +88585,7 @@ export namespace Prisma {
     eventTournamentWatchedDate?: Date | string | null
     eventTournamentRoundWatched?: number | null
     lastFight?: Date | string | null
+    lastFightAt?: Date | string | null
     fightsLeft?: number
     victories?: number
     losses?: number
@@ -86489,6 +88597,7 @@ export namespace Prisma {
     eventId?: string | null
     resets?: number
     clanRoleId?: string | null
+    brutePets?: BrutePetUncheckedCreateNestedManyWithoutBruteInput
     pupils?: BruteUncheckedCreateNestedManyWithoutMasterInput
     fights?: FightUncheckedCreateNestedManyWithoutBrute1Input
     fightsAsAdversary?: FightUncheckedCreateNestedManyWithoutBrute2Input
@@ -86647,6 +88756,7 @@ export namespace Prisma {
     body?: StringFieldUpdateOperationsInput | string
     colors?: StringFieldUpdateOperationsInput | string
     weapons?: BruteUpdateweaponsInput | $Enums.WeaponName[]
+    weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
     ascensions?: IntFieldUpdateOperationsInput | number
@@ -86663,6 +88773,7 @@ export namespace Prisma {
     eventTournamentWatchedDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     eventTournamentRoundWatched?: NullableIntFieldUpdateOperationsInput | number | null
     lastFight?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastFightAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     fightsLeft?: IntFieldUpdateOperationsInput | number
     victories?: IntFieldUpdateOperationsInput | number
     losses?: IntFieldUpdateOperationsInput | number
@@ -86672,6 +88783,7 @@ export namespace Prisma {
     tournamentWins?: IntFieldUpdateOperationsInput | number
     resets?: IntFieldUpdateOperationsInput | number
     user?: UserUpdateOneWithoutBrutesNestedInput
+    brutePets?: BrutePetUpdateManyWithoutBruteNestedInput
     master?: BruteUpdateOneWithoutPupilsNestedInput
     pupils?: BruteUpdateManyWithoutMasterNestedInput
     clan?: ClanUpdateOneWithoutBrutesNestedInput
@@ -86736,6 +88848,7 @@ export namespace Prisma {
     body?: StringFieldUpdateOperationsInput | string
     colors?: StringFieldUpdateOperationsInput | string
     weapons?: BruteUpdateweaponsInput | $Enums.WeaponName[]
+    weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
     ascensions?: IntFieldUpdateOperationsInput | number
@@ -86754,6 +88867,7 @@ export namespace Prisma {
     eventTournamentWatchedDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     eventTournamentRoundWatched?: NullableIntFieldUpdateOperationsInput | number | null
     lastFight?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastFightAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     fightsLeft?: IntFieldUpdateOperationsInput | number
     victories?: IntFieldUpdateOperationsInput | number
     losses?: IntFieldUpdateOperationsInput | number
@@ -86765,6 +88879,7 @@ export namespace Prisma {
     eventId?: NullableStringFieldUpdateOperationsInput | string | null
     resets?: IntFieldUpdateOperationsInput | number
     clanRoleId?: NullableStringFieldUpdateOperationsInput | string | null
+    brutePets?: BrutePetUncheckedUpdateManyWithoutBruteNestedInput
     pupils?: BruteUncheckedUpdateManyWithoutMasterNestedInput
     fights?: FightUncheckedUpdateManyWithoutBrute1NestedInput
     fightsAsAdversary?: FightUncheckedUpdateManyWithoutBrute2NestedInput
@@ -86919,6 +89034,7 @@ export namespace Prisma {
     body?: string
     colors?: string
     weapons?: BruteCreateweaponsInput | $Enums.WeaponName[]
+    weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
     ascensions?: number
@@ -86935,6 +89051,7 @@ export namespace Prisma {
     eventTournamentWatchedDate?: Date | string | null
     eventTournamentRoundWatched?: number | null
     lastFight?: Date | string | null
+    lastFightAt?: Date | string | null
     fightsLeft?: number
     victories?: number
     losses?: number
@@ -86944,6 +89061,7 @@ export namespace Prisma {
     tournamentWins?: number
     resets?: number
     user?: UserCreateNestedOneWithoutBrutesInput
+    brutePets?: BrutePetCreateNestedManyWithoutBruteInput
     master?: BruteCreateNestedOneWithoutPupilsInput
     pupils?: BruteCreateNestedManyWithoutMasterInput
     clan?: ClanCreateNestedOneWithoutBrutesInput
@@ -87008,6 +89126,7 @@ export namespace Prisma {
     body?: string
     colors?: string
     weapons?: BruteCreateweaponsInput | $Enums.WeaponName[]
+    weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
     ascensions?: number
@@ -87026,6 +89145,7 @@ export namespace Prisma {
     eventTournamentWatchedDate?: Date | string | null
     eventTournamentRoundWatched?: number | null
     lastFight?: Date | string | null
+    lastFightAt?: Date | string | null
     fightsLeft?: number
     victories?: number
     losses?: number
@@ -87037,6 +89157,7 @@ export namespace Prisma {
     eventId?: string | null
     resets?: number
     clanRoleId?: string | null
+    brutePets?: BrutePetUncheckedCreateNestedManyWithoutBruteInput
     pupils?: BruteUncheckedCreateNestedManyWithoutMasterInput
     fights?: FightUncheckedCreateNestedManyWithoutBrute1Input
     fightsAsAdversary?: FightUncheckedCreateNestedManyWithoutBrute2Input
@@ -87147,6 +89268,7 @@ export namespace Prisma {
     body?: StringFieldUpdateOperationsInput | string
     colors?: StringFieldUpdateOperationsInput | string
     weapons?: BruteUpdateweaponsInput | $Enums.WeaponName[]
+    weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
     ascensions?: IntFieldUpdateOperationsInput | number
@@ -87163,6 +89285,7 @@ export namespace Prisma {
     eventTournamentWatchedDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     eventTournamentRoundWatched?: NullableIntFieldUpdateOperationsInput | number | null
     lastFight?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastFightAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     fightsLeft?: IntFieldUpdateOperationsInput | number
     victories?: IntFieldUpdateOperationsInput | number
     losses?: IntFieldUpdateOperationsInput | number
@@ -87172,6 +89295,7 @@ export namespace Prisma {
     tournamentWins?: IntFieldUpdateOperationsInput | number
     resets?: IntFieldUpdateOperationsInput | number
     user?: UserUpdateOneWithoutBrutesNestedInput
+    brutePets?: BrutePetUpdateManyWithoutBruteNestedInput
     master?: BruteUpdateOneWithoutPupilsNestedInput
     pupils?: BruteUpdateManyWithoutMasterNestedInput
     clan?: ClanUpdateOneWithoutBrutesNestedInput
@@ -87236,6 +89360,7 @@ export namespace Prisma {
     body?: StringFieldUpdateOperationsInput | string
     colors?: StringFieldUpdateOperationsInput | string
     weapons?: BruteUpdateweaponsInput | $Enums.WeaponName[]
+    weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
     ascensions?: IntFieldUpdateOperationsInput | number
@@ -87254,6 +89379,7 @@ export namespace Prisma {
     eventTournamentWatchedDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     eventTournamentRoundWatched?: NullableIntFieldUpdateOperationsInput | number | null
     lastFight?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastFightAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     fightsLeft?: IntFieldUpdateOperationsInput | number
     victories?: IntFieldUpdateOperationsInput | number
     losses?: IntFieldUpdateOperationsInput | number
@@ -87265,6 +89391,7 @@ export namespace Prisma {
     eventId?: NullableStringFieldUpdateOperationsInput | string | null
     resets?: IntFieldUpdateOperationsInput | number
     clanRoleId?: NullableStringFieldUpdateOperationsInput | string | null
+    brutePets?: BrutePetUncheckedUpdateManyWithoutBruteNestedInput
     pupils?: BruteUncheckedUpdateManyWithoutMasterNestedInput
     fights?: FightUncheckedUpdateManyWithoutBrute1NestedInput
     fightsAsAdversary?: FightUncheckedUpdateManyWithoutBrute2NestedInput
@@ -87339,6 +89466,7 @@ export namespace Prisma {
     body?: string
     colors?: string
     weapons?: BruteCreateweaponsInput | $Enums.WeaponName[]
+    weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
     ascensions?: number
@@ -87355,6 +89483,7 @@ export namespace Prisma {
     eventTournamentWatchedDate?: Date | string | null
     eventTournamentRoundWatched?: number | null
     lastFight?: Date | string | null
+    lastFightAt?: Date | string | null
     fightsLeft?: number
     victories?: number
     losses?: number
@@ -87364,6 +89493,7 @@ export namespace Prisma {
     tournamentWins?: number
     resets?: number
     user?: UserCreateNestedOneWithoutBrutesInput
+    brutePets?: BrutePetCreateNestedManyWithoutBruteInput
     master?: BruteCreateNestedOneWithoutPupilsInput
     pupils?: BruteCreateNestedManyWithoutMasterInput
     clan?: ClanCreateNestedOneWithoutBrutesInput
@@ -87428,6 +89558,7 @@ export namespace Prisma {
     body?: string
     colors?: string
     weapons?: BruteCreateweaponsInput | $Enums.WeaponName[]
+    weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
     ascensions?: number
@@ -87446,6 +89577,7 @@ export namespace Prisma {
     eventTournamentWatchedDate?: Date | string | null
     eventTournamentRoundWatched?: number | null
     lastFight?: Date | string | null
+    lastFightAt?: Date | string | null
     fightsLeft?: number
     victories?: number
     losses?: number
@@ -87457,6 +89589,7 @@ export namespace Prisma {
     eventId?: string | null
     resets?: number
     clanRoleId?: string | null
+    brutePets?: BrutePetUncheckedCreateNestedManyWithoutBruteInput
     pupils?: BruteUncheckedCreateNestedManyWithoutMasterInput
     fights?: FightUncheckedCreateNestedManyWithoutBrute1Input
     fightsAsAdversary?: FightUncheckedCreateNestedManyWithoutBrute2Input
@@ -87670,6 +89803,7 @@ export namespace Prisma {
     body?: string
     colors?: string
     weapons?: BruteCreateweaponsInput | $Enums.WeaponName[]
+    weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
     ascensions?: number
@@ -87686,6 +89820,7 @@ export namespace Prisma {
     eventTournamentWatchedDate?: Date | string | null
     eventTournamentRoundWatched?: number | null
     lastFight?: Date | string | null
+    lastFightAt?: Date | string | null
     fightsLeft?: number
     victories?: number
     losses?: number
@@ -87695,6 +89830,7 @@ export namespace Prisma {
     tournamentWins?: number
     resets?: number
     user?: UserCreateNestedOneWithoutBrutesInput
+    brutePets?: BrutePetCreateNestedManyWithoutBruteInput
     master?: BruteCreateNestedOneWithoutPupilsInput
     pupils?: BruteCreateNestedManyWithoutMasterInput
     clan?: ClanCreateNestedOneWithoutBrutesInput
@@ -87759,6 +89895,7 @@ export namespace Prisma {
     body?: string
     colors?: string
     weapons?: BruteCreateweaponsInput | $Enums.WeaponName[]
+    weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
     ascensions?: number
@@ -87777,6 +89914,7 @@ export namespace Prisma {
     eventTournamentWatchedDate?: Date | string | null
     eventTournamentRoundWatched?: number | null
     lastFight?: Date | string | null
+    lastFightAt?: Date | string | null
     fightsLeft?: number
     victories?: number
     losses?: number
@@ -87788,6 +89926,7 @@ export namespace Prisma {
     eventId?: string | null
     resets?: number
     clanRoleId?: string | null
+    brutePets?: BrutePetUncheckedCreateNestedManyWithoutBruteInput
     pupils?: BruteUncheckedCreateNestedManyWithoutMasterInput
     fights?: FightUncheckedCreateNestedManyWithoutBrute1Input
     fightsAsAdversary?: FightUncheckedCreateNestedManyWithoutBrute2Input
@@ -87955,6 +90094,7 @@ export namespace Prisma {
     body?: StringFieldUpdateOperationsInput | string
     colors?: StringFieldUpdateOperationsInput | string
     weapons?: BruteUpdateweaponsInput | $Enums.WeaponName[]
+    weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
     ascensions?: IntFieldUpdateOperationsInput | number
@@ -87971,6 +90111,7 @@ export namespace Prisma {
     eventTournamentWatchedDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     eventTournamentRoundWatched?: NullableIntFieldUpdateOperationsInput | number | null
     lastFight?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastFightAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     fightsLeft?: IntFieldUpdateOperationsInput | number
     victories?: IntFieldUpdateOperationsInput | number
     losses?: IntFieldUpdateOperationsInput | number
@@ -87980,6 +90121,7 @@ export namespace Prisma {
     tournamentWins?: IntFieldUpdateOperationsInput | number
     resets?: IntFieldUpdateOperationsInput | number
     user?: UserUpdateOneWithoutBrutesNestedInput
+    brutePets?: BrutePetUpdateManyWithoutBruteNestedInput
     master?: BruteUpdateOneWithoutPupilsNestedInput
     pupils?: BruteUpdateManyWithoutMasterNestedInput
     clan?: ClanUpdateOneWithoutBrutesNestedInput
@@ -88044,6 +90186,7 @@ export namespace Prisma {
     body?: StringFieldUpdateOperationsInput | string
     colors?: StringFieldUpdateOperationsInput | string
     weapons?: BruteUpdateweaponsInput | $Enums.WeaponName[]
+    weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
     ascensions?: IntFieldUpdateOperationsInput | number
@@ -88062,6 +90205,7 @@ export namespace Prisma {
     eventTournamentWatchedDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     eventTournamentRoundWatched?: NullableIntFieldUpdateOperationsInput | number | null
     lastFight?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastFightAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     fightsLeft?: IntFieldUpdateOperationsInput | number
     victories?: IntFieldUpdateOperationsInput | number
     losses?: IntFieldUpdateOperationsInput | number
@@ -88073,6 +90217,7 @@ export namespace Prisma {
     eventId?: NullableStringFieldUpdateOperationsInput | string | null
     resets?: IntFieldUpdateOperationsInput | number
     clanRoleId?: NullableStringFieldUpdateOperationsInput | string | null
+    brutePets?: BrutePetUncheckedUpdateManyWithoutBruteNestedInput
     pupils?: BruteUncheckedUpdateManyWithoutMasterNestedInput
     fights?: FightUncheckedUpdateManyWithoutBrute1NestedInput
     fightsAsAdversary?: FightUncheckedUpdateManyWithoutBrute2NestedInput
@@ -88422,6 +90567,7 @@ export namespace Prisma {
     body?: string
     colors?: string
     weapons?: BruteCreateweaponsInput | $Enums.WeaponName[]
+    weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
     ascensions?: number
@@ -88438,6 +90584,7 @@ export namespace Prisma {
     eventTournamentWatchedDate?: Date | string | null
     eventTournamentRoundWatched?: number | null
     lastFight?: Date | string | null
+    lastFightAt?: Date | string | null
     fightsLeft?: number
     victories?: number
     losses?: number
@@ -88447,6 +90594,7 @@ export namespace Prisma {
     tournamentWins?: number
     resets?: number
     user?: UserCreateNestedOneWithoutBrutesInput
+    brutePets?: BrutePetCreateNestedManyWithoutBruteInput
     master?: BruteCreateNestedOneWithoutPupilsInput
     pupils?: BruteCreateNestedManyWithoutMasterInput
     clan?: ClanCreateNestedOneWithoutBrutesInput
@@ -88511,6 +90659,7 @@ export namespace Prisma {
     body?: string
     colors?: string
     weapons?: BruteCreateweaponsInput | $Enums.WeaponName[]
+    weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
     ascensions?: number
@@ -88529,6 +90678,7 @@ export namespace Prisma {
     eventTournamentWatchedDate?: Date | string | null
     eventTournamentRoundWatched?: number | null
     lastFight?: Date | string | null
+    lastFightAt?: Date | string | null
     fightsLeft?: number
     victories?: number
     losses?: number
@@ -88540,6 +90690,7 @@ export namespace Prisma {
     eventId?: string | null
     resets?: number
     clanRoleId?: string | null
+    brutePets?: BrutePetUncheckedCreateNestedManyWithoutBruteInput
     pupils?: BruteUncheckedCreateNestedManyWithoutMasterInput
     fights?: FightUncheckedCreateNestedManyWithoutBrute1Input
     fightsAsAdversary?: FightUncheckedCreateNestedManyWithoutBrute2Input
@@ -88614,6 +90765,7 @@ export namespace Prisma {
     body?: StringFieldUpdateOperationsInput | string
     colors?: StringFieldUpdateOperationsInput | string
     weapons?: BruteUpdateweaponsInput | $Enums.WeaponName[]
+    weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
     ascensions?: IntFieldUpdateOperationsInput | number
@@ -88630,6 +90782,7 @@ export namespace Prisma {
     eventTournamentWatchedDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     eventTournamentRoundWatched?: NullableIntFieldUpdateOperationsInput | number | null
     lastFight?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastFightAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     fightsLeft?: IntFieldUpdateOperationsInput | number
     victories?: IntFieldUpdateOperationsInput | number
     losses?: IntFieldUpdateOperationsInput | number
@@ -88639,6 +90792,7 @@ export namespace Prisma {
     tournamentWins?: IntFieldUpdateOperationsInput | number
     resets?: IntFieldUpdateOperationsInput | number
     user?: UserUpdateOneWithoutBrutesNestedInput
+    brutePets?: BrutePetUpdateManyWithoutBruteNestedInput
     master?: BruteUpdateOneWithoutPupilsNestedInput
     pupils?: BruteUpdateManyWithoutMasterNestedInput
     clan?: ClanUpdateOneWithoutBrutesNestedInput
@@ -88703,6 +90857,7 @@ export namespace Prisma {
     body?: StringFieldUpdateOperationsInput | string
     colors?: StringFieldUpdateOperationsInput | string
     weapons?: BruteUpdateweaponsInput | $Enums.WeaponName[]
+    weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
     ascensions?: IntFieldUpdateOperationsInput | number
@@ -88721,6 +90876,7 @@ export namespace Prisma {
     eventTournamentWatchedDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     eventTournamentRoundWatched?: NullableIntFieldUpdateOperationsInput | number | null
     lastFight?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastFightAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     fightsLeft?: IntFieldUpdateOperationsInput | number
     victories?: IntFieldUpdateOperationsInput | number
     losses?: IntFieldUpdateOperationsInput | number
@@ -88732,6 +90888,7 @@ export namespace Prisma {
     eventId?: NullableStringFieldUpdateOperationsInput | string | null
     resets?: IntFieldUpdateOperationsInput | number
     clanRoleId?: NullableStringFieldUpdateOperationsInput | string | null
+    brutePets?: BrutePetUncheckedUpdateManyWithoutBruteNestedInput
     pupils?: BruteUncheckedUpdateManyWithoutMasterNestedInput
     fights?: FightUncheckedUpdateManyWithoutBrute1NestedInput
     fightsAsAdversary?: FightUncheckedUpdateManyWithoutBrute2NestedInput
@@ -88790,6 +90947,7 @@ export namespace Prisma {
     body?: string
     colors?: string
     weapons?: BruteCreateweaponsInput | $Enums.WeaponName[]
+    weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
     ascensions?: number
@@ -88806,6 +90964,7 @@ export namespace Prisma {
     eventTournamentWatchedDate?: Date | string | null
     eventTournamentRoundWatched?: number | null
     lastFight?: Date | string | null
+    lastFightAt?: Date | string | null
     fightsLeft?: number
     victories?: number
     losses?: number
@@ -88815,6 +90974,7 @@ export namespace Prisma {
     tournamentWins?: number
     resets?: number
     user?: UserCreateNestedOneWithoutBrutesInput
+    brutePets?: BrutePetCreateNestedManyWithoutBruteInput
     master?: BruteCreateNestedOneWithoutPupilsInput
     pupils?: BruteCreateNestedManyWithoutMasterInput
     clan?: ClanCreateNestedOneWithoutBrutesInput
@@ -88879,6 +91039,7 @@ export namespace Prisma {
     body?: string
     colors?: string
     weapons?: BruteCreateweaponsInput | $Enums.WeaponName[]
+    weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
     ascensions?: number
@@ -88897,6 +91058,7 @@ export namespace Prisma {
     eventTournamentWatchedDate?: Date | string | null
     eventTournamentRoundWatched?: number | null
     lastFight?: Date | string | null
+    lastFightAt?: Date | string | null
     fightsLeft?: number
     victories?: number
     losses?: number
@@ -88908,6 +91070,7 @@ export namespace Prisma {
     eventId?: string | null
     resets?: number
     clanRoleId?: string | null
+    brutePets?: BrutePetUncheckedCreateNestedManyWithoutBruteInput
     pupils?: BruteUncheckedCreateNestedManyWithoutMasterInput
     fights?: FightUncheckedCreateNestedManyWithoutBrute1Input
     fightsAsAdversary?: FightUncheckedCreateNestedManyWithoutBrute2Input
@@ -88982,6 +91145,7 @@ export namespace Prisma {
     body?: StringFieldUpdateOperationsInput | string
     colors?: StringFieldUpdateOperationsInput | string
     weapons?: BruteUpdateweaponsInput | $Enums.WeaponName[]
+    weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
     ascensions?: IntFieldUpdateOperationsInput | number
@@ -88998,6 +91162,7 @@ export namespace Prisma {
     eventTournamentWatchedDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     eventTournamentRoundWatched?: NullableIntFieldUpdateOperationsInput | number | null
     lastFight?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastFightAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     fightsLeft?: IntFieldUpdateOperationsInput | number
     victories?: IntFieldUpdateOperationsInput | number
     losses?: IntFieldUpdateOperationsInput | number
@@ -89007,6 +91172,7 @@ export namespace Prisma {
     tournamentWins?: IntFieldUpdateOperationsInput | number
     resets?: IntFieldUpdateOperationsInput | number
     user?: UserUpdateOneWithoutBrutesNestedInput
+    brutePets?: BrutePetUpdateManyWithoutBruteNestedInput
     master?: BruteUpdateOneWithoutPupilsNestedInput
     pupils?: BruteUpdateManyWithoutMasterNestedInput
     clan?: ClanUpdateOneWithoutBrutesNestedInput
@@ -89071,6 +91237,7 @@ export namespace Prisma {
     body?: StringFieldUpdateOperationsInput | string
     colors?: StringFieldUpdateOperationsInput | string
     weapons?: BruteUpdateweaponsInput | $Enums.WeaponName[]
+    weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
     ascensions?: IntFieldUpdateOperationsInput | number
@@ -89089,6 +91256,7 @@ export namespace Prisma {
     eventTournamentWatchedDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     eventTournamentRoundWatched?: NullableIntFieldUpdateOperationsInput | number | null
     lastFight?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastFightAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     fightsLeft?: IntFieldUpdateOperationsInput | number
     victories?: IntFieldUpdateOperationsInput | number
     losses?: IntFieldUpdateOperationsInput | number
@@ -89100,6 +91268,7 @@ export namespace Prisma {
     eventId?: NullableStringFieldUpdateOperationsInput | string | null
     resets?: IntFieldUpdateOperationsInput | number
     clanRoleId?: NullableStringFieldUpdateOperationsInput | string | null
+    brutePets?: BrutePetUncheckedUpdateManyWithoutBruteNestedInput
     pupils?: BruteUncheckedUpdateManyWithoutMasterNestedInput
     fights?: FightUncheckedUpdateManyWithoutBrute1NestedInput
     fightsAsAdversary?: FightUncheckedUpdateManyWithoutBrute2NestedInput
@@ -89251,6 +91420,7 @@ export namespace Prisma {
     body?: string
     colors?: string
     weapons?: BruteCreateweaponsInput | $Enums.WeaponName[]
+    weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
     ascensions?: number
@@ -89267,6 +91437,7 @@ export namespace Prisma {
     eventTournamentWatchedDate?: Date | string | null
     eventTournamentRoundWatched?: number | null
     lastFight?: Date | string | null
+    lastFightAt?: Date | string | null
     fightsLeft?: number
     victories?: number
     losses?: number
@@ -89276,6 +91447,7 @@ export namespace Prisma {
     tournamentWins?: number
     resets?: number
     user?: UserCreateNestedOneWithoutBrutesInput
+    brutePets?: BrutePetCreateNestedManyWithoutBruteInput
     master?: BruteCreateNestedOneWithoutPupilsInput
     pupils?: BruteCreateNestedManyWithoutMasterInput
     clan?: ClanCreateNestedOneWithoutBrutesInput
@@ -89340,6 +91512,7 @@ export namespace Prisma {
     body?: string
     colors?: string
     weapons?: BruteCreateweaponsInput | $Enums.WeaponName[]
+    weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
     ascensions?: number
@@ -89358,6 +91531,7 @@ export namespace Prisma {
     eventTournamentWatchedDate?: Date | string | null
     eventTournamentRoundWatched?: number | null
     lastFight?: Date | string | null
+    lastFightAt?: Date | string | null
     fightsLeft?: number
     victories?: number
     losses?: number
@@ -89369,6 +91543,7 @@ export namespace Prisma {
     eventId?: string | null
     resets?: number
     clanRoleId?: string | null
+    brutePets?: BrutePetUncheckedCreateNestedManyWithoutBruteInput
     pupils?: BruteUncheckedCreateNestedManyWithoutMasterInput
     fights?: FightUncheckedCreateNestedManyWithoutBrute1Input
     fightsAsAdversary?: FightUncheckedCreateNestedManyWithoutBrute2Input
@@ -89542,6 +91717,7 @@ export namespace Prisma {
     body?: StringFieldUpdateOperationsInput | string
     colors?: StringFieldUpdateOperationsInput | string
     weapons?: BruteUpdateweaponsInput | $Enums.WeaponName[]
+    weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
     ascensions?: IntFieldUpdateOperationsInput | number
@@ -89558,6 +91734,7 @@ export namespace Prisma {
     eventTournamentWatchedDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     eventTournamentRoundWatched?: NullableIntFieldUpdateOperationsInput | number | null
     lastFight?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastFightAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     fightsLeft?: IntFieldUpdateOperationsInput | number
     victories?: IntFieldUpdateOperationsInput | number
     losses?: IntFieldUpdateOperationsInput | number
@@ -89567,6 +91744,7 @@ export namespace Prisma {
     tournamentWins?: IntFieldUpdateOperationsInput | number
     resets?: IntFieldUpdateOperationsInput | number
     user?: UserUpdateOneWithoutBrutesNestedInput
+    brutePets?: BrutePetUpdateManyWithoutBruteNestedInput
     master?: BruteUpdateOneWithoutPupilsNestedInput
     pupils?: BruteUpdateManyWithoutMasterNestedInput
     clan?: ClanUpdateOneWithoutBrutesNestedInput
@@ -89631,6 +91809,7 @@ export namespace Prisma {
     body?: StringFieldUpdateOperationsInput | string
     colors?: StringFieldUpdateOperationsInput | string
     weapons?: BruteUpdateweaponsInput | $Enums.WeaponName[]
+    weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
     ascensions?: IntFieldUpdateOperationsInput | number
@@ -89649,6 +91828,7 @@ export namespace Prisma {
     eventTournamentWatchedDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     eventTournamentRoundWatched?: NullableIntFieldUpdateOperationsInput | number | null
     lastFight?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastFightAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     fightsLeft?: IntFieldUpdateOperationsInput | number
     victories?: IntFieldUpdateOperationsInput | number
     losses?: IntFieldUpdateOperationsInput | number
@@ -89660,6 +91840,7 @@ export namespace Prisma {
     eventId?: NullableStringFieldUpdateOperationsInput | string | null
     resets?: IntFieldUpdateOperationsInput | number
     clanRoleId?: NullableStringFieldUpdateOperationsInput | string | null
+    brutePets?: BrutePetUncheckedUpdateManyWithoutBruteNestedInput
     pupils?: BruteUncheckedUpdateManyWithoutMasterNestedInput
     fights?: FightUncheckedUpdateManyWithoutBrute1NestedInput
     fightsAsAdversary?: FightUncheckedUpdateManyWithoutBrute2NestedInput
@@ -89718,6 +91899,7 @@ export namespace Prisma {
     body?: string
     colors?: string
     weapons?: BruteCreateweaponsInput | $Enums.WeaponName[]
+    weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
     ascensions?: number
@@ -89734,6 +91916,7 @@ export namespace Prisma {
     eventTournamentWatchedDate?: Date | string | null
     eventTournamentRoundWatched?: number | null
     lastFight?: Date | string | null
+    lastFightAt?: Date | string | null
     fightsLeft?: number
     victories?: number
     losses?: number
@@ -89743,6 +91926,7 @@ export namespace Prisma {
     tournamentWins?: number
     resets?: number
     user?: UserCreateNestedOneWithoutBrutesInput
+    brutePets?: BrutePetCreateNestedManyWithoutBruteInput
     master?: BruteCreateNestedOneWithoutPupilsInput
     pupils?: BruteCreateNestedManyWithoutMasterInput
     clan?: ClanCreateNestedOneWithoutBrutesInput
@@ -89807,6 +91991,7 @@ export namespace Prisma {
     body?: string
     colors?: string
     weapons?: BruteCreateweaponsInput | $Enums.WeaponName[]
+    weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
     ascensions?: number
@@ -89825,6 +92010,7 @@ export namespace Prisma {
     eventTournamentWatchedDate?: Date | string | null
     eventTournamentRoundWatched?: number | null
     lastFight?: Date | string | null
+    lastFightAt?: Date | string | null
     fightsLeft?: number
     victories?: number
     losses?: number
@@ -89836,6 +92022,7 @@ export namespace Prisma {
     eventId?: string | null
     resets?: number
     clanRoleId?: string | null
+    brutePets?: BrutePetUncheckedCreateNestedManyWithoutBruteInput
     pupils?: BruteUncheckedCreateNestedManyWithoutMasterInput
     fights?: FightUncheckedCreateNestedManyWithoutBrute1Input
     fightsAsAdversary?: FightUncheckedCreateNestedManyWithoutBrute2Input
@@ -90003,6 +92190,7 @@ export namespace Prisma {
     body?: StringFieldUpdateOperationsInput | string
     colors?: StringFieldUpdateOperationsInput | string
     weapons?: BruteUpdateweaponsInput | $Enums.WeaponName[]
+    weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
     ascensions?: IntFieldUpdateOperationsInput | number
@@ -90019,6 +92207,7 @@ export namespace Prisma {
     eventTournamentWatchedDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     eventTournamentRoundWatched?: NullableIntFieldUpdateOperationsInput | number | null
     lastFight?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastFightAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     fightsLeft?: IntFieldUpdateOperationsInput | number
     victories?: IntFieldUpdateOperationsInput | number
     losses?: IntFieldUpdateOperationsInput | number
@@ -90028,6 +92217,7 @@ export namespace Prisma {
     tournamentWins?: IntFieldUpdateOperationsInput | number
     resets?: IntFieldUpdateOperationsInput | number
     user?: UserUpdateOneWithoutBrutesNestedInput
+    brutePets?: BrutePetUpdateManyWithoutBruteNestedInput
     master?: BruteUpdateOneWithoutPupilsNestedInput
     pupils?: BruteUpdateManyWithoutMasterNestedInput
     clan?: ClanUpdateOneWithoutBrutesNestedInput
@@ -90092,6 +92282,7 @@ export namespace Prisma {
     body?: StringFieldUpdateOperationsInput | string
     colors?: StringFieldUpdateOperationsInput | string
     weapons?: BruteUpdateweaponsInput | $Enums.WeaponName[]
+    weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
     ascensions?: IntFieldUpdateOperationsInput | number
@@ -90110,6 +92301,7 @@ export namespace Prisma {
     eventTournamentWatchedDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     eventTournamentRoundWatched?: NullableIntFieldUpdateOperationsInput | number | null
     lastFight?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastFightAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     fightsLeft?: IntFieldUpdateOperationsInput | number
     victories?: IntFieldUpdateOperationsInput | number
     losses?: IntFieldUpdateOperationsInput | number
@@ -90121,6 +92313,7 @@ export namespace Prisma {
     eventId?: NullableStringFieldUpdateOperationsInput | string | null
     resets?: IntFieldUpdateOperationsInput | number
     clanRoleId?: NullableStringFieldUpdateOperationsInput | string | null
+    brutePets?: BrutePetUncheckedUpdateManyWithoutBruteNestedInput
     pupils?: BruteUncheckedUpdateManyWithoutMasterNestedInput
     fights?: FightUncheckedUpdateManyWithoutBrute1NestedInput
     fightsAsAdversary?: FightUncheckedUpdateManyWithoutBrute2NestedInput
@@ -90278,6 +92471,7 @@ export namespace Prisma {
     body?: string
     colors?: string
     weapons?: BruteCreateweaponsInput | $Enums.WeaponName[]
+    weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
     ascensions?: number
@@ -90294,6 +92488,7 @@ export namespace Prisma {
     eventTournamentWatchedDate?: Date | string | null
     eventTournamentRoundWatched?: number | null
     lastFight?: Date | string | null
+    lastFightAt?: Date | string | null
     fightsLeft?: number
     victories?: number
     losses?: number
@@ -90303,6 +92498,7 @@ export namespace Prisma {
     tournamentWins?: number
     resets?: number
     user?: UserCreateNestedOneWithoutBrutesInput
+    brutePets?: BrutePetCreateNestedManyWithoutBruteInput
     master?: BruteCreateNestedOneWithoutPupilsInput
     pupils?: BruteCreateNestedManyWithoutMasterInput
     clan?: ClanCreateNestedOneWithoutBrutesInput
@@ -90367,6 +92563,7 @@ export namespace Prisma {
     body?: string
     colors?: string
     weapons?: BruteCreateweaponsInput | $Enums.WeaponName[]
+    weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
     ascensions?: number
@@ -90385,6 +92582,7 @@ export namespace Prisma {
     eventTournamentWatchedDate?: Date | string | null
     eventTournamentRoundWatched?: number | null
     lastFight?: Date | string | null
+    lastFightAt?: Date | string | null
     fightsLeft?: number
     victories?: number
     losses?: number
@@ -90396,6 +92594,7 @@ export namespace Prisma {
     eventId?: string | null
     resets?: number
     clanRoleId?: string | null
+    brutePets?: BrutePetUncheckedCreateNestedManyWithoutBruteInput
     pupils?: BruteUncheckedCreateNestedManyWithoutMasterInput
     fights?: FightUncheckedCreateNestedManyWithoutBrute1Input
     fightsAsAdversary?: FightUncheckedCreateNestedManyWithoutBrute2Input
@@ -90656,6 +92855,7 @@ export namespace Prisma {
     body?: StringFieldUpdateOperationsInput | string
     colors?: StringFieldUpdateOperationsInput | string
     weapons?: BruteUpdateweaponsInput | $Enums.WeaponName[]
+    weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
     ascensions?: IntFieldUpdateOperationsInput | number
@@ -90672,6 +92872,7 @@ export namespace Prisma {
     eventTournamentWatchedDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     eventTournamentRoundWatched?: NullableIntFieldUpdateOperationsInput | number | null
     lastFight?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastFightAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     fightsLeft?: IntFieldUpdateOperationsInput | number
     victories?: IntFieldUpdateOperationsInput | number
     losses?: IntFieldUpdateOperationsInput | number
@@ -90681,6 +92882,7 @@ export namespace Prisma {
     tournamentWins?: IntFieldUpdateOperationsInput | number
     resets?: IntFieldUpdateOperationsInput | number
     user?: UserUpdateOneWithoutBrutesNestedInput
+    brutePets?: BrutePetUpdateManyWithoutBruteNestedInput
     master?: BruteUpdateOneWithoutPupilsNestedInput
     pupils?: BruteUpdateManyWithoutMasterNestedInput
     clan?: ClanUpdateOneWithoutBrutesNestedInput
@@ -90745,6 +92947,7 @@ export namespace Prisma {
     body?: StringFieldUpdateOperationsInput | string
     colors?: StringFieldUpdateOperationsInput | string
     weapons?: BruteUpdateweaponsInput | $Enums.WeaponName[]
+    weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
     ascensions?: IntFieldUpdateOperationsInput | number
@@ -90763,6 +92966,7 @@ export namespace Prisma {
     eventTournamentWatchedDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     eventTournamentRoundWatched?: NullableIntFieldUpdateOperationsInput | number | null
     lastFight?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastFightAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     fightsLeft?: IntFieldUpdateOperationsInput | number
     victories?: IntFieldUpdateOperationsInput | number
     losses?: IntFieldUpdateOperationsInput | number
@@ -90774,6 +92978,7 @@ export namespace Prisma {
     eventId?: NullableStringFieldUpdateOperationsInput | string | null
     resets?: IntFieldUpdateOperationsInput | number
     clanRoleId?: NullableStringFieldUpdateOperationsInput | string | null
+    brutePets?: BrutePetUncheckedUpdateManyWithoutBruteNestedInput
     pupils?: BruteUncheckedUpdateManyWithoutMasterNestedInput
     fights?: FightUncheckedUpdateManyWithoutBrute1NestedInput
     fightsAsAdversary?: FightUncheckedUpdateManyWithoutBrute2NestedInput
@@ -91702,6 +93907,7 @@ export namespace Prisma {
     body?: string
     colors?: string
     weapons?: BruteCreateweaponsInput | $Enums.WeaponName[]
+    weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
     ascensions?: number
@@ -91718,6 +93924,7 @@ export namespace Prisma {
     eventTournamentWatchedDate?: Date | string | null
     eventTournamentRoundWatched?: number | null
     lastFight?: Date | string | null
+    lastFightAt?: Date | string | null
     fightsLeft?: number
     victories?: number
     losses?: number
@@ -91727,6 +93934,7 @@ export namespace Prisma {
     tournamentWins?: number
     resets?: number
     user?: UserCreateNestedOneWithoutBrutesInput
+    brutePets?: BrutePetCreateNestedManyWithoutBruteInput
     master?: BruteCreateNestedOneWithoutPupilsInput
     pupils?: BruteCreateNestedManyWithoutMasterInput
     clan?: ClanCreateNestedOneWithoutBrutesInput
@@ -91791,6 +93999,7 @@ export namespace Prisma {
     body?: string
     colors?: string
     weapons?: BruteCreateweaponsInput | $Enums.WeaponName[]
+    weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
     ascensions?: number
@@ -91809,6 +94018,7 @@ export namespace Prisma {
     eventTournamentWatchedDate?: Date | string | null
     eventTournamentRoundWatched?: number | null
     lastFight?: Date | string | null
+    lastFightAt?: Date | string | null
     fightsLeft?: number
     victories?: number
     losses?: number
@@ -91820,6 +94030,7 @@ export namespace Prisma {
     eventId?: string | null
     resets?: number
     clanRoleId?: string | null
+    brutePets?: BrutePetUncheckedCreateNestedManyWithoutBruteInput
     pupils?: BruteUncheckedCreateNestedManyWithoutMasterInput
     fights?: FightUncheckedCreateNestedManyWithoutBrute1Input
     fightsAsAdversary?: FightUncheckedCreateNestedManyWithoutBrute2Input
@@ -91883,6 +94094,7 @@ export namespace Prisma {
     body?: string
     colors?: string
     weapons?: BruteCreateweaponsInput | $Enums.WeaponName[]
+    weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
     ascensions?: number
@@ -91899,6 +94111,7 @@ export namespace Prisma {
     eventTournamentWatchedDate?: Date | string | null
     eventTournamentRoundWatched?: number | null
     lastFight?: Date | string | null
+    lastFightAt?: Date | string | null
     fightsLeft?: number
     victories?: number
     losses?: number
@@ -91908,6 +94121,7 @@ export namespace Prisma {
     tournamentWins?: number
     resets?: number
     user?: UserCreateNestedOneWithoutBrutesInput
+    brutePets?: BrutePetCreateNestedManyWithoutBruteInput
     master?: BruteCreateNestedOneWithoutPupilsInput
     pupils?: BruteCreateNestedManyWithoutMasterInput
     fights?: FightCreateNestedManyWithoutBrute1Input
@@ -91972,6 +94186,7 @@ export namespace Prisma {
     body?: string
     colors?: string
     weapons?: BruteCreateweaponsInput | $Enums.WeaponName[]
+    weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
     ascensions?: number
@@ -91989,6 +94204,7 @@ export namespace Prisma {
     eventTournamentWatchedDate?: Date | string | null
     eventTournamentRoundWatched?: number | null
     lastFight?: Date | string | null
+    lastFightAt?: Date | string | null
     fightsLeft?: number
     victories?: number
     losses?: number
@@ -92000,6 +94216,7 @@ export namespace Prisma {
     eventId?: string | null
     resets?: number
     clanRoleId?: string | null
+    brutePets?: BrutePetUncheckedCreateNestedManyWithoutBruteInput
     pupils?: BruteUncheckedCreateNestedManyWithoutMasterInput
     fights?: FightUncheckedCreateNestedManyWithoutBrute1Input
     fightsAsAdversary?: FightUncheckedCreateNestedManyWithoutBrute2Input
@@ -92069,6 +94286,7 @@ export namespace Prisma {
     body?: string
     colors?: string
     weapons?: BruteCreateweaponsInput | $Enums.WeaponName[]
+    weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
     ascensions?: number
@@ -92085,6 +94303,7 @@ export namespace Prisma {
     eventTournamentWatchedDate?: Date | string | null
     eventTournamentRoundWatched?: number | null
     lastFight?: Date | string | null
+    lastFightAt?: Date | string | null
     fightsLeft?: number
     victories?: number
     losses?: number
@@ -92094,6 +94313,7 @@ export namespace Prisma {
     tournamentWins?: number
     resets?: number
     user?: UserCreateNestedOneWithoutBrutesInput
+    brutePets?: BrutePetCreateNestedManyWithoutBruteInput
     master?: BruteCreateNestedOneWithoutPupilsInput
     pupils?: BruteCreateNestedManyWithoutMasterInput
     clan?: ClanCreateNestedOneWithoutBrutesInput
@@ -92158,6 +94378,7 @@ export namespace Prisma {
     body?: string
     colors?: string
     weapons?: BruteCreateweaponsInput | $Enums.WeaponName[]
+    weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
     ascensions?: number
@@ -92176,6 +94397,7 @@ export namespace Prisma {
     eventTournamentWatchedDate?: Date | string | null
     eventTournamentRoundWatched?: number | null
     lastFight?: Date | string | null
+    lastFightAt?: Date | string | null
     fightsLeft?: number
     victories?: number
     losses?: number
@@ -92186,6 +94408,7 @@ export namespace Prisma {
     eventId?: string | null
     resets?: number
     clanRoleId?: string | null
+    brutePets?: BrutePetUncheckedCreateNestedManyWithoutBruteInput
     pupils?: BruteUncheckedCreateNestedManyWithoutMasterInput
     fights?: FightUncheckedCreateNestedManyWithoutBrute1Input
     fightsAsAdversary?: FightUncheckedCreateNestedManyWithoutBrute2Input
@@ -92474,6 +94697,7 @@ export namespace Prisma {
     body?: StringFieldUpdateOperationsInput | string
     colors?: StringFieldUpdateOperationsInput | string
     weapons?: BruteUpdateweaponsInput | $Enums.WeaponName[]
+    weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
     ascensions?: IntFieldUpdateOperationsInput | number
@@ -92490,6 +94714,7 @@ export namespace Prisma {
     eventTournamentWatchedDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     eventTournamentRoundWatched?: NullableIntFieldUpdateOperationsInput | number | null
     lastFight?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastFightAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     fightsLeft?: IntFieldUpdateOperationsInput | number
     victories?: IntFieldUpdateOperationsInput | number
     losses?: IntFieldUpdateOperationsInput | number
@@ -92499,6 +94724,7 @@ export namespace Prisma {
     tournamentWins?: IntFieldUpdateOperationsInput | number
     resets?: IntFieldUpdateOperationsInput | number
     user?: UserUpdateOneWithoutBrutesNestedInput
+    brutePets?: BrutePetUpdateManyWithoutBruteNestedInput
     master?: BruteUpdateOneWithoutPupilsNestedInput
     pupils?: BruteUpdateManyWithoutMasterNestedInput
     clan?: ClanUpdateOneWithoutBrutesNestedInput
@@ -92563,6 +94789,7 @@ export namespace Prisma {
     body?: StringFieldUpdateOperationsInput | string
     colors?: StringFieldUpdateOperationsInput | string
     weapons?: BruteUpdateweaponsInput | $Enums.WeaponName[]
+    weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
     ascensions?: IntFieldUpdateOperationsInput | number
@@ -92581,6 +94808,7 @@ export namespace Prisma {
     eventTournamentWatchedDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     eventTournamentRoundWatched?: NullableIntFieldUpdateOperationsInput | number | null
     lastFight?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastFightAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     fightsLeft?: IntFieldUpdateOperationsInput | number
     victories?: IntFieldUpdateOperationsInput | number
     losses?: IntFieldUpdateOperationsInput | number
@@ -92592,6 +94820,7 @@ export namespace Prisma {
     eventId?: NullableStringFieldUpdateOperationsInput | string | null
     resets?: IntFieldUpdateOperationsInput | number
     clanRoleId?: NullableStringFieldUpdateOperationsInput | string | null
+    brutePets?: BrutePetUncheckedUpdateManyWithoutBruteNestedInput
     pupils?: BruteUncheckedUpdateManyWithoutMasterNestedInput
     fights?: FightUncheckedUpdateManyWithoutBrute1NestedInput
     fightsAsAdversary?: FightUncheckedUpdateManyWithoutBrute2NestedInput
@@ -92852,6 +95081,7 @@ export namespace Prisma {
     body?: string
     colors?: string
     weapons?: BruteCreateweaponsInput | $Enums.WeaponName[]
+    weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
     ascensions?: number
@@ -92868,6 +95098,7 @@ export namespace Prisma {
     eventTournamentWatchedDate?: Date | string | null
     eventTournamentRoundWatched?: number | null
     lastFight?: Date | string | null
+    lastFightAt?: Date | string | null
     fightsLeft?: number
     victories?: number
     losses?: number
@@ -92877,6 +95108,7 @@ export namespace Prisma {
     tournamentWins?: number
     resets?: number
     user?: UserCreateNestedOneWithoutBrutesInput
+    brutePets?: BrutePetCreateNestedManyWithoutBruteInput
     master?: BruteCreateNestedOneWithoutPupilsInput
     pupils?: BruteCreateNestedManyWithoutMasterInput
     clan?: ClanCreateNestedOneWithoutBrutesInput
@@ -92941,6 +95173,7 @@ export namespace Prisma {
     body?: string
     colors?: string
     weapons?: BruteCreateweaponsInput | $Enums.WeaponName[]
+    weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
     ascensions?: number
@@ -92959,6 +95192,7 @@ export namespace Prisma {
     eventTournamentWatchedDate?: Date | string | null
     eventTournamentRoundWatched?: number | null
     lastFight?: Date | string | null
+    lastFightAt?: Date | string | null
     fightsLeft?: number
     victories?: number
     losses?: number
@@ -92970,6 +95204,7 @@ export namespace Prisma {
     eventId?: string | null
     resets?: number
     clanRoleId?: string | null
+    brutePets?: BrutePetUncheckedCreateNestedManyWithoutBruteInput
     pupils?: BruteUncheckedCreateNestedManyWithoutMasterInput
     fights?: FightUncheckedCreateNestedManyWithoutBrute1Input
     fightsAsAdversary?: FightUncheckedCreateNestedManyWithoutBrute2Input
@@ -93119,6 +95354,7 @@ export namespace Prisma {
     body?: StringFieldUpdateOperationsInput | string
     colors?: StringFieldUpdateOperationsInput | string
     weapons?: BruteUpdateweaponsInput | $Enums.WeaponName[]
+    weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
     ascensions?: IntFieldUpdateOperationsInput | number
@@ -93135,6 +95371,7 @@ export namespace Prisma {
     eventTournamentWatchedDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     eventTournamentRoundWatched?: NullableIntFieldUpdateOperationsInput | number | null
     lastFight?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastFightAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     fightsLeft?: IntFieldUpdateOperationsInput | number
     victories?: IntFieldUpdateOperationsInput | number
     losses?: IntFieldUpdateOperationsInput | number
@@ -93144,6 +95381,7 @@ export namespace Prisma {
     tournamentWins?: IntFieldUpdateOperationsInput | number
     resets?: IntFieldUpdateOperationsInput | number
     user?: UserUpdateOneWithoutBrutesNestedInput
+    brutePets?: BrutePetUpdateManyWithoutBruteNestedInput
     master?: BruteUpdateOneWithoutPupilsNestedInput
     pupils?: BruteUpdateManyWithoutMasterNestedInput
     clan?: ClanUpdateOneWithoutBrutesNestedInput
@@ -93208,6 +95446,7 @@ export namespace Prisma {
     body?: StringFieldUpdateOperationsInput | string
     colors?: StringFieldUpdateOperationsInput | string
     weapons?: BruteUpdateweaponsInput | $Enums.WeaponName[]
+    weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
     ascensions?: IntFieldUpdateOperationsInput | number
@@ -93226,6 +95465,7 @@ export namespace Prisma {
     eventTournamentWatchedDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     eventTournamentRoundWatched?: NullableIntFieldUpdateOperationsInput | number | null
     lastFight?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastFightAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     fightsLeft?: IntFieldUpdateOperationsInput | number
     victories?: IntFieldUpdateOperationsInput | number
     losses?: IntFieldUpdateOperationsInput | number
@@ -93237,6 +95477,7 @@ export namespace Prisma {
     eventId?: NullableStringFieldUpdateOperationsInput | string | null
     resets?: IntFieldUpdateOperationsInput | number
     clanRoleId?: NullableStringFieldUpdateOperationsInput | string | null
+    brutePets?: BrutePetUncheckedUpdateManyWithoutBruteNestedInput
     pupils?: BruteUncheckedUpdateManyWithoutMasterNestedInput
     fights?: FightUncheckedUpdateManyWithoutBrute1NestedInput
     fightsAsAdversary?: FightUncheckedUpdateManyWithoutBrute2NestedInput
@@ -93340,6 +95581,7 @@ export namespace Prisma {
     body?: string
     colors?: string
     weapons?: BruteCreateweaponsInput | $Enums.WeaponName[]
+    weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
     ascensions?: number
@@ -93356,6 +95598,7 @@ export namespace Prisma {
     eventTournamentWatchedDate?: Date | string | null
     eventTournamentRoundWatched?: number | null
     lastFight?: Date | string | null
+    lastFightAt?: Date | string | null
     fightsLeft?: number
     victories?: number
     losses?: number
@@ -93365,6 +95608,7 @@ export namespace Prisma {
     tournamentWins?: number
     resets?: number
     user?: UserCreateNestedOneWithoutBrutesInput
+    brutePets?: BrutePetCreateNestedManyWithoutBruteInput
     master?: BruteCreateNestedOneWithoutPupilsInput
     pupils?: BruteCreateNestedManyWithoutMasterInput
     clan?: ClanCreateNestedOneWithoutBrutesInput
@@ -93429,6 +95673,7 @@ export namespace Prisma {
     body?: string
     colors?: string
     weapons?: BruteCreateweaponsInput | $Enums.WeaponName[]
+    weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
     ascensions?: number
@@ -93447,6 +95692,7 @@ export namespace Prisma {
     eventTournamentWatchedDate?: Date | string | null
     eventTournamentRoundWatched?: number | null
     lastFight?: Date | string | null
+    lastFightAt?: Date | string | null
     fightsLeft?: number
     victories?: number
     losses?: number
@@ -93458,6 +95704,7 @@ export namespace Prisma {
     eventId?: string | null
     resets?: number
     clanRoleId?: string | null
+    brutePets?: BrutePetUncheckedCreateNestedManyWithoutBruteInput
     pupils?: BruteUncheckedCreateNestedManyWithoutMasterInput
     fights?: FightUncheckedCreateNestedManyWithoutBrute1Input
     fightsAsAdversary?: FightUncheckedCreateNestedManyWithoutBrute2Input
@@ -93567,6 +95814,7 @@ export namespace Prisma {
     body?: StringFieldUpdateOperationsInput | string
     colors?: StringFieldUpdateOperationsInput | string
     weapons?: BruteUpdateweaponsInput | $Enums.WeaponName[]
+    weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
     ascensions?: IntFieldUpdateOperationsInput | number
@@ -93583,6 +95831,7 @@ export namespace Prisma {
     eventTournamentWatchedDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     eventTournamentRoundWatched?: NullableIntFieldUpdateOperationsInput | number | null
     lastFight?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastFightAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     fightsLeft?: IntFieldUpdateOperationsInput | number
     victories?: IntFieldUpdateOperationsInput | number
     losses?: IntFieldUpdateOperationsInput | number
@@ -93592,6 +95841,7 @@ export namespace Prisma {
     tournamentWins?: IntFieldUpdateOperationsInput | number
     resets?: IntFieldUpdateOperationsInput | number
     user?: UserUpdateOneWithoutBrutesNestedInput
+    brutePets?: BrutePetUpdateManyWithoutBruteNestedInput
     master?: BruteUpdateOneWithoutPupilsNestedInput
     pupils?: BruteUpdateManyWithoutMasterNestedInput
     clan?: ClanUpdateOneWithoutBrutesNestedInput
@@ -93656,6 +95906,7 @@ export namespace Prisma {
     body?: StringFieldUpdateOperationsInput | string
     colors?: StringFieldUpdateOperationsInput | string
     weapons?: BruteUpdateweaponsInput | $Enums.WeaponName[]
+    weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
     ascensions?: IntFieldUpdateOperationsInput | number
@@ -93674,6 +95925,7 @@ export namespace Prisma {
     eventTournamentWatchedDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     eventTournamentRoundWatched?: NullableIntFieldUpdateOperationsInput | number | null
     lastFight?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastFightAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     fightsLeft?: IntFieldUpdateOperationsInput | number
     victories?: IntFieldUpdateOperationsInput | number
     losses?: IntFieldUpdateOperationsInput | number
@@ -93685,6 +95937,7 @@ export namespace Prisma {
     eventId?: NullableStringFieldUpdateOperationsInput | string | null
     resets?: IntFieldUpdateOperationsInput | number
     clanRoleId?: NullableStringFieldUpdateOperationsInput | string | null
+    brutePets?: BrutePetUncheckedUpdateManyWithoutBruteNestedInput
     pupils?: BruteUncheckedUpdateManyWithoutMasterNestedInput
     fights?: FightUncheckedUpdateManyWithoutBrute1NestedInput
     fightsAsAdversary?: FightUncheckedUpdateManyWithoutBrute2NestedInput
@@ -93743,6 +95996,7 @@ export namespace Prisma {
     body?: string
     colors?: string
     weapons?: BruteCreateweaponsInput | $Enums.WeaponName[]
+    weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
     ascensions?: number
@@ -93759,6 +96013,7 @@ export namespace Prisma {
     eventTournamentWatchedDate?: Date | string | null
     eventTournamentRoundWatched?: number | null
     lastFight?: Date | string | null
+    lastFightAt?: Date | string | null
     fightsLeft?: number
     victories?: number
     losses?: number
@@ -93768,6 +96023,7 @@ export namespace Prisma {
     tournamentWins?: number
     resets?: number
     user?: UserCreateNestedOneWithoutBrutesInput
+    brutePets?: BrutePetCreateNestedManyWithoutBruteInput
     master?: BruteCreateNestedOneWithoutPupilsInput
     pupils?: BruteCreateNestedManyWithoutMasterInput
     clan?: ClanCreateNestedOneWithoutBrutesInput
@@ -93832,6 +96088,7 @@ export namespace Prisma {
     body?: string
     colors?: string
     weapons?: BruteCreateweaponsInput | $Enums.WeaponName[]
+    weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
     ascensions?: number
@@ -93850,6 +96107,7 @@ export namespace Prisma {
     eventTournamentWatchedDate?: Date | string | null
     eventTournamentRoundWatched?: number | null
     lastFight?: Date | string | null
+    lastFightAt?: Date | string | null
     fightsLeft?: number
     victories?: number
     losses?: number
@@ -93861,6 +96119,7 @@ export namespace Prisma {
     eventId?: string | null
     resets?: number
     clanRoleId?: string | null
+    brutePets?: BrutePetUncheckedCreateNestedManyWithoutBruteInput
     pupils?: BruteUncheckedCreateNestedManyWithoutMasterInput
     fights?: FightUncheckedCreateNestedManyWithoutBrute1Input
     fightsAsAdversary?: FightUncheckedCreateNestedManyWithoutBrute2Input
@@ -93980,6 +96239,7 @@ export namespace Prisma {
     body?: StringFieldUpdateOperationsInput | string
     colors?: StringFieldUpdateOperationsInput | string
     weapons?: BruteUpdateweaponsInput | $Enums.WeaponName[]
+    weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
     ascensions?: IntFieldUpdateOperationsInput | number
@@ -93996,6 +96256,7 @@ export namespace Prisma {
     eventTournamentWatchedDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     eventTournamentRoundWatched?: NullableIntFieldUpdateOperationsInput | number | null
     lastFight?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastFightAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     fightsLeft?: IntFieldUpdateOperationsInput | number
     victories?: IntFieldUpdateOperationsInput | number
     losses?: IntFieldUpdateOperationsInput | number
@@ -94005,6 +96266,7 @@ export namespace Prisma {
     tournamentWins?: IntFieldUpdateOperationsInput | number
     resets?: IntFieldUpdateOperationsInput | number
     user?: UserUpdateOneWithoutBrutesNestedInput
+    brutePets?: BrutePetUpdateManyWithoutBruteNestedInput
     master?: BruteUpdateOneWithoutPupilsNestedInput
     pupils?: BruteUpdateManyWithoutMasterNestedInput
     clan?: ClanUpdateOneWithoutBrutesNestedInput
@@ -94069,6 +96331,7 @@ export namespace Prisma {
     body?: StringFieldUpdateOperationsInput | string
     colors?: StringFieldUpdateOperationsInput | string
     weapons?: BruteUpdateweaponsInput | $Enums.WeaponName[]
+    weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
     ascensions?: IntFieldUpdateOperationsInput | number
@@ -94087,6 +96350,7 @@ export namespace Prisma {
     eventTournamentWatchedDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     eventTournamentRoundWatched?: NullableIntFieldUpdateOperationsInput | number | null
     lastFight?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastFightAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     fightsLeft?: IntFieldUpdateOperationsInput | number
     victories?: IntFieldUpdateOperationsInput | number
     losses?: IntFieldUpdateOperationsInput | number
@@ -94098,6 +96362,7 @@ export namespace Prisma {
     eventId?: NullableStringFieldUpdateOperationsInput | string | null
     resets?: IntFieldUpdateOperationsInput | number
     clanRoleId?: NullableStringFieldUpdateOperationsInput | string | null
+    brutePets?: BrutePetUncheckedUpdateManyWithoutBruteNestedInput
     pupils?: BruteUncheckedUpdateManyWithoutMasterNestedInput
     fights?: FightUncheckedUpdateManyWithoutBrute1NestedInput
     fightsAsAdversary?: FightUncheckedUpdateManyWithoutBrute2NestedInput
@@ -94638,6 +96903,7 @@ export namespace Prisma {
     body?: string
     colors?: string
     weapons?: BruteCreateweaponsInput | $Enums.WeaponName[]
+    weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
     ascensions?: number
@@ -94654,6 +96920,7 @@ export namespace Prisma {
     eventTournamentWatchedDate?: Date | string | null
     eventTournamentRoundWatched?: number | null
     lastFight?: Date | string | null
+    lastFightAt?: Date | string | null
     fightsLeft?: number
     victories?: number
     losses?: number
@@ -94663,6 +96930,7 @@ export namespace Prisma {
     tournamentWins?: number
     resets?: number
     user?: UserCreateNestedOneWithoutBrutesInput
+    brutePets?: BrutePetCreateNestedManyWithoutBruteInput
     master?: BruteCreateNestedOneWithoutPupilsInput
     pupils?: BruteCreateNestedManyWithoutMasterInput
     clan?: ClanCreateNestedOneWithoutBrutesInput
@@ -94727,6 +96995,7 @@ export namespace Prisma {
     body?: string
     colors?: string
     weapons?: BruteCreateweaponsInput | $Enums.WeaponName[]
+    weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
     ascensions?: number
@@ -94745,6 +97014,7 @@ export namespace Prisma {
     eventTournamentWatchedDate?: Date | string | null
     eventTournamentRoundWatched?: number | null
     lastFight?: Date | string | null
+    lastFightAt?: Date | string | null
     fightsLeft?: number
     victories?: number
     losses?: number
@@ -94756,6 +97026,7 @@ export namespace Prisma {
     eventId?: string | null
     resets?: number
     clanRoleId?: string | null
+    brutePets?: BrutePetUncheckedCreateNestedManyWithoutBruteInput
     pupils?: BruteUncheckedCreateNestedManyWithoutMasterInput
     fights?: FightUncheckedCreateNestedManyWithoutBrute1Input
     fightsAsAdversary?: FightUncheckedCreateNestedManyWithoutBrute2Input
@@ -94819,6 +97090,7 @@ export namespace Prisma {
     body?: string
     colors?: string
     weapons?: BruteCreateweaponsInput | $Enums.WeaponName[]
+    weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
     ascensions?: number
@@ -94835,6 +97107,7 @@ export namespace Prisma {
     eventTournamentWatchedDate?: Date | string | null
     eventTournamentRoundWatched?: number | null
     lastFight?: Date | string | null
+    lastFightAt?: Date | string | null
     fightsLeft?: number
     victories?: number
     losses?: number
@@ -94844,6 +97117,7 @@ export namespace Prisma {
     tournamentWins?: number
     resets?: number
     user?: UserCreateNestedOneWithoutBrutesInput
+    brutePets?: BrutePetCreateNestedManyWithoutBruteInput
     master?: BruteCreateNestedOneWithoutPupilsInput
     pupils?: BruteCreateNestedManyWithoutMasterInput
     clan?: ClanCreateNestedOneWithoutBrutesInput
@@ -94908,6 +97182,7 @@ export namespace Prisma {
     body?: string
     colors?: string
     weapons?: BruteCreateweaponsInput | $Enums.WeaponName[]
+    weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
     ascensions?: number
@@ -94926,6 +97201,7 @@ export namespace Prisma {
     eventTournamentWatchedDate?: Date | string | null
     eventTournamentRoundWatched?: number | null
     lastFight?: Date | string | null
+    lastFightAt?: Date | string | null
     fightsLeft?: number
     victories?: number
     losses?: number
@@ -94937,6 +97213,7 @@ export namespace Prisma {
     eventId?: string | null
     resets?: number
     clanRoleId?: string | null
+    brutePets?: BrutePetUncheckedCreateNestedManyWithoutBruteInput
     pupils?: BruteUncheckedCreateNestedManyWithoutMasterInput
     fights?: FightUncheckedCreateNestedManyWithoutBrute1Input
     fightsAsAdversary?: FightUncheckedCreateNestedManyWithoutBrute2Input
@@ -95075,6 +97352,7 @@ export namespace Prisma {
     body?: string
     colors?: string
     weapons?: BruteCreateweaponsInput | $Enums.WeaponName[]
+    weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
     ascensions?: number
@@ -95091,6 +97369,7 @@ export namespace Prisma {
     eventTournamentWatchedDate?: Date | string | null
     eventTournamentRoundWatched?: number | null
     lastFight?: Date | string | null
+    lastFightAt?: Date | string | null
     fightsLeft?: number
     victories?: number
     losses?: number
@@ -95100,6 +97379,7 @@ export namespace Prisma {
     tournamentWins?: number
     resets?: number
     user?: UserCreateNestedOneWithoutBrutesInput
+    brutePets?: BrutePetCreateNestedManyWithoutBruteInput
     master?: BruteCreateNestedOneWithoutPupilsInput
     pupils?: BruteCreateNestedManyWithoutMasterInput
     clan?: ClanCreateNestedOneWithoutBrutesInput
@@ -95164,6 +97444,7 @@ export namespace Prisma {
     body?: string
     colors?: string
     weapons?: BruteCreateweaponsInput | $Enums.WeaponName[]
+    weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
     ascensions?: number
@@ -95182,6 +97463,7 @@ export namespace Prisma {
     eventTournamentWatchedDate?: Date | string | null
     eventTournamentRoundWatched?: number | null
     lastFight?: Date | string | null
+    lastFightAt?: Date | string | null
     fightsLeft?: number
     victories?: number
     losses?: number
@@ -95193,6 +97475,7 @@ export namespace Prisma {
     eventId?: string | null
     resets?: number
     clanRoleId?: string | null
+    brutePets?: BrutePetUncheckedCreateNestedManyWithoutBruteInput
     pupils?: BruteUncheckedCreateNestedManyWithoutMasterInput
     fights?: FightUncheckedCreateNestedManyWithoutBrute1Input
     fightsAsAdversary?: FightUncheckedCreateNestedManyWithoutBrute2Input
@@ -95360,6 +97643,7 @@ export namespace Prisma {
     body?: StringFieldUpdateOperationsInput | string
     colors?: StringFieldUpdateOperationsInput | string
     weapons?: BruteUpdateweaponsInput | $Enums.WeaponName[]
+    weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
     ascensions?: IntFieldUpdateOperationsInput | number
@@ -95376,6 +97660,7 @@ export namespace Prisma {
     eventTournamentWatchedDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     eventTournamentRoundWatched?: NullableIntFieldUpdateOperationsInput | number | null
     lastFight?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastFightAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     fightsLeft?: IntFieldUpdateOperationsInput | number
     victories?: IntFieldUpdateOperationsInput | number
     losses?: IntFieldUpdateOperationsInput | number
@@ -95385,6 +97670,7 @@ export namespace Prisma {
     tournamentWins?: IntFieldUpdateOperationsInput | number
     resets?: IntFieldUpdateOperationsInput | number
     user?: UserUpdateOneWithoutBrutesNestedInput
+    brutePets?: BrutePetUpdateManyWithoutBruteNestedInput
     master?: BruteUpdateOneWithoutPupilsNestedInput
     pupils?: BruteUpdateManyWithoutMasterNestedInput
     clan?: ClanUpdateOneWithoutBrutesNestedInput
@@ -95449,6 +97735,7 @@ export namespace Prisma {
     body?: StringFieldUpdateOperationsInput | string
     colors?: StringFieldUpdateOperationsInput | string
     weapons?: BruteUpdateweaponsInput | $Enums.WeaponName[]
+    weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
     ascensions?: IntFieldUpdateOperationsInput | number
@@ -95467,6 +97754,7 @@ export namespace Prisma {
     eventTournamentWatchedDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     eventTournamentRoundWatched?: NullableIntFieldUpdateOperationsInput | number | null
     lastFight?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastFightAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     fightsLeft?: IntFieldUpdateOperationsInput | number
     victories?: IntFieldUpdateOperationsInput | number
     losses?: IntFieldUpdateOperationsInput | number
@@ -95478,6 +97766,7 @@ export namespace Prisma {
     eventId?: NullableStringFieldUpdateOperationsInput | string | null
     resets?: IntFieldUpdateOperationsInput | number
     clanRoleId?: NullableStringFieldUpdateOperationsInput | string | null
+    brutePets?: BrutePetUncheckedUpdateManyWithoutBruteNestedInput
     pupils?: BruteUncheckedUpdateManyWithoutMasterNestedInput
     fights?: FightUncheckedUpdateManyWithoutBrute1NestedInput
     fightsAsAdversary?: FightUncheckedUpdateManyWithoutBrute2NestedInput
@@ -95635,6 +97924,7 @@ export namespace Prisma {
     body?: string
     colors?: string
     weapons?: BruteCreateweaponsInput | $Enums.WeaponName[]
+    weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
     ascensions?: number
@@ -95651,6 +97941,7 @@ export namespace Prisma {
     eventTournamentWatchedDate?: Date | string | null
     eventTournamentRoundWatched?: number | null
     lastFight?: Date | string | null
+    lastFightAt?: Date | string | null
     fightsLeft?: number
     victories?: number
     losses?: number
@@ -95660,6 +97951,7 @@ export namespace Prisma {
     tournamentWins?: number
     resets?: number
     user?: UserCreateNestedOneWithoutBrutesInput
+    brutePets?: BrutePetCreateNestedManyWithoutBruteInput
     master?: BruteCreateNestedOneWithoutPupilsInput
     pupils?: BruteCreateNestedManyWithoutMasterInput
     clan?: ClanCreateNestedOneWithoutBrutesInput
@@ -95724,6 +98016,7 @@ export namespace Prisma {
     body?: string
     colors?: string
     weapons?: BruteCreateweaponsInput | $Enums.WeaponName[]
+    weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
     ascensions?: number
@@ -95742,6 +98035,7 @@ export namespace Prisma {
     eventTournamentWatchedDate?: Date | string | null
     eventTournamentRoundWatched?: number | null
     lastFight?: Date | string | null
+    lastFightAt?: Date | string | null
     fightsLeft?: number
     victories?: number
     losses?: number
@@ -95752,6 +98046,7 @@ export namespace Prisma {
     tournamentWins?: number
     resets?: number
     clanRoleId?: string | null
+    brutePets?: BrutePetUncheckedCreateNestedManyWithoutBruteInput
     pupils?: BruteUncheckedCreateNestedManyWithoutMasterInput
     fights?: FightUncheckedCreateNestedManyWithoutBrute1Input
     fightsAsAdversary?: FightUncheckedCreateNestedManyWithoutBrute2Input
@@ -95844,6 +98139,7 @@ export namespace Prisma {
     body?: string
     colors?: string
     weapons?: BruteCreateweaponsInput | $Enums.WeaponName[]
+    weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
     ascensions?: number
@@ -95860,6 +98156,7 @@ export namespace Prisma {
     eventTournamentWatchedDate?: Date | string | null
     eventTournamentRoundWatched?: number | null
     lastFight?: Date | string | null
+    lastFightAt?: Date | string | null
     fightsLeft?: number
     victories?: number
     losses?: number
@@ -95869,6 +98166,7 @@ export namespace Prisma {
     tournamentWins?: number
     resets?: number
     user?: UserCreateNestedOneWithoutBrutesInput
+    brutePets?: BrutePetCreateNestedManyWithoutBruteInput
     master?: BruteCreateNestedOneWithoutPupilsInput
     pupils?: BruteCreateNestedManyWithoutMasterInput
     clan?: ClanCreateNestedOneWithoutBrutesInput
@@ -95933,6 +98231,7 @@ export namespace Prisma {
     body?: string
     colors?: string
     weapons?: BruteCreateweaponsInput | $Enums.WeaponName[]
+    weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
     ascensions?: number
@@ -95951,6 +98250,7 @@ export namespace Prisma {
     eventTournamentWatchedDate?: Date | string | null
     eventTournamentRoundWatched?: number | null
     lastFight?: Date | string | null
+    lastFightAt?: Date | string | null
     fightsLeft?: number
     victories?: number
     losses?: number
@@ -95962,6 +98262,7 @@ export namespace Prisma {
     eventId?: string | null
     resets?: number
     clanRoleId?: string | null
+    brutePets?: BrutePetUncheckedCreateNestedManyWithoutBruteInput
     pupils?: BruteUncheckedCreateNestedManyWithoutMasterInput
     fights?: FightUncheckedCreateNestedManyWithoutBrute1Input
     fightsAsAdversary?: FightUncheckedCreateNestedManyWithoutBrute2Input
@@ -96081,6 +98382,7 @@ export namespace Prisma {
     body?: StringFieldUpdateOperationsInput | string
     colors?: StringFieldUpdateOperationsInput | string
     weapons?: BruteUpdateweaponsInput | $Enums.WeaponName[]
+    weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
     ascensions?: IntFieldUpdateOperationsInput | number
@@ -96097,6 +98399,7 @@ export namespace Prisma {
     eventTournamentWatchedDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     eventTournamentRoundWatched?: NullableIntFieldUpdateOperationsInput | number | null
     lastFight?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastFightAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     fightsLeft?: IntFieldUpdateOperationsInput | number
     victories?: IntFieldUpdateOperationsInput | number
     losses?: IntFieldUpdateOperationsInput | number
@@ -96106,6 +98409,7 @@ export namespace Prisma {
     tournamentWins?: IntFieldUpdateOperationsInput | number
     resets?: IntFieldUpdateOperationsInput | number
     user?: UserUpdateOneWithoutBrutesNestedInput
+    brutePets?: BrutePetUpdateManyWithoutBruteNestedInput
     master?: BruteUpdateOneWithoutPupilsNestedInput
     pupils?: BruteUpdateManyWithoutMasterNestedInput
     clan?: ClanUpdateOneWithoutBrutesNestedInput
@@ -96170,6 +98474,7 @@ export namespace Prisma {
     body?: StringFieldUpdateOperationsInput | string
     colors?: StringFieldUpdateOperationsInput | string
     weapons?: BruteUpdateweaponsInput | $Enums.WeaponName[]
+    weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
     ascensions?: IntFieldUpdateOperationsInput | number
@@ -96188,6 +98493,7 @@ export namespace Prisma {
     eventTournamentWatchedDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     eventTournamentRoundWatched?: NullableIntFieldUpdateOperationsInput | number | null
     lastFight?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastFightAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     fightsLeft?: IntFieldUpdateOperationsInput | number
     victories?: IntFieldUpdateOperationsInput | number
     losses?: IntFieldUpdateOperationsInput | number
@@ -96199,6 +98505,7 @@ export namespace Prisma {
     eventId?: NullableStringFieldUpdateOperationsInput | string | null
     resets?: IntFieldUpdateOperationsInput | number
     clanRoleId?: NullableStringFieldUpdateOperationsInput | string | null
+    brutePets?: BrutePetUncheckedUpdateManyWithoutBruteNestedInput
     pupils?: BruteUncheckedUpdateManyWithoutMasterNestedInput
     fights?: FightUncheckedUpdateManyWithoutBrute1NestedInput
     fightsAsAdversary?: FightUncheckedUpdateManyWithoutBrute2NestedInput
@@ -96494,6 +98801,7 @@ export namespace Prisma {
     body?: string
     colors?: string
     weapons?: BruteCreateweaponsInput | $Enums.WeaponName[]
+    weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
     ascensions?: number
@@ -96510,6 +98818,7 @@ export namespace Prisma {
     eventTournamentWatchedDate?: Date | string | null
     eventTournamentRoundWatched?: number | null
     lastFight?: Date | string | null
+    lastFightAt?: Date | string | null
     fightsLeft?: number
     victories?: number
     losses?: number
@@ -96519,6 +98828,7 @@ export namespace Prisma {
     tournamentWins?: number
     resets?: number
     user?: UserCreateNestedOneWithoutBrutesInput
+    brutePets?: BrutePetCreateNestedManyWithoutBruteInput
     master?: BruteCreateNestedOneWithoutPupilsInput
     pupils?: BruteCreateNestedManyWithoutMasterInput
     clan?: ClanCreateNestedOneWithoutBrutesInput
@@ -96583,6 +98893,7 @@ export namespace Prisma {
     body?: string
     colors?: string
     weapons?: BruteCreateweaponsInput | $Enums.WeaponName[]
+    weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
     ascensions?: number
@@ -96601,6 +98912,7 @@ export namespace Prisma {
     eventTournamentWatchedDate?: Date | string | null
     eventTournamentRoundWatched?: number | null
     lastFight?: Date | string | null
+    lastFightAt?: Date | string | null
     fightsLeft?: number
     victories?: number
     losses?: number
@@ -96611,6 +98923,7 @@ export namespace Prisma {
     tournamentWins?: number
     eventId?: string | null
     resets?: number
+    brutePets?: BrutePetUncheckedCreateNestedManyWithoutBruteInput
     pupils?: BruteUncheckedCreateNestedManyWithoutMasterInput
     fights?: FightUncheckedCreateNestedManyWithoutBrute1Input
     fightsAsAdversary?: FightUncheckedCreateNestedManyWithoutBrute2Input
@@ -96939,6 +99252,7 @@ export namespace Prisma {
     body?: string
     colors?: string
     weapons?: BruteCreateweaponsInput | $Enums.WeaponName[]
+    weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
     ascensions?: number
@@ -96955,6 +99269,7 @@ export namespace Prisma {
     eventTournamentWatchedDate?: Date | string | null
     eventTournamentRoundWatched?: number | null
     lastFight?: Date | string | null
+    lastFightAt?: Date | string | null
     fightsLeft?: number
     victories?: number
     losses?: number
@@ -96964,6 +99279,7 @@ export namespace Prisma {
     tournamentWins?: number
     resets?: number
     user?: UserCreateNestedOneWithoutBrutesInput
+    brutePets?: BrutePetCreateNestedManyWithoutBruteInput
     master?: BruteCreateNestedOneWithoutPupilsInput
     pupils?: BruteCreateNestedManyWithoutMasterInput
     clan?: ClanCreateNestedOneWithoutBrutesInput
@@ -97028,6 +99344,7 @@ export namespace Prisma {
     body?: string
     colors?: string
     weapons?: BruteCreateweaponsInput | $Enums.WeaponName[]
+    weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
     ascensions?: number
@@ -97046,6 +99363,7 @@ export namespace Prisma {
     eventTournamentWatchedDate?: Date | string | null
     eventTournamentRoundWatched?: number | null
     lastFight?: Date | string | null
+    lastFightAt?: Date | string | null
     fightsLeft?: number
     victories?: number
     losses?: number
@@ -97057,6 +99375,7 @@ export namespace Prisma {
     eventId?: string | null
     resets?: number
     clanRoleId?: string | null
+    brutePets?: BrutePetUncheckedCreateNestedManyWithoutBruteInput
     pupils?: BruteUncheckedCreateNestedManyWithoutMasterInput
     fights?: FightUncheckedCreateNestedManyWithoutBrute1Input
     fightsAsAdversary?: FightUncheckedCreateNestedManyWithoutBrute2Input
@@ -97131,6 +99450,7 @@ export namespace Prisma {
     body?: StringFieldUpdateOperationsInput | string
     colors?: StringFieldUpdateOperationsInput | string
     weapons?: BruteUpdateweaponsInput | $Enums.WeaponName[]
+    weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
     ascensions?: IntFieldUpdateOperationsInput | number
@@ -97147,6 +99467,7 @@ export namespace Prisma {
     eventTournamentWatchedDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     eventTournamentRoundWatched?: NullableIntFieldUpdateOperationsInput | number | null
     lastFight?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastFightAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     fightsLeft?: IntFieldUpdateOperationsInput | number
     victories?: IntFieldUpdateOperationsInput | number
     losses?: IntFieldUpdateOperationsInput | number
@@ -97156,6 +99477,7 @@ export namespace Prisma {
     tournamentWins?: IntFieldUpdateOperationsInput | number
     resets?: IntFieldUpdateOperationsInput | number
     user?: UserUpdateOneWithoutBrutesNestedInput
+    brutePets?: BrutePetUpdateManyWithoutBruteNestedInput
     master?: BruteUpdateOneWithoutPupilsNestedInput
     pupils?: BruteUpdateManyWithoutMasterNestedInput
     clan?: ClanUpdateOneWithoutBrutesNestedInput
@@ -97220,6 +99542,7 @@ export namespace Prisma {
     body?: StringFieldUpdateOperationsInput | string
     colors?: StringFieldUpdateOperationsInput | string
     weapons?: BruteUpdateweaponsInput | $Enums.WeaponName[]
+    weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
     ascensions?: IntFieldUpdateOperationsInput | number
@@ -97238,6 +99561,7 @@ export namespace Prisma {
     eventTournamentWatchedDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     eventTournamentRoundWatched?: NullableIntFieldUpdateOperationsInput | number | null
     lastFight?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastFightAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     fightsLeft?: IntFieldUpdateOperationsInput | number
     victories?: IntFieldUpdateOperationsInput | number
     losses?: IntFieldUpdateOperationsInput | number
@@ -97249,6 +99573,7 @@ export namespace Prisma {
     eventId?: NullableStringFieldUpdateOperationsInput | string | null
     resets?: IntFieldUpdateOperationsInput | number
     clanRoleId?: NullableStringFieldUpdateOperationsInput | string | null
+    brutePets?: BrutePetUncheckedUpdateManyWithoutBruteNestedInput
     pupils?: BruteUncheckedUpdateManyWithoutMasterNestedInput
     fights?: FightUncheckedUpdateManyWithoutBrute1NestedInput
     fightsAsAdversary?: FightUncheckedUpdateManyWithoutBrute2NestedInput
@@ -97499,6 +99824,7 @@ export namespace Prisma {
     body?: string
     colors?: string
     weapons?: BruteCreateweaponsInput | $Enums.WeaponName[]
+    weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
     ascensions?: number
@@ -97515,6 +99841,7 @@ export namespace Prisma {
     eventTournamentWatchedDate?: Date | string | null
     eventTournamentRoundWatched?: number | null
     lastFight?: Date | string | null
+    lastFightAt?: Date | string | null
     fightsLeft?: number
     victories?: number
     losses?: number
@@ -97524,6 +99851,7 @@ export namespace Prisma {
     tournamentWins?: number
     resets?: number
     user?: UserCreateNestedOneWithoutBrutesInput
+    brutePets?: BrutePetCreateNestedManyWithoutBruteInput
     master?: BruteCreateNestedOneWithoutPupilsInput
     pupils?: BruteCreateNestedManyWithoutMasterInput
     clan?: ClanCreateNestedOneWithoutBrutesInput
@@ -97588,6 +99916,7 @@ export namespace Prisma {
     body?: string
     colors?: string
     weapons?: BruteCreateweaponsInput | $Enums.WeaponName[]
+    weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
     ascensions?: number
@@ -97606,6 +99935,7 @@ export namespace Prisma {
     eventTournamentWatchedDate?: Date | string | null
     eventTournamentRoundWatched?: number | null
     lastFight?: Date | string | null
+    lastFightAt?: Date | string | null
     fightsLeft?: number
     victories?: number
     losses?: number
@@ -97617,6 +99947,7 @@ export namespace Prisma {
     eventId?: string | null
     resets?: number
     clanRoleId?: string | null
+    brutePets?: BrutePetUncheckedCreateNestedManyWithoutBruteInput
     pupils?: BruteUncheckedCreateNestedManyWithoutMasterInput
     fights?: FightUncheckedCreateNestedManyWithoutBrute1Input
     fightsAsAdversary?: FightUncheckedCreateNestedManyWithoutBrute2Input
@@ -97691,6 +100022,7 @@ export namespace Prisma {
     body?: StringFieldUpdateOperationsInput | string
     colors?: StringFieldUpdateOperationsInput | string
     weapons?: BruteUpdateweaponsInput | $Enums.WeaponName[]
+    weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
     ascensions?: IntFieldUpdateOperationsInput | number
@@ -97707,6 +100039,7 @@ export namespace Prisma {
     eventTournamentWatchedDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     eventTournamentRoundWatched?: NullableIntFieldUpdateOperationsInput | number | null
     lastFight?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastFightAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     fightsLeft?: IntFieldUpdateOperationsInput | number
     victories?: IntFieldUpdateOperationsInput | number
     losses?: IntFieldUpdateOperationsInput | number
@@ -97716,6 +100049,7 @@ export namespace Prisma {
     tournamentWins?: IntFieldUpdateOperationsInput | number
     resets?: IntFieldUpdateOperationsInput | number
     user?: UserUpdateOneWithoutBrutesNestedInput
+    brutePets?: BrutePetUpdateManyWithoutBruteNestedInput
     master?: BruteUpdateOneWithoutPupilsNestedInput
     pupils?: BruteUpdateManyWithoutMasterNestedInput
     clan?: ClanUpdateOneWithoutBrutesNestedInput
@@ -97780,6 +100114,7 @@ export namespace Prisma {
     body?: StringFieldUpdateOperationsInput | string
     colors?: StringFieldUpdateOperationsInput | string
     weapons?: BruteUpdateweaponsInput | $Enums.WeaponName[]
+    weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
     ascensions?: IntFieldUpdateOperationsInput | number
@@ -97798,6 +100133,7 @@ export namespace Prisma {
     eventTournamentWatchedDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     eventTournamentRoundWatched?: NullableIntFieldUpdateOperationsInput | number | null
     lastFight?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastFightAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     fightsLeft?: IntFieldUpdateOperationsInput | number
     victories?: IntFieldUpdateOperationsInput | number
     losses?: IntFieldUpdateOperationsInput | number
@@ -97809,6 +100145,7 @@ export namespace Prisma {
     eventId?: NullableStringFieldUpdateOperationsInput | string | null
     resets?: IntFieldUpdateOperationsInput | number
     clanRoleId?: NullableStringFieldUpdateOperationsInput | string | null
+    brutePets?: BrutePetUncheckedUpdateManyWithoutBruteNestedInput
     pupils?: BruteUncheckedUpdateManyWithoutMasterNestedInput
     fights?: FightUncheckedUpdateManyWithoutBrute1NestedInput
     fightsAsAdversary?: FightUncheckedUpdateManyWithoutBrute2NestedInput
@@ -97896,6 +100233,7 @@ export namespace Prisma {
     body?: string
     colors?: string
     weapons?: BruteCreateweaponsInput | $Enums.WeaponName[]
+    weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
     ascensions?: number
@@ -97914,6 +100252,7 @@ export namespace Prisma {
     eventTournamentWatchedDate?: Date | string | null
     eventTournamentRoundWatched?: number | null
     lastFight?: Date | string | null
+    lastFightAt?: Date | string | null
     fightsLeft?: number
     victories?: number
     losses?: number
@@ -98145,6 +100484,7 @@ export namespace Prisma {
     body?: StringFieldUpdateOperationsInput | string
     colors?: StringFieldUpdateOperationsInput | string
     weapons?: BruteUpdateweaponsInput | $Enums.WeaponName[]
+    weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
     ascensions?: IntFieldUpdateOperationsInput | number
@@ -98161,6 +100501,7 @@ export namespace Prisma {
     eventTournamentWatchedDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     eventTournamentRoundWatched?: NullableIntFieldUpdateOperationsInput | number | null
     lastFight?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastFightAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     fightsLeft?: IntFieldUpdateOperationsInput | number
     victories?: IntFieldUpdateOperationsInput | number
     losses?: IntFieldUpdateOperationsInput | number
@@ -98169,6 +100510,7 @@ export namespace Prisma {
     favorite?: BoolFieldUpdateOperationsInput | boolean
     tournamentWins?: IntFieldUpdateOperationsInput | number
     resets?: IntFieldUpdateOperationsInput | number
+    brutePets?: BrutePetUpdateManyWithoutBruteNestedInput
     master?: BruteUpdateOneWithoutPupilsNestedInput
     pupils?: BruteUpdateManyWithoutMasterNestedInput
     clan?: ClanUpdateOneWithoutBrutesNestedInput
@@ -98233,6 +100575,7 @@ export namespace Prisma {
     body?: StringFieldUpdateOperationsInput | string
     colors?: StringFieldUpdateOperationsInput | string
     weapons?: BruteUpdateweaponsInput | $Enums.WeaponName[]
+    weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
     ascensions?: IntFieldUpdateOperationsInput | number
@@ -98251,6 +100594,7 @@ export namespace Prisma {
     eventTournamentWatchedDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     eventTournamentRoundWatched?: NullableIntFieldUpdateOperationsInput | number | null
     lastFight?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastFightAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     fightsLeft?: IntFieldUpdateOperationsInput | number
     victories?: IntFieldUpdateOperationsInput | number
     losses?: IntFieldUpdateOperationsInput | number
@@ -98262,6 +100606,7 @@ export namespace Prisma {
     eventId?: NullableStringFieldUpdateOperationsInput | string | null
     resets?: IntFieldUpdateOperationsInput | number
     clanRoleId?: NullableStringFieldUpdateOperationsInput | string | null
+    brutePets?: BrutePetUncheckedUpdateManyWithoutBruteNestedInput
     pupils?: BruteUncheckedUpdateManyWithoutMasterNestedInput
     fights?: FightUncheckedUpdateManyWithoutBrute1NestedInput
     fightsAsAdversary?: FightUncheckedUpdateManyWithoutBrute2NestedInput
@@ -98321,6 +100666,7 @@ export namespace Prisma {
     body?: StringFieldUpdateOperationsInput | string
     colors?: StringFieldUpdateOperationsInput | string
     weapons?: BruteUpdateweaponsInput | $Enums.WeaponName[]
+    weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
     ascensions?: IntFieldUpdateOperationsInput | number
@@ -98339,6 +100685,7 @@ export namespace Prisma {
     eventTournamentWatchedDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     eventTournamentRoundWatched?: NullableIntFieldUpdateOperationsInput | number | null
     lastFight?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastFightAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     fightsLeft?: IntFieldUpdateOperationsInput | number
     victories?: IntFieldUpdateOperationsInput | number
     losses?: IntFieldUpdateOperationsInput | number
@@ -98596,6 +100943,7 @@ export namespace Prisma {
     body?: StringFieldUpdateOperationsInput | string
     colors?: StringFieldUpdateOperationsInput | string
     weapons?: BruteUpdateweaponsInput | $Enums.WeaponName[]
+    weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
     ascensions?: IntFieldUpdateOperationsInput | number
@@ -98612,6 +100960,7 @@ export namespace Prisma {
     eventTournamentWatchedDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     eventTournamentRoundWatched?: NullableIntFieldUpdateOperationsInput | number | null
     lastFight?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastFightAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     fightsLeft?: IntFieldUpdateOperationsInput | number
     victories?: IntFieldUpdateOperationsInput | number
     losses?: IntFieldUpdateOperationsInput | number
@@ -98621,6 +100970,7 @@ export namespace Prisma {
     tournamentWins?: IntFieldUpdateOperationsInput | number
     resets?: IntFieldUpdateOperationsInput | number
     user?: UserUpdateOneWithoutBrutesNestedInput
+    brutePets?: BrutePetUpdateManyWithoutBruteNestedInput
     master?: BruteUpdateOneWithoutPupilsNestedInput
     pupils?: BruteUpdateManyWithoutMasterNestedInput
     clan?: ClanUpdateOneWithoutBrutesNestedInput
@@ -98685,6 +101035,7 @@ export namespace Prisma {
     body?: StringFieldUpdateOperationsInput | string
     colors?: StringFieldUpdateOperationsInput | string
     weapons?: BruteUpdateweaponsInput | $Enums.WeaponName[]
+    weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
     ascensions?: IntFieldUpdateOperationsInput | number
@@ -98703,6 +101054,7 @@ export namespace Prisma {
     eventTournamentWatchedDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     eventTournamentRoundWatched?: NullableIntFieldUpdateOperationsInput | number | null
     lastFight?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastFightAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     fightsLeft?: IntFieldUpdateOperationsInput | number
     victories?: IntFieldUpdateOperationsInput | number
     losses?: IntFieldUpdateOperationsInput | number
@@ -98714,6 +101066,7 @@ export namespace Prisma {
     eventId?: NullableStringFieldUpdateOperationsInput | string | null
     resets?: IntFieldUpdateOperationsInput | number
     clanRoleId?: NullableStringFieldUpdateOperationsInput | string | null
+    brutePets?: BrutePetUncheckedUpdateManyWithoutBruteNestedInput
     pupils?: BruteUncheckedUpdateManyWithoutMasterNestedInput
     fights?: FightUncheckedUpdateManyWithoutBrute1NestedInput
     fightsAsAdversary?: FightUncheckedUpdateManyWithoutBrute2NestedInput
@@ -98773,6 +101126,7 @@ export namespace Prisma {
     body?: StringFieldUpdateOperationsInput | string
     colors?: StringFieldUpdateOperationsInput | string
     weapons?: BruteUpdateweaponsInput | $Enums.WeaponName[]
+    weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
     ascensions?: IntFieldUpdateOperationsInput | number
@@ -98791,6 +101145,7 @@ export namespace Prisma {
     eventTournamentWatchedDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     eventTournamentRoundWatched?: NullableIntFieldUpdateOperationsInput | number | null
     lastFight?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastFightAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     fightsLeft?: IntFieldUpdateOperationsInput | number
     victories?: IntFieldUpdateOperationsInput | number
     losses?: IntFieldUpdateOperationsInput | number
@@ -98992,6 +101347,13 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type BrutePetCreateManyBruteInput = {
+    id?: string
+    pet: $Enums.PetName
+    level?: number
+    xp?: number
+  }
+
   export type BruteCreateManyMasterInput = {
     id?: string
     name: string
@@ -99022,6 +101384,7 @@ export namespace Prisma {
     body?: string
     colors?: string
     weapons?: BruteCreateweaponsInput | $Enums.WeaponName[]
+    weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
     ascensions?: number
@@ -99039,6 +101402,7 @@ export namespace Prisma {
     eventTournamentWatchedDate?: Date | string | null
     eventTournamentRoundWatched?: number | null
     lastFight?: Date | string | null
+    lastFightAt?: Date | string | null
     fightsLeft?: number
     victories?: number
     losses?: number
@@ -99246,6 +101610,27 @@ export namespace Prisma {
     updatedAt?: Date | string
   }
 
+  export type BrutePetUpdateWithoutBruteInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    pet?: EnumPetNameFieldUpdateOperationsInput | $Enums.PetName
+    level?: IntFieldUpdateOperationsInput | number
+    xp?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type BrutePetUncheckedUpdateWithoutBruteInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    pet?: EnumPetNameFieldUpdateOperationsInput | $Enums.PetName
+    level?: IntFieldUpdateOperationsInput | number
+    xp?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type BrutePetUncheckedUpdateManyWithoutBruteInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    pet?: EnumPetNameFieldUpdateOperationsInput | $Enums.PetName
+    level?: IntFieldUpdateOperationsInput | number
+    xp?: IntFieldUpdateOperationsInput | number
+  }
+
   export type BruteUpdateWithoutMasterInput = {
     id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
@@ -99275,6 +101660,7 @@ export namespace Prisma {
     body?: StringFieldUpdateOperationsInput | string
     colors?: StringFieldUpdateOperationsInput | string
     weapons?: BruteUpdateweaponsInput | $Enums.WeaponName[]
+    weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
     ascensions?: IntFieldUpdateOperationsInput | number
@@ -99291,6 +101677,7 @@ export namespace Prisma {
     eventTournamentWatchedDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     eventTournamentRoundWatched?: NullableIntFieldUpdateOperationsInput | number | null
     lastFight?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastFightAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     fightsLeft?: IntFieldUpdateOperationsInput | number
     victories?: IntFieldUpdateOperationsInput | number
     losses?: IntFieldUpdateOperationsInput | number
@@ -99300,6 +101687,7 @@ export namespace Prisma {
     tournamentWins?: IntFieldUpdateOperationsInput | number
     resets?: IntFieldUpdateOperationsInput | number
     user?: UserUpdateOneWithoutBrutesNestedInput
+    brutePets?: BrutePetUpdateManyWithoutBruteNestedInput
     pupils?: BruteUpdateManyWithoutMasterNestedInput
     clan?: ClanUpdateOneWithoutBrutesNestedInput
     fights?: FightUpdateManyWithoutBrute1NestedInput
@@ -99364,6 +101752,7 @@ export namespace Prisma {
     body?: StringFieldUpdateOperationsInput | string
     colors?: StringFieldUpdateOperationsInput | string
     weapons?: BruteUpdateweaponsInput | $Enums.WeaponName[]
+    weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
     ascensions?: IntFieldUpdateOperationsInput | number
@@ -99381,6 +101770,7 @@ export namespace Prisma {
     eventTournamentWatchedDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     eventTournamentRoundWatched?: NullableIntFieldUpdateOperationsInput | number | null
     lastFight?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastFightAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     fightsLeft?: IntFieldUpdateOperationsInput | number
     victories?: IntFieldUpdateOperationsInput | number
     losses?: IntFieldUpdateOperationsInput | number
@@ -99392,6 +101782,7 @@ export namespace Prisma {
     eventId?: NullableStringFieldUpdateOperationsInput | string | null
     resets?: IntFieldUpdateOperationsInput | number
     clanRoleId?: NullableStringFieldUpdateOperationsInput | string | null
+    brutePets?: BrutePetUncheckedUpdateManyWithoutBruteNestedInput
     pupils?: BruteUncheckedUpdateManyWithoutMasterNestedInput
     fights?: FightUncheckedUpdateManyWithoutBrute1NestedInput
     fightsAsAdversary?: FightUncheckedUpdateManyWithoutBrute2NestedInput
@@ -99452,6 +101843,7 @@ export namespace Prisma {
     body?: StringFieldUpdateOperationsInput | string
     colors?: StringFieldUpdateOperationsInput | string
     weapons?: BruteUpdateweaponsInput | $Enums.WeaponName[]
+    weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
     ascensions?: IntFieldUpdateOperationsInput | number
@@ -99469,6 +101861,7 @@ export namespace Prisma {
     eventTournamentWatchedDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     eventTournamentRoundWatched?: NullableIntFieldUpdateOperationsInput | number | null
     lastFight?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastFightAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     fightsLeft?: IntFieldUpdateOperationsInput | number
     victories?: IntFieldUpdateOperationsInput | number
     losses?: IntFieldUpdateOperationsInput | number
@@ -99742,6 +102135,7 @@ export namespace Prisma {
     body?: StringFieldUpdateOperationsInput | string
     colors?: StringFieldUpdateOperationsInput | string
     weapons?: BruteUpdateweaponsInput | $Enums.WeaponName[]
+    weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
     ascensions?: IntFieldUpdateOperationsInput | number
@@ -99758,6 +102152,7 @@ export namespace Prisma {
     eventTournamentWatchedDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     eventTournamentRoundWatched?: NullableIntFieldUpdateOperationsInput | number | null
     lastFight?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastFightAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     fightsLeft?: IntFieldUpdateOperationsInput | number
     victories?: IntFieldUpdateOperationsInput | number
     losses?: IntFieldUpdateOperationsInput | number
@@ -99767,6 +102162,7 @@ export namespace Prisma {
     tournamentWins?: IntFieldUpdateOperationsInput | number
     resets?: IntFieldUpdateOperationsInput | number
     user?: UserUpdateOneWithoutBrutesNestedInput
+    brutePets?: BrutePetUpdateManyWithoutBruteNestedInput
     master?: BruteUpdateOneWithoutPupilsNestedInput
     pupils?: BruteUpdateManyWithoutMasterNestedInput
     clan?: ClanUpdateOneWithoutBrutesNestedInput
@@ -99831,6 +102227,7 @@ export namespace Prisma {
     body?: StringFieldUpdateOperationsInput | string
     colors?: StringFieldUpdateOperationsInput | string
     weapons?: BruteUpdateweaponsInput | $Enums.WeaponName[]
+    weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
     ascensions?: IntFieldUpdateOperationsInput | number
@@ -99849,6 +102246,7 @@ export namespace Prisma {
     eventTournamentWatchedDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     eventTournamentRoundWatched?: NullableIntFieldUpdateOperationsInput | number | null
     lastFight?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastFightAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     fightsLeft?: IntFieldUpdateOperationsInput | number
     victories?: IntFieldUpdateOperationsInput | number
     losses?: IntFieldUpdateOperationsInput | number
@@ -99860,6 +102258,7 @@ export namespace Prisma {
     eventId?: NullableStringFieldUpdateOperationsInput | string | null
     resets?: IntFieldUpdateOperationsInput | number
     clanRoleId?: NullableStringFieldUpdateOperationsInput | string | null
+    brutePets?: BrutePetUncheckedUpdateManyWithoutBruteNestedInput
     pupils?: BruteUncheckedUpdateManyWithoutMasterNestedInput
     fights?: FightUncheckedUpdateManyWithoutBrute1NestedInput
     fightsAsAdversary?: FightUncheckedUpdateManyWithoutBrute2NestedInput
@@ -99919,6 +102318,7 @@ export namespace Prisma {
     body?: StringFieldUpdateOperationsInput | string
     colors?: StringFieldUpdateOperationsInput | string
     weapons?: BruteUpdateweaponsInput | $Enums.WeaponName[]
+    weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
     ascensions?: IntFieldUpdateOperationsInput | number
@@ -99937,6 +102337,7 @@ export namespace Prisma {
     eventTournamentWatchedDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     eventTournamentRoundWatched?: NullableIntFieldUpdateOperationsInput | number | null
     lastFight?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastFightAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     fightsLeft?: IntFieldUpdateOperationsInput | number
     victories?: IntFieldUpdateOperationsInput | number
     losses?: IntFieldUpdateOperationsInput | number
@@ -99979,6 +102380,7 @@ export namespace Prisma {
     body?: StringFieldUpdateOperationsInput | string
     colors?: StringFieldUpdateOperationsInput | string
     weapons?: BruteUpdateweaponsInput | $Enums.WeaponName[]
+    weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
     ascensions?: IntFieldUpdateOperationsInput | number
@@ -99995,6 +102397,7 @@ export namespace Prisma {
     eventTournamentWatchedDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     eventTournamentRoundWatched?: NullableIntFieldUpdateOperationsInput | number | null
     lastFight?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastFightAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     fightsLeft?: IntFieldUpdateOperationsInput | number
     victories?: IntFieldUpdateOperationsInput | number
     losses?: IntFieldUpdateOperationsInput | number
@@ -100004,6 +102407,7 @@ export namespace Prisma {
     tournamentWins?: IntFieldUpdateOperationsInput | number
     resets?: IntFieldUpdateOperationsInput | number
     user?: UserUpdateOneWithoutBrutesNestedInput
+    brutePets?: BrutePetUpdateManyWithoutBruteNestedInput
     master?: BruteUpdateOneWithoutPupilsNestedInput
     pupils?: BruteUpdateManyWithoutMasterNestedInput
     clan?: ClanUpdateOneWithoutBrutesNestedInput
@@ -100068,6 +102472,7 @@ export namespace Prisma {
     body?: StringFieldUpdateOperationsInput | string
     colors?: StringFieldUpdateOperationsInput | string
     weapons?: BruteUpdateweaponsInput | $Enums.WeaponName[]
+    weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
     ascensions?: IntFieldUpdateOperationsInput | number
@@ -100086,6 +102491,7 @@ export namespace Prisma {
     eventTournamentWatchedDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     eventTournamentRoundWatched?: NullableIntFieldUpdateOperationsInput | number | null
     lastFight?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastFightAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     fightsLeft?: IntFieldUpdateOperationsInput | number
     victories?: IntFieldUpdateOperationsInput | number
     losses?: IntFieldUpdateOperationsInput | number
@@ -100097,6 +102503,7 @@ export namespace Prisma {
     eventId?: NullableStringFieldUpdateOperationsInput | string | null
     resets?: IntFieldUpdateOperationsInput | number
     clanRoleId?: NullableStringFieldUpdateOperationsInput | string | null
+    brutePets?: BrutePetUncheckedUpdateManyWithoutBruteNestedInput
     pupils?: BruteUncheckedUpdateManyWithoutMasterNestedInput
     fights?: FightUncheckedUpdateManyWithoutBrute1NestedInput
     fightsAsAdversary?: FightUncheckedUpdateManyWithoutBrute2NestedInput
@@ -100156,6 +102563,7 @@ export namespace Prisma {
     body?: StringFieldUpdateOperationsInput | string
     colors?: StringFieldUpdateOperationsInput | string
     weapons?: BruteUpdateweaponsInput | $Enums.WeaponName[]
+    weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
     ascensions?: IntFieldUpdateOperationsInput | number
@@ -100174,6 +102582,7 @@ export namespace Prisma {
     eventTournamentWatchedDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     eventTournamentRoundWatched?: NullableIntFieldUpdateOperationsInput | number | null
     lastFight?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastFightAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     fightsLeft?: IntFieldUpdateOperationsInput | number
     victories?: IntFieldUpdateOperationsInput | number
     losses?: IntFieldUpdateOperationsInput | number
@@ -101005,6 +103414,7 @@ export namespace Prisma {
     body?: StringFieldUpdateOperationsInput | string
     colors?: StringFieldUpdateOperationsInput | string
     weapons?: BruteUpdateweaponsInput | $Enums.WeaponName[]
+    weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
     ascensions?: IntFieldUpdateOperationsInput | number
@@ -101021,6 +103431,7 @@ export namespace Prisma {
     eventTournamentWatchedDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     eventTournamentRoundWatched?: NullableIntFieldUpdateOperationsInput | number | null
     lastFight?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastFightAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     fightsLeft?: IntFieldUpdateOperationsInput | number
     victories?: IntFieldUpdateOperationsInput | number
     losses?: IntFieldUpdateOperationsInput | number
@@ -101030,6 +103441,7 @@ export namespace Prisma {
     tournamentWins?: IntFieldUpdateOperationsInput | number
     resets?: IntFieldUpdateOperationsInput | number
     user?: UserUpdateOneWithoutBrutesNestedInput
+    brutePets?: BrutePetUpdateManyWithoutBruteNestedInput
     master?: BruteUpdateOneWithoutPupilsNestedInput
     pupils?: BruteUpdateManyWithoutMasterNestedInput
     clan?: ClanUpdateOneWithoutBrutesNestedInput
@@ -101094,6 +103506,7 @@ export namespace Prisma {
     body?: StringFieldUpdateOperationsInput | string
     colors?: StringFieldUpdateOperationsInput | string
     weapons?: BruteUpdateweaponsInput | $Enums.WeaponName[]
+    weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
     ascensions?: IntFieldUpdateOperationsInput | number
@@ -101112,6 +103525,7 @@ export namespace Prisma {
     eventTournamentWatchedDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     eventTournamentRoundWatched?: NullableIntFieldUpdateOperationsInput | number | null
     lastFight?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastFightAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     fightsLeft?: IntFieldUpdateOperationsInput | number
     victories?: IntFieldUpdateOperationsInput | number
     losses?: IntFieldUpdateOperationsInput | number
@@ -101123,6 +103537,7 @@ export namespace Prisma {
     eventId?: NullableStringFieldUpdateOperationsInput | string | null
     resets?: IntFieldUpdateOperationsInput | number
     clanRoleId?: NullableStringFieldUpdateOperationsInput | string | null
+    brutePets?: BrutePetUncheckedUpdateManyWithoutBruteNestedInput
     pupils?: BruteUncheckedUpdateManyWithoutMasterNestedInput
     fights?: FightUncheckedUpdateManyWithoutBrute1NestedInput
     fightsAsAdversary?: FightUncheckedUpdateManyWithoutBrute2NestedInput
@@ -101182,6 +103597,7 @@ export namespace Prisma {
     body?: StringFieldUpdateOperationsInput | string
     colors?: StringFieldUpdateOperationsInput | string
     weapons?: BruteUpdateweaponsInput | $Enums.WeaponName[]
+    weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
     ascensions?: IntFieldUpdateOperationsInput | number
@@ -101200,6 +103616,7 @@ export namespace Prisma {
     eventTournamentWatchedDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     eventTournamentRoundWatched?: NullableIntFieldUpdateOperationsInput | number | null
     lastFight?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastFightAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     fightsLeft?: IntFieldUpdateOperationsInput | number
     victories?: IntFieldUpdateOperationsInput | number
     losses?: IntFieldUpdateOperationsInput | number
@@ -101663,6 +104080,7 @@ export namespace Prisma {
     body?: string
     colors?: string
     weapons?: BruteCreateweaponsInput | $Enums.WeaponName[]
+    weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
     ascensions?: number
@@ -101680,6 +104098,7 @@ export namespace Prisma {
     eventTournamentWatchedDate?: Date | string | null
     eventTournamentRoundWatched?: number | null
     lastFight?: Date | string | null
+    lastFightAt?: Date | string | null
     fightsLeft?: number
     victories?: number
     losses?: number
@@ -101723,6 +104142,7 @@ export namespace Prisma {
     body?: string
     colors?: string
     weapons?: BruteCreateweaponsInput | $Enums.WeaponName[]
+    weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
     ascensions?: number
@@ -101741,6 +104161,7 @@ export namespace Prisma {
     eventTournamentWatchedDate?: Date | string | null
     eventTournamentRoundWatched?: number | null
     lastFight?: Date | string | null
+    lastFightAt?: Date | string | null
     fightsLeft?: number
     victories?: number
     losses?: number
@@ -101848,6 +104269,7 @@ export namespace Prisma {
     body?: StringFieldUpdateOperationsInput | string
     colors?: StringFieldUpdateOperationsInput | string
     weapons?: BruteUpdateweaponsInput | $Enums.WeaponName[]
+    weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
     ascensions?: IntFieldUpdateOperationsInput | number
@@ -101864,6 +104286,7 @@ export namespace Prisma {
     eventTournamentWatchedDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     eventTournamentRoundWatched?: NullableIntFieldUpdateOperationsInput | number | null
     lastFight?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastFightAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     fightsLeft?: IntFieldUpdateOperationsInput | number
     victories?: IntFieldUpdateOperationsInput | number
     losses?: IntFieldUpdateOperationsInput | number
@@ -101873,6 +104296,7 @@ export namespace Prisma {
     tournamentWins?: IntFieldUpdateOperationsInput | number
     resets?: IntFieldUpdateOperationsInput | number
     user?: UserUpdateOneWithoutBrutesNestedInput
+    brutePets?: BrutePetUpdateManyWithoutBruteNestedInput
     master?: BruteUpdateOneWithoutPupilsNestedInput
     pupils?: BruteUpdateManyWithoutMasterNestedInput
     fights?: FightUpdateManyWithoutBrute1NestedInput
@@ -101937,6 +104361,7 @@ export namespace Prisma {
     body?: StringFieldUpdateOperationsInput | string
     colors?: StringFieldUpdateOperationsInput | string
     weapons?: BruteUpdateweaponsInput | $Enums.WeaponName[]
+    weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
     ascensions?: IntFieldUpdateOperationsInput | number
@@ -101954,6 +104379,7 @@ export namespace Prisma {
     eventTournamentWatchedDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     eventTournamentRoundWatched?: NullableIntFieldUpdateOperationsInput | number | null
     lastFight?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastFightAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     fightsLeft?: IntFieldUpdateOperationsInput | number
     victories?: IntFieldUpdateOperationsInput | number
     losses?: IntFieldUpdateOperationsInput | number
@@ -101965,6 +104391,7 @@ export namespace Prisma {
     eventId?: NullableStringFieldUpdateOperationsInput | string | null
     resets?: IntFieldUpdateOperationsInput | number
     clanRoleId?: NullableStringFieldUpdateOperationsInput | string | null
+    brutePets?: BrutePetUncheckedUpdateManyWithoutBruteNestedInput
     pupils?: BruteUncheckedUpdateManyWithoutMasterNestedInput
     fights?: FightUncheckedUpdateManyWithoutBrute1NestedInput
     fightsAsAdversary?: FightUncheckedUpdateManyWithoutBrute2NestedInput
@@ -102025,6 +104452,7 @@ export namespace Prisma {
     body?: StringFieldUpdateOperationsInput | string
     colors?: StringFieldUpdateOperationsInput | string
     weapons?: BruteUpdateweaponsInput | $Enums.WeaponName[]
+    weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
     ascensions?: IntFieldUpdateOperationsInput | number
@@ -102042,6 +104470,7 @@ export namespace Prisma {
     eventTournamentWatchedDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     eventTournamentRoundWatched?: NullableIntFieldUpdateOperationsInput | number | null
     lastFight?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastFightAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     fightsLeft?: IntFieldUpdateOperationsInput | number
     victories?: IntFieldUpdateOperationsInput | number
     losses?: IntFieldUpdateOperationsInput | number
@@ -102084,6 +104513,7 @@ export namespace Prisma {
     body?: StringFieldUpdateOperationsInput | string
     colors?: StringFieldUpdateOperationsInput | string
     weapons?: BruteUpdateweaponsInput | $Enums.WeaponName[]
+    weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
     ascensions?: IntFieldUpdateOperationsInput | number
@@ -102100,6 +104530,7 @@ export namespace Prisma {
     eventTournamentWatchedDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     eventTournamentRoundWatched?: NullableIntFieldUpdateOperationsInput | number | null
     lastFight?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastFightAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     fightsLeft?: IntFieldUpdateOperationsInput | number
     victories?: IntFieldUpdateOperationsInput | number
     losses?: IntFieldUpdateOperationsInput | number
@@ -102109,6 +104540,7 @@ export namespace Prisma {
     tournamentWins?: IntFieldUpdateOperationsInput | number
     resets?: IntFieldUpdateOperationsInput | number
     user?: UserUpdateOneWithoutBrutesNestedInput
+    brutePets?: BrutePetUpdateManyWithoutBruteNestedInput
     master?: BruteUpdateOneWithoutPupilsNestedInput
     pupils?: BruteUpdateManyWithoutMasterNestedInput
     clan?: ClanUpdateOneWithoutBrutesNestedInput
@@ -102173,6 +104605,7 @@ export namespace Prisma {
     body?: StringFieldUpdateOperationsInput | string
     colors?: StringFieldUpdateOperationsInput | string
     weapons?: BruteUpdateweaponsInput | $Enums.WeaponName[]
+    weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
     ascensions?: IntFieldUpdateOperationsInput | number
@@ -102191,6 +104624,7 @@ export namespace Prisma {
     eventTournamentWatchedDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     eventTournamentRoundWatched?: NullableIntFieldUpdateOperationsInput | number | null
     lastFight?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastFightAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     fightsLeft?: IntFieldUpdateOperationsInput | number
     victories?: IntFieldUpdateOperationsInput | number
     losses?: IntFieldUpdateOperationsInput | number
@@ -102201,6 +104635,7 @@ export namespace Prisma {
     eventId?: NullableStringFieldUpdateOperationsInput | string | null
     resets?: IntFieldUpdateOperationsInput | number
     clanRoleId?: NullableStringFieldUpdateOperationsInput | string | null
+    brutePets?: BrutePetUncheckedUpdateManyWithoutBruteNestedInput
     pupils?: BruteUncheckedUpdateManyWithoutMasterNestedInput
     fights?: FightUncheckedUpdateManyWithoutBrute1NestedInput
     fightsAsAdversary?: FightUncheckedUpdateManyWithoutBrute2NestedInput
@@ -102261,6 +104696,7 @@ export namespace Prisma {
     body?: StringFieldUpdateOperationsInput | string
     colors?: StringFieldUpdateOperationsInput | string
     weapons?: BruteUpdateweaponsInput | $Enums.WeaponName[]
+    weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
     ascensions?: IntFieldUpdateOperationsInput | number
@@ -102279,6 +104715,7 @@ export namespace Prisma {
     eventTournamentWatchedDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     eventTournamentRoundWatched?: NullableIntFieldUpdateOperationsInput | number | null
     lastFight?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastFightAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     fightsLeft?: IntFieldUpdateOperationsInput | number
     victories?: IntFieldUpdateOperationsInput | number
     losses?: IntFieldUpdateOperationsInput | number
@@ -102662,6 +105099,7 @@ export namespace Prisma {
     body?: StringFieldUpdateOperationsInput | string
     colors?: StringFieldUpdateOperationsInput | string
     weapons?: BruteUpdateweaponsInput | $Enums.WeaponName[]
+    weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
     ascensions?: IntFieldUpdateOperationsInput | number
@@ -102678,6 +105116,7 @@ export namespace Prisma {
     eventTournamentWatchedDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     eventTournamentRoundWatched?: NullableIntFieldUpdateOperationsInput | number | null
     lastFight?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastFightAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     fightsLeft?: IntFieldUpdateOperationsInput | number
     victories?: IntFieldUpdateOperationsInput | number
     losses?: IntFieldUpdateOperationsInput | number
@@ -102687,6 +105126,7 @@ export namespace Prisma {
     tournamentWins?: IntFieldUpdateOperationsInput | number
     resets?: IntFieldUpdateOperationsInput | number
     user?: UserUpdateOneWithoutBrutesNestedInput
+    brutePets?: BrutePetUpdateManyWithoutBruteNestedInput
     master?: BruteUpdateOneWithoutPupilsNestedInput
     pupils?: BruteUpdateManyWithoutMasterNestedInput
     clan?: ClanUpdateOneWithoutBrutesNestedInput
@@ -102751,6 +105191,7 @@ export namespace Prisma {
     body?: StringFieldUpdateOperationsInput | string
     colors?: StringFieldUpdateOperationsInput | string
     weapons?: BruteUpdateweaponsInput | $Enums.WeaponName[]
+    weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
     ascensions?: IntFieldUpdateOperationsInput | number
@@ -102769,6 +105210,7 @@ export namespace Prisma {
     eventTournamentWatchedDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     eventTournamentRoundWatched?: NullableIntFieldUpdateOperationsInput | number | null
     lastFight?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastFightAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     fightsLeft?: IntFieldUpdateOperationsInput | number
     victories?: IntFieldUpdateOperationsInput | number
     losses?: IntFieldUpdateOperationsInput | number
@@ -102780,6 +105222,7 @@ export namespace Prisma {
     eventId?: NullableStringFieldUpdateOperationsInput | string | null
     resets?: IntFieldUpdateOperationsInput | number
     clanRoleId?: NullableStringFieldUpdateOperationsInput | string | null
+    brutePets?: BrutePetUncheckedUpdateManyWithoutBruteNestedInput
     pupils?: BruteUncheckedUpdateManyWithoutMasterNestedInput
     fights?: FightUncheckedUpdateManyWithoutBrute1NestedInput
     fightsAsAdversary?: FightUncheckedUpdateManyWithoutBrute2NestedInput
@@ -102839,6 +105282,7 @@ export namespace Prisma {
     body?: StringFieldUpdateOperationsInput | string
     colors?: StringFieldUpdateOperationsInput | string
     weapons?: BruteUpdateweaponsInput | $Enums.WeaponName[]
+    weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
     ascensions?: IntFieldUpdateOperationsInput | number
@@ -102857,6 +105301,7 @@ export namespace Prisma {
     eventTournamentWatchedDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     eventTournamentRoundWatched?: NullableIntFieldUpdateOperationsInput | number | null
     lastFight?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastFightAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     fightsLeft?: IntFieldUpdateOperationsInput | number
     victories?: IntFieldUpdateOperationsInput | number
     losses?: IntFieldUpdateOperationsInput | number
@@ -102899,6 +105344,7 @@ export namespace Prisma {
     body?: StringFieldUpdateOperationsInput | string
     colors?: StringFieldUpdateOperationsInput | string
     weapons?: BruteUpdateweaponsInput | $Enums.WeaponName[]
+    weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
     ascensions?: IntFieldUpdateOperationsInput | number
@@ -102915,6 +105361,7 @@ export namespace Prisma {
     eventTournamentWatchedDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     eventTournamentRoundWatched?: NullableIntFieldUpdateOperationsInput | number | null
     lastFight?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastFightAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     fightsLeft?: IntFieldUpdateOperationsInput | number
     victories?: IntFieldUpdateOperationsInput | number
     losses?: IntFieldUpdateOperationsInput | number
@@ -102924,6 +105371,7 @@ export namespace Prisma {
     tournamentWins?: IntFieldUpdateOperationsInput | number
     resets?: IntFieldUpdateOperationsInput | number
     user?: UserUpdateOneWithoutBrutesNestedInput
+    brutePets?: BrutePetUpdateManyWithoutBruteNestedInput
     master?: BruteUpdateOneWithoutPupilsNestedInput
     pupils?: BruteUpdateManyWithoutMasterNestedInput
     clan?: ClanUpdateOneWithoutBrutesNestedInput
@@ -102988,6 +105436,7 @@ export namespace Prisma {
     body?: StringFieldUpdateOperationsInput | string
     colors?: StringFieldUpdateOperationsInput | string
     weapons?: BruteUpdateweaponsInput | $Enums.WeaponName[]
+    weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
     ascensions?: IntFieldUpdateOperationsInput | number
@@ -103006,6 +105455,7 @@ export namespace Prisma {
     eventTournamentWatchedDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     eventTournamentRoundWatched?: NullableIntFieldUpdateOperationsInput | number | null
     lastFight?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastFightAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     fightsLeft?: IntFieldUpdateOperationsInput | number
     victories?: IntFieldUpdateOperationsInput | number
     losses?: IntFieldUpdateOperationsInput | number
@@ -103017,6 +105467,7 @@ export namespace Prisma {
     eventId?: NullableStringFieldUpdateOperationsInput | string | null
     resets?: IntFieldUpdateOperationsInput | number
     clanRoleId?: NullableStringFieldUpdateOperationsInput | string | null
+    brutePets?: BrutePetUncheckedUpdateManyWithoutBruteNestedInput
     pupils?: BruteUncheckedUpdateManyWithoutMasterNestedInput
     fights?: FightUncheckedUpdateManyWithoutBrute1NestedInput
     fightsAsAdversary?: FightUncheckedUpdateManyWithoutBrute2NestedInput
@@ -103076,6 +105527,7 @@ export namespace Prisma {
     body?: StringFieldUpdateOperationsInput | string
     colors?: StringFieldUpdateOperationsInput | string
     weapons?: BruteUpdateweaponsInput | $Enums.WeaponName[]
+    weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
     ascensions?: IntFieldUpdateOperationsInput | number
@@ -103094,6 +105546,7 @@ export namespace Prisma {
     eventTournamentWatchedDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     eventTournamentRoundWatched?: NullableIntFieldUpdateOperationsInput | number | null
     lastFight?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastFightAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     fightsLeft?: IntFieldUpdateOperationsInput | number
     victories?: IntFieldUpdateOperationsInput | number
     losses?: IntFieldUpdateOperationsInput | number
@@ -103137,6 +105590,7 @@ export namespace Prisma {
     body?: string
     colors?: string
     weapons?: BruteCreateweaponsInput | $Enums.WeaponName[]
+    weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
     ascensions?: number
@@ -103155,6 +105609,7 @@ export namespace Prisma {
     eventTournamentWatchedDate?: Date | string | null
     eventTournamentRoundWatched?: number | null
     lastFight?: Date | string | null
+    lastFightAt?: Date | string | null
     fightsLeft?: number
     victories?: number
     losses?: number
@@ -103196,6 +105651,7 @@ export namespace Prisma {
     body?: StringFieldUpdateOperationsInput | string
     colors?: StringFieldUpdateOperationsInput | string
     weapons?: BruteUpdateweaponsInput | $Enums.WeaponName[]
+    weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
     ascensions?: IntFieldUpdateOperationsInput | number
@@ -103212,6 +105668,7 @@ export namespace Prisma {
     eventTournamentWatchedDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     eventTournamentRoundWatched?: NullableIntFieldUpdateOperationsInput | number | null
     lastFight?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastFightAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     fightsLeft?: IntFieldUpdateOperationsInput | number
     victories?: IntFieldUpdateOperationsInput | number
     losses?: IntFieldUpdateOperationsInput | number
@@ -103221,6 +105678,7 @@ export namespace Prisma {
     tournamentWins?: IntFieldUpdateOperationsInput | number
     resets?: IntFieldUpdateOperationsInput | number
     user?: UserUpdateOneWithoutBrutesNestedInput
+    brutePets?: BrutePetUpdateManyWithoutBruteNestedInput
     master?: BruteUpdateOneWithoutPupilsNestedInput
     pupils?: BruteUpdateManyWithoutMasterNestedInput
     clan?: ClanUpdateOneWithoutBrutesNestedInput
@@ -103285,6 +105743,7 @@ export namespace Prisma {
     body?: StringFieldUpdateOperationsInput | string
     colors?: StringFieldUpdateOperationsInput | string
     weapons?: BruteUpdateweaponsInput | $Enums.WeaponName[]
+    weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
     ascensions?: IntFieldUpdateOperationsInput | number
@@ -103303,6 +105762,7 @@ export namespace Prisma {
     eventTournamentWatchedDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     eventTournamentRoundWatched?: NullableIntFieldUpdateOperationsInput | number | null
     lastFight?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastFightAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     fightsLeft?: IntFieldUpdateOperationsInput | number
     victories?: IntFieldUpdateOperationsInput | number
     losses?: IntFieldUpdateOperationsInput | number
@@ -103313,6 +105773,7 @@ export namespace Prisma {
     tournamentWins?: IntFieldUpdateOperationsInput | number
     resets?: IntFieldUpdateOperationsInput | number
     clanRoleId?: NullableStringFieldUpdateOperationsInput | string | null
+    brutePets?: BrutePetUncheckedUpdateManyWithoutBruteNestedInput
     pupils?: BruteUncheckedUpdateManyWithoutMasterNestedInput
     fights?: FightUncheckedUpdateManyWithoutBrute1NestedInput
     fightsAsAdversary?: FightUncheckedUpdateManyWithoutBrute2NestedInput
@@ -103373,6 +105834,7 @@ export namespace Prisma {
     body?: StringFieldUpdateOperationsInput | string
     colors?: StringFieldUpdateOperationsInput | string
     weapons?: BruteUpdateweaponsInput | $Enums.WeaponName[]
+    weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
     ascensions?: IntFieldUpdateOperationsInput | number
@@ -103391,6 +105853,7 @@ export namespace Prisma {
     eventTournamentWatchedDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     eventTournamentRoundWatched?: NullableIntFieldUpdateOperationsInput | number | null
     lastFight?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastFightAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     fightsLeft?: IntFieldUpdateOperationsInput | number
     victories?: IntFieldUpdateOperationsInput | number
     losses?: IntFieldUpdateOperationsInput | number
@@ -103433,6 +105896,7 @@ export namespace Prisma {
     body?: string
     colors?: string
     weapons?: BruteCreateweaponsInput | $Enums.WeaponName[]
+    weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
     ascensions?: number
@@ -103451,6 +105915,7 @@ export namespace Prisma {
     eventTournamentWatchedDate?: Date | string | null
     eventTournamentRoundWatched?: number | null
     lastFight?: Date | string | null
+    lastFightAt?: Date | string | null
     fightsLeft?: number
     victories?: number
     losses?: number
@@ -103492,6 +105957,7 @@ export namespace Prisma {
     body?: StringFieldUpdateOperationsInput | string
     colors?: StringFieldUpdateOperationsInput | string
     weapons?: BruteUpdateweaponsInput | $Enums.WeaponName[]
+    weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
     ascensions?: IntFieldUpdateOperationsInput | number
@@ -103508,6 +105974,7 @@ export namespace Prisma {
     eventTournamentWatchedDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     eventTournamentRoundWatched?: NullableIntFieldUpdateOperationsInput | number | null
     lastFight?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastFightAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     fightsLeft?: IntFieldUpdateOperationsInput | number
     victories?: IntFieldUpdateOperationsInput | number
     losses?: IntFieldUpdateOperationsInput | number
@@ -103517,6 +105984,7 @@ export namespace Prisma {
     tournamentWins?: IntFieldUpdateOperationsInput | number
     resets?: IntFieldUpdateOperationsInput | number
     user?: UserUpdateOneWithoutBrutesNestedInput
+    brutePets?: BrutePetUpdateManyWithoutBruteNestedInput
     master?: BruteUpdateOneWithoutPupilsNestedInput
     pupils?: BruteUpdateManyWithoutMasterNestedInput
     clan?: ClanUpdateOneWithoutBrutesNestedInput
@@ -103581,6 +106049,7 @@ export namespace Prisma {
     body?: StringFieldUpdateOperationsInput | string
     colors?: StringFieldUpdateOperationsInput | string
     weapons?: BruteUpdateweaponsInput | $Enums.WeaponName[]
+    weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
     ascensions?: IntFieldUpdateOperationsInput | number
@@ -103599,6 +106068,7 @@ export namespace Prisma {
     eventTournamentWatchedDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     eventTournamentRoundWatched?: NullableIntFieldUpdateOperationsInput | number | null
     lastFight?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastFightAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     fightsLeft?: IntFieldUpdateOperationsInput | number
     victories?: IntFieldUpdateOperationsInput | number
     losses?: IntFieldUpdateOperationsInput | number
@@ -103609,6 +106079,7 @@ export namespace Prisma {
     tournamentWins?: IntFieldUpdateOperationsInput | number
     eventId?: NullableStringFieldUpdateOperationsInput | string | null
     resets?: IntFieldUpdateOperationsInput | number
+    brutePets?: BrutePetUncheckedUpdateManyWithoutBruteNestedInput
     pupils?: BruteUncheckedUpdateManyWithoutMasterNestedInput
     fights?: FightUncheckedUpdateManyWithoutBrute1NestedInput
     fightsAsAdversary?: FightUncheckedUpdateManyWithoutBrute2NestedInput
@@ -103669,6 +106140,7 @@ export namespace Prisma {
     body?: StringFieldUpdateOperationsInput | string
     colors?: StringFieldUpdateOperationsInput | string
     weapons?: BruteUpdateweaponsInput | $Enums.WeaponName[]
+    weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
     ascensions?: IntFieldUpdateOperationsInput | number
@@ -103687,6 +106159,7 @@ export namespace Prisma {
     eventTournamentWatchedDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     eventTournamentRoundWatched?: NullableIntFieldUpdateOperationsInput | number | null
     lastFight?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastFightAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     fightsLeft?: IntFieldUpdateOperationsInput | number
     victories?: IntFieldUpdateOperationsInput | number
     losses?: IntFieldUpdateOperationsInput | number

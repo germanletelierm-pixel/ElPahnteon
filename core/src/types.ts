@@ -13,6 +13,7 @@ import {
   Weapon, WeaponAnimation, WeaponId,
 } from './brute/weapons.js';
 import { BruteRanking } from './constants.js';
+import type { BrutePetProgress } from './pantheon/combat.js';
 
 export { ClanPermission } from '@labrute/prisma';
 
@@ -521,7 +522,9 @@ export type AuthenticatedUser = Pick<User,
   | 'backgroundMusic' | 'dinorpgDone' | 'displayVersusPage' | 'alwaysDisplayScrubber'
   | 'displayOpponentDetails' | 'transferedBrutesCount' | 'termsAccepted'
 > & {
-  brutes: Brute[];
+  brutes: (Brute & {
+    brutePets?: BrutePetProgress[];
+  })[];
   notifications: Notification[];
   following: Pick<Brute, 'id'>[];
 };
@@ -531,6 +534,7 @@ export type UserWithAchievements = User & {
 
 // Brute
 export type ServerHookBrute = Brute & {
+  brutePets?: BrutePetProgress[];
   master: Pick<Brute, 'id' | 'name'> | null;
   clan: Pick<Clan, 'id' | 'name'> | null;
   user: Pick<User, 'id' | 'name' | 'lastSeen'> | null;
@@ -1188,6 +1192,7 @@ export type TieredPerks = {
   weapons: Partial<Record<WeaponName, number>>;
   skills: Partial<Record<SkillName, number>>;
   pets: Partial<Record<PetName, number>>;
+  brutePets?: BrutePetProgress[];
   /* Only used to display the random weapon differently in the brute cell */
   randomWeapon?: WeaponName;
   /* Only used to display the random skill differently in the brute cell */

@@ -315,8 +315,10 @@ model Brute {
   // col4b: ??
   colors                       String                  @default("000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000") @db.VarChar(96)
   weapons                      WeaponName[]            @default([])
+  weaponBelt                   WeaponName[]            @default([])
   skills                       SkillName[]             @default([])
   pets                         PetName[]               @default([])
+  brutePets                    BrutePet[]
   ascensions                   Int                     @default(0)
   ascendedWeapons              WeaponName[]            @default([])
   ascendedSkills               SkillName[]             @default([])
@@ -336,6 +338,7 @@ model Brute {
   eventTournamentWatchedDate   DateTime?               @db.Date
   eventTournamentRoundWatched  Int?
   lastFight                    DateTime?               @db.Date
+  lastFightAt                  DateTime?               @db.Timestamptz(3)
   fightsLeft                   Int                     @default(6)
   // The friendly fight claim updates this pair lazily.
   lastFriendlyFight            DateTime?               @ignore @db.Date
@@ -399,6 +402,18 @@ model Brute {
   @@index([wantToJoinClanId])
   @@index([eventId])
   @@index([clanRoleId])
+}
+
+model BrutePet {
+  id      String  @id @unique @default(dbgenerated("uuid_generate_v4()")) @db.Uuid
+  brute   Brute   @relation(fields: [bruteId], references: [id], onDelete: Cascade)
+  bruteId String  @db.Uuid
+  pet     PetName
+  level   Int     @default(1)
+  xp      Int     @default(0)
+
+  @@unique([bruteId, pet])
+  @@index([bruteId])
 }
 
 model BruteStartingStats {

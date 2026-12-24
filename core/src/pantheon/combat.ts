@@ -21,6 +21,12 @@ export const PANTHEON_PET_MIN_LEVEL = 1;
 
 export const PANTHEON_PET_MAX_LEVEL = 50;
 
+export type BrutePetProgress = {
+  pet: PetName;
+  level: number;
+  xp: number;
+};
+
 export type PantheonFightOptions = {
   enabled?: boolean;
   mode?: PantheonFightMode;
@@ -49,6 +55,37 @@ export const getNextFightSpeed = (current: number): PantheonFightSpeed => {
   }
 
   return 1;
+};
+
+// Validates a requested tactical belt order against owned weapons,
+// deduplicating entries and capping at PANTHEON_MAX_BELT_WEAPONS (12).
+export const normalizePantheonWeaponBelt = (
+  ownedWeapons: readonly WeaponName[],
+  requestedOrder?: readonly WeaponName[],
+): WeaponName[] => {
+  const ownedSet = new Set<WeaponName>(ownedWeapons);
+
+  const sourceOrder = requestedOrder && requestedOrder.length > 0
+    ? requestedOrder
+    : ownedWeapons;
+
+  const seen = new Set<WeaponName>();
+  const normalized: WeaponName[] = [];
+
+  for (const weaponName of sourceOrder) {
+    if (!ownedSet.has(weaponName) || seen.has(weaponName)) {
+      continue;
+    }
+
+    seen.add(weaponName);
+    normalized.push(weaponName);
+
+    if (normalized.length >= PANTHEON_MAX_BELT_WEAPONS) {
+      break;
+    }
+  }
+
+  return normalized;
 };
 
 export const clampPetLevel = (level: number): number => {

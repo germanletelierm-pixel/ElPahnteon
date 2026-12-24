@@ -277,6 +277,13 @@ export const resetBrute = async ({
         },
       },
       inventory: true,
+      brutePets: {
+        select: {
+          pet: true,
+          level: true,
+          xp: true,
+        },
+      },
     },
   }));
 

@@ -20,6 +20,15 @@ export const authenticatedUserSelect = {
   brutes: {
     where: { deletedAt: null },
     orderBy: [{ favorite: 'desc' }, { createdAt: 'asc' }],
+    include: {
+      brutePets: {
+        select: {
+          pet: true,
+          level: true,
+          xp: true,
+        },
+      },
+    },
   },
   following: { select: { id: true } },
   notifications: { where: { read: false } },
