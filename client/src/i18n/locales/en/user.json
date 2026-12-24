@@ -1,5 +1,4 @@
 {
-  "dinoRpgRewardsSuccess": "Congratz! You gained an extra fight for each of your brutes.",
   "ban": "Ban",
   "banConfirm": "Are you sure you want to ban this user?",
   "banSuccess": "User successfully banned.",
@@ -12,7 +11,6 @@
   "accountDeleted": "Your account has been deleted",
   "userProfile": "{{user}}'s profile",
   "stats": "Stats",
-  "externalRewards": "External rewards",
   "favoriteFights": "Favorite fights",
   "banReason.innapropriateName": "Inappropriate name",
   "banReason.innapropriateBruteName": "Inappropriate brute name",

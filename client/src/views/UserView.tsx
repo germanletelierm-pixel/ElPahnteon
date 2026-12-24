@@ -1,9 +1,9 @@
 import {
   AchievementData, BanReason, Fighter,
-  TitleRequirements, UserGetProfileResponse, formatLargeNumber, getCalculatedBrute, getFightsLeft,
+  TitleRequirements, UserGetProfileResponse, formatLargeNumber, getCalculatedBrute,
 } from '@labrute/core';
 import {
-  Check, ManageSearch, Policy, QueryStats, QuestionMark,
+  ManageSearch, Policy, QueryStats, QuestionMark,
 } from '@mui/icons-material';
 import {
   Box, Grid, IconButton, List, ListItem,
@@ -44,7 +44,7 @@ export const UserView = () => {
   const Alert = useAlert();
 
   const {
-    modifiers, user: authedUser, updateData, signout,
+    modifiers, user: authedUser, signout,
   } = useAuth();
 
   const Confirm = useConfirm();
@@ -70,25 +70,6 @@ export const UserView = () => {
       });
     }).catch(catchError(Alert));
   }, [Alert, Server.User, modifiers, userId]);
-
-  const getDinoRpgReward = useCallback(() => {
-    if (!authedUser) {
-      return;
-    }
-
-    Server.User.getDinoRpgRewards().then(() => {
-      Alert.open('success', t('dinoRpgRewardsSuccess'));
-      updateData((data) => (data ? ({
-        ...data,
-        dinorpgDone: new Date(),
-        brutes: data.brutes.map((brute) => ({
-          ...brute,
-          fightsLeft: getFightsLeft(brute) + 1,
-          lastFight: new Date(),
-        })),
-      }) : null));
-    }).catch(catchError(Alert));
-  }, [Alert, Server.User, authedUser, t, updateData]);
 
   // Ban user
   const banUser = useCallback(() => {
@@ -365,32 +346,6 @@ export const UserView = () => {
                 </FantasyButton>
               </Grid>
             </Grid>
-            {/* REWARDS */}
-            {user.id === authedUser?.id && (
-              <>
-                <Text bold center smallCaps h4 sx={{
-                  mt: 2,
-                  ml: 1,
-                }}>{t('externalRewards')}</Text>
-                <Box sx={{
-                  display: 'flex',
-                  justifyContent: 'center',
-                }}>
-                  <FantasyButton
-                    onClick={getDinoRpgReward}
-                    color="success"
-                    disabled={dayjs.utc(authedUser.dinorpgDone).isSame(dayjs.utc(), 'day')}
-                    sx={{ m: 1 }}
-                  >
-                    <Check sx={{
-                      verticalAlign: 'middle',
-                      mr: 1,
-                    }} />
-                    {t('dinorpg')}
-                  </FantasyButton>
-                </Box>
-              </>
-            )}
             {/* BRUTES */}
             <Text bold center smallCaps h4 sx={{
               mt: 2,

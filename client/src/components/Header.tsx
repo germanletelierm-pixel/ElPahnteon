@@ -113,15 +113,41 @@ export const Header = ({
           width: '23.118279569%',
         }}
       />
-      <Tooltip title={t('serverTime')}>
-        <Text center bold color="secondary">
-          <Box component="img" src="/images/time.webp" sx={{
-            width: 11,
-            mr: 0.5,
-          }} />
-          {time.format('HH:mm')}
+      <Box sx={{
+        display: 'flex',
+        justifyContent: 'center',
+        alignItems: 'center',
+        gap: 1.5,
+        flexWrap: 'wrap',
+        mb: 0.5,
+      }}>
+        <Text
+          bold
+          smallCaps
+          color="secondary"
+          sx={{
+            px: 1.25,
+            py: 0.15,
+            border: '1px solid',
+            borderColor: 'secondary.main',
+            borderRadius: 1,
+            bgcolor: 'background.paperLight',
+            letterSpacing: 1,
+            fontSize: 12,
+          }}
+        >
+          {t('pantheon.brandBadge')}
         </Text>
-      </Tooltip>
+        <Tooltip title={t('serverTime')}>
+          <Text center bold color="secondary">
+            <Box component="img" src="/images/time.webp" sx={{
+              width: 11,
+              mr: 0.5,
+            }} />
+            {time.format('HH:mm')}
+          </Text>
+        </Tooltip>
+      </Box>
       {!!modifierKeys.length && (
         <Paper sx={{
           mx: 1,

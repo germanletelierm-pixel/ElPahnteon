@@ -1,6 +1,6 @@
 import { Fighter, FightGetResponse } from '@labrute/core';
 import {
-  Box, Table, TableBody, TableCell, TableHead, TableRow, Tooltip, useMediaQuery, useTheme,
+  Box, Table, TableBody, TableCell, TableHead, TableRow, useMediaQuery, useTheme,
 } from '@mui/material';
 import React, {
   useEffect, useMemo, useState,
@@ -8,8 +8,7 @@ import React, {
 import { useTranslation } from 'react-i18next';
 import { useNavigate, useParams } from 'react-router';
 import { useAlert } from '../../hooks/useAlert';
-import { useLanguage } from '../../hooks/useLanguage';
-import { getRandomAd } from '../../utils/ads';
+import { AdSlot } from '../../pantheon/AdSlot';
 import { FightMobileView } from '../mobile/FightMobileView';
 import { Page } from '../../components/Page';
 import { BoxBg } from '../../components/BoxBg';
@@ -30,7 +29,6 @@ export const ClanWarFightView = () => {
   const Alert = useAlert();
   const navigate = useNavigate();
   const smallScreen = useMediaQuery('(max-width: 935px)');
-  const { language } = useLanguage();
   const { palette: { mode } } = useTheme();
   const Server = useServer();
 
@@ -60,14 +58,6 @@ export const ClanWarFightView = () => {
     return cleanup;
   }, [Alert, Server.ClanWar, fightId, id, navigate, warId]);
 
-  // Randomized adverts (must be different)
-  const ads = useMemo(() => {
-    const firstAd = getRandomAd(language);
-    const secondAd = getRandomAd(language, firstAd.name);
-
-    return [firstAd, secondAd];
-  }, [language]);
-
   const fighters = useMemo(() => (fight ? JSON.parse(fight.fighters) as Fighter[] : []), [fight]);
   const attackers = useMemo(() => fighters.filter((f) => f.team === 'L'), [fighters]);
   const defenders = useMemo(() => fighters.filter((f) => f.team === 'R'), [fighters]);
@@ -76,7 +66,6 @@ export const ClanWarFightView = () => {
     return (
       <FightMobileView
         headerUrl=".."
-        ads={ads}
         fight={fight}
         attackers={attackers}
         defenders={defenders}
@@ -94,34 +83,13 @@ export const ClanWarFightView = () => {
         }}
       >
         <Box display="flex">
-          {/* ADVERTS */}
+          {/* PANTHEON INTERNAL BANNER */}
           <Box sx={{
             width: 236,
-            mt: 5,
+            mt: 6,
+            pl: 2,
           }}>
-            <Text color="text.primary" center typo="GameFont" upperCase sx={{
-              ml: 2,
-              fontSize: 10,
-            }}>{t('fight.discoverGames')}</Text>
-            {ads.map((ad) => (
-              <Tooltip title={t(`${ad.name}.desc`)} key={ad.name}>
-                <Link href={ad.url} target="_blank" sx={{
-                  width: 200,
-                  display: 'inline-block',
-                }}>
-                  <Box
-                    component="img"
-                    src={`/images/redirects/${ad.illustration}`}
-                    sx={{
-                      width: 1,
-                      border: 2,
-                      borderColor: 'common.white',
-                      ml: 3,
-                    }}
-                  />
-                </Link>
-              </Tooltip>
-            ))}
+            <AdSlot placement="fight" />
           </Box>
           <Box sx={{
             mt: 2,

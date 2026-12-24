@@ -1,18 +1,17 @@
 import { Fighter, FightGetResponse } from '@labrute/core';
 import {
-  Box, Grid, Link, Paper, Table, TableBody, TableCell, TableHead, TableRow, Tooltip,
+  Box, Paper, Table, TableBody, TableCell, TableHead, TableRow,
 } from '@mui/material';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { FightComponent } from '../../components/Arena/FightComponent';
 import { Page } from '../../components/Page';
 import { Text } from '../../components/Text';
-import { AdResult } from '../../utils/ads';
+import { AdSlot } from '../../pantheon/AdSlot';
 import { BruteTooltip } from '../../components/Brute/BruteTooltip';
 
 export type FightMobileViewProps = {
   headerUrl?: string;
-  ads: AdResult[];
   fight: FightGetResponse | null;
   attackers?: Fighter[];
   defenders?: Fighter[];
@@ -20,7 +19,6 @@ export type FightMobileViewProps = {
 
 export const FightMobileView = ({
   headerUrl,
-  ads,
   fight,
   attackers = [],
   defenders = [],
@@ -93,30 +91,10 @@ export const FightMobileView = ({
           </Box>
         )}
 
-        {/* ADVERTS */}
-        <Text color="text.primary" center typo="GameFont" upperCase sx={{ mt: 2 }}>{t('fight.discoverGames')}</Text>
-        <Grid container spacing={2}>
-          {ads.map((ad) => (
-            <Grid item key={ad.name} xs={12} sm={6}>
-              <Tooltip title={t(`${ad.name}.desc`)}>
-                <Link href={ad.url} target="_blank" sx={{
-                  width: 200,
-                  display: 'inline-block',
-                }}>
-                  <Box
-                    component="img"
-                    src={`/images/redirects/${ad.illustration}`}
-                    sx={{
-                      width: 1,
-                      border: 2,
-                      borderColor: 'common.white',
-                    }}
-                  />
-                </Link>
-              </Tooltip>
-            </Grid>
-          ))}
-        </Grid>
+        {/* PANTHEON INTERNAL BANNER */}
+        <Box sx={{ mt: 2 }}>
+          <AdSlot placement="fight" />
+        </Box>
       </Paper>
     </Page>
   );

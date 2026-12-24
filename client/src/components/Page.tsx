@@ -1,13 +1,10 @@
 import { Version } from '@labrute/core';
 import {
-  AlertTitle, Box, BoxProps, Alert as MuiAlert, Paper, Tooltip,
+  Box, BoxProps, Paper,
 } from '@mui/material';
-import React, {
-  Fragment, useEffect, useRef,
-} from 'react';
+import React, { useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useAuth } from '../hooks/useAuth';
-import { AdName, ads } from '../utils/ads';
 import { Header } from './Header';
 import { Link } from './Link';
 import { Text } from './Text';
@@ -111,49 +108,13 @@ export const Page = ({
         textAlign: 'center',
         mt: 2,
       }}>
-        <Text color="secondary" sx={{ fontWeight: 'bold' }}>
-          {t('moreGames')} :{' '}
-          {Object.entries(ads).map(([name, ad]) => (
-            <Fragment key={name}>
-              <Tooltip title={t(`${name as AdName}.desc`)}>
-                <Link href={ad.url} target="_blank">{t(name as AdName)}</Link>
-              </Tooltip>
-              {' '}
-            </Fragment>
-          ))}
-        </Text>
         <Text color="secondary" bold>
-          &copy; 2008{' '}
-          <Link href="http://www.motion-twin.com/">
-            <Box
-              component="img"
-              src="/images/motiontwin.gif"
-              alt="Motion Twin"
-              sx={{ verticalAlign: 'text-top' }}
-            />
-          </Link>
-          {' '}| v{Version} |{' '}
+          {t('MyBrute')} | v{Version} |{' '}
           <Link to="/terms">
             {t('terms')}
-          </Link> | Developed with 💖
+          </Link>
         </Text>
       </Box>
-      <MuiAlert
-        severity="warning"
-        variant="filled"
-        sx={{ mb: 0 }}
-      >
-        <AlertTitle>{t('betaTitle')}</AlertTitle>
-        {t('betaDescription')}
-        <Link href="https://discord.gg/ERc3svy" target="_blank" sx={{
-          ml: 0.5,
-          textDecoration: 'underline',
-        }}>
-          {t('discord')}
-        </Link>
-        .<br />
-        {t('betaReset')}
-      </MuiAlert>
     </Box>
   );
 };

@@ -11,7 +11,7 @@ import {
   History, NavigateBefore, NavigateNext, Policy,
 } from '@mui/icons-material';
 import {
-  Box, Button, Fab, IconButton, Paper, Tooltip, useMediaQuery, useTheme,
+  Box, Button, Fab, IconButton, Paper, Tooltip, useMediaQuery,
 } from '@mui/material';
 import React, {
   useCallback, useEffect, useMemo, useState,
@@ -20,7 +20,6 @@ import { useTranslation } from 'react-i18next';
 import {
   useNavigate, useParams, Link as RouterLink,
 } from 'react-router';
-import { BoxBg } from '../components/BoxBg';
 import { CellClan } from '../components/Cell/CellClan';
 import { CellLog } from '../components/Cell/CellLog';
 import { CellMain } from '../components/Cell/CellMain';
@@ -38,8 +37,8 @@ import { useBrute } from '../hooks/useBrute';
 import { useConfirm } from '../hooks/useConfirm';
 import { useLanguage } from '../hooks/useLanguage';
 import { useStateAsync } from '../hooks/useStateAsync';
-import { getRandomAd } from '../utils/ads';
 import { CellMobileView } from './mobile/CellMobileView';
+import { AdSlot } from '../pantheon/AdSlot';
 import { useServer } from '../hooks/useServer';
 import { catchError } from '../utils/catchError';
 import { WeaponBeltDialog } from '../pantheon/WeaponBeltDialog';
@@ -66,7 +65,6 @@ export const CellView = () => {
     modifiers, user, updateData,
   } = useAuth();
 
-  const { palette: { mode } } = useTheme();
   const Server = useServer();
   const { data: logs } = useStateAsync([], Server.Log.list, bruteName || '');
   const [beltDialogOpen, setBeltDialogOpen] = useState(false);
@@ -176,9 +174,6 @@ export const CellView = () => {
       }).catch(catchError(Alert));
     });
   }, [Alert, Confirm, Server.Brute, brute, modifiers, t, updateBrute, updateData]);
-
-  // Randomized advertising
-  const ad = useMemo(() => getRandomAd(language), [language]);
 
   // Report brute
   const confirmReport = useCallback(() => {
@@ -311,7 +306,6 @@ export const CellView = () => {
       <>
         {previousBruteArrow}
         <CellMobileView
-          ad={ad}
           logs={logs}
           language={language}
           confirmReport={confirmReport}
@@ -484,32 +478,15 @@ export const CellView = () => {
               {(owner || !!brute.clanId) && !brute.eventId && (
                 <CellClan brute={brute} sx={{ ml: 4 }} />
               )}
-              {/* ADVERT */}
-              <BoxBg
-                src={`/images${mode === 'dark' ? '/dark' : ''}/${language}/cell/a-bg.webp`}
+              {/* PANTHEON INTERNAL BANNER */}
+              <AdSlot
+                placement="cell"
                 sx={{
-                  width: 300,
-                  height: 205,
-                  ml: 0.5,
+                  mt: 2,
+                  mb: 1,
+                  ml: 3.5,
                 }}
-              >
-                <Tooltip title={t(`${ad.name}.desc`)}>
-                  <Link to={ad.url} target="_blank" sx={{
-                    width: 200,
-                    mx: 4,
-                    display: 'inline-block',
-                  }}>
-                    <Box
-                      component="img"
-                      src={`/images/redirects/${ad.illustration}`}
-                      sx={{
-                        ml: 1,
-                        mt: 3.5,
-                      }}
-                    />
-                  </Link>
-                </Tooltip>
-              </BoxBg>
+              />
               {/* LOGS */}
               <Box sx={{
                 ml: 2,

@@ -8,10 +8,10 @@ import {
   EmojiEvents, EmojiEventsOutlined, Lock, LockOpen,
 } from '@mui/icons-material';
 import {
-  Box, IconButton, Link, Tooltip, useMediaQuery, useTheme,
+  Box, IconButton, Tooltip, useMediaQuery, useTheme,
 } from '@mui/material';
 import React, {
-  useCallback, useEffect, useMemo, useState,
+  useCallback, useEffect, useState,
 } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate, useSearchParams } from 'react-router';
@@ -26,8 +26,8 @@ import { Text } from '../components/Text';
 import { useAlert } from '../hooks/useAlert';
 import { LoggedInUser, useAuth } from '../hooks/useAuth';
 import { useLanguage } from '../hooks/useLanguage';
-import { getRandomAd } from '../utils/ads';
 import { HomeMobileView } from './mobile/HomeMobileView';
+import { AdSlot } from '../pantheon/AdSlot';
 import { useServer } from '../hooks/useServer';
 import { useFingerprint } from '../hooks/useFingerprint';
 import { catchError } from '../utils/catchError';
@@ -55,7 +55,7 @@ export const HomeView = () => {
   const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
   const eventId = searchParams.get('event');
-  const { language, setLanguage } = useLanguage();
+  const { setLanguage } = useLanguage();
   const { palette: { mode } } = useTheme();
   const Server = useServer();
   const fingerprint = useFingerprint();
@@ -163,11 +163,6 @@ export const HomeView = () => {
     });
   }, [Alert, Server.OAuth, authing, fingerprint.eventId,
     setAuthing, setLanguage, t, updateData, user, navigate, setModifiers, setCurrentEvent]);
-
-  // Randomized left ad
-  const leftAd = useMemo(() => getRandomAd(language), [language]);
-  // Randomized right ad (must be different from left ad)
-  const rightAd = useMemo(() => getRandomAd(language, leftAd.name), [language, leftAd.name]);
 
   const [name, setName] = useState('');
 
@@ -363,8 +358,6 @@ export const HomeView = () => {
         name={name}
         changeAppearance={changeAppearance}
         changeColors={changeColors}
-        leftAd={leftAd}
-        rightAd={rightAd}
         createBrute={createBrute}
         character={character}
         fixBruteAppearance={fixBruteAppearance}
@@ -516,38 +509,12 @@ export const HomeView = () => {
               <Text h5 bold typo="handwritten" color="secondary">{t('heroTitle')}</Text>
               <Text bold color="text.primary">{t('heroBody')}</Text>
             </Box>
-            {/* SECOND TEXT */}
+            {/* PANTHEON INTERNAL BANNER */}
             <Box sx={{
-              width: 300,
               mt: 4,
-              ml: 2,
+              mx: 3,
             }}>
-              <Text h5 bold typo="handwritten" color="secondary">{t('otherGamesTitle')}</Text>
-              <Text bold color="text.primary">{t('otherGamesBody')}</Text>
-            </Box>
-            {/* OTHER GAMES */}
-            <Box sx={{
-              mt: 1,
-              ml: 2,
-            }}>
-              {[leftAd, rightAd].map((ad) => (
-                <Tooltip title={t(`${ad.name}.desc`)} key={ad.name}>
-                  <Link href={ad.url} target="_blank" sx={{
-                    width: 200,
-                    mx: 4,
-                    display: 'inline-block',
-                  }}>
-                    <Box
-                      component="img"
-                      src={`/images/redirects/${ad.illustration}`}
-                      sx={{
-                        width: 1,
-                        border: 2,
-                      }}
-                    />
-                  </Link>
-                </Tooltip>
-              ))}
+              <AdSlot placement="home" />
             </Box>
           </BoxBg>
         </Box>

@@ -22,11 +22,10 @@ import { Page } from '../../components/Page';
 import { Text } from '../../components/Text';
 import { useAuth } from '../../hooks/useAuth';
 import { useBrute } from '../../hooks/useBrute';
-import { AdResult } from '../../utils/ads';
+import { AdSlot } from '../../pantheon/AdSlot';
 import { keys, PANTHEON_MAX_BELT_WEAPONS } from '@labrute/core';
 
 export type CellMobileViewProps = {
-  ad: AdResult;
   logs: (Log & { currentBrute: { name: string } })[];
   language: Lang;
   confirmReport: () => void;
@@ -38,7 +37,6 @@ export type CellMobileViewProps = {
 }
 
 export const CellMobileView = ({
-  ad,
   logs,
   language,
   confirmReport,
@@ -178,22 +176,11 @@ export const CellMobileView = ({
           )}
         </Grid>
         <Grid item xs={12} sm={6} sx={{ textAlign: 'center' }} order={isXs ? 4 : 0}>
-          {/* PETS OR ADVERT */}
+          {/* PETS OR PANTHEON BANNER */}
           {keys(brute.pets).length > 0 ? (
             <CellPets />
           ) : (
-            <Tooltip title={t(`${ad.name}.desc`)}>
-              <Link to={ad.url} target="_blank" sx={{
-                width: 200,
-                mx: 'auto',
-              }}>
-                <Box
-                  component="img"
-                  src={`/images/redirects/${ad.illustration}`}
-                  sx={{ border: 2 }}
-                />
-              </Link>
-            </Tooltip>
+            <AdSlot placement="cell" />
           )}
         </Grid>
         {!brute.eventId && (

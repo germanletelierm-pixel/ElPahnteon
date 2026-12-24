@@ -1,5 +1,5 @@
 import {
-  Box, Grid, IconButton, Link, Paper, Tooltip, useMediaQuery, useTheme,
+  Box, Grid, IconButton, Paper, Tooltip, useMediaQuery, useTheme,
 } from '@mui/material';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
@@ -8,7 +8,7 @@ import { StyledButton } from '../../components/StyledButton';
 import { StyledInput } from '../../components/StyledInput';
 import { FantasyButton } from '../../components/FantasyButton';
 import { Text } from '../../components/Text';
-import { AdResult } from '../../utils/ads';
+import { AdSlot } from '../../pantheon/AdSlot';
 import { LockOpen, Lock } from '@mui/icons-material';
 
 export type HomeMobileViewProps = {
@@ -16,8 +16,6 @@ export type HomeMobileViewProps = {
   name: string;
   changeAppearance: () => void;
   changeColors: () => void;
-  leftAd: AdResult;
-  rightAd: AdResult;
   createBrute: () => void;
   character: React.JSX.Element;
   fixBruteAppearance: boolean;
@@ -32,8 +30,6 @@ export const HomeMobileView = ({
   name,
   changeAppearance,
   changeColors,
-  leftAd,
-  rightAd,
   createBrute,
   character,
   fixBruteAppearance,
@@ -47,36 +43,9 @@ export const HomeMobileView = ({
   const isSx = useMediaQuery(theme.breakpoints.only('xs'));
 
   const adverts = (
-    <Paper sx={{ mt: !isSx ? 4 : null }}>
-      {/* SECOND TEXT */}
-      <Text h4 bold typo="handwritten" color="secondary">{t('otherGamesTitle')}</Text>
-      <Text bold color="text.primary">{t('otherGamesBody')}</Text>
-      {/* OTHER GAMES */}
-      <Grid container spacing={1}>
-        {[leftAd, isSx ? rightAd : null].map((ad) => ad && (
-          <Grid item xs={12} key={ad.name} sx={{
-            textAlign: 'center',
-            mt: 1,
-          }}>
-            <Tooltip title={t(`${ad.name}.desc`)}>
-              <Link href={ad.url} target="_blank" sx={{
-                width: 200,
-                display: 'inline-block',
-              }}>
-                <Box
-                  component="img"
-                  src={`/images/redirects/${ad.illustration}`}
-                  sx={{
-                    width: 1,
-                    border: 2,
-                  }}
-                />
-              </Link>
-            </Tooltip>
-          </Grid>
-        ))}
-      </Grid>
-    </Paper>
+    <Box sx={{ mt: !isSx ? 4 : 1 }}>
+      <AdSlot placement="home" />
+    </Box>
   );
 
   return (

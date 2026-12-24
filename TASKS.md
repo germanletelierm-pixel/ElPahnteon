@@ -23,6 +23,6 @@ Checklist atómico. Tras cada tarea: `pnpm compile`, check de `client`, ESLint e
 
 ## Fase 1.5 — Identidad Propia, Auth Nativa y Limpieza UI (`feat/fase-1-5-identidad-y-limpieza`)
 - [x] **F1.5-1**: Autenticación nativa propia (`scrypt` + salt + `timingSafeEqual`), campos `username`/`email`/`passwordHash` en `User`, endpoints `/api/pantheon/auth/{register,login,logout}`, modal **Iniciar sesión / Registrarse** en cliente y desactivación de `[ETWIN]` por defecto.
-- [ ] **F1.5-2**: Limpieza de publicidades antiguas (*MyHordes*, *DinoRPG*, etc.), sección `...OR NOT TO BE`, pie de página *EternalTwin / Motion Twin*, cartel naranja Beta/Discord, marca **El Bruto: Panteón** y componente reutilizable `AdSlot.tsx`.
+- [x] **F1.5-2**: Limpieza de publicidades antiguas (*MyHordes*, *DinoRPG*, etc.), sección `...OR NOT TO BE`, pie de página *EternalTwin / Motion Twin*, cartel naranja Beta/Discord, marca **El Bruto: Panteón** y componente reutilizable `AdSlot.tsx`.
 - [ ] **F1.5-3**: Limpieza de tooltips de habilidades/armas/mascotas (ocultar `Odds` y fórmulas internas de RNG) y corrección de traducciones defectuosas en español (`Esqueleto de plomo`, `Daño recibido`, `counterAttack`, `hypnosis`, `backup`, `saboteur`, `regeneration`, etc.).
 - [ ] **F1.5-4**: Auditoría completa de las 55 habilidades base en `SKILLS_AUDIT.md`, verificación integral (`pnpm compile`, `client compile`, `client build`, ESLint, tests servidor + cliente) y `pnpm dev` limpio en `http://localhost:3001/`.

@@ -1,6 +1,6 @@
 {
   "eternaltwinMessage": "You received a private message on EternalTwin.",
-  "MyBrute": "ElBruto",
+  "MyBrute": "El Bruto: Panteón",
   "connect": "Conectar",
   "validate": "Validar",
   "chooseName": "Elige un nombre",
@@ -458,7 +458,7 @@
   "winrate": "Ratio de victoria",
   "wins-losses": "{{wins}}V / {{losses}}D",
   "youCanRegisterYourBrute": "Inscribe tu Bruto para el próximo torneo.",
-  "MyBruteIllustration": "Ilustración ElBruto",
+  "MyBruteIllustration": "Ilustración El Bruto: Panteón",
   "background": "Fondo",
   "alreadyRegistered": "¿Ya estás inscrito?",
   "enter!": "Entrar",
@@ -627,5 +627,15 @@
   "pantheon.auth.invalidCredentials": "Usuario/correo o contraseña inválidos.",
   "pantheon.auth.invalidEmail": "Ingresa un correo válido.",
   "pantheon.auth.passwordMinLength": "La contraseña debe tener al menos {{count}} caracteres.",
-  "pantheon.auth.passwordMismatch": "Las contraseñas no coinciden."
+  "pantheon.auth.passwordMismatch": "Las contraseñas no coinciden.",
+  "pantheon.brandBadge": "EL BRUTO: PANTEÓN",
+  "pantheon.adSlot.home.badge": "Arena Ilimitada",
+  "pantheon.adSlot.home.title": "Sin límite diario de combates",
+  "pantheon.adSlot.home.body": "Combate con enfriamiento de 5 segundos, ordena hasta 12 armas en tu Cinturón Táctico y sube tus mascotas de nivel 1 a 50.",
+  "pantheon.adSlot.cell.badge": "Próximamente",
+  "pantheon.adSlot.cell.title": "Panteón de los 7 Dioses",
+  "pantheon.adSlot.cell.body": "Desbloquea árboles divinos al nivel 50 con 20 niveles por Dios, sinergia de mascotas, rayos y habilidades supremas.",
+  "pantheon.adSlot.fight.badge": "Combate 2.0",
+  "pantheon.adSlot.fight.title": "El Bruto: Panteón",
+  "pantheon.adSlot.fight.body": "Activa velocidad x1/x2/x3 arriba, prueba builds en el Muñeco de Entrenamiento y disfruta del sacudón en críticos."
 }
