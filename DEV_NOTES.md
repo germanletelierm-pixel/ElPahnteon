@@ -49,7 +49,7 @@ pnpm --dir client exec eslint src/<archivo>.tsx --fix
 - **Puertos locales**:
   - Cliente Vite: **`http://localhost:3001/`** (se usa `3001` porque Docker `open-webui` ocupa `3000`; configurable vía `VITE_PORT`).
   - API Server: `http://localhost:9000/`
-  - Eternaltwin: `http://localhost:50320/`
+  - Eternaltwin: `http://localhost:50420/` (evita el rango excluido de Windows `50275–50374`)
   - Prisma Studio: `http://localhost:5555/`
 - **Atajos de prueba (seed dev)**:
   - Bruto inicial: `http://localhost:3001/DevRank11/cell`
