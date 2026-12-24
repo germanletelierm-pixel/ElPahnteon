@@ -9,6 +9,7 @@ import {
   adjustCriticalChanceForPantheonSkills,
   applyPantheonSkillDamageModifiers,
 } from '../../pantheon/combatSkills.js';
+import { applyDivineDamageModifiers } from '../../pantheon/divineCombat.js';
 
 const fighterDamageModifiers = SkillDamageModifiers.filter((modifier) => !modifier.opponent);
 const opponentDamageModifiers = SkillDamageModifiers.filter((modifier) => modifier.opponent);
@@ -201,6 +202,11 @@ export const getDamage = (
     damage = applyPantheonSkillDamageModifiers({
       damage,
       criticalHit,
+      fighter,
+      opponent,
+    });
+    damage = applyDivineDamageModifiers({
+      damage,
       fighter,
       opponent,
     });

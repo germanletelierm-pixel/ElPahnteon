@@ -28,6 +28,7 @@ import {
 } from '../utils/fight/fightMethods.js';
 import type { DetailedFight, DetailedFighter } from '../utils/fight/generateFight.js';
 import { getFighters } from '../utils/fight/getFighters.js';
+import { serializeFighterDivineMeta } from './divineCombat.js';
 
 export const TRAINING_DUMMY_ID = '00000000-0000-4000-8000-00000000d001';
 
@@ -204,6 +205,12 @@ const serializeFighter = (fighter: DetailedFighter): Fighter => {
 
   if (fighter.eventId) {
     serialized.eventId = fighter.eventId;
+  }
+
+  const divine = serializeFighterDivineMeta(fighter);
+
+  if (divine) {
+    serialized.divine = divine;
   }
 
   return serialized;

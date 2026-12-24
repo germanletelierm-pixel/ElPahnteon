@@ -64,6 +64,9 @@ const cloneFighters = (fighters: DetailedFighter[]) => {
     )),
     activeWeapon: fighter.activeWeapon ? cloneWeapon(fighter.activeWeapon) : null,
     hitBy: { ...fighter.hitBy },
+    ...(fighter.unlockedDivineSkillIds
+      ? { unlockedDivineSkillIds: new Set(fighter.unlockedDivineSkillIds) }
+      : {}),
   }));
 };
 

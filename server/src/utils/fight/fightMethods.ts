@@ -28,6 +28,13 @@ import {
   applyPantheonSkillOnHitEffects,
   tickPantheonTimedPoison,
 } from '../../pantheon/combatSkills.js';
+import {
+  applyAthenaDivineShield,
+  applyDivineOnHitEffects,
+  applyHadesSoulSiphon,
+  handleDivineTurnStart,
+  tickDivineEndOfTurnEffects,
+} from '../../pantheon/divineCombat.js';
 
 export type Stats = Record<string, {
   userId: string | null;
@@ -635,11 +642,22 @@ const registerHit = ({
 
     const opponentDamage = actualDamage[opponent.index] ?? damage;
 
+    const mitigatedDamage = fightData.pantheon?.enabled
+      ? applyAthenaDivineShield({
+        fightData,
+        opponent,
+        damage: opponentDamage,
+        source,
+      })
+      : opponentDamage;
+
+    actualDamage[opponent.index] = mitigatedDamage;
+
     // Reduce backup leave time instead of reducing hp
     if (opponent.leavesAtInitiative) {
-      opponent.leavesAtInitiative -= opponentDamage * 0.05;
+      opponent.leavesAtInitiative -= mitigatedDamage * 0.05;
     } else {
-      opponent.hp -= opponentDamage;
+      opponent.hp -= mitigatedDamage;
     }
   });
 
@@ -718,6 +736,10 @@ const registerHit = ({
         w: damageWeapon ? WeaponByName[damageWeapon.name] : undefined,
         d: actualDamage[opponent.index] ?? damage,
       };
+
+      if (fightData.pantheon?.enabled && stepType === StepType.Poison) {
+        step.dv = 'poison';
+      }
 
       if (criticalHit) {
         step.c = 1;
@@ -810,6 +832,16 @@ const registerHit = ({
         opponent,
         dealt,
         thrown,
+        source,
+        healFighter: (target, amount) => {
+          healFighter(stats, target, amount);
+        },
+      });
+      applyDivineOnHitEffects({
+        fightData,
+        fighter,
+        opponent,
+        dealt,
         source,
         healFighter: (target, amount) => {
           healFighter(stats, target, amount);
@@ -2632,6 +2664,20 @@ const executeFighterTurn = (
   // Reset throw counter
   resetOthersStats(stats, fighter.id, 'consecutiveThrows');
 
+  // Pantheon Phase 2: Zeus paralysis skip, Athena shield recharge, Apollo solar regen.
+  if (handleDivineTurnStart({
+    fightData,
+    fighter,
+    healFighter: (target, amount) => {
+      healFighter(stats, target, amount);
+    },
+    advanceInitiative: () => {
+      increaseInitiative(chaos, fighter, 1);
+    },
+  })) {
+    return;
+  }
+
   // Check if backup should leave
   if (fighter.leavesAtInitiative && fighter.leavesAtInitiative <= fightData.initiative) {
     // Add backup leave step
@@ -3087,7 +3133,21 @@ const executeFighterTurn = (
         damage,
         source: 'poison',
       });
+      applyHadesSoulSiphon({
+        fightData,
+        source,
+        poisonDamage: damage,
+        healFighter: (healTarget, amount) => {
+          healFighter(stats, healTarget, amount);
+        },
+      });
     },
+  });
+
+  // Pantheon Ares bleed stacks at end of turn
+  tickDivineEndOfTurnEffects({
+    fightData,
+    fighter,
   });
 
   // Overtime poison

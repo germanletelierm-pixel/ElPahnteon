@@ -27,6 +27,10 @@ import { DetailedFighter } from './generateFight.js';
 import { filterWeaponsToBelt, normalizeWeaponBelt } from '../../pantheon/weaponBelt.js';
 import { applyPetLevelScaling, selectPetsForMode } from '../../pantheon/petReform.js';
 import { applyPackLeaderToPet } from '../../pantheon/combatSkills.js';
+import {
+  applyDivinePreCombatToBrute,
+  applyDivinePreCombatToPet,
+} from '../../pantheon/divineCombat.js';
 
 type Team = {
   brutes: CalculatedBrute[];
@@ -304,6 +308,10 @@ export const getFighters = ({
 
       handleSkills(chaos, fighter);
 
+      if (pantheon?.enabled) {
+        applyDivinePreCombatToBrute(fighter, pantheon.godsByBruteId?.[brute.id]);
+      }
+
       fighters.push(fighter);
 
       // No pets in clan fights or Pantheon modes with cap 0
@@ -384,6 +392,7 @@ export const getFighters = ({
 
           applyPetLevelScaling(petFighter, petLevel);
           applyPackLeaderToPet(fighter, petFighter);
+          applyDivinePreCombatToPet(petFighter, fighter, pantheon.godsByBruteId?.[brute.id]);
         }
 
         fighters.push(petFighter);

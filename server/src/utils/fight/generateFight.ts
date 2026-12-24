@@ -1,6 +1,7 @@
 import {
   AchievementsStore,
   Boss,
+  BruteGodProgressDTO,
   BrutePetProgress,
   BruteRanking,
   CalculatedBrute,
@@ -19,10 +20,11 @@ import {
   weightedRandom,
 } from '@labrute/core';
 import {
-  Gender, PetName, Prisma,
+  Gender, GodName, PetName, Prisma,
   SkillName,
   WeaponName,
 } from '@labrute/prisma';
+import type { BrutePantheonCombatProfile } from '@labrute/core';
 import { DISCORD, LOGGER } from '../../context.js';
 import { applySpy } from './applySpy.js';
 import { createFightRewind, FightRewind } from './fightRewind.js';
@@ -36,6 +38,8 @@ import { getFighters } from './getFighters.js';
 import { handleStats } from './handleStats.js';
 import { updateAchievements } from './updateAchievements.js';
 import { traced } from '../trace.js';
+import { serializeFighterDivineMeta } from '../../pantheon/divineCombat.js';
+import { toCombatGodProfile } from '../../pantheon/gods.js';
 
 
 export type DetailedFighter = {
@@ -136,6 +140,18 @@ export type DetailedFighter = {
   pantheonPoisonTurns?: number;
   pantheonPoisonSource?: number;
   pantheonPoisonPct?: number;
+  // Pantheon Phase 2: 7 Gods combat profile & status state
+  divineProfile?: BrutePantheonCombatProfile;
+  unlockedDivineSkillIds?: Set<string>;
+  shiningArmorActive?: boolean;
+  activeSupremeId?: string | null;
+  paralyzedTurns?: number;
+  paralysisImmunityTurns?: number;
+  aresBleedStacks?: number;
+  aresBleedSource?: number;
+  athenaShieldCharges?: number;
+  athenaShieldCooldown?: number;
+  apolloPhoenixUsed?: boolean;
 }
 
 export type DetailedFight = {
@@ -237,6 +253,11 @@ export const generateFight = async ({
     id: string;
     weaponBelt: WeaponName[];
     brutePets?: BrutePetProgress[];
+    activeGod: GodName | null;
+    supremeSkill: string | null;
+    isGodState: boolean;
+    isFallenGod: boolean;
+    godProgress?: BruteGodProgressDTO[];
   }) => {
     if (!effectivePantheon?.enabled) {
       return;
@@ -264,10 +285,19 @@ export const generateFight = async ({
       nextPetLevelsByBruteId[backup.id] = petLevels;
     }
 
+    const nextGodsByBruteId = {
+      ...effectivePantheon.godsByBruteId,
+    };
+
+    if (!nextGodsByBruteId[backup.id]) {
+      nextGodsByBruteId[backup.id] = toCombatGodProfile(backup);
+    }
+
     effectivePantheon = {
       ...effectivePantheon,
       beltByBruteId: nextBeltByBruteId,
       petLevelsByBruteId: nextPetLevelsByBruteId,
+      godsByBruteId: nextGodsByBruteId,
     };
   };
 
@@ -295,6 +325,15 @@ export const generateFight = async ({
               xp: true,
             },
           },
+          godProgress: {
+            select: {
+              god: true,
+              level: true,
+              completedAt: true,
+              order: true,
+            },
+            orderBy: { order: 'asc' },
+          },
         } : undefined,
       }));
 
@@ -321,6 +360,15 @@ export const generateFight = async ({
               level: true,
               xp: true,
             },
+          },
+          godProgress: {
+            select: {
+              god: true,
+              level: true,
+              completedAt: true,
+              order: true,
+            },
+            orderBy: { order: 'asc' },
           },
         } : undefined,
       }));
@@ -500,6 +548,14 @@ export const generateFight = async ({
 
     if (fighter.eventId) {
       object.eventId = fighter.eventId;
+    }
+
+    if (fightData.pantheon?.enabled) {
+      const divine = serializeFighterDivineMeta(fighter);
+
+      if (divine) {
+        object.divine = divine;
+      }
     }
 
     return object;
