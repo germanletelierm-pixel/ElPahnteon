@@ -37,7 +37,29 @@ export const BruteBodyAndStats = ({
         width: centered ? 115 : 'fit-content',
         mt: 2,
       }}>
-        <Box width={80} mx="auto">
+        <Box
+          width={80}
+          mx="auto"
+          sx={brute.isGodState && !brute.isFallenGod ? {
+            position: 'relative',
+            borderRadius: '50%',
+            p: 0.75,
+            background: 'radial-gradient(circle, rgba(255,215,0,0.45) 0%, rgba(255,248,225,0.18) 55%, rgba(255,215,0,0) 75%)',
+            boxShadow: '0 0 18px rgba(255, 215, 0, 0.75)',
+            animation: 'pantheonDivineAura 2.4s ease-in-out infinite',
+            '@keyframes pantheonDivineAura': {
+              '0%': {
+                boxShadow: '0 0 12px rgba(255, 215, 0, 0.55)',
+              },
+              '50%': {
+                boxShadow: '0 0 26px rgba(255, 238, 88, 0.95)',
+              },
+              '100%': {
+                boxShadow: '0 0 12px rgba(255, 215, 0, 0.55)',
+              },
+            },
+          } : undefined}
+        >
           <BruteRender brute={brute} />
         </Box>
       </Box>

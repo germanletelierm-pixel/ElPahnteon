@@ -23,6 +23,9 @@ export interface AnimationFighter extends Omit<Fighter, 'shield' | 'skills'> {
   dead?: boolean;
   trapped?: boolean;
   stunned?: boolean;
+  paralyzed?: boolean;
+  divineAuraContainer?: PIXI.Container;
+  paralysisIndicator?: PIXI.Container;
   fierceBrute?: boolean;
   resist?: boolean;
   skills: Partial<Record<SkillId, {

@@ -19,6 +19,10 @@ import { AnimationFighter, findFighter } from './utils/findFighter';
 import { shakeStage } from './utils/stageAnimations';
 import { syncPetHpBarOrientation, updatePetHpBar } from '../../pantheon/petVisuals';
 import { resetCritScreenShake, triggerCritScreenShake } from '../../pantheon/critShake';
+import {
+  playDivineStatusVfx,
+  syncDivineStatusVisuals,
+} from '../../pantheon/divineVfx';
 import { sound } from '@pixi/sound';
 import {
   getRandomPosition, getMultipleRandomPosition, WEAPONS_PER_ROW, WEAPON_SIZE,
@@ -423,6 +427,8 @@ export class Fight {
       if (fighter.type === 'pet') {
         updatePetHpBar(fighter);
       }
+
+      syncDivineStatusVisuals(this.app, fighter, this.seeking);
     }
 
     for (const fighter of this.fighters.filter((candidate) => candidate.HUDFocused)) {
@@ -1109,6 +1115,11 @@ export class Fight {
 
   async block(step: BlockStep) {
     const fighter = findFighter(this.fighters, step.f);
+
+    if (step.dv && !this.seeking) {
+      playDivineStatusVfx(this.app, fighter, step.dv, this.speed);
+    }
+
     const animationsEnded: Promise<void>[] = [];
 
     if (!this.seeking) {
@@ -1308,10 +1319,13 @@ export class Fight {
     const fighter = findFighter(this.fighters, step.f);
 
     fighter.dead = true;
+    fighter.paralyzed = false;
 
     if (fighter.type === 'pet') {
       updatePetHpBar(fighter);
     }
+
+    syncDivineStatusVisuals(this.app, fighter, this.seeking);
 
     if (this.isClanWar) {
       fighter.animation.seekPose.visible = false;
@@ -2435,8 +2449,17 @@ export class Fight {
       }
     }
 
-    if (!this.seeking && step.a !== StepType.Poison) {
+    if (!this.seeking && step.a !== StepType.Poison && !step.dv) {
       this.playHitEffect(fighter, target);
+    }
+
+    if (!this.seeking && step.dv) {
+      playDivineStatusVfx(this.app, target, step.dv, this.speed);
+    }
+
+    if (step.p === 1) {
+      target.paralyzed = true;
+      syncDivineStatusVisuals(this.app, target, this.seeking);
     }
 
     // Add poison filter if damage is poison
@@ -2800,6 +2823,10 @@ export class Fight {
     const fighter = findFighter(this.fighters, step.f);
 
     if (!this.seeking) {
+      if (step.dv) {
+        playDivineStatusVfx(this.app, fighter, step.dv, this.speed);
+      }
+
       this.displayHeal(fighter, step.h);
     }
 
@@ -3156,6 +3183,17 @@ export class Fight {
 
   async skillExpire(step: SkillExpireStep) {
     const fighter = findFighter(this.fighters, step.b || step.f || 0);
+
+    if (step.dv === 'paralysisEnd') {
+      fighter.paralyzed = false;
+      syncDivineStatusVisuals(this.app, fighter, this.seeking);
+
+      if (!this.seeking) {
+        playDivineStatusVfx(this.app, fighter, 'paralysisEnd', this.speed);
+      }
+
+      return;
+    }
 
     if (step.s === SkillId.fierceBrute) {
       // End fierceBrute

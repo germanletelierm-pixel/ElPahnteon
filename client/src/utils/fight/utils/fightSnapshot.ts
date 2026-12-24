@@ -2,7 +2,7 @@ import type { AnimationFighter } from './findFighter';
 
 type FighterState = Pick<AnimationFighter,
   'hp' | 'maxHp' | 'strength' | 'agility' | 'speed' | 'size' | 'team' | 'master'
-  | 'weapons' | 'skills' | 'stunned' | 'trapped' | 'dead' | 'fierceBrute' | 'resist'
+  | 'weapons' | 'skills' | 'stunned' | 'trapped' | 'paralyzed' | 'dead' | 'fierceBrute' | 'resist'
   | 'HUDFocused'
 >;
 
@@ -60,6 +60,7 @@ export const captureFightSnapshot = (
         skills: structuredClone(fighter.skills),
         stunned: fighter.stunned,
         trapped: fighter.trapped,
+        paralyzed: fighter.paralyzed,
         dead: fighter.dead,
         fierceBrute: fighter.fierceBrute,
         resist: fighter.resist,
