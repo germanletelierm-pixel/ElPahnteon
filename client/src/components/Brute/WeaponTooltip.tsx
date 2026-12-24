@@ -1,7 +1,7 @@
 import { gameEffectColor } from '../../theme/gameColors';
 import {
   BARE_HANDS_DAMAGE, BASE_FIGHTER_STATS, getWeaponScaledStat,
-  NO_WEAPON_TOSS, PERKS_TOTAL_ODDS, TieredNumberKeysOf, Weapon, WeaponTypeColor,
+  NO_WEAPON_TOSS, TieredNumberKeysOf, Weapon, WeaponTypeColor,
 } from '@labrute/core';
 import {
   Box, Tooltip, TooltipProps, useTheme,
@@ -224,26 +224,6 @@ export const WeaponTooltip = ({
                 </Fragment>
               ))}
             </Text>
-          )}
-          {/* ODDS */}
-          {weapon && (
-            <Box sx={{
-              display: 'flex',
-              alignItems: 'center',
-            }}>
-              <Box component="img" sx={{
-                width: 11,
-                height: 11,
-                mr: 0.5,
-              }} src="/images/stats/odds.webp" />
-              <Text {...textProps}>
-                {t('odds')}:
-                {' '}
-                <Text bold component="span" sx={{ opacity: 0.7 }} {...textProps}>
-                  {((weapon.odds / PERKS_TOTAL_ODDS) * 100).toFixed(2)}%
-                </Text>
-              </Text>
-            </Box>
           )}
           {/* HIT SPEED */}
           {statLine('tempo', true, true, (currentTier) => Math.round(

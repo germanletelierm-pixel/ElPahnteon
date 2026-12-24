@@ -1,7 +1,6 @@
 import { gameEffectColor } from '../../theme/gameColors';
 import {
   BrutePetProgress,
-  PERKS_TOTAL_ODDS,
   Pet,
   TieredNumberKeysOf,
   getPetLevelStatMultiplier,
@@ -179,14 +178,6 @@ export const PetTooltip = ({
               height: 16,
             }} src="/images/ear.gif" />}
           </Box>
-          {/* ODDS */}
-          <Text {...textProps}>
-            {t('odds')}:
-            {' '}
-            <Text component="span" bold sx={{ opacity: 0.7 }} {...textProps}>
-              {((tieredPet.odds / PERKS_TOTAL_ODDS) * 100).toFixed(2)}%
-            </Text>
-          </Text>
           {petProgress && (
             <Box sx={{ my: 0.75 }}>
               <Box sx={{

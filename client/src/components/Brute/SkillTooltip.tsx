@@ -1,5 +1,5 @@
 import {
-  entries, ExtraTieredSkillData, FightStat, NO_SKILL_TOSS, PERKS_TOTAL_ODDS, Skill, SkillModifiers,
+  entries, ExtraTieredSkillData, FightStat, Skill, SkillModifiers,
 } from '@labrute/core';
 import {
   Box, Divider, Tooltip, TooltipProps,
@@ -162,42 +162,17 @@ export const SkillTooltip = ({
               color: 'warning.main',
             }}>{t('skill.notReloadable')}</Text>
           )}
-          {/* USAGE RATE */}
-          {skill.toss && (
-            <Text subtitle1 sx={{
-              opacity: 0.7,
-              fontSize: 12,
-              lineHeight: 1,
+          {tier > 1 && (
+            <Box sx={{
+              display: 'flex',
+              justifyContent: 'flex-end',
+              mt: 0.5,
             }}>
-              {t('usageRate')}:
-              {' '}
-              <TieredStat
-                values={skill.toss}
-                tier={tier}
-                formatter={(value) => Math.round((value / (NO_SKILL_TOSS + value)) * 100)}
-                percent
-              />
-            </Text>
+              {Array.from({ length: tier - 1 }).map((_, index) => (
+                <TierStar key={index} />
+              ))}
+            </Box>
           )}
-          <Box sx={{
-            display: 'flex',
-            justifyContent: 'space-between',
-            gap: 1,
-          }}
-          >
-            <Text subtitle1 sx={{
-              opacity: 0.7,
-              fontSize: 12,
-            }}>{t('odds')}: {((skill.odds / PERKS_TOTAL_ODDS) * 100).toFixed(2)}%</Text>
-            {tier > 1 && (
-              <Box>
-                {Array.from({ length: tier - 1 }).map((_, index) => (
-
-                  <TierStar key={index} />
-                ))}
-              </Box>
-            )}
-          </Box>
           {ascended && (
             <Text caption sx={{
               display: 'block',
