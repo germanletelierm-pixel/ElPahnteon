@@ -235,6 +235,7 @@ test('PUT /api/pantheon/brute/:name/weapon-belt enforces ownership, dedupe, orde
   const routes = new Map();
 
   const fakeApp = {
+    get: (path, handler) => routes.set(`GET ${path}`, handler),
     post: (path, handler) => routes.set(`POST ${path}`, handler),
     put: (path, handler) => routes.set(`PUT ${path}`, handler),
   };
