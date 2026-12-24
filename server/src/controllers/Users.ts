@@ -5,6 +5,7 @@ import {
   ForbiddenError,
   GetSharedBrowserResponse,
   InvalidAPIUseError,
+  isValidFightSpeed,
   KnownFingerprintAddRequest,
   KnownFingerprintListResponse,
   KnownFingerprintRemoveRequest,
@@ -328,7 +329,7 @@ export const Users = {
 
       const { fightSpeed } = req.body;
 
-      if (![1, 2].includes(fightSpeed)) {
+      if (!isValidFightSpeed(fightSpeed)) {
         throw new InvalidAPIUseError(user, translate('invalidParameters', user));
       }
 
@@ -1089,7 +1090,7 @@ export const Users = {
         displayOpponentDetails,
       } = req.body;
 
-      if (![1, 2].includes(fightSpeed) || typeof backgroundMusic !== 'boolean' || typeof displayVersusPage !== 'boolean' || typeof displayOpponentDetails !== 'boolean' || typeof alwaysDisplayScrubber !== 'boolean') {
+      if (!isValidFightSpeed(fightSpeed) || typeof backgroundMusic !== 'boolean' || typeof displayVersusPage !== 'boolean' || typeof displayOpponentDetails !== 'boolean' || typeof alwaysDisplayScrubber !== 'boolean') {
         throw new InvalidAPIUseError(user, translate('invalidParameters', user));
       }
 

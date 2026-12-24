@@ -152,7 +152,7 @@ export const Main = () => {
     };
 
     if (key === 'fightSpeed') {
-      newSettings.fightSpeed = settings.fightSpeed === 2 ? 1 : 2;
+      newSettings.fightSpeed = settings.fightSpeed >= 2 ? 1 : 2;
     } else {
       newSettings[key] = !settings[key];
     }
@@ -546,7 +546,7 @@ export const Main = () => {
                     edge="end"
                     size="small"
                     onChange={toggle('fightSpeed')}
-                    checked={settings.fightSpeed === 2}
+                    checked={settings.fightSpeed >= 2}
                     inputProps={{
                       'aria-labelledby': 'switch-fightSpeed',
                     }}

@@ -3,7 +3,12 @@ import {
   Box, CircularProgress, IconButton, Slider, Stack, Tooltip, useMediaQuery, useTheme,
 } from '@mui/material';
 import {
-  Fighter, FightGetResponse, FightStep, StepType,
+  Fighter,
+  FightGetResponse,
+  FightStep,
+  getNextFightSpeed,
+  PantheonFightSpeed,
+  StepType,
 } from '@labrute/core';
 import {
   FastForward, FastRewind, Favorite, FavoriteBorder,
@@ -36,6 +41,11 @@ import { Spritesheets } from '../../utils/fight/utils/spritesheet';
 import { setFightDisposing } from '../../utils/fight/utils/lifecycle';
 import { FightTooltipTarget, ToggleFightTooltip } from '../../utils/fight/utils/fightTooltip';
 import { FightClock } from '../../utils/fight/utils/FightClock';
+import {
+  formatFightSpeedLabel,
+  normalizeFightSpeed,
+  parseStoredFightSpeed,
+} from '../../pantheon/fightSpeed';
 
 const sounds = [
   'arrive',
@@ -166,9 +176,10 @@ export const FightComponent = ({
     fightId: string; step: number;
   } | null>(null);
 
-  // Fight speed
-  const speedRef = useRef(localStorage.getItem(LS_KEY_FIGHT_SPEED) === '1' ? 1 : 2);
-  const [speed, setSpeed] = useState<1 | 2>(localStorage.getItem(LS_KEY_FIGHT_SPEED) === '1' ? 1 : 2);
+  // Fight speed (Pantheon x1 / x2 / x3)
+  const initialSpeed = parseStoredFightSpeed(localStorage.getItem(LS_KEY_FIGHT_SPEED));
+  const speedRef = useRef<PantheonFightSpeed>(initialSpeed);
+  const [speed, setSpeed] = useState<PantheonFightSpeed>(initialSpeed);
 
   // Fight sound
   const soundRef = useRef(false);
@@ -246,8 +257,10 @@ export const FightComponent = ({
       return;
     }
 
-    setSpeed(user.fightSpeed as 1 | 2);
-    speedRef.current = user.fightSpeed as 1 | 2;
+    const nextSpeed = normalizeFightSpeed(user.fightSpeed);
+
+    setSpeed(nextSpeed);
+    speedRef.current = nextSpeed;
 
     setBackgroundMusicOn(user.backgroundMusic);
     backgroundMusicRef.current = user.backgroundMusic;
@@ -485,9 +498,9 @@ export const FightComponent = ({
     });
   }, [ended, seek]);
 
-  // Speed
+  // Speed (cycles x1 -> x2 -> x3 -> x1)
   const toggleSpeed = useCallback(async () => {
-    const newSpeed = speedRef.current === 1 ? 2 : 1;
+    const newSpeed = getNextFightSpeed(speedRef.current);
 
     speedRef.current = newSpeed;
     setSpeed(newSpeed);
@@ -680,10 +693,25 @@ export const FightComponent = ({
                     </IconButton>
                   </span>
                 </Tooltip>
-                {/* x2 */}
-                <Tooltip title={speed === 1 ? 'x2' : 'x1'}>
+                {/* Speed x1 / x2 / x3 */}
+                <Tooltip title={formatFightSpeedLabel(getNextFightSpeed(speed))}>
                   <IconButton onClick={toggleSpeed} size="small">
-                    {speed === 1 ? <FastForward /> : <FastRewind />}
+                    <Box
+                      component="span"
+                      sx={{
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        gap: 0.25,
+                      }}
+                    >
+                      {speed === 3 ? <FastRewind /> : <FastForward />}
+                      <Text component="span" sx={{
+                        fontSize: 11,
+                        fontWeight: 'bold',
+                      }}>
+                        {formatFightSpeedLabel(speed)}
+                      </Text>
+                    </Box>
                   </IconButton>
                 </Tooltip>
                 {/* SOUND */}

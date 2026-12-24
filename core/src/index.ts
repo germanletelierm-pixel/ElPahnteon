@@ -11,4 +11,5 @@ export * from './brute/index.js';
 export * from './clan/index.js';
 export * from './errors.js';
 export * from './fight/index.js';
+export * from './pantheon/index.js';
 export * from './utils/index.js';
