@@ -1,5 +1,7 @@
 import assert from 'node:assert/strict';
-import { createHash, randomBytes, randomUUID } from 'node:crypto';
+import {
+  createHash, randomBytes, randomUUID,
+} from 'node:crypto';
 import {
   after, before, test,
 } from 'node:test';
@@ -15,6 +17,7 @@ import {
 } from '@labrute/core';
 import i18next from 'i18next';
 import { createSecurityDatabase } from './helpers/securityDatabase.mjs';
+import { GLOBAL } from '../lib/context.js';
 import {
   assertBruteFightCooldownReady,
   claimBruteFightCooldown,
@@ -116,7 +119,10 @@ before(async () => {
   }
 });
 
-after(async () => fixture?.close());
+after(async () => {
+  await fixture?.close();
+  await GLOBAL.close();
+});
 
 test('pet XP curve rewards win/loss XP, carries overflow, and caps at level 50', () => {
   assert.equal(getPetFightXpReward(true), PANTHEON_PET_WIN_XP);
@@ -167,6 +173,7 @@ test('atomic PostgreSQL 5s cooldown blocks concurrent fights and rolls back on f
       name: 'Cooldown owner',
     },
   });
+
   const brute = await db.brute.create({
     data: {
       name: `cd${randomUUID().slice(0, 8)}`,
@@ -226,6 +233,7 @@ test('PUT /api/pantheon/brute/:name/weapon-belt enforces ownership, dedupe, orde
   skip: !enabled,
 }, async () => {
   const routes = new Map();
+
   const fakeApp = {
     post: (path, handler) => routes.set(`POST ${path}`, handler),
     put: (path, handler) => routes.set(`PUT ${path}`, handler),
@@ -242,6 +250,7 @@ test('PUT /api/pantheon/brute/:name/weapon-belt enforces ownership, dedupe, orde
       name: 'Belt owner',
     },
   });
+
   const other = await db.user.create({
     data: {
       id: randomUUID(),
@@ -332,6 +341,7 @@ test('arena fight returns nextFightAvailableAt and grants passive XP only to act
       name: 'Arena owner',
     },
   });
+
   const rivalOwner = await db.user.create({
     data: {
       id: randomUUID(),
@@ -417,6 +427,7 @@ test('arena fight returns nextFightAvailableAt and grants passive XP only to act
     where: { bruteId: brute.id },
     orderBy: { pet: 'asc' },
   });
+
   const byPet = new Map(petRows.map((row) => [row.pet, row]));
 
   // Active 3 pets received XP; 4th pet (dog2) was excluded from 1v1 and has no row.
