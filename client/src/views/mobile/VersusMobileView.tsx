@@ -13,15 +13,26 @@ export type VersusMobileViewProps = {
   brute: CalculatedBrute;
   opponent: BrutesGetForVersusResponse;
   startFight: () => void;
+  fighting: boolean;
+  isCoolingDown: boolean;
+  remainingSeconds: number;
 }
 
 export const VersusMobileView = ({
   brute,
   opponent,
   startFight,
+  fighting,
+  isCoolingDown,
+  remainingSeconds,
 }: VersusMobileViewProps) => {
   const { t } = useTranslation('versus');
   const { palette: { mode } } = useTheme();
+  const buttonDisabled = fighting || isCoolingDown;
+
+  const buttonLabel = isCoolingDown
+    ? t('pantheon.cooldownCountdown', { seconds: remainingSeconds })
+    : t('startFight');
 
   return (
     <Page
@@ -45,9 +56,13 @@ export const VersusMobileView = ({
             mb: 1,
             height: 56,
             width: 246,
+            ...(buttonDisabled ? {
+              opacity: 0.65,
+              pointerEvents: 'none',
+            } : {}),
           }}
         >
-          {t('startFight')}
+          {buttonLabel}
         </StyledButton>
         <Grid container spacing={2}>
           <Grid item xs={12} sm={5}>
@@ -89,9 +104,13 @@ export const VersusMobileView = ({
             mt: 2,
             height: 56,
             width: 246,
+            ...(buttonDisabled ? {
+              opacity: 0.65,
+              pointerEvents: 'none',
+            } : {}),
           }}
         >
-          {t('startFight')}
+          {buttonLabel}
         </StyledButton>
       </Paper>
     </Page>

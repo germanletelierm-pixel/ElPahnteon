@@ -1,5 +1,9 @@
 import {
-  BrutesGetOpponentsResponse, getCalculatedBrute, getFightsLeft, getXPNeeded,
+  BrutesGetOpponentsResponse,
+  getCalculatedBrute,
+  getFightsLeft,
+  getXPNeeded,
+  PANTHEON_FIGHT_COOLDOWN_MS,
 } from '@labrute/core';
 import {
   Alert as MuiAlert, Box, Button, Grid, Paper, useMediaQuery, useTheme,
@@ -22,6 +26,7 @@ import { useAuth } from '../hooks/useAuth';
 import { useBrute } from '../hooks/useBrute';
 import { useServer } from '../hooks/useServer';
 import { catchError } from '../utils/catchError';
+import { useFightCooldown } from '../pantheon/useFightCooldown';
 
 type CalculatedBruteGetOpponentsResponse = ReturnType<
   typeof getCalculatedBrute<BrutesGetOpponentsResponse[0]>
@@ -55,6 +60,14 @@ export const ArenaView = () => {
     [brute],
   );
 
+  const isEventBrute = Boolean(brute?.eventId);
+
+  const {
+    isCoolingDown,
+    remainingSeconds,
+    syncAvailableAt,
+  } = useFightCooldown(brute?.lastFightAt);
+
   // Fetch random opponents
   useEffect(() => {
     let isSubscribed = true;
@@ -85,8 +98,8 @@ export const ArenaView = () => {
       }
     }
 
-    // Redirect to cell if brute doesn't have enough fights left
-    if (fightsLeft <= 0) {
+    // Redirect to cell only if an event brute doesn't have enough fights left
+    if (isEventBrute && fightsLeft <= 0) {
       // Wait 500ms before redirecting to cell page
       setTimeout(() => {
         if (isSubscribed) {
@@ -111,7 +124,7 @@ export const ArenaView = () => {
     });
 
     return cleanup;
-  }, [brute, currentEvent?.maxLevel, fightsLeft,
+  }, [brute, currentEvent?.maxLevel, fightsLeft, isEventBrute,
     xpNeededForNextLevel, modifiers, user, authing, Server.Brute, navigate, Alert]);
 
   const changeSearch = useCallback((event: React.ChangeEvent<HTMLInputElement>) => {
@@ -160,11 +173,23 @@ export const ArenaView = () => {
 
     // Skip versus page
     if (!user.displayVersusPage) {
+      if (isCoolingDown) {
+        return;
+      }
+
       setLoading(true);
 
       // Create the fight
       try {
         const fight = await Server.Fight.create(brute.name, opponent.name);
+
+        const lastFightAt = fight.nextFightAvailableAt
+          ? new Date(new Date(fight.nextFightAvailableAt).getTime() - PANTHEON_FIGHT_COOLDOWN_MS)
+          : new Date();
+
+        if (fight.nextFightAvailableAt) {
+          syncAvailableAt(fight.nextFightAvailableAt);
+        }
 
         navigate(`/${brute.name}/fight/${fight.id}`);
 
@@ -179,6 +204,7 @@ export const ArenaView = () => {
               victories: b.victories + fight.victories,
               losses: b.losses + fight.losses,
               lastFight: new Date(),
+              lastFightAt,
             } : b)),
           }) : null));
 
@@ -189,9 +215,18 @@ export const ArenaView = () => {
             victories: data.victories + fight.victories,
             losses: data.losses + fight.losses,
             lastFight: new Date(),
+            lastFightAt,
           }) : null));
         }, 0);
       } catch (error) {
+        const errorStatus = typeof error === 'object' && error !== null && 'status' in error
+          ? (error as { status?: number }).status
+          : undefined;
+
+        if (errorStatus === 409) {
+          syncAvailableAt(Date.now() + PANTHEON_FIGHT_COOLDOWN_MS);
+        }
+
         catchError(Alert, error);
         setLoading(false);
       }
@@ -200,7 +235,19 @@ export const ArenaView = () => {
         state: { opponent },
       });
     }
-  }, [Alert, Server.Fight, brute, bruteName, loading, navigate, updateBrute, updateData, user]);
+  }, [
+    Alert,
+    Server.Fight,
+    brute,
+    bruteName,
+    isCoolingDown,
+    loading,
+    navigate,
+    syncAvailableAt,
+    updateBrute,
+    updateData,
+    user,
+  ]);
 
   return brute && (
     <Page headerUrl={`/${brute.name}/cell`}>
@@ -213,7 +260,16 @@ export const ArenaView = () => {
       }}
       >
         <Text h3 bold upperCase typo="handwritten" sx={{ mr: 2 }}>{t('title')}</Text>
-        <Text bold color="secondary">{fightsLeft > 1 ? t('fightsLeft', { value: getFightsLeft(brute) }) : t('fightLeft')}</Text>
+        {isEventBrute ? (
+          <Text bold color="secondary">{fightsLeft > 1 ? t('fightsLeft', { value: getFightsLeft(brute) }) : t('fightLeft')}</Text>
+        ) : (
+          <Text bold color="success.main">{t('pantheon.unlimitedArena')}</Text>
+        )}
+        {isCoolingDown && (
+          <Text bold color="warning.main" sx={{ ml: 2 }}>
+            {t('pantheon.cooldownCountdown', { seconds: remainingSeconds })}
+          </Text>
+        )}
       </Paper>
       <Paper sx={{
         bgcolor: 'background.paperLight',

@@ -583,5 +583,7 @@
   "title.clan-thread": "Hilo del Clan | {{brand}}",
   "title.clan-post": "Publicación del Clan | {{brand}}",
   "title.clan-post-edit": "Editar publicación del Clan | {{brand}}",
-  "title.report": "Reportar | {{brand}}"
+  "title.report": "Reportar | {{brand}}",
+  "pantheon.unlimitedArena": "Arena ilimitada (5s de enfriamiento)",
+  "pantheon.cooldownCountdown": "Enfriamiento: {{seconds}}s"
 }

@@ -92,9 +92,11 @@ export const CellMain = ({
       return null;
     }
 
+    const isEventBrute = Boolean(brute.eventId);
+
     if ((brute.xp < xpNeededForNextLevel
         || (brute.eventId && brute.level >= (currentEvent?.maxLevel ?? 999)))) {
-      if (fightsLeft > 0) {
+      if (!isEventBrute || fightsLeft > 0) {
         return (
           <Stack spacing={1} sx={{
             alignItems: 'center',
@@ -113,7 +115,11 @@ export const CellMain = ({
                 contrast={false}
               />
             </Link>
-            <Text bold color="error">{fightsLeft > 1 ? t('fightsLeft', { value: fightsLeft }) : t('fightLeft')}</Text>
+            {isEventBrute ? (
+              <Text bold color="error">{fightsLeft > 1 ? t('fightsLeft', { value: fightsLeft }) : t('fightLeft')}</Text>
+            ) : (
+              <Text bold color="success.main">{t('pantheon.unlimitedArena')}</Text>
+            )}
           </Stack>
         );
       }

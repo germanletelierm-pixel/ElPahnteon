@@ -1,5 +1,9 @@
 import {
-  getFightsLeft, getGoldNeededForNewBrute, UserUpdateSettingsRequest,
+  getFightsLeft,
+  getGoldNeededForNewBrute,
+  PANTHEON_FIGHT_SPEEDS,
+  PantheonFightSpeed,
+  UserUpdateSettingsRequest,
 } from '@labrute/core';
 import {
   Add, AdminPanelSettings, Event,
@@ -8,7 +12,7 @@ import {
   Speed, SportsKabaddi, Tune,
 } from '@mui/icons-material';
 import {
-  Badge, Box, Button, Drawer, GlobalStyles,
+  Badge, Box, Button, ButtonGroup, Drawer, GlobalStyles,
   IconButton, List, ListItem, ListItemIcon,
   ListItemText, ListSubheader, Alert as MuiAlert,
   Switch, ThemeProvider, Tooltip, useMediaQuery, useTheme,
@@ -35,6 +39,8 @@ import { useFingerprint } from '../hooks/useFingerprint';
 import { useServer } from '../hooks/useServer';
 import { catchError } from '../utils/catchError';
 import { LanguageSwitch } from '../components/LanguageSwitch';
+import { LS_KEY_FIGHT_SPEED } from '../utils/constants';
+import { formatFightSpeedLabel, normalizeFightSpeed } from '../pantheon/fightSpeed';
 
 const ThemeSettingsLink = ({ onClick }: { onClick: () => void }) => {
   const { t } = useTranslation('gameTheme');
@@ -139,6 +145,27 @@ export const Main = () => {
     }
 
     navigate(processedPath);
+  };
+
+  // Select fight speed (x1 / x2 / x3)
+  const selectFightSpeed = (speed: PantheonFightSpeed) => async () => {
+    const newSettings: UserUpdateSettingsRequest = {
+      ...settings,
+      fightSpeed: speed,
+    };
+
+    setSettings(newSettings);
+    localStorage.setItem(LS_KEY_FIGHT_SPEED, String(speed));
+
+    try {
+      await Server.User.updateSettings(newSettings);
+      updateData((d) => (d ? {
+        ...d,
+        fightSpeed: speed,
+      } : null));
+    } catch (error) {
+      catchError(Alert, error);
+    }
   };
 
   // Toggle setting
@@ -277,8 +304,8 @@ export const Main = () => {
               mr={1}
             >
               <Badge
-                badgeContent={getFightsLeft(b)}
-                color="info"
+                badgeContent={b.eventId ? getFightsLeft(b) : '∞'}
+                color={b.eventId ? 'info' : 'success'}
                 componentsProps={{
                   badge: { style: { marginTop: 4 } },
                 }}
@@ -542,15 +569,27 @@ export const Main = () => {
                     <Speed />
                   </ListItemIcon>
                   <ListItemText id="switch-fightSpeed" primary={t('fasterFights')} />
-                  <Switch
-                    edge="end"
+                  <ButtonGroup
                     size="small"
-                    onChange={toggle('fightSpeed')}
-                    checked={settings.fightSpeed >= 2}
-                    inputProps={{
-                      'aria-labelledby': 'switch-fightSpeed',
-                    }}
-                  />
+                    variant="outlined"
+                    aria-labelledby="switch-fightSpeed"
+                  >
+                    {PANTHEON_FIGHT_SPEEDS.map((speedOption) => (
+                      <Button
+                        key={speedOption}
+                        variant={normalizeFightSpeed(settings.fightSpeed) === speedOption ? 'contained' : 'outlined'}
+                        color={normalizeFightSpeed(settings.fightSpeed) === speedOption ? 'success' : 'inherit'}
+                        onClick={selectFightSpeed(speedOption)}
+                        sx={{
+                          minWidth: 34,
+                          px: 0.75,
+                          fontSize: 11,
+                        }}
+                      >
+                        {formatFightSpeedLabel(speedOption)}
+                      </Button>
+                    ))}
+                  </ButtonGroup>
                 </ListItem>
                 <ListItem>
                   <ListItemIcon>

@@ -583,5 +583,7 @@
   "title.clan-thread": "Clan Thread | {{brand}}",
   "title.clan-post": "Clan Post | {{brand}}",
   "title.clan-post-edit": "Edit Clan Post | {{brand}}",
-  "title.report": "Report | {{brand}}"
+  "title.report": "Report | {{brand}}",
+  "pantheon.unlimitedArena": "Unlimited Arena (5s cooldown)",
+  "pantheon.cooldownCountdown": "Cooldown: {{seconds}}s"
 }

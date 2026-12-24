@@ -1,4 +1,8 @@
-import { BrutesGetForVersusResponse, getXPNeeded } from '@labrute/core';
+import {
+  BrutesGetForVersusResponse,
+  getXPNeeded,
+  PANTHEON_FIGHT_COOLDOWN_MS,
+} from '@labrute/core';
 import {
   Box, Grid, useMediaQuery, useTheme,
 } from '@mui/material';
@@ -21,6 +25,7 @@ import { VersusMobileView } from './mobile/VersusMobileView';
 import { useServer } from '../hooks/useServer';
 import { catchError } from '../utils/catchError';
 import { Loader } from '../components/Loader';
+import { useFightCooldown } from '../pantheon/useFightCooldown';
 
 export const VersusView = () => {
   const { t } = useTranslation('versus');
@@ -40,6 +45,12 @@ export const VersusView = () => {
 
   // Prevent multi click
   const [fighting, setFighting] = React.useState(false);
+
+  const {
+    isCoolingDown,
+    remainingSeconds,
+    syncAvailableAt,
+  } = useFightCooldown(brute?.lastFightAt);
 
   // Use passed opponent data from state if available, otherwise fetch
   const passedOpponent = (location.state as Record<string, unknown>)?.opponent as
@@ -111,7 +122,7 @@ export const VersusView = () => {
 
   // Start fight
   const startFight = useCallback(async () => {
-    if (!brute || !opponent || fighting) {
+    if (!brute || !opponent || fighting || isCoolingDown) {
       return;
     }
 
@@ -120,6 +131,14 @@ export const VersusView = () => {
     try {
       // Create the fight
       const fight = await Server.Fight.create(brute.name, opponent.name);
+
+      const lastFightAt = fight.nextFightAvailableAt
+        ? new Date(new Date(fight.nextFightAvailableAt).getTime() - PANTHEON_FIGHT_COOLDOWN_MS)
+        : new Date();
+
+      if (fight.nextFightAvailableAt) {
+        syncAvailableAt(fight.nextFightAvailableAt);
+      }
 
       navigate(`/${brute.name}/fight/${fight.id}`);
 
@@ -133,6 +152,7 @@ export const VersusView = () => {
           victories: b.victories + fight.victories,
           losses: b.losses + fight.losses,
           lastFight: new Date(),
+          lastFightAt,
         } : b)),
       }) : null));
 
@@ -143,16 +163,45 @@ export const VersusView = () => {
         victories: data.victories + fight.victories,
         losses: data.losses + fight.losses,
         lastFight: new Date(),
+        lastFightAt,
       }) : null));
     } catch (error) {
+      const errorStatus = typeof error === 'object' && error !== null && 'status' in error
+        ? (error as { status?: number }).status
+        : undefined;
+
+      if (errorStatus === 409) {
+        syncAvailableAt(Date.now() + PANTHEON_FIGHT_COOLDOWN_MS);
+      }
+
       catchError(Alert, error);
     }
 
     setFighting(false);
-  }, [Alert, Server.Fight, brute, fighting, navigate, opponent, updateBrute, updateData]);
+  }, [
+    Alert,
+    Server.Fight,
+    brute,
+    fighting,
+    isCoolingDown,
+    navigate,
+    opponent,
+    syncAvailableAt,
+    updateBrute,
+    updateData,
+  ]);
 
   if (brute && opponent && smallScreen) {
-    return <VersusMobileView brute={brute} opponent={opponent} startFight={startFight} />;
+    return (
+      <VersusMobileView
+        brute={brute}
+        opponent={opponent}
+        startFight={startFight}
+        fighting={fighting}
+        isCoolingDown={isCoolingDown}
+        remainingSeconds={remainingSeconds}
+      />
+    );
   }
 
   return brute && opponent && (
@@ -199,9 +248,22 @@ export const VersusView = () => {
             <Text h5 upperCase bold color="secondary">{t('level')} {opponent.level}</Text>
           </Grid>
         </Grid>
-        <StyledButton onClick={startFight} sx={{ ml: '39.8%' }}>
+        <StyledButton
+          onClick={startFight}
+          sx={{
+            ml: '39.8%',
+            ...(isCoolingDown ? {
+              opacity: 0.65,
+              pointerEvents: 'none',
+            } : {}),
+          }}
+        >
           {fighting ? <Loader color="success" size="16px" /> : (
-            <Text h5 typo="handwritten" upperCase bold color="secondary">{t('startFight')}</Text>
+            <Text h5 typo="handwritten" upperCase bold color="secondary">
+              {isCoolingDown
+                ? t('pantheon.cooldownCountdown', { seconds: remainingSeconds })
+                : t('startFight')}
+            </Text>
           )}
         </StyledButton>
       </BoxBg>
