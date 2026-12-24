@@ -6,7 +6,7 @@ Checklist atómico. Tras cada tarea: `pnpm compile`, check de `client`, ESLint e
 - [x] **F0-1**: Instalar dependencias (`pnpm install`), crear `server/.env` (ignorado por Git) y documentar comandos locales en `DEV_NOTES.md`.
 - [x] **F0-2**: Verificar compilación (`pnpm compile`, client type-check, client build) y tests base de combate (`fight-determinism`, `fight-reload`, `fight-rewind`, `fight-credit`, `fight-clock`).
 - [x] **F0-3**: Crear rama `feat/fase-1-combate-2` y commitear estructura base (`AGENTS.md`, `.agent/skills/`, `PRD.md`, `TASKS.md`, `DEV_NOTES.md`).
-- [ ] **F0-4**: Conectar PostgreSQL 18 local (`localhost:3306`) o Docker Desktop, crear BD `labrute`, ejecutar `pnpm db:sync:dev` y `pnpm db:seed:dev` (**pendiente de contraseña local de `postgres` del usuario**).
+- [x] **F0-4**: Conectar PostgreSQL 18 local (`localhost:3306`), crear BD `labrute`, `etwin` y `labrute_observation_test`, ejecutar `pnpm db:sync:dev`, `pnpm db:seed:dev`, `pnpm eternaltwin db sync` y pasar los 4 tests de integración de `fight-credit.test.mjs`.
 
 ## Fase 1 — Combate 2.0 y Calidad de Vida (`feat/fase-1-combate-2`)
 - [x] **F1-1**: Núcleo compartido `core/src/pantheon/combat.ts` + velocidad de combate `x1 / x2 / x3` en servidor (`Users.ts`) y cliente (`FightComponent.tsx` / `UserView.tsx`) + tests unitarios.

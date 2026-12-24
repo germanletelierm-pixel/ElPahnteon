@@ -93,8 +93,8 @@ export default defineConfig(() => {
       },
     },
     server: {
-      open: true,
-      port: 3000,
+      open: false,
+      port: Number(process.env.VITE_PORT) || 3001,
       proxy: {
         // Proxy API requests to the backend server during development
         '/api': 'http://localhost:9000',

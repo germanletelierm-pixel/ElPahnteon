@@ -40,25 +40,25 @@ pnpm --dir server exec eslint src/<archivo>.ts --fix
 pnpm --dir client exec eslint src/<archivo>.tsx --fix
 ```
 
-### Completar `F0-4` (Base de datos PostgreSQL local)
-El servicio `postgresql-x64-18` ya está corriendo en **`localhost:3306`**, pero requiere la contraseña real de `postgres`:
-1. Edita `server/.env` (ignorado por Git) y reemplaza `CHANGE_ME_LOCAL_PASSWORD` en `DATABASE_URL`.
-2. Crea las bases de datos `labrute` y `etwin` si no existen:
-   ```powershell
-   & "C:\Program Files\PostgreSQL\18\bin\psql.exe" -h localhost -p 3306 -U postgres -c "CREATE DATABASE labrute;"
-   & "C:\Program Files\PostgreSQL\18\bin\psql.exe" -h localhost -p 3306 -U postgres -c "CREATE DATABASE etwin;"
-   ```
-3. Sincroniza esquema y datos de desarrollo:
-   ```powershell
-   pnpm db:sync:dev
-   pnpm db:seed:dev
-   pnpm eternaltwin db sync
-   ```
-4. Inicia los servicios de desarrollo:
-   ```powershell
-   pnpm dev
-   ```
-   > Si prefieres usar Docker Desktop, instálalo/inícialo y apunta `DATABASE_URL` en `server/.env` al puerto del contenedor.
+### Base de datos PostgreSQL local y `pnpm dev` (configurado — `F0-4` completado)
+- **PostgreSQL 18** (`postgresql-x64-18`) activo en **`localhost:3306`** (usuario/contraseña local `postgres`/`postgres`; **no** confundir con Docker MySQL en `:3307`).
+- Bases creadas y sincronizadas:
+  - `labrute` (318 migraciones aplicadas + `pnpm db:seed:dev` con seed `12345`: 24 brutos principales, 1200 bots de arena).
+  - `etwin` (`pnpm eternaltwin db sync` completado con `eternaltwin.local.toml`).
+  - `labrute_observation_test` (usada por `tests/fight-credit.test.mjs`: 4/4 pass).
+- **Puertos locales**:
+  - Cliente Vite: **`http://localhost:3001/`** (se usa `3001` porque Docker `open-webui` ocupa `3000`; configurable vía `VITE_PORT`).
+  - API Server: `http://localhost:9000/`
+  - Eternaltwin: `http://localhost:50320/`
+  - Prisma Studio: `http://localhost:5555/`
+- **Atajos de prueba (seed dev)**:
+  - Bruto inicial: `http://localhost:3001/DevRank11/cell`
+  - Replay seed: `http://localhost:3001/fight/4f64d3e6-792a-4d61-9d81-d739a936b288`
+- **Re-ejecutar tests de integración de BD**:
+  ```powershell
+  $env:OBSERVATION_TEST_DATABASE_URL = "postgresql://postgres:postgres@localhost:3306/labrute_observation_test?schema=public&connection_limit=20"
+  pnpm --dir server exec node --test tests/fight-credit.test.mjs
+  ```
 
 ### Nota de licencias (`README.md`)
 El repositorio base `Zenoo/labrute` usa **PolyForm Noncommercial 1.0.0** (código) y **CC BY-NC-SA 4.0** (assets), que prohíben el uso comercial. Tenerlo presente antes de activar pagos reales en la **Fase 5**.
