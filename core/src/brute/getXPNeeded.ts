@@ -1,17 +1,14 @@
 import { Brute } from '@labrute/prisma';
+import { getPantheonXPNeeded } from '../pantheon/progression.js';
 
-export const getXPNeeded = (level: number) => Math.floor(1.2 * level + 3);
+export const getXPNeeded = (level: number) => getPantheonXPNeeded(level);
 
 export const getTotalXP = (brute: Pick<Brute, 'level' | 'xp'>) => {
-  const recursive = (level: number, total: number): number => {
-    if (level === 1) {
-      return total;
-    }
+  let total = brute.xp;
 
-    const xpNeeded = getXPNeeded(level);
+  for (let level = brute.level; level > 1; level--) {
+    total += getXPNeeded(level);
+  }
 
-    return recursive(level - 1, total + xpNeeded);
-  };
-
-  return recursive(brute.level, brute.xp);
+  return total;
 };

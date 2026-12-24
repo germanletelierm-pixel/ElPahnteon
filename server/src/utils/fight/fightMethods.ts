@@ -24,6 +24,10 @@ import {
   findTeamPrimaryFighterId,
   hasLivingTeamUnit,
 } from '../../pantheon/petReform.js';
+import {
+  applyPantheonSkillOnHitEffects,
+  tickPantheonTimedPoison,
+} from '../../pantheon/combatSkills.js';
 
 export type Stats = Record<string, {
   userId: string | null;
@@ -796,6 +800,22 @@ const registerHit = ({
       // Force opponent to play right away
       opponent.initiative = fighter.initiative;
     }
+
+    if (fightData.pantheon?.enabled) {
+      const dealt = actualDamage[opponent.index] ?? 0;
+
+      applyPantheonSkillOnHitEffects({
+        fightData,
+        fighter,
+        opponent,
+        dealt,
+        thrown,
+        source,
+        healFighter: (target, amount) => {
+          healFighter(stats, target, amount);
+        },
+      });
+    }
   });
 
   // Update stats
@@ -1542,7 +1562,9 @@ const activateSuper = (
       const damages = [];
 
       for (const [, weapon] of weaponsToThrow) {
-        const damage = Math.floor(getDamage(chaos, fighter, opponent, weapon).damage * 1.5);
+        const damage = Math.floor(
+          getDamage(chaos, fighter, opponent, weapon, !!fightData.pantheon?.enabled).damage * 1.5,
+        );
 
         damages.push(damage);
 
@@ -1718,7 +1740,14 @@ const activateSuper = (
       }
 
       // Damage done (usual + speed)
-      const { damage: initialDamage, criticalHit } = getDamage(chaos, fighter, opponent);
+      const { damage: initialDamage, criticalHit } = getDamage(
+        chaos,
+        fighter,
+        opponent,
+        undefined,
+        !!fightData.pantheon?.enabled,
+      );
+
       const damage = initialDamage + fighter.speed;
 
       registerHit({
@@ -2118,7 +2147,14 @@ const attack = (
   }
 
   // Get damage
-  const damageResult = getDamage(chaos, fighter, opponent);
+  const damageResult = getDamage(
+    chaos,
+    fighter,
+    opponent,
+    undefined,
+    !!fightData.pantheon?.enabled,
+  );
+
   let { damage } = damageResult;
   const { criticalHit } = damageResult;
 
@@ -2891,6 +2927,7 @@ const executeFighterTurn = (
             currentFighter,
             currentOpponent,
             thrownWeapon,
+            !!fightData.pantheon?.enabled,
           );
 
           damage = damageResult.damage;
@@ -3035,6 +3072,23 @@ const executeFighterTurn = (
       source: 'poison',
     });
   }
+
+  // Pantheon timed poison (venomBlade / Hades)
+  tickPantheonTimedPoison({
+    fightData,
+    fighter,
+    applyDamage: (source, target, damage) => {
+      registerHit({
+        fightData,
+        stats,
+        achievements,
+        fighter: source,
+        opponents: [target],
+        damage,
+        source: 'poison',
+      });
+    },
+  });
 
   // Overtime poison
   if (!fightData.loser && fighter.hp > 0 && fightData.overtime) {

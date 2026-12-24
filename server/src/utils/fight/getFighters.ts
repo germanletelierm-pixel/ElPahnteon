@@ -26,6 +26,7 @@ import {
 import { DetailedFighter } from './generateFight.js';
 import { filterWeaponsToBelt, normalizeWeaponBelt } from '../../pantheon/weaponBelt.js';
 import { applyPetLevelScaling, selectPetsForMode } from '../../pantheon/petReform.js';
+import { applyPackLeaderToPet } from '../../pantheon/combatSkills.js';
 
 type Team = {
   brutes: CalculatedBrute[];
@@ -110,6 +111,13 @@ const handleSkills = (
           break;
         case SkillName.rewind:
           // Nothing to do, the rewind is handled in fightRewind
+          break;
+        case SkillName.bloodlust:
+        case SkillName.ironWill:
+        case SkillName.venomBlade:
+        case SkillName.packLeader:
+        case SkillName.executioner:
+          // Handled inside Pantheon combat hooks when pantheon?.enabled is true.
           break;
         default:
           throw new Error(`No extra handling defined for skill ${skill.name}`);
@@ -375,6 +383,7 @@ export const getFighters = ({
           const petLevel = pantheon.petLevelsByBruteId?.[brute.id]?.[petName] ?? 1;
 
           applyPetLevelScaling(petFighter, petLevel);
+          applyPackLeaderToPet(fighter, petFighter);
         }
 
         fighters.push(petFighter);

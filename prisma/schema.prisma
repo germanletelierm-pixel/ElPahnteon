@@ -248,6 +248,13 @@ enum SkillName {
   deity
   rewind
   reload
+  lightningReflexes
+  bloodlust
+  ironWill
+  venomBlade
+  stoneSkin
+  packLeader
+  executioner
 }
 
 enum PetName {

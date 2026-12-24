@@ -2,6 +2,7 @@ import {
   BrutePetProgress,
   FightCreateResponse, FightGetResponse, FightLogTemplateCount,
   InvalidAPIUseError, LimitError, NotFoundError,
+  PANTHEON_MAX_BRUTE_LEVEL,
   PantheonFightOptions,
   applyPetXpGain,
   canLevelUp, getCalculatedBrute, getFightsLeft,
@@ -237,7 +238,9 @@ export const Fights = {
       let xpGained = 0;
 
       if (arenaFight) {
-        if (brute1.eventId) {
+        if (brute1.level >= PANTHEON_MAX_BRUTE_LEVEL) {
+          xpGained = 0;
+        } else if (brute1.eventId) {
           // Event rewards stop at the level cap; losses award half a level, rounded up.
           if (brute1.level >= (event?.maxLevel ?? 999)) {
             xpGained = 0;

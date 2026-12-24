@@ -5,6 +5,10 @@ import {
 import { SkillName, WeaponName } from '@labrute/prisma';
 import { getFighterStat } from './getFighterStat.js';
 import { DetailedFighter } from './generateFight.js';
+import {
+  adjustCriticalChanceForPantheonSkills,
+  applyPantheonSkillDamageModifiers,
+} from '../../pantheon/combatSkills.js';
 
 const fighterDamageModifiers = SkillDamageModifiers.filter((modifier) => !modifier.opponent);
 const opponentDamageModifiers = SkillDamageModifiers.filter((modifier) => modifier.opponent);
@@ -14,6 +18,7 @@ export const getDamage = (
   fighter: DetailedFighter,
   opponent: DetailedFighter,
   thrown?: Tiered<Weapon>,
+  pantheonEnabled = false,
 ) => {
   let base;
 
@@ -174,7 +179,12 @@ export const getDamage = (
   }
 
   // Critical hit
-  const criticalChance = getFighterStat(chaos, fighter, FightStat.CRITICAL_CHANCE);
+  let criticalChance = getFighterStat(chaos, fighter, FightStat.CRITICAL_CHANCE);
+
+  if (pantheonEnabled) {
+    criticalChance = adjustCriticalChanceForPantheonSkills(criticalChance, opponent);
+  }
+
   const criticalHit = !!criticalChance && Math.random() < criticalChance;
 
   if (criticalHit) {
@@ -185,6 +195,15 @@ export const getDamage = (
   // Max 90% armor reduction
   if (!thrown) {
     damage = Math.ceil(damage * (1 - Math.min(opponent.armor, 0.9)));
+  }
+
+  if (pantheonEnabled) {
+    damage = applyPantheonSkillDamageModifiers({
+      damage,
+      criticalHit,
+      fighter,
+      opponent,
+    });
   }
 
   // Set minimum damage to 1

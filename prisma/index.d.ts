@@ -400,7 +400,14 @@ export const SkillName: {
   stickyHands: 'stickyHands',
   deity: 'deity',
   rewind: 'rewind',
-  reload: 'reload'
+  reload: 'reload',
+  lightningReflexes: 'lightningReflexes',
+  bloodlust: 'bloodlust',
+  ironWill: 'ironWill',
+  venomBlade: 'venomBlade',
+  stoneSkin: 'stoneSkin',
+  packLeader: 'packLeader',
+  executioner: 'executioner'
 };
 
 export type SkillName = (typeof SkillName)[keyof typeof SkillName]

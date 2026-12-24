@@ -4468,11 +4468,7 @@ export class Fight {
           const skillName = SkillById[+s as SkillId];
 
           const texture = spritesheet.textures[`tier-${currentSkill.tier}/${skillName}.png`]
-            ?? ((+s === SkillId.rewind || +s === SkillId.reload) ? Texture.EMPTY : undefined);
-
-          if (!texture) {
-            throw new Error(`Skill texture not found: tier-${currentSkill.tier}/${skillName}.png`);
-          }
+            ?? Texture.EMPTY;
 
           const sprite = new Sprite(texture);
 

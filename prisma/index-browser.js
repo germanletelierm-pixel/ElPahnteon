@@ -854,7 +854,14 @@ exports.SkillName = exports.$Enums.SkillName = {
   stickyHands: 'stickyHands',
   deity: 'deity',
   rewind: 'rewind',
-  reload: 'reload'
+  reload: 'reload',
+  lightningReflexes: 'lightningReflexes',
+  bloodlust: 'bloodlust',
+  ironWill: 'ironWill',
+  venomBlade: 'venomBlade',
+  stoneSkin: 'stoneSkin',
+  packLeader: 'packLeader',
+  executioner: 'executioner'
 };
 
 exports.PetName = exports.$Enums.PetName = {

@@ -132,6 +132,10 @@ export type DetailedFighter = {
   immune?: boolean;
   // Pantheon Phase 1: optional strict weapon draw order (max 12)
   weaponBeltOrder?: WeaponName[];
+  // Pantheon Phase 2: timed poison state (venomBlade / Hades)
+  pantheonPoisonTurns?: number;
+  pantheonPoisonSource?: number;
+  pantheonPoisonPct?: number;
 }
 
 export type DetailedFight = {

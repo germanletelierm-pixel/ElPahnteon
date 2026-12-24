@@ -57,6 +57,13 @@ export enum SkillId {
   deity,
   rewind,
   reload,
+  lightningReflexes,
+  bloodlust,
+  ironWill,
+  venomBlade,
+  stoneSkin,
+  packLeader,
+  executioner,
 }
 
 export const SkillByName: Record<SkillName, SkillId> = {
@@ -115,6 +122,13 @@ export const SkillByName: Record<SkillName, SkillId> = {
   [SkillName.deity]: SkillId.deity,
   [SkillName.rewind]: SkillId.rewind,
   [SkillName.reload]: SkillId.reload,
+  [SkillName.lightningReflexes]: SkillId.lightningReflexes,
+  [SkillName.bloodlust]: SkillId.bloodlust,
+  [SkillName.ironWill]: SkillId.ironWill,
+  [SkillName.venomBlade]: SkillId.venomBlade,
+  [SkillName.stoneSkin]: SkillId.stoneSkin,
+  [SkillName.packLeader]: SkillId.packLeader,
+  [SkillName.executioner]: SkillId.executioner,
 };
 
 export const SkillById: Record<SkillId, SkillName> = {
@@ -173,6 +187,13 @@ export const SkillById: Record<SkillId, SkillName> = {
   [SkillId.deity]: SkillName.deity,
   [SkillId.rewind]: SkillName.rewind,
   [SkillId.reload]: SkillName.reload,
+  [SkillId.lightningReflexes]: SkillName.lightningReflexes,
+  [SkillId.bloodlust]: SkillName.bloodlust,
+  [SkillId.ironWill]: SkillName.ironWill,
+  [SkillId.venomBlade]: SkillName.venomBlade,
+  [SkillId.stoneSkin]: SkillName.stoneSkin,
+  [SkillId.packLeader]: SkillName.packLeader,
+  [SkillId.executioner]: SkillName.executioner,
 };
 
 export const FightStat = {
@@ -579,6 +600,48 @@ export const skills: Record<SkillName, Skill> = {
     uses: [1, 2, 3],
     canReload: false,
   },
+  [SkillName.lightningReflexes]: {
+    name: 'lightningReflexes',
+    odds: 8,
+    type: 'passive',
+    canReload: false,
+  },
+  [SkillName.bloodlust]: {
+    name: 'bloodlust',
+    odds: 8,
+    type: 'passive',
+    canReload: false,
+  },
+  [SkillName.ironWill]: {
+    name: 'ironWill',
+    odds: 8,
+    type: 'passive',
+    canReload: false,
+  },
+  [SkillName.venomBlade]: {
+    name: 'venomBlade',
+    odds: 8,
+    type: 'passive',
+    canReload: false,
+  },
+  [SkillName.stoneSkin]: {
+    name: 'stoneSkin',
+    odds: 8,
+    type: 'passive',
+    canReload: false,
+  },
+  [SkillName.packLeader]: {
+    name: 'packLeader',
+    odds: 8,
+    type: 'passive',
+    canReload: false,
+  },
+  [SkillName.executioner]: {
+    name: 'executioner',
+    odds: 8,
+    type: 'passive',
+    canReload: false,
+  },
 };
 
 export const skillList = Object.values(skills);
@@ -788,6 +851,18 @@ export const SkillModifiers: Record<
   },
   [SkillName.rewind]: {},
   [SkillName.reload]: {},
+  [SkillName.lightningReflexes]: {
+    [FightStat.INITIATIVE]: { flat: [15, 22, 30] },
+    [FightStat.COUNTER]: { percent: [0.15, 0.2, 0.25] },
+  },
+  [SkillName.bloodlust]: {},
+  [SkillName.ironWill]: {},
+  [SkillName.venomBlade]: {},
+  [SkillName.stoneSkin]: {
+    [FightStat.ARMOR]: { percent: [0.15, 0.2, 0.25] },
+  },
+  [SkillName.packLeader]: {},
+  [SkillName.executioner]: {},
 };
 
 export const ExtraTieredSkillData: Partial<Record<SkillName, [number, number, number]>> = {
@@ -799,6 +874,11 @@ export const ExtraTieredSkillData: Partial<Record<SkillName, [number, number, nu
   [SkillName.saboteur]: [100, 150, 200],
   [SkillName.backup]: [2.8, 3.3, 3.8],
   [SkillName.rewind]: [3, 4, 5],
+  [SkillName.bloodlust]: [0.12, 0.16, 0.2],
+  [SkillName.ironWill]: [0.25, 0.32, 0.4],
+  [SkillName.venomBlade]: [2, 2, 3],
+  [SkillName.packLeader]: [0.2, 0.28, 0.35],
+  [SkillName.executioner]: [0.25, 0.32, 0.4],
 };
 
 export const SkillDamageModifiers = Object.entries(SkillModifiers)
