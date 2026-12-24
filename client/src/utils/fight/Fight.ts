@@ -17,6 +17,7 @@ import {
 } from '@labrute/prisma';
 import { AnimationFighter, findFighter } from './utils/findFighter';
 import { shakeStage } from './utils/stageAnimations';
+import { updatePetHpBar } from '../../pantheon/petVisuals';
 import { sound } from '@pixi/sound';
 import {
   getRandomPosition, getMultipleRandomPosition, WEAPONS_PER_ROW, WEAPON_SIZE,
@@ -412,6 +413,10 @@ export class Fight {
     for (const fighter of this.allFighters) {
       if (fighter.fierceBrute) {
         this.startFierceBruteEffect(fighter);
+      }
+
+      if (fighter.type === 'pet') {
+        updatePetHpBar(fighter);
       }
     }
 
@@ -5068,6 +5073,30 @@ export class Fight {
   ) {
     const { hpBar, hpBarPhantom } = fighter;
     let { maxHp } = fighter;
+
+    if (fighter.type === 'pet') {
+      if (fix) {
+        fighter.hp = hp;
+      } else {
+        let realHpChange = hp;
+
+        if (hp < 0) {
+          if (fighter.hp <= 0) {
+            realHpChange = 0;
+          } else if (fighter.hp + hp < 0) {
+            realHpChange = -fighter.hp;
+          }
+        }
+
+        fighter.hp += realHpChange;
+      }
+
+      if (!this.seeking) {
+        updatePetHpBar(fighter);
+      }
+
+      return;
+    }
 
     if (!hpBar || !hpBarPhantom) {
       return;

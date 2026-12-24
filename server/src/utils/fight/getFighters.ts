@@ -16,7 +16,7 @@ import {
   skills,
   Tiered,
   Weapon,
-  weapons,
+  weapons, PANTHEON_PET_LIMITS,
 } from '@labrute/core';
 import { Boss } from '@labrute/core/src/brute/bosses.js';
 import {
@@ -25,6 +25,7 @@ import {
 } from '@labrute/prisma';
 import { DetailedFighter } from './generateFight.js';
 import { filterWeaponsToBelt, normalizeWeaponBelt } from '../../pantheon/weaponBelt.js';
+import { applyPetLevelScaling, selectPetsForMode } from '../../pantheon/petReform.js';
 
 type Team = {
   brutes: CalculatedBrute[];
@@ -181,8 +182,15 @@ export const getFighters = ({
     for (const brute of brutes) {
       const teamSide = teamIndex === 0 ? 'L' : 'R';
 
-      // Restore HP lost by pets for clan fights, which do not have pets
-      if (clanFight) {
+      const pantheonMode = pantheon?.enabled
+        ? (pantheon.mode ?? (clanFight ? '15v15' : '1v1'))
+        : null;
+
+      const petsDisabled = clanFight
+        || (pantheonMode !== null && PANTHEON_PET_LIMITS[pantheonMode] <= 0);
+
+      // Restore HP lost by pets for clan fights or Pantheon modes with pet cap 0
+      if (petsDisabled) {
         for (const petName of keys(brute.pets)) {
           const pet = pets[petName];
           const petTier = brute.pets[petName] ?? 1;
@@ -290,13 +298,17 @@ export const getFighters = ({
 
       fighters.push(fighter);
 
-      // No pets in clan fights
-      if (clanFight) {
+      // No pets in clan fights or Pantheon modes with cap 0
+      if (petsDisabled) {
         continue;
       }
 
+      const activePets = pantheonMode !== null
+        ? selectPetsForMode(brute.pets, pantheonMode)
+        : entries(brute.pets);
+
       // Pets stats
-      for (const [petName, tier] of entries(brute.pets)) {
+      for (const [petName, tier] of activePets) {
         const pet = {
           ...pets[petName],
           tier,
@@ -304,7 +316,7 @@ export const getFighters = ({
 
         spawnedPets++;
 
-        fighters.push({
+        const petFighter: DetailedFighter = {
           id: `${-spawnedPets}`,
           index: -spawnedPets,
           team: teamSide,
@@ -357,7 +369,15 @@ export const getFighters = ({
           poisonedBy: null,
           trapped: false,
           hitBy: {},
-        });
+        };
+
+        if (pantheon?.enabled) {
+          const petLevel = pantheon.petLevelsByBruteId?.[brute.id]?.[petName] ?? 1;
+
+          applyPetLevelScaling(petFighter, petLevel);
+        }
+
+        fighters.push(petFighter);
       }
     }
 

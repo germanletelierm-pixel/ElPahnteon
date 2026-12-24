@@ -7,6 +7,11 @@ export interface AnimationFighter extends Omit<Fighter, 'shield' | 'skills'> {
   type: 'brute' | 'pet' | 'boss';
   hpBar?: PIXI.Graphics;
   hpBarPhantom?: PIXI.Graphics;
+  petHpBar?: {
+    container: PIXI.Container;
+    fill: PIXI.Graphics;
+    maxWidth: number;
+  };
   teamWeaponsIllustrations: PIXI.Sprite[];
   teamSkillsIllustrations: PIXI.Sprite[];
   HUDFocused: boolean;

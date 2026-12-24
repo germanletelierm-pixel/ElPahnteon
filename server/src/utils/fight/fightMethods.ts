@@ -20,6 +20,10 @@ import { getDamage } from './getDamage.js';
 import { getFighterStat } from './getFighterStat.js';
 import { requestFightRewind, withFightRewind } from './fightRewind.js';
 import { pickNextBeltWeapon } from '../../pantheon/weaponBelt.js';
+import {
+  findTeamPrimaryFighterId,
+  hasLivingTeamUnit,
+} from '../../pantheon/petReform.js';
 
 export type Stats = Record<string, {
   userId: string | null;
@@ -180,6 +184,19 @@ const getRandomOpponent = ({
       && (!focusOpponent || !f.master));
 
   if (!opponents.length) {
+    // In Pantheon post-mortem fights, living pets remain valid targets even when focusOpponent is set.
+    if (fightData.pantheon?.enabled && focusOpponent && !bruteAndBossOnly && !petOnly) {
+      const fallbackOpponents = getOpponents({
+        fightData,
+        fighter,
+      }).filter((f) => (f.type !== 'pet' || !f.trapped)
+        && (!nonTrappedOrStunnedOnly || (!f.trapped && !f.stunned)));
+
+      if (fallbackOpponents.length > 0) {
+        return randomItem(fallbackOpponents);
+      }
+    }
+
     return null;
   }
 
@@ -2280,7 +2297,18 @@ export const checkDeaths = (
         opponents.forEach((opponent) => {
           updateStats(stats, opponent.id, 'petsKilled', 1);
         });
+
+        // Pantheon post-mortem win: team only loses when its last unit (including pets) falls.
+        if (fightData.pantheon?.enabled
+          && !fightData.loser
+          && !hasLivingTeamUnit(fightData, fighter.team)) {
+          fightData.loser = findTeamPrimaryFighterId(fightData, fighter.team) ?? fighter.id;
+        }
         // Else, set loser to fighter if team has no brutes or bosses alive
+      } else if (fightData.pantheon?.enabled) {
+        if (!fightData.loser && !hasLivingTeamUnit(fightData, fighter.team)) {
+          fightData.loser = findTeamPrimaryFighterId(fightData, fighter.team) ?? fighter.id;
+        }
       } else if (!fightData.loser && !fightData.fighters.some((f) => f.team === fighter.team
         && !f.master
         && f.hp > 0)) {

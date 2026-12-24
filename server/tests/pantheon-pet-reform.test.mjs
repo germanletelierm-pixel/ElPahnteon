@@ -1,0 +1,211 @@
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import { getPetVisualScale } from '@labrute/core';
+import { getFighters } from '../lib/utils/fight/getFighters.js';
+import {
+  checkDeaths,
+  orderFighters,
+  playFighterTurn,
+} from '../lib/utils/fight/fightMethods.js';
+import {
+  hasLivingTeamUnit,
+  selectPetsForMode,
+} from '../lib/pantheon/petReform.js';
+
+const fullPets = {
+  dog1: 1,
+  dog2: 2,
+  dog3: 3,
+  panther: 2,
+  bear: 1,
+};
+
+const makeBrute = (id, overrides = {}) => ({
+  id,
+  name: id,
+  gender: 'male',
+  body: '1002b500314',
+  colors: '',
+  ranking: 4,
+  level: 25,
+  pupilsCount: 0,
+  hpValue: 200,
+  strengthValue: 15,
+  agilityValue: 5,
+  speedValue: 10,
+  hpModifier: 1,
+  hpStat: 200,
+  skills: {},
+  weapons: {},
+  pets: {},
+  ...overrides,
+});
+
+test('selectPetsForMode enforces 1v1:3, 2v2:2, 4v4:1, 15v15:0 limits', () => {
+  assert.equal(selectPetsForMode(fullPets, '1v1').length, 3);
+  assert.equal(selectPetsForMode(fullPets, '2v2').length, 2);
+  assert.equal(selectPetsForMode(fullPets, '4v4').length, 1);
+  assert.equal(selectPetsForMode(fullPets, '15v15').length, 0);
+});
+
+test('15v15 mode spawns zero pets and restores hpMalus once without double restoration', () => {
+  const baseBrute = makeBrute('left', {
+    pets: { bear: 1 },
+    hpModifier: 0.6,
+    hpValue: 120,
+  });
+
+  const fighters = getFighters({
+    team1: {
+      brutes: [baseBrute],
+      backups: [],
+      bosses: [],
+    },
+    team2: {
+      brutes: [makeBrute('right')],
+      backups: [],
+      bosses: [],
+    },
+    modifiers: {},
+    clanFight: true,
+    pantheon: {
+      enabled: true,
+      mode: '15v15',
+    },
+  });
+
+  const leftFighter = fighters.find((f) => f.id === 'left');
+
+  assert.ok(leftFighter);
+  assert.equal(fighters.filter((f) => f.type === 'pet').length, 0);
+  // Bear hpMalus is 0.4 -> restored modifier is 1.0 (NOT 1.4).
+  assert.ok(Math.abs(baseBrute.hpModifier - 1.0) < 1e-9);
+});
+
+test('pet levels 1-50 scale stats and visual milestones at 15, 30, 45', () => {
+  const levels = [1, 15, 30, 45, 50];
+  const hpByLevel = [];
+
+  for (const level of levels) {
+    const fighters = getFighters({
+      team1: {
+        brutes: [makeBrute('left', { pets: { bear: 1 } })],
+        backups: [],
+        bosses: [],
+      },
+      team2: {
+        brutes: [makeBrute('right')],
+        backups: [],
+        bosses: [],
+      },
+      modifiers: {},
+      pantheon: {
+        enabled: true,
+        mode: '1v1',
+        petLevelsByBruteId: {
+          left: { bear: level },
+        },
+      },
+    });
+
+    const bear = fighters.find((f) => f.type === 'pet');
+
+    assert.ok(bear);
+    assert.equal(bear.level, level);
+    assert.equal(bear.size, getPetVisualScale(level));
+    hpByLevel.push(bear.maxHp);
+  }
+
+  for (let i = 1; i < hpByLevel.length; i += 1) {
+    assert.ok(hpByLevel[i] > hpByLevel[i - 1], 'higher pet level must increase max HP');
+  }
+});
+
+test('post-mortem victory: dead brute wins when its level-50 pet defeats the opponent', () => {
+  const left = makeBrute('left', {
+    hpValue: 1,
+    hpStat: 1,
+    speedValue: 1,
+    pets: { bear: 3 },
+  });
+
+  const right = makeBrute('right', {
+    hpValue: 60,
+    hpStat: 60,
+    strengthValue: 20,
+    speedValue: 10,
+  });
+
+  const pantheon = {
+    enabled: true,
+    mode: '1v1',
+    petLevelsByBruteId: {
+      left: { bear: 50 },
+    },
+  };
+
+  const fighters = getFighters({
+    team1: {
+      brutes: [left],
+      backups: [],
+      bosses: [],
+    },
+    team2: {
+      brutes: [right],
+      backups: [],
+      bosses: [],
+    },
+    modifiers: {},
+    pantheon,
+  });
+
+  const leftFighter = fighters.find((f) => f.id === 'left');
+  const rightFighter = fighters.find((f) => f.id === 'right');
+
+  assert.ok(leftFighter && rightFighter);
+
+  // Force left brute to die first so only its pet remains alive.
+  leftFighter.hp = 0;
+
+  const fightData = {
+    modifiers: {},
+    fighters,
+    initialFighters: structuredClone(fighters),
+    steps: [],
+    initiative: 0,
+    winner: null,
+    loser: null,
+    overtime: false,
+    pantheon,
+  };
+
+  const stats = {
+    left: { userId: null },
+    right: { userId: null },
+  };
+
+  const achievements = {
+    left: {
+      userId: null,
+      achievements: {},
+    },
+    right: {
+      userId: null,
+      achievements: {},
+    },
+  };
+
+  checkDeaths(fightData, stats);
+  assert.equal(fightData.loser, null, 'fight must continue while left pet is alive');
+  assert.equal(hasLivingTeamUnit(fightData, 'L'), true);
+
+  for (let turn = 0; turn < 50 && !fightData.loser; turn += 1) {
+    orderFighters(fightData);
+    fightData.initiative = fightData.fighters[0].initiative;
+    playFighterTurn(fightData, stats, achievements);
+    checkDeaths(fightData, stats);
+  }
+
+  assert.equal(fightData.loser, 'right', 'right brute must lose to the surviving bear');
+  assert.equal(hasLivingTeamUnit(fightData, 'L'), true);
+});

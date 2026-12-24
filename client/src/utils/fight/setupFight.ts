@@ -25,6 +25,7 @@ import { Spritesheets } from './utils/spritesheet';
 import { bindFightTooltip, ToggleFightTooltip } from './utils/fightTooltip';
 import { fightSprite } from './utils/FightClock';
 import { Fight as FightPlaybackController } from './Fight';
+import { attachPetHpBar, resolvePetDisplayScale } from '../../pantheon/petVisuals';
 
 type FightPlayback = {
   startStep: number;
@@ -751,9 +752,13 @@ export const setupFight: (
           app,
           fighter,
           speed,
-          fighter.size,
+          resolvePetDisplayScale(fighter),
         ),
       };
+
+      if (fighter.type === 'pet') {
+        attachPetHpBar(animationFighter);
+      }
 
       // Set position
       animationFighter.animation.container.x = fighter.team === 'L' ? -100 : 600;
