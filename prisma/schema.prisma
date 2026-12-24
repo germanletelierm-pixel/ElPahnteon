@@ -27,6 +27,9 @@ model User {
   appealReference         String                   @unique @default(dbgenerated("upper((\"left\"((gen_random_uuid())::text, 8) || \"right\"((gen_random_uuid())::text, 8)))")) @db.VarChar(16)
   lang                    Lang                     @default(en)
   name                    String                   @db.VarChar(255)
+  username                String?                  @unique @db.VarChar(64)
+  email                   String?                  @unique @db.VarChar(255)
+  passwordHash            String?                  @db.VarChar(255)
   admin                   Boolean                  @default(false)
   moderator               Boolean                  @default(false)
   // Session fields are accessed only by the authentication SQL.

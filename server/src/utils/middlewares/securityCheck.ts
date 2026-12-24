@@ -34,7 +34,10 @@ export const securityCheck = (req: Request, res: Response, next: NextFunction) =
   }
 
   // Logout must work after browser or fingerprint data is lost. CSRF runs first.
-  if (req.method === 'PATCH' && req.path === '/api/user/disconnect') {
+  if (
+    (req.method === 'PATCH' && req.path === '/api/user/disconnect')
+    || (req.method === 'POST' && req.path === '/api/pantheon/auth/logout')
+  ) {
     return next();
   }
 

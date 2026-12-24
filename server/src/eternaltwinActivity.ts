@@ -239,6 +239,10 @@ export const syncActivityBatch = async (
 export const startActivitySync = ({
   config, prisma, logger,
 }: ServerContext) => {
+  if (process.env.ETERNALTWIN_ENABLED !== 'true') {
+    return;
+  }
+
   const et = config.eternaltwin;
 
   if (!hasCredentials(config)) {

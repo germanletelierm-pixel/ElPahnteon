@@ -34,13 +34,14 @@ import { useAuth } from '../hooks/useAuth';
 import { useBrute } from '../hooks/useBrute';
 import { dark } from '../theme/dark';
 import { getGameColorStyles } from '../theme/gameColors';
-import { apiOrigin, Fetch } from '../utils/Fetch';
+import { apiOrigin } from '../utils/Fetch';
 import { useFingerprint } from '../hooks/useFingerprint';
 import { useServer } from '../hooks/useServer';
 import { catchError } from '../utils/catchError';
 import { LanguageSwitch } from '../components/LanguageSwitch';
 import { LS_KEY_FIGHT_SPEED } from '../utils/constants';
 import { formatFightSpeedLabel, normalizeFightSpeed } from '../pantheon/fightSpeed';
+import { AuthDialog } from '../pantheon/AuthDialog';
 
 const ThemeSettingsLink = ({ onClick }: { onClick: () => void }) => {
   const { t } = useTranslation('gameTheme');
@@ -66,7 +67,7 @@ export const Main = () => {
   const { pathname } = useLocation();
 
   const {
-    authing, user, signout, updateData, currentEvent,
+    authing, user, signout, updateData, currentEvent, openAuthDialog,
   } = useAuth();
 
   const Alert = useAlert();
@@ -111,15 +112,9 @@ export const Main = () => {
   };
 
   // Login
-  const oauth = useCallback(async () => {
-    try {
-      const { url } = await Fetch<{ url: string }>('/api/oauth/redirect');
-
-      window.location.href = url;
-    } catch (error) {
-      catchError(Alert, error);
-    }
-  }, [Alert]);
+  const openLogin = useCallback(() => {
+    openAuthDialog('login');
+  }, [openAuthDialog]);
 
   // Logout
   const logout = useCallback(async () => {
@@ -243,7 +238,7 @@ export const Main = () => {
 
     return (
       <Button
-        onClick={oauth}
+        onClick={openLogin}
         color="success"
         variant="contained"
         size="small"
@@ -681,6 +676,7 @@ export const Main = () => {
         />
         <Outlet />
       </Box>
+      <AuthDialog />
     </>
   );
 };

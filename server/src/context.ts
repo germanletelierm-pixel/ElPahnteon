@@ -13,11 +13,12 @@ import { ASYNC_DISPOSE } from './utils/dispose.js';
 
 const DEBUG_QUERIES = false;
 
-// This lookup field is only used in filters. Keep it out of query results,
-// including nested brutes returned by the existing API.
+// This lookup field is only used in filters, and passwordHash is only read
+// explicitly by native auth verification. Keep both out of default query results.
 const prismaOptions: Prisma.PrismaClientOptions = {
   omit: {
     brute: { nameLower: true },
+    user: { passwordHash: true },
   },
 };
 

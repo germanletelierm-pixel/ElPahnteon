@@ -20,6 +20,7 @@ import { sendError } from '../utils/sendError.js';
 import { ServerState } from '../utils/ServerState.js';
 import { traced } from '../utils/trace.js';
 import { translate } from '../utils/translate.js';
+import { PantheonAuth } from './auth.js';
 import { pantheonArenaCooldown } from './fightCooldown.js';
 import { simulateTrainingDummyFight, TrainingDummyResult } from './trainingDummy.js';
 import { normalizeWeaponBelt } from './weaponBelt.js';
@@ -103,6 +104,11 @@ export const initPantheonRoutes = (
   app: Pick<ReturnType<typeof routesWithRequestLocks>, 'post' | 'put'>,
   prisma: PrismaClient,
 ): void => {
+  // Native authentication (scrypt + existing __Host-labrute-session cookie).
+  app.post('/api/pantheon/auth/register', PantheonAuth.register(prisma));
+  app.post('/api/pantheon/auth/login', PantheonAuth.login(prisma));
+  app.post('/api/pantheon/auth/logout', PantheonAuth.logout(prisma));
+
   // Persists the owner's tactical weapon belt (strict order, max 12 owned weapons).
   app.put(
     '/api/pantheon/brute/:name/weapon-belt',

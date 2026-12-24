@@ -33,6 +33,9 @@ import {
   KnownFingerprintListResponse, KnownFingerprintRemoveRequest,
   LogGetForUserFeedResponse, LogListResponse, Modifiers, NotificationListResponse,
   OAuthTokenRequest,
+  PantheonAuthLoginRequest,
+  PantheonAuthLogoutResponse,
+  PantheonAuthRegisterRequest,
   PantheonTrainingDummyResponse,
   PantheonUpdateWeaponBeltResponse,
   ServerHookBrute,
@@ -400,6 +403,25 @@ export const Server = {
     list: (params: UserLogsListRequest) => Fetch<UserLogsListResponse>('/api/user-log/list', params, 'POST'),
   },
   Pantheon: {
+    register: (
+      payload: PantheonAuthRegisterRequest,
+    ) => Fetch<UsersAuthenticateResponse>(
+      '/api/pantheon/auth/register',
+      payload,
+      'POST',
+    ),
+    login: (
+      payload: PantheonAuthLoginRequest,
+    ) => Fetch<UsersAuthenticateResponse>(
+      '/api/pantheon/auth/login',
+      payload,
+      'POST',
+    ),
+    logout: () => Fetch<PantheonAuthLogoutResponse>(
+      '/api/pantheon/auth/logout',
+      {},
+      'POST',
+    ),
     updateWeaponBelt: (
       name: string,
       weaponBelt: WeaponName[],

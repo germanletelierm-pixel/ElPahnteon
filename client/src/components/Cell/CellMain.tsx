@@ -12,7 +12,6 @@ import { useAlert } from '../../hooks/useAlert';
 import { useAuth } from '../../hooks/useAuth';
 import { useBrute } from '../../hooks/useBrute';
 import { useConfirm } from '../../hooks/useConfirm';
-import { Fetch } from '../../utils/Fetch';
 import { BruteBodyAndStats } from '../Brute/BruteBodyAndStats';
 import { BruteLevelAndXP } from '../Brute/BruteLevelAndXP';
 import { FantasyButton } from '../FantasyButton';
@@ -44,7 +43,7 @@ export const CellMain = ({
   const { brute, owner } = useBrute();
 
   const {
-    user, authing, currentEvent,
+    user, authing, currentEvent, openAuthDialog,
   } = useAuth();
 
   const Server = useServer();
@@ -77,15 +76,9 @@ export const CellMain = ({
   }, [Alert, Confirm, Server.Brute, brute, t]);
 
   // Login
-  const login = useCallback(async () => {
-    try {
-      const { url } = await Fetch<{ url: string }>('/api/oauth/redirect');
-
-      window.location.href = url;
-    } catch (error) {
-      catchError(Alert, error);
-    }
-  }, [Alert]);
+  const login = useCallback(() => {
+    openAuthDialog('login');
+  }, [openAuthDialog]);
 
   const renderArenaAction = () => {
     if (!brute) {

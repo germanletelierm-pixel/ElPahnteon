@@ -49,8 +49,12 @@ pnpm --dir client exec eslint src/<archivo>.tsx --fix
 - **Puertos locales**:
   - Cliente Vite: **`http://localhost:3001/`** (se usa `3001` porque Docker `open-webui` ocupa `3000`; configurable vía `VITE_PORT`).
   - API Server: `http://localhost:9000/`
-  - Eternaltwin: `http://localhost:50420/` (evita el rango excluido de Windows `50275–50374`)
   - Prisma Studio: `http://localhost:5555/`
+  - Eternaltwin: **desactivado por defecto** desde `F1.5-1` (solo se levanta con `pnpm dev:etwin` y `ETERNALTWIN_ENABLED=true`; puerto `:50420`).
+- **Cuenta local rápida (Autenticación nativa `F1.5-1`)**:
+  - Usuario: `admin` (o correo `admin@elbruto.local`)
+  - Contraseña: `admin1234`
+  - También puedes registrar cuentas nuevas desde el modal **Iniciar sesión / Registrarse**.
 - **Atajos de prueba (seed dev)**:
   - Bruto inicial: `http://localhost:3001/DevRank11/cell`
   - Replay seed: `http://localhost:3001/fight/4f64d3e6-792a-4d61-9d81-d739a936b288`

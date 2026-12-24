@@ -6658,6 +6658,9 @@ export namespace Prisma {
     appealReference: string | null
     lang: $Enums.Lang | null
     name: string | null
+    username: string | null
+    email: string | null
+    passwordHash: string | null
     admin: boolean | null
     moderator: boolean | null
     bruteLimit: number | null
@@ -6683,6 +6686,9 @@ export namespace Prisma {
     appealReference: string | null
     lang: $Enums.Lang | null
     name: string | null
+    username: string | null
+    email: string | null
+    passwordHash: string | null
     admin: boolean | null
     moderator: boolean | null
     bruteLimit: number | null
@@ -6708,6 +6714,9 @@ export namespace Prisma {
     appealReference: number
     lang: number
     name: number
+    username: number
+    email: number
+    passwordHash: number
     admin: number
     moderator: number
     bruteLimit: number
@@ -6752,6 +6761,9 @@ export namespace Prisma {
     appealReference?: true
     lang?: true
     name?: true
+    username?: true
+    email?: true
+    passwordHash?: true
     admin?: true
     moderator?: true
     bruteLimit?: true
@@ -6777,6 +6789,9 @@ export namespace Prisma {
     appealReference?: true
     lang?: true
     name?: true
+    username?: true
+    email?: true
+    passwordHash?: true
     admin?: true
     moderator?: true
     bruteLimit?: true
@@ -6802,6 +6817,9 @@ export namespace Prisma {
     appealReference?: true
     lang?: true
     name?: true
+    username?: true
+    email?: true
+    passwordHash?: true
     admin?: true
     moderator?: true
     bruteLimit?: true
@@ -6917,6 +6935,9 @@ export namespace Prisma {
     appealReference: string
     lang: $Enums.Lang
     name: string
+    username: string | null
+    email: string | null
+    passwordHash: string | null
     admin: boolean
     moderator: boolean
     bruteLimit: number
@@ -6964,6 +6985,9 @@ export namespace Prisma {
     appealReference?: boolean
     lang?: boolean
     name?: boolean
+    username?: boolean
+    email?: boolean
+    passwordHash?: boolean
     admin?: boolean
     moderator?: boolean
     bruteLimit?: boolean
@@ -7011,6 +7035,9 @@ export namespace Prisma {
     appealReference?: boolean
     lang?: boolean
     name?: boolean
+    username?: boolean
+    email?: boolean
+    passwordHash?: boolean
     admin?: boolean
     moderator?: boolean
     bruteLimit?: boolean
@@ -7040,6 +7067,9 @@ export namespace Prisma {
     appealReference?: boolean
     lang?: boolean
     name?: boolean
+    username?: boolean
+    email?: boolean
+    passwordHash?: boolean
     admin?: boolean
     moderator?: boolean
     bruteLimit?: boolean
@@ -7069,6 +7099,9 @@ export namespace Prisma {
     appealReference?: boolean
     lang?: boolean
     name?: boolean
+    username?: boolean
+    email?: boolean
+    passwordHash?: boolean
     admin?: boolean
     moderator?: boolean
     bruteLimit?: boolean
@@ -7092,7 +7125,7 @@ export namespace Prisma {
     sharedBrowserId?: boolean
   }
 
-  export type UserOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "appealReference" | "lang" | "name" | "admin" | "moderator" | "bruteLimit" | "gold" | "fightSpeed" | "backgroundMusic" | "dinorpgDone" | "ips" | "fingerprints" | "browserIds" | "createdAt" | "bannedAt" | "banReason" | "banAppealCode" | "displayVersusPage" | "alwaysDisplayScrubber" | "displayOpponentDetails" | "transferedBrutesCount" | "termsAccepted" | "lastSeen" | "sharedBrowserId", ExtArgs["result"]["user"]>
+  export type UserOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "appealReference" | "lang" | "name" | "username" | "email" | "passwordHash" | "admin" | "moderator" | "bruteLimit" | "gold" | "fightSpeed" | "backgroundMusic" | "dinorpgDone" | "ips" | "fingerprints" | "browserIds" | "createdAt" | "bannedAt" | "banReason" | "banAppealCode" | "displayVersusPage" | "alwaysDisplayScrubber" | "displayOpponentDetails" | "transferedBrutesCount" | "termsAccepted" | "lastSeen" | "sharedBrowserId", ExtArgs["result"]["user"]>
   export type UserInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     accountObservations?: boolean | User$accountObservationsArgs<ExtArgs>
     accountActivitySamples?: boolean | User$accountActivitySamplesArgs<ExtArgs>
@@ -7148,6 +7181,9 @@ export namespace Prisma {
       appealReference: string
       lang: $Enums.Lang
       name: string
+      username: string | null
+      email: string | null
+      passwordHash: string | null
       admin: boolean
       moderator: boolean
       bruteLimit: number
@@ -7614,6 +7650,9 @@ export namespace Prisma {
     readonly appealReference: FieldRef<"User", 'String'>
     readonly lang: FieldRef<"User", 'Lang'>
     readonly name: FieldRef<"User", 'String'>
+    readonly username: FieldRef<"User", 'String'>
+    readonly email: FieldRef<"User", 'String'>
+    readonly passwordHash: FieldRef<"User", 'String'>
     readonly admin: FieldRef<"User", 'Boolean'>
     readonly moderator: FieldRef<"User", 'Boolean'>
     readonly bruteLimit: FieldRef<"User", 'Int'>
@@ -63543,6 +63582,9 @@ export namespace Prisma {
     appealReference: 'appealReference',
     lang: 'lang',
     name: 'name',
+    username: 'username',
+    email: 'email',
+    passwordHash: 'passwordHash',
     admin: 'admin',
     moderator: 'moderator',
     bruteLimit: 'bruteLimit',
@@ -64734,6 +64776,9 @@ export namespace Prisma {
     appealReference?: StringFilter<"User"> | string
     lang?: EnumLangFilter<"User"> | $Enums.Lang
     name?: StringFilter<"User"> | string
+    username?: StringNullableFilter<"User"> | string | null
+    email?: StringNullableFilter<"User"> | string | null
+    passwordHash?: StringNullableFilter<"User"> | string | null
     admin?: BoolFilter<"User"> | boolean
     moderator?: BoolFilter<"User"> | boolean
     bruteLimit?: IntFilter<"User"> | number
@@ -64780,6 +64825,9 @@ export namespace Prisma {
     appealReference?: SortOrder
     lang?: SortOrder
     name?: SortOrder
+    username?: SortOrderInput | SortOrder
+    email?: SortOrderInput | SortOrder
+    passwordHash?: SortOrderInput | SortOrder
     admin?: SortOrder
     moderator?: SortOrder
     bruteLimit?: SortOrder
@@ -64824,11 +64872,14 @@ export namespace Prisma {
   export type UserWhereUniqueInput = Prisma.AtLeast<{
     id?: string
     appealReference?: string
+    username?: string
+    email?: string
     AND?: UserWhereInput | UserWhereInput[]
     OR?: UserWhereInput[]
     NOT?: UserWhereInput | UserWhereInput[]
     lang?: EnumLangFilter<"User"> | $Enums.Lang
     name?: StringFilter<"User"> | string
+    passwordHash?: StringNullableFilter<"User"> | string | null
     admin?: BoolFilter<"User"> | boolean
     moderator?: BoolFilter<"User"> | boolean
     bruteLimit?: IntFilter<"User"> | number
@@ -64868,13 +64919,16 @@ export namespace Prisma {
     stats?: UserStatsListRelationFilter
     levelUpStats?: UserLevelUpStatListRelationFilter
     sharedBrowser?: XOR<SharedBrowserNullableScalarRelationFilter, SharedBrowserWhereInput> | null
-  }, "id" | "id" | "appealReference" | "sessionTokenHash">
+  }, "id" | "id" | "appealReference" | "username" | "email" | "sessionTokenHash">
 
   export type UserOrderByWithAggregationInput = {
     id?: SortOrder
     appealReference?: SortOrder
     lang?: SortOrder
     name?: SortOrder
+    username?: SortOrderInput | SortOrder
+    email?: SortOrderInput | SortOrder
+    passwordHash?: SortOrderInput | SortOrder
     admin?: SortOrder
     moderator?: SortOrder
     bruteLimit?: SortOrder
@@ -64911,6 +64965,9 @@ export namespace Prisma {
     appealReference?: StringWithAggregatesFilter<"User"> | string
     lang?: EnumLangWithAggregatesFilter<"User"> | $Enums.Lang
     name?: StringWithAggregatesFilter<"User"> | string
+    username?: StringNullableWithAggregatesFilter<"User"> | string | null
+    email?: StringNullableWithAggregatesFilter<"User"> | string | null
+    passwordHash?: StringNullableWithAggregatesFilter<"User"> | string | null
     admin?: BoolWithAggregatesFilter<"User"> | boolean
     moderator?: BoolWithAggregatesFilter<"User"> | boolean
     bruteLimit?: IntWithAggregatesFilter<"User"> | number
@@ -68545,6 +68602,9 @@ export namespace Prisma {
     appealReference?: string
     lang?: $Enums.Lang
     name: string
+    username?: string | null
+    email?: string | null
+    passwordHash?: string | null
     admin?: boolean
     moderator?: boolean
     bruteLimit?: number
@@ -68590,6 +68650,9 @@ export namespace Prisma {
     appealReference?: string
     lang?: $Enums.Lang
     name: string
+    username?: string | null
+    email?: string | null
+    passwordHash?: string | null
     admin?: boolean
     moderator?: boolean
     bruteLimit?: number
@@ -68635,6 +68698,9 @@ export namespace Prisma {
     appealReference?: StringFieldUpdateOperationsInput | string
     lang?: EnumLangFieldUpdateOperationsInput | $Enums.Lang
     name?: StringFieldUpdateOperationsInput | string
+    username?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    passwordHash?: NullableStringFieldUpdateOperationsInput | string | null
     admin?: BoolFieldUpdateOperationsInput | boolean
     moderator?: BoolFieldUpdateOperationsInput | boolean
     bruteLimit?: IntFieldUpdateOperationsInput | number
@@ -68680,6 +68746,9 @@ export namespace Prisma {
     appealReference?: StringFieldUpdateOperationsInput | string
     lang?: EnumLangFieldUpdateOperationsInput | $Enums.Lang
     name?: StringFieldUpdateOperationsInput | string
+    username?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    passwordHash?: NullableStringFieldUpdateOperationsInput | string | null
     admin?: BoolFieldUpdateOperationsInput | boolean
     moderator?: BoolFieldUpdateOperationsInput | boolean
     bruteLimit?: IntFieldUpdateOperationsInput | number
@@ -68725,6 +68794,9 @@ export namespace Prisma {
     appealReference?: string
     lang?: $Enums.Lang
     name: string
+    username?: string | null
+    email?: string | null
+    passwordHash?: string | null
     admin?: boolean
     moderator?: boolean
     bruteLimit?: number
@@ -68753,6 +68825,9 @@ export namespace Prisma {
     appealReference?: StringFieldUpdateOperationsInput | string
     lang?: EnumLangFieldUpdateOperationsInput | $Enums.Lang
     name?: StringFieldUpdateOperationsInput | string
+    username?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    passwordHash?: NullableStringFieldUpdateOperationsInput | string | null
     admin?: BoolFieldUpdateOperationsInput | boolean
     moderator?: BoolFieldUpdateOperationsInput | boolean
     bruteLimit?: IntFieldUpdateOperationsInput | number
@@ -68780,6 +68855,9 @@ export namespace Prisma {
     appealReference?: StringFieldUpdateOperationsInput | string
     lang?: EnumLangFieldUpdateOperationsInput | $Enums.Lang
     name?: StringFieldUpdateOperationsInput | string
+    username?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    passwordHash?: NullableStringFieldUpdateOperationsInput | string | null
     admin?: BoolFieldUpdateOperationsInput | boolean
     moderator?: BoolFieldUpdateOperationsInput | boolean
     bruteLimit?: IntFieldUpdateOperationsInput | number
@@ -72675,6 +72753,21 @@ export namespace Prisma {
     not?: NestedEnumLangFilter<$PrismaModel> | $Enums.Lang
   }
 
+  export type StringNullableFilter<$PrismaModel = never> = {
+    equals?: string | StringFieldRefInput<$PrismaModel> | null
+    in?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+    notIn?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+    lt?: string | StringFieldRefInput<$PrismaModel>
+    lte?: string | StringFieldRefInput<$PrismaModel>
+    gt?: string | StringFieldRefInput<$PrismaModel>
+    gte?: string | StringFieldRefInput<$PrismaModel>
+    contains?: string | StringFieldRefInput<$PrismaModel>
+    startsWith?: string | StringFieldRefInput<$PrismaModel>
+    endsWith?: string | StringFieldRefInput<$PrismaModel>
+    mode?: QueryMode
+    not?: NestedStringNullableFilter<$PrismaModel> | string | null
+  }
+
   export type BoolFilter<$PrismaModel = never> = {
     equals?: boolean | BooleanFieldRefInput<$PrismaModel>
     not?: NestedBoolFilter<$PrismaModel> | boolean
@@ -72719,21 +72812,6 @@ export namespace Prisma {
     gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     not?: NestedDateTimeFilter<$PrismaModel> | Date | string
-  }
-
-  export type StringNullableFilter<$PrismaModel = never> = {
-    equals?: string | StringFieldRefInput<$PrismaModel> | null
-    in?: string[] | ListStringFieldRefInput<$PrismaModel> | null
-    notIn?: string[] | ListStringFieldRefInput<$PrismaModel> | null
-    lt?: string | StringFieldRefInput<$PrismaModel>
-    lte?: string | StringFieldRefInput<$PrismaModel>
-    gt?: string | StringFieldRefInput<$PrismaModel>
-    gte?: string | StringFieldRefInput<$PrismaModel>
-    contains?: string | StringFieldRefInput<$PrismaModel>
-    startsWith?: string | StringFieldRefInput<$PrismaModel>
-    endsWith?: string | StringFieldRefInput<$PrismaModel>
-    mode?: QueryMode
-    not?: NestedStringNullableFilter<$PrismaModel> | string | null
   }
 
   export type UuidNullableFilter<$PrismaModel = never> = {
@@ -72913,6 +72991,9 @@ export namespace Prisma {
     appealReference?: SortOrder
     lang?: SortOrder
     name?: SortOrder
+    username?: SortOrder
+    email?: SortOrder
+    passwordHash?: SortOrder
     admin?: SortOrder
     moderator?: SortOrder
     bruteLimit?: SortOrder
@@ -72948,6 +73029,9 @@ export namespace Prisma {
     appealReference?: SortOrder
     lang?: SortOrder
     name?: SortOrder
+    username?: SortOrder
+    email?: SortOrder
+    passwordHash?: SortOrder
     admin?: SortOrder
     moderator?: SortOrder
     bruteLimit?: SortOrder
@@ -72973,6 +73057,9 @@ export namespace Prisma {
     appealReference?: SortOrder
     lang?: SortOrder
     name?: SortOrder
+    username?: SortOrder
+    email?: SortOrder
+    passwordHash?: SortOrder
     admin?: SortOrder
     moderator?: SortOrder
     bruteLimit?: SortOrder
@@ -73043,6 +73130,24 @@ export namespace Prisma {
     _max?: NestedEnumLangFilter<$PrismaModel>
   }
 
+  export type StringNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: string | StringFieldRefInput<$PrismaModel> | null
+    in?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+    notIn?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+    lt?: string | StringFieldRefInput<$PrismaModel>
+    lte?: string | StringFieldRefInput<$PrismaModel>
+    gt?: string | StringFieldRefInput<$PrismaModel>
+    gte?: string | StringFieldRefInput<$PrismaModel>
+    contains?: string | StringFieldRefInput<$PrismaModel>
+    startsWith?: string | StringFieldRefInput<$PrismaModel>
+    endsWith?: string | StringFieldRefInput<$PrismaModel>
+    mode?: QueryMode
+    not?: NestedStringNullableWithAggregatesFilter<$PrismaModel> | string | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedStringNullableFilter<$PrismaModel>
+    _max?: NestedStringNullableFilter<$PrismaModel>
+  }
+
   export type BoolWithAggregatesFilter<$PrismaModel = never> = {
     equals?: boolean | BooleanFieldRefInput<$PrismaModel>
     not?: NestedBoolWithAggregatesFilter<$PrismaModel> | boolean
@@ -73093,24 +73198,6 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedDateTimeFilter<$PrismaModel>
     _max?: NestedDateTimeFilter<$PrismaModel>
-  }
-
-  export type StringNullableWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: string | StringFieldRefInput<$PrismaModel> | null
-    in?: string[] | ListStringFieldRefInput<$PrismaModel> | null
-    notIn?: string[] | ListStringFieldRefInput<$PrismaModel> | null
-    lt?: string | StringFieldRefInput<$PrismaModel>
-    lte?: string | StringFieldRefInput<$PrismaModel>
-    gt?: string | StringFieldRefInput<$PrismaModel>
-    gte?: string | StringFieldRefInput<$PrismaModel>
-    contains?: string | StringFieldRefInput<$PrismaModel>
-    startsWith?: string | StringFieldRefInput<$PrismaModel>
-    endsWith?: string | StringFieldRefInput<$PrismaModel>
-    mode?: QueryMode
-    not?: NestedStringNullableWithAggregatesFilter<$PrismaModel> | string | null
-    _count?: NestedIntNullableFilter<$PrismaModel>
-    _min?: NestedStringNullableFilter<$PrismaModel>
-    _max?: NestedStringNullableFilter<$PrismaModel>
   }
 
   export type UuidNullableWithAggregatesFilter<$PrismaModel = never> = {
@@ -76272,6 +76359,10 @@ export namespace Prisma {
     set?: $Enums.Lang
   }
 
+  export type NullableStringFieldUpdateOperationsInput = {
+    set?: string | null
+  }
+
   export type BoolFieldUpdateOperationsInput = {
     set?: boolean
   }
@@ -76305,10 +76396,6 @@ export namespace Prisma {
 
   export type DateTimeFieldUpdateOperationsInput = {
     set?: Date | string
-  }
-
-  export type NullableStringFieldUpdateOperationsInput = {
-    set?: string | null
   }
 
   export type AccountObservationUpdateManyWithoutUserNestedInput = {
@@ -80179,6 +80266,20 @@ export namespace Prisma {
     not?: NestedEnumLangFilter<$PrismaModel> | $Enums.Lang
   }
 
+  export type NestedStringNullableFilter<$PrismaModel = never> = {
+    equals?: string | StringFieldRefInput<$PrismaModel> | null
+    in?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+    notIn?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+    lt?: string | StringFieldRefInput<$PrismaModel>
+    lte?: string | StringFieldRefInput<$PrismaModel>
+    gt?: string | StringFieldRefInput<$PrismaModel>
+    gte?: string | StringFieldRefInput<$PrismaModel>
+    contains?: string | StringFieldRefInput<$PrismaModel>
+    startsWith?: string | StringFieldRefInput<$PrismaModel>
+    endsWith?: string | StringFieldRefInput<$PrismaModel>
+    not?: NestedStringNullableFilter<$PrismaModel> | string | null
+  }
+
   export type NestedBoolFilter<$PrismaModel = never> = {
     equals?: boolean | BooleanFieldRefInput<$PrismaModel>
     not?: NestedBoolFilter<$PrismaModel> | boolean
@@ -80215,20 +80316,6 @@ export namespace Prisma {
     gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     not?: NestedDateTimeFilter<$PrismaModel> | Date | string
-  }
-
-  export type NestedStringNullableFilter<$PrismaModel = never> = {
-    equals?: string | StringFieldRefInput<$PrismaModel> | null
-    in?: string[] | ListStringFieldRefInput<$PrismaModel> | null
-    notIn?: string[] | ListStringFieldRefInput<$PrismaModel> | null
-    lt?: string | StringFieldRefInput<$PrismaModel>
-    lte?: string | StringFieldRefInput<$PrismaModel>
-    gt?: string | StringFieldRefInput<$PrismaModel>
-    gte?: string | StringFieldRefInput<$PrismaModel>
-    contains?: string | StringFieldRefInput<$PrismaModel>
-    startsWith?: string | StringFieldRefInput<$PrismaModel>
-    endsWith?: string | StringFieldRefInput<$PrismaModel>
-    not?: NestedStringNullableFilter<$PrismaModel> | string | null
   }
 
   export type NestedUuidNullableFilter<$PrismaModel = never> = {
@@ -80283,6 +80370,34 @@ export namespace Prisma {
     _max?: NestedEnumLangFilter<$PrismaModel>
   }
 
+  export type NestedStringNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: string | StringFieldRefInput<$PrismaModel> | null
+    in?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+    notIn?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+    lt?: string | StringFieldRefInput<$PrismaModel>
+    lte?: string | StringFieldRefInput<$PrismaModel>
+    gt?: string | StringFieldRefInput<$PrismaModel>
+    gte?: string | StringFieldRefInput<$PrismaModel>
+    contains?: string | StringFieldRefInput<$PrismaModel>
+    startsWith?: string | StringFieldRefInput<$PrismaModel>
+    endsWith?: string | StringFieldRefInput<$PrismaModel>
+    not?: NestedStringNullableWithAggregatesFilter<$PrismaModel> | string | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedStringNullableFilter<$PrismaModel>
+    _max?: NestedStringNullableFilter<$PrismaModel>
+  }
+
+  export type NestedIntNullableFilter<$PrismaModel = never> = {
+    equals?: number | IntFieldRefInput<$PrismaModel> | null
+    in?: number[] | ListIntFieldRefInput<$PrismaModel> | null
+    notIn?: number[] | ListIntFieldRefInput<$PrismaModel> | null
+    lt?: number | IntFieldRefInput<$PrismaModel>
+    lte?: number | IntFieldRefInput<$PrismaModel>
+    gt?: number | IntFieldRefInput<$PrismaModel>
+    gte?: number | IntFieldRefInput<$PrismaModel>
+    not?: NestedIntNullableFilter<$PrismaModel> | number | null
+  }
+
   export type NestedBoolWithAggregatesFilter<$PrismaModel = never> = {
     equals?: boolean | BooleanFieldRefInput<$PrismaModel>
     not?: NestedBoolWithAggregatesFilter<$PrismaModel> | boolean
@@ -80332,17 +80447,6 @@ export namespace Prisma {
     _max?: NestedDateTimeNullableFilter<$PrismaModel>
   }
 
-  export type NestedIntNullableFilter<$PrismaModel = never> = {
-    equals?: number | IntFieldRefInput<$PrismaModel> | null
-    in?: number[] | ListIntFieldRefInput<$PrismaModel> | null
-    notIn?: number[] | ListIntFieldRefInput<$PrismaModel> | null
-    lt?: number | IntFieldRefInput<$PrismaModel>
-    lte?: number | IntFieldRefInput<$PrismaModel>
-    gt?: number | IntFieldRefInput<$PrismaModel>
-    gte?: number | IntFieldRefInput<$PrismaModel>
-    not?: NestedIntNullableFilter<$PrismaModel> | number | null
-  }
-
   export type NestedDateTimeWithAggregatesFilter<$PrismaModel = never> = {
     equals?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
@@ -80355,23 +80459,6 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedDateTimeFilter<$PrismaModel>
     _max?: NestedDateTimeFilter<$PrismaModel>
-  }
-
-  export type NestedStringNullableWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: string | StringFieldRefInput<$PrismaModel> | null
-    in?: string[] | ListStringFieldRefInput<$PrismaModel> | null
-    notIn?: string[] | ListStringFieldRefInput<$PrismaModel> | null
-    lt?: string | StringFieldRefInput<$PrismaModel>
-    lte?: string | StringFieldRefInput<$PrismaModel>
-    gt?: string | StringFieldRefInput<$PrismaModel>
-    gte?: string | StringFieldRefInput<$PrismaModel>
-    contains?: string | StringFieldRefInput<$PrismaModel>
-    startsWith?: string | StringFieldRefInput<$PrismaModel>
-    endsWith?: string | StringFieldRefInput<$PrismaModel>
-    not?: NestedStringNullableWithAggregatesFilter<$PrismaModel> | string | null
-    _count?: NestedIntNullableFilter<$PrismaModel>
-    _min?: NestedStringNullableFilter<$PrismaModel>
-    _max?: NestedStringNullableFilter<$PrismaModel>
   }
 
   export type NestedUuidNullableWithAggregatesFilter<$PrismaModel = never> = {
@@ -82290,6 +82377,9 @@ export namespace Prisma {
     appealReference?: string
     lang?: $Enums.Lang
     name: string
+    username?: string | null
+    email?: string | null
+    passwordHash?: string | null
     admin?: boolean
     moderator?: boolean
     bruteLimit?: number
@@ -82334,6 +82424,9 @@ export namespace Prisma {
     appealReference?: string
     lang?: $Enums.Lang
     name: string
+    username?: string | null
+    email?: string | null
+    passwordHash?: string | null
     admin?: boolean
     moderator?: boolean
     bruteLimit?: number
@@ -82394,6 +82487,9 @@ export namespace Prisma {
     appealReference?: StringFieldUpdateOperationsInput | string
     lang?: EnumLangFieldUpdateOperationsInput | $Enums.Lang
     name?: StringFieldUpdateOperationsInput | string
+    username?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    passwordHash?: NullableStringFieldUpdateOperationsInput | string | null
     admin?: BoolFieldUpdateOperationsInput | boolean
     moderator?: BoolFieldUpdateOperationsInput | boolean
     bruteLimit?: IntFieldUpdateOperationsInput | number
@@ -82438,6 +82534,9 @@ export namespace Prisma {
     appealReference?: StringFieldUpdateOperationsInput | string
     lang?: EnumLangFieldUpdateOperationsInput | $Enums.Lang
     name?: StringFieldUpdateOperationsInput | string
+    username?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    passwordHash?: NullableStringFieldUpdateOperationsInput | string | null
     admin?: BoolFieldUpdateOperationsInput | boolean
     moderator?: BoolFieldUpdateOperationsInput | boolean
     bruteLimit?: IntFieldUpdateOperationsInput | number
@@ -82482,6 +82581,9 @@ export namespace Prisma {
     appealReference?: string
     lang?: $Enums.Lang
     name: string
+    username?: string | null
+    email?: string | null
+    passwordHash?: string | null
     admin?: boolean
     moderator?: boolean
     bruteLimit?: number
@@ -82526,6 +82628,9 @@ export namespace Prisma {
     appealReference?: string
     lang?: $Enums.Lang
     name: string
+    username?: string | null
+    email?: string | null
+    passwordHash?: string | null
     admin?: boolean
     moderator?: boolean
     bruteLimit?: number
@@ -82586,6 +82691,9 @@ export namespace Prisma {
     appealReference?: StringFieldUpdateOperationsInput | string
     lang?: EnumLangFieldUpdateOperationsInput | $Enums.Lang
     name?: StringFieldUpdateOperationsInput | string
+    username?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    passwordHash?: NullableStringFieldUpdateOperationsInput | string | null
     admin?: BoolFieldUpdateOperationsInput | boolean
     moderator?: BoolFieldUpdateOperationsInput | boolean
     bruteLimit?: IntFieldUpdateOperationsInput | number
@@ -82630,6 +82738,9 @@ export namespace Prisma {
     appealReference?: StringFieldUpdateOperationsInput | string
     lang?: EnumLangFieldUpdateOperationsInput | $Enums.Lang
     name?: StringFieldUpdateOperationsInput | string
+    username?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    passwordHash?: NullableStringFieldUpdateOperationsInput | string | null
     admin?: BoolFieldUpdateOperationsInput | boolean
     moderator?: BoolFieldUpdateOperationsInput | boolean
     bruteLimit?: IntFieldUpdateOperationsInput | number
@@ -82674,6 +82785,9 @@ export namespace Prisma {
     appealReference?: string
     lang?: $Enums.Lang
     name: string
+    username?: string | null
+    email?: string | null
+    passwordHash?: string | null
     admin?: boolean
     moderator?: boolean
     bruteLimit?: number
@@ -82718,6 +82832,9 @@ export namespace Prisma {
     appealReference?: string
     lang?: $Enums.Lang
     name: string
+    username?: string | null
+    email?: string | null
+    passwordHash?: string | null
     admin?: boolean
     moderator?: boolean
     bruteLimit?: number
@@ -82965,6 +83082,9 @@ export namespace Prisma {
     appealReference?: StringFieldUpdateOperationsInput | string
     lang?: EnumLangFieldUpdateOperationsInput | $Enums.Lang
     name?: StringFieldUpdateOperationsInput | string
+    username?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    passwordHash?: NullableStringFieldUpdateOperationsInput | string | null
     admin?: BoolFieldUpdateOperationsInput | boolean
     moderator?: BoolFieldUpdateOperationsInput | boolean
     bruteLimit?: IntFieldUpdateOperationsInput | number
@@ -83009,6 +83129,9 @@ export namespace Prisma {
     appealReference?: StringFieldUpdateOperationsInput | string
     lang?: EnumLangFieldUpdateOperationsInput | $Enums.Lang
     name?: StringFieldUpdateOperationsInput | string
+    username?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    passwordHash?: NullableStringFieldUpdateOperationsInput | string | null
     admin?: BoolFieldUpdateOperationsInput | boolean
     moderator?: BoolFieldUpdateOperationsInput | boolean
     bruteLimit?: IntFieldUpdateOperationsInput | number
@@ -83246,6 +83369,9 @@ export namespace Prisma {
     appealReference?: string
     lang?: $Enums.Lang
     name: string
+    username?: string | null
+    email?: string | null
+    passwordHash?: string | null
     admin?: boolean
     moderator?: boolean
     bruteLimit?: number
@@ -83290,6 +83416,9 @@ export namespace Prisma {
     appealReference?: string
     lang?: $Enums.Lang
     name: string
+    username?: string | null
+    email?: string | null
+    passwordHash?: string | null
     admin?: boolean
     moderator?: boolean
     bruteLimit?: number
@@ -84719,6 +84848,9 @@ export namespace Prisma {
     appealReference?: string
     lang?: $Enums.Lang
     name: string
+    username?: string | null
+    email?: string | null
+    passwordHash?: string | null
     admin?: boolean
     moderator?: boolean
     bruteLimit?: number
@@ -84763,6 +84895,9 @@ export namespace Prisma {
     appealReference?: string
     lang?: $Enums.Lang
     name: string
+    username?: string | null
+    email?: string | null
+    passwordHash?: string | null
     admin?: boolean
     moderator?: boolean
     bruteLimit?: number
@@ -85090,6 +85225,9 @@ export namespace Prisma {
     appealReference?: StringFieldUpdateOperationsInput | string
     lang?: EnumLangFieldUpdateOperationsInput | $Enums.Lang
     name?: StringFieldUpdateOperationsInput | string
+    username?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    passwordHash?: NullableStringFieldUpdateOperationsInput | string | null
     admin?: BoolFieldUpdateOperationsInput | boolean
     moderator?: BoolFieldUpdateOperationsInput | boolean
     bruteLimit?: IntFieldUpdateOperationsInput | number
@@ -85134,6 +85272,9 @@ export namespace Prisma {
     appealReference?: StringFieldUpdateOperationsInput | string
     lang?: EnumLangFieldUpdateOperationsInput | $Enums.Lang
     name?: StringFieldUpdateOperationsInput | string
+    username?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    passwordHash?: NullableStringFieldUpdateOperationsInput | string | null
     admin?: BoolFieldUpdateOperationsInput | boolean
     moderator?: BoolFieldUpdateOperationsInput | boolean
     bruteLimit?: IntFieldUpdateOperationsInput | number
@@ -85963,6 +86104,9 @@ export namespace Prisma {
     appealReference?: StringFilter<"User"> | string
     lang?: EnumLangFilter<"User"> | $Enums.Lang
     name?: StringFilter<"User"> | string
+    username?: StringNullableFilter<"User"> | string | null
+    email?: StringNullableFilter<"User"> | string | null
+    passwordHash?: StringNullableFilter<"User"> | string | null
     admin?: BoolFilter<"User"> | boolean
     moderator?: BoolFilter<"User"> | boolean
     bruteLimit?: IntFilter<"User"> | number
@@ -87830,6 +87974,9 @@ export namespace Prisma {
     appealReference?: string
     lang?: $Enums.Lang
     name: string
+    username?: string | null
+    email?: string | null
+    passwordHash?: string | null
     admin?: boolean
     moderator?: boolean
     bruteLimit?: number
@@ -87874,6 +88021,9 @@ export namespace Prisma {
     appealReference?: string
     lang?: $Enums.Lang
     name: string
+    username?: string | null
+    email?: string | null
+    passwordHash?: string | null
     admin?: boolean
     moderator?: boolean
     bruteLimit?: number
@@ -89966,6 +90116,9 @@ export namespace Prisma {
     appealReference?: string
     lang?: $Enums.Lang
     name: string
+    username?: string | null
+    email?: string | null
+    passwordHash?: string | null
     admin?: boolean
     moderator?: boolean
     bruteLimit?: number
@@ -90010,6 +90163,9 @@ export namespace Prisma {
     appealReference?: string
     lang?: $Enums.Lang
     name: string
+    username?: string | null
+    email?: string | null
+    passwordHash?: string | null
     admin?: boolean
     moderator?: boolean
     bruteLimit?: number
@@ -90263,6 +90419,9 @@ export namespace Prisma {
     appealReference?: StringFieldUpdateOperationsInput | string
     lang?: EnumLangFieldUpdateOperationsInput | $Enums.Lang
     name?: StringFieldUpdateOperationsInput | string
+    username?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    passwordHash?: NullableStringFieldUpdateOperationsInput | string | null
     admin?: BoolFieldUpdateOperationsInput | boolean
     moderator?: BoolFieldUpdateOperationsInput | boolean
     bruteLimit?: IntFieldUpdateOperationsInput | number
@@ -90307,6 +90466,9 @@ export namespace Prisma {
     appealReference?: StringFieldUpdateOperationsInput | string
     lang?: EnumLangFieldUpdateOperationsInput | $Enums.Lang
     name?: StringFieldUpdateOperationsInput | string
+    username?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    passwordHash?: NullableStringFieldUpdateOperationsInput | string | null
     admin?: BoolFieldUpdateOperationsInput | boolean
     moderator?: BoolFieldUpdateOperationsInput | boolean
     bruteLimit?: IntFieldUpdateOperationsInput | number
@@ -90351,6 +90513,9 @@ export namespace Prisma {
     appealReference?: string
     lang?: $Enums.Lang
     name: string
+    username?: string | null
+    email?: string | null
+    passwordHash?: string | null
     admin?: boolean
     moderator?: boolean
     bruteLimit?: number
@@ -90395,6 +90560,9 @@ export namespace Prisma {
     appealReference?: string
     lang?: $Enums.Lang
     name: string
+    username?: string | null
+    email?: string | null
+    passwordHash?: string | null
     admin?: boolean
     moderator?: boolean
     bruteLimit?: number
@@ -90455,6 +90623,9 @@ export namespace Prisma {
     appealReference?: StringFieldUpdateOperationsInput | string
     lang?: EnumLangFieldUpdateOperationsInput | $Enums.Lang
     name?: StringFieldUpdateOperationsInput | string
+    username?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    passwordHash?: NullableStringFieldUpdateOperationsInput | string | null
     admin?: BoolFieldUpdateOperationsInput | boolean
     moderator?: BoolFieldUpdateOperationsInput | boolean
     bruteLimit?: IntFieldUpdateOperationsInput | number
@@ -90499,6 +90670,9 @@ export namespace Prisma {
     appealReference?: StringFieldUpdateOperationsInput | string
     lang?: EnumLangFieldUpdateOperationsInput | $Enums.Lang
     name?: StringFieldUpdateOperationsInput | string
+    username?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    passwordHash?: NullableStringFieldUpdateOperationsInput | string | null
     admin?: BoolFieldUpdateOperationsInput | boolean
     moderator?: BoolFieldUpdateOperationsInput | boolean
     bruteLimit?: IntFieldUpdateOperationsInput | number
@@ -91303,6 +91477,9 @@ export namespace Prisma {
     appealReference?: string
     lang?: $Enums.Lang
     name: string
+    username?: string | null
+    email?: string | null
+    passwordHash?: string | null
     admin?: boolean
     moderator?: boolean
     bruteLimit?: number
@@ -91347,6 +91524,9 @@ export namespace Prisma {
     appealReference?: string
     lang?: $Enums.Lang
     name: string
+    username?: string | null
+    email?: string | null
+    passwordHash?: string | null
     admin?: boolean
     moderator?: boolean
     bruteLimit?: number
@@ -91594,6 +91774,9 @@ export namespace Prisma {
     appealReference?: StringFieldUpdateOperationsInput | string
     lang?: EnumLangFieldUpdateOperationsInput | $Enums.Lang
     name?: StringFieldUpdateOperationsInput | string
+    username?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    passwordHash?: NullableStringFieldUpdateOperationsInput | string | null
     admin?: BoolFieldUpdateOperationsInput | boolean
     moderator?: BoolFieldUpdateOperationsInput | boolean
     bruteLimit?: IntFieldUpdateOperationsInput | number
@@ -91638,6 +91821,9 @@ export namespace Prisma {
     appealReference?: StringFieldUpdateOperationsInput | string
     lang?: EnumLangFieldUpdateOperationsInput | $Enums.Lang
     name?: StringFieldUpdateOperationsInput | string
+    username?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    passwordHash?: NullableStringFieldUpdateOperationsInput | string | null
     admin?: BoolFieldUpdateOperationsInput | boolean
     moderator?: BoolFieldUpdateOperationsInput | boolean
     bruteLimit?: IntFieldUpdateOperationsInput | number
@@ -92062,6 +92248,9 @@ export namespace Prisma {
     appealReference?: string
     lang?: $Enums.Lang
     name: string
+    username?: string | null
+    email?: string | null
+    passwordHash?: string | null
     admin?: boolean
     moderator?: boolean
     bruteLimit?: number
@@ -92106,6 +92295,9 @@ export namespace Prisma {
     appealReference?: string
     lang?: $Enums.Lang
     name: string
+    username?: string | null
+    email?: string | null
+    passwordHash?: string | null
     admin?: boolean
     moderator?: boolean
     bruteLimit?: number
@@ -92359,6 +92551,9 @@ export namespace Prisma {
     appealReference?: StringFieldUpdateOperationsInput | string
     lang?: EnumLangFieldUpdateOperationsInput | $Enums.Lang
     name?: StringFieldUpdateOperationsInput | string
+    username?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    passwordHash?: NullableStringFieldUpdateOperationsInput | string | null
     admin?: BoolFieldUpdateOperationsInput | boolean
     moderator?: BoolFieldUpdateOperationsInput | boolean
     bruteLimit?: IntFieldUpdateOperationsInput | number
@@ -92403,6 +92598,9 @@ export namespace Prisma {
     appealReference?: StringFieldUpdateOperationsInput | string
     lang?: EnumLangFieldUpdateOperationsInput | $Enums.Lang
     name?: StringFieldUpdateOperationsInput | string
+    username?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    passwordHash?: NullableStringFieldUpdateOperationsInput | string | null
     admin?: BoolFieldUpdateOperationsInput | boolean
     moderator?: BoolFieldUpdateOperationsInput | boolean
     bruteLimit?: IntFieldUpdateOperationsInput | number
@@ -92634,6 +92832,9 @@ export namespace Prisma {
     appealReference?: string
     lang?: $Enums.Lang
     name: string
+    username?: string | null
+    email?: string | null
+    passwordHash?: string | null
     admin?: boolean
     moderator?: boolean
     bruteLimit?: number
@@ -92678,6 +92879,9 @@ export namespace Prisma {
     appealReference?: string
     lang?: $Enums.Lang
     name: string
+    username?: string | null
+    email?: string | null
+    passwordHash?: string | null
     admin?: boolean
     moderator?: boolean
     bruteLimit?: number
@@ -92727,6 +92931,9 @@ export namespace Prisma {
     appealReference?: string
     lang?: $Enums.Lang
     name: string
+    username?: string | null
+    email?: string | null
+    passwordHash?: string | null
     admin?: boolean
     moderator?: boolean
     bruteLimit?: number
@@ -92771,6 +92978,9 @@ export namespace Prisma {
     appealReference?: string
     lang?: $Enums.Lang
     name: string
+    username?: string | null
+    email?: string | null
+    passwordHash?: string | null
     admin?: boolean
     moderator?: boolean
     bruteLimit?: number
@@ -93040,6 +93250,9 @@ export namespace Prisma {
     appealReference?: StringFieldUpdateOperationsInput | string
     lang?: EnumLangFieldUpdateOperationsInput | $Enums.Lang
     name?: StringFieldUpdateOperationsInput | string
+    username?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    passwordHash?: NullableStringFieldUpdateOperationsInput | string | null
     admin?: BoolFieldUpdateOperationsInput | boolean
     moderator?: BoolFieldUpdateOperationsInput | boolean
     bruteLimit?: IntFieldUpdateOperationsInput | number
@@ -93084,6 +93297,9 @@ export namespace Prisma {
     appealReference?: StringFieldUpdateOperationsInput | string
     lang?: EnumLangFieldUpdateOperationsInput | $Enums.Lang
     name?: StringFieldUpdateOperationsInput | string
+    username?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    passwordHash?: NullableStringFieldUpdateOperationsInput | string | null
     admin?: BoolFieldUpdateOperationsInput | boolean
     moderator?: BoolFieldUpdateOperationsInput | boolean
     bruteLimit?: IntFieldUpdateOperationsInput | number
@@ -93128,6 +93344,9 @@ export namespace Prisma {
     appealReference?: string
     lang?: $Enums.Lang
     name: string
+    username?: string | null
+    email?: string | null
+    passwordHash?: string | null
     admin?: boolean
     moderator?: boolean
     bruteLimit?: number
@@ -93172,6 +93391,9 @@ export namespace Prisma {
     appealReference?: string
     lang?: $Enums.Lang
     name: string
+    username?: string | null
+    email?: string | null
+    passwordHash?: string | null
     admin?: boolean
     moderator?: boolean
     bruteLimit?: number
@@ -93301,6 +93523,9 @@ export namespace Prisma {
     appealReference?: string
     lang?: $Enums.Lang
     name: string
+    username?: string | null
+    email?: string | null
+    passwordHash?: string | null
     admin?: boolean
     moderator?: boolean
     bruteLimit?: number
@@ -93345,6 +93570,9 @@ export namespace Prisma {
     appealReference?: string
     lang?: $Enums.Lang
     name: string
+    username?: string | null
+    email?: string | null
+    passwordHash?: string | null
     admin?: boolean
     moderator?: boolean
     bruteLimit?: number
@@ -93430,6 +93658,9 @@ export namespace Prisma {
     appealReference?: StringFieldUpdateOperationsInput | string
     lang?: EnumLangFieldUpdateOperationsInput | $Enums.Lang
     name?: StringFieldUpdateOperationsInput | string
+    username?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    passwordHash?: NullableStringFieldUpdateOperationsInput | string | null
     admin?: BoolFieldUpdateOperationsInput | boolean
     moderator?: BoolFieldUpdateOperationsInput | boolean
     bruteLimit?: IntFieldUpdateOperationsInput | number
@@ -93474,6 +93705,9 @@ export namespace Prisma {
     appealReference?: StringFieldUpdateOperationsInput | string
     lang?: EnumLangFieldUpdateOperationsInput | $Enums.Lang
     name?: StringFieldUpdateOperationsInput | string
+    username?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    passwordHash?: NullableStringFieldUpdateOperationsInput | string | null
     admin?: BoolFieldUpdateOperationsInput | boolean
     moderator?: BoolFieldUpdateOperationsInput | boolean
     bruteLimit?: IntFieldUpdateOperationsInput | number
@@ -97515,6 +97749,9 @@ export namespace Prisma {
     appealReference?: string
     lang?: $Enums.Lang
     name: string
+    username?: string | null
+    email?: string | null
+    passwordHash?: string | null
     admin?: boolean
     moderator?: boolean
     bruteLimit?: number
@@ -97559,6 +97796,9 @@ export namespace Prisma {
     appealReference?: string
     lang?: $Enums.Lang
     name: string
+    username?: string | null
+    email?: string | null
+    passwordHash?: string | null
     admin?: boolean
     moderator?: boolean
     bruteLimit?: number
@@ -97812,6 +98052,9 @@ export namespace Prisma {
     appealReference?: StringFieldUpdateOperationsInput | string
     lang?: EnumLangFieldUpdateOperationsInput | $Enums.Lang
     name?: StringFieldUpdateOperationsInput | string
+    username?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    passwordHash?: NullableStringFieldUpdateOperationsInput | string | null
     admin?: BoolFieldUpdateOperationsInput | boolean
     moderator?: BoolFieldUpdateOperationsInput | boolean
     bruteLimit?: IntFieldUpdateOperationsInput | number
@@ -97856,6 +98099,9 @@ export namespace Prisma {
     appealReference?: StringFieldUpdateOperationsInput | string
     lang?: EnumLangFieldUpdateOperationsInput | $Enums.Lang
     name?: StringFieldUpdateOperationsInput | string
+    username?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    passwordHash?: NullableStringFieldUpdateOperationsInput | string | null
     admin?: BoolFieldUpdateOperationsInput | boolean
     moderator?: BoolFieldUpdateOperationsInput | boolean
     bruteLimit?: IntFieldUpdateOperationsInput | number
@@ -98540,6 +98786,9 @@ export namespace Prisma {
     appealReference?: string
     lang?: $Enums.Lang
     name: string
+    username?: string | null
+    email?: string | null
+    passwordHash?: string | null
     admin?: boolean
     moderator?: boolean
     bruteLimit?: number
@@ -98584,6 +98833,9 @@ export namespace Prisma {
     appealReference?: string
     lang?: $Enums.Lang
     name: string
+    username?: string | null
+    email?: string | null
+    passwordHash?: string | null
     admin?: boolean
     moderator?: boolean
     bruteLimit?: number
@@ -98644,6 +98896,9 @@ export namespace Prisma {
     appealReference?: StringFieldUpdateOperationsInput | string
     lang?: EnumLangFieldUpdateOperationsInput | $Enums.Lang
     name?: StringFieldUpdateOperationsInput | string
+    username?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    passwordHash?: NullableStringFieldUpdateOperationsInput | string | null
     admin?: BoolFieldUpdateOperationsInput | boolean
     moderator?: BoolFieldUpdateOperationsInput | boolean
     bruteLimit?: IntFieldUpdateOperationsInput | number
@@ -98688,6 +98943,9 @@ export namespace Prisma {
     appealReference?: StringFieldUpdateOperationsInput | string
     lang?: EnumLangFieldUpdateOperationsInput | $Enums.Lang
     name?: StringFieldUpdateOperationsInput | string
+    username?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    passwordHash?: NullableStringFieldUpdateOperationsInput | string | null
     admin?: BoolFieldUpdateOperationsInput | boolean
     moderator?: BoolFieldUpdateOperationsInput | boolean
     bruteLimit?: IntFieldUpdateOperationsInput | number
@@ -99036,6 +99294,9 @@ export namespace Prisma {
     appealReference?: string
     lang?: $Enums.Lang
     name: string
+    username?: string | null
+    email?: string | null
+    passwordHash?: string | null
     admin?: boolean
     moderator?: boolean
     bruteLimit?: number
@@ -99080,6 +99341,9 @@ export namespace Prisma {
     appealReference?: string
     lang?: $Enums.Lang
     name: string
+    username?: string | null
+    email?: string | null
+    passwordHash?: string | null
     admin?: boolean
     moderator?: boolean
     bruteLimit?: number
@@ -99140,6 +99404,9 @@ export namespace Prisma {
     appealReference?: StringFieldUpdateOperationsInput | string
     lang?: EnumLangFieldUpdateOperationsInput | $Enums.Lang
     name?: StringFieldUpdateOperationsInput | string
+    username?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    passwordHash?: NullableStringFieldUpdateOperationsInput | string | null
     admin?: BoolFieldUpdateOperationsInput | boolean
     moderator?: BoolFieldUpdateOperationsInput | boolean
     bruteLimit?: IntFieldUpdateOperationsInput | number
@@ -99184,6 +99451,9 @@ export namespace Prisma {
     appealReference?: StringFieldUpdateOperationsInput | string
     lang?: EnumLangFieldUpdateOperationsInput | $Enums.Lang
     name?: StringFieldUpdateOperationsInput | string
+    username?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    passwordHash?: NullableStringFieldUpdateOperationsInput | string | null
     admin?: BoolFieldUpdateOperationsInput | boolean
     moderator?: BoolFieldUpdateOperationsInput | boolean
     bruteLimit?: IntFieldUpdateOperationsInput | number
@@ -99608,6 +99878,9 @@ export namespace Prisma {
     appealReference?: string
     lang?: $Enums.Lang
     name: string
+    username?: string | null
+    email?: string | null
+    passwordHash?: string | null
     admin?: boolean
     moderator?: boolean
     bruteLimit?: number
@@ -99652,6 +99925,9 @@ export namespace Prisma {
     appealReference?: string
     lang?: $Enums.Lang
     name: string
+    username?: string | null
+    email?: string | null
+    passwordHash?: string | null
     admin?: boolean
     moderator?: boolean
     bruteLimit?: number
@@ -99712,6 +99988,9 @@ export namespace Prisma {
     appealReference?: StringFieldUpdateOperationsInput | string
     lang?: EnumLangFieldUpdateOperationsInput | $Enums.Lang
     name?: StringFieldUpdateOperationsInput | string
+    username?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    passwordHash?: NullableStringFieldUpdateOperationsInput | string | null
     admin?: BoolFieldUpdateOperationsInput | boolean
     moderator?: BoolFieldUpdateOperationsInput | boolean
     bruteLimit?: IntFieldUpdateOperationsInput | number
@@ -99756,6 +100035,9 @@ export namespace Prisma {
     appealReference?: StringFieldUpdateOperationsInput | string
     lang?: EnumLangFieldUpdateOperationsInput | $Enums.Lang
     name?: StringFieldUpdateOperationsInput | string
+    username?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    passwordHash?: NullableStringFieldUpdateOperationsInput | string | null
     admin?: BoolFieldUpdateOperationsInput | boolean
     moderator?: BoolFieldUpdateOperationsInput | boolean
     bruteLimit?: IntFieldUpdateOperationsInput | number
@@ -102830,6 +103112,9 @@ export namespace Prisma {
     appealReference?: StringFieldUpdateOperationsInput | string
     lang?: EnumLangFieldUpdateOperationsInput | $Enums.Lang
     name?: StringFieldUpdateOperationsInput | string
+    username?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    passwordHash?: NullableStringFieldUpdateOperationsInput | string | null
     admin?: BoolFieldUpdateOperationsInput | boolean
     moderator?: BoolFieldUpdateOperationsInput | boolean
     bruteLimit?: IntFieldUpdateOperationsInput | number
@@ -102874,6 +103159,9 @@ export namespace Prisma {
     appealReference?: StringFieldUpdateOperationsInput | string
     lang?: EnumLangFieldUpdateOperationsInput | $Enums.Lang
     name?: StringFieldUpdateOperationsInput | string
+    username?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    passwordHash?: NullableStringFieldUpdateOperationsInput | string | null
     admin?: BoolFieldUpdateOperationsInput | boolean
     moderator?: BoolFieldUpdateOperationsInput | boolean
     bruteLimit?: IntFieldUpdateOperationsInput | number
@@ -102918,6 +103206,9 @@ export namespace Prisma {
     appealReference?: StringFieldUpdateOperationsInput | string
     lang?: EnumLangFieldUpdateOperationsInput | $Enums.Lang
     name?: StringFieldUpdateOperationsInput | string
+    username?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    passwordHash?: NullableStringFieldUpdateOperationsInput | string | null
     admin?: BoolFieldUpdateOperationsInput | boolean
     moderator?: BoolFieldUpdateOperationsInput | boolean
     bruteLimit?: IntFieldUpdateOperationsInput | number
@@ -103204,6 +103495,9 @@ export namespace Prisma {
     appealReference?: StringFieldUpdateOperationsInput | string
     lang?: EnumLangFieldUpdateOperationsInput | $Enums.Lang
     name?: StringFieldUpdateOperationsInput | string
+    username?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    passwordHash?: NullableStringFieldUpdateOperationsInput | string | null
     admin?: BoolFieldUpdateOperationsInput | boolean
     moderator?: BoolFieldUpdateOperationsInput | boolean
     bruteLimit?: IntFieldUpdateOperationsInput | number
@@ -103248,6 +103542,9 @@ export namespace Prisma {
     appealReference?: StringFieldUpdateOperationsInput | string
     lang?: EnumLangFieldUpdateOperationsInput | $Enums.Lang
     name?: StringFieldUpdateOperationsInput | string
+    username?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    passwordHash?: NullableStringFieldUpdateOperationsInput | string | null
     admin?: BoolFieldUpdateOperationsInput | boolean
     moderator?: BoolFieldUpdateOperationsInput | boolean
     bruteLimit?: IntFieldUpdateOperationsInput | number
@@ -103292,6 +103589,9 @@ export namespace Prisma {
     appealReference?: StringFieldUpdateOperationsInput | string
     lang?: EnumLangFieldUpdateOperationsInput | $Enums.Lang
     name?: StringFieldUpdateOperationsInput | string
+    username?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    passwordHash?: NullableStringFieldUpdateOperationsInput | string | null
     admin?: BoolFieldUpdateOperationsInput | boolean
     moderator?: BoolFieldUpdateOperationsInput | boolean
     bruteLimit?: IntFieldUpdateOperationsInput | number
@@ -103693,6 +103993,9 @@ export namespace Prisma {
     appealReference?: StringFieldUpdateOperationsInput | string
     lang?: EnumLangFieldUpdateOperationsInput | $Enums.Lang
     name?: StringFieldUpdateOperationsInput | string
+    username?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    passwordHash?: NullableStringFieldUpdateOperationsInput | string | null
     admin?: BoolFieldUpdateOperationsInput | boolean
     moderator?: BoolFieldUpdateOperationsInput | boolean
     bruteLimit?: IntFieldUpdateOperationsInput | number
@@ -103737,6 +104040,9 @@ export namespace Prisma {
     appealReference?: StringFieldUpdateOperationsInput | string
     lang?: EnumLangFieldUpdateOperationsInput | $Enums.Lang
     name?: StringFieldUpdateOperationsInput | string
+    username?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    passwordHash?: NullableStringFieldUpdateOperationsInput | string | null
     admin?: BoolFieldUpdateOperationsInput | boolean
     moderator?: BoolFieldUpdateOperationsInput | boolean
     bruteLimit?: IntFieldUpdateOperationsInput | number
@@ -103781,6 +104087,9 @@ export namespace Prisma {
     appealReference?: StringFieldUpdateOperationsInput | string
     lang?: EnumLangFieldUpdateOperationsInput | $Enums.Lang
     name?: StringFieldUpdateOperationsInput | string
+    username?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    passwordHash?: NullableStringFieldUpdateOperationsInput | string | null
     admin?: BoolFieldUpdateOperationsInput | boolean
     moderator?: BoolFieldUpdateOperationsInput | boolean
     bruteLimit?: IntFieldUpdateOperationsInput | number
@@ -103809,6 +104118,9 @@ export namespace Prisma {
     appealReference?: string
     lang?: $Enums.Lang
     name: string
+    username?: string | null
+    email?: string | null
+    passwordHash?: string | null
     admin?: boolean
     moderator?: boolean
     bruteLimit?: number
@@ -103843,6 +104155,9 @@ export namespace Prisma {
     appealReference?: StringFieldUpdateOperationsInput | string
     lang?: EnumLangFieldUpdateOperationsInput | $Enums.Lang
     name?: StringFieldUpdateOperationsInput | string
+    username?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    passwordHash?: NullableStringFieldUpdateOperationsInput | string | null
     admin?: BoolFieldUpdateOperationsInput | boolean
     moderator?: BoolFieldUpdateOperationsInput | boolean
     bruteLimit?: IntFieldUpdateOperationsInput | number
@@ -103887,6 +104202,9 @@ export namespace Prisma {
     appealReference?: StringFieldUpdateOperationsInput | string
     lang?: EnumLangFieldUpdateOperationsInput | $Enums.Lang
     name?: StringFieldUpdateOperationsInput | string
+    username?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    passwordHash?: NullableStringFieldUpdateOperationsInput | string | null
     admin?: BoolFieldUpdateOperationsInput | boolean
     moderator?: BoolFieldUpdateOperationsInput | boolean
     bruteLimit?: IntFieldUpdateOperationsInput | number
@@ -103931,6 +104249,9 @@ export namespace Prisma {
     appealReference?: StringFieldUpdateOperationsInput | string
     lang?: EnumLangFieldUpdateOperationsInput | $Enums.Lang
     name?: StringFieldUpdateOperationsInput | string
+    username?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    passwordHash?: NullableStringFieldUpdateOperationsInput | string | null
     admin?: BoolFieldUpdateOperationsInput | boolean
     moderator?: BoolFieldUpdateOperationsInput | boolean
     bruteLimit?: IntFieldUpdateOperationsInput | number

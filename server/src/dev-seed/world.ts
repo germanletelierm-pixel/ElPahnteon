@@ -11,6 +11,7 @@ import { createHash } from 'node:crypto';
 import dayjs from 'dayjs';
 import utc from 'dayjs/plugin/utc.js';
 import { generateBot } from '../utils/brute/generateBot.js';
+import { hashPassword } from '../pantheon/password.js';
 import { createPlayableBrute } from './progression.js';
 import type { generateFight } from '../utils/fight/generateFight.js';
 import { configCipher } from '../configOverrides.js';
@@ -51,6 +52,8 @@ export const seedWorld = async (
     return date;
   };
 
+  const adminPasswordHash = await hashPassword('admin1234');
+
   // Preserve a real local login's identity while granting access to every debugging screen.
   const admin = await db.user.upsert({
     where: { id: userId },
@@ -60,10 +63,16 @@ export const seedWorld = async (
       gold: 100000,
       bruteLimit: 100,
       termsAccepted: true,
+      username: 'admin',
+      email: 'admin@elbruto.local',
+      passwordHash: adminPasswordHash,
     },
     create: {
       id: userId,
       name: 'Dev Admin',
+      username: 'admin',
+      email: 'admin@elbruto.local',
+      passwordHash: adminPasswordHash,
       admin: true,
       moderator: true,
       gold: 100000,

@@ -2,12 +2,14 @@ import { useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 import { catchError, isError } from '../utils/catchError';
 import { useAlert } from './useAlert';
+import { useAuth } from './useAuth';
 import { useConfirm } from './useConfirm';
 import { useServer } from './useServer';
 
 export const useDeleteAccount = () => {
   const { t } = useTranslation('user');
   const Alert = useAlert();
+  const { openAuthDialog } = useAuth();
   const Confirm = useConfirm();
   const Server = useServer();
 
@@ -30,11 +32,9 @@ export const useDeleteAccount = () => {
           }
 
           Confirm.open(t('deleteAccountSignInTitle'), t('deleteAccountSignInMessage'), () => {
-            Server.OAuth.redirect().then(({ url }) => {
-              window.location.assign(url);
-            }).catch(catchError(Alert));
+            openAuthDialog('login');
           });
         });
     });
-  }, [Alert, Confirm, Server.OAuth, Server.User, t]);
+  }, [Alert, Confirm, Server.User, openAuthDialog, t]);
 };

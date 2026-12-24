@@ -6,6 +6,7 @@ import { useTranslation } from 'react-i18next';
 import { Page } from '../../components/Page';
 import { StyledButton } from '../../components/StyledButton';
 import { StyledInput } from '../../components/StyledInput';
+import { FantasyButton } from '../../components/FantasyButton';
 import { Text } from '../../components/Text';
 import { AdResult } from '../../utils/ads';
 import { LockOpen, Lock } from '@mui/icons-material';
@@ -22,6 +23,8 @@ export type HomeMobileViewProps = {
   fixBruteAppearance: boolean;
   setFixBruteAppearance: React.Dispatch<React.SetStateAction<boolean>>;
   eventToggle: React.ReactNode;
+  isLoggedIn: boolean;
+  onLogin: () => void;
 }
 
 export const HomeMobileView = ({
@@ -36,6 +39,8 @@ export const HomeMobileView = ({
   fixBruteAppearance,
   setFixBruteAppearance,
   eventToggle,
+  isLoggedIn,
+  onLogin,
 }: HomeMobileViewProps) => {
   const { t } = useTranslation('home');
   const theme = useTheme();
@@ -176,6 +181,15 @@ export const HomeMobileView = ({
               >
                 {t('validate')}
               </StyledButton>
+              {!isLoggedIn && (
+                <FantasyButton
+                  color="success"
+                  onClick={onLogin}
+                  sx={{ mt: 2 }}
+                >
+                  {t('connect')}
+                </FantasyButton>
+              )}
             </Box>
           </Paper>
         </Grid>

@@ -49,6 +49,7 @@ export const HomeView = () => {
     setCurrentEvent,
     updateData,
     user,
+    openAuthDialog,
   } = useAuth();
 
   const navigate = useNavigate();
@@ -292,10 +293,8 @@ export const HomeView = () => {
 
   // Login
   const login = useCallback(() => {
-    Server.OAuth.redirect().then(({ url }) => {
-      window.location.href = url;
-    }).catch(catchError(Alert));
-  }, [Alert, Server.OAuth]);
+    openAuthDialog('login');
+  }, [openAuthDialog]);
 
   // Event toggle button for creating a brute for the current event
   const toggleEvent = () => {
@@ -371,6 +370,8 @@ export const HomeView = () => {
         fixBruteAppearance={fixBruteAppearance}
         setFixBruteAppearance={setFixBruteAppearance}
         eventToggle={eventToggle}
+        isLoggedIn={Boolean(user)}
+        onLogin={login}
       />
     )
     : (

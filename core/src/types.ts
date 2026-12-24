@@ -900,7 +900,7 @@ export type UserGetAdminResponse = {
   duplicates: Pick<User, 'id' | 'name' | 'bannedAt' | 'banReason'>[],
   securityHistory: SecurityAction[],
   banHistory: Pick<UserLog, 'id' | 'date'>[],
-  user: Omit<User, 'fingerprints' | 'browserIds' | 'ips' | 'sharedBrowserId'> & {
+  user: Omit<User, 'fingerprints' | 'browserIds' | 'ips' | 'sharedBrowserId' | 'passwordHash' | 'email'> & {
     achievements: Pick<Achievement, 'name' | 'count'>[],
     brutes: Pick<Brute, 'id' | 'name' | 'deletedAt' | 'deletionReason'>[],
   },

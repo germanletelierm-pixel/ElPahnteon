@@ -1,6 +1,6 @@
 import {
   AuthenticatedUser, CalculatedBrute, getCalculatedBrute, Modifiers,
-  refreshChaosSeeds, Version,
+  refreshChaosSeeds, UsersAuthenticateResponse, Version,
 } from '@labrute/core';
 import { Event } from '@labrute/prisma';
 import React, {
@@ -14,6 +14,8 @@ import { setFingerprint } from '../utils/fingerprint';
 import { useServer } from './useServer';
 import { isError } from '../utils/catchError';
 
+export type AuthDialogTab = 'login' | 'register';
+
 export type LoggedInUser = Omit<AuthenticatedUser, 'brutes'> & {
   brutes: CalculatedBrute[];
 };
@@ -23,6 +25,11 @@ type AuthContextInterface = {
   modifiers: Modifiers,
   currentEvent: Event | null,
   authing: boolean,
+  authDialogOpen: boolean,
+  authDialogTab: AuthDialogTab,
+  openAuthDialog: (tab?: AuthDialogTab) => void,
+  closeAuthDialog: () => void,
+  applyAuthenticatedSession: (response: UsersAuthenticateResponse) => void,
   setAuthing: (authing: boolean) => void,
   setModifiers: (modifiers: Modifiers) => void,
   setCurrentEvent: (event: Event | null) => void,
@@ -36,6 +43,17 @@ const AuthContext = React.createContext<AuthContextInterface>({
   modifiers: {},
   currentEvent: null,
   authing: false,
+  authDialogOpen: false,
+  authDialogTab: 'login',
+  openAuthDialog: () => {
+    console.error('AuthContext.openAuthDialog() not implemented');
+  },
+  closeAuthDialog: () => {
+    console.error('AuthContext.closeAuthDialog() not implemented');
+  },
+  applyAuthenticatedSession: () => {
+    console.error('AuthContext.applyAuthenticatedSession() not implemented');
+  },
   setAuthing: () => {
     console.error('AuthContext.setAuthing() not implemented');
   },
@@ -69,6 +87,8 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
   const [currentEvent, setCurrentEvent] = useState<Event | null>(null);
   const [user, setUser] = useState<LoggedInUser | null>(null);
   const [authing, setAuthing] = useState(false);
+  const [authDialogOpen, setAuthDialogOpen] = useState(false);
+  const [authDialogTab, setAuthDialogTab] = useState<AuthDialogTab>('login');
   const { setLanguage } = useLanguage();
   const Alert = useAlert();
   const { t } = useTranslation();
@@ -84,13 +104,42 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
     setFingerprint(fingerprint.id);
   }, [fingerprint.id]);
 
+  const openAuthDialog = useCallback((tab: AuthDialogTab = 'login') => {
+    setAuthDialogTab(tab);
+    setAuthDialogOpen(true);
+  }, []);
+
+  const closeAuthDialog = useCallback(() => {
+    setAuthDialogOpen(false);
+  }, []);
+
+  const applyAuthenticatedSession = useCallback((response: UsersAuthenticateResponse) => {
+    setModifiers(response.modifiers);
+    refreshChaosSeeds(response.modifiers);
+    setCurrentEvent(response.currentEvent);
+
+    if (!response.user) {
+      setUser(null);
+
+      return;
+    }
+
+    const loggedInUser: LoggedInUser = {
+      ...response.user,
+      brutes: response.user.brutes.map((brute) => getCalculatedBrute(brute, response.modifiers)),
+    };
+
+    setUser(loggedInUser);
+    setLanguage(response.user.lang);
+  }, [setLanguage]);
+
   const signout = useCallback(async ({ sessionCleared = false } = {}) => {
     if (!sessionCleared) {
-      await Server.User.disconnect();
+      await Server.Pantheon.logout();
     }
 
     setUser(null);
-  }, [Server.User]);
+  }, [Server.Pantheon]);
 
   const signin = useCallback(async () => {
     if (authing || user) {
@@ -161,13 +210,31 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
     modifiers,
     currentEvent,
     authing,
+    authDialogOpen,
+    authDialogTab,
+    openAuthDialog,
+    closeAuthDialog,
+    applyAuthenticatedSession,
     setAuthing,
     setModifiers,
     setCurrentEvent,
     signin,
     signout,
     updateData,
-  }), [authing, currentEvent, modifiers, signin, signout, updateData, user]);
+  }), [
+    applyAuthenticatedSession,
+    authDialogOpen,
+    authDialogTab,
+    authing,
+    closeAuthDialog,
+    currentEvent,
+    modifiers,
+    openAuthDialog,
+    signin,
+    signout,
+    updateData,
+    user,
+  ]);
 
   return (
     <AuthContext.Provider value={methods}>

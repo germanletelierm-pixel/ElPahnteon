@@ -118,6 +118,8 @@ export const Users = {
           browserIds: true,
           ips: true,
           sharedBrowserId: true,
+          passwordHash: true,
+          email: true,
         },
         where: parsedAppeal?.reference !== undefined
           ? { appealReference: parsedAppeal.reference } : {
