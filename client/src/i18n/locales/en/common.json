@@ -600,5 +600,14 @@
   "pantheon.removeWeapon": "Remove weapon",
   "pantheon.petLevelShort": "Lv. {{level}}/{{max}}",
   "pantheon.petTierBadge": "Tier {{tier}} (x{{scale}})",
-  "pantheon.petBonusAndScale": "+{{bonus}}% stats | Size x{{scale}} (tiers 15/30/45)"
+  "pantheon.petBonusAndScale": "+{{bonus}}% stats | Size x{{scale}} (tiers 15/30/45)",
+  "pantheon.trainingDummyButton": "Training Dummy",
+  "pantheon.trainingDummySubtitle": "Risk-free sparring fight using your current weapon belt and pets. No XP, gold, or credits are consumed.",
+  "pantheon.dummyTotalDamage": "Total Damage",
+  "pantheon.dummyHits": "Hits",
+  "pantheon.dummyCrits": "Crits",
+  "pantheon.dummyMaxHit": "Max Hit",
+  "pantheon.dummyTurns": "Turns",
+  "pantheon.trainAgain": "Train again",
+  "pantheon.trainAgainCooldown": "Train again ({{seconds}}s)"
 }

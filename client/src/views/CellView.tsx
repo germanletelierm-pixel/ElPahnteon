@@ -43,6 +43,7 @@ import { CellMobileView } from './mobile/CellMobileView';
 import { useServer } from '../hooks/useServer';
 import { catchError } from '../utils/catchError';
 import { WeaponBeltDialog } from '../pantheon/WeaponBeltDialog';
+import { TrainingDummyDialog } from '../pantheon/TrainingDummyDialog';
 
 /**
  * CellView component
@@ -69,6 +70,7 @@ export const CellView = () => {
   const Server = useServer();
   const { data: logs } = useStateAsync([], Server.Log.list, bruteName || '');
   const [beltDialogOpen, setBeltDialogOpen] = useState(false);
+  const [dummyDialogOpen, setDummyDialogOpen] = useState(false);
 
   const ownedWeapons = useMemo(() => (brute ? keys(brute.weapons) : []), [brute]);
 
@@ -316,17 +318,26 @@ export const CellView = () => {
           confirmSacrifice={confirmSacrifice}
           confirmReset={confirmReset}
           onOpenWeaponBelt={() => setBeltDialogOpen(true)}
+          onOpenTrainingDummy={() => setDummyDialogOpen(true)}
           weaponBeltCount={effectiveBeltCount}
         />
         {owner && (
-          <WeaponBeltDialog
-            open={beltDialogOpen}
-            onClose={() => setBeltDialogOpen(false)}
-            bruteName={brute.name}
-            ownedWeapons={ownedWeapons}
-            currentBelt={brute.weaponBelt}
-            onSaved={handleBeltSaved}
-          />
+          <>
+            <WeaponBeltDialog
+              open={beltDialogOpen}
+              onClose={() => setBeltDialogOpen(false)}
+              bruteName={brute.name}
+              ownedWeapons={ownedWeapons}
+              currentBelt={brute.weaponBelt}
+              onSaved={handleBeltSaved}
+            />
+            <TrainingDummyDialog
+              open={dummyDialogOpen}
+              onClose={() => setDummyDialogOpen(false)}
+              bruteId={brute.id}
+              bruteName={brute.name}
+            />
+          </>
         )}
         {nextBruteArrow}
       </>
@@ -410,6 +421,8 @@ export const CellView = () => {
                   <Box sx={{
                     display: 'flex',
                     justifyContent: 'center',
+                    flexWrap: 'wrap',
+                    gap: 0.75,
                     my: 0.75,
                   }}>
                     <Button
@@ -422,6 +435,14 @@ export const CellView = () => {
                         count: effectiveBeltCount,
                         max: PANTHEON_MAX_BELT_WEAPONS,
                       })}
+                    </Button>
+                    <Button
+                      size="small"
+                      variant="outlined"
+                      color="warning"
+                      onClick={() => setDummyDialogOpen(true)}
+                    >
+                      {t('pantheon.trainingDummyButton')}
                     </Button>
                   </Box>
                 )}
@@ -560,14 +581,22 @@ export const CellView = () => {
         </Paper>
         {nextBruteArrow}
         {owner && (
-          <WeaponBeltDialog
-            open={beltDialogOpen}
-            onClose={() => setBeltDialogOpen(false)}
-            bruteName={brute.name}
-            ownedWeapons={ownedWeapons}
-            currentBelt={brute.weaponBelt}
-            onSaved={handleBeltSaved}
-          />
+          <>
+            <WeaponBeltDialog
+              open={beltDialogOpen}
+              onClose={() => setBeltDialogOpen(false)}
+              bruteName={brute.name}
+              ownedWeapons={ownedWeapons}
+              currentBelt={brute.weaponBelt}
+              onSaved={handleBeltSaved}
+            />
+            <TrainingDummyDialog
+              open={dummyDialogOpen}
+              onClose={() => setDummyDialogOpen(false)}
+              bruteId={brute.id}
+              bruteName={brute.name}
+            />
+          </>
         )}
       </Page>
     ));

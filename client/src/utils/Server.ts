@@ -33,6 +33,7 @@ import {
   KnownFingerprintListResponse, KnownFingerprintRemoveRequest,
   LogGetForUserFeedResponse, LogListResponse, Modifiers, NotificationListResponse,
   OAuthTokenRequest,
+  PantheonTrainingDummyResponse,
   PantheonUpdateWeaponBeltResponse,
   ServerHookBrute,
   ServerReadyResponse,
@@ -406,6 +407,15 @@ export const Server = {
       `/api/pantheon/brute/${encodeURIComponent(name)}/weapon-belt`,
       { weaponBelt },
       'PUT',
+    ),
+    trainingDummy: (payload: {
+      bruteName: string;
+      weaponBelt?: WeaponName[];
+      petLevels?: Partial<Record<PetName, number>>;
+    }) => Fetch<PantheonTrainingDummyResponse>(
+      '/api/pantheon/training-dummy',
+      payload,
+      'POST',
     ),
   },
 };

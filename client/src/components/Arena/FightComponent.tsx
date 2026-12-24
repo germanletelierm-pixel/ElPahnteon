@@ -144,10 +144,12 @@ const loadFightSpritesheet = async (path: string, cachePrefix: string): Promise<
 
 export type FightComponentProps = {
   fight: FightGetResponse | null;
+  ephemeral?: boolean;
 }
 
 export const FightComponent = ({
   fight,
+  ephemeral = false,
 }: FightComponentProps) => {
   const ref = useRef<HTMLDivElement>(null);
   const theme = useTheme();
@@ -732,7 +734,7 @@ export const FightComponent = ({
                   </IconButton>
                 </Tooltip>
                 {/* Favorite */}
-                {user && (
+                {user && !ephemeral && (
                   <Tooltip title={isFavorite ? t('fight.unfavorite') : t('fight.favorite')}>
                     <IconButton onClick={toggleFavorite} size="small">
                       {isFavorite ? <FavoriteBorder /> : <Favorite />}
@@ -799,7 +801,7 @@ export const FightComponent = ({
           </WeaponTooltip>
         </SkillTooltip>
       </BruteTooltip>
-      {brute1 && (
+      {!ephemeral && brute1 && (
         <Box sx={{
           ml: smallScreen ? 0 : 5,
           bgcolor: 'background.paper',

@@ -600,5 +600,14 @@
   "pantheon.removeWeapon": "Quitar arma",
   "pantheon.petLevelShort": "Nv. {{level}}/{{max}}",
   "pantheon.petTierBadge": "Tier {{tier}} (x{{scale}})",
-  "pantheon.petBonusAndScale": "+{{bonus}}% stats | Escala x{{scale}} (hitos 15/30/45)"
+  "pantheon.petBonusAndScale": "+{{bonus}}% stats | Escala x{{scale}} (hitos 15/30/45)",
+  "pantheon.trainingDummyButton": "Muñeco de Entrenamiento",
+  "pantheon.trainingDummySubtitle": "Combate de práctica sin riesgo con tu cinturón táctico y mascotas actuales. Sin XP, oro ni créditos.",
+  "pantheon.dummyTotalDamage": "Daño total",
+  "pantheon.dummyHits": "Golpes",
+  "pantheon.dummyCrits": "Críticos",
+  "pantheon.dummyMaxHit": "Golpe máx.",
+  "pantheon.dummyTurns": "Turnos",
+  "pantheon.trainAgain": "Entrenar de nuevo",
+  "pantheon.trainAgainCooldown": "Entrenar de nuevo ({{seconds}}s)"
 }

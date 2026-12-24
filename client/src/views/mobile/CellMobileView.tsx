@@ -33,6 +33,7 @@ export type CellMobileViewProps = {
   confirmSacrifice: () => void;
   confirmReset: () => void;
   onOpenWeaponBelt: () => void;
+  onOpenTrainingDummy: () => void;
   weaponBeltCount: number;
 }
 
@@ -44,6 +45,7 @@ export const CellMobileView = ({
   confirmSacrifice,
   confirmReset,
   onOpenWeaponBelt,
+  onOpenTrainingDummy,
   weaponBeltCount,
 }: CellMobileViewProps) => {
   const { t } = useTranslation('cell');
@@ -111,6 +113,8 @@ export const CellMobileView = ({
               <Box sx={{
                 display: 'flex',
                 justifyContent: 'center',
+                flexWrap: 'wrap',
+                gap: 0.75,
                 my: 0.75,
               }}>
                 <Button
@@ -123,6 +127,14 @@ export const CellMobileView = ({
                     count: weaponBeltCount,
                     max: PANTHEON_MAX_BELT_WEAPONS,
                   })}
+                </Button>
+                <Button
+                  size="small"
+                  variant="outlined"
+                  color="warning"
+                  onClick={onOpenTrainingDummy}
+                >
+                  {t('pantheon.trainingDummyButton')}
                 </Button>
               </Box>
             )}
