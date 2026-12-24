@@ -4,7 +4,7 @@ import 'dayjs/locale/fr';
 import 'dayjs/locale/pt';
 import 'dayjs/locale/ru';
 import React, {
-  useContext, useEffect, useMemo, useState,
+  useCallback, useContext, useEffect, useMemo, useState,
 } from 'react';
 import { useTranslation } from 'react-i18next';
 import { DEFAULT_LANGUAGE } from '@labrute/core';
@@ -36,22 +36,30 @@ type LanguageProviderProps = {
 }
 
 export const LanguageProvider = ({ children }: LanguageProviderProps) => {
-  const [language, setLanguage] = useState<Lang>(getInitialLanguage);
+  const [language, setLanguageState] = useState<Lang>(getInitialLanguage);
   const { i18n } = useTranslation();
 
-  useEffect(() => {
-    // Update i18n language
-    i18n.changeLanguage(language).catch((error) => {
+  const setLanguage = useCallback((nextLang: Lang) => {
+    setLanguageState(nextLang);
+    localStorage.setItem(LS_KEY_LANGUAGE, nextLang);
+    document.documentElement.lang = nextLang;
+    dayjs.locale(nextLang);
+
+    void i18n.changeLanguage(nextLang).catch((error) => {
       console.error(error);
     });
+  }, [i18n]);
 
-    // Update document language
+  useEffect(() => {
+    // Keep i18n, document lang, dayjs locale, and localStorage synchronized
+    if (i18n.language !== language) {
+      void i18n.changeLanguage(language).catch((error) => {
+        console.error(error);
+      });
+    }
+
     document.documentElement.lang = language;
-
-    // Update dayjs language
     dayjs.locale(language);
-
-    // Update language in localStorage
     localStorage.setItem(LS_KEY_LANGUAGE, language);
   }, [i18n, language]);
 

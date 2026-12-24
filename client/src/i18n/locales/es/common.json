@@ -23,7 +23,7 @@
   "hp": "PV",
   "healthPoints": "puntos de vida",
   "newWeapon": "Nueva arma",
-  "newSkill": "Aprender la habilidad",
+  "newSkill": "Nueva habilidad",
   "newPet": "Nueva mascota",
   "fight": "Combate",
   "fight.discoverGames": "Descubre nuestros juegos",
@@ -670,5 +670,6 @@
   "pantheon.levelUp.diamondsBalance": "Diamantes",
   "pantheon.levelUp.rerollGold": "Cambiar opciones (Oro) — {{remaining}}/{{max}} restantes ({{cost}})",
   "pantheon.levelUp.rerollDiamonds": "Cambiar opciones (Diamantes) — {{remaining}}/{{max}} restantes ({{cost}})",
-  "pantheon.levelUp.rerollSuccess": "¡Nuevas opciones generadas!"
+  "pantheon.levelUp.rerollSuccess": "¡Nuevas opciones generadas!",
+  "pantheon.levelUp.currentStats": "ESTADÍSTICAS ACTUALES"
 }

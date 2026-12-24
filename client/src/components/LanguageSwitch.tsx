@@ -13,7 +13,7 @@ import { catchError } from '../utils/catchError';
 import { useAlert } from '../hooks/useAlert';
 
 export const LanguageSwitch = ({ sx, ...rest }: BoxProps) => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const { user, updateData } = useAuth();
   const { language, setLanguage } = useLanguage();
   const Server = useServer();
@@ -22,6 +22,7 @@ export const LanguageSwitch = ({ sx, ...rest }: BoxProps) => {
 
   const changeLanguage = useCallback((lang: Lang) => async () => {
     setLanguage(lang);
+    await i18n.changeLanguage(lang);
 
     // Update user language if logged in
     if (user && user.lang !== lang) {
@@ -35,7 +36,7 @@ export const LanguageSwitch = ({ sx, ...rest }: BoxProps) => {
         catchError(Alert, error);
       }
     }
-  }, [Alert, Server.User, setLanguage, updateData, user]);
+  }, [Alert, Server.User, i18n, setLanguage, updateData, user]);
 
   return (
 

@@ -670,5 +670,6 @@
   "pantheon.levelUp.diamondsBalance": "Diamonds",
   "pantheon.levelUp.rerollGold": "Reroll options (Gold) — {{remaining}}/{{max}} left ({{cost}})",
   "pantheon.levelUp.rerollDiamonds": "Reroll options (Diamonds) — {{remaining}}/{{max}} left ({{cost}})",
-  "pantheon.levelUp.rerollSuccess": "New level-up options generated!"
+  "pantheon.levelUp.rerollSuccess": "New level-up options generated!",
+  "pantheon.levelUp.currentStats": "CURRENT STATS"
 }

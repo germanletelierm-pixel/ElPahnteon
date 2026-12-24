@@ -1,5 +1,7 @@
 import { Lang, Log } from '@labrute/prisma';
-import { History, Policy } from '@mui/icons-material';
+import {
+  GpsFixed, History, Policy, Shield,
+} from '@mui/icons-material';
 import {
   Box, Button, Grid, IconButton, Paper, Tooltip, useMediaQuery, useTheme,
 } from '@mui/material';
@@ -23,6 +25,7 @@ import { Text } from '../../components/Text';
 import { useAuth } from '../../hooks/useAuth';
 import { useBrute } from '../../hooks/useBrute';
 import { AdSlot } from '../../pantheon/AdSlot';
+import { PANTHEON_UI } from '../../pantheon/pantheonUiTheme';
 import { keys, PANTHEON_MAX_BELT_WEAPONS } from '@labrute/core';
 
 export type CellMobileViewProps = {
@@ -112,14 +115,14 @@ export const CellMobileView = ({
                 display: 'flex',
                 justifyContent: 'center',
                 flexWrap: 'wrap',
-                gap: 0.75,
-                my: 0.75,
+                gap: 1,
+                my: 1,
               }}>
                 <Button
                   size="small"
-                  variant="outlined"
-                  color="secondary"
+                  startIcon={<Shield sx={{ fontSize: 16 }} />}
                   onClick={onOpenWeaponBelt}
+                  sx={PANTHEON_UI.cellWoodBtn}
                 >
                   {t('pantheon.weaponBeltButton', {
                     count: weaponBeltCount,
@@ -128,9 +131,9 @@ export const CellMobileView = ({
                 </Button>
                 <Button
                   size="small"
-                  variant="outlined"
-                  color="warning"
+                  startIcon={<GpsFixed sx={{ fontSize: 16 }} />}
                   onClick={onOpenTrainingDummy}
+                  sx={PANTHEON_UI.cellForgeBtn}
                 >
                   {t('pantheon.trainingDummyButton')}
                 </Button>

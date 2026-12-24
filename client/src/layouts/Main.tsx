@@ -91,7 +91,7 @@ export const Main = () => {
   } = useAuth();
 
   const Alert = useAlert();
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const { language, setLanguage } = useLanguage();
   const navigate = useNavigate();
   const { brute } = useBrute();
@@ -222,11 +222,10 @@ export const Main = () => {
     }
   };
 
-  // Language selector handler with visible labels
-  const handleLanguageChange = async (event: SelectChangeEvent<Lang>) => {
-    const nextLang = event.target.value as Lang;
-
+  // Unified language switch updating state, i18next, localStorage, and DB when authenticated
+  const selectLanguage = useCallback(async (nextLang: Lang) => {
     setLanguage(nextLang);
+    await i18n.changeLanguage(nextLang);
 
     if (user && user.lang !== nextLang) {
       try {
@@ -239,6 +238,11 @@ export const Main = () => {
         catchError(Alert, error);
       }
     }
+  }, [Alert, Server.User, i18n, setLanguage, updateData, user]);
+
+  // Language selector handler with visible labels
+  const handleLanguageChange = async (event: SelectChangeEvent<Lang>) => {
+    await selectLanguage(event.target.value as Lang);
   };
 
   // Toggle fight SFX (persisted locally)
@@ -522,6 +526,39 @@ export const Main = () => {
               </Tooltip>
             </Stack>
           )}
+          <ButtonGroup
+            size="small"
+            variant="outlined"
+            aria-label={String(t('pantheon.settings.language'))}
+            sx={{ flexShrink: 0 }}
+          >
+            {([Lang.es, Lang.en] as const).map((langOption) => {
+              const active = language === langOption;
+
+              return (
+                <Button
+                  key={langOption}
+                  variant={active ? 'contained' : 'outlined'}
+                  color={active ? 'warning' : 'inherit'}
+                  onClick={() => {
+                    void selectLanguage(langOption);
+                  }}
+                  sx={{
+                    minWidth: 28,
+                    px: 0.75,
+                    py: 0.125,
+                    fontSize: 11,
+                    fontWeight: 800,
+                    lineHeight: 1.4,
+                    color: active ? '#FFF8E7' : theme.palette.topbar.color,
+                    borderColor: 'rgba(255,255,255,0.28)',
+                  }}
+                >
+                  {langOption.toUpperCase()}
+                </Button>
+              );
+            })}
+          </ButtonGroup>
           <Tooltip title={t('settings')}>
             <IconButton
               onClick={toggleDrawer(true)}

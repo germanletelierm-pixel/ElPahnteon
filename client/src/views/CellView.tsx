@@ -8,7 +8,7 @@ import {
 } from '@labrute/core';
 import { BruteReportReason, WeaponName } from '@labrute/prisma';
 import {
-  History, NavigateBefore, NavigateNext, Policy,
+  GpsFixed, History, NavigateBefore, NavigateNext, Policy, Shield,
 } from '@mui/icons-material';
 import {
   Box, Button, Fab, IconButton, Paper, Tooltip, useMediaQuery,
@@ -43,6 +43,7 @@ import { useServer } from '../hooks/useServer';
 import { catchError } from '../utils/catchError';
 import { WeaponBeltDialog } from '../pantheon/WeaponBeltDialog';
 import { TrainingDummyDialog } from '../pantheon/TrainingDummyDialog';
+import { PANTHEON_UI } from '../pantheon/pantheonUiTheme';
 
 /**
  * CellView component
@@ -416,14 +417,15 @@ export const CellView = () => {
                     display: 'flex',
                     justifyContent: 'center',
                     flexWrap: 'wrap',
-                    gap: 0.75,
-                    my: 0.75,
+                    gap: 1,
+                    my: 1,
+                    px: 0.5,
                   }}>
                     <Button
                       size="small"
-                      variant="outlined"
-                      color="secondary"
+                      startIcon={<Shield sx={{ fontSize: 16 }} />}
                       onClick={() => setBeltDialogOpen(true)}
+                      sx={PANTHEON_UI.cellWoodBtn}
                     >
                       {t('pantheon.weaponBeltButton', {
                         count: effectiveBeltCount,
@@ -432,9 +434,9 @@ export const CellView = () => {
                     </Button>
                     <Button
                       size="small"
-                      variant="outlined"
-                      color="warning"
+                      startIcon={<GpsFixed sx={{ fontSize: 16 }} />}
                       onClick={() => setDummyDialogOpen(true)}
+                      sx={PANTHEON_UI.cellForgeBtn}
                     >
                       {t('pantheon.trainingDummyButton')}
                     </Button>

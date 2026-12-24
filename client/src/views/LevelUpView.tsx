@@ -180,33 +180,103 @@ export const LevelUpView = () => {
     updateData,
   ]);
 
-  const stats = brute && (
-    <>
-      <Box>
-        <BruteHP hp={brute.hpValue} />
-        <Text bold sx={{
-          display: 'inline-block',
-          ml: 1,
-          color: StatColor.hp,
-        }}>
-          {t('healthPoints')}
-        </Text>
-      </Box>
-      <CellStats value={brute.strengthValue} stat="strength" />
-      <CellStats value={brute.agilityValue} stat="agility" />
-      <CellStats value={brute.speedValue} stat="speed" />
-      <Link to={`/${brute.name}/cell`}>
-        <Text bold>{t('backToCell')}</Text>
-      </Link>
-    </>
+  const hasPerks = Boolean(
+    brute
+    && (
+      Object.keys(brute.weapons).length > 0
+      || Object.keys(brute.skills).length > 0
+      || Object.keys(brute.pets).length > 0
+    ),
   );
 
-  const weaponsAndSkills = brute && (
-    <>
-      <BruteSmallWeaponList weapons={brute.weapons} />
-      <BruteSmallSkillList skills={brute.skills} />
-      <BruteSmallPetList pets={brute.pets} />
-    </>
+  const stats = brute && (
+    <Box sx={{
+      background: '#FBF1D6',
+      border: '2px solid #8C6239',
+      borderRadius: '10px',
+      padding: '14px 18px',
+      boxShadow: '0 4px 10px rgba(43, 24, 14, 0.15)',
+      minWidth: smallScreen ? '100%' : 220,
+      minHeight: smallScreen ? 'auto' : 196,
+      display: 'flex',
+      flexDirection: 'column',
+      justifyContent: 'space-between',
+      boxSizing: 'border-box',
+    }}>
+      <Box>
+        <Typography sx={{
+          bgcolor: '#5C3A21',
+          color: '#FFF8E7',
+          fontWeight: 800,
+          fontSize: 12,
+          letterSpacing: 0.7,
+          textAlign: 'center',
+          borderRadius: '6px',
+          py: 0.45,
+          px: 1,
+          mb: 1.25,
+        }}>
+          {t('pantheon.levelUp.currentStats')}
+        </Typography>
+        <Stack spacing={0.85} alignItems="flex-start">
+          <Box sx={{
+            display: 'flex',
+            alignItems: 'center',
+          }}>
+            <BruteHP hp={brute.hpValue} />
+            <Text bold sx={{
+              display: 'inline-block',
+              ml: 1,
+              color: StatColor.hp,
+            }}>
+              {t('healthPoints')}
+            </Text>
+          </Box>
+          <CellStats value={brute.strengthValue} stat="strength" />
+          <CellStats value={brute.agilityValue} stat="agility" />
+          <CellStats value={brute.speedValue} stat="speed" />
+        </Stack>
+      </Box>
+      <Box sx={{
+        mt: 1.25,
+        pt: 1,
+        borderTop: '1px dashed #B0895A',
+        textAlign: 'center',
+      }}>
+        <Link to={`/${brute.name}/cell`}>
+          <Text bold sx={{
+            color: '#5C3A21',
+            fontSize: 13,
+            '&:hover': { color: '#2B180E' },
+          }}>
+            {t('backToCell')}
+          </Text>
+        </Link>
+      </Box>
+    </Box>
+  );
+
+  const weaponsAndSkills = brute && hasPerks && (
+    <Box sx={{
+      mt: 1.75,
+      pt: 1.25,
+      borderTop: '1px solid rgba(140, 98, 57, 0.35)',
+      display: 'flex',
+      flexWrap: 'wrap',
+      justifyContent: 'center',
+      alignItems: 'center',
+      gap: 2,
+    }}>
+      {Object.keys(brute.weapons).length > 0 && (
+        <BruteSmallWeaponList weapons={brute.weapons} />
+      )}
+      {Object.keys(brute.skills).length > 0 && (
+        <BruteSmallSkillList skills={brute.skills} />
+      )}
+      {Object.keys(brute.pets).length > 0 && (
+        <BruteSmallPetList pets={brute.pets} />
+      )}
+    </Box>
   );
 
   const renderChoiceCard = (option: PantheonLevelUpOption) => {
@@ -455,59 +525,71 @@ export const LevelUpView = () => {
         color: PANTHEON_COLORS.textPrimary,
         border: `3px solid ${PANTHEON_COLORS.wood}`,
       }}>
-        <Typography sx={{
-          color: PANTHEON_COLORS.textPrimary,
-          fontWeight: 600,
-          mb: 1,
+        <Box sx={{
+          background: 'linear-gradient(180deg, #F3DFA8 0%, #E7C882 100%)',
+          border: '2px solid #7A4924',
+          borderRadius: '12px',
+          p: {
+            xs: 1.5,
+            sm: 2.5,
+          },
+          boxShadow: 'inset 0 1px 0 rgba(255, 248, 231, 0.7), inset 0 0 18px rgba(122, 73, 36, 0.16), 0 4px 12px rgba(43, 24, 14, 0.14)',
         }}>
-          <Box component="span" sx={{ fontWeight: 800 }}>{brute.name} </Box>
-          {t('reached')}
-          <Box component="span" sx={{ fontWeight: 800 }}> {t('levelLower')} {brute.level + 1} </Box>
-          ! {t('chooseOneOfTheFollowingBonuses')}:
-        </Typography>
+          <Typography sx={{
+            color: PANTHEON_COLORS.textPrimary,
+            fontWeight: 600,
+            fontSize: 16,
+            textAlign: 'center',
+            mb: 2,
+          }}>
+            <Box component="span" sx={{ fontWeight: 800 }}>{brute.name} </Box>
+            {t('reached')}
+            <Box component="span" sx={{ fontWeight: 800 }}> {t('levelLower')} {brute.level + 1} </Box>
+            ! {t('chooseOneOfTheFollowingBonuses')}:
+          </Typography>
 
-        <Box sx={{ textAlign: 'center' }}>
-          {smallScreen && (
-            <>
-              <Stack spacing={1}>
-                {stats}
-              </Stack>
-              <Box sx={{ my: 1 }}>
-                {weaponsAndSkills}
-              </Box>
-            </>
-          )}
           <Box sx={{
             display: 'flex',
-            justifyContent: smallScreen ? 'center' : 'space-between',
-            mt: 1,
+            flexDirection: smallScreen ? 'column' : 'row',
+            justifyContent: 'center',
+            alignItems: smallScreen ? 'center' : 'stretch',
+            gap: 2.5,
           }}>
-            {!smallScreen && (
-              <Stack spacing={1} sx={{ width: 153 }}>
-                {stats}
-              </Stack>
-            )}
-            <BoxBg
-              src={`/images${theme.palette.mode === 'dark' ? '/dark' : ''}/level-up/brute-bg.webp`}
-              sx={{
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                height: 182,
-                width: 201,
-              }}
-            >
-              <Box width={60}>
-                <BruteRender brute={brute} />
-              </Box>
-            </BoxBg>
-            {!smallScreen && (
-              <Box sx={{ width: 153 }}>
-                {weaponsAndSkills}
-              </Box>
-            )}
+            {stats}
+            <Box sx={{
+              border: '2px solid #8C6239',
+              borderRadius: '10px',
+              overflow: 'hidden',
+              boxShadow: '0 4px 10px rgba(43, 24, 14, 0.15)',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              bgcolor: '#EAD39C',
+              minHeight: 196,
+              width: 214,
+              flexShrink: 0,
+            }}>
+              <BoxBg
+                src={`/images${theme.palette.mode === 'dark' ? '/dark' : ''}/level-up/brute-bg.webp`}
+                sx={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  height: 192,
+                  width: 210,
+                }}
+              >
+                <Box width={66}>
+                  <BruteRender brute={brute} />
+                </Box>
+              </BoxBg>
+            </Box>
           </Box>
 
+          {weaponsAndSkills}
+        </Box>
+
+        <Box sx={{ textAlign: 'center' }}>
           {/* 3 Choices */}
           <Box sx={{
             display: 'flex',

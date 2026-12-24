@@ -1,5 +1,5 @@
 import {
-  BruteRanking, getFightsLeft, getMaxFightsPerDay, getWinsNeededToRankUp, getXPNeeded,
+  BruteRanking, getFightsLeft, getMaxFightsPerDay, getXPNeeded,
 } from '@labrute/core';
 import { Lang } from '@labrute/prisma';
 import {
@@ -8,10 +8,8 @@ import {
 import dayjs from 'dayjs';
 import React, { useCallback, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useAlert } from '../../hooks/useAlert';
 import { useAuth } from '../../hooks/useAuth';
 import { useBrute } from '../../hooks/useBrute';
-import { useConfirm } from '../../hooks/useConfirm';
 import { BruteBodyAndStats } from '../Brute/BruteBodyAndStats';
 import { BruteLevelAndXP } from '../Brute/BruteLevelAndXP';
 import { FantasyButton } from '../FantasyButton';
@@ -20,8 +18,6 @@ import { StyledButton } from '../StyledButton';
 import { Text } from '../Text';
 import { CellGlobalTournament } from './CellGlobalTournament';
 import { CellTournament } from './CellTournament';
-import { useServer } from '../../hooks/useServer';
-import { catchError } from '../../utils/catchError';
 
 export interface CellMainProps extends BoxProps {
   language: Lang;
@@ -38,15 +34,11 @@ export const CellMain = ({
   ...rest
 }: CellMainProps) => {
   const { t } = useTranslation('cell');
-  const Confirm = useConfirm();
-  const Alert = useAlert();
   const { brute, owner } = useBrute();
 
   const {
     user, authing, currentEvent, openAuthDialog,
   } = useAuth();
-
-  const Server = useServer();
 
   const xpNeededForNextLevel = useMemo(
     () => (brute ? getXPNeeded(brute.level + 1) : 0),
@@ -57,23 +49,6 @@ export const CellMain = ({
     () => (brute ? getFightsLeft(brute) : 0),
     [brute],
   );
-
-  // Rank up
-  const rankUp = useCallback(() => {
-    if (!brute) {
-      return;
-    }
-
-    Confirm.open(t('rankUp'), t('rankUpConfirm'), async () => {
-      try {
-        await Server.Brute.rankUp(brute.name);
-        // Reload page
-        window.location.reload();
-      } catch (error) {
-        catchError(Alert, error);
-      }
-    });
-  }, [Alert, Confirm, Server.Brute, brute, t]);
 
   // Login
   const login = useCallback(() => {
@@ -188,60 +163,6 @@ export const CellMain = ({
         )}
       </Box>
       <BruteBodyAndStats brute={brute} sx={{ mb: 1 }} />
-      {/* Tournament wins until rank up */}
-      {(!owner || (!brute.tournaments.length || brute.currentTournamentStepWatched === 6))
-        && !brute.eventId
-        && (
-          <Tooltip title={t(
-            brute.ranking === 0 ? 'tournamentVictoriesUntilAscend' : 'tournamentVictoriesUntilRankUp',
-            { value: getWinsNeededToRankUp(brute) },
-          )}
-          >
-            <Box textAlign="center">
-              <Box component="img" src={`/images/${brute && brute.ranking === 0 ? 'ascend' : 'ranking'}.png`} alt="Tournament victories until rank up" sx={{
-                width: 22,
-                mr: 1,
-              }} />
-              {new Array(getWinsNeededToRankUp(brute)).fill(0).map((_, i) => (
-                <Box
-
-                  key={i}
-                  sx={{
-                    height: 20,
-                    width: 12,
-                    mr: 0.25,
-                    display: 'inline-block',
-                    border: '2px solid',
-                    borderColor: 'divider',
-                    bgcolor: brute.tournamentWins > i ? 'success.light' : 'transparent',
-                  }}
-                />
-              ))}
-            </Box>
-          </Tooltip>
-        )}
-
-      {/* Rank up */}
-      {owner && brute.canRankUpSince && brute.ranking > 0 && (!dayjs.utc(brute.canRankUpSince).isSame(dayjs.utc(), 'day') || brute.currentTournamentStepWatched === 6) && (
-        <FantasyButton color="warning" onClick={rankUp} sx={{ mb: 1 }}>
-          {t('rankUp')}
-        </FantasyButton>
-      )}
-      {/* Ascend */}
-      {owner && brute.canRankUpSince && brute.ranking === 0 && (!dayjs.utc(brute.canRankUpSince).isSame(dayjs.utc(), 'day') || brute.currentTournamentStepWatched === 6) && (
-        <Link
-          to={`/${brute.name}/ascend`}
-          sx={{
-            '&:hover': {
-              textDecoration: 'none',
-            },
-          }}
-        >
-          <FantasyButton color="warning" sx={{ mb: 1 }}>
-            {t('ascend')}
-          </FantasyButton>
-        </Link>
-      )}
       {!authing && !user && (
         <FantasyButton
           color="success"
