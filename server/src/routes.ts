@@ -24,6 +24,7 @@ import { MultipleAccountCases } from './controllers/MultipleAccountCases.js';
 import { listAdminRows } from './controllers/AdminLists.js';
 import { publicGameCors } from './utils/middlewares/browserApiCors.js';
 import { routesWithRequestLocks } from './utils/middlewares/locks.js';
+import { initPantheonRoutes } from './pantheon/routes.js';
 
 export const initRoutes = (server: Express, config: Config, prisma: PrismaClient) => {
   const app = routesWithRequestLocks(server);
@@ -234,4 +235,7 @@ export const initRoutes = (server: Express, config: Config, prisma: PrismaClient
 
   // User logs
   app.post('/api/user-log/list', UserLogs.list(prisma));
+
+  // Pantheon (Elbruto 2.0) routes
+  initPantheonRoutes(app, prisma);
 };

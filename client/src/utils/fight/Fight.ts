@@ -18,6 +18,7 @@ import {
 import { AnimationFighter, findFighter } from './utils/findFighter';
 import { shakeStage } from './utils/stageAnimations';
 import { updatePetHpBar } from '../../pantheon/petVisuals';
+import { triggerCritScreenShake } from '../../pantheon/critShake';
 import { sound } from '@pixi/sound';
 import {
   getRandomPosition, getMultipleRandomPosition, WEAPONS_PER_ROW, WEAPON_SIZE,
@@ -816,6 +817,8 @@ export class Fight {
   }
 
   private displayDamage(target: AnimationFighter, damage: number, criticalHit?: 1 | 0) {
+    triggerCritScreenShake(this.app, this.speed, this.seeking, criticalHit);
+
     // Display floating and fading damage text
     const damageText = new Text({
       text: `-${damage}`,
