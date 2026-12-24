@@ -226,6 +226,12 @@ exports.Prisma.BruteScalarFieldEnum = {
   weaponBelt: 'weaponBelt',
   skills: 'skills',
   pets: 'pets',
+  activeGod: 'activeGod',
+  supremeSkill: 'supremeSkill',
+  isGodState: 'isGodState',
+  isFallenGod: 'isFallenGod',
+  fallenGodRitualWins: 'fallenGodRitualWins',
+  lastActiveAt: 'lastActiveAt',
   ascensions: 'ascensions',
   ascendedWeapons: 'ascendedWeapons',
   ascendedSkills: 'ascendedSkills',
@@ -708,6 +714,17 @@ exports.Prisma.LevelUpOfferScalarFieldEnum = {
   updatedAt: 'updatedAt'
 };
 
+exports.Prisma.BruteGodProgressScalarFieldEnum = {
+  id: 'id',
+  bruteId: 'bruteId',
+  god: 'god',
+  level: 'level',
+  completedAt: 'completedAt',
+  order: 'order',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
 exports.Prisma.SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -763,6 +780,16 @@ exports.UserLogType = exports.$Enums.UserLogType = {
 exports.Gender = exports.$Enums.Gender = {
   male: 'male',
   female: 'female'
+};
+
+exports.GodName = exports.$Enums.GodName = {
+  zeus: 'zeus',
+  ares: 'ares',
+  gaia: 'gaia',
+  apollo: 'apollo',
+  hades: 'hades',
+  athena: 'athena',
+  poseidon: 'poseidon'
 };
 
 exports.DestinyChoiceSide = exports.$Enums.DestinyChoiceSide = {
@@ -1177,7 +1204,8 @@ exports.Prisma.ModelName = {
   UserLevelUpStat: 'UserLevelUpStat',
   BruteLevelUpStat: 'BruteLevelUpStat',
   CurrencyTransaction: 'CurrencyTransaction',
-  LevelUpOffer: 'LevelUpOffer'
+  LevelUpOffer: 'LevelUpOffer',
+  BruteGodProgress: 'BruteGodProgress'
 };
 
 /**

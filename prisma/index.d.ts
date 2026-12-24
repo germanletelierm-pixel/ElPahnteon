@@ -263,6 +263,11 @@ export type CurrencyTransaction = $Result.DefaultSelection<Prisma.$CurrencyTrans
  * 
  */
 export type LevelUpOffer = $Result.DefaultSelection<Prisma.$LevelUpOfferPayload>
+/**
+ * Model BruteGodProgress
+ * 
+ */
+export type BruteGodProgress = $Result.DefaultSelection<Prisma.$BruteGodProgressPayload>
 
 /**
  * Enums
@@ -422,6 +427,19 @@ export const PetName: {
 };
 
 export type PetName = (typeof PetName)[keyof typeof PetName]
+
+
+export const GodName: {
+  zeus: 'zeus',
+  ares: 'ares',
+  gaia: 'gaia',
+  apollo: 'apollo',
+  hades: 'hades',
+  athena: 'athena',
+  poseidon: 'poseidon'
+};
+
+export type GodName = (typeof GodName)[keyof typeof GodName]
 
 
 export const FighterType: {
@@ -772,6 +790,10 @@ export const SkillName: typeof $Enums.SkillName
 export type PetName = $Enums.PetName
 
 export const PetName: typeof $Enums.PetName
+
+export type GodName = $Enums.GodName
+
+export const GodName: typeof $Enums.GodName
 
 export type FighterType = $Enums.FighterType
 
@@ -1470,6 +1492,16 @@ export class PrismaClient<
     * ```
     */
   get levelUpOffer(): Prisma.LevelUpOfferDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.bruteGodProgress`: Exposes CRUD operations for the **BruteGodProgress** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more BruteGodProgresses
+    * const bruteGodProgresses = await prisma.bruteGodProgress.findMany()
+    * ```
+    */
+  get bruteGodProgress(): Prisma.BruteGodProgressDelegate<ExtArgs, ClientOptions>;
 }
 
 export namespace Prisma {
@@ -1960,7 +1992,8 @@ export namespace Prisma {
     UserLevelUpStat: 'UserLevelUpStat',
     BruteLevelUpStat: 'BruteLevelUpStat',
     CurrencyTransaction: 'CurrencyTransaction',
-    LevelUpOffer: 'LevelUpOffer'
+    LevelUpOffer: 'LevelUpOffer',
+    BruteGodProgress: 'BruteGodProgress'
   };
 
   export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -1979,7 +2012,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "user" | "accountActivitySample" | "accountObservation" | "userLog" | "brute" | "brutePet" | "bruteStartingStats" | "unlockedColors" | "fight" | "log" | "destinyChoice" | "tournament" | "tournamentAchievement" | "tournamentGold" | "tournamentXp" | "bruteRanking" | "titleRequirement" | "titleProgress" | "achievement" | "bruteReport" | "serverState" | "bannedWord" | "bannedIp" | "bannedFingerprint" | "knownFingerprint" | "sharedBrowser" | "sharedBrowserExemption" | "securityAction" | "bannedBrowser" | "multipleAccountCase" | "multipleAccountCaseAction" | "multipleAccountCaseReview" | "clan" | "clanThread" | "clanPost" | "bossDamage" | "clanWar" | "clanWarFighters" | "inventoryItem" | "release" | "event" | "notification" | "config" | "clanRole" | "userStats" | "bruteStats" | "userLevelUpStat" | "bruteLevelUpStat" | "currencyTransaction" | "levelUpOffer"
+      modelProps: "user" | "accountActivitySample" | "accountObservation" | "userLog" | "brute" | "brutePet" | "bruteStartingStats" | "unlockedColors" | "fight" | "log" | "destinyChoice" | "tournament" | "tournamentAchievement" | "tournamentGold" | "tournamentXp" | "bruteRanking" | "titleRequirement" | "titleProgress" | "achievement" | "bruteReport" | "serverState" | "bannedWord" | "bannedIp" | "bannedFingerprint" | "knownFingerprint" | "sharedBrowser" | "sharedBrowserExemption" | "securityAction" | "bannedBrowser" | "multipleAccountCase" | "multipleAccountCaseAction" | "multipleAccountCaseReview" | "clan" | "clanThread" | "clanPost" | "bossDamage" | "clanWar" | "clanWarFighters" | "inventoryItem" | "release" | "event" | "notification" | "config" | "clanRole" | "userStats" | "bruteStats" | "userLevelUpStat" | "bruteLevelUpStat" | "currencyTransaction" | "levelUpOffer" | "bruteGodProgress"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -5683,6 +5716,80 @@ export namespace Prisma {
           }
         }
       }
+      BruteGodProgress: {
+        payload: Prisma.$BruteGodProgressPayload<ExtArgs>
+        fields: Prisma.BruteGodProgressFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.BruteGodProgressFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BruteGodProgressPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.BruteGodProgressFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BruteGodProgressPayload>
+          }
+          findFirst: {
+            args: Prisma.BruteGodProgressFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BruteGodProgressPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.BruteGodProgressFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BruteGodProgressPayload>
+          }
+          findMany: {
+            args: Prisma.BruteGodProgressFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BruteGodProgressPayload>[]
+          }
+          create: {
+            args: Prisma.BruteGodProgressCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BruteGodProgressPayload>
+          }
+          createMany: {
+            args: Prisma.BruteGodProgressCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.BruteGodProgressCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BruteGodProgressPayload>[]
+          }
+          delete: {
+            args: Prisma.BruteGodProgressDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BruteGodProgressPayload>
+          }
+          update: {
+            args: Prisma.BruteGodProgressUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BruteGodProgressPayload>
+          }
+          deleteMany: {
+            args: Prisma.BruteGodProgressDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.BruteGodProgressUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.BruteGodProgressUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BruteGodProgressPayload>[]
+          }
+          upsert: {
+            args: Prisma.BruteGodProgressUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BruteGodProgressPayload>
+          }
+          aggregate: {
+            args: Prisma.BruteGodProgressAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateBruteGodProgress>
+          }
+          groupBy: {
+            args: Prisma.BruteGodProgressGroupByArgs<ExtArgs>
+            result: $Utils.Optional<BruteGodProgressGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.BruteGodProgressCountArgs<ExtArgs>
+            result: $Utils.Optional<BruteGodProgressCountAggregateOutputType> | number
+          }
+        }
+      }
     }
   } & {
     other: {
@@ -5829,6 +5936,7 @@ export namespace Prisma {
     bruteLevelUpStat?: BruteLevelUpStatOmit
     currencyTransaction?: CurrencyTransactionOmit
     levelUpOffer?: LevelUpOfferOmit
+    bruteGodProgress?: BruteGodProgressOmit
   }
 
   /* Types for Logging */
@@ -6094,6 +6202,7 @@ export namespace Prisma {
 
   export type BruteCountOutputType = {
     brutePets: number
+    godProgress: number
     pupils: number
     fights: number
     fightsAsAdversary: number
@@ -6124,6 +6233,7 @@ export namespace Prisma {
 
   export type BruteCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     brutePets?: boolean | BruteCountOutputTypeCountBrutePetsArgs
+    godProgress?: boolean | BruteCountOutputTypeCountGodProgressArgs
     pupils?: boolean | BruteCountOutputTypeCountPupilsArgs
     fights?: boolean | BruteCountOutputTypeCountFightsArgs
     fightsAsAdversary?: boolean | BruteCountOutputTypeCountFightsAsAdversaryArgs
@@ -6168,6 +6278,13 @@ export namespace Prisma {
    */
   export type BruteCountOutputTypeCountBrutePetsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: BrutePetWhereInput
+  }
+
+  /**
+   * BruteCountOutputType without action
+   */
+  export type BruteCountOutputTypeCountGodProgressArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: BruteGodProgressWhereInput
   }
 
   /**
@@ -12274,6 +12391,7 @@ export namespace Prisma {
     speedModifier: number | null
     speedValue: number | null
     ranking: number | null
+    fallenGodRitualWins: number | null
     ascensions: number | null
     pupilsCount: number | null
     currentTournamentStepWatched: number | null
@@ -12302,6 +12420,7 @@ export namespace Prisma {
     speedModifier: number | null
     speedValue: number | null
     ranking: number | null
+    fallenGodRitualWins: number | null
     ascensions: number | null
     pupilsCount: number | null
     currentTournamentStepWatched: number | null
@@ -12341,6 +12460,12 @@ export namespace Prisma {
     userId: string | null
     body: string | null
     colors: string | null
+    activeGod: $Enums.GodName | null
+    supremeSkill: string | null
+    isGodState: boolean | null
+    isFallenGod: boolean | null
+    fallenGodRitualWins: number | null
+    lastActiveAt: Date | null
     ascensions: number | null
     masterId: string | null
     pupilsCount: number | null
@@ -12395,6 +12520,12 @@ export namespace Prisma {
     userId: string | null
     body: string | null
     colors: string | null
+    activeGod: $Enums.GodName | null
+    supremeSkill: string | null
+    isGodState: boolean | null
+    isFallenGod: boolean | null
+    fallenGodRitualWins: number | null
+    lastActiveAt: Date | null
     ascensions: number | null
     masterId: string | null
     pupilsCount: number | null
@@ -12455,6 +12586,12 @@ export namespace Prisma {
     weaponBelt: number
     skills: number
     pets: number
+    activeGod: number
+    supremeSkill: number
+    isGodState: number
+    isFallenGod: number
+    fallenGodRitualWins: number
+    lastActiveAt: number
     ascensions: number
     ascendedWeapons: number
     ascendedSkills: number
@@ -12503,6 +12640,7 @@ export namespace Prisma {
     speedModifier?: true
     speedValue?: true
     ranking?: true
+    fallenGodRitualWins?: true
     ascensions?: true
     pupilsCount?: true
     currentTournamentStepWatched?: true
@@ -12531,6 +12669,7 @@ export namespace Prisma {
     speedModifier?: true
     speedValue?: true
     ranking?: true
+    fallenGodRitualWins?: true
     ascensions?: true
     pupilsCount?: true
     currentTournamentStepWatched?: true
@@ -12570,6 +12709,12 @@ export namespace Prisma {
     userId?: true
     body?: true
     colors?: true
+    activeGod?: true
+    supremeSkill?: true
+    isGodState?: true
+    isFallenGod?: true
+    fallenGodRitualWins?: true
+    lastActiveAt?: true
     ascensions?: true
     masterId?: true
     pupilsCount?: true
@@ -12624,6 +12769,12 @@ export namespace Prisma {
     userId?: true
     body?: true
     colors?: true
+    activeGod?: true
+    supremeSkill?: true
+    isGodState?: true
+    isFallenGod?: true
+    fallenGodRitualWins?: true
+    lastActiveAt?: true
     ascensions?: true
     masterId?: true
     pupilsCount?: true
@@ -12684,6 +12835,12 @@ export namespace Prisma {
     weaponBelt?: true
     skills?: true
     pets?: true
+    activeGod?: true
+    supremeSkill?: true
+    isGodState?: true
+    isFallenGod?: true
+    fallenGodRitualWins?: true
+    lastActiveAt?: true
     ascensions?: true
     ascendedWeapons?: true
     ascendedSkills?: true
@@ -12834,6 +12991,12 @@ export namespace Prisma {
     weaponBelt: $Enums.WeaponName[]
     skills: $Enums.SkillName[]
     pets: $Enums.PetName[]
+    activeGod: $Enums.GodName | null
+    supremeSkill: string | null
+    isGodState: boolean
+    isFallenGod: boolean
+    fallenGodRitualWins: number
+    lastActiveAt: Date
     ascensions: number
     ascendedWeapons: $Enums.WeaponName[]
     ascendedSkills: $Enums.SkillName[]
@@ -12916,6 +13079,12 @@ export namespace Prisma {
     weaponBelt?: boolean
     skills?: boolean
     pets?: boolean
+    activeGod?: boolean
+    supremeSkill?: boolean
+    isGodState?: boolean
+    isFallenGod?: boolean
+    fallenGodRitualWins?: boolean
+    lastActiveAt?: boolean
     ascensions?: boolean
     ascendedWeapons?: boolean
     ascendedSkills?: boolean
@@ -12946,6 +13115,7 @@ export namespace Prisma {
     clanRoleId?: boolean
     user?: boolean | Brute$userArgs<ExtArgs>
     brutePets?: boolean | Brute$brutePetsArgs<ExtArgs>
+    godProgress?: boolean | Brute$godProgressArgs<ExtArgs>
     master?: boolean | Brute$masterArgs<ExtArgs>
     pupils?: boolean | Brute$pupilsArgs<ExtArgs>
     clan?: boolean | Brute$clanArgs<ExtArgs>
@@ -13016,6 +13186,12 @@ export namespace Prisma {
     weaponBelt?: boolean
     skills?: boolean
     pets?: boolean
+    activeGod?: boolean
+    supremeSkill?: boolean
+    isGodState?: boolean
+    isFallenGod?: boolean
+    fallenGodRitualWins?: boolean
+    lastActiveAt?: boolean
     ascensions?: boolean
     ascendedWeapons?: boolean
     ascendedSkills?: boolean
@@ -13085,6 +13261,12 @@ export namespace Prisma {
     weaponBelt?: boolean
     skills?: boolean
     pets?: boolean
+    activeGod?: boolean
+    supremeSkill?: boolean
+    isGodState?: boolean
+    isFallenGod?: boolean
+    fallenGodRitualWins?: boolean
+    lastActiveAt?: boolean
     ascensions?: boolean
     ascendedWeapons?: boolean
     ascendedSkills?: boolean
@@ -13154,6 +13336,12 @@ export namespace Prisma {
     weaponBelt?: boolean
     skills?: boolean
     pets?: boolean
+    activeGod?: boolean
+    supremeSkill?: boolean
+    isGodState?: boolean
+    isFallenGod?: boolean
+    fallenGodRitualWins?: boolean
+    lastActiveAt?: boolean
     ascensions?: boolean
     ascendedWeapons?: boolean
     ascendedSkills?: boolean
@@ -13184,10 +13372,11 @@ export namespace Prisma {
     clanRoleId?: boolean
   }
 
-  export type BruteOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "nameLower" | "deletedAt" | "createdAt" | "willBeDeletedAt" | "deletionReason" | "destinyPath" | "previousDestinyPath" | "level" | "xp" | "hpStat" | "hpModifier" | "hpValue" | "strengthStat" | "strengthModifier" | "strengthValue" | "agilityStat" | "agilityModifier" | "agilityValue" | "speedStat" | "speedModifier" | "speedValue" | "ranking" | "gender" | "userId" | "body" | "colors" | "weapons" | "weaponBelt" | "skills" | "pets" | "ascensions" | "ascendedWeapons" | "ascendedSkills" | "ascendedPets" | "masterId" | "pupilsCount" | "clanId" | "registeredForTournament" | "nextTournamentDate" | "currentTournamentDate" | "currentTournamentStepWatched" | "globalTournamentWatchedDate" | "globalTournamentRoundWatched" | "eventTournamentWatchedDate" | "eventTournamentRoundWatched" | "lastFight" | "lastFightAt" | "fightsLeft" | "victories" | "losses" | "opponentsGeneratedAt" | "canRankUpSince" | "favorite" | "wantToJoinClanId" | "tournamentWins" | "eventId" | "resets" | "clanRoleId", ExtArgs["result"]["brute"]>
+  export type BruteOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "nameLower" | "deletedAt" | "createdAt" | "willBeDeletedAt" | "deletionReason" | "destinyPath" | "previousDestinyPath" | "level" | "xp" | "hpStat" | "hpModifier" | "hpValue" | "strengthStat" | "strengthModifier" | "strengthValue" | "agilityStat" | "agilityModifier" | "agilityValue" | "speedStat" | "speedModifier" | "speedValue" | "ranking" | "gender" | "userId" | "body" | "colors" | "weapons" | "weaponBelt" | "skills" | "pets" | "activeGod" | "supremeSkill" | "isGodState" | "isFallenGod" | "fallenGodRitualWins" | "lastActiveAt" | "ascensions" | "ascendedWeapons" | "ascendedSkills" | "ascendedPets" | "masterId" | "pupilsCount" | "clanId" | "registeredForTournament" | "nextTournamentDate" | "currentTournamentDate" | "currentTournamentStepWatched" | "globalTournamentWatchedDate" | "globalTournamentRoundWatched" | "eventTournamentWatchedDate" | "eventTournamentRoundWatched" | "lastFight" | "lastFightAt" | "fightsLeft" | "victories" | "losses" | "opponentsGeneratedAt" | "canRankUpSince" | "favorite" | "wantToJoinClanId" | "tournamentWins" | "eventId" | "resets" | "clanRoleId", ExtArgs["result"]["brute"]>
   export type BruteInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     user?: boolean | Brute$userArgs<ExtArgs>
     brutePets?: boolean | Brute$brutePetsArgs<ExtArgs>
+    godProgress?: boolean | Brute$godProgressArgs<ExtArgs>
     master?: boolean | Brute$masterArgs<ExtArgs>
     pupils?: boolean | Brute$pupilsArgs<ExtArgs>
     clan?: boolean | Brute$clanArgs<ExtArgs>
@@ -13246,6 +13435,7 @@ export namespace Prisma {
     objects: {
       user: Prisma.$UserPayload<ExtArgs> | null
       brutePets: Prisma.$BrutePetPayload<ExtArgs>[]
+      godProgress: Prisma.$BruteGodProgressPayload<ExtArgs>[]
       master: Prisma.$BrutePayload<ExtArgs> | null
       pupils: Prisma.$BrutePayload<ExtArgs>[]
       clan: Prisma.$ClanPayload<ExtArgs> | null
@@ -13314,6 +13504,12 @@ export namespace Prisma {
       weaponBelt: $Enums.WeaponName[]
       skills: $Enums.SkillName[]
       pets: $Enums.PetName[]
+      activeGod: $Enums.GodName | null
+      supremeSkill: string | null
+      isGodState: boolean
+      isFallenGod: boolean
+      fallenGodRitualWins: number
+      lastActiveAt: Date
       ascensions: number
       ascendedWeapons: $Enums.WeaponName[]
       ascendedSkills: $Enums.SkillName[]
@@ -13738,6 +13934,7 @@ export namespace Prisma {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     user<T extends Brute$userArgs<ExtArgs> = {}>(args?: Subset<T, Brute$userArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     brutePets<T extends Brute$brutePetsArgs<ExtArgs> = {}>(args?: Subset<T, Brute$brutePetsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$BrutePetPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    godProgress<T extends Brute$godProgressArgs<ExtArgs> = {}>(args?: Subset<T, Brute$godProgressArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$BruteGodProgressPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     master<T extends Brute$masterArgs<ExtArgs> = {}>(args?: Subset<T, Brute$masterArgs<ExtArgs>>): Prisma__BruteClient<$Result.GetResult<Prisma.$BrutePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     pupils<T extends Brute$pupilsArgs<ExtArgs> = {}>(args?: Subset<T, Brute$pupilsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$BrutePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     clan<T extends Brute$clanArgs<ExtArgs> = {}>(args?: Subset<T, Brute$clanArgs<ExtArgs>>): Prisma__ClanClient<$Result.GetResult<Prisma.$ClanPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
@@ -13833,6 +14030,12 @@ export namespace Prisma {
     readonly weaponBelt: FieldRef<"Brute", 'WeaponName[]'>
     readonly skills: FieldRef<"Brute", 'SkillName[]'>
     readonly pets: FieldRef<"Brute", 'PetName[]'>
+    readonly activeGod: FieldRef<"Brute", 'GodName'>
+    readonly supremeSkill: FieldRef<"Brute", 'String'>
+    readonly isGodState: FieldRef<"Brute", 'Boolean'>
+    readonly isFallenGod: FieldRef<"Brute", 'Boolean'>
+    readonly fallenGodRitualWins: FieldRef<"Brute", 'Int'>
+    readonly lastActiveAt: FieldRef<"Brute", 'DateTime'>
     readonly ascensions: FieldRef<"Brute", 'Int'>
     readonly ascendedWeapons: FieldRef<"Brute", 'WeaponName[]'>
     readonly ascendedSkills: FieldRef<"Brute", 'SkillName[]'>
@@ -14306,6 +14509,30 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: BrutePetScalarFieldEnum | BrutePetScalarFieldEnum[]
+  }
+
+  /**
+   * Brute.godProgress
+   */
+  export type Brute$godProgressArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BruteGodProgress
+     */
+    select?: BruteGodProgressSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the BruteGodProgress
+     */
+    omit?: BruteGodProgressOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BruteGodProgressInclude<ExtArgs> | null
+    where?: BruteGodProgressWhereInput
+    orderBy?: BruteGodProgressOrderByWithRelationInput | BruteGodProgressOrderByWithRelationInput[]
+    cursor?: BruteGodProgressWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: BruteGodProgressScalarFieldEnum | BruteGodProgressScalarFieldEnum[]
   }
 
   /**
@@ -66187,6 +66414,1150 @@ export namespace Prisma {
 
 
   /**
+   * Model BruteGodProgress
+   */
+
+  export type AggregateBruteGodProgress = {
+    _count: BruteGodProgressCountAggregateOutputType | null
+    _avg: BruteGodProgressAvgAggregateOutputType | null
+    _sum: BruteGodProgressSumAggregateOutputType | null
+    _min: BruteGodProgressMinAggregateOutputType | null
+    _max: BruteGodProgressMaxAggregateOutputType | null
+  }
+
+  export type BruteGodProgressAvgAggregateOutputType = {
+    level: number | null
+    order: number | null
+  }
+
+  export type BruteGodProgressSumAggregateOutputType = {
+    level: number | null
+    order: number | null
+  }
+
+  export type BruteGodProgressMinAggregateOutputType = {
+    id: string | null
+    bruteId: string | null
+    god: $Enums.GodName | null
+    level: number | null
+    completedAt: Date | null
+    order: number | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type BruteGodProgressMaxAggregateOutputType = {
+    id: string | null
+    bruteId: string | null
+    god: $Enums.GodName | null
+    level: number | null
+    completedAt: Date | null
+    order: number | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type BruteGodProgressCountAggregateOutputType = {
+    id: number
+    bruteId: number
+    god: number
+    level: number
+    completedAt: number
+    order: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type BruteGodProgressAvgAggregateInputType = {
+    level?: true
+    order?: true
+  }
+
+  export type BruteGodProgressSumAggregateInputType = {
+    level?: true
+    order?: true
+  }
+
+  export type BruteGodProgressMinAggregateInputType = {
+    id?: true
+    bruteId?: true
+    god?: true
+    level?: true
+    completedAt?: true
+    order?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type BruteGodProgressMaxAggregateInputType = {
+    id?: true
+    bruteId?: true
+    god?: true
+    level?: true
+    completedAt?: true
+    order?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type BruteGodProgressCountAggregateInputType = {
+    id?: true
+    bruteId?: true
+    god?: true
+    level?: true
+    completedAt?: true
+    order?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type BruteGodProgressAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which BruteGodProgress to aggregate.
+     */
+    where?: BruteGodProgressWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of BruteGodProgresses to fetch.
+     */
+    orderBy?: BruteGodProgressOrderByWithRelationInput | BruteGodProgressOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: BruteGodProgressWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` BruteGodProgresses from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` BruteGodProgresses.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned BruteGodProgresses
+    **/
+    _count?: true | BruteGodProgressCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: BruteGodProgressAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: BruteGodProgressSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: BruteGodProgressMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: BruteGodProgressMaxAggregateInputType
+  }
+
+  export type GetBruteGodProgressAggregateType<T extends BruteGodProgressAggregateArgs> = {
+        [P in keyof T & keyof AggregateBruteGodProgress]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateBruteGodProgress[P]>
+      : GetScalarType<T[P], AggregateBruteGodProgress[P]>
+  }
+
+
+
+
+  export type BruteGodProgressGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: BruteGodProgressWhereInput
+    orderBy?: BruteGodProgressOrderByWithAggregationInput | BruteGodProgressOrderByWithAggregationInput[]
+    by: BruteGodProgressScalarFieldEnum[] | BruteGodProgressScalarFieldEnum
+    having?: BruteGodProgressScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: BruteGodProgressCountAggregateInputType | true
+    _avg?: BruteGodProgressAvgAggregateInputType
+    _sum?: BruteGodProgressSumAggregateInputType
+    _min?: BruteGodProgressMinAggregateInputType
+    _max?: BruteGodProgressMaxAggregateInputType
+  }
+
+  export type BruteGodProgressGroupByOutputType = {
+    id: string
+    bruteId: string
+    god: $Enums.GodName
+    level: number
+    completedAt: Date | null
+    order: number
+    createdAt: Date
+    updatedAt: Date
+    _count: BruteGodProgressCountAggregateOutputType | null
+    _avg: BruteGodProgressAvgAggregateOutputType | null
+    _sum: BruteGodProgressSumAggregateOutputType | null
+    _min: BruteGodProgressMinAggregateOutputType | null
+    _max: BruteGodProgressMaxAggregateOutputType | null
+  }
+
+  type GetBruteGodProgressGroupByPayload<T extends BruteGodProgressGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<BruteGodProgressGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof BruteGodProgressGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], BruteGodProgressGroupByOutputType[P]>
+            : GetScalarType<T[P], BruteGodProgressGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type BruteGodProgressSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    bruteId?: boolean
+    god?: boolean
+    level?: boolean
+    completedAt?: boolean
+    order?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    brute?: boolean | BruteDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["bruteGodProgress"]>
+
+  export type BruteGodProgressSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    bruteId?: boolean
+    god?: boolean
+    level?: boolean
+    completedAt?: boolean
+    order?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    brute?: boolean | BruteDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["bruteGodProgress"]>
+
+  export type BruteGodProgressSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    bruteId?: boolean
+    god?: boolean
+    level?: boolean
+    completedAt?: boolean
+    order?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    brute?: boolean | BruteDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["bruteGodProgress"]>
+
+  export type BruteGodProgressSelectScalar = {
+    id?: boolean
+    bruteId?: boolean
+    god?: boolean
+    level?: boolean
+    completedAt?: boolean
+    order?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type BruteGodProgressOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "bruteId" | "god" | "level" | "completedAt" | "order" | "createdAt" | "updatedAt", ExtArgs["result"]["bruteGodProgress"]>
+  export type BruteGodProgressInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    brute?: boolean | BruteDefaultArgs<ExtArgs>
+  }
+  export type BruteGodProgressIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    brute?: boolean | BruteDefaultArgs<ExtArgs>
+  }
+  export type BruteGodProgressIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    brute?: boolean | BruteDefaultArgs<ExtArgs>
+  }
+
+  export type $BruteGodProgressPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "BruteGodProgress"
+    objects: {
+      brute: Prisma.$BrutePayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      bruteId: string
+      god: $Enums.GodName
+      level: number
+      completedAt: Date | null
+      order: number
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["bruteGodProgress"]>
+    composites: {}
+  }
+
+  type BruteGodProgressGetPayload<S extends boolean | null | undefined | BruteGodProgressDefaultArgs> = $Result.GetResult<Prisma.$BruteGodProgressPayload, S>
+
+  type BruteGodProgressCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<BruteGodProgressFindManyArgs, 'select' | 'include' | 'distinct' | 'omit' | 'relationLoadStrategy'> & {
+      select?: BruteGodProgressCountAggregateInputType | true
+    }
+
+  export interface BruteGodProgressDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['BruteGodProgress'], meta: { name: 'BruteGodProgress' } }
+    /**
+     * Find zero or one BruteGodProgress that matches the filter.
+     * @param {BruteGodProgressFindUniqueArgs} args - Arguments to find a BruteGodProgress
+     * @example
+     * // Get one BruteGodProgress
+     * const bruteGodProgress = await prisma.bruteGodProgress.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends BruteGodProgressFindUniqueArgs>(args: SelectSubset<T, BruteGodProgressFindUniqueArgs<ExtArgs>>): Prisma__BruteGodProgressClient<$Result.GetResult<Prisma.$BruteGodProgressPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one BruteGodProgress that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {BruteGodProgressFindUniqueOrThrowArgs} args - Arguments to find a BruteGodProgress
+     * @example
+     * // Get one BruteGodProgress
+     * const bruteGodProgress = await prisma.bruteGodProgress.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends BruteGodProgressFindUniqueOrThrowArgs>(args: SelectSubset<T, BruteGodProgressFindUniqueOrThrowArgs<ExtArgs>>): Prisma__BruteGodProgressClient<$Result.GetResult<Prisma.$BruteGodProgressPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first BruteGodProgress that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {BruteGodProgressFindFirstArgs} args - Arguments to find a BruteGodProgress
+     * @example
+     * // Get one BruteGodProgress
+     * const bruteGodProgress = await prisma.bruteGodProgress.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends BruteGodProgressFindFirstArgs>(args?: SelectSubset<T, BruteGodProgressFindFirstArgs<ExtArgs>>): Prisma__BruteGodProgressClient<$Result.GetResult<Prisma.$BruteGodProgressPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first BruteGodProgress that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {BruteGodProgressFindFirstOrThrowArgs} args - Arguments to find a BruteGodProgress
+     * @example
+     * // Get one BruteGodProgress
+     * const bruteGodProgress = await prisma.bruteGodProgress.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends BruteGodProgressFindFirstOrThrowArgs>(args?: SelectSubset<T, BruteGodProgressFindFirstOrThrowArgs<ExtArgs>>): Prisma__BruteGodProgressClient<$Result.GetResult<Prisma.$BruteGodProgressPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more BruteGodProgresses that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {BruteGodProgressFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all BruteGodProgresses
+     * const bruteGodProgresses = await prisma.bruteGodProgress.findMany()
+     * 
+     * // Get first 10 BruteGodProgresses
+     * const bruteGodProgresses = await prisma.bruteGodProgress.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const bruteGodProgressWithIdOnly = await prisma.bruteGodProgress.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends BruteGodProgressFindManyArgs>(args?: SelectSubset<T, BruteGodProgressFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$BruteGodProgressPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a BruteGodProgress.
+     * @param {BruteGodProgressCreateArgs} args - Arguments to create a BruteGodProgress.
+     * @example
+     * // Create one BruteGodProgress
+     * const BruteGodProgress = await prisma.bruteGodProgress.create({
+     *   data: {
+     *     // ... data to create a BruteGodProgress
+     *   }
+     * })
+     * 
+     */
+    create<T extends BruteGodProgressCreateArgs>(args: SelectSubset<T, BruteGodProgressCreateArgs<ExtArgs>>): Prisma__BruteGodProgressClient<$Result.GetResult<Prisma.$BruteGodProgressPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many BruteGodProgresses.
+     * @param {BruteGodProgressCreateManyArgs} args - Arguments to create many BruteGodProgresses.
+     * @example
+     * // Create many BruteGodProgresses
+     * const bruteGodProgress = await prisma.bruteGodProgress.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends BruteGodProgressCreateManyArgs>(args?: SelectSubset<T, BruteGodProgressCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many BruteGodProgresses and returns the data saved in the database.
+     * @param {BruteGodProgressCreateManyAndReturnArgs} args - Arguments to create many BruteGodProgresses.
+     * @example
+     * // Create many BruteGodProgresses
+     * const bruteGodProgress = await prisma.bruteGodProgress.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many BruteGodProgresses and only return the `id`
+     * const bruteGodProgressWithIdOnly = await prisma.bruteGodProgress.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends BruteGodProgressCreateManyAndReturnArgs>(args?: SelectSubset<T, BruteGodProgressCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$BruteGodProgressPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a BruteGodProgress.
+     * @param {BruteGodProgressDeleteArgs} args - Arguments to delete one BruteGodProgress.
+     * @example
+     * // Delete one BruteGodProgress
+     * const BruteGodProgress = await prisma.bruteGodProgress.delete({
+     *   where: {
+     *     // ... filter to delete one BruteGodProgress
+     *   }
+     * })
+     * 
+     */
+    delete<T extends BruteGodProgressDeleteArgs>(args: SelectSubset<T, BruteGodProgressDeleteArgs<ExtArgs>>): Prisma__BruteGodProgressClient<$Result.GetResult<Prisma.$BruteGodProgressPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one BruteGodProgress.
+     * @param {BruteGodProgressUpdateArgs} args - Arguments to update one BruteGodProgress.
+     * @example
+     * // Update one BruteGodProgress
+     * const bruteGodProgress = await prisma.bruteGodProgress.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends BruteGodProgressUpdateArgs>(args: SelectSubset<T, BruteGodProgressUpdateArgs<ExtArgs>>): Prisma__BruteGodProgressClient<$Result.GetResult<Prisma.$BruteGodProgressPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more BruteGodProgresses.
+     * @param {BruteGodProgressDeleteManyArgs} args - Arguments to filter BruteGodProgresses to delete.
+     * @example
+     * // Delete a few BruteGodProgresses
+     * const { count } = await prisma.bruteGodProgress.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends BruteGodProgressDeleteManyArgs>(args?: SelectSubset<T, BruteGodProgressDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more BruteGodProgresses.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {BruteGodProgressUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many BruteGodProgresses
+     * const bruteGodProgress = await prisma.bruteGodProgress.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends BruteGodProgressUpdateManyArgs>(args: SelectSubset<T, BruteGodProgressUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more BruteGodProgresses and returns the data updated in the database.
+     * @param {BruteGodProgressUpdateManyAndReturnArgs} args - Arguments to update many BruteGodProgresses.
+     * @example
+     * // Update many BruteGodProgresses
+     * const bruteGodProgress = await prisma.bruteGodProgress.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more BruteGodProgresses and only return the `id`
+     * const bruteGodProgressWithIdOnly = await prisma.bruteGodProgress.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends BruteGodProgressUpdateManyAndReturnArgs>(args: SelectSubset<T, BruteGodProgressUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$BruteGodProgressPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one BruteGodProgress.
+     * @param {BruteGodProgressUpsertArgs} args - Arguments to update or create a BruteGodProgress.
+     * @example
+     * // Update or create a BruteGodProgress
+     * const bruteGodProgress = await prisma.bruteGodProgress.upsert({
+     *   create: {
+     *     // ... data to create a BruteGodProgress
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the BruteGodProgress we want to update
+     *   }
+     * })
+     */
+    upsert<T extends BruteGodProgressUpsertArgs>(args: SelectSubset<T, BruteGodProgressUpsertArgs<ExtArgs>>): Prisma__BruteGodProgressClient<$Result.GetResult<Prisma.$BruteGodProgressPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of BruteGodProgresses.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {BruteGodProgressCountArgs} args - Arguments to filter BruteGodProgresses to count.
+     * @example
+     * // Count the number of BruteGodProgresses
+     * const count = await prisma.bruteGodProgress.count({
+     *   where: {
+     *     // ... the filter for the BruteGodProgresses we want to count
+     *   }
+     * })
+    **/
+    count<T extends BruteGodProgressCountArgs>(
+      args?: Subset<T, BruteGodProgressCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], BruteGodProgressCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a BruteGodProgress.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {BruteGodProgressAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends BruteGodProgressAggregateArgs>(args: Subset<T, BruteGodProgressAggregateArgs>): Prisma.PrismaPromise<GetBruteGodProgressAggregateType<T>>
+
+    /**
+     * Group by BruteGodProgress.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {BruteGodProgressGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends BruteGodProgressGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: BruteGodProgressGroupByArgs['orderBy'] }
+        : { orderBy?: BruteGodProgressGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, BruteGodProgressGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetBruteGodProgressGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the BruteGodProgress model
+   */
+  readonly fields: BruteGodProgressFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for BruteGodProgress.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__BruteGodProgressClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    brute<T extends BruteDefaultArgs<ExtArgs> = {}>(args?: Subset<T, BruteDefaultArgs<ExtArgs>>): Prisma__BruteClient<$Result.GetResult<Prisma.$BrutePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the BruteGodProgress model
+   */
+  interface BruteGodProgressFieldRefs {
+    readonly id: FieldRef<"BruteGodProgress", 'String'>
+    readonly bruteId: FieldRef<"BruteGodProgress", 'String'>
+    readonly god: FieldRef<"BruteGodProgress", 'GodName'>
+    readonly level: FieldRef<"BruteGodProgress", 'Int'>
+    readonly completedAt: FieldRef<"BruteGodProgress", 'DateTime'>
+    readonly order: FieldRef<"BruteGodProgress", 'Int'>
+    readonly createdAt: FieldRef<"BruteGodProgress", 'DateTime'>
+    readonly updatedAt: FieldRef<"BruteGodProgress", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * BruteGodProgress findUnique
+   */
+  export type BruteGodProgressFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BruteGodProgress
+     */
+    select?: BruteGodProgressSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the BruteGodProgress
+     */
+    omit?: BruteGodProgressOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BruteGodProgressInclude<ExtArgs> | null
+    /**
+     * Filter, which BruteGodProgress to fetch.
+     */
+    where: BruteGodProgressWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * BruteGodProgress findUniqueOrThrow
+   */
+  export type BruteGodProgressFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BruteGodProgress
+     */
+    select?: BruteGodProgressSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the BruteGodProgress
+     */
+    omit?: BruteGodProgressOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BruteGodProgressInclude<ExtArgs> | null
+    /**
+     * Filter, which BruteGodProgress to fetch.
+     */
+    where: BruteGodProgressWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * BruteGodProgress findFirst
+   */
+  export type BruteGodProgressFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BruteGodProgress
+     */
+    select?: BruteGodProgressSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the BruteGodProgress
+     */
+    omit?: BruteGodProgressOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BruteGodProgressInclude<ExtArgs> | null
+    /**
+     * Filter, which BruteGodProgress to fetch.
+     */
+    where?: BruteGodProgressWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of BruteGodProgresses to fetch.
+     */
+    orderBy?: BruteGodProgressOrderByWithRelationInput | BruteGodProgressOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for BruteGodProgresses.
+     */
+    cursor?: BruteGodProgressWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` BruteGodProgresses from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` BruteGodProgresses.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of BruteGodProgresses.
+     */
+    distinct?: BruteGodProgressScalarFieldEnum | BruteGodProgressScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * BruteGodProgress findFirstOrThrow
+   */
+  export type BruteGodProgressFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BruteGodProgress
+     */
+    select?: BruteGodProgressSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the BruteGodProgress
+     */
+    omit?: BruteGodProgressOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BruteGodProgressInclude<ExtArgs> | null
+    /**
+     * Filter, which BruteGodProgress to fetch.
+     */
+    where?: BruteGodProgressWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of BruteGodProgresses to fetch.
+     */
+    orderBy?: BruteGodProgressOrderByWithRelationInput | BruteGodProgressOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for BruteGodProgresses.
+     */
+    cursor?: BruteGodProgressWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` BruteGodProgresses from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` BruteGodProgresses.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of BruteGodProgresses.
+     */
+    distinct?: BruteGodProgressScalarFieldEnum | BruteGodProgressScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * BruteGodProgress findMany
+   */
+  export type BruteGodProgressFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BruteGodProgress
+     */
+    select?: BruteGodProgressSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the BruteGodProgress
+     */
+    omit?: BruteGodProgressOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BruteGodProgressInclude<ExtArgs> | null
+    /**
+     * Filter, which BruteGodProgresses to fetch.
+     */
+    where?: BruteGodProgressWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of BruteGodProgresses to fetch.
+     */
+    orderBy?: BruteGodProgressOrderByWithRelationInput | BruteGodProgressOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing BruteGodProgresses.
+     */
+    cursor?: BruteGodProgressWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` BruteGodProgresses from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` BruteGodProgresses.
+     */
+    skip?: number
+    distinct?: BruteGodProgressScalarFieldEnum | BruteGodProgressScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * BruteGodProgress create
+   */
+  export type BruteGodProgressCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BruteGodProgress
+     */
+    select?: BruteGodProgressSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the BruteGodProgress
+     */
+    omit?: BruteGodProgressOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BruteGodProgressInclude<ExtArgs> | null
+    /**
+     * The data needed to create a BruteGodProgress.
+     */
+    data: XOR<BruteGodProgressCreateInput, BruteGodProgressUncheckedCreateInput>
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * BruteGodProgress createMany
+   */
+  export type BruteGodProgressCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many BruteGodProgresses.
+     */
+    data: BruteGodProgressCreateManyInput | BruteGodProgressCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * BruteGodProgress createManyAndReturn
+   */
+  export type BruteGodProgressCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BruteGodProgress
+     */
+    select?: BruteGodProgressSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the BruteGodProgress
+     */
+    omit?: BruteGodProgressOmit<ExtArgs> | null
+    /**
+     * The data used to create many BruteGodProgresses.
+     */
+    data: BruteGodProgressCreateManyInput | BruteGodProgressCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BruteGodProgressIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * BruteGodProgress update
+   */
+  export type BruteGodProgressUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BruteGodProgress
+     */
+    select?: BruteGodProgressSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the BruteGodProgress
+     */
+    omit?: BruteGodProgressOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BruteGodProgressInclude<ExtArgs> | null
+    /**
+     * The data needed to update a BruteGodProgress.
+     */
+    data: XOR<BruteGodProgressUpdateInput, BruteGodProgressUncheckedUpdateInput>
+    /**
+     * Choose, which BruteGodProgress to update.
+     */
+    where: BruteGodProgressWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * BruteGodProgress updateMany
+   */
+  export type BruteGodProgressUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update BruteGodProgresses.
+     */
+    data: XOR<BruteGodProgressUpdateManyMutationInput, BruteGodProgressUncheckedUpdateManyInput>
+    /**
+     * Filter which BruteGodProgresses to update
+     */
+    where?: BruteGodProgressWhereInput
+    /**
+     * Limit how many BruteGodProgresses to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * BruteGodProgress updateManyAndReturn
+   */
+  export type BruteGodProgressUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BruteGodProgress
+     */
+    select?: BruteGodProgressSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the BruteGodProgress
+     */
+    omit?: BruteGodProgressOmit<ExtArgs> | null
+    /**
+     * The data used to update BruteGodProgresses.
+     */
+    data: XOR<BruteGodProgressUpdateManyMutationInput, BruteGodProgressUncheckedUpdateManyInput>
+    /**
+     * Filter which BruteGodProgresses to update
+     */
+    where?: BruteGodProgressWhereInput
+    /**
+     * Limit how many BruteGodProgresses to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BruteGodProgressIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * BruteGodProgress upsert
+   */
+  export type BruteGodProgressUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BruteGodProgress
+     */
+    select?: BruteGodProgressSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the BruteGodProgress
+     */
+    omit?: BruteGodProgressOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BruteGodProgressInclude<ExtArgs> | null
+    /**
+     * The filter to search for the BruteGodProgress to update in case it exists.
+     */
+    where: BruteGodProgressWhereUniqueInput
+    /**
+     * In case the BruteGodProgress found by the `where` argument doesn't exist, create a new BruteGodProgress with this data.
+     */
+    create: XOR<BruteGodProgressCreateInput, BruteGodProgressUncheckedCreateInput>
+    /**
+     * In case the BruteGodProgress was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<BruteGodProgressUpdateInput, BruteGodProgressUncheckedUpdateInput>
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * BruteGodProgress delete
+   */
+  export type BruteGodProgressDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BruteGodProgress
+     */
+    select?: BruteGodProgressSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the BruteGodProgress
+     */
+    omit?: BruteGodProgressOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BruteGodProgressInclude<ExtArgs> | null
+    /**
+     * Filter which BruteGodProgress to delete.
+     */
+    where: BruteGodProgressWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * BruteGodProgress deleteMany
+   */
+  export type BruteGodProgressDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which BruteGodProgresses to delete
+     */
+    where?: BruteGodProgressWhereInput
+    /**
+     * Limit how many BruteGodProgresses to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * BruteGodProgress without action
+   */
+  export type BruteGodProgressDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BruteGodProgress
+     */
+    select?: BruteGodProgressSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the BruteGodProgress
+     */
+    omit?: BruteGodProgressOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BruteGodProgressInclude<ExtArgs> | null
+  }
+
+
+  /**
    * Enums
    */
 
@@ -66320,6 +67691,12 @@ export namespace Prisma {
     weaponBelt: 'weaponBelt',
     skills: 'skills',
     pets: 'pets',
+    activeGod: 'activeGod',
+    supremeSkill: 'supremeSkill',
+    isGodState: 'isGodState',
+    isFallenGod: 'isFallenGod',
+    fallenGodRitualWins: 'fallenGodRitualWins',
+    lastActiveAt: 'lastActiveAt',
     ascensions: 'ascensions',
     ascendedWeapons: 'ascendedWeapons',
     ascendedSkills: 'ascendedSkills',
@@ -66940,6 +68317,20 @@ export namespace Prisma {
   export type LevelUpOfferScalarFieldEnum = (typeof LevelUpOfferScalarFieldEnum)[keyof typeof LevelUpOfferScalarFieldEnum]
 
 
+  export const BruteGodProgressScalarFieldEnum: {
+    id: 'id',
+    bruteId: 'bruteId',
+    god: 'god',
+    level: 'level',
+    completedAt: 'completedAt',
+    order: 'order',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type BruteGodProgressScalarFieldEnum = (typeof BruteGodProgressScalarFieldEnum)[keyof typeof BruteGodProgressScalarFieldEnum]
+
+
   export const SortOrder: {
     asc: 'asc',
     desc: 'desc'
@@ -67151,6 +68542,20 @@ export namespace Prisma {
    * Reference to a field of type 'PetName'
    */
   export type EnumPetNameFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PetName'>
+    
+
+
+  /**
+   * Reference to a field of type 'GodName'
+   */
+  export type EnumGodNameFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'GodName'>
+    
+
+
+  /**
+   * Reference to a field of type 'GodName[]'
+   */
+  export type ListEnumGodNameFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'GodName[]'>
     
 
 
@@ -67931,6 +69336,12 @@ export namespace Prisma {
     weaponBelt?: EnumWeaponNameNullableListFilter<"Brute">
     skills?: EnumSkillNameNullableListFilter<"Brute">
     pets?: EnumPetNameNullableListFilter<"Brute">
+    activeGod?: EnumGodNameNullableFilter<"Brute"> | $Enums.GodName | null
+    supremeSkill?: StringNullableFilter<"Brute"> | string | null
+    isGodState?: BoolFilter<"Brute"> | boolean
+    isFallenGod?: BoolFilter<"Brute"> | boolean
+    fallenGodRitualWins?: IntFilter<"Brute"> | number
+    lastActiveAt?: DateTimeFilter<"Brute"> | Date | string
     ascensions?: IntFilter<"Brute"> | number
     ascendedWeapons?: EnumWeaponNameNullableListFilter<"Brute">
     ascendedSkills?: EnumSkillNameNullableListFilter<"Brute">
@@ -67961,6 +69372,7 @@ export namespace Prisma {
     clanRoleId?: UuidNullableFilter<"Brute"> | string | null
     user?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
     brutePets?: BrutePetListRelationFilter
+    godProgress?: BruteGodProgressListRelationFilter
     master?: XOR<BruteNullableScalarRelationFilter, BruteWhereInput> | null
     pupils?: BruteListRelationFilter
     clan?: XOR<ClanNullableScalarRelationFilter, ClanWhereInput> | null
@@ -68030,6 +69442,12 @@ export namespace Prisma {
     weaponBelt?: SortOrder
     skills?: SortOrder
     pets?: SortOrder
+    activeGod?: SortOrderInput | SortOrder
+    supremeSkill?: SortOrderInput | SortOrder
+    isGodState?: SortOrder
+    isFallenGod?: SortOrder
+    fallenGodRitualWins?: SortOrder
+    lastActiveAt?: SortOrder
     ascensions?: SortOrder
     ascendedWeapons?: SortOrder
     ascendedSkills?: SortOrder
@@ -68060,6 +69478,7 @@ export namespace Prisma {
     clanRoleId?: SortOrderInput | SortOrder
     user?: UserOrderByWithRelationInput
     brutePets?: BrutePetOrderByRelationAggregateInput
+    godProgress?: BruteGodProgressOrderByRelationAggregateInput
     master?: BruteOrderByWithRelationInput
     pupils?: BruteOrderByRelationAggregateInput
     clan?: ClanOrderByWithRelationInput
@@ -68132,6 +69551,12 @@ export namespace Prisma {
     weaponBelt?: EnumWeaponNameNullableListFilter<"Brute">
     skills?: EnumSkillNameNullableListFilter<"Brute">
     pets?: EnumPetNameNullableListFilter<"Brute">
+    activeGod?: EnumGodNameNullableFilter<"Brute"> | $Enums.GodName | null
+    supremeSkill?: StringNullableFilter<"Brute"> | string | null
+    isGodState?: BoolFilter<"Brute"> | boolean
+    isFallenGod?: BoolFilter<"Brute"> | boolean
+    fallenGodRitualWins?: IntFilter<"Brute"> | number
+    lastActiveAt?: DateTimeFilter<"Brute"> | Date | string
     ascensions?: IntFilter<"Brute"> | number
     ascendedWeapons?: EnumWeaponNameNullableListFilter<"Brute">
     ascendedSkills?: EnumSkillNameNullableListFilter<"Brute">
@@ -68162,6 +69587,7 @@ export namespace Prisma {
     clanRoleId?: UuidNullableFilter<"Brute"> | string | null
     user?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
     brutePets?: BrutePetListRelationFilter
+    godProgress?: BruteGodProgressListRelationFilter
     master?: XOR<BruteNullableScalarRelationFilter, BruteWhereInput> | null
     pupils?: BruteListRelationFilter
     clan?: XOR<ClanNullableScalarRelationFilter, ClanWhereInput> | null
@@ -68231,6 +69657,12 @@ export namespace Prisma {
     weaponBelt?: SortOrder
     skills?: SortOrder
     pets?: SortOrder
+    activeGod?: SortOrderInput | SortOrder
+    supremeSkill?: SortOrderInput | SortOrder
+    isGodState?: SortOrder
+    isFallenGod?: SortOrder
+    fallenGodRitualWins?: SortOrder
+    lastActiveAt?: SortOrder
     ascensions?: SortOrder
     ascendedWeapons?: SortOrder
     ascendedSkills?: SortOrder
@@ -68302,6 +69734,12 @@ export namespace Prisma {
     weaponBelt?: EnumWeaponNameNullableListFilter<"Brute">
     skills?: EnumSkillNameNullableListFilter<"Brute">
     pets?: EnumPetNameNullableListFilter<"Brute">
+    activeGod?: EnumGodNameNullableWithAggregatesFilter<"Brute"> | $Enums.GodName | null
+    supremeSkill?: StringNullableWithAggregatesFilter<"Brute"> | string | null
+    isGodState?: BoolWithAggregatesFilter<"Brute"> | boolean
+    isFallenGod?: BoolWithAggregatesFilter<"Brute"> | boolean
+    fallenGodRitualWins?: IntWithAggregatesFilter<"Brute"> | number
+    lastActiveAt?: DateTimeWithAggregatesFilter<"Brute"> | Date | string
     ascensions?: IntWithAggregatesFilter<"Brute"> | number
     ascendedWeapons?: EnumWeaponNameNullableListFilter<"Brute">
     ascendedSkills?: EnumSkillNameNullableListFilter<"Brute">
@@ -71437,6 +72875,79 @@ export namespace Prisma {
     updatedAt?: DateTimeWithAggregatesFilter<"LevelUpOffer"> | Date | string
   }
 
+  export type BruteGodProgressWhereInput = {
+    AND?: BruteGodProgressWhereInput | BruteGodProgressWhereInput[]
+    OR?: BruteGodProgressWhereInput[]
+    NOT?: BruteGodProgressWhereInput | BruteGodProgressWhereInput[]
+    id?: UuidFilter<"BruteGodProgress"> | string
+    bruteId?: UuidFilter<"BruteGodProgress"> | string
+    god?: EnumGodNameFilter<"BruteGodProgress"> | $Enums.GodName
+    level?: IntFilter<"BruteGodProgress"> | number
+    completedAt?: DateTimeNullableFilter<"BruteGodProgress"> | Date | string | null
+    order?: IntFilter<"BruteGodProgress"> | number
+    createdAt?: DateTimeFilter<"BruteGodProgress"> | Date | string
+    updatedAt?: DateTimeFilter<"BruteGodProgress"> | Date | string
+    brute?: XOR<BruteScalarRelationFilter, BruteWhereInput>
+  }
+
+  export type BruteGodProgressOrderByWithRelationInput = {
+    id?: SortOrder
+    bruteId?: SortOrder
+    god?: SortOrder
+    level?: SortOrder
+    completedAt?: SortOrderInput | SortOrder
+    order?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    brute?: BruteOrderByWithRelationInput
+  }
+
+  export type BruteGodProgressWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    bruteId_god?: BruteGodProgressBruteIdGodCompoundUniqueInput
+    AND?: BruteGodProgressWhereInput | BruteGodProgressWhereInput[]
+    OR?: BruteGodProgressWhereInput[]
+    NOT?: BruteGodProgressWhereInput | BruteGodProgressWhereInput[]
+    bruteId?: UuidFilter<"BruteGodProgress"> | string
+    god?: EnumGodNameFilter<"BruteGodProgress"> | $Enums.GodName
+    level?: IntFilter<"BruteGodProgress"> | number
+    completedAt?: DateTimeNullableFilter<"BruteGodProgress"> | Date | string | null
+    order?: IntFilter<"BruteGodProgress"> | number
+    createdAt?: DateTimeFilter<"BruteGodProgress"> | Date | string
+    updatedAt?: DateTimeFilter<"BruteGodProgress"> | Date | string
+    brute?: XOR<BruteScalarRelationFilter, BruteWhereInput>
+  }, "id" | "id" | "bruteId_god">
+
+  export type BruteGodProgressOrderByWithAggregationInput = {
+    id?: SortOrder
+    bruteId?: SortOrder
+    god?: SortOrder
+    level?: SortOrder
+    completedAt?: SortOrderInput | SortOrder
+    order?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: BruteGodProgressCountOrderByAggregateInput
+    _avg?: BruteGodProgressAvgOrderByAggregateInput
+    _max?: BruteGodProgressMaxOrderByAggregateInput
+    _min?: BruteGodProgressMinOrderByAggregateInput
+    _sum?: BruteGodProgressSumOrderByAggregateInput
+  }
+
+  export type BruteGodProgressScalarWhereWithAggregatesInput = {
+    AND?: BruteGodProgressScalarWhereWithAggregatesInput | BruteGodProgressScalarWhereWithAggregatesInput[]
+    OR?: BruteGodProgressScalarWhereWithAggregatesInput[]
+    NOT?: BruteGodProgressScalarWhereWithAggregatesInput | BruteGodProgressScalarWhereWithAggregatesInput[]
+    id?: UuidWithAggregatesFilter<"BruteGodProgress"> | string
+    bruteId?: UuidWithAggregatesFilter<"BruteGodProgress"> | string
+    god?: EnumGodNameWithAggregatesFilter<"BruteGodProgress"> | $Enums.GodName
+    level?: IntWithAggregatesFilter<"BruteGodProgress"> | number
+    completedAt?: DateTimeNullableWithAggregatesFilter<"BruteGodProgress"> | Date | string | null
+    order?: IntWithAggregatesFilter<"BruteGodProgress"> | number
+    createdAt?: DateTimeWithAggregatesFilter<"BruteGodProgress"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"BruteGodProgress"> | Date | string
+  }
+
   export type UserCreateInput = {
     id: string
     appealReference?: string
@@ -72005,6 +73516,12 @@ export namespace Prisma {
     weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
+    activeGod?: $Enums.GodName | null
+    supremeSkill?: string | null
+    isGodState?: boolean
+    isFallenGod?: boolean
+    fallenGodRitualWins?: number
+    lastActiveAt?: Date | string
     ascensions?: number
     ascendedWeapons?: BruteCreateascendedWeaponsInput | $Enums.WeaponName[]
     ascendedSkills?: BruteCreateascendedSkillsInput | $Enums.SkillName[]
@@ -72030,6 +73547,7 @@ export namespace Prisma {
     resets?: number
     user?: UserCreateNestedOneWithoutBrutesInput
     brutePets?: BrutePetCreateNestedManyWithoutBruteInput
+    godProgress?: BruteGodProgressCreateNestedManyWithoutBruteInput
     master?: BruteCreateNestedOneWithoutPupilsInput
     pupils?: BruteCreateNestedManyWithoutMasterInput
     clan?: ClanCreateNestedOneWithoutBrutesInput
@@ -72099,6 +73617,12 @@ export namespace Prisma {
     weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
+    activeGod?: $Enums.GodName | null
+    supremeSkill?: string | null
+    isGodState?: boolean
+    isFallenGod?: boolean
+    fallenGodRitualWins?: number
+    lastActiveAt?: Date | string
     ascensions?: number
     ascendedWeapons?: BruteCreateascendedWeaponsInput | $Enums.WeaponName[]
     ascendedSkills?: BruteCreateascendedSkillsInput | $Enums.SkillName[]
@@ -72128,6 +73652,7 @@ export namespace Prisma {
     resets?: number
     clanRoleId?: string | null
     brutePets?: BrutePetUncheckedCreateNestedManyWithoutBruteInput
+    godProgress?: BruteGodProgressUncheckedCreateNestedManyWithoutBruteInput
     pupils?: BruteUncheckedCreateNestedManyWithoutMasterInput
     fights?: FightUncheckedCreateNestedManyWithoutBrute1Input
     fightsAsAdversary?: FightUncheckedCreateNestedManyWithoutBrute2Input
@@ -72191,6 +73716,12 @@ export namespace Prisma {
     weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
+    activeGod?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
+    supremeSkill?: NullableStringFieldUpdateOperationsInput | string | null
+    isGodState?: BoolFieldUpdateOperationsInput | boolean
+    isFallenGod?: BoolFieldUpdateOperationsInput | boolean
+    fallenGodRitualWins?: IntFieldUpdateOperationsInput | number
+    lastActiveAt?: DateTimeFieldUpdateOperationsInput | Date | string
     ascensions?: IntFieldUpdateOperationsInput | number
     ascendedWeapons?: BruteUpdateascendedWeaponsInput | $Enums.WeaponName[]
     ascendedSkills?: BruteUpdateascendedSkillsInput | $Enums.SkillName[]
@@ -72216,6 +73747,7 @@ export namespace Prisma {
     resets?: IntFieldUpdateOperationsInput | number
     user?: UserUpdateOneWithoutBrutesNestedInput
     brutePets?: BrutePetUpdateManyWithoutBruteNestedInput
+    godProgress?: BruteGodProgressUpdateManyWithoutBruteNestedInput
     master?: BruteUpdateOneWithoutPupilsNestedInput
     pupils?: BruteUpdateManyWithoutMasterNestedInput
     clan?: ClanUpdateOneWithoutBrutesNestedInput
@@ -72285,6 +73817,12 @@ export namespace Prisma {
     weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
+    activeGod?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
+    supremeSkill?: NullableStringFieldUpdateOperationsInput | string | null
+    isGodState?: BoolFieldUpdateOperationsInput | boolean
+    isFallenGod?: BoolFieldUpdateOperationsInput | boolean
+    fallenGodRitualWins?: IntFieldUpdateOperationsInput | number
+    lastActiveAt?: DateTimeFieldUpdateOperationsInput | Date | string
     ascensions?: IntFieldUpdateOperationsInput | number
     ascendedWeapons?: BruteUpdateascendedWeaponsInput | $Enums.WeaponName[]
     ascendedSkills?: BruteUpdateascendedSkillsInput | $Enums.SkillName[]
@@ -72314,6 +73852,7 @@ export namespace Prisma {
     resets?: IntFieldUpdateOperationsInput | number
     clanRoleId?: NullableStringFieldUpdateOperationsInput | string | null
     brutePets?: BrutePetUncheckedUpdateManyWithoutBruteNestedInput
+    godProgress?: BruteGodProgressUncheckedUpdateManyWithoutBruteNestedInput
     pupils?: BruteUncheckedUpdateManyWithoutMasterNestedInput
     fights?: FightUncheckedUpdateManyWithoutBrute1NestedInput
     fightsAsAdversary?: FightUncheckedUpdateManyWithoutBrute2NestedInput
@@ -72378,6 +73917,12 @@ export namespace Prisma {
     weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
+    activeGod?: $Enums.GodName | null
+    supremeSkill?: string | null
+    isGodState?: boolean
+    isFallenGod?: boolean
+    fallenGodRitualWins?: number
+    lastActiveAt?: Date | string
     ascensions?: number
     ascendedWeapons?: BruteCreateascendedWeaponsInput | $Enums.WeaponName[]
     ascendedSkills?: BruteCreateascendedSkillsInput | $Enums.SkillName[]
@@ -72440,6 +73985,12 @@ export namespace Prisma {
     weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
+    activeGod?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
+    supremeSkill?: NullableStringFieldUpdateOperationsInput | string | null
+    isGodState?: BoolFieldUpdateOperationsInput | boolean
+    isFallenGod?: BoolFieldUpdateOperationsInput | boolean
+    fallenGodRitualWins?: IntFieldUpdateOperationsInput | number
+    lastActiveAt?: DateTimeFieldUpdateOperationsInput | Date | string
     ascensions?: IntFieldUpdateOperationsInput | number
     ascendedWeapons?: BruteUpdateascendedWeaponsInput | $Enums.WeaponName[]
     ascendedSkills?: BruteUpdateascendedSkillsInput | $Enums.SkillName[]
@@ -72498,6 +74049,12 @@ export namespace Prisma {
     weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
+    activeGod?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
+    supremeSkill?: NullableStringFieldUpdateOperationsInput | string | null
+    isGodState?: BoolFieldUpdateOperationsInput | boolean
+    isFallenGod?: BoolFieldUpdateOperationsInput | boolean
+    fallenGodRitualWins?: IntFieldUpdateOperationsInput | number
+    lastActiveAt?: DateTimeFieldUpdateOperationsInput | Date | string
     ascensions?: IntFieldUpdateOperationsInput | number
     ascendedWeapons?: BruteUpdateascendedWeaponsInput | $Enums.WeaponName[]
     ascendedSkills?: BruteUpdateascendedSkillsInput | $Enums.SkillName[]
@@ -75747,6 +77304,82 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type BruteGodProgressCreateInput = {
+    id?: string
+    god: $Enums.GodName
+    level?: number
+    completedAt?: Date | string | null
+    order: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    brute: BruteCreateNestedOneWithoutGodProgressInput
+  }
+
+  export type BruteGodProgressUncheckedCreateInput = {
+    id?: string
+    bruteId: string
+    god: $Enums.GodName
+    level?: number
+    completedAt?: Date | string | null
+    order: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type BruteGodProgressUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    god?: EnumGodNameFieldUpdateOperationsInput | $Enums.GodName
+    level?: IntFieldUpdateOperationsInput | number
+    completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    order?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    brute?: BruteUpdateOneRequiredWithoutGodProgressNestedInput
+  }
+
+  export type BruteGodProgressUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    bruteId?: StringFieldUpdateOperationsInput | string
+    god?: EnumGodNameFieldUpdateOperationsInput | $Enums.GodName
+    level?: IntFieldUpdateOperationsInput | number
+    completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    order?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type BruteGodProgressCreateManyInput = {
+    id?: string
+    bruteId: string
+    god: $Enums.GodName
+    level?: number
+    completedAt?: Date | string | null
+    order: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type BruteGodProgressUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    god?: EnumGodNameFieldUpdateOperationsInput | $Enums.GodName
+    level?: IntFieldUpdateOperationsInput | number
+    completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    order?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type BruteGodProgressUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    bruteId?: StringFieldUpdateOperationsInput | string
+    god?: EnumGodNameFieldUpdateOperationsInput | $Enums.GodName
+    level?: IntFieldUpdateOperationsInput | number
+    completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    order?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type UuidFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel>
     in?: string[] | ListStringFieldRefInput<$PrismaModel>
@@ -76488,10 +78121,23 @@ export namespace Prisma {
     isEmpty?: boolean
   }
 
+  export type EnumGodNameNullableFilter<$PrismaModel = never> = {
+    equals?: $Enums.GodName | EnumGodNameFieldRefInput<$PrismaModel> | null
+    in?: $Enums.GodName[] | ListEnumGodNameFieldRefInput<$PrismaModel> | null
+    notIn?: $Enums.GodName[] | ListEnumGodNameFieldRefInput<$PrismaModel> | null
+    not?: NestedEnumGodNameNullableFilter<$PrismaModel> | $Enums.GodName | null
+  }
+
   export type BrutePetListRelationFilter = {
     every?: BrutePetWhereInput
     some?: BrutePetWhereInput
     none?: BrutePetWhereInput
+  }
+
+  export type BruteGodProgressListRelationFilter = {
+    every?: BruteGodProgressWhereInput
+    some?: BruteGodProgressWhereInput
+    none?: BruteGodProgressWhereInput
   }
 
   export type ClanNullableScalarRelationFilter = {
@@ -76607,6 +78253,10 @@ export namespace Prisma {
     _count?: SortOrder
   }
 
+  export type BruteGodProgressOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
   export type LogOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
@@ -76696,6 +78346,12 @@ export namespace Prisma {
     weaponBelt?: SortOrder
     skills?: SortOrder
     pets?: SortOrder
+    activeGod?: SortOrder
+    supremeSkill?: SortOrder
+    isGodState?: SortOrder
+    isFallenGod?: SortOrder
+    fallenGodRitualWins?: SortOrder
+    lastActiveAt?: SortOrder
     ascensions?: SortOrder
     ascendedWeapons?: SortOrder
     ascendedSkills?: SortOrder
@@ -76742,6 +78398,7 @@ export namespace Prisma {
     speedModifier?: SortOrder
     speedValue?: SortOrder
     ranking?: SortOrder
+    fallenGodRitualWins?: SortOrder
     ascensions?: SortOrder
     pupilsCount?: SortOrder
     currentTournamentStepWatched?: SortOrder
@@ -76781,6 +78438,12 @@ export namespace Prisma {
     userId?: SortOrder
     body?: SortOrder
     colors?: SortOrder
+    activeGod?: SortOrder
+    supremeSkill?: SortOrder
+    isGodState?: SortOrder
+    isFallenGod?: SortOrder
+    fallenGodRitualWins?: SortOrder
+    lastActiveAt?: SortOrder
     ascensions?: SortOrder
     masterId?: SortOrder
     pupilsCount?: SortOrder
@@ -76835,6 +78498,12 @@ export namespace Prisma {
     userId?: SortOrder
     body?: SortOrder
     colors?: SortOrder
+    activeGod?: SortOrder
+    supremeSkill?: SortOrder
+    isGodState?: SortOrder
+    isFallenGod?: SortOrder
+    fallenGodRitualWins?: SortOrder
+    lastActiveAt?: SortOrder
     ascensions?: SortOrder
     masterId?: SortOrder
     pupilsCount?: SortOrder
@@ -76878,6 +78547,7 @@ export namespace Prisma {
     speedModifier?: SortOrder
     speedValue?: SortOrder
     ranking?: SortOrder
+    fallenGodRitualWins?: SortOrder
     ascensions?: SortOrder
     pupilsCount?: SortOrder
     currentTournamentStepWatched?: SortOrder
@@ -76914,6 +78584,16 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumGenderFilter<$PrismaModel>
     _max?: NestedEnumGenderFilter<$PrismaModel>
+  }
+
+  export type EnumGodNameNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.GodName | EnumGodNameFieldRefInput<$PrismaModel> | null
+    in?: $Enums.GodName[] | ListEnumGodNameFieldRefInput<$PrismaModel> | null
+    notIn?: $Enums.GodName[] | ListEnumGodNameFieldRefInput<$PrismaModel> | null
+    not?: NestedEnumGodNameNullableWithAggregatesFilter<$PrismaModel> | $Enums.GodName | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedEnumGodNameNullableFilter<$PrismaModel>
+    _max?: NestedEnumGodNameNullableFilter<$PrismaModel>
   }
 
   export type EnumPetNameFilter<$PrismaModel = never> = {
@@ -79274,6 +80954,71 @@ export namespace Prisma {
     chosenOptionIndex?: SortOrder
   }
 
+  export type EnumGodNameFilter<$PrismaModel = never> = {
+    equals?: $Enums.GodName | EnumGodNameFieldRefInput<$PrismaModel>
+    in?: $Enums.GodName[] | ListEnumGodNameFieldRefInput<$PrismaModel>
+    notIn?: $Enums.GodName[] | ListEnumGodNameFieldRefInput<$PrismaModel>
+    not?: NestedEnumGodNameFilter<$PrismaModel> | $Enums.GodName
+  }
+
+  export type BruteGodProgressBruteIdGodCompoundUniqueInput = {
+    bruteId: string
+    god: $Enums.GodName
+  }
+
+  export type BruteGodProgressCountOrderByAggregateInput = {
+    id?: SortOrder
+    bruteId?: SortOrder
+    god?: SortOrder
+    level?: SortOrder
+    completedAt?: SortOrder
+    order?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type BruteGodProgressAvgOrderByAggregateInput = {
+    level?: SortOrder
+    order?: SortOrder
+  }
+
+  export type BruteGodProgressMaxOrderByAggregateInput = {
+    id?: SortOrder
+    bruteId?: SortOrder
+    god?: SortOrder
+    level?: SortOrder
+    completedAt?: SortOrder
+    order?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type BruteGodProgressMinOrderByAggregateInput = {
+    id?: SortOrder
+    bruteId?: SortOrder
+    god?: SortOrder
+    level?: SortOrder
+    completedAt?: SortOrder
+    order?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type BruteGodProgressSumOrderByAggregateInput = {
+    level?: SortOrder
+    order?: SortOrder
+  }
+
+  export type EnumGodNameWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.GodName | EnumGodNameFieldRefInput<$PrismaModel>
+    in?: $Enums.GodName[] | ListEnumGodNameFieldRefInput<$PrismaModel>
+    notIn?: $Enums.GodName[] | ListEnumGodNameFieldRefInput<$PrismaModel>
+    not?: NestedEnumGodNameWithAggregatesFilter<$PrismaModel> | $Enums.GodName
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumGodNameFilter<$PrismaModel>
+    _max?: NestedEnumGodNameFilter<$PrismaModel>
+  }
+
   export type UserCreateipsInput = {
     set: string[]
   }
@@ -80214,6 +81959,13 @@ export namespace Prisma {
     connect?: BrutePetWhereUniqueInput | BrutePetWhereUniqueInput[]
   }
 
+  export type BruteGodProgressCreateNestedManyWithoutBruteInput = {
+    create?: XOR<BruteGodProgressCreateWithoutBruteInput, BruteGodProgressUncheckedCreateWithoutBruteInput> | BruteGodProgressCreateWithoutBruteInput[] | BruteGodProgressUncheckedCreateWithoutBruteInput[]
+    connectOrCreate?: BruteGodProgressCreateOrConnectWithoutBruteInput | BruteGodProgressCreateOrConnectWithoutBruteInput[]
+    createMany?: BruteGodProgressCreateManyBruteInputEnvelope
+    connect?: BruteGodProgressWhereUniqueInput | BruteGodProgressWhereUniqueInput[]
+  }
+
   export type BruteCreateNestedOneWithoutPupilsInput = {
     create?: XOR<BruteCreateWithoutPupilsInput, BruteUncheckedCreateWithoutPupilsInput>
     connectOrCreate?: BruteCreateOrConnectWithoutPupilsInput
@@ -80443,6 +82195,13 @@ export namespace Prisma {
     connectOrCreate?: BrutePetCreateOrConnectWithoutBruteInput | BrutePetCreateOrConnectWithoutBruteInput[]
     createMany?: BrutePetCreateManyBruteInputEnvelope
     connect?: BrutePetWhereUniqueInput | BrutePetWhereUniqueInput[]
+  }
+
+  export type BruteGodProgressUncheckedCreateNestedManyWithoutBruteInput = {
+    create?: XOR<BruteGodProgressCreateWithoutBruteInput, BruteGodProgressUncheckedCreateWithoutBruteInput> | BruteGodProgressCreateWithoutBruteInput[] | BruteGodProgressUncheckedCreateWithoutBruteInput[]
+    connectOrCreate?: BruteGodProgressCreateOrConnectWithoutBruteInput | BruteGodProgressCreateOrConnectWithoutBruteInput[]
+    createMany?: BruteGodProgressCreateManyBruteInputEnvelope
+    connect?: BruteGodProgressWhereUniqueInput | BruteGodProgressWhereUniqueInput[]
   }
 
   export type BruteUncheckedCreateNestedManyWithoutMasterInput = {
@@ -80681,6 +82440,10 @@ export namespace Prisma {
     push?: $Enums.PetName | $Enums.PetName[]
   }
 
+  export type NullableEnumGodNameFieldUpdateOperationsInput = {
+    set?: $Enums.GodName | null
+  }
+
   export type BruteUpdateascendedWeaponsInput = {
     set?: $Enums.WeaponName[]
     push?: $Enums.WeaponName | $Enums.WeaponName[]
@@ -80718,6 +82481,20 @@ export namespace Prisma {
     update?: BrutePetUpdateWithWhereUniqueWithoutBruteInput | BrutePetUpdateWithWhereUniqueWithoutBruteInput[]
     updateMany?: BrutePetUpdateManyWithWhereWithoutBruteInput | BrutePetUpdateManyWithWhereWithoutBruteInput[]
     deleteMany?: BrutePetScalarWhereInput | BrutePetScalarWhereInput[]
+  }
+
+  export type BruteGodProgressUpdateManyWithoutBruteNestedInput = {
+    create?: XOR<BruteGodProgressCreateWithoutBruteInput, BruteGodProgressUncheckedCreateWithoutBruteInput> | BruteGodProgressCreateWithoutBruteInput[] | BruteGodProgressUncheckedCreateWithoutBruteInput[]
+    connectOrCreate?: BruteGodProgressCreateOrConnectWithoutBruteInput | BruteGodProgressCreateOrConnectWithoutBruteInput[]
+    upsert?: BruteGodProgressUpsertWithWhereUniqueWithoutBruteInput | BruteGodProgressUpsertWithWhereUniqueWithoutBruteInput[]
+    createMany?: BruteGodProgressCreateManyBruteInputEnvelope
+    set?: BruteGodProgressWhereUniqueInput | BruteGodProgressWhereUniqueInput[]
+    disconnect?: BruteGodProgressWhereUniqueInput | BruteGodProgressWhereUniqueInput[]
+    delete?: BruteGodProgressWhereUniqueInput | BruteGodProgressWhereUniqueInput[]
+    connect?: BruteGodProgressWhereUniqueInput | BruteGodProgressWhereUniqueInput[]
+    update?: BruteGodProgressUpdateWithWhereUniqueWithoutBruteInput | BruteGodProgressUpdateWithWhereUniqueWithoutBruteInput[]
+    updateMany?: BruteGodProgressUpdateManyWithWhereWithoutBruteInput | BruteGodProgressUpdateManyWithWhereWithoutBruteInput[]
+    deleteMany?: BruteGodProgressScalarWhereInput | BruteGodProgressScalarWhereInput[]
   }
 
   export type BruteUpdateOneWithoutPupilsNestedInput = {
@@ -81170,6 +82947,20 @@ export namespace Prisma {
     update?: BrutePetUpdateWithWhereUniqueWithoutBruteInput | BrutePetUpdateWithWhereUniqueWithoutBruteInput[]
     updateMany?: BrutePetUpdateManyWithWhereWithoutBruteInput | BrutePetUpdateManyWithWhereWithoutBruteInput[]
     deleteMany?: BrutePetScalarWhereInput | BrutePetScalarWhereInput[]
+  }
+
+  export type BruteGodProgressUncheckedUpdateManyWithoutBruteNestedInput = {
+    create?: XOR<BruteGodProgressCreateWithoutBruteInput, BruteGodProgressUncheckedCreateWithoutBruteInput> | BruteGodProgressCreateWithoutBruteInput[] | BruteGodProgressUncheckedCreateWithoutBruteInput[]
+    connectOrCreate?: BruteGodProgressCreateOrConnectWithoutBruteInput | BruteGodProgressCreateOrConnectWithoutBruteInput[]
+    upsert?: BruteGodProgressUpsertWithWhereUniqueWithoutBruteInput | BruteGodProgressUpsertWithWhereUniqueWithoutBruteInput[]
+    createMany?: BruteGodProgressCreateManyBruteInputEnvelope
+    set?: BruteGodProgressWhereUniqueInput | BruteGodProgressWhereUniqueInput[]
+    disconnect?: BruteGodProgressWhereUniqueInput | BruteGodProgressWhereUniqueInput[]
+    delete?: BruteGodProgressWhereUniqueInput | BruteGodProgressWhereUniqueInput[]
+    connect?: BruteGodProgressWhereUniqueInput | BruteGodProgressWhereUniqueInput[]
+    update?: BruteGodProgressUpdateWithWhereUniqueWithoutBruteInput | BruteGodProgressUpdateWithWhereUniqueWithoutBruteInput[]
+    updateMany?: BruteGodProgressUpdateManyWithWhereWithoutBruteInput | BruteGodProgressUpdateManyWithWhereWithoutBruteInput[]
+    deleteMany?: BruteGodProgressScalarWhereInput | BruteGodProgressScalarWhereInput[]
   }
 
   export type BruteUncheckedUpdateManyWithoutMasterNestedInput = {
@@ -83523,6 +85314,24 @@ export namespace Prisma {
     update?: XOR<XOR<BruteUpdateToOneWithWhereWithoutLevelUpOffersInput, BruteUpdateWithoutLevelUpOffersInput>, BruteUncheckedUpdateWithoutLevelUpOffersInput>
   }
 
+  export type BruteCreateNestedOneWithoutGodProgressInput = {
+    create?: XOR<BruteCreateWithoutGodProgressInput, BruteUncheckedCreateWithoutGodProgressInput>
+    connectOrCreate?: BruteCreateOrConnectWithoutGodProgressInput
+    connect?: BruteWhereUniqueInput
+  }
+
+  export type EnumGodNameFieldUpdateOperationsInput = {
+    set?: $Enums.GodName
+  }
+
+  export type BruteUpdateOneRequiredWithoutGodProgressNestedInput = {
+    create?: XOR<BruteCreateWithoutGodProgressInput, BruteUncheckedCreateWithoutGodProgressInput>
+    connectOrCreate?: BruteCreateOrConnectWithoutGodProgressInput
+    upsert?: BruteUpsertWithoutGodProgressInput
+    connect?: BruteWhereUniqueInput
+    update?: XOR<XOR<BruteUpdateToOneWithWhereWithoutGodProgressInput, BruteUpdateWithoutGodProgressInput>, BruteUncheckedUpdateWithoutGodProgressInput>
+  }
+
   export type NestedUuidFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel>
     in?: string[] | ListStringFieldRefInput<$PrismaModel>
@@ -83815,6 +85624,13 @@ export namespace Prisma {
     not?: NestedEnumGenderFilter<$PrismaModel> | $Enums.Gender
   }
 
+  export type NestedEnumGodNameNullableFilter<$PrismaModel = never> = {
+    equals?: $Enums.GodName | EnumGodNameFieldRefInput<$PrismaModel> | null
+    in?: $Enums.GodName[] | ListEnumGodNameFieldRefInput<$PrismaModel> | null
+    notIn?: $Enums.GodName[] | ListEnumGodNameFieldRefInput<$PrismaModel> | null
+    not?: NestedEnumGodNameNullableFilter<$PrismaModel> | $Enums.GodName | null
+  }
+
   export type NestedFloatWithAggregatesFilter<$PrismaModel = never> = {
     equals?: number | FloatFieldRefInput<$PrismaModel>
     in?: number[] | ListFloatFieldRefInput<$PrismaModel>
@@ -83839,6 +85655,16 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumGenderFilter<$PrismaModel>
     _max?: NestedEnumGenderFilter<$PrismaModel>
+  }
+
+  export type NestedEnumGodNameNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.GodName | EnumGodNameFieldRefInput<$PrismaModel> | null
+    in?: $Enums.GodName[] | ListEnumGodNameFieldRefInput<$PrismaModel> | null
+    notIn?: $Enums.GodName[] | ListEnumGodNameFieldRefInput<$PrismaModel> | null
+    not?: NestedEnumGodNameNullableWithAggregatesFilter<$PrismaModel> | $Enums.GodName | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedEnumGodNameNullableFilter<$PrismaModel>
+    _max?: NestedEnumGodNameNullableFilter<$PrismaModel>
   }
 
   export type NestedEnumPetNameFilter<$PrismaModel = never> = {
@@ -84244,6 +86070,23 @@ export namespace Prisma {
     _max?: NestedEnumCurrencyTypeFilter<$PrismaModel>
   }
 
+  export type NestedEnumGodNameFilter<$PrismaModel = never> = {
+    equals?: $Enums.GodName | EnumGodNameFieldRefInput<$PrismaModel>
+    in?: $Enums.GodName[] | ListEnumGodNameFieldRefInput<$PrismaModel>
+    notIn?: $Enums.GodName[] | ListEnumGodNameFieldRefInput<$PrismaModel>
+    not?: NestedEnumGodNameFilter<$PrismaModel> | $Enums.GodName
+  }
+
+  export type NestedEnumGodNameWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.GodName | EnumGodNameFieldRefInput<$PrismaModel>
+    in?: $Enums.GodName[] | ListEnumGodNameFieldRefInput<$PrismaModel>
+    notIn?: $Enums.GodName[] | ListEnumGodNameFieldRefInput<$PrismaModel>
+    not?: NestedEnumGodNameWithAggregatesFilter<$PrismaModel> | $Enums.GodName
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumGodNameFilter<$PrismaModel>
+    _max?: NestedEnumGodNameFilter<$PrismaModel>
+  }
+
   export type AccountObservationCreateWithoutUserInput = {
     id: string
     browserId: string
@@ -84364,6 +86207,12 @@ export namespace Prisma {
     weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
+    activeGod?: $Enums.GodName | null
+    supremeSkill?: string | null
+    isGodState?: boolean
+    isFallenGod?: boolean
+    fallenGodRitualWins?: number
+    lastActiveAt?: Date | string
     ascensions?: number
     ascendedWeapons?: BruteCreateascendedWeaponsInput | $Enums.WeaponName[]
     ascendedSkills?: BruteCreateascendedSkillsInput | $Enums.SkillName[]
@@ -84388,6 +86237,7 @@ export namespace Prisma {
     tournamentWins?: number
     resets?: number
     brutePets?: BrutePetCreateNestedManyWithoutBruteInput
+    godProgress?: BruteGodProgressCreateNestedManyWithoutBruteInput
     master?: BruteCreateNestedOneWithoutPupilsInput
     pupils?: BruteCreateNestedManyWithoutMasterInput
     clan?: ClanCreateNestedOneWithoutBrutesInput
@@ -84456,6 +86306,12 @@ export namespace Prisma {
     weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
+    activeGod?: $Enums.GodName | null
+    supremeSkill?: string | null
+    isGodState?: boolean
+    isFallenGod?: boolean
+    fallenGodRitualWins?: number
+    lastActiveAt?: Date | string
     ascensions?: number
     ascendedWeapons?: BruteCreateascendedWeaponsInput | $Enums.WeaponName[]
     ascendedSkills?: BruteCreateascendedSkillsInput | $Enums.SkillName[]
@@ -84485,6 +86341,7 @@ export namespace Prisma {
     resets?: number
     clanRoleId?: string | null
     brutePets?: BrutePetUncheckedCreateNestedManyWithoutBruteInput
+    godProgress?: BruteGodProgressUncheckedCreateNestedManyWithoutBruteInput
     pupils?: BruteUncheckedCreateNestedManyWithoutMasterInput
     fights?: FightUncheckedCreateNestedManyWithoutBrute1Input
     fightsAsAdversary?: FightUncheckedCreateNestedManyWithoutBrute2Input
@@ -84762,6 +86619,12 @@ export namespace Prisma {
     weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
+    activeGod?: $Enums.GodName | null
+    supremeSkill?: string | null
+    isGodState?: boolean
+    isFallenGod?: boolean
+    fallenGodRitualWins?: number
+    lastActiveAt?: Date | string
     ascensions?: number
     ascendedWeapons?: BruteCreateascendedWeaponsInput | $Enums.WeaponName[]
     ascendedSkills?: BruteCreateascendedSkillsInput | $Enums.SkillName[]
@@ -84787,6 +86650,7 @@ export namespace Prisma {
     resets?: number
     user?: UserCreateNestedOneWithoutBrutesInput
     brutePets?: BrutePetCreateNestedManyWithoutBruteInput
+    godProgress?: BruteGodProgressCreateNestedManyWithoutBruteInput
     master?: BruteCreateNestedOneWithoutPupilsInput
     pupils?: BruteCreateNestedManyWithoutMasterInput
     clan?: ClanCreateNestedOneWithoutBrutesInput
@@ -84855,6 +86719,12 @@ export namespace Prisma {
     weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
+    activeGod?: $Enums.GodName | null
+    supremeSkill?: string | null
+    isGodState?: boolean
+    isFallenGod?: boolean
+    fallenGodRitualWins?: number
+    lastActiveAt?: Date | string
     ascensions?: number
     ascendedWeapons?: BruteCreateascendedWeaponsInput | $Enums.WeaponName[]
     ascendedSkills?: BruteCreateascendedSkillsInput | $Enums.SkillName[]
@@ -84884,6 +86754,7 @@ export namespace Prisma {
     resets?: number
     clanRoleId?: string | null
     brutePets?: BrutePetUncheckedCreateNestedManyWithoutBruteInput
+    godProgress?: BruteGodProgressUncheckedCreateNestedManyWithoutBruteInput
     pupils?: BruteUncheckedCreateNestedManyWithoutMasterInput
     fights?: FightUncheckedCreateNestedManyWithoutBrute1Input
     fightsAsAdversary?: FightUncheckedCreateNestedManyWithoutBrute2Input
@@ -85285,6 +87156,12 @@ export namespace Prisma {
     weaponBelt?: EnumWeaponNameNullableListFilter<"Brute">
     skills?: EnumSkillNameNullableListFilter<"Brute">
     pets?: EnumPetNameNullableListFilter<"Brute">
+    activeGod?: EnumGodNameNullableFilter<"Brute"> | $Enums.GodName | null
+    supremeSkill?: StringNullableFilter<"Brute"> | string | null
+    isGodState?: BoolFilter<"Brute"> | boolean
+    isFallenGod?: BoolFilter<"Brute"> | boolean
+    fallenGodRitualWins?: IntFilter<"Brute"> | number
+    lastActiveAt?: DateTimeFilter<"Brute"> | Date | string
     ascensions?: IntFilter<"Brute"> | number
     ascendedWeapons?: EnumWeaponNameNullableListFilter<"Brute">
     ascendedSkills?: EnumSkillNameNullableListFilter<"Brute">
@@ -86301,6 +88178,12 @@ export namespace Prisma {
     weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
+    activeGod?: $Enums.GodName | null
+    supremeSkill?: string | null
+    isGodState?: boolean
+    isFallenGod?: boolean
+    fallenGodRitualWins?: number
+    lastActiveAt?: Date | string
     ascensions?: number
     ascendedWeapons?: BruteCreateascendedWeaponsInput | $Enums.WeaponName[]
     ascendedSkills?: BruteCreateascendedSkillsInput | $Enums.SkillName[]
@@ -86326,6 +88209,7 @@ export namespace Prisma {
     resets?: number
     user?: UserCreateNestedOneWithoutBrutesInput
     brutePets?: BrutePetCreateNestedManyWithoutBruteInput
+    godProgress?: BruteGodProgressCreateNestedManyWithoutBruteInput
     master?: BruteCreateNestedOneWithoutPupilsInput
     pupils?: BruteCreateNestedManyWithoutMasterInput
     clan?: ClanCreateNestedOneWithoutBrutesInput
@@ -86394,6 +88278,12 @@ export namespace Prisma {
     weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
+    activeGod?: $Enums.GodName | null
+    supremeSkill?: string | null
+    isGodState?: boolean
+    isFallenGod?: boolean
+    fallenGodRitualWins?: number
+    lastActiveAt?: Date | string
     ascensions?: number
     ascendedWeapons?: BruteCreateascendedWeaponsInput | $Enums.WeaponName[]
     ascendedSkills?: BruteCreateascendedSkillsInput | $Enums.SkillName[]
@@ -86423,6 +88313,7 @@ export namespace Prisma {
     resets?: number
     clanRoleId?: string | null
     brutePets?: BrutePetUncheckedCreateNestedManyWithoutBruteInput
+    godProgress?: BruteGodProgressUncheckedCreateNestedManyWithoutBruteInput
     pupils?: BruteUncheckedCreateNestedManyWithoutMasterInput
     fights?: FightUncheckedCreateNestedManyWithoutBrute1Input
     fightsAsAdversary?: FightUncheckedCreateNestedManyWithoutBrute2Input
@@ -86610,6 +88501,12 @@ export namespace Prisma {
     weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
+    activeGod?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
+    supremeSkill?: NullableStringFieldUpdateOperationsInput | string | null
+    isGodState?: BoolFieldUpdateOperationsInput | boolean
+    isFallenGod?: BoolFieldUpdateOperationsInput | boolean
+    fallenGodRitualWins?: IntFieldUpdateOperationsInput | number
+    lastActiveAt?: DateTimeFieldUpdateOperationsInput | Date | string
     ascensions?: IntFieldUpdateOperationsInput | number
     ascendedWeapons?: BruteUpdateascendedWeaponsInput | $Enums.WeaponName[]
     ascendedSkills?: BruteUpdateascendedSkillsInput | $Enums.SkillName[]
@@ -86635,6 +88532,7 @@ export namespace Prisma {
     resets?: IntFieldUpdateOperationsInput | number
     user?: UserUpdateOneWithoutBrutesNestedInput
     brutePets?: BrutePetUpdateManyWithoutBruteNestedInput
+    godProgress?: BruteGodProgressUpdateManyWithoutBruteNestedInput
     master?: BruteUpdateOneWithoutPupilsNestedInput
     pupils?: BruteUpdateManyWithoutMasterNestedInput
     clan?: ClanUpdateOneWithoutBrutesNestedInput
@@ -86703,6 +88601,12 @@ export namespace Prisma {
     weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
+    activeGod?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
+    supremeSkill?: NullableStringFieldUpdateOperationsInput | string | null
+    isGodState?: BoolFieldUpdateOperationsInput | boolean
+    isFallenGod?: BoolFieldUpdateOperationsInput | boolean
+    fallenGodRitualWins?: IntFieldUpdateOperationsInput | number
+    lastActiveAt?: DateTimeFieldUpdateOperationsInput | Date | string
     ascensions?: IntFieldUpdateOperationsInput | number
     ascendedWeapons?: BruteUpdateascendedWeaponsInput | $Enums.WeaponName[]
     ascendedSkills?: BruteUpdateascendedSkillsInput | $Enums.SkillName[]
@@ -86732,6 +88636,7 @@ export namespace Prisma {
     resets?: IntFieldUpdateOperationsInput | number
     clanRoleId?: NullableStringFieldUpdateOperationsInput | string | null
     brutePets?: BrutePetUncheckedUpdateManyWithoutBruteNestedInput
+    godProgress?: BruteGodProgressUncheckedUpdateManyWithoutBruteNestedInput
     pupils?: BruteUncheckedUpdateManyWithoutMasterNestedInput
     fights?: FightUncheckedUpdateManyWithoutBrute1NestedInput
     fightsAsAdversary?: FightUncheckedUpdateManyWithoutBrute2NestedInput
@@ -86889,6 +88794,36 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type BruteGodProgressCreateWithoutBruteInput = {
+    id?: string
+    god: $Enums.GodName
+    level?: number
+    completedAt?: Date | string | null
+    order: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type BruteGodProgressUncheckedCreateWithoutBruteInput = {
+    id?: string
+    god: $Enums.GodName
+    level?: number
+    completedAt?: Date | string | null
+    order: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type BruteGodProgressCreateOrConnectWithoutBruteInput = {
+    where: BruteGodProgressWhereUniqueInput
+    create: XOR<BruteGodProgressCreateWithoutBruteInput, BruteGodProgressUncheckedCreateWithoutBruteInput>
+  }
+
+  export type BruteGodProgressCreateManyBruteInputEnvelope = {
+    data: BruteGodProgressCreateManyBruteInput | BruteGodProgressCreateManyBruteInput[]
+    skipDuplicates?: boolean
+  }
+
   export type BruteCreateWithoutPupilsInput = {
     id?: string
     name: string
@@ -86921,6 +88856,12 @@ export namespace Prisma {
     weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
+    activeGod?: $Enums.GodName | null
+    supremeSkill?: string | null
+    isGodState?: boolean
+    isFallenGod?: boolean
+    fallenGodRitualWins?: number
+    lastActiveAt?: Date | string
     ascensions?: number
     ascendedWeapons?: BruteCreateascendedWeaponsInput | $Enums.WeaponName[]
     ascendedSkills?: BruteCreateascendedSkillsInput | $Enums.SkillName[]
@@ -86946,6 +88887,7 @@ export namespace Prisma {
     resets?: number
     user?: UserCreateNestedOneWithoutBrutesInput
     brutePets?: BrutePetCreateNestedManyWithoutBruteInput
+    godProgress?: BruteGodProgressCreateNestedManyWithoutBruteInput
     master?: BruteCreateNestedOneWithoutPupilsInput
     clan?: ClanCreateNestedOneWithoutBrutesInput
     fights?: FightCreateNestedManyWithoutBrute1Input
@@ -87014,6 +88956,12 @@ export namespace Prisma {
     weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
+    activeGod?: $Enums.GodName | null
+    supremeSkill?: string | null
+    isGodState?: boolean
+    isFallenGod?: boolean
+    fallenGodRitualWins?: number
+    lastActiveAt?: Date | string
     ascensions?: number
     ascendedWeapons?: BruteCreateascendedWeaponsInput | $Enums.WeaponName[]
     ascendedSkills?: BruteCreateascendedSkillsInput | $Enums.SkillName[]
@@ -87043,6 +88991,7 @@ export namespace Prisma {
     resets?: number
     clanRoleId?: string | null
     brutePets?: BrutePetUncheckedCreateNestedManyWithoutBruteInput
+    godProgress?: BruteGodProgressUncheckedCreateNestedManyWithoutBruteInput
     fights?: FightUncheckedCreateNestedManyWithoutBrute1Input
     fightsAsAdversary?: FightUncheckedCreateNestedManyWithoutBrute2Input
     logs?: LogUncheckedCreateNestedManyWithoutCurrentBruteInput
@@ -87110,6 +89059,12 @@ export namespace Prisma {
     weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
+    activeGod?: $Enums.GodName | null
+    supremeSkill?: string | null
+    isGodState?: boolean
+    isFallenGod?: boolean
+    fallenGodRitualWins?: number
+    lastActiveAt?: Date | string
     ascensions?: number
     ascendedWeapons?: BruteCreateascendedWeaponsInput | $Enums.WeaponName[]
     ascendedSkills?: BruteCreateascendedSkillsInput | $Enums.SkillName[]
@@ -87135,6 +89090,7 @@ export namespace Prisma {
     resets?: number
     user?: UserCreateNestedOneWithoutBrutesInput
     brutePets?: BrutePetCreateNestedManyWithoutBruteInput
+    godProgress?: BruteGodProgressCreateNestedManyWithoutBruteInput
     pupils?: BruteCreateNestedManyWithoutMasterInput
     clan?: ClanCreateNestedOneWithoutBrutesInput
     fights?: FightCreateNestedManyWithoutBrute1Input
@@ -87203,6 +89159,12 @@ export namespace Prisma {
     weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
+    activeGod?: $Enums.GodName | null
+    supremeSkill?: string | null
+    isGodState?: boolean
+    isFallenGod?: boolean
+    fallenGodRitualWins?: number
+    lastActiveAt?: Date | string
     ascensions?: number
     ascendedWeapons?: BruteCreateascendedWeaponsInput | $Enums.WeaponName[]
     ascendedSkills?: BruteCreateascendedSkillsInput | $Enums.SkillName[]
@@ -87231,6 +89193,7 @@ export namespace Prisma {
     resets?: number
     clanRoleId?: string | null
     brutePets?: BrutePetUncheckedCreateNestedManyWithoutBruteInput
+    godProgress?: BruteGodProgressUncheckedCreateNestedManyWithoutBruteInput
     pupils?: BruteUncheckedCreateNestedManyWithoutMasterInput
     fights?: FightUncheckedCreateNestedManyWithoutBrute1Input
     fightsAsAdversary?: FightUncheckedCreateNestedManyWithoutBrute2Input
@@ -87588,6 +89551,12 @@ export namespace Prisma {
     weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
+    activeGod?: $Enums.GodName | null
+    supremeSkill?: string | null
+    isGodState?: boolean
+    isFallenGod?: boolean
+    fallenGodRitualWins?: number
+    lastActiveAt?: Date | string
     ascensions?: number
     ascendedWeapons?: BruteCreateascendedWeaponsInput | $Enums.WeaponName[]
     ascendedSkills?: BruteCreateascendedSkillsInput | $Enums.SkillName[]
@@ -87613,6 +89582,7 @@ export namespace Prisma {
     resets?: number
     user?: UserCreateNestedOneWithoutBrutesInput
     brutePets?: BrutePetCreateNestedManyWithoutBruteInput
+    godProgress?: BruteGodProgressCreateNestedManyWithoutBruteInput
     master?: BruteCreateNestedOneWithoutPupilsInput
     pupils?: BruteCreateNestedManyWithoutMasterInput
     clan?: ClanCreateNestedOneWithoutBrutesInput
@@ -87681,6 +89651,12 @@ export namespace Prisma {
     weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
+    activeGod?: $Enums.GodName | null
+    supremeSkill?: string | null
+    isGodState?: boolean
+    isFallenGod?: boolean
+    fallenGodRitualWins?: number
+    lastActiveAt?: Date | string
     ascensions?: number
     ascendedWeapons?: BruteCreateascendedWeaponsInput | $Enums.WeaponName[]
     ascendedSkills?: BruteCreateascendedSkillsInput | $Enums.SkillName[]
@@ -87710,6 +89686,7 @@ export namespace Prisma {
     resets?: number
     clanRoleId?: string | null
     brutePets?: BrutePetUncheckedCreateNestedManyWithoutBruteInput
+    godProgress?: BruteGodProgressUncheckedCreateNestedManyWithoutBruteInput
     pupils?: BruteUncheckedCreateNestedManyWithoutMasterInput
     fights?: FightUncheckedCreateNestedManyWithoutBrute1Input
     fightsAsAdversary?: FightUncheckedCreateNestedManyWithoutBrute2Input
@@ -87777,6 +89754,12 @@ export namespace Prisma {
     weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
+    activeGod?: $Enums.GodName | null
+    supremeSkill?: string | null
+    isGodState?: boolean
+    isFallenGod?: boolean
+    fallenGodRitualWins?: number
+    lastActiveAt?: Date | string
     ascensions?: number
     ascendedWeapons?: BruteCreateascendedWeaponsInput | $Enums.WeaponName[]
     ascendedSkills?: BruteCreateascendedSkillsInput | $Enums.SkillName[]
@@ -87802,6 +89785,7 @@ export namespace Prisma {
     resets?: number
     user?: UserCreateNestedOneWithoutBrutesInput
     brutePets?: BrutePetCreateNestedManyWithoutBruteInput
+    godProgress?: BruteGodProgressCreateNestedManyWithoutBruteInput
     master?: BruteCreateNestedOneWithoutPupilsInput
     pupils?: BruteCreateNestedManyWithoutMasterInput
     clan?: ClanCreateNestedOneWithoutBrutesInput
@@ -87870,6 +89854,12 @@ export namespace Prisma {
     weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
+    activeGod?: $Enums.GodName | null
+    supremeSkill?: string | null
+    isGodState?: boolean
+    isFallenGod?: boolean
+    fallenGodRitualWins?: number
+    lastActiveAt?: Date | string
     ascensions?: number
     ascendedWeapons?: BruteCreateascendedWeaponsInput | $Enums.WeaponName[]
     ascendedSkills?: BruteCreateascendedSkillsInput | $Enums.SkillName[]
@@ -87899,6 +89889,7 @@ export namespace Prisma {
     resets?: number
     clanRoleId?: string | null
     brutePets?: BrutePetUncheckedCreateNestedManyWithoutBruteInput
+    godProgress?: BruteGodProgressUncheckedCreateNestedManyWithoutBruteInput
     pupils?: BruteUncheckedCreateNestedManyWithoutMasterInput
     fights?: FightUncheckedCreateNestedManyWithoutBrute1Input
     fightsAsAdversary?: FightUncheckedCreateNestedManyWithoutBrute2Input
@@ -88795,6 +90786,36 @@ export namespace Prisma {
     xp?: IntFilter<"BrutePet"> | number
   }
 
+  export type BruteGodProgressUpsertWithWhereUniqueWithoutBruteInput = {
+    where: BruteGodProgressWhereUniqueInput
+    update: XOR<BruteGodProgressUpdateWithoutBruteInput, BruteGodProgressUncheckedUpdateWithoutBruteInput>
+    create: XOR<BruteGodProgressCreateWithoutBruteInput, BruteGodProgressUncheckedCreateWithoutBruteInput>
+  }
+
+  export type BruteGodProgressUpdateWithWhereUniqueWithoutBruteInput = {
+    where: BruteGodProgressWhereUniqueInput
+    data: XOR<BruteGodProgressUpdateWithoutBruteInput, BruteGodProgressUncheckedUpdateWithoutBruteInput>
+  }
+
+  export type BruteGodProgressUpdateManyWithWhereWithoutBruteInput = {
+    where: BruteGodProgressScalarWhereInput
+    data: XOR<BruteGodProgressUpdateManyMutationInput, BruteGodProgressUncheckedUpdateManyWithoutBruteInput>
+  }
+
+  export type BruteGodProgressScalarWhereInput = {
+    AND?: BruteGodProgressScalarWhereInput | BruteGodProgressScalarWhereInput[]
+    OR?: BruteGodProgressScalarWhereInput[]
+    NOT?: BruteGodProgressScalarWhereInput | BruteGodProgressScalarWhereInput[]
+    id?: UuidFilter<"BruteGodProgress"> | string
+    bruteId?: UuidFilter<"BruteGodProgress"> | string
+    god?: EnumGodNameFilter<"BruteGodProgress"> | $Enums.GodName
+    level?: IntFilter<"BruteGodProgress"> | number
+    completedAt?: DateTimeNullableFilter<"BruteGodProgress"> | Date | string | null
+    order?: IntFilter<"BruteGodProgress"> | number
+    createdAt?: DateTimeFilter<"BruteGodProgress"> | Date | string
+    updatedAt?: DateTimeFilter<"BruteGodProgress"> | Date | string
+  }
+
   export type BruteUpsertWithoutPupilsInput = {
     update: XOR<BruteUpdateWithoutPupilsInput, BruteUncheckedUpdateWithoutPupilsInput>
     create: XOR<BruteCreateWithoutPupilsInput, BruteUncheckedCreateWithoutPupilsInput>
@@ -88838,6 +90859,12 @@ export namespace Prisma {
     weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
+    activeGod?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
+    supremeSkill?: NullableStringFieldUpdateOperationsInput | string | null
+    isGodState?: BoolFieldUpdateOperationsInput | boolean
+    isFallenGod?: BoolFieldUpdateOperationsInput | boolean
+    fallenGodRitualWins?: IntFieldUpdateOperationsInput | number
+    lastActiveAt?: DateTimeFieldUpdateOperationsInput | Date | string
     ascensions?: IntFieldUpdateOperationsInput | number
     ascendedWeapons?: BruteUpdateascendedWeaponsInput | $Enums.WeaponName[]
     ascendedSkills?: BruteUpdateascendedSkillsInput | $Enums.SkillName[]
@@ -88863,6 +90890,7 @@ export namespace Prisma {
     resets?: IntFieldUpdateOperationsInput | number
     user?: UserUpdateOneWithoutBrutesNestedInput
     brutePets?: BrutePetUpdateManyWithoutBruteNestedInput
+    godProgress?: BruteGodProgressUpdateManyWithoutBruteNestedInput
     master?: BruteUpdateOneWithoutPupilsNestedInput
     clan?: ClanUpdateOneWithoutBrutesNestedInput
     fights?: FightUpdateManyWithoutBrute1NestedInput
@@ -88931,6 +90959,12 @@ export namespace Prisma {
     weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
+    activeGod?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
+    supremeSkill?: NullableStringFieldUpdateOperationsInput | string | null
+    isGodState?: BoolFieldUpdateOperationsInput | boolean
+    isFallenGod?: BoolFieldUpdateOperationsInput | boolean
+    fallenGodRitualWins?: IntFieldUpdateOperationsInput | number
+    lastActiveAt?: DateTimeFieldUpdateOperationsInput | Date | string
     ascensions?: IntFieldUpdateOperationsInput | number
     ascendedWeapons?: BruteUpdateascendedWeaponsInput | $Enums.WeaponName[]
     ascendedSkills?: BruteUpdateascendedSkillsInput | $Enums.SkillName[]
@@ -88960,6 +90994,7 @@ export namespace Prisma {
     resets?: IntFieldUpdateOperationsInput | number
     clanRoleId?: NullableStringFieldUpdateOperationsInput | string | null
     brutePets?: BrutePetUncheckedUpdateManyWithoutBruteNestedInput
+    godProgress?: BruteGodProgressUncheckedUpdateManyWithoutBruteNestedInput
     fights?: FightUncheckedUpdateManyWithoutBrute1NestedInput
     fightsAsAdversary?: FightUncheckedUpdateManyWithoutBrute2NestedInput
     logs?: LogUncheckedUpdateManyWithoutCurrentBruteNestedInput
@@ -89918,6 +91953,12 @@ export namespace Prisma {
     weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
+    activeGod?: $Enums.GodName | null
+    supremeSkill?: string | null
+    isGodState?: boolean
+    isFallenGod?: boolean
+    fallenGodRitualWins?: number
+    lastActiveAt?: Date | string
     ascensions?: number
     ascendedWeapons?: BruteCreateascendedWeaponsInput | $Enums.WeaponName[]
     ascendedSkills?: BruteCreateascendedSkillsInput | $Enums.SkillName[]
@@ -89942,6 +91983,7 @@ export namespace Prisma {
     tournamentWins?: number
     resets?: number
     user?: UserCreateNestedOneWithoutBrutesInput
+    godProgress?: BruteGodProgressCreateNestedManyWithoutBruteInput
     master?: BruteCreateNestedOneWithoutPupilsInput
     pupils?: BruteCreateNestedManyWithoutMasterInput
     clan?: ClanCreateNestedOneWithoutBrutesInput
@@ -90011,6 +92053,12 @@ export namespace Prisma {
     weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
+    activeGod?: $Enums.GodName | null
+    supremeSkill?: string | null
+    isGodState?: boolean
+    isFallenGod?: boolean
+    fallenGodRitualWins?: number
+    lastActiveAt?: Date | string
     ascensions?: number
     ascendedWeapons?: BruteCreateascendedWeaponsInput | $Enums.WeaponName[]
     ascendedSkills?: BruteCreateascendedSkillsInput | $Enums.SkillName[]
@@ -90039,6 +92087,7 @@ export namespace Prisma {
     eventId?: string | null
     resets?: number
     clanRoleId?: string | null
+    godProgress?: BruteGodProgressUncheckedCreateNestedManyWithoutBruteInput
     pupils?: BruteUncheckedCreateNestedManyWithoutMasterInput
     fights?: FightUncheckedCreateNestedManyWithoutBrute1Input
     fightsAsAdversary?: FightUncheckedCreateNestedManyWithoutBrute2Input
@@ -90118,6 +92167,12 @@ export namespace Prisma {
     weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
+    activeGod?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
+    supremeSkill?: NullableStringFieldUpdateOperationsInput | string | null
+    isGodState?: BoolFieldUpdateOperationsInput | boolean
+    isFallenGod?: BoolFieldUpdateOperationsInput | boolean
+    fallenGodRitualWins?: IntFieldUpdateOperationsInput | number
+    lastActiveAt?: DateTimeFieldUpdateOperationsInput | Date | string
     ascensions?: IntFieldUpdateOperationsInput | number
     ascendedWeapons?: BruteUpdateascendedWeaponsInput | $Enums.WeaponName[]
     ascendedSkills?: BruteUpdateascendedSkillsInput | $Enums.SkillName[]
@@ -90142,6 +92197,7 @@ export namespace Prisma {
     tournamentWins?: IntFieldUpdateOperationsInput | number
     resets?: IntFieldUpdateOperationsInput | number
     user?: UserUpdateOneWithoutBrutesNestedInput
+    godProgress?: BruteGodProgressUpdateManyWithoutBruteNestedInput
     master?: BruteUpdateOneWithoutPupilsNestedInput
     pupils?: BruteUpdateManyWithoutMasterNestedInput
     clan?: ClanUpdateOneWithoutBrutesNestedInput
@@ -90211,6 +92267,12 @@ export namespace Prisma {
     weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
+    activeGod?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
+    supremeSkill?: NullableStringFieldUpdateOperationsInput | string | null
+    isGodState?: BoolFieldUpdateOperationsInput | boolean
+    isFallenGod?: BoolFieldUpdateOperationsInput | boolean
+    fallenGodRitualWins?: IntFieldUpdateOperationsInput | number
+    lastActiveAt?: DateTimeFieldUpdateOperationsInput | Date | string
     ascensions?: IntFieldUpdateOperationsInput | number
     ascendedWeapons?: BruteUpdateascendedWeaponsInput | $Enums.WeaponName[]
     ascendedSkills?: BruteUpdateascendedSkillsInput | $Enums.SkillName[]
@@ -90239,6 +92301,7 @@ export namespace Prisma {
     eventId?: NullableStringFieldUpdateOperationsInput | string | null
     resets?: IntFieldUpdateOperationsInput | number
     clanRoleId?: NullableStringFieldUpdateOperationsInput | string | null
+    godProgress?: BruteGodProgressUncheckedUpdateManyWithoutBruteNestedInput
     pupils?: BruteUncheckedUpdateManyWithoutMasterNestedInput
     fights?: FightUncheckedUpdateManyWithoutBrute1NestedInput
     fightsAsAdversary?: FightUncheckedUpdateManyWithoutBrute2NestedInput
@@ -90302,6 +92365,12 @@ export namespace Prisma {
     weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
+    activeGod?: $Enums.GodName | null
+    supremeSkill?: string | null
+    isGodState?: boolean
+    isFallenGod?: boolean
+    fallenGodRitualWins?: number
+    lastActiveAt?: Date | string
     ascensions?: number
     ascendedWeapons?: BruteCreateascendedWeaponsInput | $Enums.WeaponName[]
     ascendedSkills?: BruteCreateascendedSkillsInput | $Enums.SkillName[]
@@ -90327,6 +92396,7 @@ export namespace Prisma {
     resets?: number
     user?: UserCreateNestedOneWithoutBrutesInput
     brutePets?: BrutePetCreateNestedManyWithoutBruteInput
+    godProgress?: BruteGodProgressCreateNestedManyWithoutBruteInput
     master?: BruteCreateNestedOneWithoutPupilsInput
     pupils?: BruteCreateNestedManyWithoutMasterInput
     clan?: ClanCreateNestedOneWithoutBrutesInput
@@ -90395,6 +92465,12 @@ export namespace Prisma {
     weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
+    activeGod?: $Enums.GodName | null
+    supremeSkill?: string | null
+    isGodState?: boolean
+    isFallenGod?: boolean
+    fallenGodRitualWins?: number
+    lastActiveAt?: Date | string
     ascensions?: number
     ascendedWeapons?: BruteCreateascendedWeaponsInput | $Enums.WeaponName[]
     ascendedSkills?: BruteCreateascendedSkillsInput | $Enums.SkillName[]
@@ -90424,6 +92500,7 @@ export namespace Prisma {
     resets?: number
     clanRoleId?: string | null
     brutePets?: BrutePetUncheckedCreateNestedManyWithoutBruteInput
+    godProgress?: BruteGodProgressUncheckedCreateNestedManyWithoutBruteInput
     pupils?: BruteUncheckedCreateNestedManyWithoutMasterInput
     fights?: FightUncheckedCreateNestedManyWithoutBrute1Input
     fightsAsAdversary?: FightUncheckedCreateNestedManyWithoutBrute2Input
@@ -90502,6 +92579,12 @@ export namespace Prisma {
     weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
+    activeGod?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
+    supremeSkill?: NullableStringFieldUpdateOperationsInput | string | null
+    isGodState?: BoolFieldUpdateOperationsInput | boolean
+    isFallenGod?: BoolFieldUpdateOperationsInput | boolean
+    fallenGodRitualWins?: IntFieldUpdateOperationsInput | number
+    lastActiveAt?: DateTimeFieldUpdateOperationsInput | Date | string
     ascensions?: IntFieldUpdateOperationsInput | number
     ascendedWeapons?: BruteUpdateascendedWeaponsInput | $Enums.WeaponName[]
     ascendedSkills?: BruteUpdateascendedSkillsInput | $Enums.SkillName[]
@@ -90527,6 +92610,7 @@ export namespace Prisma {
     resets?: IntFieldUpdateOperationsInput | number
     user?: UserUpdateOneWithoutBrutesNestedInput
     brutePets?: BrutePetUpdateManyWithoutBruteNestedInput
+    godProgress?: BruteGodProgressUpdateManyWithoutBruteNestedInput
     master?: BruteUpdateOneWithoutPupilsNestedInput
     pupils?: BruteUpdateManyWithoutMasterNestedInput
     clan?: ClanUpdateOneWithoutBrutesNestedInput
@@ -90595,6 +92679,12 @@ export namespace Prisma {
     weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
+    activeGod?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
+    supremeSkill?: NullableStringFieldUpdateOperationsInput | string | null
+    isGodState?: BoolFieldUpdateOperationsInput | boolean
+    isFallenGod?: BoolFieldUpdateOperationsInput | boolean
+    fallenGodRitualWins?: IntFieldUpdateOperationsInput | number
+    lastActiveAt?: DateTimeFieldUpdateOperationsInput | Date | string
     ascensions?: IntFieldUpdateOperationsInput | number
     ascendedWeapons?: BruteUpdateascendedWeaponsInput | $Enums.WeaponName[]
     ascendedSkills?: BruteUpdateascendedSkillsInput | $Enums.SkillName[]
@@ -90624,6 +92714,7 @@ export namespace Prisma {
     resets?: IntFieldUpdateOperationsInput | number
     clanRoleId?: NullableStringFieldUpdateOperationsInput | string | null
     brutePets?: BrutePetUncheckedUpdateManyWithoutBruteNestedInput
+    godProgress?: BruteGodProgressUncheckedUpdateManyWithoutBruteNestedInput
     pupils?: BruteUncheckedUpdateManyWithoutMasterNestedInput
     fights?: FightUncheckedUpdateManyWithoutBrute1NestedInput
     fightsAsAdversary?: FightUncheckedUpdateManyWithoutBrute2NestedInput
@@ -90686,6 +92777,12 @@ export namespace Prisma {
     weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
+    activeGod?: $Enums.GodName | null
+    supremeSkill?: string | null
+    isGodState?: boolean
+    isFallenGod?: boolean
+    fallenGodRitualWins?: number
+    lastActiveAt?: Date | string
     ascensions?: number
     ascendedWeapons?: BruteCreateascendedWeaponsInput | $Enums.WeaponName[]
     ascendedSkills?: BruteCreateascendedSkillsInput | $Enums.SkillName[]
@@ -90711,6 +92808,7 @@ export namespace Prisma {
     resets?: number
     user?: UserCreateNestedOneWithoutBrutesInput
     brutePets?: BrutePetCreateNestedManyWithoutBruteInput
+    godProgress?: BruteGodProgressCreateNestedManyWithoutBruteInput
     master?: BruteCreateNestedOneWithoutPupilsInput
     pupils?: BruteCreateNestedManyWithoutMasterInput
     clan?: ClanCreateNestedOneWithoutBrutesInput
@@ -90779,6 +92877,12 @@ export namespace Prisma {
     weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
+    activeGod?: $Enums.GodName | null
+    supremeSkill?: string | null
+    isGodState?: boolean
+    isFallenGod?: boolean
+    fallenGodRitualWins?: number
+    lastActiveAt?: Date | string
     ascensions?: number
     ascendedWeapons?: BruteCreateascendedWeaponsInput | $Enums.WeaponName[]
     ascendedSkills?: BruteCreateascendedSkillsInput | $Enums.SkillName[]
@@ -90808,6 +92912,7 @@ export namespace Prisma {
     resets?: number
     clanRoleId?: string | null
     brutePets?: BrutePetUncheckedCreateNestedManyWithoutBruteInput
+    godProgress?: BruteGodProgressUncheckedCreateNestedManyWithoutBruteInput
     pupils?: BruteUncheckedCreateNestedManyWithoutMasterInput
     fights?: FightUncheckedCreateNestedManyWithoutBrute1Input
     fightsAsAdversary?: FightUncheckedCreateNestedManyWithoutBrute2Input
@@ -90886,6 +92991,12 @@ export namespace Prisma {
     weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
+    activeGod?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
+    supremeSkill?: NullableStringFieldUpdateOperationsInput | string | null
+    isGodState?: BoolFieldUpdateOperationsInput | boolean
+    isFallenGod?: BoolFieldUpdateOperationsInput | boolean
+    fallenGodRitualWins?: IntFieldUpdateOperationsInput | number
+    lastActiveAt?: DateTimeFieldUpdateOperationsInput | Date | string
     ascensions?: IntFieldUpdateOperationsInput | number
     ascendedWeapons?: BruteUpdateascendedWeaponsInput | $Enums.WeaponName[]
     ascendedSkills?: BruteUpdateascendedSkillsInput | $Enums.SkillName[]
@@ -90911,6 +93022,7 @@ export namespace Prisma {
     resets?: IntFieldUpdateOperationsInput | number
     user?: UserUpdateOneWithoutBrutesNestedInput
     brutePets?: BrutePetUpdateManyWithoutBruteNestedInput
+    godProgress?: BruteGodProgressUpdateManyWithoutBruteNestedInput
     master?: BruteUpdateOneWithoutPupilsNestedInput
     pupils?: BruteUpdateManyWithoutMasterNestedInput
     clan?: ClanUpdateOneWithoutBrutesNestedInput
@@ -90979,6 +93091,12 @@ export namespace Prisma {
     weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
+    activeGod?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
+    supremeSkill?: NullableStringFieldUpdateOperationsInput | string | null
+    isGodState?: BoolFieldUpdateOperationsInput | boolean
+    isFallenGod?: BoolFieldUpdateOperationsInput | boolean
+    fallenGodRitualWins?: IntFieldUpdateOperationsInput | number
+    lastActiveAt?: DateTimeFieldUpdateOperationsInput | Date | string
     ascensions?: IntFieldUpdateOperationsInput | number
     ascendedWeapons?: BruteUpdateascendedWeaponsInput | $Enums.WeaponName[]
     ascendedSkills?: BruteUpdateascendedSkillsInput | $Enums.SkillName[]
@@ -91008,6 +93126,7 @@ export namespace Prisma {
     resets?: IntFieldUpdateOperationsInput | number
     clanRoleId?: NullableStringFieldUpdateOperationsInput | string | null
     brutePets?: BrutePetUncheckedUpdateManyWithoutBruteNestedInput
+    godProgress?: BruteGodProgressUncheckedUpdateManyWithoutBruteNestedInput
     pupils?: BruteUncheckedUpdateManyWithoutMasterNestedInput
     fights?: FightUncheckedUpdateManyWithoutBrute1NestedInput
     fightsAsAdversary?: FightUncheckedUpdateManyWithoutBrute2NestedInput
@@ -91070,6 +93189,12 @@ export namespace Prisma {
     weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
+    activeGod?: $Enums.GodName | null
+    supremeSkill?: string | null
+    isGodState?: boolean
+    isFallenGod?: boolean
+    fallenGodRitualWins?: number
+    lastActiveAt?: Date | string
     ascensions?: number
     ascendedWeapons?: BruteCreateascendedWeaponsInput | $Enums.WeaponName[]
     ascendedSkills?: BruteCreateascendedSkillsInput | $Enums.SkillName[]
@@ -91095,6 +93220,7 @@ export namespace Prisma {
     resets?: number
     user?: UserCreateNestedOneWithoutBrutesInput
     brutePets?: BrutePetCreateNestedManyWithoutBruteInput
+    godProgress?: BruteGodProgressCreateNestedManyWithoutBruteInput
     master?: BruteCreateNestedOneWithoutPupilsInput
     pupils?: BruteCreateNestedManyWithoutMasterInput
     clan?: ClanCreateNestedOneWithoutBrutesInput
@@ -91163,6 +93289,12 @@ export namespace Prisma {
     weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
+    activeGod?: $Enums.GodName | null
+    supremeSkill?: string | null
+    isGodState?: boolean
+    isFallenGod?: boolean
+    fallenGodRitualWins?: number
+    lastActiveAt?: Date | string
     ascensions?: number
     ascendedWeapons?: BruteCreateascendedWeaponsInput | $Enums.WeaponName[]
     ascendedSkills?: BruteCreateascendedSkillsInput | $Enums.SkillName[]
@@ -91192,6 +93324,7 @@ export namespace Prisma {
     resets?: number
     clanRoleId?: string | null
     brutePets?: BrutePetUncheckedCreateNestedManyWithoutBruteInput
+    godProgress?: BruteGodProgressUncheckedCreateNestedManyWithoutBruteInput
     pupils?: BruteUncheckedCreateNestedManyWithoutMasterInput
     fightsAsAdversary?: FightUncheckedCreateNestedManyWithoutBrute2Input
     logs?: LogUncheckedCreateNestedManyWithoutCurrentBruteInput
@@ -91259,6 +93392,12 @@ export namespace Prisma {
     weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
+    activeGod?: $Enums.GodName | null
+    supremeSkill?: string | null
+    isGodState?: boolean
+    isFallenGod?: boolean
+    fallenGodRitualWins?: number
+    lastActiveAt?: Date | string
     ascensions?: number
     ascendedWeapons?: BruteCreateascendedWeaponsInput | $Enums.WeaponName[]
     ascendedSkills?: BruteCreateascendedSkillsInput | $Enums.SkillName[]
@@ -91284,6 +93423,7 @@ export namespace Prisma {
     resets?: number
     user?: UserCreateNestedOneWithoutBrutesInput
     brutePets?: BrutePetCreateNestedManyWithoutBruteInput
+    godProgress?: BruteGodProgressCreateNestedManyWithoutBruteInput
     master?: BruteCreateNestedOneWithoutPupilsInput
     pupils?: BruteCreateNestedManyWithoutMasterInput
     clan?: ClanCreateNestedOneWithoutBrutesInput
@@ -91352,6 +93492,12 @@ export namespace Prisma {
     weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
+    activeGod?: $Enums.GodName | null
+    supremeSkill?: string | null
+    isGodState?: boolean
+    isFallenGod?: boolean
+    fallenGodRitualWins?: number
+    lastActiveAt?: Date | string
     ascensions?: number
     ascendedWeapons?: BruteCreateascendedWeaponsInput | $Enums.WeaponName[]
     ascendedSkills?: BruteCreateascendedSkillsInput | $Enums.SkillName[]
@@ -91381,6 +93527,7 @@ export namespace Prisma {
     resets?: number
     clanRoleId?: string | null
     brutePets?: BrutePetUncheckedCreateNestedManyWithoutBruteInput
+    godProgress?: BruteGodProgressUncheckedCreateNestedManyWithoutBruteInput
     pupils?: BruteUncheckedCreateNestedManyWithoutMasterInput
     fights?: FightUncheckedCreateNestedManyWithoutBrute1Input
     logs?: LogUncheckedCreateNestedManyWithoutCurrentBruteInput
@@ -91658,6 +93805,12 @@ export namespace Prisma {
     weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
+    activeGod?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
+    supremeSkill?: NullableStringFieldUpdateOperationsInput | string | null
+    isGodState?: BoolFieldUpdateOperationsInput | boolean
+    isFallenGod?: BoolFieldUpdateOperationsInput | boolean
+    fallenGodRitualWins?: IntFieldUpdateOperationsInput | number
+    lastActiveAt?: DateTimeFieldUpdateOperationsInput | Date | string
     ascensions?: IntFieldUpdateOperationsInput | number
     ascendedWeapons?: BruteUpdateascendedWeaponsInput | $Enums.WeaponName[]
     ascendedSkills?: BruteUpdateascendedSkillsInput | $Enums.SkillName[]
@@ -91683,6 +93836,7 @@ export namespace Prisma {
     resets?: IntFieldUpdateOperationsInput | number
     user?: UserUpdateOneWithoutBrutesNestedInput
     brutePets?: BrutePetUpdateManyWithoutBruteNestedInput
+    godProgress?: BruteGodProgressUpdateManyWithoutBruteNestedInput
     master?: BruteUpdateOneWithoutPupilsNestedInput
     pupils?: BruteUpdateManyWithoutMasterNestedInput
     clan?: ClanUpdateOneWithoutBrutesNestedInput
@@ -91751,6 +93905,12 @@ export namespace Prisma {
     weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
+    activeGod?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
+    supremeSkill?: NullableStringFieldUpdateOperationsInput | string | null
+    isGodState?: BoolFieldUpdateOperationsInput | boolean
+    isFallenGod?: BoolFieldUpdateOperationsInput | boolean
+    fallenGodRitualWins?: IntFieldUpdateOperationsInput | number
+    lastActiveAt?: DateTimeFieldUpdateOperationsInput | Date | string
     ascensions?: IntFieldUpdateOperationsInput | number
     ascendedWeapons?: BruteUpdateascendedWeaponsInput | $Enums.WeaponName[]
     ascendedSkills?: BruteUpdateascendedSkillsInput | $Enums.SkillName[]
@@ -91780,6 +93940,7 @@ export namespace Prisma {
     resets?: IntFieldUpdateOperationsInput | number
     clanRoleId?: NullableStringFieldUpdateOperationsInput | string | null
     brutePets?: BrutePetUncheckedUpdateManyWithoutBruteNestedInput
+    godProgress?: BruteGodProgressUncheckedUpdateManyWithoutBruteNestedInput
     pupils?: BruteUncheckedUpdateManyWithoutMasterNestedInput
     fightsAsAdversary?: FightUncheckedUpdateManyWithoutBrute2NestedInput
     logs?: LogUncheckedUpdateManyWithoutCurrentBruteNestedInput
@@ -91853,6 +94014,12 @@ export namespace Prisma {
     weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
+    activeGod?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
+    supremeSkill?: NullableStringFieldUpdateOperationsInput | string | null
+    isGodState?: BoolFieldUpdateOperationsInput | boolean
+    isFallenGod?: BoolFieldUpdateOperationsInput | boolean
+    fallenGodRitualWins?: IntFieldUpdateOperationsInput | number
+    lastActiveAt?: DateTimeFieldUpdateOperationsInput | Date | string
     ascensions?: IntFieldUpdateOperationsInput | number
     ascendedWeapons?: BruteUpdateascendedWeaponsInput | $Enums.WeaponName[]
     ascendedSkills?: BruteUpdateascendedSkillsInput | $Enums.SkillName[]
@@ -91878,6 +94045,7 @@ export namespace Prisma {
     resets?: IntFieldUpdateOperationsInput | number
     user?: UserUpdateOneWithoutBrutesNestedInput
     brutePets?: BrutePetUpdateManyWithoutBruteNestedInput
+    godProgress?: BruteGodProgressUpdateManyWithoutBruteNestedInput
     master?: BruteUpdateOneWithoutPupilsNestedInput
     pupils?: BruteUpdateManyWithoutMasterNestedInput
     clan?: ClanUpdateOneWithoutBrutesNestedInput
@@ -91946,6 +94114,12 @@ export namespace Prisma {
     weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
+    activeGod?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
+    supremeSkill?: NullableStringFieldUpdateOperationsInput | string | null
+    isGodState?: BoolFieldUpdateOperationsInput | boolean
+    isFallenGod?: BoolFieldUpdateOperationsInput | boolean
+    fallenGodRitualWins?: IntFieldUpdateOperationsInput | number
+    lastActiveAt?: DateTimeFieldUpdateOperationsInput | Date | string
     ascensions?: IntFieldUpdateOperationsInput | number
     ascendedWeapons?: BruteUpdateascendedWeaponsInput | $Enums.WeaponName[]
     ascendedSkills?: BruteUpdateascendedSkillsInput | $Enums.SkillName[]
@@ -91975,6 +94149,7 @@ export namespace Prisma {
     resets?: IntFieldUpdateOperationsInput | number
     clanRoleId?: NullableStringFieldUpdateOperationsInput | string | null
     brutePets?: BrutePetUncheckedUpdateManyWithoutBruteNestedInput
+    godProgress?: BruteGodProgressUncheckedUpdateManyWithoutBruteNestedInput
     pupils?: BruteUncheckedUpdateManyWithoutMasterNestedInput
     fights?: FightUncheckedUpdateManyWithoutBrute1NestedInput
     logs?: LogUncheckedUpdateManyWithoutCurrentBruteNestedInput
@@ -92141,6 +94316,12 @@ export namespace Prisma {
     weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
+    activeGod?: $Enums.GodName | null
+    supremeSkill?: string | null
+    isGodState?: boolean
+    isFallenGod?: boolean
+    fallenGodRitualWins?: number
+    lastActiveAt?: Date | string
     ascensions?: number
     ascendedWeapons?: BruteCreateascendedWeaponsInput | $Enums.WeaponName[]
     ascendedSkills?: BruteCreateascendedSkillsInput | $Enums.SkillName[]
@@ -92166,6 +94347,7 @@ export namespace Prisma {
     resets?: number
     user?: UserCreateNestedOneWithoutBrutesInput
     brutePets?: BrutePetCreateNestedManyWithoutBruteInput
+    godProgress?: BruteGodProgressCreateNestedManyWithoutBruteInput
     master?: BruteCreateNestedOneWithoutPupilsInput
     pupils?: BruteCreateNestedManyWithoutMasterInput
     clan?: ClanCreateNestedOneWithoutBrutesInput
@@ -92234,6 +94416,12 @@ export namespace Prisma {
     weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
+    activeGod?: $Enums.GodName | null
+    supremeSkill?: string | null
+    isGodState?: boolean
+    isFallenGod?: boolean
+    fallenGodRitualWins?: number
+    lastActiveAt?: Date | string
     ascensions?: number
     ascendedWeapons?: BruteCreateascendedWeaponsInput | $Enums.WeaponName[]
     ascendedSkills?: BruteCreateascendedSkillsInput | $Enums.SkillName[]
@@ -92263,6 +94451,7 @@ export namespace Prisma {
     resets?: number
     clanRoleId?: string | null
     brutePets?: BrutePetUncheckedCreateNestedManyWithoutBruteInput
+    godProgress?: BruteGodProgressUncheckedCreateNestedManyWithoutBruteInput
     pupils?: BruteUncheckedCreateNestedManyWithoutMasterInput
     fights?: FightUncheckedCreateNestedManyWithoutBrute1Input
     fightsAsAdversary?: FightUncheckedCreateNestedManyWithoutBrute2Input
@@ -92425,6 +94614,12 @@ export namespace Prisma {
     weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
+    activeGod?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
+    supremeSkill?: NullableStringFieldUpdateOperationsInput | string | null
+    isGodState?: BoolFieldUpdateOperationsInput | boolean
+    isFallenGod?: BoolFieldUpdateOperationsInput | boolean
+    fallenGodRitualWins?: IntFieldUpdateOperationsInput | number
+    lastActiveAt?: DateTimeFieldUpdateOperationsInput | Date | string
     ascensions?: IntFieldUpdateOperationsInput | number
     ascendedWeapons?: BruteUpdateascendedWeaponsInput | $Enums.WeaponName[]
     ascendedSkills?: BruteUpdateascendedSkillsInput | $Enums.SkillName[]
@@ -92450,6 +94645,7 @@ export namespace Prisma {
     resets?: IntFieldUpdateOperationsInput | number
     user?: UserUpdateOneWithoutBrutesNestedInput
     brutePets?: BrutePetUpdateManyWithoutBruteNestedInput
+    godProgress?: BruteGodProgressUpdateManyWithoutBruteNestedInput
     master?: BruteUpdateOneWithoutPupilsNestedInput
     pupils?: BruteUpdateManyWithoutMasterNestedInput
     clan?: ClanUpdateOneWithoutBrutesNestedInput
@@ -92518,6 +94714,12 @@ export namespace Prisma {
     weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
+    activeGod?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
+    supremeSkill?: NullableStringFieldUpdateOperationsInput | string | null
+    isGodState?: BoolFieldUpdateOperationsInput | boolean
+    isFallenGod?: BoolFieldUpdateOperationsInput | boolean
+    fallenGodRitualWins?: IntFieldUpdateOperationsInput | number
+    lastActiveAt?: DateTimeFieldUpdateOperationsInput | Date | string
     ascensions?: IntFieldUpdateOperationsInput | number
     ascendedWeapons?: BruteUpdateascendedWeaponsInput | $Enums.WeaponName[]
     ascendedSkills?: BruteUpdateascendedSkillsInput | $Enums.SkillName[]
@@ -92547,6 +94749,7 @@ export namespace Prisma {
     resets?: IntFieldUpdateOperationsInput | number
     clanRoleId?: NullableStringFieldUpdateOperationsInput | string | null
     brutePets?: BrutePetUncheckedUpdateManyWithoutBruteNestedInput
+    godProgress?: BruteGodProgressUncheckedUpdateManyWithoutBruteNestedInput
     pupils?: BruteUncheckedUpdateManyWithoutMasterNestedInput
     fights?: FightUncheckedUpdateManyWithoutBrute1NestedInput
     fightsAsAdversary?: FightUncheckedUpdateManyWithoutBrute2NestedInput
@@ -92705,6 +94908,12 @@ export namespace Prisma {
     weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
+    activeGod?: $Enums.GodName | null
+    supremeSkill?: string | null
+    isGodState?: boolean
+    isFallenGod?: boolean
+    fallenGodRitualWins?: number
+    lastActiveAt?: Date | string
     ascensions?: number
     ascendedWeapons?: BruteCreateascendedWeaponsInput | $Enums.WeaponName[]
     ascendedSkills?: BruteCreateascendedSkillsInput | $Enums.SkillName[]
@@ -92730,6 +94939,7 @@ export namespace Prisma {
     resets?: number
     user?: UserCreateNestedOneWithoutBrutesInput
     brutePets?: BrutePetCreateNestedManyWithoutBruteInput
+    godProgress?: BruteGodProgressCreateNestedManyWithoutBruteInput
     master?: BruteCreateNestedOneWithoutPupilsInput
     pupils?: BruteCreateNestedManyWithoutMasterInput
     clan?: ClanCreateNestedOneWithoutBrutesInput
@@ -92798,6 +95008,12 @@ export namespace Prisma {
     weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
+    activeGod?: $Enums.GodName | null
+    supremeSkill?: string | null
+    isGodState?: boolean
+    isFallenGod?: boolean
+    fallenGodRitualWins?: number
+    lastActiveAt?: Date | string
     ascensions?: number
     ascendedWeapons?: BruteCreateascendedWeaponsInput | $Enums.WeaponName[]
     ascendedSkills?: BruteCreateascendedSkillsInput | $Enums.SkillName[]
@@ -92827,6 +95043,7 @@ export namespace Prisma {
     resets?: number
     clanRoleId?: string | null
     brutePets?: BrutePetUncheckedCreateNestedManyWithoutBruteInput
+    godProgress?: BruteGodProgressUncheckedCreateNestedManyWithoutBruteInput
     pupils?: BruteUncheckedCreateNestedManyWithoutMasterInput
     fights?: FightUncheckedCreateNestedManyWithoutBrute1Input
     fightsAsAdversary?: FightUncheckedCreateNestedManyWithoutBrute2Input
@@ -92941,6 +95158,12 @@ export namespace Prisma {
     weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
+    activeGod?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
+    supremeSkill?: NullableStringFieldUpdateOperationsInput | string | null
+    isGodState?: BoolFieldUpdateOperationsInput | boolean
+    isFallenGod?: BoolFieldUpdateOperationsInput | boolean
+    fallenGodRitualWins?: IntFieldUpdateOperationsInput | number
+    lastActiveAt?: DateTimeFieldUpdateOperationsInput | Date | string
     ascensions?: IntFieldUpdateOperationsInput | number
     ascendedWeapons?: BruteUpdateascendedWeaponsInput | $Enums.WeaponName[]
     ascendedSkills?: BruteUpdateascendedSkillsInput | $Enums.SkillName[]
@@ -92966,6 +95189,7 @@ export namespace Prisma {
     resets?: IntFieldUpdateOperationsInput | number
     user?: UserUpdateOneWithoutBrutesNestedInput
     brutePets?: BrutePetUpdateManyWithoutBruteNestedInput
+    godProgress?: BruteGodProgressUpdateManyWithoutBruteNestedInput
     master?: BruteUpdateOneWithoutPupilsNestedInput
     pupils?: BruteUpdateManyWithoutMasterNestedInput
     clan?: ClanUpdateOneWithoutBrutesNestedInput
@@ -93034,6 +95258,12 @@ export namespace Prisma {
     weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
+    activeGod?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
+    supremeSkill?: NullableStringFieldUpdateOperationsInput | string | null
+    isGodState?: BoolFieldUpdateOperationsInput | boolean
+    isFallenGod?: BoolFieldUpdateOperationsInput | boolean
+    fallenGodRitualWins?: IntFieldUpdateOperationsInput | number
+    lastActiveAt?: DateTimeFieldUpdateOperationsInput | Date | string
     ascensions?: IntFieldUpdateOperationsInput | number
     ascendedWeapons?: BruteUpdateascendedWeaponsInput | $Enums.WeaponName[]
     ascendedSkills?: BruteUpdateascendedSkillsInput | $Enums.SkillName[]
@@ -93063,6 +95293,7 @@ export namespace Prisma {
     resets?: IntFieldUpdateOperationsInput | number
     clanRoleId?: NullableStringFieldUpdateOperationsInput | string | null
     brutePets?: BrutePetUncheckedUpdateManyWithoutBruteNestedInput
+    godProgress?: BruteGodProgressUncheckedUpdateManyWithoutBruteNestedInput
     pupils?: BruteUncheckedUpdateManyWithoutMasterNestedInput
     fights?: FightUncheckedUpdateManyWithoutBrute1NestedInput
     fightsAsAdversary?: FightUncheckedUpdateManyWithoutBrute2NestedInput
@@ -93141,6 +95372,12 @@ export namespace Prisma {
     weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
+    activeGod?: $Enums.GodName | null
+    supremeSkill?: string | null
+    isGodState?: boolean
+    isFallenGod?: boolean
+    fallenGodRitualWins?: number
+    lastActiveAt?: Date | string
     ascensions?: number
     ascendedWeapons?: BruteCreateascendedWeaponsInput | $Enums.WeaponName[]
     ascendedSkills?: BruteCreateascendedSkillsInput | $Enums.SkillName[]
@@ -93166,6 +95403,7 @@ export namespace Prisma {
     resets?: number
     user?: UserCreateNestedOneWithoutBrutesInput
     brutePets?: BrutePetCreateNestedManyWithoutBruteInput
+    godProgress?: BruteGodProgressCreateNestedManyWithoutBruteInput
     master?: BruteCreateNestedOneWithoutPupilsInput
     pupils?: BruteCreateNestedManyWithoutMasterInput
     clan?: ClanCreateNestedOneWithoutBrutesInput
@@ -93234,6 +95472,12 @@ export namespace Prisma {
     weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
+    activeGod?: $Enums.GodName | null
+    supremeSkill?: string | null
+    isGodState?: boolean
+    isFallenGod?: boolean
+    fallenGodRitualWins?: number
+    lastActiveAt?: Date | string
     ascensions?: number
     ascendedWeapons?: BruteCreateascendedWeaponsInput | $Enums.WeaponName[]
     ascendedSkills?: BruteCreateascendedSkillsInput | $Enums.SkillName[]
@@ -93263,6 +95507,7 @@ export namespace Prisma {
     resets?: number
     clanRoleId?: string | null
     brutePets?: BrutePetUncheckedCreateNestedManyWithoutBruteInput
+    godProgress?: BruteGodProgressUncheckedCreateNestedManyWithoutBruteInput
     pupils?: BruteUncheckedCreateNestedManyWithoutMasterInput
     fights?: FightUncheckedCreateNestedManyWithoutBrute1Input
     fightsAsAdversary?: FightUncheckedCreateNestedManyWithoutBrute2Input
@@ -93480,6 +95725,12 @@ export namespace Prisma {
     weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
+    activeGod?: $Enums.GodName | null
+    supremeSkill?: string | null
+    isGodState?: boolean
+    isFallenGod?: boolean
+    fallenGodRitualWins?: number
+    lastActiveAt?: Date | string
     ascensions?: number
     ascendedWeapons?: BruteCreateascendedWeaponsInput | $Enums.WeaponName[]
     ascendedSkills?: BruteCreateascendedSkillsInput | $Enums.SkillName[]
@@ -93505,6 +95756,7 @@ export namespace Prisma {
     resets?: number
     user?: UserCreateNestedOneWithoutBrutesInput
     brutePets?: BrutePetCreateNestedManyWithoutBruteInput
+    godProgress?: BruteGodProgressCreateNestedManyWithoutBruteInput
     master?: BruteCreateNestedOneWithoutPupilsInput
     pupils?: BruteCreateNestedManyWithoutMasterInput
     clan?: ClanCreateNestedOneWithoutBrutesInput
@@ -93573,6 +95825,12 @@ export namespace Prisma {
     weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
+    activeGod?: $Enums.GodName | null
+    supremeSkill?: string | null
+    isGodState?: boolean
+    isFallenGod?: boolean
+    fallenGodRitualWins?: number
+    lastActiveAt?: Date | string
     ascensions?: number
     ascendedWeapons?: BruteCreateascendedWeaponsInput | $Enums.WeaponName[]
     ascendedSkills?: BruteCreateascendedSkillsInput | $Enums.SkillName[]
@@ -93602,6 +95860,7 @@ export namespace Prisma {
     resets?: number
     clanRoleId?: string | null
     brutePets?: BrutePetUncheckedCreateNestedManyWithoutBruteInput
+    godProgress?: BruteGodProgressUncheckedCreateNestedManyWithoutBruteInput
     pupils?: BruteUncheckedCreateNestedManyWithoutMasterInput
     fights?: FightUncheckedCreateNestedManyWithoutBrute1Input
     fightsAsAdversary?: FightUncheckedCreateNestedManyWithoutBrute2Input
@@ -93783,6 +96042,12 @@ export namespace Prisma {
     weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
+    activeGod?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
+    supremeSkill?: NullableStringFieldUpdateOperationsInput | string | null
+    isGodState?: BoolFieldUpdateOperationsInput | boolean
+    isFallenGod?: BoolFieldUpdateOperationsInput | boolean
+    fallenGodRitualWins?: IntFieldUpdateOperationsInput | number
+    lastActiveAt?: DateTimeFieldUpdateOperationsInput | Date | string
     ascensions?: IntFieldUpdateOperationsInput | number
     ascendedWeapons?: BruteUpdateascendedWeaponsInput | $Enums.WeaponName[]
     ascendedSkills?: BruteUpdateascendedSkillsInput | $Enums.SkillName[]
@@ -93808,6 +96073,7 @@ export namespace Prisma {
     resets?: IntFieldUpdateOperationsInput | number
     user?: UserUpdateOneWithoutBrutesNestedInput
     brutePets?: BrutePetUpdateManyWithoutBruteNestedInput
+    godProgress?: BruteGodProgressUpdateManyWithoutBruteNestedInput
     master?: BruteUpdateOneWithoutPupilsNestedInput
     pupils?: BruteUpdateManyWithoutMasterNestedInput
     clan?: ClanUpdateOneWithoutBrutesNestedInput
@@ -93876,6 +96142,12 @@ export namespace Prisma {
     weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
+    activeGod?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
+    supremeSkill?: NullableStringFieldUpdateOperationsInput | string | null
+    isGodState?: BoolFieldUpdateOperationsInput | boolean
+    isFallenGod?: BoolFieldUpdateOperationsInput | boolean
+    fallenGodRitualWins?: IntFieldUpdateOperationsInput | number
+    lastActiveAt?: DateTimeFieldUpdateOperationsInput | Date | string
     ascensions?: IntFieldUpdateOperationsInput | number
     ascendedWeapons?: BruteUpdateascendedWeaponsInput | $Enums.WeaponName[]
     ascendedSkills?: BruteUpdateascendedSkillsInput | $Enums.SkillName[]
@@ -93905,6 +96177,7 @@ export namespace Prisma {
     resets?: IntFieldUpdateOperationsInput | number
     clanRoleId?: NullableStringFieldUpdateOperationsInput | string | null
     brutePets?: BrutePetUncheckedUpdateManyWithoutBruteNestedInput
+    godProgress?: BruteGodProgressUncheckedUpdateManyWithoutBruteNestedInput
     pupils?: BruteUncheckedUpdateManyWithoutMasterNestedInput
     fights?: FightUncheckedUpdateManyWithoutBrute1NestedInput
     fightsAsAdversary?: FightUncheckedUpdateManyWithoutBrute2NestedInput
@@ -94288,6 +96561,12 @@ export namespace Prisma {
     weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
+    activeGod?: $Enums.GodName | null
+    supremeSkill?: string | null
+    isGodState?: boolean
+    isFallenGod?: boolean
+    fallenGodRitualWins?: number
+    lastActiveAt?: Date | string
     ascensions?: number
     ascendedWeapons?: BruteCreateascendedWeaponsInput | $Enums.WeaponName[]
     ascendedSkills?: BruteCreateascendedSkillsInput | $Enums.SkillName[]
@@ -94313,6 +96592,7 @@ export namespace Prisma {
     resets?: number
     user?: UserCreateNestedOneWithoutBrutesInput
     brutePets?: BrutePetCreateNestedManyWithoutBruteInput
+    godProgress?: BruteGodProgressCreateNestedManyWithoutBruteInput
     master?: BruteCreateNestedOneWithoutPupilsInput
     pupils?: BruteCreateNestedManyWithoutMasterInput
     clan?: ClanCreateNestedOneWithoutBrutesInput
@@ -94381,6 +96661,12 @@ export namespace Prisma {
     weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
+    activeGod?: $Enums.GodName | null
+    supremeSkill?: string | null
+    isGodState?: boolean
+    isFallenGod?: boolean
+    fallenGodRitualWins?: number
+    lastActiveAt?: Date | string
     ascensions?: number
     ascendedWeapons?: BruteCreateascendedWeaponsInput | $Enums.WeaponName[]
     ascendedSkills?: BruteCreateascendedSkillsInput | $Enums.SkillName[]
@@ -94410,6 +96696,7 @@ export namespace Prisma {
     resets?: number
     clanRoleId?: string | null
     brutePets?: BrutePetUncheckedCreateNestedManyWithoutBruteInput
+    godProgress?: BruteGodProgressUncheckedCreateNestedManyWithoutBruteInput
     pupils?: BruteUncheckedCreateNestedManyWithoutMasterInput
     fights?: FightUncheckedCreateNestedManyWithoutBrute1Input
     fightsAsAdversary?: FightUncheckedCreateNestedManyWithoutBrute2Input
@@ -94488,6 +96775,12 @@ export namespace Prisma {
     weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
+    activeGod?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
+    supremeSkill?: NullableStringFieldUpdateOperationsInput | string | null
+    isGodState?: BoolFieldUpdateOperationsInput | boolean
+    isFallenGod?: BoolFieldUpdateOperationsInput | boolean
+    fallenGodRitualWins?: IntFieldUpdateOperationsInput | number
+    lastActiveAt?: DateTimeFieldUpdateOperationsInput | Date | string
     ascensions?: IntFieldUpdateOperationsInput | number
     ascendedWeapons?: BruteUpdateascendedWeaponsInput | $Enums.WeaponName[]
     ascendedSkills?: BruteUpdateascendedSkillsInput | $Enums.SkillName[]
@@ -94513,6 +96806,7 @@ export namespace Prisma {
     resets?: IntFieldUpdateOperationsInput | number
     user?: UserUpdateOneWithoutBrutesNestedInput
     brutePets?: BrutePetUpdateManyWithoutBruteNestedInput
+    godProgress?: BruteGodProgressUpdateManyWithoutBruteNestedInput
     master?: BruteUpdateOneWithoutPupilsNestedInput
     pupils?: BruteUpdateManyWithoutMasterNestedInput
     clan?: ClanUpdateOneWithoutBrutesNestedInput
@@ -94581,6 +96875,12 @@ export namespace Prisma {
     weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
+    activeGod?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
+    supremeSkill?: NullableStringFieldUpdateOperationsInput | string | null
+    isGodState?: BoolFieldUpdateOperationsInput | boolean
+    isFallenGod?: BoolFieldUpdateOperationsInput | boolean
+    fallenGodRitualWins?: IntFieldUpdateOperationsInput | number
+    lastActiveAt?: DateTimeFieldUpdateOperationsInput | Date | string
     ascensions?: IntFieldUpdateOperationsInput | number
     ascendedWeapons?: BruteUpdateascendedWeaponsInput | $Enums.WeaponName[]
     ascendedSkills?: BruteUpdateascendedSkillsInput | $Enums.SkillName[]
@@ -94610,6 +96910,7 @@ export namespace Prisma {
     resets?: IntFieldUpdateOperationsInput | number
     clanRoleId?: NullableStringFieldUpdateOperationsInput | string | null
     brutePets?: BrutePetUncheckedUpdateManyWithoutBruteNestedInput
+    godProgress?: BruteGodProgressUncheckedUpdateManyWithoutBruteNestedInput
     pupils?: BruteUncheckedUpdateManyWithoutMasterNestedInput
     fights?: FightUncheckedUpdateManyWithoutBrute1NestedInput
     fightsAsAdversary?: FightUncheckedUpdateManyWithoutBrute2NestedInput
@@ -94672,6 +96973,12 @@ export namespace Prisma {
     weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
+    activeGod?: $Enums.GodName | null
+    supremeSkill?: string | null
+    isGodState?: boolean
+    isFallenGod?: boolean
+    fallenGodRitualWins?: number
+    lastActiveAt?: Date | string
     ascensions?: number
     ascendedWeapons?: BruteCreateascendedWeaponsInput | $Enums.WeaponName[]
     ascendedSkills?: BruteCreateascendedSkillsInput | $Enums.SkillName[]
@@ -94697,6 +97004,7 @@ export namespace Prisma {
     resets?: number
     user?: UserCreateNestedOneWithoutBrutesInput
     brutePets?: BrutePetCreateNestedManyWithoutBruteInput
+    godProgress?: BruteGodProgressCreateNestedManyWithoutBruteInput
     master?: BruteCreateNestedOneWithoutPupilsInput
     pupils?: BruteCreateNestedManyWithoutMasterInput
     clan?: ClanCreateNestedOneWithoutBrutesInput
@@ -94765,6 +97073,12 @@ export namespace Prisma {
     weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
+    activeGod?: $Enums.GodName | null
+    supremeSkill?: string | null
+    isGodState?: boolean
+    isFallenGod?: boolean
+    fallenGodRitualWins?: number
+    lastActiveAt?: Date | string
     ascensions?: number
     ascendedWeapons?: BruteCreateascendedWeaponsInput | $Enums.WeaponName[]
     ascendedSkills?: BruteCreateascendedSkillsInput | $Enums.SkillName[]
@@ -94794,6 +97108,7 @@ export namespace Prisma {
     resets?: number
     clanRoleId?: string | null
     brutePets?: BrutePetUncheckedCreateNestedManyWithoutBruteInput
+    godProgress?: BruteGodProgressUncheckedCreateNestedManyWithoutBruteInput
     pupils?: BruteUncheckedCreateNestedManyWithoutMasterInput
     fights?: FightUncheckedCreateNestedManyWithoutBrute1Input
     fightsAsAdversary?: FightUncheckedCreateNestedManyWithoutBrute2Input
@@ -94872,6 +97187,12 @@ export namespace Prisma {
     weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
+    activeGod?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
+    supremeSkill?: NullableStringFieldUpdateOperationsInput | string | null
+    isGodState?: BoolFieldUpdateOperationsInput | boolean
+    isFallenGod?: BoolFieldUpdateOperationsInput | boolean
+    fallenGodRitualWins?: IntFieldUpdateOperationsInput | number
+    lastActiveAt?: DateTimeFieldUpdateOperationsInput | Date | string
     ascensions?: IntFieldUpdateOperationsInput | number
     ascendedWeapons?: BruteUpdateascendedWeaponsInput | $Enums.WeaponName[]
     ascendedSkills?: BruteUpdateascendedSkillsInput | $Enums.SkillName[]
@@ -94897,6 +97218,7 @@ export namespace Prisma {
     resets?: IntFieldUpdateOperationsInput | number
     user?: UserUpdateOneWithoutBrutesNestedInput
     brutePets?: BrutePetUpdateManyWithoutBruteNestedInput
+    godProgress?: BruteGodProgressUpdateManyWithoutBruteNestedInput
     master?: BruteUpdateOneWithoutPupilsNestedInput
     pupils?: BruteUpdateManyWithoutMasterNestedInput
     clan?: ClanUpdateOneWithoutBrutesNestedInput
@@ -94965,6 +97287,12 @@ export namespace Prisma {
     weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
+    activeGod?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
+    supremeSkill?: NullableStringFieldUpdateOperationsInput | string | null
+    isGodState?: BoolFieldUpdateOperationsInput | boolean
+    isFallenGod?: BoolFieldUpdateOperationsInput | boolean
+    fallenGodRitualWins?: IntFieldUpdateOperationsInput | number
+    lastActiveAt?: DateTimeFieldUpdateOperationsInput | Date | string
     ascensions?: IntFieldUpdateOperationsInput | number
     ascendedWeapons?: BruteUpdateascendedWeaponsInput | $Enums.WeaponName[]
     ascendedSkills?: BruteUpdateascendedSkillsInput | $Enums.SkillName[]
@@ -94994,6 +97322,7 @@ export namespace Prisma {
     resets?: IntFieldUpdateOperationsInput | number
     clanRoleId?: NullableStringFieldUpdateOperationsInput | string | null
     brutePets?: BrutePetUncheckedUpdateManyWithoutBruteNestedInput
+    godProgress?: BruteGodProgressUncheckedUpdateManyWithoutBruteNestedInput
     pupils?: BruteUncheckedUpdateManyWithoutMasterNestedInput
     fights?: FightUncheckedUpdateManyWithoutBrute1NestedInput
     fightsAsAdversary?: FightUncheckedUpdateManyWithoutBrute2NestedInput
@@ -95159,6 +97488,12 @@ export namespace Prisma {
     weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
+    activeGod?: $Enums.GodName | null
+    supremeSkill?: string | null
+    isGodState?: boolean
+    isFallenGod?: boolean
+    fallenGodRitualWins?: number
+    lastActiveAt?: Date | string
     ascensions?: number
     ascendedWeapons?: BruteCreateascendedWeaponsInput | $Enums.WeaponName[]
     ascendedSkills?: BruteCreateascendedSkillsInput | $Enums.SkillName[]
@@ -95184,6 +97519,7 @@ export namespace Prisma {
     resets?: number
     user?: UserCreateNestedOneWithoutBrutesInput
     brutePets?: BrutePetCreateNestedManyWithoutBruteInput
+    godProgress?: BruteGodProgressCreateNestedManyWithoutBruteInput
     master?: BruteCreateNestedOneWithoutPupilsInput
     pupils?: BruteCreateNestedManyWithoutMasterInput
     clan?: ClanCreateNestedOneWithoutBrutesInput
@@ -95252,6 +97588,12 @@ export namespace Prisma {
     weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
+    activeGod?: $Enums.GodName | null
+    supremeSkill?: string | null
+    isGodState?: boolean
+    isFallenGod?: boolean
+    fallenGodRitualWins?: number
+    lastActiveAt?: Date | string
     ascensions?: number
     ascendedWeapons?: BruteCreateascendedWeaponsInput | $Enums.WeaponName[]
     ascendedSkills?: BruteCreateascendedSkillsInput | $Enums.SkillName[]
@@ -95281,6 +97623,7 @@ export namespace Prisma {
     resets?: number
     clanRoleId?: string | null
     brutePets?: BrutePetUncheckedCreateNestedManyWithoutBruteInput
+    godProgress?: BruteGodProgressUncheckedCreateNestedManyWithoutBruteInput
     pupils?: BruteUncheckedCreateNestedManyWithoutMasterInput
     fights?: FightUncheckedCreateNestedManyWithoutBrute1Input
     fightsAsAdversary?: FightUncheckedCreateNestedManyWithoutBrute2Input
@@ -95468,6 +97811,12 @@ export namespace Prisma {
     weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
+    activeGod?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
+    supremeSkill?: NullableStringFieldUpdateOperationsInput | string | null
+    isGodState?: BoolFieldUpdateOperationsInput | boolean
+    isFallenGod?: BoolFieldUpdateOperationsInput | boolean
+    fallenGodRitualWins?: IntFieldUpdateOperationsInput | number
+    lastActiveAt?: DateTimeFieldUpdateOperationsInput | Date | string
     ascensions?: IntFieldUpdateOperationsInput | number
     ascendedWeapons?: BruteUpdateascendedWeaponsInput | $Enums.WeaponName[]
     ascendedSkills?: BruteUpdateascendedSkillsInput | $Enums.SkillName[]
@@ -95493,6 +97842,7 @@ export namespace Prisma {
     resets?: IntFieldUpdateOperationsInput | number
     user?: UserUpdateOneWithoutBrutesNestedInput
     brutePets?: BrutePetUpdateManyWithoutBruteNestedInput
+    godProgress?: BruteGodProgressUpdateManyWithoutBruteNestedInput
     master?: BruteUpdateOneWithoutPupilsNestedInput
     pupils?: BruteUpdateManyWithoutMasterNestedInput
     clan?: ClanUpdateOneWithoutBrutesNestedInput
@@ -95561,6 +97911,12 @@ export namespace Prisma {
     weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
+    activeGod?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
+    supremeSkill?: NullableStringFieldUpdateOperationsInput | string | null
+    isGodState?: BoolFieldUpdateOperationsInput | boolean
+    isFallenGod?: BoolFieldUpdateOperationsInput | boolean
+    fallenGodRitualWins?: IntFieldUpdateOperationsInput | number
+    lastActiveAt?: DateTimeFieldUpdateOperationsInput | Date | string
     ascensions?: IntFieldUpdateOperationsInput | number
     ascendedWeapons?: BruteUpdateascendedWeaponsInput | $Enums.WeaponName[]
     ascendedSkills?: BruteUpdateascendedSkillsInput | $Enums.SkillName[]
@@ -95590,6 +97946,7 @@ export namespace Prisma {
     resets?: IntFieldUpdateOperationsInput | number
     clanRoleId?: NullableStringFieldUpdateOperationsInput | string | null
     brutePets?: BrutePetUncheckedUpdateManyWithoutBruteNestedInput
+    godProgress?: BruteGodProgressUncheckedUpdateManyWithoutBruteNestedInput
     pupils?: BruteUncheckedUpdateManyWithoutMasterNestedInput
     fights?: FightUncheckedUpdateManyWithoutBrute1NestedInput
     fightsAsAdversary?: FightUncheckedUpdateManyWithoutBrute2NestedInput
@@ -95652,6 +98009,12 @@ export namespace Prisma {
     weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
+    activeGod?: $Enums.GodName | null
+    supremeSkill?: string | null
+    isGodState?: boolean
+    isFallenGod?: boolean
+    fallenGodRitualWins?: number
+    lastActiveAt?: Date | string
     ascensions?: number
     ascendedWeapons?: BruteCreateascendedWeaponsInput | $Enums.WeaponName[]
     ascendedSkills?: BruteCreateascendedSkillsInput | $Enums.SkillName[]
@@ -95677,6 +98040,7 @@ export namespace Prisma {
     resets?: number
     user?: UserCreateNestedOneWithoutBrutesInput
     brutePets?: BrutePetCreateNestedManyWithoutBruteInput
+    godProgress?: BruteGodProgressCreateNestedManyWithoutBruteInput
     master?: BruteCreateNestedOneWithoutPupilsInput
     pupils?: BruteCreateNestedManyWithoutMasterInput
     clan?: ClanCreateNestedOneWithoutBrutesInput
@@ -95745,6 +98109,12 @@ export namespace Prisma {
     weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
+    activeGod?: $Enums.GodName | null
+    supremeSkill?: string | null
+    isGodState?: boolean
+    isFallenGod?: boolean
+    fallenGodRitualWins?: number
+    lastActiveAt?: Date | string
     ascensions?: number
     ascendedWeapons?: BruteCreateascendedWeaponsInput | $Enums.WeaponName[]
     ascendedSkills?: BruteCreateascendedSkillsInput | $Enums.SkillName[]
@@ -95774,6 +98144,7 @@ export namespace Prisma {
     resets?: number
     clanRoleId?: string | null
     brutePets?: BrutePetUncheckedCreateNestedManyWithoutBruteInput
+    godProgress?: BruteGodProgressUncheckedCreateNestedManyWithoutBruteInput
     pupils?: BruteUncheckedCreateNestedManyWithoutMasterInput
     fights?: FightUncheckedCreateNestedManyWithoutBrute1Input
     fightsAsAdversary?: FightUncheckedCreateNestedManyWithoutBrute2Input
@@ -95955,6 +98326,12 @@ export namespace Prisma {
     weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
+    activeGod?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
+    supremeSkill?: NullableStringFieldUpdateOperationsInput | string | null
+    isGodState?: BoolFieldUpdateOperationsInput | boolean
+    isFallenGod?: BoolFieldUpdateOperationsInput | boolean
+    fallenGodRitualWins?: IntFieldUpdateOperationsInput | number
+    lastActiveAt?: DateTimeFieldUpdateOperationsInput | Date | string
     ascensions?: IntFieldUpdateOperationsInput | number
     ascendedWeapons?: BruteUpdateascendedWeaponsInput | $Enums.WeaponName[]
     ascendedSkills?: BruteUpdateascendedSkillsInput | $Enums.SkillName[]
@@ -95980,6 +98357,7 @@ export namespace Prisma {
     resets?: IntFieldUpdateOperationsInput | number
     user?: UserUpdateOneWithoutBrutesNestedInput
     brutePets?: BrutePetUpdateManyWithoutBruteNestedInput
+    godProgress?: BruteGodProgressUpdateManyWithoutBruteNestedInput
     master?: BruteUpdateOneWithoutPupilsNestedInput
     pupils?: BruteUpdateManyWithoutMasterNestedInput
     clan?: ClanUpdateOneWithoutBrutesNestedInput
@@ -96048,6 +98426,12 @@ export namespace Prisma {
     weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
+    activeGod?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
+    supremeSkill?: NullableStringFieldUpdateOperationsInput | string | null
+    isGodState?: BoolFieldUpdateOperationsInput | boolean
+    isFallenGod?: BoolFieldUpdateOperationsInput | boolean
+    fallenGodRitualWins?: IntFieldUpdateOperationsInput | number
+    lastActiveAt?: DateTimeFieldUpdateOperationsInput | Date | string
     ascensions?: IntFieldUpdateOperationsInput | number
     ascendedWeapons?: BruteUpdateascendedWeaponsInput | $Enums.WeaponName[]
     ascendedSkills?: BruteUpdateascendedSkillsInput | $Enums.SkillName[]
@@ -96077,6 +98461,7 @@ export namespace Prisma {
     resets?: IntFieldUpdateOperationsInput | number
     clanRoleId?: NullableStringFieldUpdateOperationsInput | string | null
     brutePets?: BrutePetUncheckedUpdateManyWithoutBruteNestedInput
+    godProgress?: BruteGodProgressUncheckedUpdateManyWithoutBruteNestedInput
     pupils?: BruteUncheckedUpdateManyWithoutMasterNestedInput
     fights?: FightUncheckedUpdateManyWithoutBrute1NestedInput
     fightsAsAdversary?: FightUncheckedUpdateManyWithoutBrute2NestedInput
@@ -96248,6 +98633,12 @@ export namespace Prisma {
     weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
+    activeGod?: $Enums.GodName | null
+    supremeSkill?: string | null
+    isGodState?: boolean
+    isFallenGod?: boolean
+    fallenGodRitualWins?: number
+    lastActiveAt?: Date | string
     ascensions?: number
     ascendedWeapons?: BruteCreateascendedWeaponsInput | $Enums.WeaponName[]
     ascendedSkills?: BruteCreateascendedSkillsInput | $Enums.SkillName[]
@@ -96273,6 +98664,7 @@ export namespace Prisma {
     resets?: number
     user?: UserCreateNestedOneWithoutBrutesInput
     brutePets?: BrutePetCreateNestedManyWithoutBruteInput
+    godProgress?: BruteGodProgressCreateNestedManyWithoutBruteInput
     master?: BruteCreateNestedOneWithoutPupilsInput
     pupils?: BruteCreateNestedManyWithoutMasterInput
     clan?: ClanCreateNestedOneWithoutBrutesInput
@@ -96341,6 +98733,12 @@ export namespace Prisma {
     weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
+    activeGod?: $Enums.GodName | null
+    supremeSkill?: string | null
+    isGodState?: boolean
+    isFallenGod?: boolean
+    fallenGodRitualWins?: number
+    lastActiveAt?: Date | string
     ascensions?: number
     ascendedWeapons?: BruteCreateascendedWeaponsInput | $Enums.WeaponName[]
     ascendedSkills?: BruteCreateascendedSkillsInput | $Enums.SkillName[]
@@ -96370,6 +98768,7 @@ export namespace Prisma {
     resets?: number
     clanRoleId?: string | null
     brutePets?: BrutePetUncheckedCreateNestedManyWithoutBruteInput
+    godProgress?: BruteGodProgressUncheckedCreateNestedManyWithoutBruteInput
     pupils?: BruteUncheckedCreateNestedManyWithoutMasterInput
     fights?: FightUncheckedCreateNestedManyWithoutBrute1Input
     fightsAsAdversary?: FightUncheckedCreateNestedManyWithoutBrute2Input
@@ -96654,6 +99053,12 @@ export namespace Prisma {
     weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
+    activeGod?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
+    supremeSkill?: NullableStringFieldUpdateOperationsInput | string | null
+    isGodState?: BoolFieldUpdateOperationsInput | boolean
+    isFallenGod?: BoolFieldUpdateOperationsInput | boolean
+    fallenGodRitualWins?: IntFieldUpdateOperationsInput | number
+    lastActiveAt?: DateTimeFieldUpdateOperationsInput | Date | string
     ascensions?: IntFieldUpdateOperationsInput | number
     ascendedWeapons?: BruteUpdateascendedWeaponsInput | $Enums.WeaponName[]
     ascendedSkills?: BruteUpdateascendedSkillsInput | $Enums.SkillName[]
@@ -96679,6 +99084,7 @@ export namespace Prisma {
     resets?: IntFieldUpdateOperationsInput | number
     user?: UserUpdateOneWithoutBrutesNestedInput
     brutePets?: BrutePetUpdateManyWithoutBruteNestedInput
+    godProgress?: BruteGodProgressUpdateManyWithoutBruteNestedInput
     master?: BruteUpdateOneWithoutPupilsNestedInput
     pupils?: BruteUpdateManyWithoutMasterNestedInput
     clan?: ClanUpdateOneWithoutBrutesNestedInput
@@ -96747,6 +99153,12 @@ export namespace Prisma {
     weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
+    activeGod?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
+    supremeSkill?: NullableStringFieldUpdateOperationsInput | string | null
+    isGodState?: BoolFieldUpdateOperationsInput | boolean
+    isFallenGod?: BoolFieldUpdateOperationsInput | boolean
+    fallenGodRitualWins?: IntFieldUpdateOperationsInput | number
+    lastActiveAt?: DateTimeFieldUpdateOperationsInput | Date | string
     ascensions?: IntFieldUpdateOperationsInput | number
     ascendedWeapons?: BruteUpdateascendedWeaponsInput | $Enums.WeaponName[]
     ascendedSkills?: BruteUpdateascendedSkillsInput | $Enums.SkillName[]
@@ -96776,6 +99188,7 @@ export namespace Prisma {
     resets?: IntFieldUpdateOperationsInput | number
     clanRoleId?: NullableStringFieldUpdateOperationsInput | string | null
     brutePets?: BrutePetUncheckedUpdateManyWithoutBruteNestedInput
+    godProgress?: BruteGodProgressUncheckedUpdateManyWithoutBruteNestedInput
     pupils?: BruteUncheckedUpdateManyWithoutMasterNestedInput
     fights?: FightUncheckedUpdateManyWithoutBrute1NestedInput
     fightsAsAdversary?: FightUncheckedUpdateManyWithoutBrute2NestedInput
@@ -97748,6 +100161,12 @@ export namespace Prisma {
     weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
+    activeGod?: $Enums.GodName | null
+    supremeSkill?: string | null
+    isGodState?: boolean
+    isFallenGod?: boolean
+    fallenGodRitualWins?: number
+    lastActiveAt?: Date | string
     ascensions?: number
     ascendedWeapons?: BruteCreateascendedWeaponsInput | $Enums.WeaponName[]
     ascendedSkills?: BruteCreateascendedSkillsInput | $Enums.SkillName[]
@@ -97773,6 +100192,7 @@ export namespace Prisma {
     resets?: number
     user?: UserCreateNestedOneWithoutBrutesInput
     brutePets?: BrutePetCreateNestedManyWithoutBruteInput
+    godProgress?: BruteGodProgressCreateNestedManyWithoutBruteInput
     master?: BruteCreateNestedOneWithoutPupilsInput
     pupils?: BruteCreateNestedManyWithoutMasterInput
     clan?: ClanCreateNestedOneWithoutBrutesInput
@@ -97841,6 +100261,12 @@ export namespace Prisma {
     weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
+    activeGod?: $Enums.GodName | null
+    supremeSkill?: string | null
+    isGodState?: boolean
+    isFallenGod?: boolean
+    fallenGodRitualWins?: number
+    lastActiveAt?: Date | string
     ascensions?: number
     ascendedWeapons?: BruteCreateascendedWeaponsInput | $Enums.WeaponName[]
     ascendedSkills?: BruteCreateascendedSkillsInput | $Enums.SkillName[]
@@ -97870,6 +100296,7 @@ export namespace Prisma {
     resets?: number
     clanRoleId?: string | null
     brutePets?: BrutePetUncheckedCreateNestedManyWithoutBruteInput
+    godProgress?: BruteGodProgressUncheckedCreateNestedManyWithoutBruteInput
     pupils?: BruteUncheckedCreateNestedManyWithoutMasterInput
     fights?: FightUncheckedCreateNestedManyWithoutBrute1Input
     fightsAsAdversary?: FightUncheckedCreateNestedManyWithoutBrute2Input
@@ -97937,6 +100364,12 @@ export namespace Prisma {
     weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
+    activeGod?: $Enums.GodName | null
+    supremeSkill?: string | null
+    isGodState?: boolean
+    isFallenGod?: boolean
+    fallenGodRitualWins?: number
+    lastActiveAt?: Date | string
     ascensions?: number
     ascendedWeapons?: BruteCreateascendedWeaponsInput | $Enums.WeaponName[]
     ascendedSkills?: BruteCreateascendedSkillsInput | $Enums.SkillName[]
@@ -97962,6 +100395,7 @@ export namespace Prisma {
     resets?: number
     user?: UserCreateNestedOneWithoutBrutesInput
     brutePets?: BrutePetCreateNestedManyWithoutBruteInput
+    godProgress?: BruteGodProgressCreateNestedManyWithoutBruteInput
     master?: BruteCreateNestedOneWithoutPupilsInput
     pupils?: BruteCreateNestedManyWithoutMasterInput
     fights?: FightCreateNestedManyWithoutBrute1Input
@@ -98030,6 +100464,12 @@ export namespace Prisma {
     weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
+    activeGod?: $Enums.GodName | null
+    supremeSkill?: string | null
+    isGodState?: boolean
+    isFallenGod?: boolean
+    fallenGodRitualWins?: number
+    lastActiveAt?: Date | string
     ascensions?: number
     ascendedWeapons?: BruteCreateascendedWeaponsInput | $Enums.WeaponName[]
     ascendedSkills?: BruteCreateascendedSkillsInput | $Enums.SkillName[]
@@ -98058,6 +100498,7 @@ export namespace Prisma {
     resets?: number
     clanRoleId?: string | null
     brutePets?: BrutePetUncheckedCreateNestedManyWithoutBruteInput
+    godProgress?: BruteGodProgressUncheckedCreateNestedManyWithoutBruteInput
     pupils?: BruteUncheckedCreateNestedManyWithoutMasterInput
     fights?: FightUncheckedCreateNestedManyWithoutBrute1Input
     fightsAsAdversary?: FightUncheckedCreateNestedManyWithoutBrute2Input
@@ -98131,6 +100572,12 @@ export namespace Prisma {
     weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
+    activeGod?: $Enums.GodName | null
+    supremeSkill?: string | null
+    isGodState?: boolean
+    isFallenGod?: boolean
+    fallenGodRitualWins?: number
+    lastActiveAt?: Date | string
     ascensions?: number
     ascendedWeapons?: BruteCreateascendedWeaponsInput | $Enums.WeaponName[]
     ascendedSkills?: BruteCreateascendedSkillsInput | $Enums.SkillName[]
@@ -98156,6 +100603,7 @@ export namespace Prisma {
     resets?: number
     user?: UserCreateNestedOneWithoutBrutesInput
     brutePets?: BrutePetCreateNestedManyWithoutBruteInput
+    godProgress?: BruteGodProgressCreateNestedManyWithoutBruteInput
     master?: BruteCreateNestedOneWithoutPupilsInput
     pupils?: BruteCreateNestedManyWithoutMasterInput
     clan?: ClanCreateNestedOneWithoutBrutesInput
@@ -98224,6 +100672,12 @@ export namespace Prisma {
     weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
+    activeGod?: $Enums.GodName | null
+    supremeSkill?: string | null
+    isGodState?: boolean
+    isFallenGod?: boolean
+    fallenGodRitualWins?: number
+    lastActiveAt?: Date | string
     ascensions?: number
     ascendedWeapons?: BruteCreateascendedWeaponsInput | $Enums.WeaponName[]
     ascendedSkills?: BruteCreateascendedSkillsInput | $Enums.SkillName[]
@@ -98252,6 +100706,7 @@ export namespace Prisma {
     resets?: number
     clanRoleId?: string | null
     brutePets?: BrutePetUncheckedCreateNestedManyWithoutBruteInput
+    godProgress?: BruteGodProgressUncheckedCreateNestedManyWithoutBruteInput
     pupils?: BruteUncheckedCreateNestedManyWithoutMasterInput
     fights?: FightUncheckedCreateNestedManyWithoutBrute1Input
     fightsAsAdversary?: FightUncheckedCreateNestedManyWithoutBrute2Input
@@ -98544,6 +100999,12 @@ export namespace Prisma {
     weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
+    activeGod?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
+    supremeSkill?: NullableStringFieldUpdateOperationsInput | string | null
+    isGodState?: BoolFieldUpdateOperationsInput | boolean
+    isFallenGod?: BoolFieldUpdateOperationsInput | boolean
+    fallenGodRitualWins?: IntFieldUpdateOperationsInput | number
+    lastActiveAt?: DateTimeFieldUpdateOperationsInput | Date | string
     ascensions?: IntFieldUpdateOperationsInput | number
     ascendedWeapons?: BruteUpdateascendedWeaponsInput | $Enums.WeaponName[]
     ascendedSkills?: BruteUpdateascendedSkillsInput | $Enums.SkillName[]
@@ -98569,6 +101030,7 @@ export namespace Prisma {
     resets?: IntFieldUpdateOperationsInput | number
     user?: UserUpdateOneWithoutBrutesNestedInput
     brutePets?: BrutePetUpdateManyWithoutBruteNestedInput
+    godProgress?: BruteGodProgressUpdateManyWithoutBruteNestedInput
     master?: BruteUpdateOneWithoutPupilsNestedInput
     pupils?: BruteUpdateManyWithoutMasterNestedInput
     clan?: ClanUpdateOneWithoutBrutesNestedInput
@@ -98637,6 +101099,12 @@ export namespace Prisma {
     weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
+    activeGod?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
+    supremeSkill?: NullableStringFieldUpdateOperationsInput | string | null
+    isGodState?: BoolFieldUpdateOperationsInput | boolean
+    isFallenGod?: BoolFieldUpdateOperationsInput | boolean
+    fallenGodRitualWins?: IntFieldUpdateOperationsInput | number
+    lastActiveAt?: DateTimeFieldUpdateOperationsInput | Date | string
     ascensions?: IntFieldUpdateOperationsInput | number
     ascendedWeapons?: BruteUpdateascendedWeaponsInput | $Enums.WeaponName[]
     ascendedSkills?: BruteUpdateascendedSkillsInput | $Enums.SkillName[]
@@ -98666,6 +101134,7 @@ export namespace Prisma {
     resets?: IntFieldUpdateOperationsInput | number
     clanRoleId?: NullableStringFieldUpdateOperationsInput | string | null
     brutePets?: BrutePetUncheckedUpdateManyWithoutBruteNestedInput
+    godProgress?: BruteGodProgressUncheckedUpdateManyWithoutBruteNestedInput
     pupils?: BruteUncheckedUpdateManyWithoutMasterNestedInput
     fights?: FightUncheckedUpdateManyWithoutBrute1NestedInput
     fightsAsAdversary?: FightUncheckedUpdateManyWithoutBrute2NestedInput
@@ -98930,6 +101399,12 @@ export namespace Prisma {
     weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
+    activeGod?: $Enums.GodName | null
+    supremeSkill?: string | null
+    isGodState?: boolean
+    isFallenGod?: boolean
+    fallenGodRitualWins?: number
+    lastActiveAt?: Date | string
     ascensions?: number
     ascendedWeapons?: BruteCreateascendedWeaponsInput | $Enums.WeaponName[]
     ascendedSkills?: BruteCreateascendedSkillsInput | $Enums.SkillName[]
@@ -98955,6 +101430,7 @@ export namespace Prisma {
     resets?: number
     user?: UserCreateNestedOneWithoutBrutesInput
     brutePets?: BrutePetCreateNestedManyWithoutBruteInput
+    godProgress?: BruteGodProgressCreateNestedManyWithoutBruteInput
     master?: BruteCreateNestedOneWithoutPupilsInput
     pupils?: BruteCreateNestedManyWithoutMasterInput
     clan?: ClanCreateNestedOneWithoutBrutesInput
@@ -99023,6 +101499,12 @@ export namespace Prisma {
     weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
+    activeGod?: $Enums.GodName | null
+    supremeSkill?: string | null
+    isGodState?: boolean
+    isFallenGod?: boolean
+    fallenGodRitualWins?: number
+    lastActiveAt?: Date | string
     ascensions?: number
     ascendedWeapons?: BruteCreateascendedWeaponsInput | $Enums.WeaponName[]
     ascendedSkills?: BruteCreateascendedSkillsInput | $Enums.SkillName[]
@@ -99052,6 +101534,7 @@ export namespace Prisma {
     resets?: number
     clanRoleId?: string | null
     brutePets?: BrutePetUncheckedCreateNestedManyWithoutBruteInput
+    godProgress?: BruteGodProgressUncheckedCreateNestedManyWithoutBruteInput
     pupils?: BruteUncheckedCreateNestedManyWithoutMasterInput
     fights?: FightUncheckedCreateNestedManyWithoutBrute1Input
     fightsAsAdversary?: FightUncheckedCreateNestedManyWithoutBrute2Input
@@ -99205,6 +101688,12 @@ export namespace Prisma {
     weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
+    activeGod?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
+    supremeSkill?: NullableStringFieldUpdateOperationsInput | string | null
+    isGodState?: BoolFieldUpdateOperationsInput | boolean
+    isFallenGod?: BoolFieldUpdateOperationsInput | boolean
+    fallenGodRitualWins?: IntFieldUpdateOperationsInput | number
+    lastActiveAt?: DateTimeFieldUpdateOperationsInput | Date | string
     ascensions?: IntFieldUpdateOperationsInput | number
     ascendedWeapons?: BruteUpdateascendedWeaponsInput | $Enums.WeaponName[]
     ascendedSkills?: BruteUpdateascendedSkillsInput | $Enums.SkillName[]
@@ -99230,6 +101719,7 @@ export namespace Prisma {
     resets?: IntFieldUpdateOperationsInput | number
     user?: UserUpdateOneWithoutBrutesNestedInput
     brutePets?: BrutePetUpdateManyWithoutBruteNestedInput
+    godProgress?: BruteGodProgressUpdateManyWithoutBruteNestedInput
     master?: BruteUpdateOneWithoutPupilsNestedInput
     pupils?: BruteUpdateManyWithoutMasterNestedInput
     clan?: ClanUpdateOneWithoutBrutesNestedInput
@@ -99298,6 +101788,12 @@ export namespace Prisma {
     weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
+    activeGod?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
+    supremeSkill?: NullableStringFieldUpdateOperationsInput | string | null
+    isGodState?: BoolFieldUpdateOperationsInput | boolean
+    isFallenGod?: BoolFieldUpdateOperationsInput | boolean
+    fallenGodRitualWins?: IntFieldUpdateOperationsInput | number
+    lastActiveAt?: DateTimeFieldUpdateOperationsInput | Date | string
     ascensions?: IntFieldUpdateOperationsInput | number
     ascendedWeapons?: BruteUpdateascendedWeaponsInput | $Enums.WeaponName[]
     ascendedSkills?: BruteUpdateascendedSkillsInput | $Enums.SkillName[]
@@ -99327,6 +101823,7 @@ export namespace Prisma {
     resets?: IntFieldUpdateOperationsInput | number
     clanRoleId?: NullableStringFieldUpdateOperationsInput | string | null
     brutePets?: BrutePetUncheckedUpdateManyWithoutBruteNestedInput
+    godProgress?: BruteGodProgressUncheckedUpdateManyWithoutBruteNestedInput
     pupils?: BruteUncheckedUpdateManyWithoutMasterNestedInput
     fights?: FightUncheckedUpdateManyWithoutBrute1NestedInput
     fightsAsAdversary?: FightUncheckedUpdateManyWithoutBrute2NestedInput
@@ -99434,6 +101931,12 @@ export namespace Prisma {
     weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
+    activeGod?: $Enums.GodName | null
+    supremeSkill?: string | null
+    isGodState?: boolean
+    isFallenGod?: boolean
+    fallenGodRitualWins?: number
+    lastActiveAt?: Date | string
     ascensions?: number
     ascendedWeapons?: BruteCreateascendedWeaponsInput | $Enums.WeaponName[]
     ascendedSkills?: BruteCreateascendedSkillsInput | $Enums.SkillName[]
@@ -99459,6 +101962,7 @@ export namespace Prisma {
     resets?: number
     user?: UserCreateNestedOneWithoutBrutesInput
     brutePets?: BrutePetCreateNestedManyWithoutBruteInput
+    godProgress?: BruteGodProgressCreateNestedManyWithoutBruteInput
     master?: BruteCreateNestedOneWithoutPupilsInput
     pupils?: BruteCreateNestedManyWithoutMasterInput
     clan?: ClanCreateNestedOneWithoutBrutesInput
@@ -99527,6 +102031,12 @@ export namespace Prisma {
     weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
+    activeGod?: $Enums.GodName | null
+    supremeSkill?: string | null
+    isGodState?: boolean
+    isFallenGod?: boolean
+    fallenGodRitualWins?: number
+    lastActiveAt?: Date | string
     ascensions?: number
     ascendedWeapons?: BruteCreateascendedWeaponsInput | $Enums.WeaponName[]
     ascendedSkills?: BruteCreateascendedSkillsInput | $Enums.SkillName[]
@@ -99556,6 +102066,7 @@ export namespace Prisma {
     resets?: number
     clanRoleId?: string | null
     brutePets?: BrutePetUncheckedCreateNestedManyWithoutBruteInput
+    godProgress?: BruteGodProgressUncheckedCreateNestedManyWithoutBruteInput
     pupils?: BruteUncheckedCreateNestedManyWithoutMasterInput
     fights?: FightUncheckedCreateNestedManyWithoutBrute1Input
     fightsAsAdversary?: FightUncheckedCreateNestedManyWithoutBrute2Input
@@ -99669,6 +102180,12 @@ export namespace Prisma {
     weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
+    activeGod?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
+    supremeSkill?: NullableStringFieldUpdateOperationsInput | string | null
+    isGodState?: BoolFieldUpdateOperationsInput | boolean
+    isFallenGod?: BoolFieldUpdateOperationsInput | boolean
+    fallenGodRitualWins?: IntFieldUpdateOperationsInput | number
+    lastActiveAt?: DateTimeFieldUpdateOperationsInput | Date | string
     ascensions?: IntFieldUpdateOperationsInput | number
     ascendedWeapons?: BruteUpdateascendedWeaponsInput | $Enums.WeaponName[]
     ascendedSkills?: BruteUpdateascendedSkillsInput | $Enums.SkillName[]
@@ -99694,6 +102211,7 @@ export namespace Prisma {
     resets?: IntFieldUpdateOperationsInput | number
     user?: UserUpdateOneWithoutBrutesNestedInput
     brutePets?: BrutePetUpdateManyWithoutBruteNestedInput
+    godProgress?: BruteGodProgressUpdateManyWithoutBruteNestedInput
     master?: BruteUpdateOneWithoutPupilsNestedInput
     pupils?: BruteUpdateManyWithoutMasterNestedInput
     clan?: ClanUpdateOneWithoutBrutesNestedInput
@@ -99762,6 +102280,12 @@ export namespace Prisma {
     weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
+    activeGod?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
+    supremeSkill?: NullableStringFieldUpdateOperationsInput | string | null
+    isGodState?: BoolFieldUpdateOperationsInput | boolean
+    isFallenGod?: BoolFieldUpdateOperationsInput | boolean
+    fallenGodRitualWins?: IntFieldUpdateOperationsInput | number
+    lastActiveAt?: DateTimeFieldUpdateOperationsInput | Date | string
     ascensions?: IntFieldUpdateOperationsInput | number
     ascendedWeapons?: BruteUpdateascendedWeaponsInput | $Enums.WeaponName[]
     ascendedSkills?: BruteUpdateascendedSkillsInput | $Enums.SkillName[]
@@ -99791,6 +102315,7 @@ export namespace Prisma {
     resets?: IntFieldUpdateOperationsInput | number
     clanRoleId?: NullableStringFieldUpdateOperationsInput | string | null
     brutePets?: BrutePetUncheckedUpdateManyWithoutBruteNestedInput
+    godProgress?: BruteGodProgressUncheckedUpdateManyWithoutBruteNestedInput
     pupils?: BruteUncheckedUpdateManyWithoutMasterNestedInput
     fights?: FightUncheckedUpdateManyWithoutBrute1NestedInput
     fightsAsAdversary?: FightUncheckedUpdateManyWithoutBrute2NestedInput
@@ -99853,6 +102378,12 @@ export namespace Prisma {
     weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
+    activeGod?: $Enums.GodName | null
+    supremeSkill?: string | null
+    isGodState?: boolean
+    isFallenGod?: boolean
+    fallenGodRitualWins?: number
+    lastActiveAt?: Date | string
     ascensions?: number
     ascendedWeapons?: BruteCreateascendedWeaponsInput | $Enums.WeaponName[]
     ascendedSkills?: BruteCreateascendedSkillsInput | $Enums.SkillName[]
@@ -99878,6 +102409,7 @@ export namespace Prisma {
     resets?: number
     user?: UserCreateNestedOneWithoutBrutesInput
     brutePets?: BrutePetCreateNestedManyWithoutBruteInput
+    godProgress?: BruteGodProgressCreateNestedManyWithoutBruteInput
     master?: BruteCreateNestedOneWithoutPupilsInput
     pupils?: BruteCreateNestedManyWithoutMasterInput
     clan?: ClanCreateNestedOneWithoutBrutesInput
@@ -99946,6 +102478,12 @@ export namespace Prisma {
     weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
+    activeGod?: $Enums.GodName | null
+    supremeSkill?: string | null
+    isGodState?: boolean
+    isFallenGod?: boolean
+    fallenGodRitualWins?: number
+    lastActiveAt?: Date | string
     ascensions?: number
     ascendedWeapons?: BruteCreateascendedWeaponsInput | $Enums.WeaponName[]
     ascendedSkills?: BruteCreateascendedSkillsInput | $Enums.SkillName[]
@@ -99975,6 +102513,7 @@ export namespace Prisma {
     resets?: number
     clanRoleId?: string | null
     brutePets?: BrutePetUncheckedCreateNestedManyWithoutBruteInput
+    godProgress?: BruteGodProgressUncheckedCreateNestedManyWithoutBruteInput
     pupils?: BruteUncheckedCreateNestedManyWithoutMasterInput
     fights?: FightUncheckedCreateNestedManyWithoutBrute1Input
     fightsAsAdversary?: FightUncheckedCreateNestedManyWithoutBrute2Input
@@ -100098,6 +102637,12 @@ export namespace Prisma {
     weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
+    activeGod?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
+    supremeSkill?: NullableStringFieldUpdateOperationsInput | string | null
+    isGodState?: BoolFieldUpdateOperationsInput | boolean
+    isFallenGod?: BoolFieldUpdateOperationsInput | boolean
+    fallenGodRitualWins?: IntFieldUpdateOperationsInput | number
+    lastActiveAt?: DateTimeFieldUpdateOperationsInput | Date | string
     ascensions?: IntFieldUpdateOperationsInput | number
     ascendedWeapons?: BruteUpdateascendedWeaponsInput | $Enums.WeaponName[]
     ascendedSkills?: BruteUpdateascendedSkillsInput | $Enums.SkillName[]
@@ -100123,6 +102668,7 @@ export namespace Prisma {
     resets?: IntFieldUpdateOperationsInput | number
     user?: UserUpdateOneWithoutBrutesNestedInput
     brutePets?: BrutePetUpdateManyWithoutBruteNestedInput
+    godProgress?: BruteGodProgressUpdateManyWithoutBruteNestedInput
     master?: BruteUpdateOneWithoutPupilsNestedInput
     pupils?: BruteUpdateManyWithoutMasterNestedInput
     clan?: ClanUpdateOneWithoutBrutesNestedInput
@@ -100191,6 +102737,12 @@ export namespace Prisma {
     weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
+    activeGod?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
+    supremeSkill?: NullableStringFieldUpdateOperationsInput | string | null
+    isGodState?: BoolFieldUpdateOperationsInput | boolean
+    isFallenGod?: BoolFieldUpdateOperationsInput | boolean
+    fallenGodRitualWins?: IntFieldUpdateOperationsInput | number
+    lastActiveAt?: DateTimeFieldUpdateOperationsInput | Date | string
     ascensions?: IntFieldUpdateOperationsInput | number
     ascendedWeapons?: BruteUpdateascendedWeaponsInput | $Enums.WeaponName[]
     ascendedSkills?: BruteUpdateascendedSkillsInput | $Enums.SkillName[]
@@ -100220,6 +102772,7 @@ export namespace Prisma {
     resets?: IntFieldUpdateOperationsInput | number
     clanRoleId?: NullableStringFieldUpdateOperationsInput | string | null
     brutePets?: BrutePetUncheckedUpdateManyWithoutBruteNestedInput
+    godProgress?: BruteGodProgressUncheckedUpdateManyWithoutBruteNestedInput
     pupils?: BruteUncheckedUpdateManyWithoutMasterNestedInput
     fights?: FightUncheckedUpdateManyWithoutBrute1NestedInput
     fightsAsAdversary?: FightUncheckedUpdateManyWithoutBrute2NestedInput
@@ -100764,6 +103317,12 @@ export namespace Prisma {
     weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
+    activeGod?: $Enums.GodName | null
+    supremeSkill?: string | null
+    isGodState?: boolean
+    isFallenGod?: boolean
+    fallenGodRitualWins?: number
+    lastActiveAt?: Date | string
     ascensions?: number
     ascendedWeapons?: BruteCreateascendedWeaponsInput | $Enums.WeaponName[]
     ascendedSkills?: BruteCreateascendedSkillsInput | $Enums.SkillName[]
@@ -100789,6 +103348,7 @@ export namespace Prisma {
     resets?: number
     user?: UserCreateNestedOneWithoutBrutesInput
     brutePets?: BrutePetCreateNestedManyWithoutBruteInput
+    godProgress?: BruteGodProgressCreateNestedManyWithoutBruteInput
     master?: BruteCreateNestedOneWithoutPupilsInput
     pupils?: BruteCreateNestedManyWithoutMasterInput
     clan?: ClanCreateNestedOneWithoutBrutesInput
@@ -100857,6 +103417,12 @@ export namespace Prisma {
     weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
+    activeGod?: $Enums.GodName | null
+    supremeSkill?: string | null
+    isGodState?: boolean
+    isFallenGod?: boolean
+    fallenGodRitualWins?: number
+    lastActiveAt?: Date | string
     ascensions?: number
     ascendedWeapons?: BruteCreateascendedWeaponsInput | $Enums.WeaponName[]
     ascendedSkills?: BruteCreateascendedSkillsInput | $Enums.SkillName[]
@@ -100886,6 +103452,7 @@ export namespace Prisma {
     resets?: number
     clanRoleId?: string | null
     brutePets?: BrutePetUncheckedCreateNestedManyWithoutBruteInput
+    godProgress?: BruteGodProgressUncheckedCreateNestedManyWithoutBruteInput
     pupils?: BruteUncheckedCreateNestedManyWithoutMasterInput
     fights?: FightUncheckedCreateNestedManyWithoutBrute1Input
     fightsAsAdversary?: FightUncheckedCreateNestedManyWithoutBrute2Input
@@ -100953,6 +103520,12 @@ export namespace Prisma {
     weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
+    activeGod?: $Enums.GodName | null
+    supremeSkill?: string | null
+    isGodState?: boolean
+    isFallenGod?: boolean
+    fallenGodRitualWins?: number
+    lastActiveAt?: Date | string
     ascensions?: number
     ascendedWeapons?: BruteCreateascendedWeaponsInput | $Enums.WeaponName[]
     ascendedSkills?: BruteCreateascendedSkillsInput | $Enums.SkillName[]
@@ -100978,6 +103551,7 @@ export namespace Prisma {
     resets?: number
     user?: UserCreateNestedOneWithoutBrutesInput
     brutePets?: BrutePetCreateNestedManyWithoutBruteInput
+    godProgress?: BruteGodProgressCreateNestedManyWithoutBruteInput
     master?: BruteCreateNestedOneWithoutPupilsInput
     pupils?: BruteCreateNestedManyWithoutMasterInput
     clan?: ClanCreateNestedOneWithoutBrutesInput
@@ -101046,6 +103620,12 @@ export namespace Prisma {
     weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
+    activeGod?: $Enums.GodName | null
+    supremeSkill?: string | null
+    isGodState?: boolean
+    isFallenGod?: boolean
+    fallenGodRitualWins?: number
+    lastActiveAt?: Date | string
     ascensions?: number
     ascendedWeapons?: BruteCreateascendedWeaponsInput | $Enums.WeaponName[]
     ascendedSkills?: BruteCreateascendedSkillsInput | $Enums.SkillName[]
@@ -101075,6 +103655,7 @@ export namespace Prisma {
     resets?: number
     clanRoleId?: string | null
     brutePets?: BrutePetUncheckedCreateNestedManyWithoutBruteInput
+    godProgress?: BruteGodProgressUncheckedCreateNestedManyWithoutBruteInput
     pupils?: BruteUncheckedCreateNestedManyWithoutMasterInput
     fights?: FightUncheckedCreateNestedManyWithoutBrute1Input
     fightsAsAdversary?: FightUncheckedCreateNestedManyWithoutBrute2Input
@@ -101217,6 +103798,12 @@ export namespace Prisma {
     weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
+    activeGod?: $Enums.GodName | null
+    supremeSkill?: string | null
+    isGodState?: boolean
+    isFallenGod?: boolean
+    fallenGodRitualWins?: number
+    lastActiveAt?: Date | string
     ascensions?: number
     ascendedWeapons?: BruteCreateascendedWeaponsInput | $Enums.WeaponName[]
     ascendedSkills?: BruteCreateascendedSkillsInput | $Enums.SkillName[]
@@ -101242,6 +103829,7 @@ export namespace Prisma {
     resets?: number
     user?: UserCreateNestedOneWithoutBrutesInput
     brutePets?: BrutePetCreateNestedManyWithoutBruteInput
+    godProgress?: BruteGodProgressCreateNestedManyWithoutBruteInput
     master?: BruteCreateNestedOneWithoutPupilsInput
     pupils?: BruteCreateNestedManyWithoutMasterInput
     clan?: ClanCreateNestedOneWithoutBrutesInput
@@ -101310,6 +103898,12 @@ export namespace Prisma {
     weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
+    activeGod?: $Enums.GodName | null
+    supremeSkill?: string | null
+    isGodState?: boolean
+    isFallenGod?: boolean
+    fallenGodRitualWins?: number
+    lastActiveAt?: Date | string
     ascensions?: number
     ascendedWeapons?: BruteCreateascendedWeaponsInput | $Enums.WeaponName[]
     ascendedSkills?: BruteCreateascendedSkillsInput | $Enums.SkillName[]
@@ -101339,6 +103933,7 @@ export namespace Prisma {
     resets?: number
     clanRoleId?: string | null
     brutePets?: BrutePetUncheckedCreateNestedManyWithoutBruteInput
+    godProgress?: BruteGodProgressUncheckedCreateNestedManyWithoutBruteInput
     pupils?: BruteUncheckedCreateNestedManyWithoutMasterInput
     fights?: FightUncheckedCreateNestedManyWithoutBrute1Input
     fightsAsAdversary?: FightUncheckedCreateNestedManyWithoutBrute2Input
@@ -101520,6 +104115,12 @@ export namespace Prisma {
     weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
+    activeGod?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
+    supremeSkill?: NullableStringFieldUpdateOperationsInput | string | null
+    isGodState?: BoolFieldUpdateOperationsInput | boolean
+    isFallenGod?: BoolFieldUpdateOperationsInput | boolean
+    fallenGodRitualWins?: IntFieldUpdateOperationsInput | number
+    lastActiveAt?: DateTimeFieldUpdateOperationsInput | Date | string
     ascensions?: IntFieldUpdateOperationsInput | number
     ascendedWeapons?: BruteUpdateascendedWeaponsInput | $Enums.WeaponName[]
     ascendedSkills?: BruteUpdateascendedSkillsInput | $Enums.SkillName[]
@@ -101545,6 +104146,7 @@ export namespace Prisma {
     resets?: IntFieldUpdateOperationsInput | number
     user?: UserUpdateOneWithoutBrutesNestedInput
     brutePets?: BrutePetUpdateManyWithoutBruteNestedInput
+    godProgress?: BruteGodProgressUpdateManyWithoutBruteNestedInput
     master?: BruteUpdateOneWithoutPupilsNestedInput
     pupils?: BruteUpdateManyWithoutMasterNestedInput
     clan?: ClanUpdateOneWithoutBrutesNestedInput
@@ -101613,6 +104215,12 @@ export namespace Prisma {
     weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
+    activeGod?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
+    supremeSkill?: NullableStringFieldUpdateOperationsInput | string | null
+    isGodState?: BoolFieldUpdateOperationsInput | boolean
+    isFallenGod?: BoolFieldUpdateOperationsInput | boolean
+    fallenGodRitualWins?: IntFieldUpdateOperationsInput | number
+    lastActiveAt?: DateTimeFieldUpdateOperationsInput | Date | string
     ascensions?: IntFieldUpdateOperationsInput | number
     ascendedWeapons?: BruteUpdateascendedWeaponsInput | $Enums.WeaponName[]
     ascendedSkills?: BruteUpdateascendedSkillsInput | $Enums.SkillName[]
@@ -101642,6 +104250,7 @@ export namespace Prisma {
     resets?: IntFieldUpdateOperationsInput | number
     clanRoleId?: NullableStringFieldUpdateOperationsInput | string | null
     brutePets?: BrutePetUncheckedUpdateManyWithoutBruteNestedInput
+    godProgress?: BruteGodProgressUncheckedUpdateManyWithoutBruteNestedInput
     pupils?: BruteUncheckedUpdateManyWithoutMasterNestedInput
     fights?: FightUncheckedUpdateManyWithoutBrute1NestedInput
     fightsAsAdversary?: FightUncheckedUpdateManyWithoutBrute2NestedInput
@@ -101813,6 +104422,12 @@ export namespace Prisma {
     weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
+    activeGod?: $Enums.GodName | null
+    supremeSkill?: string | null
+    isGodState?: boolean
+    isFallenGod?: boolean
+    fallenGodRitualWins?: number
+    lastActiveAt?: Date | string
     ascensions?: number
     ascendedWeapons?: BruteCreateascendedWeaponsInput | $Enums.WeaponName[]
     ascendedSkills?: BruteCreateascendedSkillsInput | $Enums.SkillName[]
@@ -101838,6 +104453,7 @@ export namespace Prisma {
     resets?: number
     user?: UserCreateNestedOneWithoutBrutesInput
     brutePets?: BrutePetCreateNestedManyWithoutBruteInput
+    godProgress?: BruteGodProgressCreateNestedManyWithoutBruteInput
     master?: BruteCreateNestedOneWithoutPupilsInput
     pupils?: BruteCreateNestedManyWithoutMasterInput
     clan?: ClanCreateNestedOneWithoutBrutesInput
@@ -101906,6 +104522,12 @@ export namespace Prisma {
     weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
+    activeGod?: $Enums.GodName | null
+    supremeSkill?: string | null
+    isGodState?: boolean
+    isFallenGod?: boolean
+    fallenGodRitualWins?: number
+    lastActiveAt?: Date | string
     ascensions?: number
     ascendedWeapons?: BruteCreateascendedWeaponsInput | $Enums.WeaponName[]
     ascendedSkills?: BruteCreateascendedSkillsInput | $Enums.SkillName[]
@@ -101934,6 +104556,7 @@ export namespace Prisma {
     resets?: number
     clanRoleId?: string | null
     brutePets?: BrutePetUncheckedCreateNestedManyWithoutBruteInput
+    godProgress?: BruteGodProgressUncheckedCreateNestedManyWithoutBruteInput
     pupils?: BruteUncheckedCreateNestedManyWithoutMasterInput
     fights?: FightUncheckedCreateNestedManyWithoutBrute1Input
     fightsAsAdversary?: FightUncheckedCreateNestedManyWithoutBrute2Input
@@ -102030,6 +104653,12 @@ export namespace Prisma {
     weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
+    activeGod?: $Enums.GodName | null
+    supremeSkill?: string | null
+    isGodState?: boolean
+    isFallenGod?: boolean
+    fallenGodRitualWins?: number
+    lastActiveAt?: Date | string
     ascensions?: number
     ascendedWeapons?: BruteCreateascendedWeaponsInput | $Enums.WeaponName[]
     ascendedSkills?: BruteCreateascendedSkillsInput | $Enums.SkillName[]
@@ -102055,6 +104684,7 @@ export namespace Prisma {
     resets?: number
     user?: UserCreateNestedOneWithoutBrutesInput
     brutePets?: BrutePetCreateNestedManyWithoutBruteInput
+    godProgress?: BruteGodProgressCreateNestedManyWithoutBruteInput
     master?: BruteCreateNestedOneWithoutPupilsInput
     pupils?: BruteCreateNestedManyWithoutMasterInput
     clan?: ClanCreateNestedOneWithoutBrutesInput
@@ -102123,6 +104753,12 @@ export namespace Prisma {
     weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
+    activeGod?: $Enums.GodName | null
+    supremeSkill?: string | null
+    isGodState?: boolean
+    isFallenGod?: boolean
+    fallenGodRitualWins?: number
+    lastActiveAt?: Date | string
     ascensions?: number
     ascendedWeapons?: BruteCreateascendedWeaponsInput | $Enums.WeaponName[]
     ascendedSkills?: BruteCreateascendedSkillsInput | $Enums.SkillName[]
@@ -102152,6 +104788,7 @@ export namespace Prisma {
     resets?: number
     clanRoleId?: string | null
     brutePets?: BrutePetUncheckedCreateNestedManyWithoutBruteInput
+    godProgress?: BruteGodProgressUncheckedCreateNestedManyWithoutBruteInput
     pupils?: BruteUncheckedCreateNestedManyWithoutMasterInput
     fights?: FightUncheckedCreateNestedManyWithoutBrute1Input
     fightsAsAdversary?: FightUncheckedCreateNestedManyWithoutBrute2Input
@@ -102275,6 +104912,12 @@ export namespace Prisma {
     weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
+    activeGod?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
+    supremeSkill?: NullableStringFieldUpdateOperationsInput | string | null
+    isGodState?: BoolFieldUpdateOperationsInput | boolean
+    isFallenGod?: BoolFieldUpdateOperationsInput | boolean
+    fallenGodRitualWins?: IntFieldUpdateOperationsInput | number
+    lastActiveAt?: DateTimeFieldUpdateOperationsInput | Date | string
     ascensions?: IntFieldUpdateOperationsInput | number
     ascendedWeapons?: BruteUpdateascendedWeaponsInput | $Enums.WeaponName[]
     ascendedSkills?: BruteUpdateascendedSkillsInput | $Enums.SkillName[]
@@ -102300,6 +104943,7 @@ export namespace Prisma {
     resets?: IntFieldUpdateOperationsInput | number
     user?: UserUpdateOneWithoutBrutesNestedInput
     brutePets?: BrutePetUpdateManyWithoutBruteNestedInput
+    godProgress?: BruteGodProgressUpdateManyWithoutBruteNestedInput
     master?: BruteUpdateOneWithoutPupilsNestedInput
     pupils?: BruteUpdateManyWithoutMasterNestedInput
     clan?: ClanUpdateOneWithoutBrutesNestedInput
@@ -102368,6 +105012,12 @@ export namespace Prisma {
     weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
+    activeGod?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
+    supremeSkill?: NullableStringFieldUpdateOperationsInput | string | null
+    isGodState?: BoolFieldUpdateOperationsInput | boolean
+    isFallenGod?: BoolFieldUpdateOperationsInput | boolean
+    fallenGodRitualWins?: IntFieldUpdateOperationsInput | number
+    lastActiveAt?: DateTimeFieldUpdateOperationsInput | Date | string
     ascensions?: IntFieldUpdateOperationsInput | number
     ascendedWeapons?: BruteUpdateascendedWeaponsInput | $Enums.WeaponName[]
     ascendedSkills?: BruteUpdateascendedSkillsInput | $Enums.SkillName[]
@@ -102397,6 +105047,7 @@ export namespace Prisma {
     resets?: IntFieldUpdateOperationsInput | number
     clanRoleId?: NullableStringFieldUpdateOperationsInput | string | null
     brutePets?: BrutePetUncheckedUpdateManyWithoutBruteNestedInput
+    godProgress?: BruteGodProgressUncheckedUpdateManyWithoutBruteNestedInput
     pupils?: BruteUncheckedUpdateManyWithoutMasterNestedInput
     fights?: FightUncheckedUpdateManyWithoutBrute1NestedInput
     fightsAsAdversary?: FightUncheckedUpdateManyWithoutBrute2NestedInput
@@ -102716,6 +105367,12 @@ export namespace Prisma {
     weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
+    activeGod?: $Enums.GodName | null
+    supremeSkill?: string | null
+    isGodState?: boolean
+    isFallenGod?: boolean
+    fallenGodRitualWins?: number
+    lastActiveAt?: Date | string
     ascensions?: number
     ascendedWeapons?: BruteCreateascendedWeaponsInput | $Enums.WeaponName[]
     ascendedSkills?: BruteCreateascendedSkillsInput | $Enums.SkillName[]
@@ -102741,6 +105398,7 @@ export namespace Prisma {
     resets?: number
     user?: UserCreateNestedOneWithoutBrutesInput
     brutePets?: BrutePetCreateNestedManyWithoutBruteInput
+    godProgress?: BruteGodProgressCreateNestedManyWithoutBruteInput
     master?: BruteCreateNestedOneWithoutPupilsInput
     pupils?: BruteCreateNestedManyWithoutMasterInput
     clan?: ClanCreateNestedOneWithoutBrutesInput
@@ -102809,6 +105467,12 @@ export namespace Prisma {
     weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
+    activeGod?: $Enums.GodName | null
+    supremeSkill?: string | null
+    isGodState?: boolean
+    isFallenGod?: boolean
+    fallenGodRitualWins?: number
+    lastActiveAt?: Date | string
     ascensions?: number
     ascendedWeapons?: BruteCreateascendedWeaponsInput | $Enums.WeaponName[]
     ascendedSkills?: BruteCreateascendedSkillsInput | $Enums.SkillName[]
@@ -102837,6 +105501,7 @@ export namespace Prisma {
     eventId?: string | null
     resets?: number
     brutePets?: BrutePetUncheckedCreateNestedManyWithoutBruteInput
+    godProgress?: BruteGodProgressUncheckedCreateNestedManyWithoutBruteInput
     pupils?: BruteUncheckedCreateNestedManyWithoutMasterInput
     fights?: FightUncheckedCreateNestedManyWithoutBrute1Input
     fightsAsAdversary?: FightUncheckedCreateNestedManyWithoutBrute2Input
@@ -103189,6 +105854,12 @@ export namespace Prisma {
     weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
+    activeGod?: $Enums.GodName | null
+    supremeSkill?: string | null
+    isGodState?: boolean
+    isFallenGod?: boolean
+    fallenGodRitualWins?: number
+    lastActiveAt?: Date | string
     ascensions?: number
     ascendedWeapons?: BruteCreateascendedWeaponsInput | $Enums.WeaponName[]
     ascendedSkills?: BruteCreateascendedSkillsInput | $Enums.SkillName[]
@@ -103214,6 +105885,7 @@ export namespace Prisma {
     resets?: number
     user?: UserCreateNestedOneWithoutBrutesInput
     brutePets?: BrutePetCreateNestedManyWithoutBruteInput
+    godProgress?: BruteGodProgressCreateNestedManyWithoutBruteInput
     master?: BruteCreateNestedOneWithoutPupilsInput
     pupils?: BruteCreateNestedManyWithoutMasterInput
     clan?: ClanCreateNestedOneWithoutBrutesInput
@@ -103282,6 +105954,12 @@ export namespace Prisma {
     weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
+    activeGod?: $Enums.GodName | null
+    supremeSkill?: string | null
+    isGodState?: boolean
+    isFallenGod?: boolean
+    fallenGodRitualWins?: number
+    lastActiveAt?: Date | string
     ascensions?: number
     ascendedWeapons?: BruteCreateascendedWeaponsInput | $Enums.WeaponName[]
     ascendedSkills?: BruteCreateascendedSkillsInput | $Enums.SkillName[]
@@ -103311,6 +105989,7 @@ export namespace Prisma {
     resets?: number
     clanRoleId?: string | null
     brutePets?: BrutePetUncheckedCreateNestedManyWithoutBruteInput
+    godProgress?: BruteGodProgressUncheckedCreateNestedManyWithoutBruteInput
     pupils?: BruteUncheckedCreateNestedManyWithoutMasterInput
     fights?: FightUncheckedCreateNestedManyWithoutBrute1Input
     fightsAsAdversary?: FightUncheckedCreateNestedManyWithoutBrute2Input
@@ -103389,6 +106068,12 @@ export namespace Prisma {
     weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
+    activeGod?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
+    supremeSkill?: NullableStringFieldUpdateOperationsInput | string | null
+    isGodState?: BoolFieldUpdateOperationsInput | boolean
+    isFallenGod?: BoolFieldUpdateOperationsInput | boolean
+    fallenGodRitualWins?: IntFieldUpdateOperationsInput | number
+    lastActiveAt?: DateTimeFieldUpdateOperationsInput | Date | string
     ascensions?: IntFieldUpdateOperationsInput | number
     ascendedWeapons?: BruteUpdateascendedWeaponsInput | $Enums.WeaponName[]
     ascendedSkills?: BruteUpdateascendedSkillsInput | $Enums.SkillName[]
@@ -103414,6 +106099,7 @@ export namespace Prisma {
     resets?: IntFieldUpdateOperationsInput | number
     user?: UserUpdateOneWithoutBrutesNestedInput
     brutePets?: BrutePetUpdateManyWithoutBruteNestedInput
+    godProgress?: BruteGodProgressUpdateManyWithoutBruteNestedInput
     master?: BruteUpdateOneWithoutPupilsNestedInput
     pupils?: BruteUpdateManyWithoutMasterNestedInput
     clan?: ClanUpdateOneWithoutBrutesNestedInput
@@ -103482,6 +106168,12 @@ export namespace Prisma {
     weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
+    activeGod?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
+    supremeSkill?: NullableStringFieldUpdateOperationsInput | string | null
+    isGodState?: BoolFieldUpdateOperationsInput | boolean
+    isFallenGod?: BoolFieldUpdateOperationsInput | boolean
+    fallenGodRitualWins?: IntFieldUpdateOperationsInput | number
+    lastActiveAt?: DateTimeFieldUpdateOperationsInput | Date | string
     ascensions?: IntFieldUpdateOperationsInput | number
     ascendedWeapons?: BruteUpdateascendedWeaponsInput | $Enums.WeaponName[]
     ascendedSkills?: BruteUpdateascendedSkillsInput | $Enums.SkillName[]
@@ -103511,6 +106203,7 @@ export namespace Prisma {
     resets?: IntFieldUpdateOperationsInput | number
     clanRoleId?: NullableStringFieldUpdateOperationsInput | string | null
     brutePets?: BrutePetUncheckedUpdateManyWithoutBruteNestedInput
+    godProgress?: BruteGodProgressUncheckedUpdateManyWithoutBruteNestedInput
     pupils?: BruteUncheckedUpdateManyWithoutMasterNestedInput
     fights?: FightUncheckedUpdateManyWithoutBrute1NestedInput
     fightsAsAdversary?: FightUncheckedUpdateManyWithoutBrute2NestedInput
@@ -103785,6 +106478,12 @@ export namespace Prisma {
     weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
+    activeGod?: $Enums.GodName | null
+    supremeSkill?: string | null
+    isGodState?: boolean
+    isFallenGod?: boolean
+    fallenGodRitualWins?: number
+    lastActiveAt?: Date | string
     ascensions?: number
     ascendedWeapons?: BruteCreateascendedWeaponsInput | $Enums.WeaponName[]
     ascendedSkills?: BruteCreateascendedSkillsInput | $Enums.SkillName[]
@@ -103810,6 +106509,7 @@ export namespace Prisma {
     resets?: number
     user?: UserCreateNestedOneWithoutBrutesInput
     brutePets?: BrutePetCreateNestedManyWithoutBruteInput
+    godProgress?: BruteGodProgressCreateNestedManyWithoutBruteInput
     master?: BruteCreateNestedOneWithoutPupilsInput
     pupils?: BruteCreateNestedManyWithoutMasterInput
     clan?: ClanCreateNestedOneWithoutBrutesInput
@@ -103878,6 +106578,12 @@ export namespace Prisma {
     weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
+    activeGod?: $Enums.GodName | null
+    supremeSkill?: string | null
+    isGodState?: boolean
+    isFallenGod?: boolean
+    fallenGodRitualWins?: number
+    lastActiveAt?: Date | string
     ascensions?: number
     ascendedWeapons?: BruteCreateascendedWeaponsInput | $Enums.WeaponName[]
     ascendedSkills?: BruteCreateascendedSkillsInput | $Enums.SkillName[]
@@ -103907,6 +106613,7 @@ export namespace Prisma {
     resets?: number
     clanRoleId?: string | null
     brutePets?: BrutePetUncheckedCreateNestedManyWithoutBruteInput
+    godProgress?: BruteGodProgressUncheckedCreateNestedManyWithoutBruteInput
     pupils?: BruteUncheckedCreateNestedManyWithoutMasterInput
     fights?: FightUncheckedCreateNestedManyWithoutBrute1Input
     fightsAsAdversary?: FightUncheckedCreateNestedManyWithoutBrute2Input
@@ -103985,6 +106692,12 @@ export namespace Prisma {
     weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
+    activeGod?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
+    supremeSkill?: NullableStringFieldUpdateOperationsInput | string | null
+    isGodState?: BoolFieldUpdateOperationsInput | boolean
+    isFallenGod?: BoolFieldUpdateOperationsInput | boolean
+    fallenGodRitualWins?: IntFieldUpdateOperationsInput | number
+    lastActiveAt?: DateTimeFieldUpdateOperationsInput | Date | string
     ascensions?: IntFieldUpdateOperationsInput | number
     ascendedWeapons?: BruteUpdateascendedWeaponsInput | $Enums.WeaponName[]
     ascendedSkills?: BruteUpdateascendedSkillsInput | $Enums.SkillName[]
@@ -104010,6 +106723,7 @@ export namespace Prisma {
     resets?: IntFieldUpdateOperationsInput | number
     user?: UserUpdateOneWithoutBrutesNestedInput
     brutePets?: BrutePetUpdateManyWithoutBruteNestedInput
+    godProgress?: BruteGodProgressUpdateManyWithoutBruteNestedInput
     master?: BruteUpdateOneWithoutPupilsNestedInput
     pupils?: BruteUpdateManyWithoutMasterNestedInput
     clan?: ClanUpdateOneWithoutBrutesNestedInput
@@ -104078,6 +106792,12 @@ export namespace Prisma {
     weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
+    activeGod?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
+    supremeSkill?: NullableStringFieldUpdateOperationsInput | string | null
+    isGodState?: BoolFieldUpdateOperationsInput | boolean
+    isFallenGod?: BoolFieldUpdateOperationsInput | boolean
+    fallenGodRitualWins?: IntFieldUpdateOperationsInput | number
+    lastActiveAt?: DateTimeFieldUpdateOperationsInput | Date | string
     ascensions?: IntFieldUpdateOperationsInput | number
     ascendedWeapons?: BruteUpdateascendedWeaponsInput | $Enums.WeaponName[]
     ascendedSkills?: BruteUpdateascendedSkillsInput | $Enums.SkillName[]
@@ -104107,6 +106827,7 @@ export namespace Prisma {
     resets?: IntFieldUpdateOperationsInput | number
     clanRoleId?: NullableStringFieldUpdateOperationsInput | string | null
     brutePets?: BrutePetUncheckedUpdateManyWithoutBruteNestedInput
+    godProgress?: BruteGodProgressUncheckedUpdateManyWithoutBruteNestedInput
     pupils?: BruteUncheckedUpdateManyWithoutMasterNestedInput
     fights?: FightUncheckedUpdateManyWithoutBrute1NestedInput
     fightsAsAdversary?: FightUncheckedUpdateManyWithoutBrute2NestedInput
@@ -104381,6 +107102,12 @@ export namespace Prisma {
     weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
+    activeGod?: $Enums.GodName | null
+    supremeSkill?: string | null
+    isGodState?: boolean
+    isFallenGod?: boolean
+    fallenGodRitualWins?: number
+    lastActiveAt?: Date | string
     ascensions?: number
     ascendedWeapons?: BruteCreateascendedWeaponsInput | $Enums.WeaponName[]
     ascendedSkills?: BruteCreateascendedSkillsInput | $Enums.SkillName[]
@@ -104406,6 +107133,7 @@ export namespace Prisma {
     resets?: number
     user?: UserCreateNestedOneWithoutBrutesInput
     brutePets?: BrutePetCreateNestedManyWithoutBruteInput
+    godProgress?: BruteGodProgressCreateNestedManyWithoutBruteInput
     master?: BruteCreateNestedOneWithoutPupilsInput
     pupils?: BruteCreateNestedManyWithoutMasterInput
     clan?: ClanCreateNestedOneWithoutBrutesInput
@@ -104474,6 +107202,12 @@ export namespace Prisma {
     weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
+    activeGod?: $Enums.GodName | null
+    supremeSkill?: string | null
+    isGodState?: boolean
+    isFallenGod?: boolean
+    fallenGodRitualWins?: number
+    lastActiveAt?: Date | string
     ascensions?: number
     ascendedWeapons?: BruteCreateascendedWeaponsInput | $Enums.WeaponName[]
     ascendedSkills?: BruteCreateascendedSkillsInput | $Enums.SkillName[]
@@ -104503,6 +107237,7 @@ export namespace Prisma {
     resets?: number
     clanRoleId?: string | null
     brutePets?: BrutePetUncheckedCreateNestedManyWithoutBruteInput
+    godProgress?: BruteGodProgressUncheckedCreateNestedManyWithoutBruteInput
     pupils?: BruteUncheckedCreateNestedManyWithoutMasterInput
     fights?: FightUncheckedCreateNestedManyWithoutBrute1Input
     fightsAsAdversary?: FightUncheckedCreateNestedManyWithoutBrute2Input
@@ -104581,6 +107316,12 @@ export namespace Prisma {
     weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
+    activeGod?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
+    supremeSkill?: NullableStringFieldUpdateOperationsInput | string | null
+    isGodState?: BoolFieldUpdateOperationsInput | boolean
+    isFallenGod?: BoolFieldUpdateOperationsInput | boolean
+    fallenGodRitualWins?: IntFieldUpdateOperationsInput | number
+    lastActiveAt?: DateTimeFieldUpdateOperationsInput | Date | string
     ascensions?: IntFieldUpdateOperationsInput | number
     ascendedWeapons?: BruteUpdateascendedWeaponsInput | $Enums.WeaponName[]
     ascendedSkills?: BruteUpdateascendedSkillsInput | $Enums.SkillName[]
@@ -104606,6 +107347,7 @@ export namespace Prisma {
     resets?: IntFieldUpdateOperationsInput | number
     user?: UserUpdateOneWithoutBrutesNestedInput
     brutePets?: BrutePetUpdateManyWithoutBruteNestedInput
+    godProgress?: BruteGodProgressUpdateManyWithoutBruteNestedInput
     master?: BruteUpdateOneWithoutPupilsNestedInput
     pupils?: BruteUpdateManyWithoutMasterNestedInput
     clan?: ClanUpdateOneWithoutBrutesNestedInput
@@ -104674,6 +107416,424 @@ export namespace Prisma {
     weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
+    activeGod?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
+    supremeSkill?: NullableStringFieldUpdateOperationsInput | string | null
+    isGodState?: BoolFieldUpdateOperationsInput | boolean
+    isFallenGod?: BoolFieldUpdateOperationsInput | boolean
+    fallenGodRitualWins?: IntFieldUpdateOperationsInput | number
+    lastActiveAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    ascensions?: IntFieldUpdateOperationsInput | number
+    ascendedWeapons?: BruteUpdateascendedWeaponsInput | $Enums.WeaponName[]
+    ascendedSkills?: BruteUpdateascendedSkillsInput | $Enums.SkillName[]
+    ascendedPets?: BruteUpdateascendedPetsInput | $Enums.PetName[]
+    masterId?: NullableStringFieldUpdateOperationsInput | string | null
+    pupilsCount?: IntFieldUpdateOperationsInput | number
+    clanId?: NullableStringFieldUpdateOperationsInput | string | null
+    registeredForTournament?: BoolFieldUpdateOperationsInput | boolean
+    nextTournamentDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    currentTournamentDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    currentTournamentStepWatched?: NullableIntFieldUpdateOperationsInput | number | null
+    globalTournamentWatchedDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    globalTournamentRoundWatched?: NullableIntFieldUpdateOperationsInput | number | null
+    eventTournamentWatchedDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    eventTournamentRoundWatched?: NullableIntFieldUpdateOperationsInput | number | null
+    lastFight?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastFightAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    fightsLeft?: IntFieldUpdateOperationsInput | number
+    victories?: IntFieldUpdateOperationsInput | number
+    losses?: IntFieldUpdateOperationsInput | number
+    opponentsGeneratedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    canRankUpSince?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    favorite?: BoolFieldUpdateOperationsInput | boolean
+    wantToJoinClanId?: NullableStringFieldUpdateOperationsInput | string | null
+    tournamentWins?: IntFieldUpdateOperationsInput | number
+    eventId?: NullableStringFieldUpdateOperationsInput | string | null
+    resets?: IntFieldUpdateOperationsInput | number
+    clanRoleId?: NullableStringFieldUpdateOperationsInput | string | null
+    brutePets?: BrutePetUncheckedUpdateManyWithoutBruteNestedInput
+    godProgress?: BruteGodProgressUncheckedUpdateManyWithoutBruteNestedInput
+    pupils?: BruteUncheckedUpdateManyWithoutMasterNestedInput
+    fights?: FightUncheckedUpdateManyWithoutBrute1NestedInput
+    fightsAsAdversary?: FightUncheckedUpdateManyWithoutBrute2NestedInput
+    logs?: LogUncheckedUpdateManyWithoutCurrentBruteNestedInput
+    destinyChoices?: DestinyChoiceUncheckedUpdateManyWithoutBruteNestedInput
+    tournaments?: TournamentUncheckedUpdateManyWithoutParticipantsNestedInput
+    opponents?: BruteUncheckedUpdateManyWithoutOpponentOfNestedInput
+    opponentOf?: BruteUncheckedUpdateManyWithoutOpponentsNestedInput
+    achievements?: AchievementUncheckedUpdateManyWithoutBruteNestedInput
+    titles?: TitleProgressUncheckedUpdateManyWithoutBruteNestedInput
+    reports?: BruteReportUncheckedUpdateManyWithoutBruteNestedInput
+    masterOfClan?: ClanUncheckedUpdateOneWithoutMasterNestedInput
+    clanPosts?: ClanPostUncheckedUpdateManyWithoutAuthorNestedInput
+    threads?: ClanThreadUncheckedUpdateManyWithoutCreatorNestedInput
+    inventory?: InventoryItemUncheckedUpdateManyWithoutBruteNestedInput
+    tournamentAchievements?: TournamentAchievementUncheckedUpdateManyWithoutBruteNestedInput
+    tournamentXps?: TournamentXpUncheckedUpdateManyWithoutBruteNestedInput
+    startingStats?: BruteStartingStatsUncheckedUpdateOneWithoutBruteNestedInput
+    damageOnBosses?: BossDamageUncheckedUpdateManyWithoutBruteNestedInput
+    followers?: UserUncheckedUpdateManyWithoutFollowingNestedInput
+    inClanWarAttackerFighters?: ClanWarFightersUncheckedUpdateManyWithoutAttackersNestedInput
+    inClanWarDefenderFighters?: ClanWarFightersUncheckedUpdateManyWithoutDefendersNestedInput
+    wonEvents?: EventUncheckedUpdateManyWithoutWinnerNestedInput
+    userlogs?: UserLogUncheckedUpdateManyWithoutBruteNestedInput
+    unlockedColors?: UnlockedColorsUncheckedUpdateManyWithoutBruteNestedInput
+    bruteRanking?: BruteRankingUncheckedUpdateOneWithoutBruteNestedInput
+    stats?: BruteStatsUncheckedUpdateManyWithoutBruteNestedInput
+    levelUpStats?: BruteLevelUpStatUncheckedUpdateManyWithoutBruteNestedInput
+  }
+
+  export type BruteCreateWithoutGodProgressInput = {
+    id?: string
+    name: string
+    nameLower?: string
+    deletedAt?: Date | string | null
+    createdAt?: Date | string
+    willBeDeletedAt?: Date | string | null
+    deletionReason?: string | null
+    destinyPath?: BruteCreatedestinyPathInput | $Enums.DestinyChoiceSide[]
+    previousDestinyPath?: BruteCreatepreviousDestinyPathInput | $Enums.DestinyChoiceSide[]
+    level?: number
+    xp?: number
+    hpStat?: number
+    hpModifier?: number
+    hpValue?: number
+    strengthStat?: number
+    strengthModifier?: number
+    strengthValue?: number
+    agilityStat?: number
+    agilityModifier?: number
+    agilityValue?: number
+    speedStat?: number
+    speedModifier?: number
+    speedValue?: number
+    ranking?: number
+    gender: $Enums.Gender
+    body?: string
+    colors?: string
+    weapons?: BruteCreateweaponsInput | $Enums.WeaponName[]
+    weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
+    skills?: BruteCreateskillsInput | $Enums.SkillName[]
+    pets?: BruteCreatepetsInput | $Enums.PetName[]
+    activeGod?: $Enums.GodName | null
+    supremeSkill?: string | null
+    isGodState?: boolean
+    isFallenGod?: boolean
+    fallenGodRitualWins?: number
+    lastActiveAt?: Date | string
+    ascensions?: number
+    ascendedWeapons?: BruteCreateascendedWeaponsInput | $Enums.WeaponName[]
+    ascendedSkills?: BruteCreateascendedSkillsInput | $Enums.SkillName[]
+    ascendedPets?: BruteCreateascendedPetsInput | $Enums.PetName[]
+    pupilsCount?: number
+    registeredForTournament?: boolean
+    nextTournamentDate?: Date | string | null
+    currentTournamentDate?: Date | string | null
+    currentTournamentStepWatched?: number | null
+    globalTournamentWatchedDate?: Date | string | null
+    globalTournamentRoundWatched?: number | null
+    eventTournamentWatchedDate?: Date | string | null
+    eventTournamentRoundWatched?: number | null
+    lastFight?: Date | string | null
+    lastFightAt?: Date | string | null
+    fightsLeft?: number
+    victories?: number
+    losses?: number
+    opponentsGeneratedAt?: Date | string | null
+    canRankUpSince?: Date | string | null
+    favorite?: boolean
+    tournamentWins?: number
+    resets?: number
+    user?: UserCreateNestedOneWithoutBrutesInput
+    brutePets?: BrutePetCreateNestedManyWithoutBruteInput
+    master?: BruteCreateNestedOneWithoutPupilsInput
+    pupils?: BruteCreateNestedManyWithoutMasterInput
+    clan?: ClanCreateNestedOneWithoutBrutesInput
+    fights?: FightCreateNestedManyWithoutBrute1Input
+    fightsAsAdversary?: FightCreateNestedManyWithoutBrute2Input
+    logs?: LogCreateNestedManyWithoutCurrentBruteInput
+    destinyChoices?: DestinyChoiceCreateNestedManyWithoutBruteInput
+    levelUpOffers?: LevelUpOfferCreateNestedManyWithoutBruteInput
+    tournaments?: TournamentCreateNestedManyWithoutParticipantsInput
+    opponents?: BruteCreateNestedManyWithoutOpponentOfInput
+    opponentOf?: BruteCreateNestedManyWithoutOpponentsInput
+    achievements?: AchievementCreateNestedManyWithoutBruteInput
+    titles?: TitleProgressCreateNestedManyWithoutBruteInput
+    reports?: BruteReportCreateNestedManyWithoutBruteInput
+    masterOfClan?: ClanCreateNestedOneWithoutMasterInput
+    clanPosts?: ClanPostCreateNestedManyWithoutAuthorInput
+    wantToJoinClan?: ClanCreateNestedOneWithoutJoinRequestsInput
+    threads?: ClanThreadCreateNestedManyWithoutCreatorInput
+    inventory?: InventoryItemCreateNestedManyWithoutBruteInput
+    tournamentAchievements?: TournamentAchievementCreateNestedManyWithoutBruteInput
+    tournamentXps?: TournamentXpCreateNestedManyWithoutBruteInput
+    startingStats?: BruteStartingStatsCreateNestedOneWithoutBruteInput
+    damageOnBosses?: BossDamageCreateNestedManyWithoutBruteInput
+    followers?: UserCreateNestedManyWithoutFollowingInput
+    inClanWarAttackerFighters?: ClanWarFightersCreateNestedManyWithoutAttackersInput
+    inClanWarDefenderFighters?: ClanWarFightersCreateNestedManyWithoutDefendersInput
+    event?: EventCreateNestedOneWithoutBrutesInput
+    wonEvents?: EventCreateNestedManyWithoutWinnerInput
+    userlogs?: UserLogCreateNestedManyWithoutBruteInput
+    clanRole?: ClanRoleCreateNestedOneWithoutBrutesInput
+    unlockedColors?: UnlockedColorsCreateNestedManyWithoutBruteInput
+    bruteRanking?: BruteRankingCreateNestedOneWithoutBruteInput
+    stats?: BruteStatsCreateNestedManyWithoutBruteInput
+    levelUpStats?: BruteLevelUpStatCreateNestedManyWithoutBruteInput
+  }
+
+  export type BruteUncheckedCreateWithoutGodProgressInput = {
+    id?: string
+    name: string
+    nameLower?: string
+    deletedAt?: Date | string | null
+    createdAt?: Date | string
+    willBeDeletedAt?: Date | string | null
+    deletionReason?: string | null
+    destinyPath?: BruteCreatedestinyPathInput | $Enums.DestinyChoiceSide[]
+    previousDestinyPath?: BruteCreatepreviousDestinyPathInput | $Enums.DestinyChoiceSide[]
+    level?: number
+    xp?: number
+    hpStat?: number
+    hpModifier?: number
+    hpValue?: number
+    strengthStat?: number
+    strengthModifier?: number
+    strengthValue?: number
+    agilityStat?: number
+    agilityModifier?: number
+    agilityValue?: number
+    speedStat?: number
+    speedModifier?: number
+    speedValue?: number
+    ranking?: number
+    gender: $Enums.Gender
+    userId?: string | null
+    body?: string
+    colors?: string
+    weapons?: BruteCreateweaponsInput | $Enums.WeaponName[]
+    weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
+    skills?: BruteCreateskillsInput | $Enums.SkillName[]
+    pets?: BruteCreatepetsInput | $Enums.PetName[]
+    activeGod?: $Enums.GodName | null
+    supremeSkill?: string | null
+    isGodState?: boolean
+    isFallenGod?: boolean
+    fallenGodRitualWins?: number
+    lastActiveAt?: Date | string
+    ascensions?: number
+    ascendedWeapons?: BruteCreateascendedWeaponsInput | $Enums.WeaponName[]
+    ascendedSkills?: BruteCreateascendedSkillsInput | $Enums.SkillName[]
+    ascendedPets?: BruteCreateascendedPetsInput | $Enums.PetName[]
+    masterId?: string | null
+    pupilsCount?: number
+    clanId?: string | null
+    registeredForTournament?: boolean
+    nextTournamentDate?: Date | string | null
+    currentTournamentDate?: Date | string | null
+    currentTournamentStepWatched?: number | null
+    globalTournamentWatchedDate?: Date | string | null
+    globalTournamentRoundWatched?: number | null
+    eventTournamentWatchedDate?: Date | string | null
+    eventTournamentRoundWatched?: number | null
+    lastFight?: Date | string | null
+    lastFightAt?: Date | string | null
+    fightsLeft?: number
+    victories?: number
+    losses?: number
+    opponentsGeneratedAt?: Date | string | null
+    canRankUpSince?: Date | string | null
+    favorite?: boolean
+    wantToJoinClanId?: string | null
+    tournamentWins?: number
+    eventId?: string | null
+    resets?: number
+    clanRoleId?: string | null
+    brutePets?: BrutePetUncheckedCreateNestedManyWithoutBruteInput
+    pupils?: BruteUncheckedCreateNestedManyWithoutMasterInput
+    fights?: FightUncheckedCreateNestedManyWithoutBrute1Input
+    fightsAsAdversary?: FightUncheckedCreateNestedManyWithoutBrute2Input
+    logs?: LogUncheckedCreateNestedManyWithoutCurrentBruteInput
+    destinyChoices?: DestinyChoiceUncheckedCreateNestedManyWithoutBruteInput
+    levelUpOffers?: LevelUpOfferUncheckedCreateNestedManyWithoutBruteInput
+    tournaments?: TournamentUncheckedCreateNestedManyWithoutParticipantsInput
+    opponents?: BruteUncheckedCreateNestedManyWithoutOpponentOfInput
+    opponentOf?: BruteUncheckedCreateNestedManyWithoutOpponentsInput
+    achievements?: AchievementUncheckedCreateNestedManyWithoutBruteInput
+    titles?: TitleProgressUncheckedCreateNestedManyWithoutBruteInput
+    reports?: BruteReportUncheckedCreateNestedManyWithoutBruteInput
+    masterOfClan?: ClanUncheckedCreateNestedOneWithoutMasterInput
+    clanPosts?: ClanPostUncheckedCreateNestedManyWithoutAuthorInput
+    threads?: ClanThreadUncheckedCreateNestedManyWithoutCreatorInput
+    inventory?: InventoryItemUncheckedCreateNestedManyWithoutBruteInput
+    tournamentAchievements?: TournamentAchievementUncheckedCreateNestedManyWithoutBruteInput
+    tournamentXps?: TournamentXpUncheckedCreateNestedManyWithoutBruteInput
+    startingStats?: BruteStartingStatsUncheckedCreateNestedOneWithoutBruteInput
+    damageOnBosses?: BossDamageUncheckedCreateNestedManyWithoutBruteInput
+    followers?: UserUncheckedCreateNestedManyWithoutFollowingInput
+    inClanWarAttackerFighters?: ClanWarFightersUncheckedCreateNestedManyWithoutAttackersInput
+    inClanWarDefenderFighters?: ClanWarFightersUncheckedCreateNestedManyWithoutDefendersInput
+    wonEvents?: EventUncheckedCreateNestedManyWithoutWinnerInput
+    userlogs?: UserLogUncheckedCreateNestedManyWithoutBruteInput
+    unlockedColors?: UnlockedColorsUncheckedCreateNestedManyWithoutBruteInput
+    bruteRanking?: BruteRankingUncheckedCreateNestedOneWithoutBruteInput
+    stats?: BruteStatsUncheckedCreateNestedManyWithoutBruteInput
+    levelUpStats?: BruteLevelUpStatUncheckedCreateNestedManyWithoutBruteInput
+  }
+
+  export type BruteCreateOrConnectWithoutGodProgressInput = {
+    where: BruteWhereUniqueInput
+    create: XOR<BruteCreateWithoutGodProgressInput, BruteUncheckedCreateWithoutGodProgressInput>
+  }
+
+  export type BruteUpsertWithoutGodProgressInput = {
+    update: XOR<BruteUpdateWithoutGodProgressInput, BruteUncheckedUpdateWithoutGodProgressInput>
+    create: XOR<BruteCreateWithoutGodProgressInput, BruteUncheckedCreateWithoutGodProgressInput>
+    where?: BruteWhereInput
+  }
+
+  export type BruteUpdateToOneWithWhereWithoutGodProgressInput = {
+    where?: BruteWhereInput
+    data: XOR<BruteUpdateWithoutGodProgressInput, BruteUncheckedUpdateWithoutGodProgressInput>
+  }
+
+  export type BruteUpdateWithoutGodProgressInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    nameLower?: StringFieldUpdateOperationsInput | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    willBeDeletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    deletionReason?: NullableStringFieldUpdateOperationsInput | string | null
+    destinyPath?: BruteUpdatedestinyPathInput | $Enums.DestinyChoiceSide[]
+    previousDestinyPath?: BruteUpdatepreviousDestinyPathInput | $Enums.DestinyChoiceSide[]
+    level?: IntFieldUpdateOperationsInput | number
+    xp?: IntFieldUpdateOperationsInput | number
+    hpStat?: IntFieldUpdateOperationsInput | number
+    hpModifier?: FloatFieldUpdateOperationsInput | number
+    hpValue?: IntFieldUpdateOperationsInput | number
+    strengthStat?: IntFieldUpdateOperationsInput | number
+    strengthModifier?: FloatFieldUpdateOperationsInput | number
+    strengthValue?: IntFieldUpdateOperationsInput | number
+    agilityStat?: IntFieldUpdateOperationsInput | number
+    agilityModifier?: FloatFieldUpdateOperationsInput | number
+    agilityValue?: IntFieldUpdateOperationsInput | number
+    speedStat?: IntFieldUpdateOperationsInput | number
+    speedModifier?: FloatFieldUpdateOperationsInput | number
+    speedValue?: IntFieldUpdateOperationsInput | number
+    ranking?: IntFieldUpdateOperationsInput | number
+    gender?: EnumGenderFieldUpdateOperationsInput | $Enums.Gender
+    body?: StringFieldUpdateOperationsInput | string
+    colors?: StringFieldUpdateOperationsInput | string
+    weapons?: BruteUpdateweaponsInput | $Enums.WeaponName[]
+    weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
+    skills?: BruteUpdateskillsInput | $Enums.SkillName[]
+    pets?: BruteUpdatepetsInput | $Enums.PetName[]
+    activeGod?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
+    supremeSkill?: NullableStringFieldUpdateOperationsInput | string | null
+    isGodState?: BoolFieldUpdateOperationsInput | boolean
+    isFallenGod?: BoolFieldUpdateOperationsInput | boolean
+    fallenGodRitualWins?: IntFieldUpdateOperationsInput | number
+    lastActiveAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    ascensions?: IntFieldUpdateOperationsInput | number
+    ascendedWeapons?: BruteUpdateascendedWeaponsInput | $Enums.WeaponName[]
+    ascendedSkills?: BruteUpdateascendedSkillsInput | $Enums.SkillName[]
+    ascendedPets?: BruteUpdateascendedPetsInput | $Enums.PetName[]
+    pupilsCount?: IntFieldUpdateOperationsInput | number
+    registeredForTournament?: BoolFieldUpdateOperationsInput | boolean
+    nextTournamentDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    currentTournamentDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    currentTournamentStepWatched?: NullableIntFieldUpdateOperationsInput | number | null
+    globalTournamentWatchedDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    globalTournamentRoundWatched?: NullableIntFieldUpdateOperationsInput | number | null
+    eventTournamentWatchedDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    eventTournamentRoundWatched?: NullableIntFieldUpdateOperationsInput | number | null
+    lastFight?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastFightAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    fightsLeft?: IntFieldUpdateOperationsInput | number
+    victories?: IntFieldUpdateOperationsInput | number
+    losses?: IntFieldUpdateOperationsInput | number
+    opponentsGeneratedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    canRankUpSince?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    favorite?: BoolFieldUpdateOperationsInput | boolean
+    tournamentWins?: IntFieldUpdateOperationsInput | number
+    resets?: IntFieldUpdateOperationsInput | number
+    user?: UserUpdateOneWithoutBrutesNestedInput
+    brutePets?: BrutePetUpdateManyWithoutBruteNestedInput
+    master?: BruteUpdateOneWithoutPupilsNestedInput
+    pupils?: BruteUpdateManyWithoutMasterNestedInput
+    clan?: ClanUpdateOneWithoutBrutesNestedInput
+    fights?: FightUpdateManyWithoutBrute1NestedInput
+    fightsAsAdversary?: FightUpdateManyWithoutBrute2NestedInput
+    logs?: LogUpdateManyWithoutCurrentBruteNestedInput
+    destinyChoices?: DestinyChoiceUpdateManyWithoutBruteNestedInput
+    levelUpOffers?: LevelUpOfferUpdateManyWithoutBruteNestedInput
+    tournaments?: TournamentUpdateManyWithoutParticipantsNestedInput
+    opponents?: BruteUpdateManyWithoutOpponentOfNestedInput
+    opponentOf?: BruteUpdateManyWithoutOpponentsNestedInput
+    achievements?: AchievementUpdateManyWithoutBruteNestedInput
+    titles?: TitleProgressUpdateManyWithoutBruteNestedInput
+    reports?: BruteReportUpdateManyWithoutBruteNestedInput
+    masterOfClan?: ClanUpdateOneWithoutMasterNestedInput
+    clanPosts?: ClanPostUpdateManyWithoutAuthorNestedInput
+    wantToJoinClan?: ClanUpdateOneWithoutJoinRequestsNestedInput
+    threads?: ClanThreadUpdateManyWithoutCreatorNestedInput
+    inventory?: InventoryItemUpdateManyWithoutBruteNestedInput
+    tournamentAchievements?: TournamentAchievementUpdateManyWithoutBruteNestedInput
+    tournamentXps?: TournamentXpUpdateManyWithoutBruteNestedInput
+    startingStats?: BruteStartingStatsUpdateOneWithoutBruteNestedInput
+    damageOnBosses?: BossDamageUpdateManyWithoutBruteNestedInput
+    followers?: UserUpdateManyWithoutFollowingNestedInput
+    inClanWarAttackerFighters?: ClanWarFightersUpdateManyWithoutAttackersNestedInput
+    inClanWarDefenderFighters?: ClanWarFightersUpdateManyWithoutDefendersNestedInput
+    event?: EventUpdateOneWithoutBrutesNestedInput
+    wonEvents?: EventUpdateManyWithoutWinnerNestedInput
+    userlogs?: UserLogUpdateManyWithoutBruteNestedInput
+    clanRole?: ClanRoleUpdateOneWithoutBrutesNestedInput
+    unlockedColors?: UnlockedColorsUpdateManyWithoutBruteNestedInput
+    bruteRanking?: BruteRankingUpdateOneWithoutBruteNestedInput
+    stats?: BruteStatsUpdateManyWithoutBruteNestedInput
+    levelUpStats?: BruteLevelUpStatUpdateManyWithoutBruteNestedInput
+  }
+
+  export type BruteUncheckedUpdateWithoutGodProgressInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    nameLower?: StringFieldUpdateOperationsInput | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    willBeDeletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    deletionReason?: NullableStringFieldUpdateOperationsInput | string | null
+    destinyPath?: BruteUpdatedestinyPathInput | $Enums.DestinyChoiceSide[]
+    previousDestinyPath?: BruteUpdatepreviousDestinyPathInput | $Enums.DestinyChoiceSide[]
+    level?: IntFieldUpdateOperationsInput | number
+    xp?: IntFieldUpdateOperationsInput | number
+    hpStat?: IntFieldUpdateOperationsInput | number
+    hpModifier?: FloatFieldUpdateOperationsInput | number
+    hpValue?: IntFieldUpdateOperationsInput | number
+    strengthStat?: IntFieldUpdateOperationsInput | number
+    strengthModifier?: FloatFieldUpdateOperationsInput | number
+    strengthValue?: IntFieldUpdateOperationsInput | number
+    agilityStat?: IntFieldUpdateOperationsInput | number
+    agilityModifier?: FloatFieldUpdateOperationsInput | number
+    agilityValue?: IntFieldUpdateOperationsInput | number
+    speedStat?: IntFieldUpdateOperationsInput | number
+    speedModifier?: FloatFieldUpdateOperationsInput | number
+    speedValue?: IntFieldUpdateOperationsInput | number
+    ranking?: IntFieldUpdateOperationsInput | number
+    gender?: EnumGenderFieldUpdateOperationsInput | $Enums.Gender
+    userId?: NullableStringFieldUpdateOperationsInput | string | null
+    body?: StringFieldUpdateOperationsInput | string
+    colors?: StringFieldUpdateOperationsInput | string
+    weapons?: BruteUpdateweaponsInput | $Enums.WeaponName[]
+    weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
+    skills?: BruteUpdateskillsInput | $Enums.SkillName[]
+    pets?: BruteUpdatepetsInput | $Enums.PetName[]
+    activeGod?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
+    supremeSkill?: NullableStringFieldUpdateOperationsInput | string | null
+    isGodState?: BoolFieldUpdateOperationsInput | boolean
+    isFallenGod?: BoolFieldUpdateOperationsInput | boolean
+    fallenGodRitualWins?: IntFieldUpdateOperationsInput | number
+    lastActiveAt?: DateTimeFieldUpdateOperationsInput | Date | string
     ascensions?: IntFieldUpdateOperationsInput | number
     ascendedWeapons?: BruteUpdateascendedWeaponsInput | $Enums.WeaponName[]
     ascendedSkills?: BruteUpdateascendedSkillsInput | $Enums.SkillName[]
@@ -104708,6 +107868,7 @@ export namespace Prisma {
     fightsAsAdversary?: FightUncheckedUpdateManyWithoutBrute2NestedInput
     logs?: LogUncheckedUpdateManyWithoutCurrentBruteNestedInput
     destinyChoices?: DestinyChoiceUncheckedUpdateManyWithoutBruteNestedInput
+    levelUpOffers?: LevelUpOfferUncheckedUpdateManyWithoutBruteNestedInput
     tournaments?: TournamentUncheckedUpdateManyWithoutParticipantsNestedInput
     opponents?: BruteUncheckedUpdateManyWithoutOpponentOfNestedInput
     opponentOf?: BruteUncheckedUpdateManyWithoutOpponentsNestedInput
@@ -104794,6 +107955,12 @@ export namespace Prisma {
     weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
+    activeGod?: $Enums.GodName | null
+    supremeSkill?: string | null
+    isGodState?: boolean
+    isFallenGod?: boolean
+    fallenGodRitualWins?: number
+    lastActiveAt?: Date | string
     ascensions?: number
     ascendedWeapons?: BruteCreateascendedWeaponsInput | $Enums.WeaponName[]
     ascendedSkills?: BruteCreateascendedSkillsInput | $Enums.SkillName[]
@@ -105055,6 +108222,12 @@ export namespace Prisma {
     weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
+    activeGod?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
+    supremeSkill?: NullableStringFieldUpdateOperationsInput | string | null
+    isGodState?: BoolFieldUpdateOperationsInput | boolean
+    isFallenGod?: BoolFieldUpdateOperationsInput | boolean
+    fallenGodRitualWins?: IntFieldUpdateOperationsInput | number
+    lastActiveAt?: DateTimeFieldUpdateOperationsInput | Date | string
     ascensions?: IntFieldUpdateOperationsInput | number
     ascendedWeapons?: BruteUpdateascendedWeaponsInput | $Enums.WeaponName[]
     ascendedSkills?: BruteUpdateascendedSkillsInput | $Enums.SkillName[]
@@ -105079,6 +108252,7 @@ export namespace Prisma {
     tournamentWins?: IntFieldUpdateOperationsInput | number
     resets?: IntFieldUpdateOperationsInput | number
     brutePets?: BrutePetUpdateManyWithoutBruteNestedInput
+    godProgress?: BruteGodProgressUpdateManyWithoutBruteNestedInput
     master?: BruteUpdateOneWithoutPupilsNestedInput
     pupils?: BruteUpdateManyWithoutMasterNestedInput
     clan?: ClanUpdateOneWithoutBrutesNestedInput
@@ -105147,6 +108321,12 @@ export namespace Prisma {
     weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
+    activeGod?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
+    supremeSkill?: NullableStringFieldUpdateOperationsInput | string | null
+    isGodState?: BoolFieldUpdateOperationsInput | boolean
+    isFallenGod?: BoolFieldUpdateOperationsInput | boolean
+    fallenGodRitualWins?: IntFieldUpdateOperationsInput | number
+    lastActiveAt?: DateTimeFieldUpdateOperationsInput | Date | string
     ascensions?: IntFieldUpdateOperationsInput | number
     ascendedWeapons?: BruteUpdateascendedWeaponsInput | $Enums.WeaponName[]
     ascendedSkills?: BruteUpdateascendedSkillsInput | $Enums.SkillName[]
@@ -105176,6 +108356,7 @@ export namespace Prisma {
     resets?: IntFieldUpdateOperationsInput | number
     clanRoleId?: NullableStringFieldUpdateOperationsInput | string | null
     brutePets?: BrutePetUncheckedUpdateManyWithoutBruteNestedInput
+    godProgress?: BruteGodProgressUncheckedUpdateManyWithoutBruteNestedInput
     pupils?: BruteUncheckedUpdateManyWithoutMasterNestedInput
     fights?: FightUncheckedUpdateManyWithoutBrute1NestedInput
     fightsAsAdversary?: FightUncheckedUpdateManyWithoutBrute2NestedInput
@@ -105239,6 +108420,12 @@ export namespace Prisma {
     weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
+    activeGod?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
+    supremeSkill?: NullableStringFieldUpdateOperationsInput | string | null
+    isGodState?: BoolFieldUpdateOperationsInput | boolean
+    isFallenGod?: BoolFieldUpdateOperationsInput | boolean
+    fallenGodRitualWins?: IntFieldUpdateOperationsInput | number
+    lastActiveAt?: DateTimeFieldUpdateOperationsInput | Date | string
     ascensions?: IntFieldUpdateOperationsInput | number
     ascendedWeapons?: BruteUpdateascendedWeaponsInput | $Enums.WeaponName[]
     ascendedSkills?: BruteUpdateascendedSkillsInput | $Enums.SkillName[]
@@ -105516,6 +108703,12 @@ export namespace Prisma {
     weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
+    activeGod?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
+    supremeSkill?: NullableStringFieldUpdateOperationsInput | string | null
+    isGodState?: BoolFieldUpdateOperationsInput | boolean
+    isFallenGod?: BoolFieldUpdateOperationsInput | boolean
+    fallenGodRitualWins?: IntFieldUpdateOperationsInput | number
+    lastActiveAt?: DateTimeFieldUpdateOperationsInput | Date | string
     ascensions?: IntFieldUpdateOperationsInput | number
     ascendedWeapons?: BruteUpdateascendedWeaponsInput | $Enums.WeaponName[]
     ascendedSkills?: BruteUpdateascendedSkillsInput | $Enums.SkillName[]
@@ -105541,6 +108734,7 @@ export namespace Prisma {
     resets?: IntFieldUpdateOperationsInput | number
     user?: UserUpdateOneWithoutBrutesNestedInput
     brutePets?: BrutePetUpdateManyWithoutBruteNestedInput
+    godProgress?: BruteGodProgressUpdateManyWithoutBruteNestedInput
     master?: BruteUpdateOneWithoutPupilsNestedInput
     pupils?: BruteUpdateManyWithoutMasterNestedInput
     clan?: ClanUpdateOneWithoutBrutesNestedInput
@@ -105609,6 +108803,12 @@ export namespace Prisma {
     weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
+    activeGod?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
+    supremeSkill?: NullableStringFieldUpdateOperationsInput | string | null
+    isGodState?: BoolFieldUpdateOperationsInput | boolean
+    isFallenGod?: BoolFieldUpdateOperationsInput | boolean
+    fallenGodRitualWins?: IntFieldUpdateOperationsInput | number
+    lastActiveAt?: DateTimeFieldUpdateOperationsInput | Date | string
     ascensions?: IntFieldUpdateOperationsInput | number
     ascendedWeapons?: BruteUpdateascendedWeaponsInput | $Enums.WeaponName[]
     ascendedSkills?: BruteUpdateascendedSkillsInput | $Enums.SkillName[]
@@ -105638,6 +108838,7 @@ export namespace Prisma {
     resets?: IntFieldUpdateOperationsInput | number
     clanRoleId?: NullableStringFieldUpdateOperationsInput | string | null
     brutePets?: BrutePetUncheckedUpdateManyWithoutBruteNestedInput
+    godProgress?: BruteGodProgressUncheckedUpdateManyWithoutBruteNestedInput
     pupils?: BruteUncheckedUpdateManyWithoutMasterNestedInput
     fights?: FightUncheckedUpdateManyWithoutBrute1NestedInput
     fightsAsAdversary?: FightUncheckedUpdateManyWithoutBrute2NestedInput
@@ -105701,6 +108902,12 @@ export namespace Prisma {
     weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
+    activeGod?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
+    supremeSkill?: NullableStringFieldUpdateOperationsInput | string | null
+    isGodState?: BoolFieldUpdateOperationsInput | boolean
+    isFallenGod?: BoolFieldUpdateOperationsInput | boolean
+    fallenGodRitualWins?: IntFieldUpdateOperationsInput | number
+    lastActiveAt?: DateTimeFieldUpdateOperationsInput | Date | string
     ascensions?: IntFieldUpdateOperationsInput | number
     ascendedWeapons?: BruteUpdateascendedWeaponsInput | $Enums.WeaponName[]
     ascendedSkills?: BruteUpdateascendedSkillsInput | $Enums.SkillName[]
@@ -105956,6 +109163,16 @@ export namespace Prisma {
     xp?: number
   }
 
+  export type BruteGodProgressCreateManyBruteInput = {
+    id?: string
+    god: $Enums.GodName
+    level?: number
+    completedAt?: Date | string | null
+    order: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
   export type BruteCreateManyMasterInput = {
     id?: string
     name: string
@@ -105989,6 +109206,12 @@ export namespace Prisma {
     weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
+    activeGod?: $Enums.GodName | null
+    supremeSkill?: string | null
+    isGodState?: boolean
+    isFallenGod?: boolean
+    fallenGodRitualWins?: number
+    lastActiveAt?: Date | string
     ascensions?: number
     ascendedWeapons?: BruteCreateascendedWeaponsInput | $Enums.WeaponName[]
     ascendedSkills?: BruteCreateascendedSkillsInput | $Enums.SkillName[]
@@ -106246,6 +109469,36 @@ export namespace Prisma {
     xp?: IntFieldUpdateOperationsInput | number
   }
 
+  export type BruteGodProgressUpdateWithoutBruteInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    god?: EnumGodNameFieldUpdateOperationsInput | $Enums.GodName
+    level?: IntFieldUpdateOperationsInput | number
+    completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    order?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type BruteGodProgressUncheckedUpdateWithoutBruteInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    god?: EnumGodNameFieldUpdateOperationsInput | $Enums.GodName
+    level?: IntFieldUpdateOperationsInput | number
+    completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    order?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type BruteGodProgressUncheckedUpdateManyWithoutBruteInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    god?: EnumGodNameFieldUpdateOperationsInput | $Enums.GodName
+    level?: IntFieldUpdateOperationsInput | number
+    completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    order?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type BruteUpdateWithoutMasterInput = {
     id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
@@ -106278,6 +109531,12 @@ export namespace Prisma {
     weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
+    activeGod?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
+    supremeSkill?: NullableStringFieldUpdateOperationsInput | string | null
+    isGodState?: BoolFieldUpdateOperationsInput | boolean
+    isFallenGod?: BoolFieldUpdateOperationsInput | boolean
+    fallenGodRitualWins?: IntFieldUpdateOperationsInput | number
+    lastActiveAt?: DateTimeFieldUpdateOperationsInput | Date | string
     ascensions?: IntFieldUpdateOperationsInput | number
     ascendedWeapons?: BruteUpdateascendedWeaponsInput | $Enums.WeaponName[]
     ascendedSkills?: BruteUpdateascendedSkillsInput | $Enums.SkillName[]
@@ -106303,6 +109562,7 @@ export namespace Prisma {
     resets?: IntFieldUpdateOperationsInput | number
     user?: UserUpdateOneWithoutBrutesNestedInput
     brutePets?: BrutePetUpdateManyWithoutBruteNestedInput
+    godProgress?: BruteGodProgressUpdateManyWithoutBruteNestedInput
     pupils?: BruteUpdateManyWithoutMasterNestedInput
     clan?: ClanUpdateOneWithoutBrutesNestedInput
     fights?: FightUpdateManyWithoutBrute1NestedInput
@@ -106371,6 +109631,12 @@ export namespace Prisma {
     weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
+    activeGod?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
+    supremeSkill?: NullableStringFieldUpdateOperationsInput | string | null
+    isGodState?: BoolFieldUpdateOperationsInput | boolean
+    isFallenGod?: BoolFieldUpdateOperationsInput | boolean
+    fallenGodRitualWins?: IntFieldUpdateOperationsInput | number
+    lastActiveAt?: DateTimeFieldUpdateOperationsInput | Date | string
     ascensions?: IntFieldUpdateOperationsInput | number
     ascendedWeapons?: BruteUpdateascendedWeaponsInput | $Enums.WeaponName[]
     ascendedSkills?: BruteUpdateascendedSkillsInput | $Enums.SkillName[]
@@ -106399,6 +109665,7 @@ export namespace Prisma {
     resets?: IntFieldUpdateOperationsInput | number
     clanRoleId?: NullableStringFieldUpdateOperationsInput | string | null
     brutePets?: BrutePetUncheckedUpdateManyWithoutBruteNestedInput
+    godProgress?: BruteGodProgressUncheckedUpdateManyWithoutBruteNestedInput
     pupils?: BruteUncheckedUpdateManyWithoutMasterNestedInput
     fights?: FightUncheckedUpdateManyWithoutBrute1NestedInput
     fightsAsAdversary?: FightUncheckedUpdateManyWithoutBrute2NestedInput
@@ -106463,6 +109730,12 @@ export namespace Prisma {
     weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
+    activeGod?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
+    supremeSkill?: NullableStringFieldUpdateOperationsInput | string | null
+    isGodState?: BoolFieldUpdateOperationsInput | boolean
+    isFallenGod?: BoolFieldUpdateOperationsInput | boolean
+    fallenGodRitualWins?: IntFieldUpdateOperationsInput | number
+    lastActiveAt?: DateTimeFieldUpdateOperationsInput | Date | string
     ascensions?: IntFieldUpdateOperationsInput | number
     ascendedWeapons?: BruteUpdateascendedWeaponsInput | $Enums.WeaponName[]
     ascendedSkills?: BruteUpdateascendedSkillsInput | $Enums.SkillName[]
@@ -106794,6 +110067,12 @@ export namespace Prisma {
     weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
+    activeGod?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
+    supremeSkill?: NullableStringFieldUpdateOperationsInput | string | null
+    isGodState?: BoolFieldUpdateOperationsInput | boolean
+    isFallenGod?: BoolFieldUpdateOperationsInput | boolean
+    fallenGodRitualWins?: IntFieldUpdateOperationsInput | number
+    lastActiveAt?: DateTimeFieldUpdateOperationsInput | Date | string
     ascensions?: IntFieldUpdateOperationsInput | number
     ascendedWeapons?: BruteUpdateascendedWeaponsInput | $Enums.WeaponName[]
     ascendedSkills?: BruteUpdateascendedSkillsInput | $Enums.SkillName[]
@@ -106819,6 +110098,7 @@ export namespace Prisma {
     resets?: IntFieldUpdateOperationsInput | number
     user?: UserUpdateOneWithoutBrutesNestedInput
     brutePets?: BrutePetUpdateManyWithoutBruteNestedInput
+    godProgress?: BruteGodProgressUpdateManyWithoutBruteNestedInput
     master?: BruteUpdateOneWithoutPupilsNestedInput
     pupils?: BruteUpdateManyWithoutMasterNestedInput
     clan?: ClanUpdateOneWithoutBrutesNestedInput
@@ -106887,6 +110167,12 @@ export namespace Prisma {
     weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
+    activeGod?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
+    supremeSkill?: NullableStringFieldUpdateOperationsInput | string | null
+    isGodState?: BoolFieldUpdateOperationsInput | boolean
+    isFallenGod?: BoolFieldUpdateOperationsInput | boolean
+    fallenGodRitualWins?: IntFieldUpdateOperationsInput | number
+    lastActiveAt?: DateTimeFieldUpdateOperationsInput | Date | string
     ascensions?: IntFieldUpdateOperationsInput | number
     ascendedWeapons?: BruteUpdateascendedWeaponsInput | $Enums.WeaponName[]
     ascendedSkills?: BruteUpdateascendedSkillsInput | $Enums.SkillName[]
@@ -106916,6 +110202,7 @@ export namespace Prisma {
     resets?: IntFieldUpdateOperationsInput | number
     clanRoleId?: NullableStringFieldUpdateOperationsInput | string | null
     brutePets?: BrutePetUncheckedUpdateManyWithoutBruteNestedInput
+    godProgress?: BruteGodProgressUncheckedUpdateManyWithoutBruteNestedInput
     pupils?: BruteUncheckedUpdateManyWithoutMasterNestedInput
     fights?: FightUncheckedUpdateManyWithoutBrute1NestedInput
     fightsAsAdversary?: FightUncheckedUpdateManyWithoutBrute2NestedInput
@@ -106979,6 +110266,12 @@ export namespace Prisma {
     weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
+    activeGod?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
+    supremeSkill?: NullableStringFieldUpdateOperationsInput | string | null
+    isGodState?: BoolFieldUpdateOperationsInput | boolean
+    isFallenGod?: BoolFieldUpdateOperationsInput | boolean
+    fallenGodRitualWins?: IntFieldUpdateOperationsInput | number
+    lastActiveAt?: DateTimeFieldUpdateOperationsInput | Date | string
     ascensions?: IntFieldUpdateOperationsInput | number
     ascendedWeapons?: BruteUpdateascendedWeaponsInput | $Enums.WeaponName[]
     ascendedSkills?: BruteUpdateascendedSkillsInput | $Enums.SkillName[]
@@ -107041,6 +110334,12 @@ export namespace Prisma {
     weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
+    activeGod?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
+    supremeSkill?: NullableStringFieldUpdateOperationsInput | string | null
+    isGodState?: BoolFieldUpdateOperationsInput | boolean
+    isFallenGod?: BoolFieldUpdateOperationsInput | boolean
+    fallenGodRitualWins?: IntFieldUpdateOperationsInput | number
+    lastActiveAt?: DateTimeFieldUpdateOperationsInput | Date | string
     ascensions?: IntFieldUpdateOperationsInput | number
     ascendedWeapons?: BruteUpdateascendedWeaponsInput | $Enums.WeaponName[]
     ascendedSkills?: BruteUpdateascendedSkillsInput | $Enums.SkillName[]
@@ -107066,6 +110365,7 @@ export namespace Prisma {
     resets?: IntFieldUpdateOperationsInput | number
     user?: UserUpdateOneWithoutBrutesNestedInput
     brutePets?: BrutePetUpdateManyWithoutBruteNestedInput
+    godProgress?: BruteGodProgressUpdateManyWithoutBruteNestedInput
     master?: BruteUpdateOneWithoutPupilsNestedInput
     pupils?: BruteUpdateManyWithoutMasterNestedInput
     clan?: ClanUpdateOneWithoutBrutesNestedInput
@@ -107134,6 +110434,12 @@ export namespace Prisma {
     weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
+    activeGod?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
+    supremeSkill?: NullableStringFieldUpdateOperationsInput | string | null
+    isGodState?: BoolFieldUpdateOperationsInput | boolean
+    isFallenGod?: BoolFieldUpdateOperationsInput | boolean
+    fallenGodRitualWins?: IntFieldUpdateOperationsInput | number
+    lastActiveAt?: DateTimeFieldUpdateOperationsInput | Date | string
     ascensions?: IntFieldUpdateOperationsInput | number
     ascendedWeapons?: BruteUpdateascendedWeaponsInput | $Enums.WeaponName[]
     ascendedSkills?: BruteUpdateascendedSkillsInput | $Enums.SkillName[]
@@ -107163,6 +110469,7 @@ export namespace Prisma {
     resets?: IntFieldUpdateOperationsInput | number
     clanRoleId?: NullableStringFieldUpdateOperationsInput | string | null
     brutePets?: BrutePetUncheckedUpdateManyWithoutBruteNestedInput
+    godProgress?: BruteGodProgressUncheckedUpdateManyWithoutBruteNestedInput
     pupils?: BruteUncheckedUpdateManyWithoutMasterNestedInput
     fights?: FightUncheckedUpdateManyWithoutBrute1NestedInput
     fightsAsAdversary?: FightUncheckedUpdateManyWithoutBrute2NestedInput
@@ -107226,6 +110533,12 @@ export namespace Prisma {
     weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
+    activeGod?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
+    supremeSkill?: NullableStringFieldUpdateOperationsInput | string | null
+    isGodState?: BoolFieldUpdateOperationsInput | boolean
+    isFallenGod?: BoolFieldUpdateOperationsInput | boolean
+    fallenGodRitualWins?: IntFieldUpdateOperationsInput | number
+    lastActiveAt?: DateTimeFieldUpdateOperationsInput | Date | string
     ascensions?: IntFieldUpdateOperationsInput | number
     ascendedWeapons?: BruteUpdateascendedWeaponsInput | $Enums.WeaponName[]
     ascendedSkills?: BruteUpdateascendedSkillsInput | $Enums.SkillName[]
@@ -108105,6 +111418,12 @@ export namespace Prisma {
     weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
+    activeGod?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
+    supremeSkill?: NullableStringFieldUpdateOperationsInput | string | null
+    isGodState?: BoolFieldUpdateOperationsInput | boolean
+    isFallenGod?: BoolFieldUpdateOperationsInput | boolean
+    fallenGodRitualWins?: IntFieldUpdateOperationsInput | number
+    lastActiveAt?: DateTimeFieldUpdateOperationsInput | Date | string
     ascensions?: IntFieldUpdateOperationsInput | number
     ascendedWeapons?: BruteUpdateascendedWeaponsInput | $Enums.WeaponName[]
     ascendedSkills?: BruteUpdateascendedSkillsInput | $Enums.SkillName[]
@@ -108130,6 +111449,7 @@ export namespace Prisma {
     resets?: IntFieldUpdateOperationsInput | number
     user?: UserUpdateOneWithoutBrutesNestedInput
     brutePets?: BrutePetUpdateManyWithoutBruteNestedInput
+    godProgress?: BruteGodProgressUpdateManyWithoutBruteNestedInput
     master?: BruteUpdateOneWithoutPupilsNestedInput
     pupils?: BruteUpdateManyWithoutMasterNestedInput
     clan?: ClanUpdateOneWithoutBrutesNestedInput
@@ -108198,6 +111518,12 @@ export namespace Prisma {
     weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
+    activeGod?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
+    supremeSkill?: NullableStringFieldUpdateOperationsInput | string | null
+    isGodState?: BoolFieldUpdateOperationsInput | boolean
+    isFallenGod?: BoolFieldUpdateOperationsInput | boolean
+    fallenGodRitualWins?: IntFieldUpdateOperationsInput | number
+    lastActiveAt?: DateTimeFieldUpdateOperationsInput | Date | string
     ascensions?: IntFieldUpdateOperationsInput | number
     ascendedWeapons?: BruteUpdateascendedWeaponsInput | $Enums.WeaponName[]
     ascendedSkills?: BruteUpdateascendedSkillsInput | $Enums.SkillName[]
@@ -108227,6 +111553,7 @@ export namespace Prisma {
     resets?: IntFieldUpdateOperationsInput | number
     clanRoleId?: NullableStringFieldUpdateOperationsInput | string | null
     brutePets?: BrutePetUncheckedUpdateManyWithoutBruteNestedInput
+    godProgress?: BruteGodProgressUncheckedUpdateManyWithoutBruteNestedInput
     pupils?: BruteUncheckedUpdateManyWithoutMasterNestedInput
     fights?: FightUncheckedUpdateManyWithoutBrute1NestedInput
     fightsAsAdversary?: FightUncheckedUpdateManyWithoutBrute2NestedInput
@@ -108290,6 +111617,12 @@ export namespace Prisma {
     weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
+    activeGod?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
+    supremeSkill?: NullableStringFieldUpdateOperationsInput | string | null
+    isGodState?: BoolFieldUpdateOperationsInput | boolean
+    isFallenGod?: BoolFieldUpdateOperationsInput | boolean
+    fallenGodRitualWins?: IntFieldUpdateOperationsInput | number
+    lastActiveAt?: DateTimeFieldUpdateOperationsInput | Date | string
     ascensions?: IntFieldUpdateOperationsInput | number
     ascendedWeapons?: BruteUpdateascendedWeaponsInput | $Enums.WeaponName[]
     ascendedSkills?: BruteUpdateascendedSkillsInput | $Enums.SkillName[]
@@ -108805,6 +112138,12 @@ export namespace Prisma {
     weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
+    activeGod?: $Enums.GodName | null
+    supremeSkill?: string | null
+    isGodState?: boolean
+    isFallenGod?: boolean
+    fallenGodRitualWins?: number
+    lastActiveAt?: Date | string
     ascensions?: number
     ascendedWeapons?: BruteCreateascendedWeaponsInput | $Enums.WeaponName[]
     ascendedSkills?: BruteCreateascendedSkillsInput | $Enums.SkillName[]
@@ -108867,6 +112206,12 @@ export namespace Prisma {
     weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
+    activeGod?: $Enums.GodName | null
+    supremeSkill?: string | null
+    isGodState?: boolean
+    isFallenGod?: boolean
+    fallenGodRitualWins?: number
+    lastActiveAt?: Date | string
     ascensions?: number
     ascendedWeapons?: BruteCreateascendedWeaponsInput | $Enums.WeaponName[]
     ascendedSkills?: BruteCreateascendedSkillsInput | $Enums.SkillName[]
@@ -108994,6 +112339,12 @@ export namespace Prisma {
     weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
+    activeGod?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
+    supremeSkill?: NullableStringFieldUpdateOperationsInput | string | null
+    isGodState?: BoolFieldUpdateOperationsInput | boolean
+    isFallenGod?: BoolFieldUpdateOperationsInput | boolean
+    fallenGodRitualWins?: IntFieldUpdateOperationsInput | number
+    lastActiveAt?: DateTimeFieldUpdateOperationsInput | Date | string
     ascensions?: IntFieldUpdateOperationsInput | number
     ascendedWeapons?: BruteUpdateascendedWeaponsInput | $Enums.WeaponName[]
     ascendedSkills?: BruteUpdateascendedSkillsInput | $Enums.SkillName[]
@@ -109019,6 +112370,7 @@ export namespace Prisma {
     resets?: IntFieldUpdateOperationsInput | number
     user?: UserUpdateOneWithoutBrutesNestedInput
     brutePets?: BrutePetUpdateManyWithoutBruteNestedInput
+    godProgress?: BruteGodProgressUpdateManyWithoutBruteNestedInput
     master?: BruteUpdateOneWithoutPupilsNestedInput
     pupils?: BruteUpdateManyWithoutMasterNestedInput
     fights?: FightUpdateManyWithoutBrute1NestedInput
@@ -109087,6 +112439,12 @@ export namespace Prisma {
     weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
+    activeGod?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
+    supremeSkill?: NullableStringFieldUpdateOperationsInput | string | null
+    isGodState?: BoolFieldUpdateOperationsInput | boolean
+    isFallenGod?: BoolFieldUpdateOperationsInput | boolean
+    fallenGodRitualWins?: IntFieldUpdateOperationsInput | number
+    lastActiveAt?: DateTimeFieldUpdateOperationsInput | Date | string
     ascensions?: IntFieldUpdateOperationsInput | number
     ascendedWeapons?: BruteUpdateascendedWeaponsInput | $Enums.WeaponName[]
     ascendedSkills?: BruteUpdateascendedSkillsInput | $Enums.SkillName[]
@@ -109115,6 +112473,7 @@ export namespace Prisma {
     resets?: IntFieldUpdateOperationsInput | number
     clanRoleId?: NullableStringFieldUpdateOperationsInput | string | null
     brutePets?: BrutePetUncheckedUpdateManyWithoutBruteNestedInput
+    godProgress?: BruteGodProgressUncheckedUpdateManyWithoutBruteNestedInput
     pupils?: BruteUncheckedUpdateManyWithoutMasterNestedInput
     fights?: FightUncheckedUpdateManyWithoutBrute1NestedInput
     fightsAsAdversary?: FightUncheckedUpdateManyWithoutBrute2NestedInput
@@ -109179,6 +112538,12 @@ export namespace Prisma {
     weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
+    activeGod?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
+    supremeSkill?: NullableStringFieldUpdateOperationsInput | string | null
+    isGodState?: BoolFieldUpdateOperationsInput | boolean
+    isFallenGod?: BoolFieldUpdateOperationsInput | boolean
+    fallenGodRitualWins?: IntFieldUpdateOperationsInput | number
+    lastActiveAt?: DateTimeFieldUpdateOperationsInput | Date | string
     ascensions?: IntFieldUpdateOperationsInput | number
     ascendedWeapons?: BruteUpdateascendedWeaponsInput | $Enums.WeaponName[]
     ascendedSkills?: BruteUpdateascendedSkillsInput | $Enums.SkillName[]
@@ -109240,6 +112605,12 @@ export namespace Prisma {
     weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
+    activeGod?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
+    supremeSkill?: NullableStringFieldUpdateOperationsInput | string | null
+    isGodState?: BoolFieldUpdateOperationsInput | boolean
+    isFallenGod?: BoolFieldUpdateOperationsInput | boolean
+    fallenGodRitualWins?: IntFieldUpdateOperationsInput | number
+    lastActiveAt?: DateTimeFieldUpdateOperationsInput | Date | string
     ascensions?: IntFieldUpdateOperationsInput | number
     ascendedWeapons?: BruteUpdateascendedWeaponsInput | $Enums.WeaponName[]
     ascendedSkills?: BruteUpdateascendedSkillsInput | $Enums.SkillName[]
@@ -109265,6 +112636,7 @@ export namespace Prisma {
     resets?: IntFieldUpdateOperationsInput | number
     user?: UserUpdateOneWithoutBrutesNestedInput
     brutePets?: BrutePetUpdateManyWithoutBruteNestedInput
+    godProgress?: BruteGodProgressUpdateManyWithoutBruteNestedInput
     master?: BruteUpdateOneWithoutPupilsNestedInput
     pupils?: BruteUpdateManyWithoutMasterNestedInput
     clan?: ClanUpdateOneWithoutBrutesNestedInput
@@ -109333,6 +112705,12 @@ export namespace Prisma {
     weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
+    activeGod?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
+    supremeSkill?: NullableStringFieldUpdateOperationsInput | string | null
+    isGodState?: BoolFieldUpdateOperationsInput | boolean
+    isFallenGod?: BoolFieldUpdateOperationsInput | boolean
+    fallenGodRitualWins?: IntFieldUpdateOperationsInput | number
+    lastActiveAt?: DateTimeFieldUpdateOperationsInput | Date | string
     ascensions?: IntFieldUpdateOperationsInput | number
     ascendedWeapons?: BruteUpdateascendedWeaponsInput | $Enums.WeaponName[]
     ascendedSkills?: BruteUpdateascendedSkillsInput | $Enums.SkillName[]
@@ -109361,6 +112739,7 @@ export namespace Prisma {
     resets?: IntFieldUpdateOperationsInput | number
     clanRoleId?: NullableStringFieldUpdateOperationsInput | string | null
     brutePets?: BrutePetUncheckedUpdateManyWithoutBruteNestedInput
+    godProgress?: BruteGodProgressUncheckedUpdateManyWithoutBruteNestedInput
     pupils?: BruteUncheckedUpdateManyWithoutMasterNestedInput
     fights?: FightUncheckedUpdateManyWithoutBrute1NestedInput
     fightsAsAdversary?: FightUncheckedUpdateManyWithoutBrute2NestedInput
@@ -109425,6 +112804,12 @@ export namespace Prisma {
     weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
+    activeGod?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
+    supremeSkill?: NullableStringFieldUpdateOperationsInput | string | null
+    isGodState?: BoolFieldUpdateOperationsInput | boolean
+    isFallenGod?: BoolFieldUpdateOperationsInput | boolean
+    fallenGodRitualWins?: IntFieldUpdateOperationsInput | number
+    lastActiveAt?: DateTimeFieldUpdateOperationsInput | Date | string
     ascensions?: IntFieldUpdateOperationsInput | number
     ascendedWeapons?: BruteUpdateascendedWeaponsInput | $Enums.WeaponName[]
     ascendedSkills?: BruteUpdateascendedSkillsInput | $Enums.SkillName[]
@@ -109828,6 +113213,12 @@ export namespace Prisma {
     weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
+    activeGod?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
+    supremeSkill?: NullableStringFieldUpdateOperationsInput | string | null
+    isGodState?: BoolFieldUpdateOperationsInput | boolean
+    isFallenGod?: BoolFieldUpdateOperationsInput | boolean
+    fallenGodRitualWins?: IntFieldUpdateOperationsInput | number
+    lastActiveAt?: DateTimeFieldUpdateOperationsInput | Date | string
     ascensions?: IntFieldUpdateOperationsInput | number
     ascendedWeapons?: BruteUpdateascendedWeaponsInput | $Enums.WeaponName[]
     ascendedSkills?: BruteUpdateascendedSkillsInput | $Enums.SkillName[]
@@ -109853,6 +113244,7 @@ export namespace Prisma {
     resets?: IntFieldUpdateOperationsInput | number
     user?: UserUpdateOneWithoutBrutesNestedInput
     brutePets?: BrutePetUpdateManyWithoutBruteNestedInput
+    godProgress?: BruteGodProgressUpdateManyWithoutBruteNestedInput
     master?: BruteUpdateOneWithoutPupilsNestedInput
     pupils?: BruteUpdateManyWithoutMasterNestedInput
     clan?: ClanUpdateOneWithoutBrutesNestedInput
@@ -109921,6 +113313,12 @@ export namespace Prisma {
     weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
+    activeGod?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
+    supremeSkill?: NullableStringFieldUpdateOperationsInput | string | null
+    isGodState?: BoolFieldUpdateOperationsInput | boolean
+    isFallenGod?: BoolFieldUpdateOperationsInput | boolean
+    fallenGodRitualWins?: IntFieldUpdateOperationsInput | number
+    lastActiveAt?: DateTimeFieldUpdateOperationsInput | Date | string
     ascensions?: IntFieldUpdateOperationsInput | number
     ascendedWeapons?: BruteUpdateascendedWeaponsInput | $Enums.WeaponName[]
     ascendedSkills?: BruteUpdateascendedSkillsInput | $Enums.SkillName[]
@@ -109950,6 +113348,7 @@ export namespace Prisma {
     resets?: IntFieldUpdateOperationsInput | number
     clanRoleId?: NullableStringFieldUpdateOperationsInput | string | null
     brutePets?: BrutePetUncheckedUpdateManyWithoutBruteNestedInput
+    godProgress?: BruteGodProgressUncheckedUpdateManyWithoutBruteNestedInput
     pupils?: BruteUncheckedUpdateManyWithoutMasterNestedInput
     fights?: FightUncheckedUpdateManyWithoutBrute1NestedInput
     fightsAsAdversary?: FightUncheckedUpdateManyWithoutBrute2NestedInput
@@ -110013,6 +113412,12 @@ export namespace Prisma {
     weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
+    activeGod?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
+    supremeSkill?: NullableStringFieldUpdateOperationsInput | string | null
+    isGodState?: BoolFieldUpdateOperationsInput | boolean
+    isFallenGod?: BoolFieldUpdateOperationsInput | boolean
+    fallenGodRitualWins?: IntFieldUpdateOperationsInput | number
+    lastActiveAt?: DateTimeFieldUpdateOperationsInput | Date | string
     ascensions?: IntFieldUpdateOperationsInput | number
     ascendedWeapons?: BruteUpdateascendedWeaponsInput | $Enums.WeaponName[]
     ascendedSkills?: BruteUpdateascendedSkillsInput | $Enums.SkillName[]
@@ -110075,6 +113480,12 @@ export namespace Prisma {
     weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
+    activeGod?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
+    supremeSkill?: NullableStringFieldUpdateOperationsInput | string | null
+    isGodState?: BoolFieldUpdateOperationsInput | boolean
+    isFallenGod?: BoolFieldUpdateOperationsInput | boolean
+    fallenGodRitualWins?: IntFieldUpdateOperationsInput | number
+    lastActiveAt?: DateTimeFieldUpdateOperationsInput | Date | string
     ascensions?: IntFieldUpdateOperationsInput | number
     ascendedWeapons?: BruteUpdateascendedWeaponsInput | $Enums.WeaponName[]
     ascendedSkills?: BruteUpdateascendedSkillsInput | $Enums.SkillName[]
@@ -110100,6 +113511,7 @@ export namespace Prisma {
     resets?: IntFieldUpdateOperationsInput | number
     user?: UserUpdateOneWithoutBrutesNestedInput
     brutePets?: BrutePetUpdateManyWithoutBruteNestedInput
+    godProgress?: BruteGodProgressUpdateManyWithoutBruteNestedInput
     master?: BruteUpdateOneWithoutPupilsNestedInput
     pupils?: BruteUpdateManyWithoutMasterNestedInput
     clan?: ClanUpdateOneWithoutBrutesNestedInput
@@ -110168,6 +113580,12 @@ export namespace Prisma {
     weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
+    activeGod?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
+    supremeSkill?: NullableStringFieldUpdateOperationsInput | string | null
+    isGodState?: BoolFieldUpdateOperationsInput | boolean
+    isFallenGod?: BoolFieldUpdateOperationsInput | boolean
+    fallenGodRitualWins?: IntFieldUpdateOperationsInput | number
+    lastActiveAt?: DateTimeFieldUpdateOperationsInput | Date | string
     ascensions?: IntFieldUpdateOperationsInput | number
     ascendedWeapons?: BruteUpdateascendedWeaponsInput | $Enums.WeaponName[]
     ascendedSkills?: BruteUpdateascendedSkillsInput | $Enums.SkillName[]
@@ -110197,6 +113615,7 @@ export namespace Prisma {
     resets?: IntFieldUpdateOperationsInput | number
     clanRoleId?: NullableStringFieldUpdateOperationsInput | string | null
     brutePets?: BrutePetUncheckedUpdateManyWithoutBruteNestedInput
+    godProgress?: BruteGodProgressUncheckedUpdateManyWithoutBruteNestedInput
     pupils?: BruteUncheckedUpdateManyWithoutMasterNestedInput
     fights?: FightUncheckedUpdateManyWithoutBrute1NestedInput
     fightsAsAdversary?: FightUncheckedUpdateManyWithoutBrute2NestedInput
@@ -110260,6 +113679,12 @@ export namespace Prisma {
     weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
+    activeGod?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
+    supremeSkill?: NullableStringFieldUpdateOperationsInput | string | null
+    isGodState?: BoolFieldUpdateOperationsInput | boolean
+    isFallenGod?: BoolFieldUpdateOperationsInput | boolean
+    fallenGodRitualWins?: IntFieldUpdateOperationsInput | number
+    lastActiveAt?: DateTimeFieldUpdateOperationsInput | Date | string
     ascensions?: IntFieldUpdateOperationsInput | number
     ascendedWeapons?: BruteUpdateascendedWeaponsInput | $Enums.WeaponName[]
     ascendedSkills?: BruteUpdateascendedSkillsInput | $Enums.SkillName[]
@@ -110323,6 +113748,12 @@ export namespace Prisma {
     weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
+    activeGod?: $Enums.GodName | null
+    supremeSkill?: string | null
+    isGodState?: boolean
+    isFallenGod?: boolean
+    fallenGodRitualWins?: number
+    lastActiveAt?: Date | string
     ascensions?: number
     ascendedWeapons?: BruteCreateascendedWeaponsInput | $Enums.WeaponName[]
     ascendedSkills?: BruteCreateascendedSkillsInput | $Enums.SkillName[]
@@ -110384,6 +113815,12 @@ export namespace Prisma {
     weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
+    activeGod?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
+    supremeSkill?: NullableStringFieldUpdateOperationsInput | string | null
+    isGodState?: BoolFieldUpdateOperationsInput | boolean
+    isFallenGod?: BoolFieldUpdateOperationsInput | boolean
+    fallenGodRitualWins?: IntFieldUpdateOperationsInput | number
+    lastActiveAt?: DateTimeFieldUpdateOperationsInput | Date | string
     ascensions?: IntFieldUpdateOperationsInput | number
     ascendedWeapons?: BruteUpdateascendedWeaponsInput | $Enums.WeaponName[]
     ascendedSkills?: BruteUpdateascendedSkillsInput | $Enums.SkillName[]
@@ -110409,6 +113846,7 @@ export namespace Prisma {
     resets?: IntFieldUpdateOperationsInput | number
     user?: UserUpdateOneWithoutBrutesNestedInput
     brutePets?: BrutePetUpdateManyWithoutBruteNestedInput
+    godProgress?: BruteGodProgressUpdateManyWithoutBruteNestedInput
     master?: BruteUpdateOneWithoutPupilsNestedInput
     pupils?: BruteUpdateManyWithoutMasterNestedInput
     clan?: ClanUpdateOneWithoutBrutesNestedInput
@@ -110477,6 +113915,12 @@ export namespace Prisma {
     weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
+    activeGod?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
+    supremeSkill?: NullableStringFieldUpdateOperationsInput | string | null
+    isGodState?: BoolFieldUpdateOperationsInput | boolean
+    isFallenGod?: BoolFieldUpdateOperationsInput | boolean
+    fallenGodRitualWins?: IntFieldUpdateOperationsInput | number
+    lastActiveAt?: DateTimeFieldUpdateOperationsInput | Date | string
     ascensions?: IntFieldUpdateOperationsInput | number
     ascendedWeapons?: BruteUpdateascendedWeaponsInput | $Enums.WeaponName[]
     ascendedSkills?: BruteUpdateascendedSkillsInput | $Enums.SkillName[]
@@ -110505,6 +113949,7 @@ export namespace Prisma {
     resets?: IntFieldUpdateOperationsInput | number
     clanRoleId?: NullableStringFieldUpdateOperationsInput | string | null
     brutePets?: BrutePetUncheckedUpdateManyWithoutBruteNestedInput
+    godProgress?: BruteGodProgressUncheckedUpdateManyWithoutBruteNestedInput
     pupils?: BruteUncheckedUpdateManyWithoutMasterNestedInput
     fights?: FightUncheckedUpdateManyWithoutBrute1NestedInput
     fightsAsAdversary?: FightUncheckedUpdateManyWithoutBrute2NestedInput
@@ -110569,6 +114014,12 @@ export namespace Prisma {
     weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
+    activeGod?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
+    supremeSkill?: NullableStringFieldUpdateOperationsInput | string | null
+    isGodState?: BoolFieldUpdateOperationsInput | boolean
+    isFallenGod?: BoolFieldUpdateOperationsInput | boolean
+    fallenGodRitualWins?: IntFieldUpdateOperationsInput | number
+    lastActiveAt?: DateTimeFieldUpdateOperationsInput | Date | string
     ascensions?: IntFieldUpdateOperationsInput | number
     ascendedWeapons?: BruteUpdateascendedWeaponsInput | $Enums.WeaponName[]
     ascendedSkills?: BruteUpdateascendedSkillsInput | $Enums.SkillName[]
@@ -110631,6 +114082,12 @@ export namespace Prisma {
     weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
+    activeGod?: $Enums.GodName | null
+    supremeSkill?: string | null
+    isGodState?: boolean
+    isFallenGod?: boolean
+    fallenGodRitualWins?: number
+    lastActiveAt?: Date | string
     ascensions?: number
     ascendedWeapons?: BruteCreateascendedWeaponsInput | $Enums.WeaponName[]
     ascendedSkills?: BruteCreateascendedSkillsInput | $Enums.SkillName[]
@@ -110692,6 +114149,12 @@ export namespace Prisma {
     weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
+    activeGod?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
+    supremeSkill?: NullableStringFieldUpdateOperationsInput | string | null
+    isGodState?: BoolFieldUpdateOperationsInput | boolean
+    isFallenGod?: BoolFieldUpdateOperationsInput | boolean
+    fallenGodRitualWins?: IntFieldUpdateOperationsInput | number
+    lastActiveAt?: DateTimeFieldUpdateOperationsInput | Date | string
     ascensions?: IntFieldUpdateOperationsInput | number
     ascendedWeapons?: BruteUpdateascendedWeaponsInput | $Enums.WeaponName[]
     ascendedSkills?: BruteUpdateascendedSkillsInput | $Enums.SkillName[]
@@ -110717,6 +114180,7 @@ export namespace Prisma {
     resets?: IntFieldUpdateOperationsInput | number
     user?: UserUpdateOneWithoutBrutesNestedInput
     brutePets?: BrutePetUpdateManyWithoutBruteNestedInput
+    godProgress?: BruteGodProgressUpdateManyWithoutBruteNestedInput
     master?: BruteUpdateOneWithoutPupilsNestedInput
     pupils?: BruteUpdateManyWithoutMasterNestedInput
     clan?: ClanUpdateOneWithoutBrutesNestedInput
@@ -110785,6 +114249,12 @@ export namespace Prisma {
     weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
+    activeGod?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
+    supremeSkill?: NullableStringFieldUpdateOperationsInput | string | null
+    isGodState?: BoolFieldUpdateOperationsInput | boolean
+    isFallenGod?: BoolFieldUpdateOperationsInput | boolean
+    fallenGodRitualWins?: IntFieldUpdateOperationsInput | number
+    lastActiveAt?: DateTimeFieldUpdateOperationsInput | Date | string
     ascensions?: IntFieldUpdateOperationsInput | number
     ascendedWeapons?: BruteUpdateascendedWeaponsInput | $Enums.WeaponName[]
     ascendedSkills?: BruteUpdateascendedSkillsInput | $Enums.SkillName[]
@@ -110813,6 +114283,7 @@ export namespace Prisma {
     eventId?: NullableStringFieldUpdateOperationsInput | string | null
     resets?: IntFieldUpdateOperationsInput | number
     brutePets?: BrutePetUncheckedUpdateManyWithoutBruteNestedInput
+    godProgress?: BruteGodProgressUncheckedUpdateManyWithoutBruteNestedInput
     pupils?: BruteUncheckedUpdateManyWithoutMasterNestedInput
     fights?: FightUncheckedUpdateManyWithoutBrute1NestedInput
     fightsAsAdversary?: FightUncheckedUpdateManyWithoutBrute2NestedInput
@@ -110877,6 +114348,12 @@ export namespace Prisma {
     weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
+    activeGod?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
+    supremeSkill?: NullableStringFieldUpdateOperationsInput | string | null
+    isGodState?: BoolFieldUpdateOperationsInput | boolean
+    isFallenGod?: BoolFieldUpdateOperationsInput | boolean
+    fallenGodRitualWins?: IntFieldUpdateOperationsInput | number
+    lastActiveAt?: DateTimeFieldUpdateOperationsInput | Date | string
     ascensions?: IntFieldUpdateOperationsInput | number
     ascendedWeapons?: BruteUpdateascendedWeaponsInput | $Enums.WeaponName[]
     ascendedSkills?: BruteUpdateascendedSkillsInput | $Enums.SkillName[]

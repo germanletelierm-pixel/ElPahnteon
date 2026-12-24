@@ -29,6 +29,15 @@ export const authenticatedUserSelect = {
           xp: true,
         },
       },
+      godProgress: {
+        select: {
+          god: true,
+          level: true,
+          completedAt: true,
+          order: true,
+        },
+        orderBy: { order: 'asc' },
+      },
     },
   },
   following: { select: { id: true } },

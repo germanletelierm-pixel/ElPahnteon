@@ -104,6 +104,12 @@ export const createTrainingDummyBrute = (referenceLevel: number): CalculatedBrut
     eventId: null,
     resets: 0,
     clanRoleId: null,
+    activeGod: null,
+    supremeSkill: null,
+    isGodState: false,
+    isFallenGod: false,
+    fallenGodRitualWins: 0,
+    lastActiveAt: new Date(0),
   };
 };
 

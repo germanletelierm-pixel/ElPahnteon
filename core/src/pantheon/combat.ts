@@ -1,4 +1,7 @@
-import { PetName, WeaponName } from '@labrute/prisma';
+import {
+  GodName, PetName, WeaponName,
+} from '@labrute/prisma';
+import type { BrutePantheonCombatProfile } from './gods.js';
 
 export const PANTHEON_FIGHT_COOLDOWN_MS = 5000;
 
@@ -62,8 +65,11 @@ export type PantheonFightOptions = {
   mode?: PantheonFightMode;
   beltByBruteId?: Record<string, WeaponName[]>;
   petLevelsByBruteId?: Record<string, Partial<Record<PetName, number>>>;
+  godsByBruteId?: Record<string, BrutePantheonCombatProfile>;
   trainingDummy?: boolean;
 };
+
+export type PantheonGodName = GodName;
 
 // Runtime guard shared by server validation and client playback preferences.
 export const isValidFightSpeed = (value: unknown): value is PantheonFightSpeed => {

@@ -265,6 +265,16 @@ enum PetName {
   bear
 }
 
+enum GodName {
+  zeus
+  ares
+  gaia
+  apollo
+  hades
+  athena
+  poseidon
+}
+
 model Brute {
   id                           String                  @id @unique @default(dbgenerated("uuid_generate_v4()")) @db.Uuid
   name                         String                  @db.VarChar(255)
@@ -331,6 +341,13 @@ model Brute {
   skills                       SkillName[]             @default([])
   pets                         PetName[]               @default([])
   brutePets                    BrutePet[]
+  activeGod                    GodName?
+  supremeSkill                 String?
+  isGodState                   Boolean                 @default(false)
+  isFallenGod                  Boolean                 @default(false)
+  fallenGodRitualWins          Int                     @default(0)
+  lastActiveAt                 DateTime                @default(now()) @db.Timestamptz(3)
+  godProgress                  BruteGodProgress[]
   ascensions                   Int                     @default(0)
   ascendedWeapons              WeaponName[]            @default([])
   ascendedSkills               SkillName[]             @default([])
@@ -1380,4 +1397,19 @@ model LevelUpOffer {
 
   @@unique([bruteId, targetLevel, resets])
   @@index([bruteId, consumedAt])
+}
+
+model BruteGodProgress {
+  id          String    @id @unique @default(dbgenerated("uuid_generate_v4()")) @db.Uuid
+  brute       Brute     @relation(fields: [bruteId], references: [id], onDelete: Cascade)
+  bruteId     String    @db.Uuid
+  god         GodName
+  level       Int       @default(0)
+  completedAt DateTime? @db.Timestamptz(3)
+  order       Int
+  createdAt   DateTime  @default(now()) @db.Timestamptz(3)
+  updatedAt   DateTime  @updatedAt @db.Timestamptz(3)
+
+  @@unique([bruteId, god])
+  @@index([bruteId, order])
 }

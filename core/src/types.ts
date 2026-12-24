@@ -3,6 +3,7 @@ import {
   BruteReportStatus, BruteStats,
   Clan, ClanPost, ClanRole, ClanThread, ClanWar, ClanWarFighters,
   Config, DestinyChoice, DestinyChoiceSide, DestinyChoiceType, Event, Fight, FightModifier, Gender,
+  GodName,
   InventoryItem, InventoryItemType, KnownFingerprint, Log, MultipleAccountCase,
   MultipleAccountCaseReview, MultipleAccountCaseAction, Notification,
   PetName, SecurityAction, SharedBrowser, SharedBrowserExemption, SkillName, Tournament,
@@ -14,6 +15,7 @@ import {
 } from './brute/weapons.js';
 import { BruteRanking } from './constants.js';
 import type { BrutePetProgress } from './pantheon/combat.js';
+import type { BruteGodProgressDTO, PantheonDivineVfx } from './pantheon/gods.js';
 
 export { ClanPermission } from '@labrute/prisma';
 
@@ -66,6 +68,11 @@ export type Fighter = {
   skills: Partial<Record<SkillId, number>>;
   shield: boolean;
   eventId?: string;
+  divine?: {
+    activeGod?: GodName;
+    shiningArmor?: boolean;
+    supremeSkill?: string;
+  };
 }
 
 export enum StepType {
@@ -202,6 +209,10 @@ export type HitStep = {
   s?: 1 | 0;
   /** Critical hit? */
   c?: 1 | 0;
+  /** Pantheon divine VFX hint */
+  dv?: PantheonDivineVfx;
+  /** Paralyzed for 1 turn (Zeus lightning)? */
+  p?: 1 | 0;
 }
 
 export type BombStep = {
@@ -288,6 +299,8 @@ export type BlockStep = {
   a: StepType.Block;
   /** Fighter ID */
   f: number;
+  /** Pantheon divine VFX hint (e.g. Athena shield) */
+  dv?: PantheonDivineVfx;
 }
 
 export type EvadeStep = {
@@ -383,6 +396,8 @@ export type SkillExpireStep = {
   f?: number;
   /** Skill ID */
   s: SkillId;
+  /** Pantheon divine VFX hint (e.g. paralysisEnd) */
+  dv?: PantheonDivineVfx;
 }
 
 export type SpyStep = {
@@ -453,6 +468,8 @@ export type RegenerationStep = {
   h: number;
   /** Delay */
   d?: 1 | 0;
+  /** Pantheon divine VFX hint */
+  dv?: PantheonDivineVfx;
 }
 
 export type MimicStep = {
@@ -524,6 +541,7 @@ export type AuthenticatedUser = Pick<User,
 > & {
   brutes: (Brute & {
     brutePets?: BrutePetProgress[];
+    godProgress?: BruteGodProgressDTO[];
   })[];
   notifications: Notification[];
   following: Pick<Brute, 'id'>[];
@@ -535,6 +553,7 @@ export type UserWithAchievements = User & {
 // Brute
 export type ServerHookBrute = Brute & {
   brutePets?: BrutePetProgress[];
+  godProgress?: BruteGodProgressDTO[];
   master: Pick<Brute, 'id' | 'name'> | null;
   clan: Pick<Clan, 'id' | 'name'> | null;
   user: Pick<User, 'id' | 'name' | 'lastSeen'> | null;
