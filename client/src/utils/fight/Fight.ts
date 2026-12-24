@@ -17,8 +17,8 @@ import {
 } from '@labrute/prisma';
 import { AnimationFighter, findFighter } from './utils/findFighter';
 import { shakeStage } from './utils/stageAnimations';
-import { updatePetHpBar } from '../../pantheon/petVisuals';
-import { triggerCritScreenShake } from '../../pantheon/critShake';
+import { syncPetHpBarOrientation, updatePetHpBar } from '../../pantheon/petVisuals';
+import { resetCritScreenShake, triggerCritScreenShake } from '../../pantheon/critShake';
 import { sound } from '@pixi/sound';
 import {
   getRandomPosition, getMultipleRandomPosition, WEAPONS_PER_ROW, WEAPON_SIZE,
@@ -373,6 +373,10 @@ export class Fight {
   }
 
   async renderState() {
+    if (!this.seeking) {
+      resetCritScreenShake(this.app);
+    }
+
     for (const fighter of this.allFighters) {
       if (this.shouldAbort()) {
         return;
@@ -1305,6 +1309,10 @@ export class Fight {
 
     fighter.dead = true;
 
+    if (fighter.type === 'pet') {
+      updatePetHpBar(fighter);
+    }
+
     if (this.isClanWar) {
       fighter.animation.seekPose.visible = false;
     }
@@ -1427,8 +1435,10 @@ export class Fight {
     // Set brute animation to `eat`
     brute.animation.setAnimation('eat', 0, this.seeking);
 
-    // Resize pet to 0 in 0.5s
+    // Resize pet to 0 in 0.5s and hide its HP bar immediately
+    pet.dead = true;
     pet.animation.seekPose.visible = false;
+    updatePetHpBar(pet);
 
     if (!this.seeking) {
       tween(pet.animation.container.scale, {
@@ -1468,6 +1478,11 @@ export class Fight {
     team.forEach((fighter) => {
       // Untrap fighter
       this.untrap(fighter);
+
+      // Avoid resurrecting fallen brutes in post-mortem pet victories.
+      if (fighter.dead || !fighter.animation.seekPose.visible) {
+        return;
+      }
 
       // Set animation to `win`
       fighter.animation.setAnimation('win', 0, this.seeking);
@@ -2582,6 +2597,7 @@ export class Fight {
 
       animationsDone.push(movement.then(() => {
         pet.animation.container.scale.x *= -1;
+        syncPetHpBarOrientation(pet);
 
         // Set pet animation to `idle`
         pet.animation.setAnimation('idle', 0, this.seeking);
@@ -2676,6 +2692,10 @@ export class Fight {
     // Invert fighter if needed
     if (!this.seeking && invertFighter) {
       fighter.animation.container.scale.x *= -1;
+
+      if (fighter.type === 'pet') {
+        syncPetHpBarOrientation(fighter);
+      }
     }
 
     // Travel duration depends on distance
@@ -2700,6 +2720,10 @@ export class Fight {
     // Invert fighter if needed
     if (!this.seeking && invertFighter) {
       fighter.animation.container.scale.x *= -1;
+
+      if (fighter.type === 'pet') {
+        syncPetHpBarOrientation(fighter);
+      }
     }
 
     // Set animation to `idle`

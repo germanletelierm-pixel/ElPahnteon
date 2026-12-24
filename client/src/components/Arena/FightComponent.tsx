@@ -46,6 +46,7 @@ import {
   normalizeFightSpeed,
   parseStoredFightSpeed,
 } from '../../pantheon/fightSpeed';
+import { resetCritScreenShake } from '../../pantheon/critShake';
 
 const sounds = [
   'arrive',
@@ -294,6 +295,7 @@ export const FightComponent = ({
       appDestroyed = true;
 
       clock?.destroy();
+      resetCritScreenShake(app);
 
       if (initialized) {
         app.stage?.removeAllListeners();
@@ -438,6 +440,7 @@ export const FightComponent = ({
               return;
             }
 
+            resetCritScreenShake(app);
             setEnded(true);
             setFirstWatch(false);
             setPlaying(false);
@@ -473,6 +476,7 @@ export const FightComponent = ({
       return;
     }
 
+    resetCritScreenShake(appRef.current);
     setPlaybackRequest({
       fightId: fight.id,
       step,
@@ -489,6 +493,7 @@ export const FightComponent = ({
 
     setPlaying((prev) => {
       if (prev) {
+        resetCritScreenShake(appRef.current);
         appRef.current?.ticker.stop();
       } else {
         appRef.current?.ticker.start();
