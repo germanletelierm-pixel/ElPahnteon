@@ -27,6 +27,10 @@ import { BadRequestError } from '../utils/requestValidation.js';
 import { ServerState } from '../utils/ServerState.js';
 import { translate } from '../utils/translate.js';
 import { traced } from '../utils/trace.js';
+import {
+  isPantheonUnlimitedFightsEnabled,
+  pantheonArenaCooldown,
+} from '../pantheon/fightCooldown.js';
 import { increaseStats } from '../utils/stats/updateStats.js';
 
 export const Fights = {
@@ -128,13 +132,19 @@ export const Fights = {
 
       // Check if this is an arena fight
       const arenaFight = brute1.opponents.some((opponent) => opponent.name === brute2.name);
+      const unlimitedFights = isPantheonUnlimitedFightsEnabled();
 
-      if (arenaFight && getFightsLeft(brute1) <= 0) {
+      if (arenaFight && !unlimitedFights && getFightsLeft(brute1) <= 0) {
         throw new LimitError(translate('noFightsLeft', user));
       }
 
       if (canLevelUp(brute1)) {
         throw new LimitError(translate('cantFightBeforeLevelingUp', user));
+      }
+
+      if (arenaFight && unlimitedFights) {
+        // Enforce server-authoritative cooldown after eligibility checks pass.
+        pantheonArenaCooldown.assertAndTouch(brute1.id, user);
       }
 
       if (!arenaFight) {
@@ -188,7 +198,7 @@ export const Fights = {
       const newOpponents = arenaFight ? await getOpponents(prisma, brute1) : [];
 
       const saveFight = async (tx: Prisma.TransactionClient) => {
-        const remainingCredits = arenaFight ? await claimFightCredit(tx, {
+        const remainingCredits = arenaFight && !unlimitedFights ? await claimFightCredit(tx, {
           brute: baseBrute1,
           skills: brute1.skills,
           user,
