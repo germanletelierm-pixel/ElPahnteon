@@ -6,6 +6,8 @@ import {
   FightStep,
   Modifiers,
   PantheonFightOptions,
+  PantheonTrainingDummyResponse,
+  PantheonTrainingDummySummary,
   SkillByName,
   SkillId,
   StepType,
@@ -29,26 +31,9 @@ import { getFighters } from '../utils/fight/getFighters.js';
 
 export const TRAINING_DUMMY_ID = '00000000-0000-4000-8000-00000000d001';
 
-export type TrainingDummySummary = {
-  totalDamage: number;
-  hits: number;
-  crits: number;
-  maxHit: number;
-  turns: number;
-};
+export type TrainingDummySummary = PantheonTrainingDummySummary;
 
-export type TrainingDummyResult = {
-  fight: {
-    winnerId: string | null;
-    loserId: string | null;
-    winner: string;
-    loser: string;
-    fighters: string;
-    steps: string;
-    background: string;
-  };
-  summary: TrainingDummySummary;
-};
+export type TrainingDummyResult = PantheonTrainingDummyResponse;
 
 // Builds a deterministic, unarmed target brute scaled for testing builds without risk.
 export const createTrainingDummyBrute = (referenceLevel: number): CalculatedBrute => {

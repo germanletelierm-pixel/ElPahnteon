@@ -21,10 +21,40 @@ export const PANTHEON_PET_MIN_LEVEL = 1;
 
 export const PANTHEON_PET_MAX_LEVEL = 50;
 
+export const PANTHEON_PET_WIN_XP = 2;
+
+export const PANTHEON_PET_LOSS_XP = 1;
+
 export type BrutePetProgress = {
   pet: PetName;
   level: number;
   xp: number;
+};
+
+export type PantheonUpdateWeaponBeltResponse = {
+  weaponBelt: WeaponName[];
+};
+
+export type PantheonTrainingDummySummary = {
+  totalDamage: number;
+  hits: number;
+  crits: number;
+  maxHit: number;
+  turns: number;
+};
+
+export type PantheonTrainingDummyResponse = {
+  fight: {
+    winnerId: string | null;
+    loserId: string | null;
+    winner: string;
+    loser: string;
+    fighters: string;
+    steps: string;
+    background: string;
+  };
+  summary: PantheonTrainingDummySummary;
+  nextFightAvailableAt?: string;
 };
 
 export type PantheonFightOptions = {
@@ -55,37 +85,6 @@ export const getNextFightSpeed = (current: number): PantheonFightSpeed => {
   }
 
   return 1;
-};
-
-// Validates a requested tactical belt order against owned weapons,
-// deduplicating entries and capping at PANTHEON_MAX_BELT_WEAPONS (12).
-export const normalizePantheonWeaponBelt = (
-  ownedWeapons: readonly WeaponName[],
-  requestedOrder?: readonly WeaponName[],
-): WeaponName[] => {
-  const ownedSet = new Set<WeaponName>(ownedWeapons);
-
-  const sourceOrder = requestedOrder && requestedOrder.length > 0
-    ? requestedOrder
-    : ownedWeapons;
-
-  const seen = new Set<WeaponName>();
-  const normalized: WeaponName[] = [];
-
-  for (const weaponName of sourceOrder) {
-    if (!ownedSet.has(weaponName) || seen.has(weaponName)) {
-      continue;
-    }
-
-    seen.add(weaponName);
-    normalized.push(weaponName);
-
-    if (normalized.length >= PANTHEON_MAX_BELT_WEAPONS) {
-      break;
-    }
-  }
-
-  return normalized;
 };
 
 export const clampPetLevel = (level: number): number => {
@@ -122,4 +121,94 @@ export const getPetVisualScale = (level: number): number => {
   }
 
   return 1;
+};
+
+// Passive pet XP awarded to participating arena pets after each fight.
+export const getPetFightXpReward = (won: boolean): number => (
+  won ? PANTHEON_PET_WIN_XP : PANTHEON_PET_LOSS_XP
+);
+
+// Progressive XP curve to advance a pet from `level` to `level + 1` (0 at max level 50).
+export const getPetXpForNextLevel = (level: number): number => {
+  const clamped = clampPetLevel(level);
+
+  if (clamped >= PANTHEON_PET_MAX_LEVEL) {
+    return 0;
+  }
+
+  return Math.max(2, Math.floor(2 + ((clamped - 1) * 0.5)));
+};
+
+// Applies passive XP to a pet, carrying overflow across levels up to cap 50.
+export const applyPetXpGain = (
+  current: Pick<BrutePetProgress, 'level' | 'xp'>,
+  xpGain: number,
+): Pick<BrutePetProgress, 'level' | 'xp'> => {
+  let level = clampPetLevel(current.level);
+  let xp = Number.isFinite(current.xp) ? Math.max(0, Math.floor(current.xp)) : 0;
+
+  if (level >= PANTHEON_PET_MAX_LEVEL) {
+    return {
+      level: PANTHEON_PET_MAX_LEVEL,
+      xp: 0,
+    };
+  }
+
+  const safeGain = Number.isFinite(xpGain) ? Math.max(0, Math.floor(xpGain)) : 0;
+
+  xp += safeGain;
+
+  while (level < PANTHEON_PET_MAX_LEVEL) {
+    const needed = getPetXpForNextLevel(level);
+
+    if (xp < needed) {
+      break;
+    }
+
+    xp -= needed;
+    level += 1;
+  }
+
+  if (level >= PANTHEON_PET_MAX_LEVEL) {
+    return {
+      level: PANTHEON_PET_MAX_LEVEL,
+      xp: 0,
+    };
+  }
+
+  return {
+    level,
+    xp,
+  };
+};
+
+// Validates a requested tactical belt order against owned weapons,
+// deduplicating entries and capping at PANTHEON_MAX_BELT_WEAPONS (12).
+export const normalizePantheonWeaponBelt = (
+  ownedWeapons: readonly WeaponName[],
+  requestedOrder?: readonly WeaponName[],
+): WeaponName[] => {
+  const ownedSet = new Set<WeaponName>(ownedWeapons);
+
+  const sourceOrder = requestedOrder && requestedOrder.length > 0
+    ? requestedOrder
+    : ownedWeapons;
+
+  const seen = new Set<WeaponName>();
+  const normalized: WeaponName[] = [];
+
+  for (const weaponName of sourceOrder) {
+    if (!ownedSet.has(weaponName) || seen.has(weaponName)) {
+      continue;
+    }
+
+    seen.add(weaponName);
+    normalized.push(weaponName);
+
+    if (normalized.length >= PANTHEON_MAX_BELT_WEAPONS) {
+      break;
+    }
+  }
+
+  return normalized;
 };

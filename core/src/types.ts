@@ -1069,6 +1069,7 @@ export type FightCreateResponse = {
   xpWon: number,
   victories: number,
   losses: number,
+  nextFightAvailableAt?: string,
 };
 export type FightGetResponse = Fight & {
   favoritedBy: Pick<Brute, 'id'>[],

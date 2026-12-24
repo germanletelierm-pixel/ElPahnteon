@@ -1,8 +1,11 @@
 import {
+  BrutePetProgress,
   clampPetLevel,
   getCalculatedBrute,
   InvalidAPIUseError,
   NotFoundError,
+  PANTHEON_FIGHT_COOLDOWN_MS,
+  PantheonUpdateWeaponBeltResponse,
   weapons,
   pets,
 } from '@labrute/core';
@@ -11,6 +14,7 @@ import {
 } from '@labrute/prisma';
 import type { Request, Response } from 'express';
 import { auth } from '../utils/auth.js';
+import { lock } from '../utils/lock.js';
 import type { routesWithRequestLocks } from '../utils/middlewares/locks.js';
 import { sendError } from '../utils/sendError.js';
 import { ServerState } from '../utils/ServerState.js';
@@ -18,15 +22,38 @@ import { traced } from '../utils/trace.js';
 import { translate } from '../utils/translate.js';
 import { pantheonArenaCooldown } from './fightCooldown.js';
 import { simulateTrainingDummyFight, TrainingDummyResult } from './trainingDummy.js';
+import { normalizeWeaponBelt } from './weaponBelt.js';
 
 type TrainingDummyRequestBody = {
   bruteName?: unknown;
+  weaponBelt?: unknown;
   beltWeapons?: unknown;
   petLevels?: unknown;
 };
 
+type WeaponBeltRequestBody = {
+  weaponBelt?: unknown;
+  weapons?: unknown;
+};
+
 const validWeaponNames = new Set<string>(Object.keys(weapons));
 const validPetNames = new Set<string>(Object.keys(pets));
+
+const toPetLevelsMap = (
+  rows: readonly BrutePetProgress[] | undefined,
+): Partial<Record<PetName, number>> | undefined => {
+  if (!rows || rows.length === 0) {
+    return undefined;
+  }
+
+  const levels: Partial<Record<PetName, number>> = {};
+
+  for (const row of rows) {
+    levels[row.pet] = clampPetLevel(row.level);
+  }
+
+  return levels;
+};
 
 const sanitizeBeltWeapons = (value: unknown): WeaponName[] | undefined => {
   if (!Array.isArray(value)) {
@@ -36,6 +63,24 @@ const sanitizeBeltWeapons = (value: unknown): WeaponName[] | undefined => {
   return value.filter(
     (entry): entry is WeaponName => typeof entry === 'string' && validWeaponNames.has(entry),
   );
+};
+
+const parseStrictWeaponBelt = (value: unknown): WeaponName[] | null => {
+  if (!Array.isArray(value)) {
+    return null;
+  }
+
+  const parsed: WeaponName[] = [];
+
+  for (const entry of value) {
+    if (typeof entry !== 'string' || !validWeaponNames.has(entry)) {
+      return null;
+    }
+
+    parsed.push(entry as WeaponName);
+  }
+
+  return parsed;
 };
 
 const sanitizePetLevels = (value: unknown): Partial<Record<PetName, number>> | undefined => {
@@ -55,9 +100,67 @@ const sanitizePetLevels = (value: unknown): Partial<Record<PetName, number>> | u
 };
 
 export const initPantheonRoutes = (
-  app: Pick<ReturnType<typeof routesWithRequestLocks>, 'post'>,
+  app: Pick<ReturnType<typeof routesWithRequestLocks>, 'post' | 'put'>,
   prisma: PrismaClient,
 ): void => {
+  // Persists the owner's tactical weapon belt (strict order, max 12 owned weapons).
+  app.put(
+    '/api/pantheon/brute/:name/weapon-belt',
+    async (
+      req: Request<{ name: string }, unknown, WeaponBeltRequestBody>,
+      res: Response<PantheonUpdateWeaponBeltResponse>,
+    ) => {
+      try {
+        const user = await auth(prisma, req);
+        const bruteName = req.params.name?.trim();
+
+        if (!bruteName) {
+          throw new InvalidAPIUseError(user, translate('invalidParameters', user));
+        }
+
+        const rawBelt = req.body.weaponBelt !== undefined
+          ? req.body.weaponBelt
+          : req.body.weapons;
+
+        const parsedBelt = parseStrictWeaponBelt(rawBelt);
+
+        if (parsedBelt === null) {
+          throw new InvalidAPIUseError(user, translate('invalidParameters', user));
+        }
+
+        const savedBelt = await prisma.$transaction(async (tx) => {
+          const lockedBrute = await lock.OwnedBrute(
+            tx,
+            user.id,
+            bruteName,
+            ['weapons', 'weaponBelt'],
+          );
+
+          if (!lockedBrute) {
+            throw new NotFoundError(translate('bruteNotFound', user));
+          }
+
+          // Allow explicitly saving an empty array to reset back to default weapon order.
+          const normalizedBelt = parsedBelt.length === 0
+            ? []
+            : normalizeWeaponBelt(lockedBrute.weapons, parsedBelt);
+
+          await traced('pantheon.weaponBelt.update', () => tx.brute.update({
+            where: { id: lockedBrute.id },
+            data: { weaponBelt: normalizedBelt },
+            select: { id: true },
+          }));
+
+          return normalizedBelt;
+        });
+
+        res.status(200).send({ weaponBelt: savedBelt });
+      } catch (error) {
+        sendError(res, error);
+      }
+    },
+  );
+
   // Zero-persistence sparring endpoint: no XP, no gold, no DB writes.
   app.post(
     '/api/pantheon/training-dummy',
@@ -69,7 +172,7 @@ export const initPantheonRoutes = (
         const user = await auth(prisma, req);
 
         const {
-          bruteName, beltWeapons, petLevels,
+          bruteName, weaponBelt, beltWeapons, petLevels,
         } = req.body;
 
         if (typeof bruteName !== 'string' || bruteName.trim().length === 0) {
@@ -84,6 +187,15 @@ export const initPantheonRoutes = (
               deletedAt: null,
               userId: user.id,
             },
+            include: {
+              brutePets: {
+                select: {
+                  pet: true,
+                  level: true,
+                  xp: true,
+                },
+              },
+            },
           }),
         );
 
@@ -91,12 +203,24 @@ export const initPantheonRoutes = (
           throw new NotFoundError(translate('bruteNotFound', user));
         }
 
-        pantheonArenaCooldown.assertAndTouch(baseBrute.id, user);
+        const nowMs = Date.now();
+
+        pantheonArenaCooldown.assertAndTouch(baseBrute.id, user, nowMs);
 
         const modifiers = await ServerState.getModifiers(prisma);
         const brute = getCalculatedBrute(baseBrute, modifiers);
-        const sanitizedBelt = sanitizeBeltWeapons(beltWeapons);
-        const sanitizedPets = sanitizePetLevels(petLevels);
+
+        const requestedBelt = weaponBelt !== undefined ? weaponBelt : beltWeapons;
+        const sanitizedBelt = sanitizeBeltWeapons(requestedBelt);
+
+        let effectiveBelt = sanitizedBelt;
+
+        if (effectiveBelt === undefined && baseBrute.weaponBelt.length > 0) {
+          effectiveBelt = baseBrute.weaponBelt;
+        }
+
+        const sanitizedPets = sanitizePetLevels(petLevels)
+          ?? toPetLevelsMap(baseBrute.brutePets);
 
         const result = simulateTrainingDummyFight({
           brute,
@@ -105,8 +229,8 @@ export const initPantheonRoutes = (
             enabled: true,
             mode: '1v1',
             trainingDummy: true,
-            beltByBruteId: sanitizedBelt ? {
-              [brute.id]: sanitizedBelt,
+            beltByBruteId: effectiveBelt ? {
+              [brute.id]: effectiveBelt,
             } : undefined,
             petLevelsByBruteId: sanitizedPets ? {
               [brute.id]: sanitizedPets,
@@ -114,7 +238,10 @@ export const initPantheonRoutes = (
           },
         });
 
-        res.send(result);
+        res.send({
+          ...result,
+          nextFightAvailableAt: new Date(nowMs + PANTHEON_FIGHT_COOLDOWN_MS).toISOString(),
+        });
       } catch (error) {
         sendError(res, error);
       }

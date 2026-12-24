@@ -1,7 +1,12 @@
 import {
+  BrutePetProgress,
   FightCreateResponse, FightGetResponse, FightLogTemplateCount,
   InvalidAPIUseError, LimitError, NotFoundError,
+  PantheonFightOptions,
+  applyPetXpGain,
   canLevelUp, getCalculatedBrute, getFightsLeft,
+  getPetFightXpReward,
+  getTieredPets,
   getXPNeeded,
   isUuid,
   isWinner,
@@ -9,7 +14,7 @@ import {
 } from '@labrute/core';
 import {
   InventoryItemType,
-  LogType, Prisma, PrismaClient,
+  LogType, PetName, Prisma, PrismaClient,
 } from '@labrute/prisma';
 import dayjs from 'dayjs';
 import type { Request, Response } from 'express';
@@ -28,10 +33,28 @@ import { ServerState } from '../utils/ServerState.js';
 import { translate } from '../utils/translate.js';
 import { traced } from '../utils/trace.js';
 import {
+  assertBruteFightCooldownReady,
+  claimBruteFightCooldown,
   isPantheonUnlimitedFightsEnabled,
-  pantheonArenaCooldown,
 } from '../pantheon/fightCooldown.js';
+import { selectPetsForMode } from '../pantheon/petReform.js';
 import { increaseStats } from '../utils/stats/updateStats.js';
+
+const toPetLevelsMap = (
+  rows: readonly BrutePetProgress[] | undefined,
+): Partial<Record<PetName, number>> => {
+  const levels: Partial<Record<PetName, number>> = {};
+
+  if (!rows) {
+    return levels;
+  }
+
+  for (const row of rows) {
+    levels[row.pet] = row.level;
+  }
+
+  return levels;
+};
 
 export const Fights = {
   get: (prisma: PrismaClient) => async (
@@ -106,6 +129,13 @@ export const Fights = {
           opponents: {
             select: { name: true },
           },
+          brutePets: {
+            select: {
+              pet: true,
+              level: true,
+              xp: true,
+            },
+          },
         },
       }));
 
@@ -117,6 +147,15 @@ export const Fights = {
         where: {
           nameLower: req.body.brute2?.toLowerCase(),
           deletedAt: null,
+        },
+        include: {
+          brutePets: {
+            select: {
+              pet: true,
+              level: true,
+              xp: true,
+            },
+          },
         },
       }));
 
@@ -143,13 +182,34 @@ export const Fights = {
       }
 
       if (arenaFight && unlimitedFights) {
-        // Enforce server-authoritative cooldown after eligibility checks pass.
-        pantheonArenaCooldown.assertAndTouch(brute1.id, user);
+        // Fast read-only pre-check; the atomic DB claim runs inside saveFight so failures never penalize.
+        assertBruteFightCooldownReady(baseBrute1.lastFightAt);
       }
 
       if (!arenaFight) {
         await claimFriendlyFight(prisma, brute1.id, user);
       }
+
+      // Build Pantheon combat config exclusively from PostgreSQL rows (never from client input).
+      const beltByBruteId: NonNullable<PantheonFightOptions['beltByBruteId']> = {};
+
+      if (baseBrute1.weaponBelt.length > 0) {
+        beltByBruteId[brute1.id] = baseBrute1.weaponBelt;
+      }
+
+      if (baseBrute2.weaponBelt.length > 0) {
+        beltByBruteId[brute2.id] = baseBrute2.weaponBelt;
+      }
+
+      const pantheonConfig: PantheonFightOptions = {
+        enabled: true,
+        mode: '1v1',
+        beltByBruteId,
+        petLevelsByBruteId: {
+          [brute1.id]: toPetLevelsMap(baseBrute1.brutePets),
+          [brute2.id]: toPetLevelsMap(baseBrute2.brutePets),
+        },
+      };
 
       // Simulation collects the achievement result without writing it.
       const { data: generatedFight, deferredAchievements } = await generateFightWithRetry({
@@ -159,6 +219,7 @@ export const Fights = {
         modifiers,
         backups: !brute1.eventId,
         achievements: arenaFight ? 'deferred' : false,
+        pantheon: pantheonConfig,
       }, `${brute1.name} and ${brute2.name}`);
 
       const event = arenaFight && brute1.eventId
@@ -198,6 +259,12 @@ export const Fights = {
       const newOpponents = arenaFight ? await getOpponents(prisma, brute1) : [];
 
       const saveFight = async (tx: Prisma.TransactionClient) => {
+        const fightNow = new Date();
+
+        const cooldownClaim = arenaFight && unlimitedFights
+          ? await claimBruteFightCooldown(tx, brute1.id, fightNow)
+          : undefined;
+
         const remainingCredits = arenaFight && !unlimitedFights ? await claimFightCredit(tx, {
           brute: baseBrute1,
           skills: brute1.skills,
@@ -224,6 +291,45 @@ export const Fights = {
             },
             select: { id: true },
           }));
+
+          // Grant passive XP only to active owned pets that participated in this 1v1 arena fight.
+          const activeOwnedPets = selectPetsForMode(getTieredPets(baseBrute1), '1v1');
+
+          if (activeOwnedPets.length > 0) {
+            const petXpGain = getPetFightXpReward(brute1Won);
+
+            const existingByPet = new Map(
+              baseBrute1.brutePets.map((row) => [row.pet, row]),
+            );
+
+            for (const [petName] of activeOwnedPets) {
+              const existing = existingByPet.get(petName) ?? {
+                level: 1,
+                xp: 0,
+              };
+
+              const nextProgress = applyPetXpGain(existing, petXpGain);
+
+              await traced('fights.create.upsertPetXp', () => tx.brutePet.upsert({
+                where: {
+                  bruteId_pet: {
+                    bruteId: brute1.id,
+                    pet: petName,
+                  },
+                },
+                create: {
+                  bruteId: brute1.id,
+                  pet: petName,
+                  level: nextProgress.level,
+                  xp: nextProgress.xp,
+                },
+                update: {
+                  level: nextProgress.level,
+                  xp: nextProgress.xp,
+                },
+              }));
+            }
+          }
         }
 
         await traced('fights.create.createLogs', () => tx.log.createMany({
@@ -253,10 +359,13 @@ export const Fights = {
         return {
           fightId,
           remainingCredits,
+          nextFightAvailableAt: cooldownClaim?.nextFightAvailableAt,
         };
       };
 
-      const { fightId, remainingCredits } = arenaFight
+      const {
+        fightId, remainingCredits, nextFightAvailableAt,
+      } = arenaFight
         ? await prisma.$transaction(saveFight) : await saveFight(prisma);
 
       if (arenaFight) {
@@ -283,6 +392,7 @@ export const Fights = {
         fightsLeft: remainingCredits ?? getFightsLeft(brute1),
         victories: arenaFight && brute1Won ? 1 : 0,
         losses: arenaFight && !brute1Won ? 1 : 0,
+        ...(nextFightAvailableAt ? { nextFightAvailableAt } : {}),
       });
     } catch (error) {
       sendError(res, error);

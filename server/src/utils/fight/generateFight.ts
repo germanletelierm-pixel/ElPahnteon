@@ -1,6 +1,7 @@
 import {
   AchievementsStore,
   Boss,
+  BrutePetProgress,
   BruteRanking,
   CalculatedBrute,
   ExpectedError,
@@ -18,7 +19,7 @@ import {
   weightedRandom,
 } from '@labrute/core';
 import {
-  Gender, Prisma,
+  Gender, PetName, Prisma,
   SkillName,
   WeaponName,
 } from '@labrute/prisma';
@@ -226,6 +227,45 @@ export const generateFight = async ({
   // Get brute backups
   const team1Backups: CalculatedBrute[] = [];
   const team2Backups: CalculatedBrute[] = [];
+  let effectivePantheon = pantheon;
+
+  const attachBackupPantheonData = (backup: {
+    id: string;
+    weaponBelt: WeaponName[];
+    brutePets?: BrutePetProgress[];
+  }) => {
+    if (!effectivePantheon?.enabled) {
+      return;
+    }
+
+    const nextBeltByBruteId = {
+      ...effectivePantheon.beltByBruteId,
+    };
+
+    if (backup.weaponBelt.length > 0 && !nextBeltByBruteId[backup.id]) {
+      nextBeltByBruteId[backup.id] = backup.weaponBelt;
+    }
+
+    const nextPetLevelsByBruteId = {
+      ...effectivePantheon.petLevelsByBruteId,
+    };
+
+    if (backup.brutePets?.length && !nextPetLevelsByBruteId[backup.id]) {
+      const petLevels: Partial<Record<PetName, number>> = {};
+
+      for (const progress of backup.brutePets) {
+        petLevels[progress.pet] = progress.level;
+      }
+
+      nextPetLevelsByBruteId[backup.id] = petLevels;
+    }
+
+    effectivePantheon = {
+      ...effectivePantheon,
+      beltByBruteId: nextBeltByBruteId,
+      petLevelsByBruteId: nextPetLevelsByBruteId,
+    };
+  };
 
   if (backups) {
     const brute1 = team1.brutes?.[0];
@@ -243,10 +283,22 @@ export const generateFight = async ({
           id: { not: brute1.id },
           level: { lt: brute1.level },
         },
+        include: effectivePantheon?.enabled ? {
+          brutePets: {
+            select: {
+              pet: true,
+              level: true,
+              xp: true,
+            },
+          },
+        } : undefined,
       }));
 
       if (brute1Backups.length) {
-        team1Backups.push(getCalculatedBrute(randomItem(brute1Backups), modifiers));
+        const selectedBackup = randomItem(brute1Backups);
+
+        attachBackupPantheonData(selectedBackup);
+        team1Backups.push(getCalculatedBrute(selectedBackup, modifiers));
       }
     }
 
@@ -258,10 +310,22 @@ export const generateFight = async ({
           id: { not: brute2.id },
           level: { lt: brute2.level },
         },
+        include: effectivePantheon?.enabled ? {
+          brutePets: {
+            select: {
+              pet: true,
+              level: true,
+              xp: true,
+            },
+          },
+        } : undefined,
       }));
 
       if (brute2Backups.length) {
-        team2Backups.push(getCalculatedBrute(randomItem(brute2Backups), modifiers));
+        const selectedBackup = randomItem(brute2Backups);
+
+        attachBackupPantheonData(selectedBackup);
+        team2Backups.push(getCalculatedBrute(selectedBackup, modifiers));
       }
     }
   }
@@ -280,7 +344,7 @@ export const generateFight = async ({
     },
     modifiers,
     clanFight: clanWar,
-    pantheon,
+    pantheon: effectivePantheon,
   });
 
   const fightData: DetailedFight = {
@@ -293,7 +357,7 @@ export const generateFight = async ({
     loser: null,
     overtime: false,
     rewind: createFightRewind(fightDataFighters),
-    pantheon,
+    pantheon: effectivePantheon,
   };
 
   // Add arrive step for all fighters
