@@ -1,6 +1,6 @@
 import {
   alpha,
-  Box, CircularProgress, IconButton, Slider, Stack, Tooltip, useMediaQuery, useTheme,
+  Box, Button, CircularProgress, IconButton, Slider, Stack, Tooltip, useMediaQuery, useTheme,
 } from '@mui/material';
 import {
   Fighter,
@@ -11,8 +11,8 @@ import {
   StepType,
 } from '@labrute/core';
 import {
-  FastForward, FastRewind, Favorite, FavoriteBorder,
-  MusicNote, MusicOff, Pause, PlayArrow, Replay, Rtt, VolumeOff, VolumeUp,
+  FastForward, FastRewind, Favorite, FavoriteBorder, Home,
+  MusicNote, MusicOff, Pause, PlayArrow, Replay, Rtt, SportsKabaddi, VolumeOff, VolumeUp,
 } from '@mui/icons-material';
 import { sound } from '@pixi/sound';
 import {
@@ -22,6 +22,7 @@ import React, {
   useCallback, useEffect, useMemo, useRef, useState,
 } from 'react';
 import { Trans, useTranslation } from 'react-i18next';
+import { useNavigate, useParams } from 'react-router';
 import {
   LS_KEY_FIGHT_BACKGROUND_MUSIC,
   LS_KEY_FIGHT_SFX,
@@ -51,6 +52,8 @@ import {
   parseStoredFightSpeed,
 } from '../../pantheon/fightSpeed';
 import { resetCritScreenShake } from '../../pantheon/critShake';
+import { PANTHEON_COLORS, PANTHEON_UI } from '../../pantheon/pantheonUiTheme';
+import { useFightCooldown } from '../../pantheon/useFightCooldown';
 
 const sounds = [
   'arrive',
@@ -163,6 +166,8 @@ export const FightComponent = ({
   const Alert = useAlert();
   const renderer = useRenderer();
   const Server = useServer();
+  const navigate = useNavigate();
+  const { bruteName } = useParams();
 
   const fightSteps = useMemo(() => (fight
     ? JSON.parse(fight.steps) as FightStep[]
@@ -258,6 +263,41 @@ export const FightComponent = ({
   const brute2 = useMemo(() => fight && fighters && fighters
     .find((fighter) => !fighter.master
       && fighter.id === fight.brute2Id), [fight, fighters]);
+
+  const ownedBrute = useMemo(() => {
+    if (!user || ephemeral) {
+      return null;
+    }
+
+    if (bruteName) {
+      const fromParam = user.brutes.find(
+        (b) => b.name.toLowerCase() === bruteName.toLowerCase(),
+      );
+
+      if (fromParam) {
+        return fromParam;
+      }
+    }
+
+    return user.brutes.find((b) => b.id === brute1?.id || b.id === brute2?.id) ?? null;
+  }, [brute1?.id, brute2?.id, bruteName, ephemeral, user]);
+
+  const cooldownRefDate = useMemo(() => {
+    if (!ownedBrute) {
+      return null;
+    }
+
+    if (ownedBrute.lastFightAt) {
+      return ownedBrute.lastFightAt;
+    }
+
+    return fight?.date ?? null;
+  }, [fight?.date, ownedBrute]);
+
+  const {
+    isCoolingDown,
+    remainingSeconds,
+  } = useFightCooldown(cooldownRefDate);
 
   // Update settings on user change
   useEffect(() => {
@@ -873,6 +913,47 @@ export const FightComponent = ({
               </Text>
             </Link>
           )}
+        </Box>
+      )}
+      {!ephemeral && ownedBrute && (
+        <Box sx={{
+          ml: smallScreen ? 0 : 5,
+          mt: 1,
+          p: 1,
+          maxWidth: 500,
+          mx: smallScreen ? 'auto' : undefined,
+          bgcolor: PANTHEON_COLORS.parchment,
+          border: `2px solid ${PANTHEON_COLORS.wood}`,
+          borderRadius: 1.5,
+          boxShadow: ended
+            ? '0 4px 14px rgba(30, 15, 5, 0.35)'
+            : '0 2px 6px rgba(30, 15, 5, 0.2)',
+          display: 'flex',
+          flexWrap: 'wrap',
+          justifyContent: 'center',
+          alignItems: 'center',
+          gap: 1,
+        }}
+        >
+          <Button
+            size="small"
+            startIcon={<SportsKabaddi />}
+            disabled={isCoolingDown}
+            onClick={() => navigate(`/${ownedBrute.name}/arena`)}
+            sx={PANTHEON_UI.primaryGreenBtn}
+          >
+            {isCoolingDown
+              ? t('pantheon.postFight.arenaCooldown', { seconds: remainingSeconds })
+              : t('pantheon.postFight.backToArena')}
+          </Button>
+          <Button
+            size="small"
+            startIcon={<Home />}
+            onClick={() => navigate(`/${ownedBrute.name}/cell`)}
+            sx={PANTHEON_UI.secondaryBtn}
+          >
+            {t('pantheon.postFight.goToMyCell')}
+          </Button>
         </Box>
       )}
     </>

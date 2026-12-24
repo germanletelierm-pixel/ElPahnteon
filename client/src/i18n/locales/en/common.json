@@ -663,5 +663,8 @@
   "pantheon.weaponStat.deflect": "Deflect",
   "pantheon.weaponBeltEquip": "Equip",
   "pantheon.weaponBeltSlotEmpty": "Empty slot",
-  "pantheon.close": "Close"
+  "pantheon.close": "Close",
+  "pantheon.postFight.backToArena": "Back to Arena",
+  "pantheon.postFight.arenaCooldown": "Arena ready in {{seconds}}s...",
+  "pantheon.postFight.goToMyCell": "Go to my Cell"
 }

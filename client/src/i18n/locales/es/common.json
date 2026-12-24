@@ -663,5 +663,8 @@
   "pantheon.weaponStat.deflect": "Desvío",
   "pantheon.weaponBeltEquip": "Equipar",
   "pantheon.weaponBeltSlotEmpty": "Ranura vacía",
-  "pantheon.close": "Cerrar"
+  "pantheon.close": "Cerrar",
+  "pantheon.postFight.backToArena": "Volver a la Arena",
+  "pantheon.postFight.arenaCooldown": "Arena disponible en {{seconds}}s...",
+  "pantheon.postFight.goToMyCell": "Ir a mi Celda"
 }
