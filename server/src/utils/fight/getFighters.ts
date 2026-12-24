@@ -9,6 +9,7 @@ import {
   getScaledStat,
   keys,
   Modifiers,
+  PantheonFightOptions,
   pets,
   randomBetween, Skill,
   SkillModifiers,
@@ -23,6 +24,7 @@ import {
   WeaponName,
 } from '@labrute/prisma';
 import { DetailedFighter } from './generateFight.js';
+import { filterWeaponsToBelt, normalizeWeaponBelt } from '../../pantheon/weaponBelt.js';
 
 type Team = {
   brutes: CalculatedBrute[];
@@ -157,6 +159,7 @@ type GetFightersParams = {
   team2: Team,
   modifiers: Modifiers,
   clanFight?: boolean,
+  pantheon?: PantheonFightOptions,
 };
 
 export const getFighters = ({
@@ -164,6 +167,7 @@ export const getFighters = ({
   team2,
   modifiers,
   clanFight,
+  pantheon,
 }: GetFightersParams): DetailedFighter[] => {
   const chaos = modifiers[FightModifier.chaos] === true;
 
@@ -199,13 +203,23 @@ export const getFighters = ({
       }
 
       // Weapons
-      const tieredWeapons: Partial<Record<WeaponName, Tiered<Weapon>>> = {};
+      let tieredWeapons: Partial<Record<WeaponName, Tiered<Weapon>>> = {};
 
       for (const [weaponName, tier] of entries(brute.weapons)) {
         tieredWeapons[weaponName] = {
           ...structuredClone(weapons[weaponName]),
           tier,
         };
+      }
+
+      let weaponBeltOrder: WeaponName[] | undefined;
+
+      if (pantheon?.enabled) {
+        weaponBeltOrder = normalizeWeaponBelt(
+          keys(brute.weapons),
+          pantheon.beltByBruteId?.[brute.id],
+        );
+        tieredWeapons = filterWeaponsToBelt(tieredWeapons, weaponBeltOrder);
       }
 
       // Brute stats
@@ -269,6 +283,7 @@ export const getFighters = ({
         poisonedBy: null,
         trapped: false,
         hitBy: {},
+        weaponBeltOrder,
       };
 
       handleSkills(chaos, fighter);

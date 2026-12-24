@@ -19,6 +19,7 @@ import { DetailedFight, DetailedFighter } from './generateFight.js';
 import { getDamage } from './getDamage.js';
 import { getFighterStat } from './getFighterStat.js';
 import { requestFightRewind, withFightRewind } from './fightRewind.js';
+import { pickNextBeltWeapon } from '../../pantheon/weaponBelt.js';
 
 export type Stats = Record<string, {
   userId: string | null;
@@ -444,8 +445,10 @@ export const fighterArrives = (
   };
 
   if (arriveWithWeapon) {
-    // Randomly draw a weapon for the fighter
-    const possibleWeapon = randomlyDrawWeapon(fightData, fighter.weapons, true);
+    // Draw weapon in strict belt order when Pantheon Combat 2.0 is active
+    const possibleWeapon = fightData.pantheon?.enabled && fighter.weaponBeltOrder
+      ? pickNextBeltWeapon(fighter)
+      : randomlyDrawWeapon(fightData, fighter.weapons, true);
 
     if (possibleWeapon) {
       // Equip weapon
@@ -867,8 +870,10 @@ const drawWeapon = (
     }
   }
 
-  // Draw a weapon
-  const possibleWeapon = randomlyDrawWeapon(fightData, fighter.weapons, forceDraw);
+  // Draw a weapon (strict belt order when Pantheon Combat 2.0 is active)
+  const possibleWeapon = fightData.pantheon?.enabled && fighter.weaponBeltOrder
+    ? pickNextBeltWeapon(fighter)
+    : randomlyDrawWeapon(fightData, fighter.weapons, forceDraw);
 
   // Decrease `keepWeaponChance` each turn and abort until true
   if (fighter.activeWeapon && !drawEveryWeapon && Math.random() < fighter.keepWeaponChance) {

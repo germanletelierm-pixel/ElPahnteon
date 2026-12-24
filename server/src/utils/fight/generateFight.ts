@@ -6,7 +6,7 @@ import {
   ExpectedError,
   FightStep,
   FightWeapon,
-  Fighter, ForbiddenError, Modifiers, Skill, SkillByName,
+  Fighter, ForbiddenError, Modifiers, PantheonFightOptions, Skill, SkillByName,
   SkillId,
   StepType, Tiered, WeaponByName,
   WeaponId,
@@ -129,6 +129,8 @@ export type DetailedFighter = {
   bareHandHit?: boolean;
   // Damage immunity
   immune?: boolean;
+  // Pantheon Phase 1: optional strict weapon draw order (max 12)
+  weaponBeltOrder?: WeaponName[];
 }
 
 export type DetailedFight = {
@@ -142,6 +144,8 @@ export type DetailedFight = {
   overtime: boolean;
   // Only set when a fighter starts with Rewind; null skips all snapshot work.
   rewind?: FightRewind | null;
+  // Optional Pantheon Combat 2.0 configuration (undefined preserves base determinism).
+  pantheon?: PantheonFightOptions;
 }
 
 export type GenerateFightResult = {
@@ -174,6 +178,7 @@ type GenerateFightParams = {
   achievements: boolean | 'deferred';
   tournament?: 'fight' | 'finals';
   clanWar?: boolean;
+  pantheon?: PantheonFightOptions;
 };
 
 export const generateFight = async ({
@@ -185,6 +190,7 @@ export const generateFight = async ({
   achievements,
   tournament,
   clanWar,
+  pantheon,
 }: GenerateFightParams): Promise<GenerateFightResult> => {
   if (team1.brutes?.some((brute) => team2.brutes?.some((b) => b.id === brute.id))) {
     throw new ForbiddenError('Attempted to created a fight between the same brutes');
@@ -274,6 +280,7 @@ export const generateFight = async ({
     },
     modifiers,
     clanFight: clanWar,
+    pantheon,
   });
 
   const fightData: DetailedFight = {
@@ -286,6 +293,7 @@ export const generateFight = async ({
     loser: null,
     overtime: false,
     rewind: createFightRewind(fightDataFighters),
+    pantheon,
   };
 
   // Add arrive step for all fighters
