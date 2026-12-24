@@ -32,7 +32,11 @@ import {
   GetSharedBrowserResponse, KnownFingerprintAddRequest,
   KnownFingerprintListResponse, KnownFingerprintRemoveRequest,
   LogGetForUserFeedResponse, LogListResponse, Modifiers, NotificationListResponse,
-  OAuthTokenRequest, ServerHookBrute, ServerReadyResponse, TournamentHistoryResponse,
+  OAuthTokenRequest,
+  PantheonUpdateWeaponBeltResponse,
+  ServerHookBrute,
+  ServerReadyResponse,
+  TournamentHistoryResponse,
   TournamentsGetDailyResponse, TournamentsGetGlobalResponse, TournamentsUpdateStepWatchedResponse,
   TournementsUpdateGlobalRoundWatchedResponse, UnbanBrowserRequest,
   UnbanFingerprintRequest,
@@ -393,5 +397,15 @@ export const Server = {
   },
   UserLog: {
     list: (params: UserLogsListRequest) => Fetch<UserLogsListResponse>('/api/user-log/list', params, 'POST'),
+  },
+  Pantheon: {
+    updateWeaponBelt: (
+      name: string,
+      weaponBelt: WeaponName[],
+    ) => Fetch<PantheonUpdateWeaponBeltResponse>(
+      `/api/pantheon/brute/${encodeURIComponent(name)}/weapon-belt`,
+      { weaponBelt },
+      'PUT',
+    ),
   },
 };

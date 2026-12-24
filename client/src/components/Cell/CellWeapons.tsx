@@ -1,5 +1,9 @@
 import {
-  entries, weaponList, weapons,
+  entries,
+  keys,
+  normalizePantheonWeaponBelt,
+  weaponList,
+  weapons,
 } from '@labrute/core';
 import { WeaponName } from '@labrute/prisma';
 import { Box, BoxProps } from '@mui/material';
@@ -228,6 +232,39 @@ const getRotatedShadow = (transform: string): string => {
   return `drop-shadow(${rotatedX.toFixed(2)}px ${rotatedY.toFixed(2)}px 0 rgba(0, 0, 0, 0.3))`;
 };
 
+const getWeaponBadgeCenter = (
+  props: { transform: string; width: string; height: string },
+): { cx: number; cy: number } => {
+  const match = props.transform.match(
+    /matrix\(([^,]+),\s*([^,]+),\s*([^,]+),\s*([^,]+),\s*([^,]+),\s*([^)]+)\)/,
+  );
+
+  const w = parseFloat(props.width) || 0;
+  const h = parseFloat(props.height) || 0;
+
+  if (!match) {
+    return {
+      cx: 16,
+      cy: 16,
+    };
+  }
+
+  const a = parseFloat(match[1] ?? '1');
+  const b = parseFloat(match[2] ?? '0');
+  const c = parseFloat(match[3] ?? '0');
+  const d = parseFloat(match[4] ?? '1');
+  const e = parseFloat(match[5] ?? '0');
+  const f = parseFloat(match[6] ?? '0');
+
+  const rawX = a * (w / 2) + c * (h / 2) + e;
+  const rawY = b * (w / 2) + d * (h / 2) + f;
+
+  return {
+    cx: Math.max(12, Math.min(292, rawX)),
+    cy: Math.max(10, Math.min(196, rawY)),
+  };
+};
+
 export const CellWeapons = (
   {
     selectCallback,
@@ -256,6 +293,23 @@ export const CellWeapons = (
   const unownedWeapons = useMemo(() => weaponList
     .filter((w) => !brute?.weapons[w.name])
     .map((w) => w.name), [brute]);
+
+  const beltIndexByWeapon = useMemo(() => {
+    const map = new Map<WeaponName, number>();
+
+    if (!brute) {
+      return map;
+    }
+
+    const ownedNames = keys(brute.weapons);
+    const effectiveBelt = normalizePantheonWeaponBelt(ownedNames, brute.weaponBelt);
+
+    effectiveBelt.forEach((weaponName, idx) => {
+      map.set(weaponName, idx + 1);
+    });
+
+    return map;
+  }, [brute]);
 
   const randomWeapon = useMemo(
     () => (brute && !hoverSelectAscend ? brute.randomWeapon : null),
@@ -457,6 +511,47 @@ export const CellWeapons = (
                   onMouseLeave={leaveWeapon}
                   opacity="0.1"
                 />
+              </g>
+            );
+          })}
+          {/* Tactical belt order badges (#1..#12) */}
+          {entries(brute.weapons).map(([weapon]) => {
+            const order = beltIndexByWeapon.get(weapon);
+
+            if (!order) {
+              return null;
+            }
+
+            const { cx, cy } = getWeaponBadgeCenter(weaponSvgProps[weapon]);
+
+            return (
+              <g
+                key={`belt-${weapon}`}
+                transform={`translate(${cx.toFixed(1)}, ${cy.toFixed(1)})`}
+                pointerEvents="none"
+              >
+                <rect
+                  x={-10}
+                  y={-7}
+                  width={20}
+                  height={14}
+                  rx={4}
+                  fill="#1f160d"
+                  fillOpacity={0.88}
+                  stroke="#f5c542"
+                  strokeWidth={1}
+                />
+                <text
+                  x={0}
+                  y={3.5}
+                  textAnchor="middle"
+                  fill="#ffe07a"
+                  fontSize={8.5}
+                  fontWeight={700}
+                  fontFamily="sans-serif"
+                >
+                  {`#${order}`}
+                </text>
               </g>
             );
           })}

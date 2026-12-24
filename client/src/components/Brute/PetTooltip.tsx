@@ -1,10 +1,18 @@
 import { gameEffectColor } from '../../theme/gameColors';
 import {
-  PERKS_TOTAL_ODDS, Pet, TieredNumberKeysOf, getPetScaledStat,
+  BrutePetProgress,
+  PERKS_TOTAL_ODDS,
+  Pet,
+  TieredNumberKeysOf,
+  getPetLevelStatMultiplier,
+  getPetScaledStat,
+  getPetVisualScale,
+  getPetXpForNextLevel,
+  PANTHEON_PET_MAX_LEVEL,
 } from '@labrute/core';
 import { Brute, FightModifier } from '@labrute/prisma';
 import {
-  Box, Tooltip, TooltipProps, useTheme,
+  Box, LinearProgress, Tooltip, TooltipProps, useTheme,
 } from '@mui/material';
 import React, { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -26,6 +34,7 @@ export interface PetTooltipProps extends Omit<TooltipProps, 'title'> {
   pet?: Pet | null;
   tier?: number;
   brute?: Pick<Brute, 'hpValue' | 'strengthValue' | 'agilityValue' | 'speedValue'>;
+  petProgress?: BrutePetProgress;
   ascended?: boolean;
   random?: boolean;
 }
@@ -33,6 +42,7 @@ export interface PetTooltipProps extends Omit<TooltipProps, 'title'> {
 export const PetTooltip = ({
   pet,
   brute: specificBrute,
+  petProgress: specificProgress,
   tier = 1,
   ascended = false,
   random = false,
@@ -59,6 +69,34 @@ export const PetTooltip = ({
   }, [pet, tier]);
 
   const brute = specificBrute || authedBrute;
+
+  const petProgress = useMemo(() => {
+    if (!tieredPet) {
+      return null;
+    }
+
+    if (specificProgress) {
+      return specificProgress;
+    }
+
+    return authedBrute?.brutePets?.find((entry) => entry.pet === tieredPet.name) ?? {
+      pet: tieredPet.name,
+      level: 1,
+      xp: 0,
+    };
+  }, [authedBrute?.brutePets, specificProgress, tieredPet]);
+
+  const petXpNext = petProgress ? getPetXpForNextLevel(petProgress.level) : 0;
+
+  const petXpPercent = !petProgress || petProgress.level >= PANTHEON_PET_MAX_LEVEL || petXpNext <= 0
+    ? 100
+    : Math.min(100, Math.round((petProgress.xp / petXpNext) * 100));
+
+  const petStatBonusPercent = petProgress
+    ? Math.round((getPetLevelStatMultiplier(petProgress.level) - 1) * 100)
+    : 0;
+
+  const petVisualScale = petProgress ? getPetVisualScale(petProgress.level) : 1;
 
   const statLine = (
     stat: TieredNumberKeysOf<Pet>,
@@ -149,6 +187,43 @@ export const PetTooltip = ({
               {((tieredPet.odds / PERKS_TOTAL_ODDS) * 100).toFixed(2)}%
             </Text>
           </Text>
+          {petProgress && (
+            <Box sx={{ my: 0.75 }}>
+              <Box sx={{
+                display: 'flex',
+                justifyContent: 'space-between',
+                alignItems: 'center',
+              }}>
+                <Text bold {...textProps}>
+                  {t('pantheon.petLevelShort', {
+                    level: petProgress.level,
+                    max: PANTHEON_PET_MAX_LEVEL,
+                  })}
+                </Text>
+                <Text {...textProps} sx={{ opacity: 0.85 }}>
+                  {petProgress.level >= PANTHEON_PET_MAX_LEVEL
+                    ? 'MAX'
+                    : `${petProgress.xp}/${petXpNext} XP`}
+                </Text>
+              </Box>
+              <LinearProgress
+                variant="determinate"
+                value={petXpPercent}
+                color={petProgress.level >= PANTHEON_PET_MAX_LEVEL ? 'warning' : 'success'}
+                sx={{
+                  height: 4,
+                  borderRadius: 2,
+                  my: 0.25,
+                }}
+              />
+              <Text {...textProps} sx={{ opacity: 0.85 }}>
+                {t('pantheon.petBonusAndScale', {
+                  bonus: petStatBonusPercent,
+                  scale: petVisualScale.toFixed(2),
+                })}
+              </Text>
+            </Box>
+          )}
           {statLine('hpMalus', true, undefined, true)}
           {statLine('initiative', false, 2, true)}
           {statLine('strength', false, undefined, true)}

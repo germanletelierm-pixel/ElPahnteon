@@ -585,5 +585,20 @@
   "title.clan-post-edit": "Edit Clan Post | {{brand}}",
   "title.report": "Report | {{brand}}",
   "pantheon.unlimitedArena": "Unlimited Arena (5s cooldown)",
-  "pantheon.cooldownCountdown": "Cooldown: {{seconds}}s"
+  "pantheon.cooldownCountdown": "Cooldown: {{seconds}}s",
+  "pantheon.weaponBeltButton": "Tactical Belt ({{count}}/{{max}})",
+  "pantheon.weaponBeltSubtitle": "Select and order up to 12 owned weapons. They will be drawn strictly from #1 to #12.",
+  "pantheon.weaponBeltEquipped": "Equipped Order",
+  "pantheon.weaponBeltEmpty": "Default weapon order (add weapons below to customize).",
+  "pantheon.weaponBeltAvailable": "Available Owned Weapons",
+  "pantheon.weaponBeltAutoFill": "Auto-fill",
+  "pantheon.weaponBeltNoMore": "All owned weapons are in the belt.",
+  "pantheon.weaponBeltSaved": "Tactical belt saved.",
+  "pantheon.saveBelt": "Save belt",
+  "pantheon.moveUp": "Move up",
+  "pantheon.moveDown": "Move down",
+  "pantheon.removeWeapon": "Remove weapon",
+  "pantheon.petLevelShort": "Lv. {{level}}/{{max}}",
+  "pantheon.petTierBadge": "Tier {{tier}} (x{{scale}})",
+  "pantheon.petBonusAndScale": "+{{bonus}}% stats | Size x{{scale}} (tiers 15/30/45)"
 }

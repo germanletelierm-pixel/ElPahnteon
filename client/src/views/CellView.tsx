@@ -1,15 +1,20 @@
 import {
-  getBruteGoldValue, getCalculatedBrute, getResetCost,
+  getBruteGoldValue,
+  getCalculatedBrute,
+  getResetCost,
+  keys,
+  normalizePantheonWeaponBelt,
+  PANTHEON_MAX_BELT_WEAPONS,
 } from '@labrute/core';
-import { BruteReportReason } from '@labrute/prisma';
+import { BruteReportReason, WeaponName } from '@labrute/prisma';
 import {
   History, NavigateBefore, NavigateNext, Policy,
 } from '@mui/icons-material';
 import {
-  Box, Fab, IconButton, Paper, Tooltip, useMediaQuery, useTheme,
+  Box, Button, Fab, IconButton, Paper, Tooltip, useMediaQuery, useTheme,
 } from '@mui/material';
 import React, {
-  useCallback, useEffect, useMemo,
+  useCallback, useEffect, useMemo, useState,
 } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
@@ -37,6 +42,7 @@ import { getRandomAd } from '../utils/ads';
 import { CellMobileView } from './mobile/CellMobileView';
 import { useServer } from '../hooks/useServer';
 import { catchError } from '../utils/catchError';
+import { WeaponBeltDialog } from '../pantheon/WeaponBeltDialog';
 
 /**
  * CellView component
@@ -62,6 +68,32 @@ export const CellView = () => {
   const { palette: { mode } } = useTheme();
   const Server = useServer();
   const { data: logs } = useStateAsync([], Server.Log.list, bruteName || '');
+  const [beltDialogOpen, setBeltDialogOpen] = useState(false);
+
+  const ownedWeapons = useMemo(() => (brute ? keys(brute.weapons) : []), [brute]);
+
+  const effectiveBeltCount = useMemo(() => (brute
+    ? normalizePantheonWeaponBelt(ownedWeapons, brute.weaponBelt).length
+    : 0), [brute, ownedWeapons]);
+
+  const handleBeltSaved = useCallback((savedBelt: WeaponName[]) => {
+    if (!brute) {
+      return;
+    }
+
+    updateBrute((prev) => (prev ? {
+      ...prev,
+      weaponBelt: savedBelt,
+    } : null));
+
+    updateData((data) => (data ? {
+      ...data,
+      brutes: data.brutes.map((b) => (b.id === brute.id ? {
+        ...b,
+        weaponBelt: savedBelt,
+      } : b)),
+    } : null));
+  }, [brute, updateBrute, updateData]);
 
   // Sacrifice brute
   const confirmSacrifice = useCallback(() => {
@@ -283,7 +315,19 @@ export const CellView = () => {
           confirmReport={confirmReport}
           confirmSacrifice={confirmSacrifice}
           confirmReset={confirmReset}
+          onOpenWeaponBelt={() => setBeltDialogOpen(true)}
+          weaponBeltCount={effectiveBeltCount}
         />
+        {owner && (
+          <WeaponBeltDialog
+            open={beltDialogOpen}
+            onClose={() => setBeltDialogOpen(false)}
+            bruteName={brute.name}
+            ownedWeapons={ownedWeapons}
+            currentBelt={brute.weaponBelt}
+            onSaved={handleBeltSaved}
+          />
+        )}
         {nextBruteArrow}
       </>
     )
@@ -362,6 +406,25 @@ export const CellView = () => {
                 </Text>
                 {/* WEAPONS */}
                 <CellWeapons />
+                {owner && (
+                  <Box sx={{
+                    display: 'flex',
+                    justifyContent: 'center',
+                    my: 0.75,
+                  }}>
+                    <Button
+                      size="small"
+                      variant="outlined"
+                      color="secondary"
+                      onClick={() => setBeltDialogOpen(true)}
+                    >
+                      {t('pantheon.weaponBeltButton', {
+                        count: effectiveBeltCount,
+                        max: PANTHEON_MAX_BELT_WEAPONS,
+                      })}
+                    </Button>
+                  </Box>
+                )}
                 {/* SKILLS */}
                 <CellSkills />
                 {/* PETS */}
@@ -496,6 +559,16 @@ export const CellView = () => {
           </Box>
         </Paper>
         {nextBruteArrow}
+        {owner && (
+          <WeaponBeltDialog
+            open={beltDialogOpen}
+            onClose={() => setBeltDialogOpen(false)}
+            bruteName={brute.name}
+            ownedWeapons={ownedWeapons}
+            currentBelt={brute.weaponBelt}
+            onSaved={handleBeltSaved}
+          />
+        )}
       </Page>
     ));
 };

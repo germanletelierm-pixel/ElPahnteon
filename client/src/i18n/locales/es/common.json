@@ -585,5 +585,20 @@
   "title.clan-post-edit": "Editar publicación del Clan | {{brand}}",
   "title.report": "Reportar | {{brand}}",
   "pantheon.unlimitedArena": "Arena ilimitada (5s de enfriamiento)",
-  "pantheon.cooldownCountdown": "Enfriamiento: {{seconds}}s"
+  "pantheon.cooldownCountdown": "Enfriamiento: {{seconds}}s",
+  "pantheon.weaponBeltButton": "Cinturón Táctico ({{count}}/{{max}})",
+  "pantheon.weaponBeltSubtitle": "Selecciona y ordena hasta 12 armas poseídas. Se extraerán en orden estricto de #1 a #12.",
+  "pantheon.weaponBeltEquipped": "Orden equipado",
+  "pantheon.weaponBeltEmpty": "Orden por defecto (añade armas abajo para personalizar).",
+  "pantheon.weaponBeltAvailable": "Armas poseídas disponibles",
+  "pantheon.weaponBeltAutoFill": "Auto-llenar",
+  "pantheon.weaponBeltNoMore": "Todas las armas poseídas ya están en el cinturón.",
+  "pantheon.weaponBeltSaved": "Cinturón táctico guardado.",
+  "pantheon.saveBelt": "Guardar cinturón",
+  "pantheon.moveUp": "Subir",
+  "pantheon.moveDown": "Bajar",
+  "pantheon.removeWeapon": "Quitar arma",
+  "pantheon.petLevelShort": "Nv. {{level}}/{{max}}",
+  "pantheon.petTierBadge": "Tier {{tier}} (x{{scale}})",
+  "pantheon.petBonusAndScale": "+{{bonus}}% stats | Escala x{{scale}} (hitos 15/30/45)"
 }

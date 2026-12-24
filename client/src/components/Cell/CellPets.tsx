@@ -1,10 +1,36 @@
-import { keys, pets } from '@labrute/core';
+import {
+  getPetVisualScale,
+  getPetXpForNextLevel,
+  keys,
+  PANTHEON_PET_MAX_LEVEL,
+  pets,
+} from '@labrute/core';
 import { PetName } from '@labrute/prisma';
-import { Box, BoxProps } from '@mui/material';
+import {
+  Box, BoxProps, Chip, LinearProgress, Stack,
+} from '@mui/material';
 import React, { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useBrute } from '../../hooks/useBrute';
 import { PetTooltip } from '../Brute/PetTooltip';
+import { Text } from '../Text';
 import { PerkColor, TieredPerkColor } from '../../utils/StatColor';
+
+const getPetMilestoneTier = (level: number): number | null => {
+  if (level >= 45) {
+    return 45;
+  }
+
+  if (level >= 30) {
+    return 30;
+  }
+
+  if (level >= 15) {
+    return 15;
+  }
+
+  return null;
+};
 
 const dogColors: Partial<Record<PetName, [string, string]>> = {
   [PetName.dog1]: ['#c17402', '#955a04'],
@@ -61,6 +87,7 @@ export const CellPets = ({
   hoverSelectAscend?: boolean,
   selectedPet?: PetName | null,
 }) => {
+  const { t } = useTranslation();
   const { brute } = useBrute();
   const [hoveredPet, setHoveredPet] = useState<PetName | null>(null);
   const [hoveredPetTier, setHoveredPetTier] = useState<number>();
@@ -268,6 +295,91 @@ export const CellPets = ({
             </radialGradient>
           </defs>
         </svg>
+        <Stack
+          spacing={0.5}
+          sx={{
+            mt: 0.5,
+            px: 1,
+          }}
+        >
+          {keys(brute.pets).map((petName) => {
+            const progress = brute.brutePets?.find((entry) => entry.pet === petName) ?? {
+              pet: petName,
+              level: 1,
+              xp: 0,
+            };
+
+            const needed = getPetXpForNextLevel(progress.level);
+
+            const percent = progress.level >= PANTHEON_PET_MAX_LEVEL || needed <= 0
+              ? 100
+              : Math.min(100, Math.round((progress.xp / needed) * 100));
+
+            const milestone = getPetMilestoneTier(progress.level);
+            const scale = getPetVisualScale(progress.level);
+
+            return (
+              <Box
+                key={petName}
+                sx={{
+                  bgcolor: 'background.paperAccent',
+                  border: 1,
+                  borderColor: 'divider',
+                  borderRadius: 1,
+                  px: 1,
+                  py: 0.5,
+                  textAlign: 'left',
+                }}
+              >
+                <Box sx={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'space-between',
+                  gap: 0.5,
+                }}>
+                  <Text bold sx={{ fontSize: 11 }}>{t(petName)}</Text>
+                  <Box sx={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: 0.5,
+                  }}>
+                    <Text bold sx={{ fontSize: 10 }}>
+                      {t('pantheon.petLevelShort', {
+                        level: progress.level,
+                        max: PANTHEON_PET_MAX_LEVEL,
+                      })}
+                    </Text>
+                    {milestone !== null && (
+                      <Chip
+                        size="small"
+                        color="warning"
+                        label={t('pantheon.petTierBadge', {
+                          tier: milestone,
+                          scale: scale.toFixed(2),
+                        })}
+                        sx={{
+                          height: 16,
+                          fontSize: 9,
+                          fontWeight: 700,
+                        }}
+                      />
+                    )}
+                  </Box>
+                </Box>
+                <LinearProgress
+                  variant="determinate"
+                  value={percent}
+                  color={progress.level >= PANTHEON_PET_MAX_LEVEL ? 'warning' : 'success'}
+                  sx={{
+                    height: 5,
+                    borderRadius: 2,
+                    mt: 0.25,
+                  }}
+                />
+              </Box>
+            );
+          })}
+        </Stack>
       </Box>
     </PetTooltip>
   ) : null);

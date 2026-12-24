@@ -1,7 +1,7 @@
 import { Lang, Log } from '@labrute/prisma';
 import { History, Policy } from '@mui/icons-material';
 import {
-  Box, Grid, IconButton, Paper, Tooltip, useMediaQuery, useTheme,
+  Box, Button, Grid, IconButton, Paper, Tooltip, useMediaQuery, useTheme,
 } from '@mui/material';
 import dayjs from 'dayjs';
 import React from 'react';
@@ -23,7 +23,7 @@ import { Text } from '../../components/Text';
 import { useAuth } from '../../hooks/useAuth';
 import { useBrute } from '../../hooks/useBrute';
 import { AdResult } from '../../utils/ads';
-import { keys } from '@labrute/core';
+import { keys, PANTHEON_MAX_BELT_WEAPONS } from '@labrute/core';
 
 export type CellMobileViewProps = {
   ad: AdResult;
@@ -32,6 +32,8 @@ export type CellMobileViewProps = {
   confirmReport: () => void;
   confirmSacrifice: () => void;
   confirmReset: () => void;
+  onOpenWeaponBelt: () => void;
+  weaponBeltCount: number;
 }
 
 export const CellMobileView = ({
@@ -41,6 +43,8 @@ export const CellMobileView = ({
   confirmReport,
   confirmSacrifice,
   confirmReset,
+  onOpenWeaponBelt,
+  weaponBeltCount,
 }: CellMobileViewProps) => {
   const { t } = useTranslation('cell');
   const { brute, owner } = useBrute();
@@ -103,6 +107,25 @@ export const CellMobileView = ({
               {t('weaponsBonuses')}
             </Text>
             <CellWeapons sx={{ width: 1 }} />
+            {owner && (
+              <Box sx={{
+                display: 'flex',
+                justifyContent: 'center',
+                my: 0.75,
+              }}>
+                <Button
+                  size="small"
+                  variant="outlined"
+                  color="secondary"
+                  onClick={onOpenWeaponBelt}
+                >
+                  {t('pantheon.weaponBeltButton', {
+                    count: weaponBeltCount,
+                    max: PANTHEON_MAX_BELT_WEAPONS,
+                  })}
+                </Button>
+              </Box>
+            )}
             {/* SKILLS */}
             <CellSkills />
           </Box>
