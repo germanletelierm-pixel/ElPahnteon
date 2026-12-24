@@ -39,6 +39,11 @@ import {
   isPantheonUnlimitedFightsEnabled,
 } from '../pantheon/fightCooldown.js';
 import { selectPetsForMode } from '../pantheon/petReform.js';
+import {
+  evaluateGodInactivity,
+  getFallenGodVictoryUpdate,
+  toCombatGodProfile,
+} from '../pantheon/gods.js';
 import { increaseStats } from '../utils/stats/updateStats.js';
 
 const toPetLevelsMap = (
@@ -137,6 +142,15 @@ export const Fights = {
               xp: true,
             },
           },
+          godProgress: {
+            select: {
+              god: true,
+              level: true,
+              completedAt: true,
+              order: true,
+            },
+            orderBy: { order: 'asc' },
+          },
         },
       }));
 
@@ -157,12 +171,30 @@ export const Fights = {
               xp: true,
             },
           },
+          godProgress: {
+            select: {
+              god: true,
+              level: true,
+              completedAt: true,
+              order: true,
+            },
+            orderBy: { order: 'asc' },
+          },
         },
       }));
 
       if (!baseBrute2) {
         throw new NotFoundError(translate('bruteNotFound', user));
       }
+
+      // Evaluate 14-day Fallen God inactivity rule before simulating combat.
+      const brute1Inactivity = await evaluateGodInactivity(prisma, baseBrute1);
+      const brute2Inactivity = await evaluateGodInactivity(prisma, baseBrute2);
+
+      baseBrute1.isFallenGod = brute1Inactivity.isFallenGod;
+      baseBrute1.fallenGodRitualWins = brute1Inactivity.fallenGodRitualWins;
+      baseBrute2.isFallenGod = brute2Inactivity.isFallenGod;
+      baseBrute2.fallenGodRitualWins = brute2Inactivity.fallenGodRitualWins;
 
       // Get current modifiers
       const modifiers = await ServerState.getModifiers(prisma);
@@ -209,6 +241,10 @@ export const Fights = {
         petLevelsByBruteId: {
           [brute1.id]: toPetLevelsMap(baseBrute1.brutePets),
           [brute2.id]: toPetLevelsMap(baseBrute2.brutePets),
+        },
+        godsByBruteId: {
+          [brute1.id]: toCombatGodProfile(baseBrute1),
+          [brute2.id]: toCombatGodProfile(baseBrute2),
         },
       };
 
@@ -281,12 +317,29 @@ export const Fights = {
         }));
 
         if (arenaFight) {
+          const freshBrute1 = await traced('fights.updateBrute.readGodState', () => (
+            tx.brute.findUnique({
+              where: { id: brute1.id },
+              select: {
+                isGodState: true,
+                isFallenGod: true,
+                fallenGodRitualWins: true,
+              },
+            })
+          ));
+
+          const ritualUpdate = brute1Won && freshBrute1
+            ? getFallenGodVictoryUpdate(freshBrute1)
+            : {};
+
           await traced('fights.updateBrute.update', () => tx.brute.update({
             where: { id: brute1.id },
             data: {
               xp: { increment: xpGained },
               victories: { increment: brute1Won ? 1 : 0 },
               losses: { increment: brute1Won ? 0 : 1 },
+              lastActiveAt: fightNow,
+              ...ritualUpdate,
               opponents: {
                 set: newOpponents.map(({ id }) => ({ id })),
               },

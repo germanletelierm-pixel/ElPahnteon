@@ -22,6 +22,7 @@ import { traced } from '../utils/trace.js';
 import { translate } from '../utils/translate.js';
 import { PantheonAuth } from './auth.js';
 import { pantheonArenaCooldown } from './fightCooldown.js';
+import { PantheonGods, toCombatGodProfile } from './gods.js';
 import { PantheonLevelUp } from './levelUp.js';
 import { simulateTrainingDummyFight, TrainingDummyResult } from './trainingDummy.js';
 import { normalizeWeaponBelt } from './weaponBelt.js';
@@ -115,6 +116,12 @@ export const initPantheonRoutes = (
   app.post('/api/pantheon/brute/:name/level-up/reroll', PantheonLevelUp.reroll(prisma));
   app.post('/api/pantheon/brute/:name/level-up/choose', PantheonLevelUp.choose(prisma));
 
+  // Pantheon 7 Gods progression & Level 1000 God State.
+  app.get('/api/pantheon/brute/:name/gods', PantheonGods.get(prisma));
+  app.post('/api/pantheon/brute/:name/gods/select', PantheonGods.select(prisma));
+  app.post('/api/pantheon/brute/:name/gods/upgrade', PantheonGods.upgrade(prisma));
+  app.post('/api/pantheon/brute/:name/gods/supreme', PantheonGods.chooseSupreme(prisma));
+
   // Persists the owner's tactical weapon belt (strict order, max 12 owned weapons).
   app.put(
     '/api/pantheon/brute/:name/weapon-belt',
@@ -159,7 +166,10 @@ export const initPantheonRoutes = (
 
           await traced('pantheon.weaponBelt.update', () => tx.brute.update({
             where: { id: lockedBrute.id },
-            data: { weaponBelt: normalizedBelt },
+            data: {
+              weaponBelt: normalizedBelt,
+              lastActiveAt: new Date(),
+            },
             select: { id: true },
           }));
 
@@ -207,6 +217,15 @@ export const initPantheonRoutes = (
                   xp: true,
                 },
               },
+              godProgress: {
+                select: {
+                  god: true,
+                  level: true,
+                  completedAt: true,
+                  order: true,
+                },
+                orderBy: { order: 'asc' },
+              },
             },
           }),
         );
@@ -247,6 +266,9 @@ export const initPantheonRoutes = (
             petLevelsByBruteId: sanitizedPets ? {
               [brute.id]: sanitizedPets,
             } : undefined,
+            godsByBruteId: {
+              [brute.id]: toCombatGodProfile(baseBrute),
+            },
           },
         });
 

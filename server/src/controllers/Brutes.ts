@@ -87,6 +87,7 @@ import { lock } from '../utils/lock.js';
 import { createBot } from '../utils/brute/generateBot.js';
 import { increaseLevelUpStats } from '../utils/stats/updateStats.js';
 import { BadRequestError } from '../utils/requestValidation.js';
+import { evaluateGodInactivity } from '../pantheon/gods.js';
 
 // In-memory cache for top 15 brutes per rank (calculated daily)
 type RankCache = {
@@ -301,6 +302,11 @@ export const Brutes = {
       if (!brute) {
         throw new NotFoundError('Brute not found');
       }
+
+      const inactivity = await evaluateGodInactivity(prisma, brute);
+
+      brute.isFallenGod = inactivity.isFallenGod;
+      brute.fallenGodRitualWins = inactivity.fallenGodRitualWins;
 
       if (brute.name === 'Zen') {
         LOGGER.log(`Zen lookup. Fingerprint: ${req.security?.fingerprint}, Browser ID: ${req.security?.browserId}, IP: ${req.ip}, User-Agent: ${req.headers['user-agent']}`);

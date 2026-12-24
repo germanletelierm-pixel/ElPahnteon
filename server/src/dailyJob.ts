@@ -52,6 +52,7 @@ import { computeDailyStats } from './utils/stats/computeDailyStats.js';
 import { createBot } from './utils/brute/generateBot.js';
 import { getOpponents } from './utils/brute/getOpponents.js';
 import { increaseStats } from './utils/stats/updateStats.js';
+import { enforcePantheonFallenGodInactivity } from './pantheon/gods.js';
 
 const IN_DEV = {
   GENERATE_TOURNAMENTS: false,
@@ -2243,6 +2244,13 @@ export const dailyJob = (prisma: PrismaClient) => async () => {
     // Delete brutes tagged for deletion
     await deleteBrutes(prisma);
     logMemory('After deleting brutes');
+
+    // Pantheon 14-day Fallen God inactivity sweep
+    const fallenCount = await enforcePantheonFallenGodInactivity(prisma);
+
+    if (fallenCount > 0) {
+      LOGGER.log(`Marked ${fallenCount} inactive God-State brutes as Fallen God`);
+    }
 
     // Calculate and cache daily brute rankings
     if (shouldCalculateRankings()) {

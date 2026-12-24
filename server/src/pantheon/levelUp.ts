@@ -484,6 +484,7 @@ export const PantheonLevelUp = {
             ...updatedBruteData,
             destinyPath: { push: DestinyChoiceSide.LEFT },
             xp: { decrement: xpNeeded },
+            lastActiveAt: new Date(),
           },
           include: {
             brutePets: {
