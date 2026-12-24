@@ -1,26 +1,34 @@
-import { gameEffectColor } from '../../theme/gameColors';
 import {
-  BARE_HANDS_DAMAGE, BASE_FIGHTER_STATS, getWeaponScaledStat,
-  NO_WEAPON_TOSS, TieredNumberKeysOf, Weapon, WeaponTypeColor,
+  BARE_HANDS_DAMAGE,
+  BASE_FIGHTER_STATS,
+  getWeaponScaledStat,
+  TieredNumberKeysOf,
+  Weapon,
 } from '@labrute/core';
 import {
-  Box, Tooltip, TooltipProps, useTheme,
+  Box, Chip, Divider, Stack, Tooltip, TooltipProps,
 } from '@mui/material';
-import React, { Fragment, useMemo } from 'react';
+import React, { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Text } from '../Text';
-import { StatColor } from '../../utils/StatColor';
-import { useAuth } from '../../hooks/useAuth';
-import { TierStar } from './TierStar';
 import { FightModifier } from '@labrute/prisma';
-import { TieredStat } from '../TieredStat';
+import { useAuth } from '../../hooks/useAuth';
+import { Text } from '../Text';
+import { TierStar } from './TierStar';
 
-const textShadowBase = [[-1, -1], [1, -1], [-1, 1], [1, 1]].map(([x, y]) => `${x}px ${y}px 0 ${gameEffectColor('tooltipOutline')}`).join(', ');
+type BonusStatKey = Exclude<TieredNumberKeysOf<Weapon>, 'damage' | 'toss' | 'tempo'>;
 
-const textProps = {
-  fontSize: 12,
-  lineHeight: 1.2,
-} as const;
+const BONUS_STATS: BonusStatKey[] = [
+  'criticalChance',
+  'criticalDamage',
+  'combo',
+  'evasion',
+  'block',
+  'accuracy',
+  'disarm',
+  'reversal',
+  'dexterity',
+  'deflect',
+];
 
 export type WeaponTooltipProps = Omit<TooltipProps, 'title'> & {
   weapon?: Weapon | null;
@@ -40,264 +48,256 @@ export const WeaponTooltip = ({
   ...rest
 }: WeaponTooltipProps) => {
   const { t } = useTranslation();
-  const theme = useTheme();
   const { modifiers } = useAuth();
 
   const chaos = useMemo(() => !!modifiers[FightModifier.chaos], [modifiers]);
-
-  const textShadow = useMemo(() => (theme.palette.mode === 'dark' ? textShadowBase : undefined), [theme.palette.mode]);
 
   const tieredWeapon = useMemo(() => (weapon ? ({
     ...weapon,
     tier,
   }) : undefined), [weapon, tier]);
 
-  const statLine = (
-    stat: TieredNumberKeysOf<Weapon>,
-    percent: boolean,
-    labelFirst: boolean,
-    tierFormatter?: (tier: number) => number,
-  ) => {
-    if (!bareHands && !weapon?.[stat][0]) {
-      return null;
+  // Single clean damage & speed values for the displayed tier (no [a/b/c] brackets).
+  const damageValue = useMemo(() => (tieredWeapon
+    ? getWeaponScaledStat(chaos, tieredWeapon, 'damage')
+    : BARE_HANDS_DAMAGE), [chaos, tieredWeapon]);
+
+  const speedPercent = useMemo(() => Math.round(
+    (BASE_FIGHTER_STATS.tempo
+      / (tieredWeapon ? getWeaponScaledStat(chaos, tieredWeapon, 'tempo', 2) : BASE_FIGHTER_STATS.tempo)) * 100,
+  ), [chaos, tieredWeapon]);
+
+  const bonusEntries = useMemo(() => BONUS_STATS.flatMap((stat) => {
+    const rawValue = tieredWeapon
+      ? getWeaponScaledStat(chaos, tieredWeapon, stat, 2)
+      : BASE_FIGHTER_STATS[stat];
+
+    const percentValue = Math.round(rawValue * 100);
+
+    if (percentValue === 0) {
+      return [];
     }
 
-    let label;
-
-    if (stat === 'tempo') {
-      label = 'hitSpeed';
-    } else if (stat === 'toss') {
-      label = 'drawChance';
-    } else {
-      label = stat;
-    }
-
-    const color = stat === 'tempo' || stat === 'toss' ? { opacity: 0.7 } : { color: StatColor[stat] };
-
-    const formatter = tierFormatter ?? ((currentTier: number) => {
-      // Those stats will always use a formatter
-      if (stat === 'damage' || stat === 'toss') {
-        return 0;
-      }
-
-      return Math.round(
-        (tieredWeapon
-          ? getWeaponScaledStat(chaos, {
-            ...tieredWeapon,
-            tier: currentTier,
-          }, stat, 2)
-          : BASE_FIGHTER_STATS[stat]) * 100,
-      );
-    });
-
-    if (labelFirst) {
-      return (
-        <Box sx={{
-          display: 'flex',
-          alignItems: 'center',
-        }}>
-          <Box component="img" sx={{
-            width: 11,
-            height: 11,
-            mr: 0.5,
-          }} src={`/images/stats/${label}.webp`} />
-          <Text {...textProps}>
-            {t(label)}:
-            {' '}
-            <Text component="span" bold sx={color} {...textProps}>
-              {tieredWeapon ? (
-                <TieredStat
-                  values={tieredWeapon[stat]}
-                  tier={tier}
-                  formatter={(_, index) => formatter(index + 1)}
-                />
-              ) : formatter(tier)}
-              {percent ? '%' : ''}
-            </Text>
-          </Text>
-        </Box>
-      );
-    }
-
-    // These stats will always be paired with labelFirst
-    if (stat === 'tempo' || stat === 'toss' || stat === 'damage') {
-      return null;
-    }
-
-    return (
-      <Text bold sx={{
-        color: StatColor[stat],
-        textShadow,
-      }} {...textProps}>
-        <Box component="span" sx={{
-          display: 'inline-flex',
-          alignItems: 'center',
-        }}>
-          {tieredWeapon ? (
-            <>
-              {(tieredWeapon[stat][tieredWeapon.tier - 1] ?? 0) > 0 ? '+' : '-'}
-              <TieredStat
-                values={tieredWeapon[stat]}
-                tier={tier}
-                formatter={(_, index) => Math.abs(formatter(index + 1))}
-              />
-            </>
-          ) : (
-            <>
-              {BASE_FIGHTER_STATS[stat] > 0 ? '+' : '-'}
-              {Math.abs(formatter(tier))}
-            </>
-          )}
-          {percent && <Box component="span">%</Box>}
-          <Box component="img" sx={{
-            width: 11,
-            height: 11,
-            mx: 0.5,
-          }} src={`/images/stats/${label}.webp`} />
-          <Box component="span">{t(label)}</Box>
-        </Box>
-      </Text>
-    );
-  };
+    return [{
+      stat,
+      percentValue,
+    }];
+  }), [chaos, tieredWeapon]);
 
   return (
     <Tooltip
       {...rest}
       title={(weapon || bareHands) ? (
-        <>
+        <Box sx={{ color: '#2B180E' }}>
           <Box sx={{
             textAlign: 'center',
-            my: 0.5,
+            mb: 0.75,
           }}>
             {tier > 1 && (
-              <Box>
+              <Box sx={{ mb: 0.25 }}>
                 {Array.from({ length: tier - 1 }).map((_, index) => (
                   <TierStar key={index} />
                 ))}
               </Box>
             )}
-            {/* NAME */}
             <Box sx={{
               display: 'flex',
               gap: 0.5,
               alignItems: 'center',
               justifyContent: 'center',
             }}>
-              <Text bold h5>{weapon ? t(weapon.name) : t('bareHands')}</Text>
-              {ascended && <Box component="img" sx={{
-                width: 16,
-                height: 16,
-              }} src="/images/ear.gif" />}
+              <Text
+                bold
+                sx={{
+                  color: '#2B180E',
+                  fontSize: 16,
+                  fontWeight: 800,
+                  lineHeight: 1.2,
+                }}
+              >
+                {weapon ? t(weapon.name) : t('bareHands')}
+              </Text>
+              {ascended && (
+                <Box
+                  component="img"
+                  src="/images/ear.gif"
+                  sx={{
+                    width: 16,
+                    height: 16,
+                  }}
+                />
+              )}
             </Box>
-            {/* ILLUSTRATION */}
             {weapon && (
               <Box
                 component="img"
                 src={`/images/weapons/${weapon.name}.png`}
+                alt={weapon.name}
                 sx={{
                   display: 'inline-block',
-                  filter: `drop-shadow(2px 2px 2px ${gameEffectColor('tooltipOutline')})`,
+                  mt: 0.5,
+                  maxHeight: 54,
+                  maxWidth: 110,
+                  objectFit: 'contain',
+                  filter: 'drop-shadow(1px 2px 1px rgba(43, 24, 14, 0.35))',
                 }}
               />
             )}
           </Box>
-          {/* TYPES */}
-          {weapon && (
-            <Text {...textProps}>
-              {t('types')}:
-              {' '}
-              {weapon.types.map((type, index) => (
-                <Fragment key={type}>
-                  <Text
-                    component="span"
-                    bold
-                    sx={{
-                      color: WeaponTypeColor[type],
-                      textTransform: 'capitalize',
-                      textShadow,
-                    }}
-                    {...textProps}
-                  >
-                    {t(type)}
-                  </Text>
-                  {index < weapon.types.length - 1 && ', '}
-                </Fragment>
+
+          {/* Simple style tags */}
+          {weapon && weapon.types.length > 0 && (
+            <Stack
+              direction="row"
+              justifyContent="center"
+              flexWrap="wrap"
+              gap={0.5}
+              sx={{ mb: 1 }}
+            >
+              {weapon.types.map((type) => (
+                <Chip
+                  key={type}
+                  size="small"
+                  label={t(`pantheon.weaponStyle.${type}`)}
+                  sx={{
+                    height: 20,
+                    bgcolor: '#EAD39C',
+                    border: '1px solid #8C6239',
+                    color: '#2B180E',
+                    fontSize: 11,
+                    fontWeight: 700,
+                    '& .MuiChip-label': {
+                      px: 0.75,
+                    },
+                  }}
+                />
               ))}
-            </Text>
+            </Stack>
           )}
-          {/* HIT SPEED */}
-          {statLine('tempo', true, true, (currentTier) => Math.round(
-            (BASE_FIGHTER_STATS.tempo
-              / (tieredWeapon ? getWeaponScaledStat(chaos, {
-                ...tieredWeapon,
-                tier: currentTier,
-              }, 'tempo', 2) : BASE_FIGHTER_STATS.tempo)) * 100,
-          ))}
-          {/* DAMAGE */}
-          {statLine('damage', false, true, (currentTier) => (tieredWeapon ? getWeaponScaledStat(chaos, {
-            ...tieredWeapon,
-            tier: currentTier,
-          }, 'damage') : BARE_HANDS_DAMAGE))}
-          {/* DRAW CHANCE */}
-          {tieredWeapon && statLine('toss', true, true, (currentTier) => Math.round((getWeaponScaledStat(chaos, {
-            ...tieredWeapon,
-            tier: currentTier,
-          }, 'toss') / (NO_WEAPON_TOSS + getWeaponScaledStat(chaos, {
-            ...tieredWeapon,
-            tier: currentTier,
-          }, 'toss'))) * 100))}
-          {/* REACH */}
-          {tieredWeapon && (
+
+          {/* Clean Damage & Speed summary */}
+          <Box sx={{
+            display: 'grid',
+            gridTemplateColumns: '1fr 1fr',
+            gap: 0.75,
+            mb: bonusEntries.length > 0 ? 1 : 0,
+          }}>
             <Box sx={{
-              display: 'flex',
-              alignItems: 'center',
+              bgcolor: '#EAD39C',
+              border: '1px solid #8C6239',
+              borderRadius: 1,
+              py: 0.5,
+              px: 0.75,
+              textAlign: 'center',
             }}>
-              <Box component="img" sx={{
-                width: 11,
-                height: 11,
-                mr: 0.5,
-              }} src="/images/stats/reach.webp" />
-              <Text {...textProps}>
-                {t('reach')}:
-                {' '}
-                <Text component="span" bold sx={{ opacity: 0.7 }} {...textProps}>
-                  {tieredWeapon.reach}
-                </Text>
+              <Text sx={{
+                fontSize: 10,
+                fontWeight: 700,
+                color: '#5A3E28',
+                textTransform: 'uppercase',
+              }}>
+                {t('pantheon.weaponStat.damage')}
+              </Text>
+              <Text sx={{
+                fontSize: 16,
+                fontWeight: 800,
+                color: '#2B180E',
+                lineHeight: 1.1,
+              }}>
+                {damageValue}
               </Text>
             </Box>
+            <Box sx={{
+              bgcolor: '#EAD39C',
+              border: '1px solid #8C6239',
+              borderRadius: 1,
+              py: 0.5,
+              px: 0.75,
+              textAlign: 'center',
+            }}>
+              <Text sx={{
+                fontSize: 10,
+                fontWeight: 700,
+                color: '#5A3E28',
+                textTransform: 'uppercase',
+              }}>
+                {t('pantheon.weaponStat.hitSpeed')}
+              </Text>
+              <Text sx={{
+                fontSize: 16,
+                fontWeight: 800,
+                color: '#2B180E',
+                lineHeight: 1.1,
+              }}>
+                {speedPercent}%
+              </Text>
+            </Box>
+          </Box>
+
+          {/* Clean real combat bonuses */}
+          {bonusEntries.length > 0 && (
+            <>
+              <Divider sx={{
+                borderColor: '#8C6239',
+                opacity: 0.5,
+                mb: 0.75,
+              }} />
+              <Stack spacing={0.25}>
+                {bonusEntries.map(({ stat, percentValue }) => {
+                  const positive = percentValue > 0;
+
+                  return (
+                    <Text
+                      key={stat}
+                      sx={{
+                        fontSize: 12,
+                        fontWeight: 700,
+                        lineHeight: 1.25,
+                        color: positive ? '#1B5E20' : '#8B1E1E',
+                      }}
+                    >
+                      {positive ? `+${percentValue}%` : `${percentValue}%`} {t(`pantheon.weaponStat.${stat}`)}
+                    </Text>
+                  );
+                })}
+              </Stack>
+            </>
           )}
-          {statLine('criticalChance', true, false)}
-          {statLine('criticalDamage', true, false)}
-          {statLine('reversal', true, false)}
-          {statLine('evasion', true, false)}
-          {statLine('dexterity', true, false)}
-          {statLine('block', true, false)}
-          {statLine('accuracy', true, false)}
-          {statLine('disarm', true, false)}
-          {statLine('combo', true, false)}
-          {statLine('deflect', true, false)}
+
           {ascended && (
-            <Text caption sx={{
+            <Text sx={{
               display: 'block',
-              opacity: 0.7,
-              pt: 1,
-              lineHeight: 1,
-            }}>{t('perk.ascended.weapon')} {t('perk.ascended.desc')}</Text>
+              color: '#5A3E28',
+              fontSize: 11,
+              pt: 0.75,
+              lineHeight: 1.2,
+            }}>
+              {t('perk.ascended.weapon')} {t('perk.ascended.desc')}
+            </Text>
           )}
           {random && (
-            <Text caption sx={{
+            <Text sx={{
               display: 'block',
-              opacity: 0.7,
-              pt: 1,
-              lineHeight: 1,
-            }}>{t('perk.random.weapon')} {t('perk.random.desc')}</Text>
+              color: '#5A3E28',
+              fontSize: 11,
+              pt: 0.75,
+              lineHeight: 1.2,
+            }}>
+              {t('perk.random.weapon')} {t('perk.random.desc')}
+            </Text>
           )}
-        </>
+        </Box>
       ) : ''}
       componentsProps={{
         tooltip: {
           sx: {
             minHeight: 68,
+            bgcolor: '#F6E7C1',
+            color: '#2B180E',
+            border: '2px solid #5C3A21',
+            borderRadius: 1.5,
+            boxShadow: '0 8px 20px rgba(30, 15, 5, 0.45)',
+            p: 1.25,
           },
         },
         popper: { sx: { width: 250 } },

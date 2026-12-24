@@ -29,7 +29,7 @@ Checklist atómico. Tras cada tarea: `pnpm compile`, check de `client`, ESLint e
 
 ## Fase 1.6 — UX, Idioma ES, Ajustes, Diseño Alto Contraste y Subida de Nivel 2.0 (`feat/fase-1-6-ux-diseno-levelup`)
 - [x] **F1.6-1**: Español (`es`) por defecto, traducciones Pantheon completas, menú de Ajustes completo (idioma con etiquetas, música, SFX independiente, pantalla completa, velocidad x1/x2/x3) con botón de engranaje y navegación rápida **Inicio / Crear Bruto** + acceso a tus brutos.
-- [ ] **F1.6-2**: Limpieza y rediseño de alto contraste en `WeaponTooltip.tsx` (sin `Draw Chance`, `Reach` ni corchetes `[x/y/z]`; muestra sprite, etiquetas simples, daño/velocidad únicos y bonos reales legibles). **Sin tocar `SkillTooltip.tsx`**.
+- [x] **F1.6-2**: Limpieza y rediseño de alto contraste en `WeaponTooltip.tsx` (sin `Draw Chance`, `Reach` ni corchetes `[x/y/z]`; muestra sprite, etiquetas simples, daño/velocidad únicos y bonos reales legibles). **Sin tocar `SkillTooltip.tsx`**.
 - [ ] **F1.6-3**: Rediseño gráfico de alto contraste (pergamino `#F6E7C1` / madera `#5C3A21`) en `WeaponBeltDialog.tsx` (2 columnas con sprites reales, drag-and-drop y slots punteados), badges `#1..#12` compactos en esquina de `CellWeapons.tsx` y `TrainingDummyDialog.tsx`.
 - [ ] **F1.6-4**: Barra post-combate **Volver a la Arena** (con cuenta regresiva en vivo de 5s) e **Ir a mi Celda** debajo del canvas en combates del dueño.
 - [ ] **F1.6-5**: Reforma de Subida de Nivel: `User.diamonds`, libro contable inmutable `CurrencyTransaction`, modelo persistente `LevelUpOffer` (anti-F5), 3 opciones distintas sin armas repetidas (cero `weaponUpgrade`), reroll con Oro (máx. 2/nivel) y Diamantes (máx. 10/nivel) y nueva UI de 3 cartas en `LevelUpView.tsx`.
