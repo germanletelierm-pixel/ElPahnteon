@@ -6,7 +6,7 @@ import {
   UserUpdateSettingsRequest,
 } from '@labrute/core';
 import {
-  Add, AdminPanelSettings, Event, Fullscreen, FullscreenExit, Home,
+  Add, AdminPanelSettings, Diamond, Event, Fullscreen, FullscreenExit, Home,
   Info, Language, Logout, Menu, MilitaryTech,
   MoreHoriz, MusicNote, NewReleases, Palette, Person, PersonSearch, Policy, RssFeed,
   Settings, Speed, SportsKabaddi, Tune, VolumeUp,
@@ -486,25 +486,41 @@ export const Main = () => {
             <BruteSearch />
           )}
           {user && (
-            <Tooltip title={t('goldNeededForNewBrute', { gold: getGoldNeededForNewBrute(user) })}>
-              <Button
-                onClick={goTo('/')}
-                endIcon={<Box component="img" src="/images/gold.png" />}
-                variant="outlined"
-                size="small"
-                color="primary"
-                sx={{
-                  px: 0.5,
-                  py: 0.125,
-                  minWidth: 'auto',
-                  '& .MuiButton-endIcon': {
-                    ml: 0.5,
-                  },
-                }}
-              >
-                {user.gold}
-              </Button>
-            </Tooltip>
+            <Stack direction="row" spacing={0.5} alignItems="center">
+              <Tooltip title={t('goldNeededForNewBrute', { gold: getGoldNeededForNewBrute(user) })}>
+                <Button
+                  onClick={goTo('/')}
+                  endIcon={<Box component="img" src="/images/gold.png" />}
+                  variant="outlined"
+                  size="small"
+                  color="primary"
+                  sx={{
+                    px: 0.5,
+                    py: 0.125,
+                    minWidth: 'auto',
+                    '& .MuiButton-endIcon': {
+                      ml: 0.5,
+                    },
+                  }}
+                >
+                  {user.gold}
+                </Button>
+              </Tooltip>
+              <Tooltip title={t('pantheon.levelUp.diamondsBalance')}>
+                <Chip
+                  size="small"
+                  icon={<Diamond sx={{ fontSize: '14px !important' }} />}
+                  label={user.diamonds}
+                  color="info"
+                  variant="outlined"
+                  sx={{
+                    height: 24,
+                    fontWeight: 700,
+                    fontSize: 12,
+                  }}
+                />
+              </Tooltip>
+            </Stack>
           )}
           <Tooltip title={t('settings')}>
             <IconButton

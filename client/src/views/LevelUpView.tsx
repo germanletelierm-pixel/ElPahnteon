@@ -1,12 +1,21 @@
-import { gameIconShadow } from '../theme/gameColors';
 import {
-  BrutesGetLevelUpChoicesResponse, getCalculatedBrute, getXPNeeded, pets, skills, weapons,
+  getCalculatedBrute,
+  getXPNeeded,
+  PantheonCurrency,
+  PantheonLevelUpOfferResponse,
+  PantheonLevelUpOption,
+  pets,
+  skills,
+  weapons,
 } from '@labrute/core';
 import {
-  BruteStat, DestinyChoiceSide, PetName, SkillName, WeaponName,
+  BruteStat, PetName, SkillName, WeaponName,
 } from '@labrute/prisma';
 import {
-  Box, Alert as MuiAlert, Paper, Stack, useMediaQuery, useTheme,
+  Autorenew, Diamond, MonetizationOn,
+} from '@mui/icons-material';
+import {
+  Box, Button, Alert as MuiAlert, Paper, Stack, Typography, useMediaQuery, useTheme,
 } from '@mui/material';
 import React, {
   useCallback, useEffect, useState,
@@ -16,6 +25,9 @@ import { useNavigate, useParams } from 'react-router';
 import { BoxBg } from '../components/BoxBg';
 import { BruteRender } from '../components/Brute/Body/BruteRender';
 import { BruteHP } from '../components/Brute/BruteHP';
+import { BruteSmallPetList } from '../components/Brute/BruteSmallPetList';
+import { BruteSmallSkillList } from '../components/Brute/BruteSmallSkillList';
+import { BruteSmallWeaponList } from '../components/Brute/BruteSmallWeaponList';
 import { PetTooltip } from '../components/Brute/PetTooltip';
 import { SkillTooltip } from '../components/Brute/SkillTooltip';
 import { WeaponTooltip } from '../components/Brute/WeaponTooltip';
@@ -23,18 +35,16 @@ import { CellStats } from '../components/Cell/CellStats';
 import { Link } from '../components/Link';
 import { Loader } from '../components/Loader';
 import { Page } from '../components/Page';
-import { StyledButton } from '../components/StyledButton';
+import { SkillIcon } from '../components/SkillIcon';
 import { Text } from '../components/Text';
 import { useAlert } from '../hooks/useAlert';
 import { useAuth } from '../hooks/useAuth';
 import { useBrute } from '../hooks/useBrute';
-import { StatColor, TieredPerkColor } from '../utils/StatColor';
 import { useServer } from '../hooks/useServer';
+import { PANTHEON_COLORS, PANTHEON_UI } from '../pantheon/pantheonUiTheme';
+import { gameIconShadow } from '../theme/gameColors';
 import { catchError } from '../utils/catchError';
-import { BruteSmallWeaponList } from '../components/Brute/BruteSmallWeaponList';
-import { BruteSmallSkillList } from '../components/Brute/BruteSmallSkillList';
-import { BruteSmallPetList } from '../components/Brute/BruteSmallPetList';
-import { SkillIcon } from '../components/SkillIcon';
+import { StatColor, TieredPerkColor } from '../utils/StatColor';
 
 export const LevelUpView = () => {
   const { t } = useTranslation('levelUp');
@@ -52,122 +62,385 @@ export const LevelUpView = () => {
   const Server = useServer();
 
   const [loading, setLoading] = useState(false);
-  const [choices, setChoices] = useState<BrutesGetLevelUpChoicesResponse['choices'] | null>(null);
+  const [rerolling, setRerolling] = useState<PantheonCurrency | null>(null);
+  const [offer, setOffer] = useState<PantheonLevelUpOfferResponse | null>(null);
 
-  const samePath = brute?.previousDestinyPath.toString().startsWith(brute?.destinyPath.toString());
+  const loadOffer = useCallback((name: string, isSubscribedRef?: { current: boolean }) => {
+    Server.Pantheon.getLevelUpOffer(name).then((data) => {
+      if (isSubscribedRef && !isSubscribedRef.current) {
+        return;
+      }
 
-  // Fetch brute
+      setOffer(data);
+      setLoading(false);
+      updateData((current) => (current ? ({
+        ...current,
+        gold: data.userGold,
+        diamonds: data.userDiamonds,
+      }) : null));
+    }).catch(() => {
+      navigate(`/${name}/cell`);
+    });
+  }, [Server.Pantheon, navigate, updateData]);
+
   useEffect(() => {
-    let isSubscribed = true;
+    const isSubscribedRef = { current: true };
 
     if (bruteName && brute) {
       if (brute.xp < getXPNeeded(brute.level + 1)) {
         navigate(`/${bruteName}/cell`);
 
         return () => {
-          isSubscribed = false;
+          isSubscribedRef.current = false;
         };
       }
 
-      Server.Brute.getLevelUpChoices(bruteName).then((data) => {
-        if (isSubscribed) {
-          // Check if the brute has enough XP
-          if (brute.xp < getXPNeeded(brute.level + 1)) {
-            navigate(`/${bruteName}/cell`);
-          } else {
-            setChoices(data.choices);
-            setLoading(false);
-          }
-        }
-      }).catch(() => {
-        navigate(`/${bruteName}/cell`);
-      });
+      loadOffer(bruteName, isSubscribedRef);
     }
 
     return () => {
-      isSubscribed = false;
+      isSubscribedRef.current = false;
     };
-  }, [Alert, Server.Brute, brute, bruteName, navigate, user]);
+  }, [brute, bruteName, loadOffer, navigate, user]);
 
-  // Trigger level up
-  const levelUp = useCallback((choiceId: string) => async () => {
-    if (!brute || !choices) {
+  const handleReroll = useCallback((currency: PantheonCurrency) => async () => {
+    if (!brute || !offer || loading || rerolling) {
+      return;
+    }
+
+    setRerolling(currency);
+
+    try {
+      const nextOffer = await Server.Pantheon.rerollLevelUp(brute.name, { currency });
+
+      setOffer(nextOffer);
+      updateData((current) => (current ? ({
+        ...current,
+        gold: nextOffer.userGold,
+        diamonds: nextOffer.userDiamonds,
+      }) : null));
+      Alert.open('success', t('pantheon.levelUp.rerollSuccess'));
+    } catch (error) {
+      catchError(Alert, error);
+    } finally {
+      setRerolling(null);
+    }
+  }, [Alert, Server.Pantheon, brute, loading, offer, rerolling, t, updateData]);
+
+  const chooseOption = useCallback((optionId: string) => async () => {
+    if (!brute || !offer || loading || rerolling) {
       return;
     }
 
     setLoading(true);
 
     try {
-      const newBrute = await Server.Brute.levelUp(
-        brute.name,
-        choiceId,
-      );
+      const { brute: newBrute } = await Server.Pantheon.chooseLevelUp(brute.name, optionId);
+      const calculated = getCalculatedBrute(newBrute, modifiers);
 
-      if (!newBrute) {
-        setLoading(false);
-
-        return;
-      }
-
-      // Update user data
       updateData((data) => (data ? ({
         ...data,
         brutes: data.brutes.map((b) => (b.name === brute.name
           ? ({
             ...b,
-            ...getCalculatedBrute(newBrute, modifiers),
+            ...calculated,
           })
           : b)),
       }) : null));
 
-      // Update brute data
       updateBrute((data) => (data
         ? ({
           ...data,
-          ...getCalculatedBrute(newBrute, modifiers),
+          ...calculated,
         })
         : null));
 
-      navigate(getXPNeeded(brute.level + 1) > brute.xp ? `/${brute.name}/cell` : `/${brute.name}/level-up`);
+      setOffer(null);
+
+      if (getXPNeeded(calculated.level + 1) <= calculated.xp) {
+        loadOffer(calculated.name);
+      } else {
+        navigate(`/${brute.name}/cell`);
+      }
     } catch (error) {
       catchError(Alert, error);
       setLoading(false);
     }
-  }, [Alert, Server.Brute, brute, choices, modifiers, navigate, updateBrute, updateData]);
+  }, [
+    Alert,
+    Server.Pantheon,
+    brute,
+    loadOffer,
+    loading,
+    modifiers,
+    navigate,
+    offer,
+    rerolling,
+    updateBrute,
+    updateData,
+  ]);
 
   const stats = brute && (
     <>
-      {/* HP */}
       <Box>
         <BruteHP hp={brute.hpValue} />
         <Text bold sx={{
           display: 'inline-block',
           ml: 1,
           color: StatColor.hp,
-        }}>{t('healthPoints')}</Text>
+        }}>
+          {t('healthPoints')}
+        </Text>
       </Box>
-      {/* STRENGTH */}
       <CellStats value={brute.strengthValue} stat="strength" />
-      {/* AGILITY */}
       <CellStats value={brute.agilityValue} stat="agility" />
-      {/* SPEED */}
       <CellStats value={brute.speedValue} stat="speed" />
       <Link to={`/${brute.name}/cell`}>
         <Text bold>{t('backToCell')}</Text>
       </Link>
     </>
-
   );
 
   const weaponsAndSkills = brute && (
     <>
-      {/* Weapons */}
       <BruteSmallWeaponList weapons={brute.weapons} />
-      {/* Skills */}
       <BruteSmallSkillList skills={brute.skills} />
-      {/* Pets */}
       <BruteSmallPetList pets={brute.pets} />
     </>
+  );
+
+  const renderChoiceCard = (option: PantheonLevelUpOption) => {
+    if (!brute) {
+      return null;
+    }
+
+    let perkUpgrade = false;
+    let tier = 0;
+
+    if (option.type === 'skill' && option.skill) {
+      tier = brute.skills[option.skill] ?? 0;
+      perkUpgrade = tier > 0;
+    } else if (option.type === 'weapon' && option.weapon) {
+      tier = brute.weapons[option.weapon] ?? 0;
+      perkUpgrade = tier > 0;
+    } else if (option.type === 'pet' && option.pet) {
+      tier = brute.pets[option.pet] ?? 0;
+      perkUpgrade = tier > 0;
+    }
+
+    tier++;
+
+    const getChoiceLabel = () => {
+      if (option.type === 'stats') {
+        if (!option.stat2) {
+          return `+${option.stat1Value} ${t('in')}`;
+        }
+
+        return `+${option.stat1Value}/+${option.stat2Value} ${t('in')}`;
+      }
+
+      if (option.type === 'weapon') {
+        return `${t('newWeapon')}:`;
+      }
+
+      if (option.type === 'skill') {
+        return perkUpgrade ? `${t('skillUpgrade')}:` : `${t('newSkill')}:`;
+      }
+
+      return perkUpgrade ? `${t('petUpgrade')}:` : `${t('newPet')}:`;
+    };
+
+    const renderChoiceBonus = () => {
+      if (option.type === 'skill' && option.skill) {
+        return (
+          <SkillTooltip skill={skills[option.skill]} tier={tier}>
+            <Box sx={{
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              gap: 0.75,
+            }}>
+              <SkillIcon
+                skill={option.skill}
+                tier={tier}
+                sx={{
+                  width: 28,
+                  filter: gameIconShadow,
+                }}
+              />
+              <Typography sx={{
+                color: PANTHEON_COLORS.textPrimary,
+                fontWeight: 800,
+                fontSize: 16,
+              }}>
+                {t(option.skill as SkillName)}
+              </Typography>
+            </Box>
+          </SkillTooltip>
+        );
+      }
+
+      if (option.type === 'weapon' && option.weapon) {
+        return (
+          <WeaponTooltip weapon={weapons[option.weapon]} tier={tier}>
+            <Box sx={{
+              display: 'flex',
+              flexDirection: 'column',
+              alignItems: 'center',
+              gap: 0.5,
+            }}>
+              <Box
+                component="img"
+                src={`/images/weapons/${option.weapon}.png`}
+                alt={option.weapon}
+                sx={{
+                  height: 44,
+                  maxWidth: 110,
+                  objectFit: 'contain',
+                  filter: 'drop-shadow(1px 2px 1px rgba(43, 24, 14, 0.35))',
+                }}
+              />
+              <Typography sx={{
+                color: PANTHEON_COLORS.textPrimary,
+                fontWeight: 800,
+                fontSize: 16,
+              }}>
+                {t(option.weapon as WeaponName)}
+              </Typography>
+            </Box>
+          </WeaponTooltip>
+        );
+      }
+
+      if (option.type === 'pet' && option.pet) {
+        return (
+          <PetTooltip pet={pets[option.pet]} tier={tier}>
+            <Box sx={{
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              gap: 0.75,
+            }}>
+              <Box
+                component="img"
+                src={`/images/pets/${option.pet}.svg`}
+                alt={option.pet}
+                sx={{
+                  width: 28,
+                  filter: tier > 1
+                    ? `${gameIconShadow} drop-shadow(0 0 1px ${TieredPerkColor[tier]})`
+                    : gameIconShadow,
+                }}
+              />
+              <Typography sx={{
+                color: PANTHEON_COLORS.textPrimary,
+                fontWeight: 800,
+                fontSize: 16,
+              }}>
+                {t(option.pet as PetName)}
+              </Typography>
+            </Box>
+          </PetTooltip>
+        );
+      }
+
+      return (
+        <Typography sx={{
+          color: PANTHEON_COLORS.textPrimary,
+          fontWeight: 800,
+          fontSize: 17,
+        }}>
+          {option.stat2
+            ? `${t(option.stat1 as BruteStat)} / ${t(option.stat2)}`
+            : t(option.stat1 as BruteStat)}
+        </Typography>
+      );
+    };
+
+    const busy = loading || rerolling !== null;
+
+    return (
+      <Box
+        key={option.id}
+        sx={{
+          ...PANTHEON_UI.cardEquipped,
+          width: smallScreen ? '100%' : 265,
+          minHeight: 164,
+          p: 2,
+          display: 'flex',
+          flexDirection: 'column',
+          justifyContent: 'space-between',
+          alignItems: 'center',
+          gap: 1.25,
+          boxShadow: '0 4px 10px rgba(43, 24, 14, 0.2)',
+        }}
+      >
+        <Typography
+          variant="caption"
+          sx={{
+            color: PANTHEON_COLORS.textSecondary,
+            fontWeight: 800,
+            textTransform: 'uppercase',
+            letterSpacing: 0.5,
+          }}
+        >
+          {getChoiceLabel()}
+          {option.pet && !brute.pets[option.pet] && pets[option.pet] && (
+            <Box
+              component="span"
+              sx={{
+                color: PANTHEON_COLORS.errorText,
+                ml: 0.5,
+              }}
+            >
+              (-{pets[option.pet].hpMalus[0] * 100}% {t('hp')})
+            </Box>
+          )}
+        </Typography>
+
+        <Box sx={{
+          flexGrow: 1,
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+        }}>
+          {renderChoiceBonus()}
+        </Box>
+
+        <Button
+          fullWidth
+          disabled={busy}
+          onClick={() => {
+            void chooseOption(option.id)();
+          }}
+          sx={PANTHEON_UI.primaryGreenBtn}
+        >
+          {loading ? <Loader color="inherit" size="16px" /> : t('validate')}
+        </Button>
+      </Box>
+    );
+  };
+
+  const goldRemaining = offer ? Math.max(0, offer.maxGoldRerolls - offer.goldRerollsUsed) : 0;
+
+  const diamondsRemaining = offer
+    ? Math.max(0, offer.maxDiamondRerolls - offer.diamondRerollsUsed)
+    : 0;
+
+  const canRerollGold = Boolean(
+    offer
+    && !loading
+    && !rerolling
+    && goldRemaining > 0
+    && offer.userGold >= offer.goldRerollCost,
+  );
+
+  const canRerollDiamonds = Boolean(
+    offer
+    && !loading
+    && !rerolling
+    && diamondsRemaining > 0
+    && offer.userDiamonds >= offer.diamondRerollCost,
   );
 
   return brute && (
@@ -177,14 +450,22 @@ export const LevelUpView = () => {
       </MuiAlert>
       <Paper sx={{
         mt: 3,
-        bgcolor: 'background.paperLight',
+        p: 2,
+        bgcolor: PANTHEON_COLORS.parchment,
+        color: PANTHEON_COLORS.textPrimary,
+        border: `3px solid ${PANTHEON_COLORS.wood}`,
       }}>
-        <Text>
-          <Text component="span" bold>{brute.name} </Text>
+        <Typography sx={{
+          color: PANTHEON_COLORS.textPrimary,
+          fontWeight: 600,
+          mb: 1,
+        }}>
+          <Box component="span" sx={{ fontWeight: 800 }}>{brute.name} </Box>
           {t('reached')}
-          <Text component="span" bold> {t('levelLower')} {brute.level + 1} </Text>
-          ! {t('chooseOneOfTheFollowingBonuses')} :
-        </Text>
+          <Box component="span" sx={{ fontWeight: 800 }}> {t('levelLower')} {brute.level + 1} </Box>
+          ! {t('chooseOneOfTheFollowingBonuses')}:
+        </Typography>
+
         <Box sx={{ textAlign: 'center' }}>
           {smallScreen && (
             <>
@@ -196,19 +477,16 @@ export const LevelUpView = () => {
               </Box>
             </>
           )}
-          <Box
-            sx={{
-              display: 'flex',
-              justifyContent: smallScreen ? 'center' : 'space-between',
-              mt: 1,
-            }}
-          >
+          <Box sx={{
+            display: 'flex',
+            justifyContent: smallScreen ? 'center' : 'space-between',
+            mt: 1,
+          }}>
             {!smallScreen && (
               <Stack spacing={1} sx={{ width: 153 }}>
                 {stats}
               </Stack>
             )}
-            {/* BRUTE */}
             <BoxBg
               src={`/images${theme.palette.mode === 'dark' ? '/dark' : ''}/level-up/brute-bg.webp`}
               sx={{
@@ -220,9 +498,7 @@ export const LevelUpView = () => {
               }}
             >
               <Box width={60}>
-                <BruteRender
-                  brute={brute}
-                />
+                <BruteRender brute={brute} />
               </Box>
             </BoxBg>
             {!smallScreen && (
@@ -231,232 +507,102 @@ export const LevelUpView = () => {
               </Box>
             )}
           </Box>
-          {/* ARROWS */}
-          {!smallScreen && (
-            <Box
-              component="img"
-              src={`/images${theme.palette.mode === 'dark' ? '/dark' : ''}/level-up/arrows.webp`}
-              sx={{
-                mt: -3,
-                zIndex: 1,
-                position: 'relative',
-              }}
-            />
-          )}
-          {/* CHOICES */}
-          <Box sx={{ my: 1 }}>
-            {choices && choices.map((destinyChoice, i) => {
-              let maxedPerk = false;
-              let perkUpgrade = false;
-              let tier = 0;
 
-              if (destinyChoice.type === 'skill' && destinyChoice.skill) {
-                tier = brute.skills[destinyChoice.skill] ?? 0;
-                maxedPerk = tier >= 3;
-                perkUpgrade = tier > 0;
-              } else if (destinyChoice.type === 'weapon' && destinyChoice.weapon) {
-                tier = brute.weapons[destinyChoice.weapon] ?? 0;
-                maxedPerk = tier >= 3;
-                perkUpgrade = tier > 0;
-              } else if (destinyChoice.type === 'pet' && destinyChoice.pet) {
-                tier = brute.pets[destinyChoice.pet] ?? 0;
-                maxedPerk = tier >= 3;
-                perkUpgrade = tier > 0;
-              }
-
-              tier++; // Increment tier to match display (1-3 instead of 0-2)
-
-              const getChoiceLabel = () => {
-                if (destinyChoice.type === 'stats') {
-                  return null;
-                }
-
-                if (maxedPerk) {
-                  return t('maxTierReached');
-                }
-
-                switch (destinyChoice.type) {
-                  case 'weapon':
-                    return perkUpgrade ? `${t('weaponUpgrade')} :` : `${t('newWeapon')} :`;
-                  case 'skill':
-                    return perkUpgrade ? `${t('skillUpgrade')} :` : `${t('newSkill')} :`;
-                  case 'pet':
-                    return perkUpgrade ? `${t('petUpgrade')} :` : t('newPet');
-                  default:
-                    return null;
-                }
-              };
-
-              const renderChoiceBonus = () => {
-                if (destinyChoice.type === 'skill') {
-                  return (
-                    <SkillTooltip
-                      skill={destinyChoice.skill && skills[destinyChoice.skill]}
-                      tier={tier}
-                    >
-                      <Box sx={{
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                        gap: 0.5,
-                      }}>
-                        {destinyChoice.skill && (
-                        <SkillIcon
-                          skill={destinyChoice.skill}
-                          tier={tier}
-                          sx={{
-                            width: 16,
-                            mx: 0.25,
-                            my: 0,
-                            filter: gameIconShadow,
-                          }}
-                        />
-                        )}
-                        <Text h6 bold smallCaps>{t(destinyChoice.skill as SkillName)}</Text>
-                      </Box>
-                    </SkillTooltip>
-                  );
-                }
-
-                if (destinyChoice.type === 'weapon') {
-                  return (
-                    <WeaponTooltip
-                      weapon={destinyChoice.weapon && weapons[destinyChoice.weapon]}
-                      tier={tier}
-                    >
-                      <Box sx={{
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                        gap: 0.5,
-                      }}>
-                        <Box component="img" src={`/images/game/resources/misc/weapons/${destinyChoice.weapon}.png`} sx={{ filter: tier > 1 ? `${gameIconShadow} drop-shadow(0 -0.1px 0 ${TieredPerkColor[tier]}) drop-shadow(0.1px 0 0 ${TieredPerkColor[tier]}) drop-shadow(0 0.1px 0 ${TieredPerkColor[tier]}) drop-shadow(-0.1px 0 0 ${TieredPerkColor[tier]})` : gameIconShadow }} />
-                        <Text h6 bold smallCaps>{t(destinyChoice.weapon as WeaponName)}</Text>
-                      </Box>
-                    </WeaponTooltip>
-                  );
-                }
-
-                if (destinyChoice.type === 'pet') {
-                  return (
-                    <PetTooltip
-                      pet={destinyChoice.pet && pets[destinyChoice.pet]}
-                      tier={tier}
-                    >
-                      <Box sx={{
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                        gap: 0.5,
-                      }}>
-                        <Box component="img" src={`/images/pets/${destinyChoice.pet}.svg`} sx={{
-                          width: 16,
-                          m: 0.25,
-                          mb: 0,
-                          filter: tier > 1 ? `${gameIconShadow} drop-shadow(0 -0.1px 0 ${TieredPerkColor[tier]}) drop-shadow(0.1px 0 0 ${TieredPerkColor[tier]}) drop-shadow(0 0.1px 0 ${TieredPerkColor[tier]}) drop-shadow(-0.1px 0 0 ${TieredPerkColor[tier]})` : gameIconShadow,
-                        }} />
-                        <Text h6 bold smallCaps>
-                          {t(destinyChoice.pet as PetName)}
-                        </Text>
-                      </Box>
-                    </PetTooltip>
-                  );
-                }
-
-                if (!destinyChoice.stat2) {
-                  return (
-                    <Text h6 bold smallCaps>
-                      {t(destinyChoice.stat1 as BruteStat)}
-                    </Text>
-                  );
-                }
-
-                return (
-                  <Text h6 bold smallCaps>
-                    {t(destinyChoice.stat1 as BruteStat)}
-                    {' / '}
-                    {t(destinyChoice.stat2)}
-                  </Text>
-                );
-              };
-
-              return (
-                <Box
-                  key={destinyChoice.id}
-                  sx={{
-                    position: 'relative',
-                    height: 129,
-                    width: 255,
-                    display: 'inline-block',
-                    mx: 2,
-                    mb: 2,
-                  }}
-                >
-                  <BoxBg
-                    src={samePath
-                      && ((brute.previousDestinyPath[brute.level - 1] === DestinyChoiceSide.LEFT
-                        && i === 0)
-                        || (brute.previousDestinyPath[brute.level - 1] === DestinyChoiceSide.RIGHT
-                          && i === 1))
-                      ? `/images${theme.palette.mode === 'dark' ? '/dark' : ''}/level-up/box-current.png`
-                      : `/images${theme.palette.mode === 'dark' ? '/dark' : ''}/level-up/box.png`}
-                    sx={{
-                      pt: 5,
-                      height: 129,
-                    }}
-                  >
-                    {/* CHOICE HEADER */}
-                    {!loading && (
-                      <>
-                        <Text caption>
-                          {/* +3 Stat */}
-                          {destinyChoice.type === 'stats' && !destinyChoice.stat2 && `+${destinyChoice.stat1Value} ${t('in')}`}
-                          {/* +2/+1 Stat */}
-                          {destinyChoice.type === 'stats' && destinyChoice.stat2 && `+${destinyChoice.stat1Value}/+${destinyChoice.stat2Value} ${t('in')}`}
-                          {/* Weapon */}
-                          {getChoiceLabel()}
-                          {/* Display pet HP malus */}
-                          {destinyChoice.pet
-                            && !brute.pets[destinyChoice.pet]
-                            && pets[destinyChoice.pet] && (
-                              <Box component="span" color="error.main" sx={{ fontStyle: 'italic' }}>
-                                {' '}(-{pets[destinyChoice.pet].hpMalus[0] * 100}% {t('hp')})
-                              </Box>
-                          )}
-                        </Text>
-
-                        {/* CHOICE CONTENT */}
-                        {/* Single value */}
-                        {(renderChoiceBonus())}
-                      </>
-                    )}
-                  </BoxBg>
-                  {/* VALIDATE */}
-                  {!maxedPerk && (
-                    <StyledButton
-                      sx={{
-                        height: 42,
-                        width: 135,
-                        position: 'absolute',
-                        bottom: -8,
-                        right: -8,
-                        cursor: loading ? 'not-allowed' : 'pointer',
-                      }}
-                      image="/images/level-up/button.png"
-                      imageHover={loading ? '/images/level-up/button.png' : '/images/level-up/button-hover.png'}
-                      shadow={false}
-                      contrast={false}
-                      onClick={!loading ? levelUp(destinyChoice.id) : undefined}
-                    >
-                      {loading ? <Loader color="success" size="16px" /> : (
-                        <Text bold smallCaps color="success">{t('validate')}</Text>
-                      )}
-                    </StyledButton>
-                  )}
-                </Box>
-              );
-            })}
+          {/* 3 Choices */}
+          <Box sx={{
+            display: 'flex',
+            flexWrap: 'wrap',
+            justifyContent: 'center',
+            gap: 2,
+            mt: 2.5,
+            mb: 2.5,
+          }}>
+            {offer
+              ? offer.options.map((option) => renderChoiceCard(option))
+              : <Loader size="32px" />}
           </Box>
+
+          {/* Reroll Panel */}
+          {offer && (
+            <Box sx={{
+              ...PANTHEON_UI.cardEquipped,
+              maxWidth: 825,
+              mx: 'auto',
+              p: 2,
+            }}>
+              <Stack
+                direction={{
+                  xs: 'column',
+                  sm: 'row',
+                }}
+                spacing={1.5}
+                alignItems="center"
+                justifyContent="space-between"
+              >
+                <Stack direction="row" spacing={2} alignItems="center">
+                  <Typography sx={{
+                    color: PANTHEON_COLORS.textPrimary,
+                    fontWeight: 800,
+                    fontSize: 14,
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: 0.5,
+                  }}>
+                    <MonetizationOn fontSize="small" sx={{ color: '#9E6B00' }} />
+                    {t('pantheon.levelUp.goldBalance')}: {offer.userGold}
+                  </Typography>
+                  <Typography sx={{
+                    color: PANTHEON_COLORS.textPrimary,
+                    fontWeight: 800,
+                    fontSize: 14,
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: 0.5,
+                  }}>
+                    <Diamond fontSize="small" sx={{ color: '#1565C0' }} />
+                    {t('pantheon.levelUp.diamondsBalance')}: {offer.userDiamonds}
+                  </Typography>
+                </Stack>
+
+                <Stack
+                  direction={{
+                    xs: 'column',
+                    sm: 'row',
+                  }}
+                  spacing={1}
+                >
+                  <Button
+                    startIcon={<Autorenew />}
+                    disabled={!canRerollGold}
+                    onClick={() => {
+                      void handleReroll('GOLD')();
+                    }}
+                    sx={PANTHEON_UI.secondaryBtn}
+                  >
+                    {t('pantheon.levelUp.rerollGold', {
+                      remaining: goldRemaining,
+                      max: offer.maxGoldRerolls,
+                      cost: offer.goldRerollCost,
+                    })}
+                  </Button>
+                  <Button
+                    startIcon={<Diamond />}
+                    disabled={!canRerollDiamonds}
+                    onClick={() => {
+                      void handleReroll('DIAMONDS')();
+                    }}
+                    sx={PANTHEON_UI.primaryOrangeBtn}
+                  >
+                    {t('pantheon.levelUp.rerollDiamonds', {
+                      remaining: diamondsRemaining,
+                      max: offer.maxDiamondRerolls,
+                      cost: offer.diamondRerollCost,
+                    })}
+                  </Button>
+                </Stack>
+              </Stack>
+            </Box>
+          )}
         </Box>
       </Paper>
     </Page>

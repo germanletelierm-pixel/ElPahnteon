@@ -25,7 +25,7 @@ enum Lang {
 model User {
   id                      String                   @id @unique @db.Uuid
   appealReference         String                   @unique @default(dbgenerated("upper((\"left\"((gen_random_uuid())::text, 8) || \"right\"((gen_random_uuid())::text, 8)))")) @db.VarChar(16)
-  lang                    Lang                     @default(en)
+  lang                    Lang                     @default(es)
   name                    String                   @db.VarChar(255)
   username                String?                  @unique @db.VarChar(64)
   email                   String?                  @unique @db.VarChar(255)
@@ -38,6 +38,7 @@ model User {
   sessionExpiresAt        DateTime?                @db.Timestamptz(3) @ignore
   bruteLimit              Int                      @default(3)
   gold                    Int                      @default(0)
+  diamonds                Int                      @default(0)
   fightSpeed              Int                      @default(2)
   backgroundMusic         Boolean                  @default(true)
   dinorpgDone             DateTime?                @db.Date
@@ -71,6 +72,7 @@ model User {
   logs                    UserLog[]
   stats                   UserStats[]
   levelUpStats            UserLevelUpStat[]
+  currencyTransactions    CurrencyTransaction[]
   // Users sharing the same browser (big families) (manually updated)
   sharedBrowser           SharedBrowser?           @relation(fields: [sharedBrowserId], references: [id])
   sharedBrowserId         String?                  @db.VarChar(255)
@@ -352,6 +354,7 @@ model Brute {
   fightsAsAdversary            Fight[]                 @relation("Adversary")
   logs                         Log[]
   destinyChoices               DestinyChoice[]
+  levelUpOffers                LevelUpOffer[]
   tournaments                  Tournament[]
   opponents                    Brute[]                 @relation("Opponents")
   opponentOf                   Brute[]                 @relation("Opponents")
@@ -1328,4 +1331,46 @@ model BruteLevelUpStat {
   @@index([bruteId, granularity, date(sort: Desc)])
   @@index([granularity, date(sort: Desc), bruteId])
   @@index([choiceType, choice, granularity, date(sort: Desc)])
+}
+
+// ============================================================================
+// PANTHEON (Elbruto 2.0) — Immutable Currency Ledger & Persistent Level-Up
+// ============================================================================
+
+enum CurrencyType {
+  GOLD
+  DIAMONDS
+}
+
+model CurrencyTransaction {
+  id           String       @id @unique @default(dbgenerated("uuid_generate_v4()")) @db.Uuid
+  user         User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId       String       @db.Uuid
+  currency     CurrencyType
+  amount       Int
+  balanceAfter Int
+  reason       String       @db.VarChar(128)
+  metadata     Json?
+  createdAt    DateTime     @default(now()) @db.Timestamptz(3)
+
+  @@index([userId, createdAt])
+  @@index([reason])
+}
+
+model LevelUpOffer {
+  id                 String    @id @unique @default(dbgenerated("uuid_generate_v4()")) @db.Uuid
+  brute              Brute     @relation(fields: [bruteId], references: [id], onDelete: Cascade)
+  bruteId            String    @db.Uuid
+  targetLevel        Int
+  resets             Int       @default(0)
+  options            Json
+  goldRerollsUsed    Int       @default(0)
+  diamondRerollsUsed Int       @default(0)
+  consumedAt         DateTime? @db.Timestamptz(3)
+  chosenOptionIndex  Int?
+  createdAt          DateTime  @default(now()) @db.Timestamptz(3)
+  updatedAt          DateTime  @updatedAt @db.Timestamptz(3)
+
+  @@unique([bruteId, targetLevel, resets])
+  @@index([bruteId, consumedAt])
 }

@@ -133,6 +133,7 @@ exports.Prisma.UserScalarFieldEnum = {
   moderator: 'moderator',
   bruteLimit: 'bruteLimit',
   gold: 'gold',
+  diamonds: 'diamonds',
   fightSpeed: 'fightSpeed',
   backgroundMusic: 'backgroundMusic',
   dinorpgDone: 'dinorpgDone',
@@ -682,6 +683,31 @@ exports.Prisma.BruteLevelUpStatScalarFieldEnum = {
   updatedAt: 'updatedAt'
 };
 
+exports.Prisma.CurrencyTransactionScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  currency: 'currency',
+  amount: 'amount',
+  balanceAfter: 'balanceAfter',
+  reason: 'reason',
+  metadata: 'metadata',
+  createdAt: 'createdAt'
+};
+
+exports.Prisma.LevelUpOfferScalarFieldEnum = {
+  id: 'id',
+  bruteId: 'bruteId',
+  targetLevel: 'targetLevel',
+  resets: 'resets',
+  options: 'options',
+  goldRerollsUsed: 'goldRerollsUsed',
+  diamondRerollsUsed: 'diamondRerollsUsed',
+  consumedAt: 'consumedAt',
+  chosenOptionIndex: 'chosenOptionIndex',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
 exports.Prisma.SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -1089,6 +1115,11 @@ exports.StatsGranularity = exports.$Enums.StatsGranularity = {
   allTime: 'allTime'
 };
 
+exports.CurrencyType = exports.$Enums.CurrencyType = {
+  GOLD: 'GOLD',
+  DIAMONDS: 'DIAMONDS'
+};
+
 exports.Prisma.ModelName = {
   User: 'User',
   AccountActivitySample: 'AccountActivitySample',
@@ -1137,7 +1168,9 @@ exports.Prisma.ModelName = {
   UserStats: 'UserStats',
   BruteStats: 'BruteStats',
   UserLevelUpStat: 'UserLevelUpStat',
-  BruteLevelUpStat: 'BruteLevelUpStat'
+  BruteLevelUpStat: 'BruteLevelUpStat',
+  CurrencyTransaction: 'CurrencyTransaction',
+  LevelUpOffer: 'LevelUpOffer'
 };
 
 /**

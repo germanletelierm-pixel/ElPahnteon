@@ -518,7 +518,7 @@ export type UserWithBrutes = User & {
   brutes: Brute[];
 };
 export type AuthenticatedUser = Pick<User,
-  'id' | 'name' | 'lang' | 'admin' | 'moderator' | 'bruteLimit' | 'gold' | 'fightSpeed'
+  'id' | 'name' | 'lang' | 'admin' | 'moderator' | 'bruteLimit' | 'gold' | 'diamonds' | 'fightSpeed'
   | 'backgroundMusic' | 'dinorpgDone' | 'displayVersusPage' | 'alwaysDisplayScrubber'
   | 'displayOpponentDetails' | 'transferedBrutesCount' | 'termsAccepted'
 > & {

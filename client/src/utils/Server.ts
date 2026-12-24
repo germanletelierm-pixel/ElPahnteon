@@ -36,6 +36,9 @@ import {
   PantheonAuthLoginRequest,
   PantheonAuthLogoutResponse,
   PantheonAuthRegisterRequest,
+  PantheonLevelUpChooseResponse,
+  PantheonLevelUpOfferResponse,
+  PantheonLevelUpRerollRequest,
   PantheonTrainingDummyResponse,
   PantheonUpdateWeaponBeltResponse,
   ServerHookBrute,
@@ -420,6 +423,25 @@ export const Server = {
     logout: () => Fetch<PantheonAuthLogoutResponse>(
       '/api/pantheon/auth/logout',
       {},
+      'POST',
+    ),
+    getLevelUpOffer: (name: string) => Fetch<PantheonLevelUpOfferResponse>(
+      `/api/pantheon/brute/${encodeURIComponent(name)}/level-up`,
+    ),
+    rerollLevelUp: (
+      name: string,
+      payload: PantheonLevelUpRerollRequest,
+    ) => Fetch<PantheonLevelUpOfferResponse>(
+      `/api/pantheon/brute/${encodeURIComponent(name)}/level-up/reroll`,
+      payload,
+      'POST',
+    ),
+    chooseLevelUp: (
+      name: string,
+      optionId: string,
+    ) => Fetch<PantheonLevelUpChooseResponse>(
+      `/api/pantheon/brute/${encodeURIComponent(name)}/level-up/choose`,
+      { optionId },
       'POST',
     ),
     updateWeaponBelt: (

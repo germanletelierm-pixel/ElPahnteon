@@ -22,6 +22,7 @@ import { traced } from '../utils/trace.js';
 import { translate } from '../utils/translate.js';
 import { PantheonAuth } from './auth.js';
 import { pantheonArenaCooldown } from './fightCooldown.js';
+import { PantheonLevelUp } from './levelUp.js';
 import { simulateTrainingDummyFight, TrainingDummyResult } from './trainingDummy.js';
 import { normalizeWeaponBelt } from './weaponBelt.js';
 
@@ -101,13 +102,18 @@ const sanitizePetLevels = (value: unknown): Partial<Record<PetName, number>> | u
 };
 
 export const initPantheonRoutes = (
-  app: Pick<ReturnType<typeof routesWithRequestLocks>, 'post' | 'put'>,
+  app: Pick<ReturnType<typeof routesWithRequestLocks>, 'get' | 'post' | 'put'>,
   prisma: PrismaClient,
 ): void => {
   // Native authentication (scrypt + existing __Host-labrute-session cookie).
   app.post('/api/pantheon/auth/register', PantheonAuth.register(prisma));
   app.post('/api/pantheon/auth/login', PantheonAuth.login(prisma));
   app.post('/api/pantheon/auth/logout', PantheonAuth.logout(prisma));
+
+  // Level-up 2.0 (3 persistent choices, no repeated weapons, gold/diamond rerolls).
+  app.get('/api/pantheon/brute/:name/level-up', PantheonLevelUp.getOffer(prisma));
+  app.post('/api/pantheon/brute/:name/level-up/reroll', PantheonLevelUp.reroll(prisma));
+  app.post('/api/pantheon/brute/:name/level-up/choose', PantheonLevelUp.choose(prisma));
 
   // Persists the owner's tactical weapon belt (strict order, max 12 owned weapons).
   app.put(

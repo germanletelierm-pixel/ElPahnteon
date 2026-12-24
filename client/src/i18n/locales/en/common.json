@@ -589,7 +589,6 @@
   "pantheon.weaponBeltButton": "Tactical Belt ({{count}}/{{max}})",
   "pantheon.weaponBeltSubtitle": "Order in which your Brute draws weapons when combat starts (#1 to #12).",
   "pantheon.weaponBeltEquipped": "Equipped Order",
-  "pantheon.weaponBeltEmpty": "Default weapon order (add weapons below to customize).",
   "pantheon.weaponBeltAvailable": "Available Owned Weapons",
   "pantheon.weaponBeltAutoFill": "Auto-fill",
   "pantheon.weaponBeltNoMore": "All owned weapons are in the belt.",
@@ -666,5 +665,10 @@
   "pantheon.close": "Close",
   "pantheon.postFight.backToArena": "Back to Arena",
   "pantheon.postFight.arenaCooldown": "Arena ready in {{seconds}}s...",
-  "pantheon.postFight.goToMyCell": "Go to my Cell"
+  "pantheon.postFight.goToMyCell": "Go to my Cell",
+  "pantheon.levelUp.goldBalance": "Gold",
+  "pantheon.levelUp.diamondsBalance": "Diamonds",
+  "pantheon.levelUp.rerollGold": "Reroll options (Gold) — {{remaining}}/{{max}} left ({{cost}})",
+  "pantheon.levelUp.rerollDiamonds": "Reroll options (Diamonds) — {{remaining}}/{{max}} left ({{cost}})",
+  "pantheon.levelUp.rerollSuccess": "New level-up options generated!"
 }

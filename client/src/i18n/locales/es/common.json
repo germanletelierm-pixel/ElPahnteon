@@ -589,7 +589,6 @@
   "pantheon.weaponBeltButton": "Cinturón Táctico ({{count}}/{{max}})",
   "pantheon.weaponBeltSubtitle": "Orden en que tu Bruto sacará sus armas al iniciar el combate (del #1 al #12).",
   "pantheon.weaponBeltEquipped": "Orden equipado",
-  "pantheon.weaponBeltEmpty": "Orden por defecto (añade armas abajo para personalizar).",
   "pantheon.weaponBeltAvailable": "Armas poseídas disponibles",
   "pantheon.weaponBeltAutoFill": "Auto-llenar",
   "pantheon.weaponBeltNoMore": "Todas las armas poseídas ya están en el cinturón.",
@@ -666,5 +665,10 @@
   "pantheon.close": "Cerrar",
   "pantheon.postFight.backToArena": "Volver a la Arena",
   "pantheon.postFight.arenaCooldown": "Arena disponible en {{seconds}}s...",
-  "pantheon.postFight.goToMyCell": "Ir a mi Celda"
+  "pantheon.postFight.goToMyCell": "Ir a mi Celda",
+  "pantheon.levelUp.goldBalance": "Oro",
+  "pantheon.levelUp.diamondsBalance": "Diamantes",
+  "pantheon.levelUp.rerollGold": "Cambiar opciones (Oro) — {{remaining}}/{{max}} restantes ({{cost}})",
+  "pantheon.levelUp.rerollDiamonds": "Cambiar opciones (Diamantes) — {{remaining}}/{{max}} restantes ({{cost}})",
+  "pantheon.levelUp.rerollSuccess": "¡Nuevas opciones generadas!"
 }

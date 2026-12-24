@@ -9,6 +9,7 @@ export const authenticatedUserSelect = {
   moderator: true,
   bruteLimit: true,
   gold: true,
+  diamonds: true,
   fightSpeed: true,
   backgroundMusic: true,
   dinorpgDone: true,

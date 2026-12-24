@@ -253,6 +253,16 @@ export type UserLevelUpStat = $Result.DefaultSelection<Prisma.$UserLevelUpStatPa
  * 
  */
 export type BruteLevelUpStat = $Result.DefaultSelection<Prisma.$BruteLevelUpStatPayload>
+/**
+ * Model CurrencyTransaction
+ * 
+ */
+export type CurrencyTransaction = $Result.DefaultSelection<Prisma.$CurrencyTransactionPayload>
+/**
+ * Model LevelUpOffer
+ * 
+ */
+export type LevelUpOffer = $Result.DefaultSelection<Prisma.$LevelUpOfferPayload>
 
 /**
  * Enums
@@ -718,6 +728,14 @@ export const StatsGranularity: {
 
 export type StatsGranularity = (typeof StatsGranularity)[keyof typeof StatsGranularity]
 
+
+export const CurrencyType: {
+  GOLD: 'GOLD',
+  DIAMONDS: 'DIAMONDS'
+};
+
+export type CurrencyType = (typeof CurrencyType)[keyof typeof CurrencyType]
+
 }
 
 export type Lang = $Enums.Lang
@@ -823,6 +841,10 @@ export const NotificationSeverity: typeof $Enums.NotificationSeverity
 export type StatsGranularity = $Enums.StatsGranularity
 
 export const StatsGranularity: typeof $Enums.StatsGranularity
+
+export type CurrencyType = $Enums.CurrencyType
+
+export const CurrencyType: typeof $Enums.CurrencyType
 
 /**
  * ##  Prisma Client ʲˢ
@@ -1421,6 +1443,26 @@ export class PrismaClient<
     * ```
     */
   get bruteLevelUpStat(): Prisma.BruteLevelUpStatDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.currencyTransaction`: Exposes CRUD operations for the **CurrencyTransaction** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more CurrencyTransactions
+    * const currencyTransactions = await prisma.currencyTransaction.findMany()
+    * ```
+    */
+  get currencyTransaction(): Prisma.CurrencyTransactionDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.levelUpOffer`: Exposes CRUD operations for the **LevelUpOffer** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more LevelUpOffers
+    * const levelUpOffers = await prisma.levelUpOffer.findMany()
+    * ```
+    */
+  get levelUpOffer(): Prisma.LevelUpOfferDelegate<ExtArgs, ClientOptions>;
 }
 
 export namespace Prisma {
@@ -1909,7 +1951,9 @@ export namespace Prisma {
     UserStats: 'UserStats',
     BruteStats: 'BruteStats',
     UserLevelUpStat: 'UserLevelUpStat',
-    BruteLevelUpStat: 'BruteLevelUpStat'
+    BruteLevelUpStat: 'BruteLevelUpStat',
+    CurrencyTransaction: 'CurrencyTransaction',
+    LevelUpOffer: 'LevelUpOffer'
   };
 
   export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -1928,7 +1972,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "user" | "accountActivitySample" | "accountObservation" | "userLog" | "brute" | "brutePet" | "bruteStartingStats" | "unlockedColors" | "fight" | "log" | "destinyChoice" | "tournament" | "tournamentAchievement" | "tournamentGold" | "tournamentXp" | "bruteRanking" | "titleRequirement" | "titleProgress" | "achievement" | "bruteReport" | "serverState" | "bannedWord" | "bannedIp" | "bannedFingerprint" | "knownFingerprint" | "sharedBrowser" | "sharedBrowserExemption" | "securityAction" | "bannedBrowser" | "multipleAccountCase" | "multipleAccountCaseAction" | "multipleAccountCaseReview" | "clan" | "clanThread" | "clanPost" | "bossDamage" | "clanWar" | "clanWarFighters" | "inventoryItem" | "release" | "event" | "notification" | "config" | "clanRole" | "userStats" | "bruteStats" | "userLevelUpStat" | "bruteLevelUpStat"
+      modelProps: "user" | "accountActivitySample" | "accountObservation" | "userLog" | "brute" | "brutePet" | "bruteStartingStats" | "unlockedColors" | "fight" | "log" | "destinyChoice" | "tournament" | "tournamentAchievement" | "tournamentGold" | "tournamentXp" | "bruteRanking" | "titleRequirement" | "titleProgress" | "achievement" | "bruteReport" | "serverState" | "bannedWord" | "bannedIp" | "bannedFingerprint" | "knownFingerprint" | "sharedBrowser" | "sharedBrowserExemption" | "securityAction" | "bannedBrowser" | "multipleAccountCase" | "multipleAccountCaseAction" | "multipleAccountCaseReview" | "clan" | "clanThread" | "clanPost" | "bossDamage" | "clanWar" | "clanWarFighters" | "inventoryItem" | "release" | "event" | "notification" | "config" | "clanRole" | "userStats" | "bruteStats" | "userLevelUpStat" | "bruteLevelUpStat" | "currencyTransaction" | "levelUpOffer"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -5484,6 +5528,154 @@ export namespace Prisma {
           }
         }
       }
+      CurrencyTransaction: {
+        payload: Prisma.$CurrencyTransactionPayload<ExtArgs>
+        fields: Prisma.CurrencyTransactionFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.CurrencyTransactionFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CurrencyTransactionPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.CurrencyTransactionFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CurrencyTransactionPayload>
+          }
+          findFirst: {
+            args: Prisma.CurrencyTransactionFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CurrencyTransactionPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.CurrencyTransactionFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CurrencyTransactionPayload>
+          }
+          findMany: {
+            args: Prisma.CurrencyTransactionFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CurrencyTransactionPayload>[]
+          }
+          create: {
+            args: Prisma.CurrencyTransactionCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CurrencyTransactionPayload>
+          }
+          createMany: {
+            args: Prisma.CurrencyTransactionCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.CurrencyTransactionCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CurrencyTransactionPayload>[]
+          }
+          delete: {
+            args: Prisma.CurrencyTransactionDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CurrencyTransactionPayload>
+          }
+          update: {
+            args: Prisma.CurrencyTransactionUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CurrencyTransactionPayload>
+          }
+          deleteMany: {
+            args: Prisma.CurrencyTransactionDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.CurrencyTransactionUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.CurrencyTransactionUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CurrencyTransactionPayload>[]
+          }
+          upsert: {
+            args: Prisma.CurrencyTransactionUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CurrencyTransactionPayload>
+          }
+          aggregate: {
+            args: Prisma.CurrencyTransactionAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateCurrencyTransaction>
+          }
+          groupBy: {
+            args: Prisma.CurrencyTransactionGroupByArgs<ExtArgs>
+            result: $Utils.Optional<CurrencyTransactionGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.CurrencyTransactionCountArgs<ExtArgs>
+            result: $Utils.Optional<CurrencyTransactionCountAggregateOutputType> | number
+          }
+        }
+      }
+      LevelUpOffer: {
+        payload: Prisma.$LevelUpOfferPayload<ExtArgs>
+        fields: Prisma.LevelUpOfferFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.LevelUpOfferFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LevelUpOfferPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.LevelUpOfferFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LevelUpOfferPayload>
+          }
+          findFirst: {
+            args: Prisma.LevelUpOfferFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LevelUpOfferPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.LevelUpOfferFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LevelUpOfferPayload>
+          }
+          findMany: {
+            args: Prisma.LevelUpOfferFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LevelUpOfferPayload>[]
+          }
+          create: {
+            args: Prisma.LevelUpOfferCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LevelUpOfferPayload>
+          }
+          createMany: {
+            args: Prisma.LevelUpOfferCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.LevelUpOfferCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LevelUpOfferPayload>[]
+          }
+          delete: {
+            args: Prisma.LevelUpOfferDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LevelUpOfferPayload>
+          }
+          update: {
+            args: Prisma.LevelUpOfferUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LevelUpOfferPayload>
+          }
+          deleteMany: {
+            args: Prisma.LevelUpOfferDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.LevelUpOfferUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.LevelUpOfferUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LevelUpOfferPayload>[]
+          }
+          upsert: {
+            args: Prisma.LevelUpOfferUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LevelUpOfferPayload>
+          }
+          aggregate: {
+            args: Prisma.LevelUpOfferAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateLevelUpOffer>
+          }
+          groupBy: {
+            args: Prisma.LevelUpOfferGroupByArgs<ExtArgs>
+            result: $Utils.Optional<LevelUpOfferGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.LevelUpOfferCountArgs<ExtArgs>
+            result: $Utils.Optional<LevelUpOfferCountAggregateOutputType> | number
+          }
+        }
+      }
     }
   } & {
     other: {
@@ -5628,6 +5820,8 @@ export namespace Prisma {
     bruteStats?: BruteStatsOmit
     userLevelUpStat?: UserLevelUpStatOmit
     bruteLevelUpStat?: BruteLevelUpStatOmit
+    currencyTransaction?: CurrencyTransactionOmit
+    levelUpOffer?: LevelUpOfferOmit
   }
 
   /* Types for Logging */
@@ -5725,6 +5919,7 @@ export namespace Prisma {
     logs: number
     stats: number
     levelUpStats: number
+    currencyTransactions: number
   }
 
   export type UserCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -5745,6 +5940,7 @@ export namespace Prisma {
     logs?: boolean | UserCountOutputTypeCountLogsArgs
     stats?: boolean | UserCountOutputTypeCountStatsArgs
     levelUpStats?: boolean | UserCountOutputTypeCountLevelUpStatsArgs
+    currencyTransactions?: boolean | UserCountOutputTypeCountCurrencyTransactionsArgs
   }
 
   // Custom InputTypes
@@ -5877,6 +6073,13 @@ export namespace Prisma {
     where?: UserLevelUpStatWhereInput
   }
 
+  /**
+   * UserCountOutputType without action
+   */
+  export type UserCountOutputTypeCountCurrencyTransactionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: CurrencyTransactionWhereInput
+  }
+
 
   /**
    * Count Type BruteCountOutputType
@@ -5889,6 +6092,7 @@ export namespace Prisma {
     fightsAsAdversary: number
     logs: number
     destinyChoices: number
+    levelUpOffers: number
     tournaments: number
     opponents: number
     opponentOf: number
@@ -5918,6 +6122,7 @@ export namespace Prisma {
     fightsAsAdversary?: boolean | BruteCountOutputTypeCountFightsAsAdversaryArgs
     logs?: boolean | BruteCountOutputTypeCountLogsArgs
     destinyChoices?: boolean | BruteCountOutputTypeCountDestinyChoicesArgs
+    levelUpOffers?: boolean | BruteCountOutputTypeCountLevelUpOffersArgs
     tournaments?: boolean | BruteCountOutputTypeCountTournamentsArgs
     opponents?: boolean | BruteCountOutputTypeCountOpponentsArgs
     opponentOf?: boolean | BruteCountOutputTypeCountOpponentOfArgs
@@ -5991,6 +6196,13 @@ export namespace Prisma {
    */
   export type BruteCountOutputTypeCountDestinyChoicesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: DestinyChoiceWhereInput
+  }
+
+  /**
+   * BruteCountOutputType without action
+   */
+  export type BruteCountOutputTypeCountLevelUpOffersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: LevelUpOfferWhereInput
   }
 
   /**
@@ -6642,6 +6854,7 @@ export namespace Prisma {
   export type UserAvgAggregateOutputType = {
     bruteLimit: number | null
     gold: number | null
+    diamonds: number | null
     fightSpeed: number | null
     transferedBrutesCount: number | null
   }
@@ -6649,6 +6862,7 @@ export namespace Prisma {
   export type UserSumAggregateOutputType = {
     bruteLimit: number | null
     gold: number | null
+    diamonds: number | null
     fightSpeed: number | null
     transferedBrutesCount: number | null
   }
@@ -6665,6 +6879,7 @@ export namespace Prisma {
     moderator: boolean | null
     bruteLimit: number | null
     gold: number | null
+    diamonds: number | null
     fightSpeed: number | null
     backgroundMusic: boolean | null
     dinorpgDone: Date | null
@@ -6693,6 +6908,7 @@ export namespace Prisma {
     moderator: boolean | null
     bruteLimit: number | null
     gold: number | null
+    diamonds: number | null
     fightSpeed: number | null
     backgroundMusic: boolean | null
     dinorpgDone: Date | null
@@ -6721,6 +6937,7 @@ export namespace Prisma {
     moderator: number
     bruteLimit: number
     gold: number
+    diamonds: number
     fightSpeed: number
     backgroundMusic: number
     dinorpgDone: number
@@ -6745,6 +6962,7 @@ export namespace Prisma {
   export type UserAvgAggregateInputType = {
     bruteLimit?: true
     gold?: true
+    diamonds?: true
     fightSpeed?: true
     transferedBrutesCount?: true
   }
@@ -6752,6 +6970,7 @@ export namespace Prisma {
   export type UserSumAggregateInputType = {
     bruteLimit?: true
     gold?: true
+    diamonds?: true
     fightSpeed?: true
     transferedBrutesCount?: true
   }
@@ -6768,6 +6987,7 @@ export namespace Prisma {
     moderator?: true
     bruteLimit?: true
     gold?: true
+    diamonds?: true
     fightSpeed?: true
     backgroundMusic?: true
     dinorpgDone?: true
@@ -6796,6 +7016,7 @@ export namespace Prisma {
     moderator?: true
     bruteLimit?: true
     gold?: true
+    diamonds?: true
     fightSpeed?: true
     backgroundMusic?: true
     dinorpgDone?: true
@@ -6824,6 +7045,7 @@ export namespace Prisma {
     moderator?: true
     bruteLimit?: true
     gold?: true
+    diamonds?: true
     fightSpeed?: true
     backgroundMusic?: true
     dinorpgDone?: true
@@ -6942,6 +7164,7 @@ export namespace Prisma {
     moderator: boolean
     bruteLimit: number
     gold: number
+    diamonds: number
     fightSpeed: number
     backgroundMusic: boolean
     dinorpgDone: Date | null
@@ -6992,6 +7215,7 @@ export namespace Prisma {
     moderator?: boolean
     bruteLimit?: boolean
     gold?: boolean
+    diamonds?: boolean
     fightSpeed?: boolean
     backgroundMusic?: boolean
     dinorpgDone?: boolean
@@ -7026,6 +7250,7 @@ export namespace Prisma {
     logs?: boolean | User$logsArgs<ExtArgs>
     stats?: boolean | User$statsArgs<ExtArgs>
     levelUpStats?: boolean | User$levelUpStatsArgs<ExtArgs>
+    currencyTransactions?: boolean | User$currencyTransactionsArgs<ExtArgs>
     sharedBrowser?: boolean | User$sharedBrowserArgs<ExtArgs>
     _count?: boolean | UserCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["user"]>
@@ -7042,6 +7267,7 @@ export namespace Prisma {
     moderator?: boolean
     bruteLimit?: boolean
     gold?: boolean
+    diamonds?: boolean
     fightSpeed?: boolean
     backgroundMusic?: boolean
     dinorpgDone?: boolean
@@ -7074,6 +7300,7 @@ export namespace Prisma {
     moderator?: boolean
     bruteLimit?: boolean
     gold?: boolean
+    diamonds?: boolean
     fightSpeed?: boolean
     backgroundMusic?: boolean
     dinorpgDone?: boolean
@@ -7106,6 +7333,7 @@ export namespace Prisma {
     moderator?: boolean
     bruteLimit?: boolean
     gold?: boolean
+    diamonds?: boolean
     fightSpeed?: boolean
     backgroundMusic?: boolean
     dinorpgDone?: boolean
@@ -7125,7 +7353,7 @@ export namespace Prisma {
     sharedBrowserId?: boolean
   }
 
-  export type UserOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "appealReference" | "lang" | "name" | "username" | "email" | "passwordHash" | "admin" | "moderator" | "bruteLimit" | "gold" | "fightSpeed" | "backgroundMusic" | "dinorpgDone" | "ips" | "fingerprints" | "browserIds" | "createdAt" | "bannedAt" | "banReason" | "banAppealCode" | "displayVersusPage" | "alwaysDisplayScrubber" | "displayOpponentDetails" | "transferedBrutesCount" | "termsAccepted" | "lastSeen" | "sharedBrowserId", ExtArgs["result"]["user"]>
+  export type UserOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "appealReference" | "lang" | "name" | "username" | "email" | "passwordHash" | "admin" | "moderator" | "bruteLimit" | "gold" | "diamonds" | "fightSpeed" | "backgroundMusic" | "dinorpgDone" | "ips" | "fingerprints" | "browserIds" | "createdAt" | "bannedAt" | "banReason" | "banAppealCode" | "displayVersusPage" | "alwaysDisplayScrubber" | "displayOpponentDetails" | "transferedBrutesCount" | "termsAccepted" | "lastSeen" | "sharedBrowserId", ExtArgs["result"]["user"]>
   export type UserInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     accountObservations?: boolean | User$accountObservationsArgs<ExtArgs>
     accountActivitySamples?: boolean | User$accountActivitySamplesArgs<ExtArgs>
@@ -7144,6 +7372,7 @@ export namespace Prisma {
     logs?: boolean | User$logsArgs<ExtArgs>
     stats?: boolean | User$statsArgs<ExtArgs>
     levelUpStats?: boolean | User$levelUpStatsArgs<ExtArgs>
+    currencyTransactions?: boolean | User$currencyTransactionsArgs<ExtArgs>
     sharedBrowser?: boolean | User$sharedBrowserArgs<ExtArgs>
     _count?: boolean | UserCountOutputTypeDefaultArgs<ExtArgs>
   }
@@ -7174,6 +7403,7 @@ export namespace Prisma {
       logs: Prisma.$UserLogPayload<ExtArgs>[]
       stats: Prisma.$UserStatsPayload<ExtArgs>[]
       levelUpStats: Prisma.$UserLevelUpStatPayload<ExtArgs>[]
+      currencyTransactions: Prisma.$CurrencyTransactionPayload<ExtArgs>[]
       sharedBrowser: Prisma.$SharedBrowserPayload<ExtArgs> | null
     }
     scalars: $Extensions.GetPayloadResult<{
@@ -7188,6 +7418,7 @@ export namespace Prisma {
       moderator: boolean
       bruteLimit: number
       gold: number
+      diamonds: number
       fightSpeed: number
       backgroundMusic: boolean
       dinorpgDone: Date | null
@@ -7616,6 +7847,7 @@ export namespace Prisma {
     logs<T extends User$logsArgs<ExtArgs> = {}>(args?: Subset<T, User$logsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$UserLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     stats<T extends User$statsArgs<ExtArgs> = {}>(args?: Subset<T, User$statsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$UserStatsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     levelUpStats<T extends User$levelUpStatsArgs<ExtArgs> = {}>(args?: Subset<T, User$levelUpStatsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$UserLevelUpStatPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    currencyTransactions<T extends User$currencyTransactionsArgs<ExtArgs> = {}>(args?: Subset<T, User$currencyTransactionsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CurrencyTransactionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     sharedBrowser<T extends User$sharedBrowserArgs<ExtArgs> = {}>(args?: Subset<T, User$sharedBrowserArgs<ExtArgs>>): Prisma__SharedBrowserClient<$Result.GetResult<Prisma.$SharedBrowserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -7657,6 +7889,7 @@ export namespace Prisma {
     readonly moderator: FieldRef<"User", 'Boolean'>
     readonly bruteLimit: FieldRef<"User", 'Int'>
     readonly gold: FieldRef<"User", 'Int'>
+    readonly diamonds: FieldRef<"User", 'Int'>
     readonly fightSpeed: FieldRef<"User", 'Int'>
     readonly backgroundMusic: FieldRef<"User", 'Boolean'>
     readonly dinorpgDone: FieldRef<"User", 'DateTime'>
@@ -8484,6 +8717,30 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: UserLevelUpStatScalarFieldEnum | UserLevelUpStatScalarFieldEnum[]
+  }
+
+  /**
+   * User.currencyTransactions
+   */
+  export type User$currencyTransactionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CurrencyTransaction
+     */
+    select?: CurrencyTransactionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CurrencyTransaction
+     */
+    omit?: CurrencyTransactionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CurrencyTransactionInclude<ExtArgs> | null
+    where?: CurrencyTransactionWhereInput
+    orderBy?: CurrencyTransactionOrderByWithRelationInput | CurrencyTransactionOrderByWithRelationInput[]
+    cursor?: CurrencyTransactionWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: CurrencyTransactionScalarFieldEnum | CurrencyTransactionScalarFieldEnum[]
   }
 
   /**
@@ -12689,6 +12946,7 @@ export namespace Prisma {
     fightsAsAdversary?: boolean | Brute$fightsAsAdversaryArgs<ExtArgs>
     logs?: boolean | Brute$logsArgs<ExtArgs>
     destinyChoices?: boolean | Brute$destinyChoicesArgs<ExtArgs>
+    levelUpOffers?: boolean | Brute$levelUpOffersArgs<ExtArgs>
     tournaments?: boolean | Brute$tournamentsArgs<ExtArgs>
     opponents?: boolean | Brute$opponentsArgs<ExtArgs>
     opponentOf?: boolean | Brute$opponentOfArgs<ExtArgs>
@@ -12930,6 +13188,7 @@ export namespace Prisma {
     fightsAsAdversary?: boolean | Brute$fightsAsAdversaryArgs<ExtArgs>
     logs?: boolean | Brute$logsArgs<ExtArgs>
     destinyChoices?: boolean | Brute$destinyChoicesArgs<ExtArgs>
+    levelUpOffers?: boolean | Brute$levelUpOffersArgs<ExtArgs>
     tournaments?: boolean | Brute$tournamentsArgs<ExtArgs>
     opponents?: boolean | Brute$opponentsArgs<ExtArgs>
     opponentOf?: boolean | Brute$opponentOfArgs<ExtArgs>
@@ -12987,6 +13246,7 @@ export namespace Prisma {
       fightsAsAdversary: Prisma.$FightPayload<ExtArgs>[]
       logs: Prisma.$LogPayload<ExtArgs>[]
       destinyChoices: Prisma.$DestinyChoicePayload<ExtArgs>[]
+      levelUpOffers: Prisma.$LevelUpOfferPayload<ExtArgs>[]
       tournaments: Prisma.$TournamentPayload<ExtArgs>[]
       opponents: Prisma.$BrutePayload<ExtArgs>[]
       opponentOf: Prisma.$BrutePayload<ExtArgs>[]
@@ -13478,6 +13738,7 @@ export namespace Prisma {
     fightsAsAdversary<T extends Brute$fightsAsAdversaryArgs<ExtArgs> = {}>(args?: Subset<T, Brute$fightsAsAdversaryArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$FightPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     logs<T extends Brute$logsArgs<ExtArgs> = {}>(args?: Subset<T, Brute$logsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$LogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     destinyChoices<T extends Brute$destinyChoicesArgs<ExtArgs> = {}>(args?: Subset<T, Brute$destinyChoicesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DestinyChoicePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    levelUpOffers<T extends Brute$levelUpOffersArgs<ExtArgs> = {}>(args?: Subset<T, Brute$levelUpOffersArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$LevelUpOfferPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     tournaments<T extends Brute$tournamentsArgs<ExtArgs> = {}>(args?: Subset<T, Brute$tournamentsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TournamentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     opponents<T extends Brute$opponentsArgs<ExtArgs> = {}>(args?: Subset<T, Brute$opponentsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$BrutePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     opponentOf<T extends Brute$opponentOfArgs<ExtArgs> = {}>(args?: Subset<T, Brute$opponentOfArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$BrutePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -14196,6 +14457,30 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: DestinyChoiceScalarFieldEnum | DestinyChoiceScalarFieldEnum[]
+  }
+
+  /**
+   * Brute.levelUpOffers
+   */
+  export type Brute$levelUpOffersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LevelUpOffer
+     */
+    select?: LevelUpOfferSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LevelUpOffer
+     */
+    omit?: LevelUpOfferOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LevelUpOfferInclude<ExtArgs> | null
+    where?: LevelUpOfferWhereInput
+    orderBy?: LevelUpOfferOrderByWithRelationInput | LevelUpOfferOrderByWithRelationInput[]
+    cursor?: LevelUpOfferWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: LevelUpOfferScalarFieldEnum | LevelUpOfferScalarFieldEnum[]
   }
 
   /**
@@ -63564,6 +63849,2337 @@ export namespace Prisma {
 
 
   /**
+   * Model CurrencyTransaction
+   */
+
+  export type AggregateCurrencyTransaction = {
+    _count: CurrencyTransactionCountAggregateOutputType | null
+    _avg: CurrencyTransactionAvgAggregateOutputType | null
+    _sum: CurrencyTransactionSumAggregateOutputType | null
+    _min: CurrencyTransactionMinAggregateOutputType | null
+    _max: CurrencyTransactionMaxAggregateOutputType | null
+  }
+
+  export type CurrencyTransactionAvgAggregateOutputType = {
+    amount: number | null
+    balanceAfter: number | null
+  }
+
+  export type CurrencyTransactionSumAggregateOutputType = {
+    amount: number | null
+    balanceAfter: number | null
+  }
+
+  export type CurrencyTransactionMinAggregateOutputType = {
+    id: string | null
+    userId: string | null
+    currency: $Enums.CurrencyType | null
+    amount: number | null
+    balanceAfter: number | null
+    reason: string | null
+    createdAt: Date | null
+  }
+
+  export type CurrencyTransactionMaxAggregateOutputType = {
+    id: string | null
+    userId: string | null
+    currency: $Enums.CurrencyType | null
+    amount: number | null
+    balanceAfter: number | null
+    reason: string | null
+    createdAt: Date | null
+  }
+
+  export type CurrencyTransactionCountAggregateOutputType = {
+    id: number
+    userId: number
+    currency: number
+    amount: number
+    balanceAfter: number
+    reason: number
+    metadata: number
+    createdAt: number
+    _all: number
+  }
+
+
+  export type CurrencyTransactionAvgAggregateInputType = {
+    amount?: true
+    balanceAfter?: true
+  }
+
+  export type CurrencyTransactionSumAggregateInputType = {
+    amount?: true
+    balanceAfter?: true
+  }
+
+  export type CurrencyTransactionMinAggregateInputType = {
+    id?: true
+    userId?: true
+    currency?: true
+    amount?: true
+    balanceAfter?: true
+    reason?: true
+    createdAt?: true
+  }
+
+  export type CurrencyTransactionMaxAggregateInputType = {
+    id?: true
+    userId?: true
+    currency?: true
+    amount?: true
+    balanceAfter?: true
+    reason?: true
+    createdAt?: true
+  }
+
+  export type CurrencyTransactionCountAggregateInputType = {
+    id?: true
+    userId?: true
+    currency?: true
+    amount?: true
+    balanceAfter?: true
+    reason?: true
+    metadata?: true
+    createdAt?: true
+    _all?: true
+  }
+
+  export type CurrencyTransactionAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which CurrencyTransaction to aggregate.
+     */
+    where?: CurrencyTransactionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of CurrencyTransactions to fetch.
+     */
+    orderBy?: CurrencyTransactionOrderByWithRelationInput | CurrencyTransactionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: CurrencyTransactionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` CurrencyTransactions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` CurrencyTransactions.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned CurrencyTransactions
+    **/
+    _count?: true | CurrencyTransactionCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: CurrencyTransactionAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: CurrencyTransactionSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: CurrencyTransactionMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: CurrencyTransactionMaxAggregateInputType
+  }
+
+  export type GetCurrencyTransactionAggregateType<T extends CurrencyTransactionAggregateArgs> = {
+        [P in keyof T & keyof AggregateCurrencyTransaction]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateCurrencyTransaction[P]>
+      : GetScalarType<T[P], AggregateCurrencyTransaction[P]>
+  }
+
+
+
+
+  export type CurrencyTransactionGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: CurrencyTransactionWhereInput
+    orderBy?: CurrencyTransactionOrderByWithAggregationInput | CurrencyTransactionOrderByWithAggregationInput[]
+    by: CurrencyTransactionScalarFieldEnum[] | CurrencyTransactionScalarFieldEnum
+    having?: CurrencyTransactionScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: CurrencyTransactionCountAggregateInputType | true
+    _avg?: CurrencyTransactionAvgAggregateInputType
+    _sum?: CurrencyTransactionSumAggregateInputType
+    _min?: CurrencyTransactionMinAggregateInputType
+    _max?: CurrencyTransactionMaxAggregateInputType
+  }
+
+  export type CurrencyTransactionGroupByOutputType = {
+    id: string
+    userId: string
+    currency: $Enums.CurrencyType
+    amount: number
+    balanceAfter: number
+    reason: string
+    metadata: JsonValue | null
+    createdAt: Date
+    _count: CurrencyTransactionCountAggregateOutputType | null
+    _avg: CurrencyTransactionAvgAggregateOutputType | null
+    _sum: CurrencyTransactionSumAggregateOutputType | null
+    _min: CurrencyTransactionMinAggregateOutputType | null
+    _max: CurrencyTransactionMaxAggregateOutputType | null
+  }
+
+  type GetCurrencyTransactionGroupByPayload<T extends CurrencyTransactionGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<CurrencyTransactionGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof CurrencyTransactionGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], CurrencyTransactionGroupByOutputType[P]>
+            : GetScalarType<T[P], CurrencyTransactionGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type CurrencyTransactionSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    currency?: boolean
+    amount?: boolean
+    balanceAfter?: boolean
+    reason?: boolean
+    metadata?: boolean
+    createdAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["currencyTransaction"]>
+
+  export type CurrencyTransactionSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    currency?: boolean
+    amount?: boolean
+    balanceAfter?: boolean
+    reason?: boolean
+    metadata?: boolean
+    createdAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["currencyTransaction"]>
+
+  export type CurrencyTransactionSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    currency?: boolean
+    amount?: boolean
+    balanceAfter?: boolean
+    reason?: boolean
+    metadata?: boolean
+    createdAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["currencyTransaction"]>
+
+  export type CurrencyTransactionSelectScalar = {
+    id?: boolean
+    userId?: boolean
+    currency?: boolean
+    amount?: boolean
+    balanceAfter?: boolean
+    reason?: boolean
+    metadata?: boolean
+    createdAt?: boolean
+  }
+
+  export type CurrencyTransactionOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "userId" | "currency" | "amount" | "balanceAfter" | "reason" | "metadata" | "createdAt", ExtArgs["result"]["currencyTransaction"]>
+  export type CurrencyTransactionInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+  export type CurrencyTransactionIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+  export type CurrencyTransactionIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+
+  export type $CurrencyTransactionPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "CurrencyTransaction"
+    objects: {
+      user: Prisma.$UserPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      userId: string
+      currency: $Enums.CurrencyType
+      amount: number
+      balanceAfter: number
+      reason: string
+      metadata: Prisma.JsonValue | null
+      createdAt: Date
+    }, ExtArgs["result"]["currencyTransaction"]>
+    composites: {}
+  }
+
+  type CurrencyTransactionGetPayload<S extends boolean | null | undefined | CurrencyTransactionDefaultArgs> = $Result.GetResult<Prisma.$CurrencyTransactionPayload, S>
+
+  type CurrencyTransactionCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<CurrencyTransactionFindManyArgs, 'select' | 'include' | 'distinct' | 'omit' | 'relationLoadStrategy'> & {
+      select?: CurrencyTransactionCountAggregateInputType | true
+    }
+
+  export interface CurrencyTransactionDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['CurrencyTransaction'], meta: { name: 'CurrencyTransaction' } }
+    /**
+     * Find zero or one CurrencyTransaction that matches the filter.
+     * @param {CurrencyTransactionFindUniqueArgs} args - Arguments to find a CurrencyTransaction
+     * @example
+     * // Get one CurrencyTransaction
+     * const currencyTransaction = await prisma.currencyTransaction.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends CurrencyTransactionFindUniqueArgs>(args: SelectSubset<T, CurrencyTransactionFindUniqueArgs<ExtArgs>>): Prisma__CurrencyTransactionClient<$Result.GetResult<Prisma.$CurrencyTransactionPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one CurrencyTransaction that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {CurrencyTransactionFindUniqueOrThrowArgs} args - Arguments to find a CurrencyTransaction
+     * @example
+     * // Get one CurrencyTransaction
+     * const currencyTransaction = await prisma.currencyTransaction.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends CurrencyTransactionFindUniqueOrThrowArgs>(args: SelectSubset<T, CurrencyTransactionFindUniqueOrThrowArgs<ExtArgs>>): Prisma__CurrencyTransactionClient<$Result.GetResult<Prisma.$CurrencyTransactionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first CurrencyTransaction that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CurrencyTransactionFindFirstArgs} args - Arguments to find a CurrencyTransaction
+     * @example
+     * // Get one CurrencyTransaction
+     * const currencyTransaction = await prisma.currencyTransaction.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends CurrencyTransactionFindFirstArgs>(args?: SelectSubset<T, CurrencyTransactionFindFirstArgs<ExtArgs>>): Prisma__CurrencyTransactionClient<$Result.GetResult<Prisma.$CurrencyTransactionPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first CurrencyTransaction that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CurrencyTransactionFindFirstOrThrowArgs} args - Arguments to find a CurrencyTransaction
+     * @example
+     * // Get one CurrencyTransaction
+     * const currencyTransaction = await prisma.currencyTransaction.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends CurrencyTransactionFindFirstOrThrowArgs>(args?: SelectSubset<T, CurrencyTransactionFindFirstOrThrowArgs<ExtArgs>>): Prisma__CurrencyTransactionClient<$Result.GetResult<Prisma.$CurrencyTransactionPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more CurrencyTransactions that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CurrencyTransactionFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all CurrencyTransactions
+     * const currencyTransactions = await prisma.currencyTransaction.findMany()
+     * 
+     * // Get first 10 CurrencyTransactions
+     * const currencyTransactions = await prisma.currencyTransaction.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const currencyTransactionWithIdOnly = await prisma.currencyTransaction.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends CurrencyTransactionFindManyArgs>(args?: SelectSubset<T, CurrencyTransactionFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CurrencyTransactionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a CurrencyTransaction.
+     * @param {CurrencyTransactionCreateArgs} args - Arguments to create a CurrencyTransaction.
+     * @example
+     * // Create one CurrencyTransaction
+     * const CurrencyTransaction = await prisma.currencyTransaction.create({
+     *   data: {
+     *     // ... data to create a CurrencyTransaction
+     *   }
+     * })
+     * 
+     */
+    create<T extends CurrencyTransactionCreateArgs>(args: SelectSubset<T, CurrencyTransactionCreateArgs<ExtArgs>>): Prisma__CurrencyTransactionClient<$Result.GetResult<Prisma.$CurrencyTransactionPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many CurrencyTransactions.
+     * @param {CurrencyTransactionCreateManyArgs} args - Arguments to create many CurrencyTransactions.
+     * @example
+     * // Create many CurrencyTransactions
+     * const currencyTransaction = await prisma.currencyTransaction.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends CurrencyTransactionCreateManyArgs>(args?: SelectSubset<T, CurrencyTransactionCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many CurrencyTransactions and returns the data saved in the database.
+     * @param {CurrencyTransactionCreateManyAndReturnArgs} args - Arguments to create many CurrencyTransactions.
+     * @example
+     * // Create many CurrencyTransactions
+     * const currencyTransaction = await prisma.currencyTransaction.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many CurrencyTransactions and only return the `id`
+     * const currencyTransactionWithIdOnly = await prisma.currencyTransaction.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends CurrencyTransactionCreateManyAndReturnArgs>(args?: SelectSubset<T, CurrencyTransactionCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CurrencyTransactionPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a CurrencyTransaction.
+     * @param {CurrencyTransactionDeleteArgs} args - Arguments to delete one CurrencyTransaction.
+     * @example
+     * // Delete one CurrencyTransaction
+     * const CurrencyTransaction = await prisma.currencyTransaction.delete({
+     *   where: {
+     *     // ... filter to delete one CurrencyTransaction
+     *   }
+     * })
+     * 
+     */
+    delete<T extends CurrencyTransactionDeleteArgs>(args: SelectSubset<T, CurrencyTransactionDeleteArgs<ExtArgs>>): Prisma__CurrencyTransactionClient<$Result.GetResult<Prisma.$CurrencyTransactionPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one CurrencyTransaction.
+     * @param {CurrencyTransactionUpdateArgs} args - Arguments to update one CurrencyTransaction.
+     * @example
+     * // Update one CurrencyTransaction
+     * const currencyTransaction = await prisma.currencyTransaction.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends CurrencyTransactionUpdateArgs>(args: SelectSubset<T, CurrencyTransactionUpdateArgs<ExtArgs>>): Prisma__CurrencyTransactionClient<$Result.GetResult<Prisma.$CurrencyTransactionPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more CurrencyTransactions.
+     * @param {CurrencyTransactionDeleteManyArgs} args - Arguments to filter CurrencyTransactions to delete.
+     * @example
+     * // Delete a few CurrencyTransactions
+     * const { count } = await prisma.currencyTransaction.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends CurrencyTransactionDeleteManyArgs>(args?: SelectSubset<T, CurrencyTransactionDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more CurrencyTransactions.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CurrencyTransactionUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many CurrencyTransactions
+     * const currencyTransaction = await prisma.currencyTransaction.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends CurrencyTransactionUpdateManyArgs>(args: SelectSubset<T, CurrencyTransactionUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more CurrencyTransactions and returns the data updated in the database.
+     * @param {CurrencyTransactionUpdateManyAndReturnArgs} args - Arguments to update many CurrencyTransactions.
+     * @example
+     * // Update many CurrencyTransactions
+     * const currencyTransaction = await prisma.currencyTransaction.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more CurrencyTransactions and only return the `id`
+     * const currencyTransactionWithIdOnly = await prisma.currencyTransaction.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends CurrencyTransactionUpdateManyAndReturnArgs>(args: SelectSubset<T, CurrencyTransactionUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CurrencyTransactionPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one CurrencyTransaction.
+     * @param {CurrencyTransactionUpsertArgs} args - Arguments to update or create a CurrencyTransaction.
+     * @example
+     * // Update or create a CurrencyTransaction
+     * const currencyTransaction = await prisma.currencyTransaction.upsert({
+     *   create: {
+     *     // ... data to create a CurrencyTransaction
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the CurrencyTransaction we want to update
+     *   }
+     * })
+     */
+    upsert<T extends CurrencyTransactionUpsertArgs>(args: SelectSubset<T, CurrencyTransactionUpsertArgs<ExtArgs>>): Prisma__CurrencyTransactionClient<$Result.GetResult<Prisma.$CurrencyTransactionPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of CurrencyTransactions.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CurrencyTransactionCountArgs} args - Arguments to filter CurrencyTransactions to count.
+     * @example
+     * // Count the number of CurrencyTransactions
+     * const count = await prisma.currencyTransaction.count({
+     *   where: {
+     *     // ... the filter for the CurrencyTransactions we want to count
+     *   }
+     * })
+    **/
+    count<T extends CurrencyTransactionCountArgs>(
+      args?: Subset<T, CurrencyTransactionCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], CurrencyTransactionCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a CurrencyTransaction.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CurrencyTransactionAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends CurrencyTransactionAggregateArgs>(args: Subset<T, CurrencyTransactionAggregateArgs>): Prisma.PrismaPromise<GetCurrencyTransactionAggregateType<T>>
+
+    /**
+     * Group by CurrencyTransaction.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CurrencyTransactionGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends CurrencyTransactionGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: CurrencyTransactionGroupByArgs['orderBy'] }
+        : { orderBy?: CurrencyTransactionGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, CurrencyTransactionGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetCurrencyTransactionGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the CurrencyTransaction model
+   */
+  readonly fields: CurrencyTransactionFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for CurrencyTransaction.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__CurrencyTransactionClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    user<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the CurrencyTransaction model
+   */
+  interface CurrencyTransactionFieldRefs {
+    readonly id: FieldRef<"CurrencyTransaction", 'String'>
+    readonly userId: FieldRef<"CurrencyTransaction", 'String'>
+    readonly currency: FieldRef<"CurrencyTransaction", 'CurrencyType'>
+    readonly amount: FieldRef<"CurrencyTransaction", 'Int'>
+    readonly balanceAfter: FieldRef<"CurrencyTransaction", 'Int'>
+    readonly reason: FieldRef<"CurrencyTransaction", 'String'>
+    readonly metadata: FieldRef<"CurrencyTransaction", 'Json'>
+    readonly createdAt: FieldRef<"CurrencyTransaction", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * CurrencyTransaction findUnique
+   */
+  export type CurrencyTransactionFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CurrencyTransaction
+     */
+    select?: CurrencyTransactionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CurrencyTransaction
+     */
+    omit?: CurrencyTransactionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CurrencyTransactionInclude<ExtArgs> | null
+    /**
+     * Filter, which CurrencyTransaction to fetch.
+     */
+    where: CurrencyTransactionWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * CurrencyTransaction findUniqueOrThrow
+   */
+  export type CurrencyTransactionFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CurrencyTransaction
+     */
+    select?: CurrencyTransactionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CurrencyTransaction
+     */
+    omit?: CurrencyTransactionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CurrencyTransactionInclude<ExtArgs> | null
+    /**
+     * Filter, which CurrencyTransaction to fetch.
+     */
+    where: CurrencyTransactionWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * CurrencyTransaction findFirst
+   */
+  export type CurrencyTransactionFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CurrencyTransaction
+     */
+    select?: CurrencyTransactionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CurrencyTransaction
+     */
+    omit?: CurrencyTransactionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CurrencyTransactionInclude<ExtArgs> | null
+    /**
+     * Filter, which CurrencyTransaction to fetch.
+     */
+    where?: CurrencyTransactionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of CurrencyTransactions to fetch.
+     */
+    orderBy?: CurrencyTransactionOrderByWithRelationInput | CurrencyTransactionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for CurrencyTransactions.
+     */
+    cursor?: CurrencyTransactionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` CurrencyTransactions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` CurrencyTransactions.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of CurrencyTransactions.
+     */
+    distinct?: CurrencyTransactionScalarFieldEnum | CurrencyTransactionScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * CurrencyTransaction findFirstOrThrow
+   */
+  export type CurrencyTransactionFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CurrencyTransaction
+     */
+    select?: CurrencyTransactionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CurrencyTransaction
+     */
+    omit?: CurrencyTransactionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CurrencyTransactionInclude<ExtArgs> | null
+    /**
+     * Filter, which CurrencyTransaction to fetch.
+     */
+    where?: CurrencyTransactionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of CurrencyTransactions to fetch.
+     */
+    orderBy?: CurrencyTransactionOrderByWithRelationInput | CurrencyTransactionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for CurrencyTransactions.
+     */
+    cursor?: CurrencyTransactionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` CurrencyTransactions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` CurrencyTransactions.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of CurrencyTransactions.
+     */
+    distinct?: CurrencyTransactionScalarFieldEnum | CurrencyTransactionScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * CurrencyTransaction findMany
+   */
+  export type CurrencyTransactionFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CurrencyTransaction
+     */
+    select?: CurrencyTransactionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CurrencyTransaction
+     */
+    omit?: CurrencyTransactionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CurrencyTransactionInclude<ExtArgs> | null
+    /**
+     * Filter, which CurrencyTransactions to fetch.
+     */
+    where?: CurrencyTransactionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of CurrencyTransactions to fetch.
+     */
+    orderBy?: CurrencyTransactionOrderByWithRelationInput | CurrencyTransactionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing CurrencyTransactions.
+     */
+    cursor?: CurrencyTransactionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` CurrencyTransactions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` CurrencyTransactions.
+     */
+    skip?: number
+    distinct?: CurrencyTransactionScalarFieldEnum | CurrencyTransactionScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * CurrencyTransaction create
+   */
+  export type CurrencyTransactionCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CurrencyTransaction
+     */
+    select?: CurrencyTransactionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CurrencyTransaction
+     */
+    omit?: CurrencyTransactionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CurrencyTransactionInclude<ExtArgs> | null
+    /**
+     * The data needed to create a CurrencyTransaction.
+     */
+    data: XOR<CurrencyTransactionCreateInput, CurrencyTransactionUncheckedCreateInput>
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * CurrencyTransaction createMany
+   */
+  export type CurrencyTransactionCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many CurrencyTransactions.
+     */
+    data: CurrencyTransactionCreateManyInput | CurrencyTransactionCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * CurrencyTransaction createManyAndReturn
+   */
+  export type CurrencyTransactionCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CurrencyTransaction
+     */
+    select?: CurrencyTransactionSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the CurrencyTransaction
+     */
+    omit?: CurrencyTransactionOmit<ExtArgs> | null
+    /**
+     * The data used to create many CurrencyTransactions.
+     */
+    data: CurrencyTransactionCreateManyInput | CurrencyTransactionCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CurrencyTransactionIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * CurrencyTransaction update
+   */
+  export type CurrencyTransactionUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CurrencyTransaction
+     */
+    select?: CurrencyTransactionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CurrencyTransaction
+     */
+    omit?: CurrencyTransactionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CurrencyTransactionInclude<ExtArgs> | null
+    /**
+     * The data needed to update a CurrencyTransaction.
+     */
+    data: XOR<CurrencyTransactionUpdateInput, CurrencyTransactionUncheckedUpdateInput>
+    /**
+     * Choose, which CurrencyTransaction to update.
+     */
+    where: CurrencyTransactionWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * CurrencyTransaction updateMany
+   */
+  export type CurrencyTransactionUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update CurrencyTransactions.
+     */
+    data: XOR<CurrencyTransactionUpdateManyMutationInput, CurrencyTransactionUncheckedUpdateManyInput>
+    /**
+     * Filter which CurrencyTransactions to update
+     */
+    where?: CurrencyTransactionWhereInput
+    /**
+     * Limit how many CurrencyTransactions to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * CurrencyTransaction updateManyAndReturn
+   */
+  export type CurrencyTransactionUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CurrencyTransaction
+     */
+    select?: CurrencyTransactionSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the CurrencyTransaction
+     */
+    omit?: CurrencyTransactionOmit<ExtArgs> | null
+    /**
+     * The data used to update CurrencyTransactions.
+     */
+    data: XOR<CurrencyTransactionUpdateManyMutationInput, CurrencyTransactionUncheckedUpdateManyInput>
+    /**
+     * Filter which CurrencyTransactions to update
+     */
+    where?: CurrencyTransactionWhereInput
+    /**
+     * Limit how many CurrencyTransactions to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CurrencyTransactionIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * CurrencyTransaction upsert
+   */
+  export type CurrencyTransactionUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CurrencyTransaction
+     */
+    select?: CurrencyTransactionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CurrencyTransaction
+     */
+    omit?: CurrencyTransactionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CurrencyTransactionInclude<ExtArgs> | null
+    /**
+     * The filter to search for the CurrencyTransaction to update in case it exists.
+     */
+    where: CurrencyTransactionWhereUniqueInput
+    /**
+     * In case the CurrencyTransaction found by the `where` argument doesn't exist, create a new CurrencyTransaction with this data.
+     */
+    create: XOR<CurrencyTransactionCreateInput, CurrencyTransactionUncheckedCreateInput>
+    /**
+     * In case the CurrencyTransaction was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<CurrencyTransactionUpdateInput, CurrencyTransactionUncheckedUpdateInput>
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * CurrencyTransaction delete
+   */
+  export type CurrencyTransactionDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CurrencyTransaction
+     */
+    select?: CurrencyTransactionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CurrencyTransaction
+     */
+    omit?: CurrencyTransactionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CurrencyTransactionInclude<ExtArgs> | null
+    /**
+     * Filter which CurrencyTransaction to delete.
+     */
+    where: CurrencyTransactionWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * CurrencyTransaction deleteMany
+   */
+  export type CurrencyTransactionDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which CurrencyTransactions to delete
+     */
+    where?: CurrencyTransactionWhereInput
+    /**
+     * Limit how many CurrencyTransactions to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * CurrencyTransaction without action
+   */
+  export type CurrencyTransactionDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CurrencyTransaction
+     */
+    select?: CurrencyTransactionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CurrencyTransaction
+     */
+    omit?: CurrencyTransactionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CurrencyTransactionInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model LevelUpOffer
+   */
+
+  export type AggregateLevelUpOffer = {
+    _count: LevelUpOfferCountAggregateOutputType | null
+    _avg: LevelUpOfferAvgAggregateOutputType | null
+    _sum: LevelUpOfferSumAggregateOutputType | null
+    _min: LevelUpOfferMinAggregateOutputType | null
+    _max: LevelUpOfferMaxAggregateOutputType | null
+  }
+
+  export type LevelUpOfferAvgAggregateOutputType = {
+    targetLevel: number | null
+    resets: number | null
+    goldRerollsUsed: number | null
+    diamondRerollsUsed: number | null
+    chosenOptionIndex: number | null
+  }
+
+  export type LevelUpOfferSumAggregateOutputType = {
+    targetLevel: number | null
+    resets: number | null
+    goldRerollsUsed: number | null
+    diamondRerollsUsed: number | null
+    chosenOptionIndex: number | null
+  }
+
+  export type LevelUpOfferMinAggregateOutputType = {
+    id: string | null
+    bruteId: string | null
+    targetLevel: number | null
+    resets: number | null
+    goldRerollsUsed: number | null
+    diamondRerollsUsed: number | null
+    consumedAt: Date | null
+    chosenOptionIndex: number | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type LevelUpOfferMaxAggregateOutputType = {
+    id: string | null
+    bruteId: string | null
+    targetLevel: number | null
+    resets: number | null
+    goldRerollsUsed: number | null
+    diamondRerollsUsed: number | null
+    consumedAt: Date | null
+    chosenOptionIndex: number | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type LevelUpOfferCountAggregateOutputType = {
+    id: number
+    bruteId: number
+    targetLevel: number
+    resets: number
+    options: number
+    goldRerollsUsed: number
+    diamondRerollsUsed: number
+    consumedAt: number
+    chosenOptionIndex: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type LevelUpOfferAvgAggregateInputType = {
+    targetLevel?: true
+    resets?: true
+    goldRerollsUsed?: true
+    diamondRerollsUsed?: true
+    chosenOptionIndex?: true
+  }
+
+  export type LevelUpOfferSumAggregateInputType = {
+    targetLevel?: true
+    resets?: true
+    goldRerollsUsed?: true
+    diamondRerollsUsed?: true
+    chosenOptionIndex?: true
+  }
+
+  export type LevelUpOfferMinAggregateInputType = {
+    id?: true
+    bruteId?: true
+    targetLevel?: true
+    resets?: true
+    goldRerollsUsed?: true
+    diamondRerollsUsed?: true
+    consumedAt?: true
+    chosenOptionIndex?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type LevelUpOfferMaxAggregateInputType = {
+    id?: true
+    bruteId?: true
+    targetLevel?: true
+    resets?: true
+    goldRerollsUsed?: true
+    diamondRerollsUsed?: true
+    consumedAt?: true
+    chosenOptionIndex?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type LevelUpOfferCountAggregateInputType = {
+    id?: true
+    bruteId?: true
+    targetLevel?: true
+    resets?: true
+    options?: true
+    goldRerollsUsed?: true
+    diamondRerollsUsed?: true
+    consumedAt?: true
+    chosenOptionIndex?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type LevelUpOfferAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which LevelUpOffer to aggregate.
+     */
+    where?: LevelUpOfferWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of LevelUpOffers to fetch.
+     */
+    orderBy?: LevelUpOfferOrderByWithRelationInput | LevelUpOfferOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: LevelUpOfferWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` LevelUpOffers from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` LevelUpOffers.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned LevelUpOffers
+    **/
+    _count?: true | LevelUpOfferCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: LevelUpOfferAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: LevelUpOfferSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: LevelUpOfferMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: LevelUpOfferMaxAggregateInputType
+  }
+
+  export type GetLevelUpOfferAggregateType<T extends LevelUpOfferAggregateArgs> = {
+        [P in keyof T & keyof AggregateLevelUpOffer]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateLevelUpOffer[P]>
+      : GetScalarType<T[P], AggregateLevelUpOffer[P]>
+  }
+
+
+
+
+  export type LevelUpOfferGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: LevelUpOfferWhereInput
+    orderBy?: LevelUpOfferOrderByWithAggregationInput | LevelUpOfferOrderByWithAggregationInput[]
+    by: LevelUpOfferScalarFieldEnum[] | LevelUpOfferScalarFieldEnum
+    having?: LevelUpOfferScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: LevelUpOfferCountAggregateInputType | true
+    _avg?: LevelUpOfferAvgAggregateInputType
+    _sum?: LevelUpOfferSumAggregateInputType
+    _min?: LevelUpOfferMinAggregateInputType
+    _max?: LevelUpOfferMaxAggregateInputType
+  }
+
+  export type LevelUpOfferGroupByOutputType = {
+    id: string
+    bruteId: string
+    targetLevel: number
+    resets: number
+    options: JsonValue
+    goldRerollsUsed: number
+    diamondRerollsUsed: number
+    consumedAt: Date | null
+    chosenOptionIndex: number | null
+    createdAt: Date
+    updatedAt: Date
+    _count: LevelUpOfferCountAggregateOutputType | null
+    _avg: LevelUpOfferAvgAggregateOutputType | null
+    _sum: LevelUpOfferSumAggregateOutputType | null
+    _min: LevelUpOfferMinAggregateOutputType | null
+    _max: LevelUpOfferMaxAggregateOutputType | null
+  }
+
+  type GetLevelUpOfferGroupByPayload<T extends LevelUpOfferGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<LevelUpOfferGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof LevelUpOfferGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], LevelUpOfferGroupByOutputType[P]>
+            : GetScalarType<T[P], LevelUpOfferGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type LevelUpOfferSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    bruteId?: boolean
+    targetLevel?: boolean
+    resets?: boolean
+    options?: boolean
+    goldRerollsUsed?: boolean
+    diamondRerollsUsed?: boolean
+    consumedAt?: boolean
+    chosenOptionIndex?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    brute?: boolean | BruteDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["levelUpOffer"]>
+
+  export type LevelUpOfferSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    bruteId?: boolean
+    targetLevel?: boolean
+    resets?: boolean
+    options?: boolean
+    goldRerollsUsed?: boolean
+    diamondRerollsUsed?: boolean
+    consumedAt?: boolean
+    chosenOptionIndex?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    brute?: boolean | BruteDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["levelUpOffer"]>
+
+  export type LevelUpOfferSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    bruteId?: boolean
+    targetLevel?: boolean
+    resets?: boolean
+    options?: boolean
+    goldRerollsUsed?: boolean
+    diamondRerollsUsed?: boolean
+    consumedAt?: boolean
+    chosenOptionIndex?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    brute?: boolean | BruteDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["levelUpOffer"]>
+
+  export type LevelUpOfferSelectScalar = {
+    id?: boolean
+    bruteId?: boolean
+    targetLevel?: boolean
+    resets?: boolean
+    options?: boolean
+    goldRerollsUsed?: boolean
+    diamondRerollsUsed?: boolean
+    consumedAt?: boolean
+    chosenOptionIndex?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type LevelUpOfferOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "bruteId" | "targetLevel" | "resets" | "options" | "goldRerollsUsed" | "diamondRerollsUsed" | "consumedAt" | "chosenOptionIndex" | "createdAt" | "updatedAt", ExtArgs["result"]["levelUpOffer"]>
+  export type LevelUpOfferInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    brute?: boolean | BruteDefaultArgs<ExtArgs>
+  }
+  export type LevelUpOfferIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    brute?: boolean | BruteDefaultArgs<ExtArgs>
+  }
+  export type LevelUpOfferIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    brute?: boolean | BruteDefaultArgs<ExtArgs>
+  }
+
+  export type $LevelUpOfferPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "LevelUpOffer"
+    objects: {
+      brute: Prisma.$BrutePayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      bruteId: string
+      targetLevel: number
+      resets: number
+      options: Prisma.JsonValue
+      goldRerollsUsed: number
+      diamondRerollsUsed: number
+      consumedAt: Date | null
+      chosenOptionIndex: number | null
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["levelUpOffer"]>
+    composites: {}
+  }
+
+  type LevelUpOfferGetPayload<S extends boolean | null | undefined | LevelUpOfferDefaultArgs> = $Result.GetResult<Prisma.$LevelUpOfferPayload, S>
+
+  type LevelUpOfferCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<LevelUpOfferFindManyArgs, 'select' | 'include' | 'distinct' | 'omit' | 'relationLoadStrategy'> & {
+      select?: LevelUpOfferCountAggregateInputType | true
+    }
+
+  export interface LevelUpOfferDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['LevelUpOffer'], meta: { name: 'LevelUpOffer' } }
+    /**
+     * Find zero or one LevelUpOffer that matches the filter.
+     * @param {LevelUpOfferFindUniqueArgs} args - Arguments to find a LevelUpOffer
+     * @example
+     * // Get one LevelUpOffer
+     * const levelUpOffer = await prisma.levelUpOffer.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends LevelUpOfferFindUniqueArgs>(args: SelectSubset<T, LevelUpOfferFindUniqueArgs<ExtArgs>>): Prisma__LevelUpOfferClient<$Result.GetResult<Prisma.$LevelUpOfferPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one LevelUpOffer that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {LevelUpOfferFindUniqueOrThrowArgs} args - Arguments to find a LevelUpOffer
+     * @example
+     * // Get one LevelUpOffer
+     * const levelUpOffer = await prisma.levelUpOffer.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends LevelUpOfferFindUniqueOrThrowArgs>(args: SelectSubset<T, LevelUpOfferFindUniqueOrThrowArgs<ExtArgs>>): Prisma__LevelUpOfferClient<$Result.GetResult<Prisma.$LevelUpOfferPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first LevelUpOffer that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LevelUpOfferFindFirstArgs} args - Arguments to find a LevelUpOffer
+     * @example
+     * // Get one LevelUpOffer
+     * const levelUpOffer = await prisma.levelUpOffer.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends LevelUpOfferFindFirstArgs>(args?: SelectSubset<T, LevelUpOfferFindFirstArgs<ExtArgs>>): Prisma__LevelUpOfferClient<$Result.GetResult<Prisma.$LevelUpOfferPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first LevelUpOffer that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LevelUpOfferFindFirstOrThrowArgs} args - Arguments to find a LevelUpOffer
+     * @example
+     * // Get one LevelUpOffer
+     * const levelUpOffer = await prisma.levelUpOffer.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends LevelUpOfferFindFirstOrThrowArgs>(args?: SelectSubset<T, LevelUpOfferFindFirstOrThrowArgs<ExtArgs>>): Prisma__LevelUpOfferClient<$Result.GetResult<Prisma.$LevelUpOfferPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more LevelUpOffers that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LevelUpOfferFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all LevelUpOffers
+     * const levelUpOffers = await prisma.levelUpOffer.findMany()
+     * 
+     * // Get first 10 LevelUpOffers
+     * const levelUpOffers = await prisma.levelUpOffer.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const levelUpOfferWithIdOnly = await prisma.levelUpOffer.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends LevelUpOfferFindManyArgs>(args?: SelectSubset<T, LevelUpOfferFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$LevelUpOfferPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a LevelUpOffer.
+     * @param {LevelUpOfferCreateArgs} args - Arguments to create a LevelUpOffer.
+     * @example
+     * // Create one LevelUpOffer
+     * const LevelUpOffer = await prisma.levelUpOffer.create({
+     *   data: {
+     *     // ... data to create a LevelUpOffer
+     *   }
+     * })
+     * 
+     */
+    create<T extends LevelUpOfferCreateArgs>(args: SelectSubset<T, LevelUpOfferCreateArgs<ExtArgs>>): Prisma__LevelUpOfferClient<$Result.GetResult<Prisma.$LevelUpOfferPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many LevelUpOffers.
+     * @param {LevelUpOfferCreateManyArgs} args - Arguments to create many LevelUpOffers.
+     * @example
+     * // Create many LevelUpOffers
+     * const levelUpOffer = await prisma.levelUpOffer.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends LevelUpOfferCreateManyArgs>(args?: SelectSubset<T, LevelUpOfferCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many LevelUpOffers and returns the data saved in the database.
+     * @param {LevelUpOfferCreateManyAndReturnArgs} args - Arguments to create many LevelUpOffers.
+     * @example
+     * // Create many LevelUpOffers
+     * const levelUpOffer = await prisma.levelUpOffer.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many LevelUpOffers and only return the `id`
+     * const levelUpOfferWithIdOnly = await prisma.levelUpOffer.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends LevelUpOfferCreateManyAndReturnArgs>(args?: SelectSubset<T, LevelUpOfferCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$LevelUpOfferPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a LevelUpOffer.
+     * @param {LevelUpOfferDeleteArgs} args - Arguments to delete one LevelUpOffer.
+     * @example
+     * // Delete one LevelUpOffer
+     * const LevelUpOffer = await prisma.levelUpOffer.delete({
+     *   where: {
+     *     // ... filter to delete one LevelUpOffer
+     *   }
+     * })
+     * 
+     */
+    delete<T extends LevelUpOfferDeleteArgs>(args: SelectSubset<T, LevelUpOfferDeleteArgs<ExtArgs>>): Prisma__LevelUpOfferClient<$Result.GetResult<Prisma.$LevelUpOfferPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one LevelUpOffer.
+     * @param {LevelUpOfferUpdateArgs} args - Arguments to update one LevelUpOffer.
+     * @example
+     * // Update one LevelUpOffer
+     * const levelUpOffer = await prisma.levelUpOffer.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends LevelUpOfferUpdateArgs>(args: SelectSubset<T, LevelUpOfferUpdateArgs<ExtArgs>>): Prisma__LevelUpOfferClient<$Result.GetResult<Prisma.$LevelUpOfferPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more LevelUpOffers.
+     * @param {LevelUpOfferDeleteManyArgs} args - Arguments to filter LevelUpOffers to delete.
+     * @example
+     * // Delete a few LevelUpOffers
+     * const { count } = await prisma.levelUpOffer.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends LevelUpOfferDeleteManyArgs>(args?: SelectSubset<T, LevelUpOfferDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more LevelUpOffers.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LevelUpOfferUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many LevelUpOffers
+     * const levelUpOffer = await prisma.levelUpOffer.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends LevelUpOfferUpdateManyArgs>(args: SelectSubset<T, LevelUpOfferUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more LevelUpOffers and returns the data updated in the database.
+     * @param {LevelUpOfferUpdateManyAndReturnArgs} args - Arguments to update many LevelUpOffers.
+     * @example
+     * // Update many LevelUpOffers
+     * const levelUpOffer = await prisma.levelUpOffer.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more LevelUpOffers and only return the `id`
+     * const levelUpOfferWithIdOnly = await prisma.levelUpOffer.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends LevelUpOfferUpdateManyAndReturnArgs>(args: SelectSubset<T, LevelUpOfferUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$LevelUpOfferPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one LevelUpOffer.
+     * @param {LevelUpOfferUpsertArgs} args - Arguments to update or create a LevelUpOffer.
+     * @example
+     * // Update or create a LevelUpOffer
+     * const levelUpOffer = await prisma.levelUpOffer.upsert({
+     *   create: {
+     *     // ... data to create a LevelUpOffer
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the LevelUpOffer we want to update
+     *   }
+     * })
+     */
+    upsert<T extends LevelUpOfferUpsertArgs>(args: SelectSubset<T, LevelUpOfferUpsertArgs<ExtArgs>>): Prisma__LevelUpOfferClient<$Result.GetResult<Prisma.$LevelUpOfferPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of LevelUpOffers.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LevelUpOfferCountArgs} args - Arguments to filter LevelUpOffers to count.
+     * @example
+     * // Count the number of LevelUpOffers
+     * const count = await prisma.levelUpOffer.count({
+     *   where: {
+     *     // ... the filter for the LevelUpOffers we want to count
+     *   }
+     * })
+    **/
+    count<T extends LevelUpOfferCountArgs>(
+      args?: Subset<T, LevelUpOfferCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], LevelUpOfferCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a LevelUpOffer.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LevelUpOfferAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends LevelUpOfferAggregateArgs>(args: Subset<T, LevelUpOfferAggregateArgs>): Prisma.PrismaPromise<GetLevelUpOfferAggregateType<T>>
+
+    /**
+     * Group by LevelUpOffer.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LevelUpOfferGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends LevelUpOfferGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: LevelUpOfferGroupByArgs['orderBy'] }
+        : { orderBy?: LevelUpOfferGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, LevelUpOfferGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetLevelUpOfferGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the LevelUpOffer model
+   */
+  readonly fields: LevelUpOfferFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for LevelUpOffer.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__LevelUpOfferClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    brute<T extends BruteDefaultArgs<ExtArgs> = {}>(args?: Subset<T, BruteDefaultArgs<ExtArgs>>): Prisma__BruteClient<$Result.GetResult<Prisma.$BrutePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the LevelUpOffer model
+   */
+  interface LevelUpOfferFieldRefs {
+    readonly id: FieldRef<"LevelUpOffer", 'String'>
+    readonly bruteId: FieldRef<"LevelUpOffer", 'String'>
+    readonly targetLevel: FieldRef<"LevelUpOffer", 'Int'>
+    readonly resets: FieldRef<"LevelUpOffer", 'Int'>
+    readonly options: FieldRef<"LevelUpOffer", 'Json'>
+    readonly goldRerollsUsed: FieldRef<"LevelUpOffer", 'Int'>
+    readonly diamondRerollsUsed: FieldRef<"LevelUpOffer", 'Int'>
+    readonly consumedAt: FieldRef<"LevelUpOffer", 'DateTime'>
+    readonly chosenOptionIndex: FieldRef<"LevelUpOffer", 'Int'>
+    readonly createdAt: FieldRef<"LevelUpOffer", 'DateTime'>
+    readonly updatedAt: FieldRef<"LevelUpOffer", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * LevelUpOffer findUnique
+   */
+  export type LevelUpOfferFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LevelUpOffer
+     */
+    select?: LevelUpOfferSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LevelUpOffer
+     */
+    omit?: LevelUpOfferOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LevelUpOfferInclude<ExtArgs> | null
+    /**
+     * Filter, which LevelUpOffer to fetch.
+     */
+    where: LevelUpOfferWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * LevelUpOffer findUniqueOrThrow
+   */
+  export type LevelUpOfferFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LevelUpOffer
+     */
+    select?: LevelUpOfferSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LevelUpOffer
+     */
+    omit?: LevelUpOfferOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LevelUpOfferInclude<ExtArgs> | null
+    /**
+     * Filter, which LevelUpOffer to fetch.
+     */
+    where: LevelUpOfferWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * LevelUpOffer findFirst
+   */
+  export type LevelUpOfferFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LevelUpOffer
+     */
+    select?: LevelUpOfferSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LevelUpOffer
+     */
+    omit?: LevelUpOfferOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LevelUpOfferInclude<ExtArgs> | null
+    /**
+     * Filter, which LevelUpOffer to fetch.
+     */
+    where?: LevelUpOfferWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of LevelUpOffers to fetch.
+     */
+    orderBy?: LevelUpOfferOrderByWithRelationInput | LevelUpOfferOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for LevelUpOffers.
+     */
+    cursor?: LevelUpOfferWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` LevelUpOffers from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` LevelUpOffers.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of LevelUpOffers.
+     */
+    distinct?: LevelUpOfferScalarFieldEnum | LevelUpOfferScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * LevelUpOffer findFirstOrThrow
+   */
+  export type LevelUpOfferFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LevelUpOffer
+     */
+    select?: LevelUpOfferSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LevelUpOffer
+     */
+    omit?: LevelUpOfferOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LevelUpOfferInclude<ExtArgs> | null
+    /**
+     * Filter, which LevelUpOffer to fetch.
+     */
+    where?: LevelUpOfferWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of LevelUpOffers to fetch.
+     */
+    orderBy?: LevelUpOfferOrderByWithRelationInput | LevelUpOfferOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for LevelUpOffers.
+     */
+    cursor?: LevelUpOfferWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` LevelUpOffers from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` LevelUpOffers.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of LevelUpOffers.
+     */
+    distinct?: LevelUpOfferScalarFieldEnum | LevelUpOfferScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * LevelUpOffer findMany
+   */
+  export type LevelUpOfferFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LevelUpOffer
+     */
+    select?: LevelUpOfferSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LevelUpOffer
+     */
+    omit?: LevelUpOfferOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LevelUpOfferInclude<ExtArgs> | null
+    /**
+     * Filter, which LevelUpOffers to fetch.
+     */
+    where?: LevelUpOfferWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of LevelUpOffers to fetch.
+     */
+    orderBy?: LevelUpOfferOrderByWithRelationInput | LevelUpOfferOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing LevelUpOffers.
+     */
+    cursor?: LevelUpOfferWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` LevelUpOffers from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` LevelUpOffers.
+     */
+    skip?: number
+    distinct?: LevelUpOfferScalarFieldEnum | LevelUpOfferScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * LevelUpOffer create
+   */
+  export type LevelUpOfferCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LevelUpOffer
+     */
+    select?: LevelUpOfferSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LevelUpOffer
+     */
+    omit?: LevelUpOfferOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LevelUpOfferInclude<ExtArgs> | null
+    /**
+     * The data needed to create a LevelUpOffer.
+     */
+    data: XOR<LevelUpOfferCreateInput, LevelUpOfferUncheckedCreateInput>
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * LevelUpOffer createMany
+   */
+  export type LevelUpOfferCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many LevelUpOffers.
+     */
+    data: LevelUpOfferCreateManyInput | LevelUpOfferCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * LevelUpOffer createManyAndReturn
+   */
+  export type LevelUpOfferCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LevelUpOffer
+     */
+    select?: LevelUpOfferSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the LevelUpOffer
+     */
+    omit?: LevelUpOfferOmit<ExtArgs> | null
+    /**
+     * The data used to create many LevelUpOffers.
+     */
+    data: LevelUpOfferCreateManyInput | LevelUpOfferCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LevelUpOfferIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * LevelUpOffer update
+   */
+  export type LevelUpOfferUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LevelUpOffer
+     */
+    select?: LevelUpOfferSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LevelUpOffer
+     */
+    omit?: LevelUpOfferOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LevelUpOfferInclude<ExtArgs> | null
+    /**
+     * The data needed to update a LevelUpOffer.
+     */
+    data: XOR<LevelUpOfferUpdateInput, LevelUpOfferUncheckedUpdateInput>
+    /**
+     * Choose, which LevelUpOffer to update.
+     */
+    where: LevelUpOfferWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * LevelUpOffer updateMany
+   */
+  export type LevelUpOfferUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update LevelUpOffers.
+     */
+    data: XOR<LevelUpOfferUpdateManyMutationInput, LevelUpOfferUncheckedUpdateManyInput>
+    /**
+     * Filter which LevelUpOffers to update
+     */
+    where?: LevelUpOfferWhereInput
+    /**
+     * Limit how many LevelUpOffers to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * LevelUpOffer updateManyAndReturn
+   */
+  export type LevelUpOfferUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LevelUpOffer
+     */
+    select?: LevelUpOfferSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the LevelUpOffer
+     */
+    omit?: LevelUpOfferOmit<ExtArgs> | null
+    /**
+     * The data used to update LevelUpOffers.
+     */
+    data: XOR<LevelUpOfferUpdateManyMutationInput, LevelUpOfferUncheckedUpdateManyInput>
+    /**
+     * Filter which LevelUpOffers to update
+     */
+    where?: LevelUpOfferWhereInput
+    /**
+     * Limit how many LevelUpOffers to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LevelUpOfferIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * LevelUpOffer upsert
+   */
+  export type LevelUpOfferUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LevelUpOffer
+     */
+    select?: LevelUpOfferSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LevelUpOffer
+     */
+    omit?: LevelUpOfferOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LevelUpOfferInclude<ExtArgs> | null
+    /**
+     * The filter to search for the LevelUpOffer to update in case it exists.
+     */
+    where: LevelUpOfferWhereUniqueInput
+    /**
+     * In case the LevelUpOffer found by the `where` argument doesn't exist, create a new LevelUpOffer with this data.
+     */
+    create: XOR<LevelUpOfferCreateInput, LevelUpOfferUncheckedCreateInput>
+    /**
+     * In case the LevelUpOffer was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<LevelUpOfferUpdateInput, LevelUpOfferUncheckedUpdateInput>
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * LevelUpOffer delete
+   */
+  export type LevelUpOfferDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LevelUpOffer
+     */
+    select?: LevelUpOfferSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LevelUpOffer
+     */
+    omit?: LevelUpOfferOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LevelUpOfferInclude<ExtArgs> | null
+    /**
+     * Filter which LevelUpOffer to delete.
+     */
+    where: LevelUpOfferWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * LevelUpOffer deleteMany
+   */
+  export type LevelUpOfferDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which LevelUpOffers to delete
+     */
+    where?: LevelUpOfferWhereInput
+    /**
+     * Limit how many LevelUpOffers to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * LevelUpOffer without action
+   */
+  export type LevelUpOfferDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LevelUpOffer
+     */
+    select?: LevelUpOfferSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LevelUpOffer
+     */
+    omit?: LevelUpOfferOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LevelUpOfferInclude<ExtArgs> | null
+  }
+
+
+  /**
    * Enums
    */
 
@@ -63589,6 +66205,7 @@ export namespace Prisma {
     moderator: 'moderator',
     bruteLimit: 'bruteLimit',
     gold: 'gold',
+    diamonds: 'diamonds',
     fightSpeed: 'fightSpeed',
     backgroundMusic: 'backgroundMusic',
     dinorpgDone: 'dinorpgDone',
@@ -64285,6 +66902,37 @@ export namespace Prisma {
   export type BruteLevelUpStatScalarFieldEnum = (typeof BruteLevelUpStatScalarFieldEnum)[keyof typeof BruteLevelUpStatScalarFieldEnum]
 
 
+  export const CurrencyTransactionScalarFieldEnum: {
+    id: 'id',
+    userId: 'userId',
+    currency: 'currency',
+    amount: 'amount',
+    balanceAfter: 'balanceAfter',
+    reason: 'reason',
+    metadata: 'metadata',
+    createdAt: 'createdAt'
+  };
+
+  export type CurrencyTransactionScalarFieldEnum = (typeof CurrencyTransactionScalarFieldEnum)[keyof typeof CurrencyTransactionScalarFieldEnum]
+
+
+  export const LevelUpOfferScalarFieldEnum: {
+    id: 'id',
+    bruteId: 'bruteId',
+    targetLevel: 'targetLevel',
+    resets: 'resets',
+    options: 'options',
+    goldRerollsUsed: 'goldRerollsUsed',
+    diamondRerollsUsed: 'diamondRerollsUsed',
+    consumedAt: 'consumedAt',
+    chosenOptionIndex: 'chosenOptionIndex',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type LevelUpOfferScalarFieldEnum = (typeof LevelUpOfferScalarFieldEnum)[keyof typeof LevelUpOfferScalarFieldEnum]
+
+
   export const SortOrder: {
     asc: 'asc',
     desc: 'desc'
@@ -64763,6 +67411,20 @@ export namespace Prisma {
    */
   export type ListEnumStatsGranularityFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'StatsGranularity[]'>
     
+
+
+  /**
+   * Reference to a field of type 'CurrencyType'
+   */
+  export type EnumCurrencyTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'CurrencyType'>
+    
+
+
+  /**
+   * Reference to a field of type 'CurrencyType[]'
+   */
+  export type ListEnumCurrencyTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'CurrencyType[]'>
+    
   /**
    * Deep Input Types
    */
@@ -64783,6 +67445,7 @@ export namespace Prisma {
     moderator?: BoolFilter<"User"> | boolean
     bruteLimit?: IntFilter<"User"> | number
     gold?: IntFilter<"User"> | number
+    diamonds?: IntFilter<"User"> | number
     fightSpeed?: IntFilter<"User"> | number
     backgroundMusic?: BoolFilter<"User"> | boolean
     dinorpgDone?: DateTimeNullableFilter<"User"> | Date | string | null
@@ -64817,6 +67480,7 @@ export namespace Prisma {
     logs?: UserLogListRelationFilter
     stats?: UserStatsListRelationFilter
     levelUpStats?: UserLevelUpStatListRelationFilter
+    currencyTransactions?: CurrencyTransactionListRelationFilter
     sharedBrowser?: XOR<SharedBrowserNullableScalarRelationFilter, SharedBrowserWhereInput> | null
   }
 
@@ -64832,6 +67496,7 @@ export namespace Prisma {
     moderator?: SortOrder
     bruteLimit?: SortOrder
     gold?: SortOrder
+    diamonds?: SortOrder
     fightSpeed?: SortOrder
     backgroundMusic?: SortOrder
     dinorpgDone?: SortOrderInput | SortOrder
@@ -64866,6 +67531,7 @@ export namespace Prisma {
     logs?: UserLogOrderByRelationAggregateInput
     stats?: UserStatsOrderByRelationAggregateInput
     levelUpStats?: UserLevelUpStatOrderByRelationAggregateInput
+    currencyTransactions?: CurrencyTransactionOrderByRelationAggregateInput
     sharedBrowser?: SharedBrowserOrderByWithRelationInput
   }
 
@@ -64884,6 +67550,7 @@ export namespace Prisma {
     moderator?: BoolFilter<"User"> | boolean
     bruteLimit?: IntFilter<"User"> | number
     gold?: IntFilter<"User"> | number
+    diamonds?: IntFilter<"User"> | number
     fightSpeed?: IntFilter<"User"> | number
     backgroundMusic?: BoolFilter<"User"> | boolean
     dinorpgDone?: DateTimeNullableFilter<"User"> | Date | string | null
@@ -64918,6 +67585,7 @@ export namespace Prisma {
     logs?: UserLogListRelationFilter
     stats?: UserStatsListRelationFilter
     levelUpStats?: UserLevelUpStatListRelationFilter
+    currencyTransactions?: CurrencyTransactionListRelationFilter
     sharedBrowser?: XOR<SharedBrowserNullableScalarRelationFilter, SharedBrowserWhereInput> | null
   }, "id" | "id" | "appealReference" | "username" | "email" | "sessionTokenHash">
 
@@ -64933,6 +67601,7 @@ export namespace Prisma {
     moderator?: SortOrder
     bruteLimit?: SortOrder
     gold?: SortOrder
+    diamonds?: SortOrder
     fightSpeed?: SortOrder
     backgroundMusic?: SortOrder
     dinorpgDone?: SortOrderInput | SortOrder
@@ -64972,6 +67641,7 @@ export namespace Prisma {
     moderator?: BoolWithAggregatesFilter<"User"> | boolean
     bruteLimit?: IntWithAggregatesFilter<"User"> | number
     gold?: IntWithAggregatesFilter<"User"> | number
+    diamonds?: IntWithAggregatesFilter<"User"> | number
     fightSpeed?: IntWithAggregatesFilter<"User"> | number
     backgroundMusic?: BoolWithAggregatesFilter<"User"> | boolean
     dinorpgDone?: DateTimeNullableWithAggregatesFilter<"User"> | Date | string | null
@@ -65291,6 +67961,7 @@ export namespace Prisma {
     fightsAsAdversary?: FightListRelationFilter
     logs?: LogListRelationFilter
     destinyChoices?: DestinyChoiceListRelationFilter
+    levelUpOffers?: LevelUpOfferListRelationFilter
     tournaments?: TournamentListRelationFilter
     opponents?: BruteListRelationFilter
     opponentOf?: BruteListRelationFilter
@@ -65389,6 +68060,7 @@ export namespace Prisma {
     fightsAsAdversary?: FightOrderByRelationAggregateInput
     logs?: LogOrderByRelationAggregateInput
     destinyChoices?: DestinyChoiceOrderByRelationAggregateInput
+    levelUpOffers?: LevelUpOfferOrderByRelationAggregateInput
     tournaments?: TournamentOrderByRelationAggregateInput
     opponents?: BruteOrderByRelationAggregateInput
     opponentOf?: BruteOrderByRelationAggregateInput
@@ -65490,6 +68162,7 @@ export namespace Prisma {
     fightsAsAdversary?: FightListRelationFilter
     logs?: LogListRelationFilter
     destinyChoices?: DestinyChoiceListRelationFilter
+    levelUpOffers?: LevelUpOfferListRelationFilter
     tournaments?: TournamentListRelationFilter
     opponents?: BruteListRelationFilter
     opponentOf?: BruteListRelationFilter
@@ -68597,6 +71270,166 @@ export namespace Prisma {
     updatedAt?: DateTimeWithAggregatesFilter<"BruteLevelUpStat"> | Date | string
   }
 
+  export type CurrencyTransactionWhereInput = {
+    AND?: CurrencyTransactionWhereInput | CurrencyTransactionWhereInput[]
+    OR?: CurrencyTransactionWhereInput[]
+    NOT?: CurrencyTransactionWhereInput | CurrencyTransactionWhereInput[]
+    id?: UuidFilter<"CurrencyTransaction"> | string
+    userId?: UuidFilter<"CurrencyTransaction"> | string
+    currency?: EnumCurrencyTypeFilter<"CurrencyTransaction"> | $Enums.CurrencyType
+    amount?: IntFilter<"CurrencyTransaction"> | number
+    balanceAfter?: IntFilter<"CurrencyTransaction"> | number
+    reason?: StringFilter<"CurrencyTransaction"> | string
+    metadata?: JsonNullableFilter<"CurrencyTransaction">
+    createdAt?: DateTimeFilter<"CurrencyTransaction"> | Date | string
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+  }
+
+  export type CurrencyTransactionOrderByWithRelationInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    currency?: SortOrder
+    amount?: SortOrder
+    balanceAfter?: SortOrder
+    reason?: SortOrder
+    metadata?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    user?: UserOrderByWithRelationInput
+  }
+
+  export type CurrencyTransactionWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: CurrencyTransactionWhereInput | CurrencyTransactionWhereInput[]
+    OR?: CurrencyTransactionWhereInput[]
+    NOT?: CurrencyTransactionWhereInput | CurrencyTransactionWhereInput[]
+    userId?: UuidFilter<"CurrencyTransaction"> | string
+    currency?: EnumCurrencyTypeFilter<"CurrencyTransaction"> | $Enums.CurrencyType
+    amount?: IntFilter<"CurrencyTransaction"> | number
+    balanceAfter?: IntFilter<"CurrencyTransaction"> | number
+    reason?: StringFilter<"CurrencyTransaction"> | string
+    metadata?: JsonNullableFilter<"CurrencyTransaction">
+    createdAt?: DateTimeFilter<"CurrencyTransaction"> | Date | string
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+  }, "id" | "id">
+
+  export type CurrencyTransactionOrderByWithAggregationInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    currency?: SortOrder
+    amount?: SortOrder
+    balanceAfter?: SortOrder
+    reason?: SortOrder
+    metadata?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    _count?: CurrencyTransactionCountOrderByAggregateInput
+    _avg?: CurrencyTransactionAvgOrderByAggregateInput
+    _max?: CurrencyTransactionMaxOrderByAggregateInput
+    _min?: CurrencyTransactionMinOrderByAggregateInput
+    _sum?: CurrencyTransactionSumOrderByAggregateInput
+  }
+
+  export type CurrencyTransactionScalarWhereWithAggregatesInput = {
+    AND?: CurrencyTransactionScalarWhereWithAggregatesInput | CurrencyTransactionScalarWhereWithAggregatesInput[]
+    OR?: CurrencyTransactionScalarWhereWithAggregatesInput[]
+    NOT?: CurrencyTransactionScalarWhereWithAggregatesInput | CurrencyTransactionScalarWhereWithAggregatesInput[]
+    id?: UuidWithAggregatesFilter<"CurrencyTransaction"> | string
+    userId?: UuidWithAggregatesFilter<"CurrencyTransaction"> | string
+    currency?: EnumCurrencyTypeWithAggregatesFilter<"CurrencyTransaction"> | $Enums.CurrencyType
+    amount?: IntWithAggregatesFilter<"CurrencyTransaction"> | number
+    balanceAfter?: IntWithAggregatesFilter<"CurrencyTransaction"> | number
+    reason?: StringWithAggregatesFilter<"CurrencyTransaction"> | string
+    metadata?: JsonNullableWithAggregatesFilter<"CurrencyTransaction">
+    createdAt?: DateTimeWithAggregatesFilter<"CurrencyTransaction"> | Date | string
+  }
+
+  export type LevelUpOfferWhereInput = {
+    AND?: LevelUpOfferWhereInput | LevelUpOfferWhereInput[]
+    OR?: LevelUpOfferWhereInput[]
+    NOT?: LevelUpOfferWhereInput | LevelUpOfferWhereInput[]
+    id?: UuidFilter<"LevelUpOffer"> | string
+    bruteId?: UuidFilter<"LevelUpOffer"> | string
+    targetLevel?: IntFilter<"LevelUpOffer"> | number
+    resets?: IntFilter<"LevelUpOffer"> | number
+    options?: JsonFilter<"LevelUpOffer">
+    goldRerollsUsed?: IntFilter<"LevelUpOffer"> | number
+    diamondRerollsUsed?: IntFilter<"LevelUpOffer"> | number
+    consumedAt?: DateTimeNullableFilter<"LevelUpOffer"> | Date | string | null
+    chosenOptionIndex?: IntNullableFilter<"LevelUpOffer"> | number | null
+    createdAt?: DateTimeFilter<"LevelUpOffer"> | Date | string
+    updatedAt?: DateTimeFilter<"LevelUpOffer"> | Date | string
+    brute?: XOR<BruteScalarRelationFilter, BruteWhereInput>
+  }
+
+  export type LevelUpOfferOrderByWithRelationInput = {
+    id?: SortOrder
+    bruteId?: SortOrder
+    targetLevel?: SortOrder
+    resets?: SortOrder
+    options?: SortOrder
+    goldRerollsUsed?: SortOrder
+    diamondRerollsUsed?: SortOrder
+    consumedAt?: SortOrderInput | SortOrder
+    chosenOptionIndex?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    brute?: BruteOrderByWithRelationInput
+  }
+
+  export type LevelUpOfferWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    bruteId_targetLevel_resets?: LevelUpOfferBruteIdTargetLevelResetsCompoundUniqueInput
+    AND?: LevelUpOfferWhereInput | LevelUpOfferWhereInput[]
+    OR?: LevelUpOfferWhereInput[]
+    NOT?: LevelUpOfferWhereInput | LevelUpOfferWhereInput[]
+    bruteId?: UuidFilter<"LevelUpOffer"> | string
+    targetLevel?: IntFilter<"LevelUpOffer"> | number
+    resets?: IntFilter<"LevelUpOffer"> | number
+    options?: JsonFilter<"LevelUpOffer">
+    goldRerollsUsed?: IntFilter<"LevelUpOffer"> | number
+    diamondRerollsUsed?: IntFilter<"LevelUpOffer"> | number
+    consumedAt?: DateTimeNullableFilter<"LevelUpOffer"> | Date | string | null
+    chosenOptionIndex?: IntNullableFilter<"LevelUpOffer"> | number | null
+    createdAt?: DateTimeFilter<"LevelUpOffer"> | Date | string
+    updatedAt?: DateTimeFilter<"LevelUpOffer"> | Date | string
+    brute?: XOR<BruteScalarRelationFilter, BruteWhereInput>
+  }, "id" | "id" | "bruteId_targetLevel_resets">
+
+  export type LevelUpOfferOrderByWithAggregationInput = {
+    id?: SortOrder
+    bruteId?: SortOrder
+    targetLevel?: SortOrder
+    resets?: SortOrder
+    options?: SortOrder
+    goldRerollsUsed?: SortOrder
+    diamondRerollsUsed?: SortOrder
+    consumedAt?: SortOrderInput | SortOrder
+    chosenOptionIndex?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: LevelUpOfferCountOrderByAggregateInput
+    _avg?: LevelUpOfferAvgOrderByAggregateInput
+    _max?: LevelUpOfferMaxOrderByAggregateInput
+    _min?: LevelUpOfferMinOrderByAggregateInput
+    _sum?: LevelUpOfferSumOrderByAggregateInput
+  }
+
+  export type LevelUpOfferScalarWhereWithAggregatesInput = {
+    AND?: LevelUpOfferScalarWhereWithAggregatesInput | LevelUpOfferScalarWhereWithAggregatesInput[]
+    OR?: LevelUpOfferScalarWhereWithAggregatesInput[]
+    NOT?: LevelUpOfferScalarWhereWithAggregatesInput | LevelUpOfferScalarWhereWithAggregatesInput[]
+    id?: UuidWithAggregatesFilter<"LevelUpOffer"> | string
+    bruteId?: UuidWithAggregatesFilter<"LevelUpOffer"> | string
+    targetLevel?: IntWithAggregatesFilter<"LevelUpOffer"> | number
+    resets?: IntWithAggregatesFilter<"LevelUpOffer"> | number
+    options?: JsonWithAggregatesFilter<"LevelUpOffer">
+    goldRerollsUsed?: IntWithAggregatesFilter<"LevelUpOffer"> | number
+    diamondRerollsUsed?: IntWithAggregatesFilter<"LevelUpOffer"> | number
+    consumedAt?: DateTimeNullableWithAggregatesFilter<"LevelUpOffer"> | Date | string | null
+    chosenOptionIndex?: IntNullableWithAggregatesFilter<"LevelUpOffer"> | number | null
+    createdAt?: DateTimeWithAggregatesFilter<"LevelUpOffer"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"LevelUpOffer"> | Date | string
+  }
+
   export type UserCreateInput = {
     id: string
     appealReference?: string
@@ -68609,6 +71442,7 @@ export namespace Prisma {
     moderator?: boolean
     bruteLimit?: number
     gold?: number
+    diamonds?: number
     fightSpeed?: number
     backgroundMusic?: boolean
     dinorpgDone?: Date | string | null
@@ -68642,6 +71476,7 @@ export namespace Prisma {
     logs?: UserLogCreateNestedManyWithoutUserInput
     stats?: UserStatsCreateNestedManyWithoutUserInput
     levelUpStats?: UserLevelUpStatCreateNestedManyWithoutUserInput
+    currencyTransactions?: CurrencyTransactionCreateNestedManyWithoutUserInput
     sharedBrowser?: SharedBrowserCreateNestedOneWithoutUsersInput
   }
 
@@ -68657,6 +71492,7 @@ export namespace Prisma {
     moderator?: boolean
     bruteLimit?: number
     gold?: number
+    diamonds?: number
     fightSpeed?: number
     backgroundMusic?: boolean
     dinorpgDone?: Date | string | null
@@ -68691,6 +71527,7 @@ export namespace Prisma {
     logs?: UserLogUncheckedCreateNestedManyWithoutUserInput
     stats?: UserStatsUncheckedCreateNestedManyWithoutUserInput
     levelUpStats?: UserLevelUpStatUncheckedCreateNestedManyWithoutUserInput
+    currencyTransactions?: CurrencyTransactionUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserUpdateInput = {
@@ -68705,6 +71542,7 @@ export namespace Prisma {
     moderator?: BoolFieldUpdateOperationsInput | boolean
     bruteLimit?: IntFieldUpdateOperationsInput | number
     gold?: IntFieldUpdateOperationsInput | number
+    diamonds?: IntFieldUpdateOperationsInput | number
     fightSpeed?: IntFieldUpdateOperationsInput | number
     backgroundMusic?: BoolFieldUpdateOperationsInput | boolean
     dinorpgDone?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -68738,6 +71576,7 @@ export namespace Prisma {
     logs?: UserLogUpdateManyWithoutUserNestedInput
     stats?: UserStatsUpdateManyWithoutUserNestedInput
     levelUpStats?: UserLevelUpStatUpdateManyWithoutUserNestedInput
+    currencyTransactions?: CurrencyTransactionUpdateManyWithoutUserNestedInput
     sharedBrowser?: SharedBrowserUpdateOneWithoutUsersNestedInput
   }
 
@@ -68753,6 +71592,7 @@ export namespace Prisma {
     moderator?: BoolFieldUpdateOperationsInput | boolean
     bruteLimit?: IntFieldUpdateOperationsInput | number
     gold?: IntFieldUpdateOperationsInput | number
+    diamonds?: IntFieldUpdateOperationsInput | number
     fightSpeed?: IntFieldUpdateOperationsInput | number
     backgroundMusic?: BoolFieldUpdateOperationsInput | boolean
     dinorpgDone?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -68787,6 +71627,7 @@ export namespace Prisma {
     logs?: UserLogUncheckedUpdateManyWithoutUserNestedInput
     stats?: UserStatsUncheckedUpdateManyWithoutUserNestedInput
     levelUpStats?: UserLevelUpStatUncheckedUpdateManyWithoutUserNestedInput
+    currencyTransactions?: CurrencyTransactionUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserCreateManyInput = {
@@ -68801,6 +71642,7 @@ export namespace Prisma {
     moderator?: boolean
     bruteLimit?: number
     gold?: number
+    diamonds?: number
     fightSpeed?: number
     backgroundMusic?: boolean
     dinorpgDone?: Date | string | null
@@ -68832,6 +71674,7 @@ export namespace Prisma {
     moderator?: BoolFieldUpdateOperationsInput | boolean
     bruteLimit?: IntFieldUpdateOperationsInput | number
     gold?: IntFieldUpdateOperationsInput | number
+    diamonds?: IntFieldUpdateOperationsInput | number
     fightSpeed?: IntFieldUpdateOperationsInput | number
     backgroundMusic?: BoolFieldUpdateOperationsInput | boolean
     dinorpgDone?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -68862,6 +71705,7 @@ export namespace Prisma {
     moderator?: BoolFieldUpdateOperationsInput | boolean
     bruteLimit?: IntFieldUpdateOperationsInput | number
     gold?: IntFieldUpdateOperationsInput | number
+    diamonds?: IntFieldUpdateOperationsInput | number
     fightSpeed?: IntFieldUpdateOperationsInput | number
     backgroundMusic?: BoolFieldUpdateOperationsInput | boolean
     dinorpgDone?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -69186,6 +72030,7 @@ export namespace Prisma {
     fightsAsAdversary?: FightCreateNestedManyWithoutBrute2Input
     logs?: LogCreateNestedManyWithoutCurrentBruteInput
     destinyChoices?: DestinyChoiceCreateNestedManyWithoutBruteInput
+    levelUpOffers?: LevelUpOfferCreateNestedManyWithoutBruteInput
     tournaments?: TournamentCreateNestedManyWithoutParticipantsInput
     opponents?: BruteCreateNestedManyWithoutOpponentOfInput
     opponentOf?: BruteCreateNestedManyWithoutOpponentsInput
@@ -69281,6 +72126,7 @@ export namespace Prisma {
     fightsAsAdversary?: FightUncheckedCreateNestedManyWithoutBrute2Input
     logs?: LogUncheckedCreateNestedManyWithoutCurrentBruteInput
     destinyChoices?: DestinyChoiceUncheckedCreateNestedManyWithoutBruteInput
+    levelUpOffers?: LevelUpOfferUncheckedCreateNestedManyWithoutBruteInput
     tournaments?: TournamentUncheckedCreateNestedManyWithoutParticipantsInput
     opponents?: BruteUncheckedCreateNestedManyWithoutOpponentOfInput
     opponentOf?: BruteUncheckedCreateNestedManyWithoutOpponentsInput
@@ -69370,6 +72216,7 @@ export namespace Prisma {
     fightsAsAdversary?: FightUpdateManyWithoutBrute2NestedInput
     logs?: LogUpdateManyWithoutCurrentBruteNestedInput
     destinyChoices?: DestinyChoiceUpdateManyWithoutBruteNestedInput
+    levelUpOffers?: LevelUpOfferUpdateManyWithoutBruteNestedInput
     tournaments?: TournamentUpdateManyWithoutParticipantsNestedInput
     opponents?: BruteUpdateManyWithoutOpponentOfNestedInput
     opponentOf?: BruteUpdateManyWithoutOpponentsNestedInput
@@ -69465,6 +72312,7 @@ export namespace Prisma {
     fightsAsAdversary?: FightUncheckedUpdateManyWithoutBrute2NestedInput
     logs?: LogUncheckedUpdateManyWithoutCurrentBruteNestedInput
     destinyChoices?: DestinyChoiceUncheckedUpdateManyWithoutBruteNestedInput
+    levelUpOffers?: LevelUpOfferUncheckedUpdateManyWithoutBruteNestedInput
     tournaments?: TournamentUncheckedUpdateManyWithoutParticipantsNestedInput
     opponents?: BruteUncheckedUpdateManyWithoutOpponentOfNestedInput
     opponentOf?: BruteUncheckedUpdateManyWithoutOpponentsNestedInput
@@ -72719,6 +75567,179 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type CurrencyTransactionCreateInput = {
+    id?: string
+    currency: $Enums.CurrencyType
+    amount: number
+    balanceAfter: number
+    reason: string
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+    user: UserCreateNestedOneWithoutCurrencyTransactionsInput
+  }
+
+  export type CurrencyTransactionUncheckedCreateInput = {
+    id?: string
+    userId: string
+    currency: $Enums.CurrencyType
+    amount: number
+    balanceAfter: number
+    reason: string
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+  }
+
+  export type CurrencyTransactionUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    currency?: EnumCurrencyTypeFieldUpdateOperationsInput | $Enums.CurrencyType
+    amount?: IntFieldUpdateOperationsInput | number
+    balanceAfter?: IntFieldUpdateOperationsInput | number
+    reason?: StringFieldUpdateOperationsInput | string
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    user?: UserUpdateOneRequiredWithoutCurrencyTransactionsNestedInput
+  }
+
+  export type CurrencyTransactionUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    currency?: EnumCurrencyTypeFieldUpdateOperationsInput | $Enums.CurrencyType
+    amount?: IntFieldUpdateOperationsInput | number
+    balanceAfter?: IntFieldUpdateOperationsInput | number
+    reason?: StringFieldUpdateOperationsInput | string
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type CurrencyTransactionCreateManyInput = {
+    id?: string
+    userId: string
+    currency: $Enums.CurrencyType
+    amount: number
+    balanceAfter: number
+    reason: string
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+  }
+
+  export type CurrencyTransactionUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    currency?: EnumCurrencyTypeFieldUpdateOperationsInput | $Enums.CurrencyType
+    amount?: IntFieldUpdateOperationsInput | number
+    balanceAfter?: IntFieldUpdateOperationsInput | number
+    reason?: StringFieldUpdateOperationsInput | string
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type CurrencyTransactionUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    currency?: EnumCurrencyTypeFieldUpdateOperationsInput | $Enums.CurrencyType
+    amount?: IntFieldUpdateOperationsInput | number
+    balanceAfter?: IntFieldUpdateOperationsInput | number
+    reason?: StringFieldUpdateOperationsInput | string
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type LevelUpOfferCreateInput = {
+    id?: string
+    targetLevel: number
+    resets?: number
+    options: JsonNullValueInput | InputJsonValue
+    goldRerollsUsed?: number
+    diamondRerollsUsed?: number
+    consumedAt?: Date | string | null
+    chosenOptionIndex?: number | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    brute: BruteCreateNestedOneWithoutLevelUpOffersInput
+  }
+
+  export type LevelUpOfferUncheckedCreateInput = {
+    id?: string
+    bruteId: string
+    targetLevel: number
+    resets?: number
+    options: JsonNullValueInput | InputJsonValue
+    goldRerollsUsed?: number
+    diamondRerollsUsed?: number
+    consumedAt?: Date | string | null
+    chosenOptionIndex?: number | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type LevelUpOfferUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    targetLevel?: IntFieldUpdateOperationsInput | number
+    resets?: IntFieldUpdateOperationsInput | number
+    options?: JsonNullValueInput | InputJsonValue
+    goldRerollsUsed?: IntFieldUpdateOperationsInput | number
+    diamondRerollsUsed?: IntFieldUpdateOperationsInput | number
+    consumedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    chosenOptionIndex?: NullableIntFieldUpdateOperationsInput | number | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    brute?: BruteUpdateOneRequiredWithoutLevelUpOffersNestedInput
+  }
+
+  export type LevelUpOfferUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    bruteId?: StringFieldUpdateOperationsInput | string
+    targetLevel?: IntFieldUpdateOperationsInput | number
+    resets?: IntFieldUpdateOperationsInput | number
+    options?: JsonNullValueInput | InputJsonValue
+    goldRerollsUsed?: IntFieldUpdateOperationsInput | number
+    diamondRerollsUsed?: IntFieldUpdateOperationsInput | number
+    consumedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    chosenOptionIndex?: NullableIntFieldUpdateOperationsInput | number | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type LevelUpOfferCreateManyInput = {
+    id?: string
+    bruteId: string
+    targetLevel: number
+    resets?: number
+    options: JsonNullValueInput | InputJsonValue
+    goldRerollsUsed?: number
+    diamondRerollsUsed?: number
+    consumedAt?: Date | string | null
+    chosenOptionIndex?: number | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type LevelUpOfferUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    targetLevel?: IntFieldUpdateOperationsInput | number
+    resets?: IntFieldUpdateOperationsInput | number
+    options?: JsonNullValueInput | InputJsonValue
+    goldRerollsUsed?: IntFieldUpdateOperationsInput | number
+    diamondRerollsUsed?: IntFieldUpdateOperationsInput | number
+    consumedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    chosenOptionIndex?: NullableIntFieldUpdateOperationsInput | number | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type LevelUpOfferUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    bruteId?: StringFieldUpdateOperationsInput | string
+    targetLevel?: IntFieldUpdateOperationsInput | number
+    resets?: IntFieldUpdateOperationsInput | number
+    options?: JsonNullValueInput | InputJsonValue
+    goldRerollsUsed?: IntFieldUpdateOperationsInput | number
+    diamondRerollsUsed?: IntFieldUpdateOperationsInput | number
+    consumedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    chosenOptionIndex?: NullableIntFieldUpdateOperationsInput | number | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type UuidFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel>
     in?: string[] | ListStringFieldRefInput<$PrismaModel>
@@ -72916,6 +75937,12 @@ export namespace Prisma {
     none?: UserLevelUpStatWhereInput
   }
 
+  export type CurrencyTransactionListRelationFilter = {
+    every?: CurrencyTransactionWhereInput
+    some?: CurrencyTransactionWhereInput
+    none?: CurrencyTransactionWhereInput
+  }
+
   export type SharedBrowserNullableScalarRelationFilter = {
     is?: SharedBrowserWhereInput | null
     isNot?: SharedBrowserWhereInput | null
@@ -72986,6 +76013,10 @@ export namespace Prisma {
     _count?: SortOrder
   }
 
+  export type CurrencyTransactionOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
   export type UserCountOrderByAggregateInput = {
     id?: SortOrder
     appealReference?: SortOrder
@@ -72998,6 +76029,7 @@ export namespace Prisma {
     moderator?: SortOrder
     bruteLimit?: SortOrder
     gold?: SortOrder
+    diamonds?: SortOrder
     fightSpeed?: SortOrder
     backgroundMusic?: SortOrder
     dinorpgDone?: SortOrder
@@ -73020,6 +76052,7 @@ export namespace Prisma {
   export type UserAvgOrderByAggregateInput = {
     bruteLimit?: SortOrder
     gold?: SortOrder
+    diamonds?: SortOrder
     fightSpeed?: SortOrder
     transferedBrutesCount?: SortOrder
   }
@@ -73036,6 +76069,7 @@ export namespace Prisma {
     moderator?: SortOrder
     bruteLimit?: SortOrder
     gold?: SortOrder
+    diamonds?: SortOrder
     fightSpeed?: SortOrder
     backgroundMusic?: SortOrder
     dinorpgDone?: SortOrder
@@ -73064,6 +76098,7 @@ export namespace Prisma {
     moderator?: SortOrder
     bruteLimit?: SortOrder
     gold?: SortOrder
+    diamonds?: SortOrder
     fightSpeed?: SortOrder
     backgroundMusic?: SortOrder
     dinorpgDone?: SortOrder
@@ -73083,6 +76118,7 @@ export namespace Prisma {
   export type UserSumOrderByAggregateInput = {
     bruteLimit?: SortOrder
     gold?: SortOrder
+    diamonds?: SortOrder
     fightSpeed?: SortOrder
     transferedBrutesCount?: SortOrder
   }
@@ -73468,6 +76504,12 @@ export namespace Prisma {
     none?: DestinyChoiceWhereInput
   }
 
+  export type LevelUpOfferListRelationFilter = {
+    every?: LevelUpOfferWhereInput
+    some?: LevelUpOfferWhereInput
+    none?: LevelUpOfferWhereInput
+  }
+
   export type TournamentListRelationFilter = {
     every?: TournamentWhereInput
     some?: TournamentWhereInput
@@ -73563,6 +76605,10 @@ export namespace Prisma {
   }
 
   export type DestinyChoiceOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type LevelUpOfferOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -76101,6 +79147,126 @@ export namespace Prisma {
     picked?: SortOrder
   }
 
+  export type EnumCurrencyTypeFilter<$PrismaModel = never> = {
+    equals?: $Enums.CurrencyType | EnumCurrencyTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.CurrencyType[] | ListEnumCurrencyTypeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.CurrencyType[] | ListEnumCurrencyTypeFieldRefInput<$PrismaModel>
+    not?: NestedEnumCurrencyTypeFilter<$PrismaModel> | $Enums.CurrencyType
+  }
+
+  export type CurrencyTransactionCountOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    currency?: SortOrder
+    amount?: SortOrder
+    balanceAfter?: SortOrder
+    reason?: SortOrder
+    metadata?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type CurrencyTransactionAvgOrderByAggregateInput = {
+    amount?: SortOrder
+    balanceAfter?: SortOrder
+  }
+
+  export type CurrencyTransactionMaxOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    currency?: SortOrder
+    amount?: SortOrder
+    balanceAfter?: SortOrder
+    reason?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type CurrencyTransactionMinOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    currency?: SortOrder
+    amount?: SortOrder
+    balanceAfter?: SortOrder
+    reason?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type CurrencyTransactionSumOrderByAggregateInput = {
+    amount?: SortOrder
+    balanceAfter?: SortOrder
+  }
+
+  export type EnumCurrencyTypeWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.CurrencyType | EnumCurrencyTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.CurrencyType[] | ListEnumCurrencyTypeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.CurrencyType[] | ListEnumCurrencyTypeFieldRefInput<$PrismaModel>
+    not?: NestedEnumCurrencyTypeWithAggregatesFilter<$PrismaModel> | $Enums.CurrencyType
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumCurrencyTypeFilter<$PrismaModel>
+    _max?: NestedEnumCurrencyTypeFilter<$PrismaModel>
+  }
+
+  export type LevelUpOfferBruteIdTargetLevelResetsCompoundUniqueInput = {
+    bruteId: string
+    targetLevel: number
+    resets: number
+  }
+
+  export type LevelUpOfferCountOrderByAggregateInput = {
+    id?: SortOrder
+    bruteId?: SortOrder
+    targetLevel?: SortOrder
+    resets?: SortOrder
+    options?: SortOrder
+    goldRerollsUsed?: SortOrder
+    diamondRerollsUsed?: SortOrder
+    consumedAt?: SortOrder
+    chosenOptionIndex?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type LevelUpOfferAvgOrderByAggregateInput = {
+    targetLevel?: SortOrder
+    resets?: SortOrder
+    goldRerollsUsed?: SortOrder
+    diamondRerollsUsed?: SortOrder
+    chosenOptionIndex?: SortOrder
+  }
+
+  export type LevelUpOfferMaxOrderByAggregateInput = {
+    id?: SortOrder
+    bruteId?: SortOrder
+    targetLevel?: SortOrder
+    resets?: SortOrder
+    goldRerollsUsed?: SortOrder
+    diamondRerollsUsed?: SortOrder
+    consumedAt?: SortOrder
+    chosenOptionIndex?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type LevelUpOfferMinOrderByAggregateInput = {
+    id?: SortOrder
+    bruteId?: SortOrder
+    targetLevel?: SortOrder
+    resets?: SortOrder
+    goldRerollsUsed?: SortOrder
+    diamondRerollsUsed?: SortOrder
+    consumedAt?: SortOrder
+    chosenOptionIndex?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type LevelUpOfferSumOrderByAggregateInput = {
+    targetLevel?: SortOrder
+    resets?: SortOrder
+    goldRerollsUsed?: SortOrder
+    diamondRerollsUsed?: SortOrder
+    chosenOptionIndex?: SortOrder
+  }
+
   export type UserCreateipsInput = {
     set: string[]
   }
@@ -76229,6 +79395,13 @@ export namespace Prisma {
     connect?: UserLevelUpStatWhereUniqueInput | UserLevelUpStatWhereUniqueInput[]
   }
 
+  export type CurrencyTransactionCreateNestedManyWithoutUserInput = {
+    create?: XOR<CurrencyTransactionCreateWithoutUserInput, CurrencyTransactionUncheckedCreateWithoutUserInput> | CurrencyTransactionCreateWithoutUserInput[] | CurrencyTransactionUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: CurrencyTransactionCreateOrConnectWithoutUserInput | CurrencyTransactionCreateOrConnectWithoutUserInput[]
+    createMany?: CurrencyTransactionCreateManyUserInputEnvelope
+    connect?: CurrencyTransactionWhereUniqueInput | CurrencyTransactionWhereUniqueInput[]
+  }
+
   export type SharedBrowserCreateNestedOneWithoutUsersInput = {
     create?: XOR<SharedBrowserCreateWithoutUsersInput, SharedBrowserUncheckedCreateWithoutUsersInput>
     connectOrCreate?: SharedBrowserCreateOrConnectWithoutUsersInput
@@ -76349,6 +79522,13 @@ export namespace Prisma {
     connectOrCreate?: UserLevelUpStatCreateOrConnectWithoutUserInput | UserLevelUpStatCreateOrConnectWithoutUserInput[]
     createMany?: UserLevelUpStatCreateManyUserInputEnvelope
     connect?: UserLevelUpStatWhereUniqueInput | UserLevelUpStatWhereUniqueInput[]
+  }
+
+  export type CurrencyTransactionUncheckedCreateNestedManyWithoutUserInput = {
+    create?: XOR<CurrencyTransactionCreateWithoutUserInput, CurrencyTransactionUncheckedCreateWithoutUserInput> | CurrencyTransactionCreateWithoutUserInput[] | CurrencyTransactionUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: CurrencyTransactionCreateOrConnectWithoutUserInput | CurrencyTransactionCreateOrConnectWithoutUserInput[]
+    createMany?: CurrencyTransactionCreateManyUserInputEnvelope
+    connect?: CurrencyTransactionWhereUniqueInput | CurrencyTransactionWhereUniqueInput[]
   }
 
   export type StringFieldUpdateOperationsInput = {
@@ -76633,6 +79813,20 @@ export namespace Prisma {
     deleteMany?: UserLevelUpStatScalarWhereInput | UserLevelUpStatScalarWhereInput[]
   }
 
+  export type CurrencyTransactionUpdateManyWithoutUserNestedInput = {
+    create?: XOR<CurrencyTransactionCreateWithoutUserInput, CurrencyTransactionUncheckedCreateWithoutUserInput> | CurrencyTransactionCreateWithoutUserInput[] | CurrencyTransactionUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: CurrencyTransactionCreateOrConnectWithoutUserInput | CurrencyTransactionCreateOrConnectWithoutUserInput[]
+    upsert?: CurrencyTransactionUpsertWithWhereUniqueWithoutUserInput | CurrencyTransactionUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: CurrencyTransactionCreateManyUserInputEnvelope
+    set?: CurrencyTransactionWhereUniqueInput | CurrencyTransactionWhereUniqueInput[]
+    disconnect?: CurrencyTransactionWhereUniqueInput | CurrencyTransactionWhereUniqueInput[]
+    delete?: CurrencyTransactionWhereUniqueInput | CurrencyTransactionWhereUniqueInput[]
+    connect?: CurrencyTransactionWhereUniqueInput | CurrencyTransactionWhereUniqueInput[]
+    update?: CurrencyTransactionUpdateWithWhereUniqueWithoutUserInput | CurrencyTransactionUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: CurrencyTransactionUpdateManyWithWhereWithoutUserInput | CurrencyTransactionUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: CurrencyTransactionScalarWhereInput | CurrencyTransactionScalarWhereInput[]
+  }
+
   export type SharedBrowserUpdateOneWithoutUsersNestedInput = {
     create?: XOR<SharedBrowserCreateWithoutUsersInput, SharedBrowserUncheckedCreateWithoutUsersInput>
     connectOrCreate?: SharedBrowserCreateOrConnectWithoutUsersInput
@@ -76878,6 +80072,20 @@ export namespace Prisma {
     deleteMany?: UserLevelUpStatScalarWhereInput | UserLevelUpStatScalarWhereInput[]
   }
 
+  export type CurrencyTransactionUncheckedUpdateManyWithoutUserNestedInput = {
+    create?: XOR<CurrencyTransactionCreateWithoutUserInput, CurrencyTransactionUncheckedCreateWithoutUserInput> | CurrencyTransactionCreateWithoutUserInput[] | CurrencyTransactionUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: CurrencyTransactionCreateOrConnectWithoutUserInput | CurrencyTransactionCreateOrConnectWithoutUserInput[]
+    upsert?: CurrencyTransactionUpsertWithWhereUniqueWithoutUserInput | CurrencyTransactionUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: CurrencyTransactionCreateManyUserInputEnvelope
+    set?: CurrencyTransactionWhereUniqueInput | CurrencyTransactionWhereUniqueInput[]
+    disconnect?: CurrencyTransactionWhereUniqueInput | CurrencyTransactionWhereUniqueInput[]
+    delete?: CurrencyTransactionWhereUniqueInput | CurrencyTransactionWhereUniqueInput[]
+    connect?: CurrencyTransactionWhereUniqueInput | CurrencyTransactionWhereUniqueInput[]
+    update?: CurrencyTransactionUpdateWithWhereUniqueWithoutUserInput | CurrencyTransactionUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: CurrencyTransactionUpdateManyWithWhereWithoutUserInput | CurrencyTransactionUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: CurrencyTransactionScalarWhereInput | CurrencyTransactionScalarWhereInput[]
+  }
+
   export type UserCreateNestedOneWithoutAccountActivitySamplesInput = {
     create?: XOR<UserCreateWithoutAccountActivitySamplesInput, UserUncheckedCreateWithoutAccountActivitySamplesInput>
     connectOrCreate?: UserCreateOrConnectWithoutAccountActivitySamplesInput
@@ -77044,6 +80252,13 @@ export namespace Prisma {
     connectOrCreate?: DestinyChoiceCreateOrConnectWithoutBruteInput | DestinyChoiceCreateOrConnectWithoutBruteInput[]
     createMany?: DestinyChoiceCreateManyBruteInputEnvelope
     connect?: DestinyChoiceWhereUniqueInput | DestinyChoiceWhereUniqueInput[]
+  }
+
+  export type LevelUpOfferCreateNestedManyWithoutBruteInput = {
+    create?: XOR<LevelUpOfferCreateWithoutBruteInput, LevelUpOfferUncheckedCreateWithoutBruteInput> | LevelUpOfferCreateWithoutBruteInput[] | LevelUpOfferUncheckedCreateWithoutBruteInput[]
+    connectOrCreate?: LevelUpOfferCreateOrConnectWithoutBruteInput | LevelUpOfferCreateOrConnectWithoutBruteInput[]
+    createMany?: LevelUpOfferCreateManyBruteInputEnvelope
+    connect?: LevelUpOfferWhereUniqueInput | LevelUpOfferWhereUniqueInput[]
   }
 
   export type TournamentCreateNestedManyWithoutParticipantsInput = {
@@ -77256,6 +80471,13 @@ export namespace Prisma {
     connectOrCreate?: DestinyChoiceCreateOrConnectWithoutBruteInput | DestinyChoiceCreateOrConnectWithoutBruteInput[]
     createMany?: DestinyChoiceCreateManyBruteInputEnvelope
     connect?: DestinyChoiceWhereUniqueInput | DestinyChoiceWhereUniqueInput[]
+  }
+
+  export type LevelUpOfferUncheckedCreateNestedManyWithoutBruteInput = {
+    create?: XOR<LevelUpOfferCreateWithoutBruteInput, LevelUpOfferUncheckedCreateWithoutBruteInput> | LevelUpOfferCreateWithoutBruteInput[] | LevelUpOfferUncheckedCreateWithoutBruteInput[]
+    connectOrCreate?: LevelUpOfferCreateOrConnectWithoutBruteInput | LevelUpOfferCreateOrConnectWithoutBruteInput[]
+    createMany?: LevelUpOfferCreateManyBruteInputEnvelope
+    connect?: LevelUpOfferWhereUniqueInput | LevelUpOfferWhereUniqueInput[]
   }
 
   export type TournamentUncheckedCreateNestedManyWithoutParticipantsInput = {
@@ -77579,6 +80801,20 @@ export namespace Prisma {
     update?: DestinyChoiceUpdateWithWhereUniqueWithoutBruteInput | DestinyChoiceUpdateWithWhereUniqueWithoutBruteInput[]
     updateMany?: DestinyChoiceUpdateManyWithWhereWithoutBruteInput | DestinyChoiceUpdateManyWithWhereWithoutBruteInput[]
     deleteMany?: DestinyChoiceScalarWhereInput | DestinyChoiceScalarWhereInput[]
+  }
+
+  export type LevelUpOfferUpdateManyWithoutBruteNestedInput = {
+    create?: XOR<LevelUpOfferCreateWithoutBruteInput, LevelUpOfferUncheckedCreateWithoutBruteInput> | LevelUpOfferCreateWithoutBruteInput[] | LevelUpOfferUncheckedCreateWithoutBruteInput[]
+    connectOrCreate?: LevelUpOfferCreateOrConnectWithoutBruteInput | LevelUpOfferCreateOrConnectWithoutBruteInput[]
+    upsert?: LevelUpOfferUpsertWithWhereUniqueWithoutBruteInput | LevelUpOfferUpsertWithWhereUniqueWithoutBruteInput[]
+    createMany?: LevelUpOfferCreateManyBruteInputEnvelope
+    set?: LevelUpOfferWhereUniqueInput | LevelUpOfferWhereUniqueInput[]
+    disconnect?: LevelUpOfferWhereUniqueInput | LevelUpOfferWhereUniqueInput[]
+    delete?: LevelUpOfferWhereUniqueInput | LevelUpOfferWhereUniqueInput[]
+    connect?: LevelUpOfferWhereUniqueInput | LevelUpOfferWhereUniqueInput[]
+    update?: LevelUpOfferUpdateWithWhereUniqueWithoutBruteInput | LevelUpOfferUpdateWithWhereUniqueWithoutBruteInput[]
+    updateMany?: LevelUpOfferUpdateManyWithWhereWithoutBruteInput | LevelUpOfferUpdateManyWithWhereWithoutBruteInput[]
+    deleteMany?: LevelUpOfferScalarWhereInput | LevelUpOfferScalarWhereInput[]
   }
 
   export type TournamentUpdateManyWithoutParticipantsNestedInput = {
@@ -77997,6 +81233,20 @@ export namespace Prisma {
     update?: DestinyChoiceUpdateWithWhereUniqueWithoutBruteInput | DestinyChoiceUpdateWithWhereUniqueWithoutBruteInput[]
     updateMany?: DestinyChoiceUpdateManyWithWhereWithoutBruteInput | DestinyChoiceUpdateManyWithWhereWithoutBruteInput[]
     deleteMany?: DestinyChoiceScalarWhereInput | DestinyChoiceScalarWhereInput[]
+  }
+
+  export type LevelUpOfferUncheckedUpdateManyWithoutBruteNestedInput = {
+    create?: XOR<LevelUpOfferCreateWithoutBruteInput, LevelUpOfferUncheckedCreateWithoutBruteInput> | LevelUpOfferCreateWithoutBruteInput[] | LevelUpOfferUncheckedCreateWithoutBruteInput[]
+    connectOrCreate?: LevelUpOfferCreateOrConnectWithoutBruteInput | LevelUpOfferCreateOrConnectWithoutBruteInput[]
+    upsert?: LevelUpOfferUpsertWithWhereUniqueWithoutBruteInput | LevelUpOfferUpsertWithWhereUniqueWithoutBruteInput[]
+    createMany?: LevelUpOfferCreateManyBruteInputEnvelope
+    set?: LevelUpOfferWhereUniqueInput | LevelUpOfferWhereUniqueInput[]
+    disconnect?: LevelUpOfferWhereUniqueInput | LevelUpOfferWhereUniqueInput[]
+    delete?: LevelUpOfferWhereUniqueInput | LevelUpOfferWhereUniqueInput[]
+    connect?: LevelUpOfferWhereUniqueInput | LevelUpOfferWhereUniqueInput[]
+    update?: LevelUpOfferUpdateWithWhereUniqueWithoutBruteInput | LevelUpOfferUpdateWithWhereUniqueWithoutBruteInput[]
+    updateMany?: LevelUpOfferUpdateManyWithWhereWithoutBruteInput | LevelUpOfferUpdateManyWithWhereWithoutBruteInput[]
+    deleteMany?: LevelUpOfferScalarWhereInput | LevelUpOfferScalarWhereInput[]
   }
 
   export type TournamentUncheckedUpdateManyWithoutParticipantsNestedInput = {
@@ -80234,6 +83484,38 @@ export namespace Prisma {
     update?: XOR<XOR<BruteUpdateToOneWithWhereWithoutLevelUpStatsInput, BruteUpdateWithoutLevelUpStatsInput>, BruteUncheckedUpdateWithoutLevelUpStatsInput>
   }
 
+  export type UserCreateNestedOneWithoutCurrencyTransactionsInput = {
+    create?: XOR<UserCreateWithoutCurrencyTransactionsInput, UserUncheckedCreateWithoutCurrencyTransactionsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutCurrencyTransactionsInput
+    connect?: UserWhereUniqueInput
+  }
+
+  export type EnumCurrencyTypeFieldUpdateOperationsInput = {
+    set?: $Enums.CurrencyType
+  }
+
+  export type UserUpdateOneRequiredWithoutCurrencyTransactionsNestedInput = {
+    create?: XOR<UserCreateWithoutCurrencyTransactionsInput, UserUncheckedCreateWithoutCurrencyTransactionsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutCurrencyTransactionsInput
+    upsert?: UserUpsertWithoutCurrencyTransactionsInput
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutCurrencyTransactionsInput, UserUpdateWithoutCurrencyTransactionsInput>, UserUncheckedUpdateWithoutCurrencyTransactionsInput>
+  }
+
+  export type BruteCreateNestedOneWithoutLevelUpOffersInput = {
+    create?: XOR<BruteCreateWithoutLevelUpOffersInput, BruteUncheckedCreateWithoutLevelUpOffersInput>
+    connectOrCreate?: BruteCreateOrConnectWithoutLevelUpOffersInput
+    connect?: BruteWhereUniqueInput
+  }
+
+  export type BruteUpdateOneRequiredWithoutLevelUpOffersNestedInput = {
+    create?: XOR<BruteCreateWithoutLevelUpOffersInput, BruteUncheckedCreateWithoutLevelUpOffersInput>
+    connectOrCreate?: BruteCreateOrConnectWithoutLevelUpOffersInput
+    upsert?: BruteUpsertWithoutLevelUpOffersInput
+    connect?: BruteWhereUniqueInput
+    update?: XOR<XOR<BruteUpdateToOneWithWhereWithoutLevelUpOffersInput, BruteUpdateWithoutLevelUpOffersInput>, BruteUncheckedUpdateWithoutLevelUpOffersInput>
+  }
+
   export type NestedUuidFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel>
     in?: string[] | ListStringFieldRefInput<$PrismaModel>
@@ -80938,6 +84220,23 @@ export namespace Prisma {
     _max?: NestedEnumStatsGranularityFilter<$PrismaModel>
   }
 
+  export type NestedEnumCurrencyTypeFilter<$PrismaModel = never> = {
+    equals?: $Enums.CurrencyType | EnumCurrencyTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.CurrencyType[] | ListEnumCurrencyTypeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.CurrencyType[] | ListEnumCurrencyTypeFieldRefInput<$PrismaModel>
+    not?: NestedEnumCurrencyTypeFilter<$PrismaModel> | $Enums.CurrencyType
+  }
+
+  export type NestedEnumCurrencyTypeWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.CurrencyType | EnumCurrencyTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.CurrencyType[] | ListEnumCurrencyTypeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.CurrencyType[] | ListEnumCurrencyTypeFieldRefInput<$PrismaModel>
+    not?: NestedEnumCurrencyTypeWithAggregatesFilter<$PrismaModel> | $Enums.CurrencyType
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumCurrencyTypeFilter<$PrismaModel>
+    _max?: NestedEnumCurrencyTypeFilter<$PrismaModel>
+  }
+
   export type AccountObservationCreateWithoutUserInput = {
     id: string
     browserId: string
@@ -81089,6 +84388,7 @@ export namespace Prisma {
     fightsAsAdversary?: FightCreateNestedManyWithoutBrute2Input
     logs?: LogCreateNestedManyWithoutCurrentBruteInput
     destinyChoices?: DestinyChoiceCreateNestedManyWithoutBruteInput
+    levelUpOffers?: LevelUpOfferCreateNestedManyWithoutBruteInput
     tournaments?: TournamentCreateNestedManyWithoutParticipantsInput
     opponents?: BruteCreateNestedManyWithoutOpponentOfInput
     opponentOf?: BruteCreateNestedManyWithoutOpponentsInput
@@ -81183,6 +84483,7 @@ export namespace Prisma {
     fightsAsAdversary?: FightUncheckedCreateNestedManyWithoutBrute2Input
     logs?: LogUncheckedCreateNestedManyWithoutCurrentBruteInput
     destinyChoices?: DestinyChoiceUncheckedCreateNestedManyWithoutBruteInput
+    levelUpOffers?: LevelUpOfferUncheckedCreateNestedManyWithoutBruteInput
     tournaments?: TournamentUncheckedCreateNestedManyWithoutParticipantsInput
     opponents?: BruteUncheckedCreateNestedManyWithoutOpponentOfInput
     opponentOf?: BruteUncheckedCreateNestedManyWithoutOpponentsInput
@@ -81486,6 +84787,7 @@ export namespace Prisma {
     fightsAsAdversary?: FightCreateNestedManyWithoutBrute2Input
     logs?: LogCreateNestedManyWithoutCurrentBruteInput
     destinyChoices?: DestinyChoiceCreateNestedManyWithoutBruteInput
+    levelUpOffers?: LevelUpOfferCreateNestedManyWithoutBruteInput
     tournaments?: TournamentCreateNestedManyWithoutParticipantsInput
     opponents?: BruteCreateNestedManyWithoutOpponentOfInput
     opponentOf?: BruteCreateNestedManyWithoutOpponentsInput
@@ -81580,6 +84882,7 @@ export namespace Prisma {
     fightsAsAdversary?: FightUncheckedCreateNestedManyWithoutBrute2Input
     logs?: LogUncheckedCreateNestedManyWithoutCurrentBruteInput
     destinyChoices?: DestinyChoiceUncheckedCreateNestedManyWithoutBruteInput
+    levelUpOffers?: LevelUpOfferUncheckedCreateNestedManyWithoutBruteInput
     tournaments?: TournamentUncheckedCreateNestedManyWithoutParticipantsInput
     opponents?: BruteUncheckedCreateNestedManyWithoutOpponentOfInput
     opponentOf?: BruteUncheckedCreateNestedManyWithoutOpponentsInput
@@ -81782,6 +85085,36 @@ export namespace Prisma {
 
   export type UserLevelUpStatCreateManyUserInputEnvelope = {
     data: UserLevelUpStatCreateManyUserInput | UserLevelUpStatCreateManyUserInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type CurrencyTransactionCreateWithoutUserInput = {
+    id?: string
+    currency: $Enums.CurrencyType
+    amount: number
+    balanceAfter: number
+    reason: string
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+  }
+
+  export type CurrencyTransactionUncheckedCreateWithoutUserInput = {
+    id?: string
+    currency: $Enums.CurrencyType
+    amount: number
+    balanceAfter: number
+    reason: string
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+  }
+
+  export type CurrencyTransactionCreateOrConnectWithoutUserInput = {
+    where: CurrencyTransactionWhereUniqueInput
+    create: XOR<CurrencyTransactionCreateWithoutUserInput, CurrencyTransactionUncheckedCreateWithoutUserInput>
+  }
+
+  export type CurrencyTransactionCreateManyUserInputEnvelope = {
+    data: CurrencyTransactionCreateManyUserInput | CurrencyTransactionCreateManyUserInput[]
     skipDuplicates?: boolean
   }
 
@@ -82347,6 +85680,36 @@ export namespace Prisma {
     updatedAt?: DateTimeFilter<"UserLevelUpStat"> | Date | string
   }
 
+  export type CurrencyTransactionUpsertWithWhereUniqueWithoutUserInput = {
+    where: CurrencyTransactionWhereUniqueInput
+    update: XOR<CurrencyTransactionUpdateWithoutUserInput, CurrencyTransactionUncheckedUpdateWithoutUserInput>
+    create: XOR<CurrencyTransactionCreateWithoutUserInput, CurrencyTransactionUncheckedCreateWithoutUserInput>
+  }
+
+  export type CurrencyTransactionUpdateWithWhereUniqueWithoutUserInput = {
+    where: CurrencyTransactionWhereUniqueInput
+    data: XOR<CurrencyTransactionUpdateWithoutUserInput, CurrencyTransactionUncheckedUpdateWithoutUserInput>
+  }
+
+  export type CurrencyTransactionUpdateManyWithWhereWithoutUserInput = {
+    where: CurrencyTransactionScalarWhereInput
+    data: XOR<CurrencyTransactionUpdateManyMutationInput, CurrencyTransactionUncheckedUpdateManyWithoutUserInput>
+  }
+
+  export type CurrencyTransactionScalarWhereInput = {
+    AND?: CurrencyTransactionScalarWhereInput | CurrencyTransactionScalarWhereInput[]
+    OR?: CurrencyTransactionScalarWhereInput[]
+    NOT?: CurrencyTransactionScalarWhereInput | CurrencyTransactionScalarWhereInput[]
+    id?: UuidFilter<"CurrencyTransaction"> | string
+    userId?: UuidFilter<"CurrencyTransaction"> | string
+    currency?: EnumCurrencyTypeFilter<"CurrencyTransaction"> | $Enums.CurrencyType
+    amount?: IntFilter<"CurrencyTransaction"> | number
+    balanceAfter?: IntFilter<"CurrencyTransaction"> | number
+    reason?: StringFilter<"CurrencyTransaction"> | string
+    metadata?: JsonNullableFilter<"CurrencyTransaction">
+    createdAt?: DateTimeFilter<"CurrencyTransaction"> | Date | string
+  }
+
   export type SharedBrowserUpsertWithoutUsersInput = {
     update: XOR<SharedBrowserUpdateWithoutUsersInput, SharedBrowserUncheckedUpdateWithoutUsersInput>
     create: XOR<SharedBrowserCreateWithoutUsersInput, SharedBrowserUncheckedCreateWithoutUsersInput>
@@ -82384,6 +85747,7 @@ export namespace Prisma {
     moderator?: boolean
     bruteLimit?: number
     gold?: number
+    diamonds?: number
     fightSpeed?: number
     backgroundMusic?: boolean
     dinorpgDone?: Date | string | null
@@ -82416,6 +85780,7 @@ export namespace Prisma {
     logs?: UserLogCreateNestedManyWithoutUserInput
     stats?: UserStatsCreateNestedManyWithoutUserInput
     levelUpStats?: UserLevelUpStatCreateNestedManyWithoutUserInput
+    currencyTransactions?: CurrencyTransactionCreateNestedManyWithoutUserInput
     sharedBrowser?: SharedBrowserCreateNestedOneWithoutUsersInput
   }
 
@@ -82431,6 +85796,7 @@ export namespace Prisma {
     moderator?: boolean
     bruteLimit?: number
     gold?: number
+    diamonds?: number
     fightSpeed?: number
     backgroundMusic?: boolean
     dinorpgDone?: Date | string | null
@@ -82464,6 +85830,7 @@ export namespace Prisma {
     logs?: UserLogUncheckedCreateNestedManyWithoutUserInput
     stats?: UserStatsUncheckedCreateNestedManyWithoutUserInput
     levelUpStats?: UserLevelUpStatUncheckedCreateNestedManyWithoutUserInput
+    currencyTransactions?: CurrencyTransactionUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutAccountActivitySamplesInput = {
@@ -82494,6 +85861,7 @@ export namespace Prisma {
     moderator?: BoolFieldUpdateOperationsInput | boolean
     bruteLimit?: IntFieldUpdateOperationsInput | number
     gold?: IntFieldUpdateOperationsInput | number
+    diamonds?: IntFieldUpdateOperationsInput | number
     fightSpeed?: IntFieldUpdateOperationsInput | number
     backgroundMusic?: BoolFieldUpdateOperationsInput | boolean
     dinorpgDone?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -82526,6 +85894,7 @@ export namespace Prisma {
     logs?: UserLogUpdateManyWithoutUserNestedInput
     stats?: UserStatsUpdateManyWithoutUserNestedInput
     levelUpStats?: UserLevelUpStatUpdateManyWithoutUserNestedInput
+    currencyTransactions?: CurrencyTransactionUpdateManyWithoutUserNestedInput
     sharedBrowser?: SharedBrowserUpdateOneWithoutUsersNestedInput
   }
 
@@ -82541,6 +85910,7 @@ export namespace Prisma {
     moderator?: BoolFieldUpdateOperationsInput | boolean
     bruteLimit?: IntFieldUpdateOperationsInput | number
     gold?: IntFieldUpdateOperationsInput | number
+    diamonds?: IntFieldUpdateOperationsInput | number
     fightSpeed?: IntFieldUpdateOperationsInput | number
     backgroundMusic?: BoolFieldUpdateOperationsInput | boolean
     dinorpgDone?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -82574,6 +85944,7 @@ export namespace Prisma {
     logs?: UserLogUncheckedUpdateManyWithoutUserNestedInput
     stats?: UserStatsUncheckedUpdateManyWithoutUserNestedInput
     levelUpStats?: UserLevelUpStatUncheckedUpdateManyWithoutUserNestedInput
+    currencyTransactions?: CurrencyTransactionUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserCreateWithoutAccountObservationsInput = {
@@ -82588,6 +85959,7 @@ export namespace Prisma {
     moderator?: boolean
     bruteLimit?: number
     gold?: number
+    diamonds?: number
     fightSpeed?: number
     backgroundMusic?: boolean
     dinorpgDone?: Date | string | null
@@ -82620,6 +85992,7 @@ export namespace Prisma {
     logs?: UserLogCreateNestedManyWithoutUserInput
     stats?: UserStatsCreateNestedManyWithoutUserInput
     levelUpStats?: UserLevelUpStatCreateNestedManyWithoutUserInput
+    currencyTransactions?: CurrencyTransactionCreateNestedManyWithoutUserInput
     sharedBrowser?: SharedBrowserCreateNestedOneWithoutUsersInput
   }
 
@@ -82635,6 +86008,7 @@ export namespace Prisma {
     moderator?: boolean
     bruteLimit?: number
     gold?: number
+    diamonds?: number
     fightSpeed?: number
     backgroundMusic?: boolean
     dinorpgDone?: Date | string | null
@@ -82668,6 +86042,7 @@ export namespace Prisma {
     logs?: UserLogUncheckedCreateNestedManyWithoutUserInput
     stats?: UserStatsUncheckedCreateNestedManyWithoutUserInput
     levelUpStats?: UserLevelUpStatUncheckedCreateNestedManyWithoutUserInput
+    currencyTransactions?: CurrencyTransactionUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutAccountObservationsInput = {
@@ -82698,6 +86073,7 @@ export namespace Prisma {
     moderator?: BoolFieldUpdateOperationsInput | boolean
     bruteLimit?: IntFieldUpdateOperationsInput | number
     gold?: IntFieldUpdateOperationsInput | number
+    diamonds?: IntFieldUpdateOperationsInput | number
     fightSpeed?: IntFieldUpdateOperationsInput | number
     backgroundMusic?: BoolFieldUpdateOperationsInput | boolean
     dinorpgDone?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -82730,6 +86106,7 @@ export namespace Prisma {
     logs?: UserLogUpdateManyWithoutUserNestedInput
     stats?: UserStatsUpdateManyWithoutUserNestedInput
     levelUpStats?: UserLevelUpStatUpdateManyWithoutUserNestedInput
+    currencyTransactions?: CurrencyTransactionUpdateManyWithoutUserNestedInput
     sharedBrowser?: SharedBrowserUpdateOneWithoutUsersNestedInput
   }
 
@@ -82745,6 +86122,7 @@ export namespace Prisma {
     moderator?: BoolFieldUpdateOperationsInput | boolean
     bruteLimit?: IntFieldUpdateOperationsInput | number
     gold?: IntFieldUpdateOperationsInput | number
+    diamonds?: IntFieldUpdateOperationsInput | number
     fightSpeed?: IntFieldUpdateOperationsInput | number
     backgroundMusic?: BoolFieldUpdateOperationsInput | boolean
     dinorpgDone?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -82778,6 +86156,7 @@ export namespace Prisma {
     logs?: UserLogUncheckedUpdateManyWithoutUserNestedInput
     stats?: UserStatsUncheckedUpdateManyWithoutUserNestedInput
     levelUpStats?: UserLevelUpStatUncheckedUpdateManyWithoutUserNestedInput
+    currencyTransactions?: CurrencyTransactionUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserCreateWithoutLogsInput = {
@@ -82792,6 +86171,7 @@ export namespace Prisma {
     moderator?: boolean
     bruteLimit?: number
     gold?: number
+    diamonds?: number
     fightSpeed?: number
     backgroundMusic?: boolean
     dinorpgDone?: Date | string | null
@@ -82824,6 +86204,7 @@ export namespace Prisma {
     reportsHandled?: BruteReportCreateNestedManyWithoutHandlerInput
     stats?: UserStatsCreateNestedManyWithoutUserInput
     levelUpStats?: UserLevelUpStatCreateNestedManyWithoutUserInput
+    currencyTransactions?: CurrencyTransactionCreateNestedManyWithoutUserInput
     sharedBrowser?: SharedBrowserCreateNestedOneWithoutUsersInput
   }
 
@@ -82839,6 +86220,7 @@ export namespace Prisma {
     moderator?: boolean
     bruteLimit?: number
     gold?: number
+    diamonds?: number
     fightSpeed?: number
     backgroundMusic?: boolean
     dinorpgDone?: Date | string | null
@@ -82872,6 +86254,7 @@ export namespace Prisma {
     reportsHandled?: BruteReportUncheckedCreateNestedManyWithoutHandlerInput
     stats?: UserStatsUncheckedCreateNestedManyWithoutUserInput
     levelUpStats?: UserLevelUpStatUncheckedCreateNestedManyWithoutUserInput
+    currencyTransactions?: CurrencyTransactionUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutLogsInput = {
@@ -82943,6 +86326,7 @@ export namespace Prisma {
     fightsAsAdversary?: FightCreateNestedManyWithoutBrute2Input
     logs?: LogCreateNestedManyWithoutCurrentBruteInput
     destinyChoices?: DestinyChoiceCreateNestedManyWithoutBruteInput
+    levelUpOffers?: LevelUpOfferCreateNestedManyWithoutBruteInput
     tournaments?: TournamentCreateNestedManyWithoutParticipantsInput
     opponents?: BruteCreateNestedManyWithoutOpponentOfInput
     opponentOf?: BruteCreateNestedManyWithoutOpponentsInput
@@ -83037,6 +86421,7 @@ export namespace Prisma {
     fightsAsAdversary?: FightUncheckedCreateNestedManyWithoutBrute2Input
     logs?: LogUncheckedCreateNestedManyWithoutCurrentBruteInput
     destinyChoices?: DestinyChoiceUncheckedCreateNestedManyWithoutBruteInput
+    levelUpOffers?: LevelUpOfferUncheckedCreateNestedManyWithoutBruteInput
     tournaments?: TournamentUncheckedCreateNestedManyWithoutParticipantsInput
     opponents?: BruteUncheckedCreateNestedManyWithoutOpponentOfInput
     opponentOf?: BruteUncheckedCreateNestedManyWithoutOpponentsInput
@@ -83089,6 +86474,7 @@ export namespace Prisma {
     moderator?: BoolFieldUpdateOperationsInput | boolean
     bruteLimit?: IntFieldUpdateOperationsInput | number
     gold?: IntFieldUpdateOperationsInput | number
+    diamonds?: IntFieldUpdateOperationsInput | number
     fightSpeed?: IntFieldUpdateOperationsInput | number
     backgroundMusic?: BoolFieldUpdateOperationsInput | boolean
     dinorpgDone?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -83121,6 +86507,7 @@ export namespace Prisma {
     reportsHandled?: BruteReportUpdateManyWithoutHandlerNestedInput
     stats?: UserStatsUpdateManyWithoutUserNestedInput
     levelUpStats?: UserLevelUpStatUpdateManyWithoutUserNestedInput
+    currencyTransactions?: CurrencyTransactionUpdateManyWithoutUserNestedInput
     sharedBrowser?: SharedBrowserUpdateOneWithoutUsersNestedInput
   }
 
@@ -83136,6 +86523,7 @@ export namespace Prisma {
     moderator?: BoolFieldUpdateOperationsInput | boolean
     bruteLimit?: IntFieldUpdateOperationsInput | number
     gold?: IntFieldUpdateOperationsInput | number
+    diamonds?: IntFieldUpdateOperationsInput | number
     fightSpeed?: IntFieldUpdateOperationsInput | number
     backgroundMusic?: BoolFieldUpdateOperationsInput | boolean
     dinorpgDone?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -83169,6 +86557,7 @@ export namespace Prisma {
     reportsHandled?: BruteReportUncheckedUpdateManyWithoutHandlerNestedInput
     stats?: UserStatsUncheckedUpdateManyWithoutUserNestedInput
     levelUpStats?: UserLevelUpStatUncheckedUpdateManyWithoutUserNestedInput
+    currencyTransactions?: CurrencyTransactionUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type BruteUpsertWithoutUserlogsInput = {
@@ -83246,6 +86635,7 @@ export namespace Prisma {
     fightsAsAdversary?: FightUpdateManyWithoutBrute2NestedInput
     logs?: LogUpdateManyWithoutCurrentBruteNestedInput
     destinyChoices?: DestinyChoiceUpdateManyWithoutBruteNestedInput
+    levelUpOffers?: LevelUpOfferUpdateManyWithoutBruteNestedInput
     tournaments?: TournamentUpdateManyWithoutParticipantsNestedInput
     opponents?: BruteUpdateManyWithoutOpponentOfNestedInput
     opponentOf?: BruteUpdateManyWithoutOpponentsNestedInput
@@ -83340,6 +86730,7 @@ export namespace Prisma {
     fightsAsAdversary?: FightUncheckedUpdateManyWithoutBrute2NestedInput
     logs?: LogUncheckedUpdateManyWithoutCurrentBruteNestedInput
     destinyChoices?: DestinyChoiceUncheckedUpdateManyWithoutBruteNestedInput
+    levelUpOffers?: LevelUpOfferUncheckedUpdateManyWithoutBruteNestedInput
     tournaments?: TournamentUncheckedUpdateManyWithoutParticipantsNestedInput
     opponents?: BruteUncheckedUpdateManyWithoutOpponentOfNestedInput
     opponentOf?: BruteUncheckedUpdateManyWithoutOpponentsNestedInput
@@ -83376,6 +86767,7 @@ export namespace Prisma {
     moderator?: boolean
     bruteLimit?: number
     gold?: number
+    diamonds?: number
     fightSpeed?: number
     backgroundMusic?: boolean
     dinorpgDone?: Date | string | null
@@ -83408,6 +86800,7 @@ export namespace Prisma {
     logs?: UserLogCreateNestedManyWithoutUserInput
     stats?: UserStatsCreateNestedManyWithoutUserInput
     levelUpStats?: UserLevelUpStatCreateNestedManyWithoutUserInput
+    currencyTransactions?: CurrencyTransactionCreateNestedManyWithoutUserInput
     sharedBrowser?: SharedBrowserCreateNestedOneWithoutUsersInput
   }
 
@@ -83423,6 +86816,7 @@ export namespace Prisma {
     moderator?: boolean
     bruteLimit?: number
     gold?: number
+    diamonds?: number
     fightSpeed?: number
     backgroundMusic?: boolean
     dinorpgDone?: Date | string | null
@@ -83456,6 +86850,7 @@ export namespace Prisma {
     logs?: UserLogUncheckedCreateNestedManyWithoutUserInput
     stats?: UserStatsUncheckedCreateNestedManyWithoutUserInput
     levelUpStats?: UserLevelUpStatUncheckedCreateNestedManyWithoutUserInput
+    currencyTransactions?: CurrencyTransactionUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutBrutesInput = {
@@ -83550,6 +86945,7 @@ export namespace Prisma {
     fightsAsAdversary?: FightCreateNestedManyWithoutBrute2Input
     logs?: LogCreateNestedManyWithoutCurrentBruteInput
     destinyChoices?: DestinyChoiceCreateNestedManyWithoutBruteInput
+    levelUpOffers?: LevelUpOfferCreateNestedManyWithoutBruteInput
     tournaments?: TournamentCreateNestedManyWithoutParticipantsInput
     opponents?: BruteCreateNestedManyWithoutOpponentOfInput
     opponentOf?: BruteCreateNestedManyWithoutOpponentsInput
@@ -83644,6 +87040,7 @@ export namespace Prisma {
     fightsAsAdversary?: FightUncheckedCreateNestedManyWithoutBrute2Input
     logs?: LogUncheckedCreateNestedManyWithoutCurrentBruteInput
     destinyChoices?: DestinyChoiceUncheckedCreateNestedManyWithoutBruteInput
+    levelUpOffers?: LevelUpOfferUncheckedCreateNestedManyWithoutBruteInput
     tournaments?: TournamentUncheckedCreateNestedManyWithoutParticipantsInput
     opponents?: BruteUncheckedCreateNestedManyWithoutOpponentOfInput
     opponentOf?: BruteUncheckedCreateNestedManyWithoutOpponentsInput
@@ -83737,6 +87134,7 @@ export namespace Prisma {
     fightsAsAdversary?: FightCreateNestedManyWithoutBrute2Input
     logs?: LogCreateNestedManyWithoutCurrentBruteInput
     destinyChoices?: DestinyChoiceCreateNestedManyWithoutBruteInput
+    levelUpOffers?: LevelUpOfferCreateNestedManyWithoutBruteInput
     tournaments?: TournamentCreateNestedManyWithoutParticipantsInput
     opponents?: BruteCreateNestedManyWithoutOpponentOfInput
     opponentOf?: BruteCreateNestedManyWithoutOpponentsInput
@@ -83831,6 +87229,7 @@ export namespace Prisma {
     fightsAsAdversary?: FightUncheckedCreateNestedManyWithoutBrute2Input
     logs?: LogUncheckedCreateNestedManyWithoutCurrentBruteInput
     destinyChoices?: DestinyChoiceUncheckedCreateNestedManyWithoutBruteInput
+    levelUpOffers?: LevelUpOfferUncheckedCreateNestedManyWithoutBruteInput
     tournaments?: TournamentUncheckedCreateNestedManyWithoutParticipantsInput
     opponents?: BruteUncheckedCreateNestedManyWithoutOpponentOfInput
     opponentOf?: BruteUncheckedCreateNestedManyWithoutOpponentsInput
@@ -84091,6 +87490,42 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type LevelUpOfferCreateWithoutBruteInput = {
+    id?: string
+    targetLevel: number
+    resets?: number
+    options: JsonNullValueInput | InputJsonValue
+    goldRerollsUsed?: number
+    diamondRerollsUsed?: number
+    consumedAt?: Date | string | null
+    chosenOptionIndex?: number | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type LevelUpOfferUncheckedCreateWithoutBruteInput = {
+    id?: string
+    targetLevel: number
+    resets?: number
+    options: JsonNullValueInput | InputJsonValue
+    goldRerollsUsed?: number
+    diamondRerollsUsed?: number
+    consumedAt?: Date | string | null
+    chosenOptionIndex?: number | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type LevelUpOfferCreateOrConnectWithoutBruteInput = {
+    where: LevelUpOfferWhereUniqueInput
+    create: XOR<LevelUpOfferCreateWithoutBruteInput, LevelUpOfferUncheckedCreateWithoutBruteInput>
+  }
+
+  export type LevelUpOfferCreateManyBruteInputEnvelope = {
+    data: LevelUpOfferCreateManyBruteInput | LevelUpOfferCreateManyBruteInput[]
+    skipDuplicates?: boolean
+  }
+
   export type TournamentCreateWithoutParticipantsInput = {
     id?: string
     date: Date | string
@@ -84178,6 +87613,7 @@ export namespace Prisma {
     fightsAsAdversary?: FightCreateNestedManyWithoutBrute2Input
     logs?: LogCreateNestedManyWithoutCurrentBruteInput
     destinyChoices?: DestinyChoiceCreateNestedManyWithoutBruteInput
+    levelUpOffers?: LevelUpOfferCreateNestedManyWithoutBruteInput
     tournaments?: TournamentCreateNestedManyWithoutParticipantsInput
     opponents?: BruteCreateNestedManyWithoutOpponentOfInput
     achievements?: AchievementCreateNestedManyWithoutBruteInput
@@ -84272,6 +87708,7 @@ export namespace Prisma {
     fightsAsAdversary?: FightUncheckedCreateNestedManyWithoutBrute2Input
     logs?: LogUncheckedCreateNestedManyWithoutCurrentBruteInput
     destinyChoices?: DestinyChoiceUncheckedCreateNestedManyWithoutBruteInput
+    levelUpOffers?: LevelUpOfferUncheckedCreateNestedManyWithoutBruteInput
     tournaments?: TournamentUncheckedCreateNestedManyWithoutParticipantsInput
     opponents?: BruteUncheckedCreateNestedManyWithoutOpponentOfInput
     achievements?: AchievementUncheckedCreateNestedManyWithoutBruteInput
@@ -84365,6 +87802,7 @@ export namespace Prisma {
     fightsAsAdversary?: FightCreateNestedManyWithoutBrute2Input
     logs?: LogCreateNestedManyWithoutCurrentBruteInput
     destinyChoices?: DestinyChoiceCreateNestedManyWithoutBruteInput
+    levelUpOffers?: LevelUpOfferCreateNestedManyWithoutBruteInput
     tournaments?: TournamentCreateNestedManyWithoutParticipantsInput
     opponentOf?: BruteCreateNestedManyWithoutOpponentsInput
     achievements?: AchievementCreateNestedManyWithoutBruteInput
@@ -84459,6 +87897,7 @@ export namespace Prisma {
     fightsAsAdversary?: FightUncheckedCreateNestedManyWithoutBrute2Input
     logs?: LogUncheckedCreateNestedManyWithoutCurrentBruteInput
     destinyChoices?: DestinyChoiceUncheckedCreateNestedManyWithoutBruteInput
+    levelUpOffers?: LevelUpOfferUncheckedCreateNestedManyWithoutBruteInput
     tournaments?: TournamentUncheckedCreateNestedManyWithoutParticipantsInput
     opponentOf?: BruteUncheckedCreateNestedManyWithoutOpponentsInput
     achievements?: AchievementUncheckedCreateNestedManyWithoutBruteInput
@@ -84855,6 +88294,7 @@ export namespace Prisma {
     moderator?: boolean
     bruteLimit?: number
     gold?: number
+    diamonds?: number
     fightSpeed?: number
     backgroundMusic?: boolean
     dinorpgDone?: Date | string | null
@@ -84887,6 +88327,7 @@ export namespace Prisma {
     logs?: UserLogCreateNestedManyWithoutUserInput
     stats?: UserStatsCreateNestedManyWithoutUserInput
     levelUpStats?: UserLevelUpStatCreateNestedManyWithoutUserInput
+    currencyTransactions?: CurrencyTransactionCreateNestedManyWithoutUserInput
     sharedBrowser?: SharedBrowserCreateNestedOneWithoutUsersInput
   }
 
@@ -84902,6 +88343,7 @@ export namespace Prisma {
     moderator?: boolean
     bruteLimit?: number
     gold?: number
+    diamonds?: number
     fightSpeed?: number
     backgroundMusic?: boolean
     dinorpgDone?: Date | string | null
@@ -84935,6 +88377,7 @@ export namespace Prisma {
     logs?: UserLogUncheckedCreateNestedManyWithoutUserInput
     stats?: UserStatsUncheckedCreateNestedManyWithoutUserInput
     levelUpStats?: UserLevelUpStatUncheckedCreateNestedManyWithoutUserInput
+    currencyTransactions?: CurrencyTransactionUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutFollowingInput = {
@@ -85232,6 +88675,7 @@ export namespace Prisma {
     moderator?: BoolFieldUpdateOperationsInput | boolean
     bruteLimit?: IntFieldUpdateOperationsInput | number
     gold?: IntFieldUpdateOperationsInput | number
+    diamonds?: IntFieldUpdateOperationsInput | number
     fightSpeed?: IntFieldUpdateOperationsInput | number
     backgroundMusic?: BoolFieldUpdateOperationsInput | boolean
     dinorpgDone?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -85264,6 +88708,7 @@ export namespace Prisma {
     logs?: UserLogUpdateManyWithoutUserNestedInput
     stats?: UserStatsUpdateManyWithoutUserNestedInput
     levelUpStats?: UserLevelUpStatUpdateManyWithoutUserNestedInput
+    currencyTransactions?: CurrencyTransactionUpdateManyWithoutUserNestedInput
     sharedBrowser?: SharedBrowserUpdateOneWithoutUsersNestedInput
   }
 
@@ -85279,6 +88724,7 @@ export namespace Prisma {
     moderator?: BoolFieldUpdateOperationsInput | boolean
     bruteLimit?: IntFieldUpdateOperationsInput | number
     gold?: IntFieldUpdateOperationsInput | number
+    diamonds?: IntFieldUpdateOperationsInput | number
     fightSpeed?: IntFieldUpdateOperationsInput | number
     backgroundMusic?: BoolFieldUpdateOperationsInput | boolean
     dinorpgDone?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -85312,6 +88758,7 @@ export namespace Prisma {
     logs?: UserLogUncheckedUpdateManyWithoutUserNestedInput
     stats?: UserStatsUncheckedUpdateManyWithoutUserNestedInput
     levelUpStats?: UserLevelUpStatUncheckedUpdateManyWithoutUserNestedInput
+    currencyTransactions?: CurrencyTransactionUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type BrutePetUpsertWithWhereUniqueWithoutBruteInput = {
@@ -85415,6 +88862,7 @@ export namespace Prisma {
     fightsAsAdversary?: FightUpdateManyWithoutBrute2NestedInput
     logs?: LogUpdateManyWithoutCurrentBruteNestedInput
     destinyChoices?: DestinyChoiceUpdateManyWithoutBruteNestedInput
+    levelUpOffers?: LevelUpOfferUpdateManyWithoutBruteNestedInput
     tournaments?: TournamentUpdateManyWithoutParticipantsNestedInput
     opponents?: BruteUpdateManyWithoutOpponentOfNestedInput
     opponentOf?: BruteUpdateManyWithoutOpponentsNestedInput
@@ -85509,6 +88957,7 @@ export namespace Prisma {
     fightsAsAdversary?: FightUncheckedUpdateManyWithoutBrute2NestedInput
     logs?: LogUncheckedUpdateManyWithoutCurrentBruteNestedInput
     destinyChoices?: DestinyChoiceUncheckedUpdateManyWithoutBruteNestedInput
+    levelUpOffers?: LevelUpOfferUncheckedUpdateManyWithoutBruteNestedInput
     tournaments?: TournamentUncheckedUpdateManyWithoutParticipantsNestedInput
     opponents?: BruteUncheckedUpdateManyWithoutOpponentOfNestedInput
     opponentOf?: BruteUncheckedUpdateManyWithoutOpponentsNestedInput
@@ -85700,6 +89149,39 @@ export namespace Prisma {
     stat1Value?: IntNullableFilter<"DestinyChoice"> | number | null
     stat2?: EnumBruteStatNullableFilter<"DestinyChoice"> | $Enums.BruteStat | null
     stat2Value?: IntNullableFilter<"DestinyChoice"> | number | null
+  }
+
+  export type LevelUpOfferUpsertWithWhereUniqueWithoutBruteInput = {
+    where: LevelUpOfferWhereUniqueInput
+    update: XOR<LevelUpOfferUpdateWithoutBruteInput, LevelUpOfferUncheckedUpdateWithoutBruteInput>
+    create: XOR<LevelUpOfferCreateWithoutBruteInput, LevelUpOfferUncheckedCreateWithoutBruteInput>
+  }
+
+  export type LevelUpOfferUpdateWithWhereUniqueWithoutBruteInput = {
+    where: LevelUpOfferWhereUniqueInput
+    data: XOR<LevelUpOfferUpdateWithoutBruteInput, LevelUpOfferUncheckedUpdateWithoutBruteInput>
+  }
+
+  export type LevelUpOfferUpdateManyWithWhereWithoutBruteInput = {
+    where: LevelUpOfferScalarWhereInput
+    data: XOR<LevelUpOfferUpdateManyMutationInput, LevelUpOfferUncheckedUpdateManyWithoutBruteInput>
+  }
+
+  export type LevelUpOfferScalarWhereInput = {
+    AND?: LevelUpOfferScalarWhereInput | LevelUpOfferScalarWhereInput[]
+    OR?: LevelUpOfferScalarWhereInput[]
+    NOT?: LevelUpOfferScalarWhereInput | LevelUpOfferScalarWhereInput[]
+    id?: UuidFilter<"LevelUpOffer"> | string
+    bruteId?: UuidFilter<"LevelUpOffer"> | string
+    targetLevel?: IntFilter<"LevelUpOffer"> | number
+    resets?: IntFilter<"LevelUpOffer"> | number
+    options?: JsonFilter<"LevelUpOffer">
+    goldRerollsUsed?: IntFilter<"LevelUpOffer"> | number
+    diamondRerollsUsed?: IntFilter<"LevelUpOffer"> | number
+    consumedAt?: DateTimeNullableFilter<"LevelUpOffer"> | Date | string | null
+    chosenOptionIndex?: IntNullableFilter<"LevelUpOffer"> | number | null
+    createdAt?: DateTimeFilter<"LevelUpOffer"> | Date | string
+    updatedAt?: DateTimeFilter<"LevelUpOffer"> | Date | string
   }
 
   export type TournamentUpsertWithWhereUniqueWithoutParticipantsInput = {
@@ -86111,6 +89593,7 @@ export namespace Prisma {
     moderator?: BoolFilter<"User"> | boolean
     bruteLimit?: IntFilter<"User"> | number
     gold?: IntFilter<"User"> | number
+    diamonds?: IntFilter<"User"> | number
     fightSpeed?: IntFilter<"User"> | number
     backgroundMusic?: BoolFilter<"User"> | boolean
     dinorpgDone?: DateTimeNullableFilter<"User"> | Date | string | null
@@ -86459,6 +89942,7 @@ export namespace Prisma {
     fightsAsAdversary?: FightCreateNestedManyWithoutBrute2Input
     logs?: LogCreateNestedManyWithoutCurrentBruteInput
     destinyChoices?: DestinyChoiceCreateNestedManyWithoutBruteInput
+    levelUpOffers?: LevelUpOfferCreateNestedManyWithoutBruteInput
     tournaments?: TournamentCreateNestedManyWithoutParticipantsInput
     opponents?: BruteCreateNestedManyWithoutOpponentOfInput
     opponentOf?: BruteCreateNestedManyWithoutOpponentsInput
@@ -86553,6 +90037,7 @@ export namespace Prisma {
     fightsAsAdversary?: FightUncheckedCreateNestedManyWithoutBrute2Input
     logs?: LogUncheckedCreateNestedManyWithoutCurrentBruteInput
     destinyChoices?: DestinyChoiceUncheckedCreateNestedManyWithoutBruteInput
+    levelUpOffers?: LevelUpOfferUncheckedCreateNestedManyWithoutBruteInput
     tournaments?: TournamentUncheckedCreateNestedManyWithoutParticipantsInput
     opponents?: BruteUncheckedCreateNestedManyWithoutOpponentOfInput
     opponentOf?: BruteUncheckedCreateNestedManyWithoutOpponentsInput
@@ -86657,6 +90142,7 @@ export namespace Prisma {
     fightsAsAdversary?: FightUpdateManyWithoutBrute2NestedInput
     logs?: LogUpdateManyWithoutCurrentBruteNestedInput
     destinyChoices?: DestinyChoiceUpdateManyWithoutBruteNestedInput
+    levelUpOffers?: LevelUpOfferUpdateManyWithoutBruteNestedInput
     tournaments?: TournamentUpdateManyWithoutParticipantsNestedInput
     opponents?: BruteUpdateManyWithoutOpponentOfNestedInput
     opponentOf?: BruteUpdateManyWithoutOpponentsNestedInput
@@ -86751,6 +90237,7 @@ export namespace Prisma {
     fightsAsAdversary?: FightUncheckedUpdateManyWithoutBrute2NestedInput
     logs?: LogUncheckedUpdateManyWithoutCurrentBruteNestedInput
     destinyChoices?: DestinyChoiceUncheckedUpdateManyWithoutBruteNestedInput
+    levelUpOffers?: LevelUpOfferUncheckedUpdateManyWithoutBruteNestedInput
     tournaments?: TournamentUncheckedUpdateManyWithoutParticipantsNestedInput
     opponents?: BruteUncheckedUpdateManyWithoutOpponentOfNestedInput
     opponentOf?: BruteUncheckedUpdateManyWithoutOpponentsNestedInput
@@ -86840,6 +90327,7 @@ export namespace Prisma {
     fightsAsAdversary?: FightCreateNestedManyWithoutBrute2Input
     logs?: LogCreateNestedManyWithoutCurrentBruteInput
     destinyChoices?: DestinyChoiceCreateNestedManyWithoutBruteInput
+    levelUpOffers?: LevelUpOfferCreateNestedManyWithoutBruteInput
     tournaments?: TournamentCreateNestedManyWithoutParticipantsInput
     opponents?: BruteCreateNestedManyWithoutOpponentOfInput
     opponentOf?: BruteCreateNestedManyWithoutOpponentsInput
@@ -86934,6 +90422,7 @@ export namespace Prisma {
     fightsAsAdversary?: FightUncheckedCreateNestedManyWithoutBrute2Input
     logs?: LogUncheckedCreateNestedManyWithoutCurrentBruteInput
     destinyChoices?: DestinyChoiceUncheckedCreateNestedManyWithoutBruteInput
+    levelUpOffers?: LevelUpOfferUncheckedCreateNestedManyWithoutBruteInput
     tournaments?: TournamentUncheckedCreateNestedManyWithoutParticipantsInput
     opponents?: BruteUncheckedCreateNestedManyWithoutOpponentOfInput
     opponentOf?: BruteUncheckedCreateNestedManyWithoutOpponentsInput
@@ -87038,6 +90527,7 @@ export namespace Prisma {
     fightsAsAdversary?: FightUpdateManyWithoutBrute2NestedInput
     logs?: LogUpdateManyWithoutCurrentBruteNestedInput
     destinyChoices?: DestinyChoiceUpdateManyWithoutBruteNestedInput
+    levelUpOffers?: LevelUpOfferUpdateManyWithoutBruteNestedInput
     tournaments?: TournamentUpdateManyWithoutParticipantsNestedInput
     opponents?: BruteUpdateManyWithoutOpponentOfNestedInput
     opponentOf?: BruteUpdateManyWithoutOpponentsNestedInput
@@ -87132,6 +90622,7 @@ export namespace Prisma {
     fightsAsAdversary?: FightUncheckedUpdateManyWithoutBrute2NestedInput
     logs?: LogUncheckedUpdateManyWithoutCurrentBruteNestedInput
     destinyChoices?: DestinyChoiceUncheckedUpdateManyWithoutBruteNestedInput
+    levelUpOffers?: LevelUpOfferUncheckedUpdateManyWithoutBruteNestedInput
     tournaments?: TournamentUncheckedUpdateManyWithoutParticipantsNestedInput
     opponents?: BruteUncheckedUpdateManyWithoutOpponentOfNestedInput
     opponentOf?: BruteUncheckedUpdateManyWithoutOpponentsNestedInput
@@ -87220,6 +90711,7 @@ export namespace Prisma {
     fightsAsAdversary?: FightCreateNestedManyWithoutBrute2Input
     logs?: LogCreateNestedManyWithoutCurrentBruteInput
     destinyChoices?: DestinyChoiceCreateNestedManyWithoutBruteInput
+    levelUpOffers?: LevelUpOfferCreateNestedManyWithoutBruteInput
     tournaments?: TournamentCreateNestedManyWithoutParticipantsInput
     opponents?: BruteCreateNestedManyWithoutOpponentOfInput
     opponentOf?: BruteCreateNestedManyWithoutOpponentsInput
@@ -87314,6 +90806,7 @@ export namespace Prisma {
     fightsAsAdversary?: FightUncheckedCreateNestedManyWithoutBrute2Input
     logs?: LogUncheckedCreateNestedManyWithoutCurrentBruteInput
     destinyChoices?: DestinyChoiceUncheckedCreateNestedManyWithoutBruteInput
+    levelUpOffers?: LevelUpOfferUncheckedCreateNestedManyWithoutBruteInput
     tournaments?: TournamentUncheckedCreateNestedManyWithoutParticipantsInput
     opponents?: BruteUncheckedCreateNestedManyWithoutOpponentOfInput
     opponentOf?: BruteUncheckedCreateNestedManyWithoutOpponentsInput
@@ -87418,6 +90911,7 @@ export namespace Prisma {
     fightsAsAdversary?: FightUpdateManyWithoutBrute2NestedInput
     logs?: LogUpdateManyWithoutCurrentBruteNestedInput
     destinyChoices?: DestinyChoiceUpdateManyWithoutBruteNestedInput
+    levelUpOffers?: LevelUpOfferUpdateManyWithoutBruteNestedInput
     tournaments?: TournamentUpdateManyWithoutParticipantsNestedInput
     opponents?: BruteUpdateManyWithoutOpponentOfNestedInput
     opponentOf?: BruteUpdateManyWithoutOpponentsNestedInput
@@ -87512,6 +91006,7 @@ export namespace Prisma {
     fightsAsAdversary?: FightUncheckedUpdateManyWithoutBrute2NestedInput
     logs?: LogUncheckedUpdateManyWithoutCurrentBruteNestedInput
     destinyChoices?: DestinyChoiceUncheckedUpdateManyWithoutBruteNestedInput
+    levelUpOffers?: LevelUpOfferUncheckedUpdateManyWithoutBruteNestedInput
     tournaments?: TournamentUncheckedUpdateManyWithoutParticipantsNestedInput
     opponents?: BruteUncheckedUpdateManyWithoutOpponentOfNestedInput
     opponentOf?: BruteUncheckedUpdateManyWithoutOpponentsNestedInput
@@ -87599,6 +91094,7 @@ export namespace Prisma {
     fightsAsAdversary?: FightCreateNestedManyWithoutBrute2Input
     logs?: LogCreateNestedManyWithoutCurrentBruteInput
     destinyChoices?: DestinyChoiceCreateNestedManyWithoutBruteInput
+    levelUpOffers?: LevelUpOfferCreateNestedManyWithoutBruteInput
     tournaments?: TournamentCreateNestedManyWithoutParticipantsInput
     opponents?: BruteCreateNestedManyWithoutOpponentOfInput
     opponentOf?: BruteCreateNestedManyWithoutOpponentsInput
@@ -87693,6 +91189,7 @@ export namespace Prisma {
     fightsAsAdversary?: FightUncheckedCreateNestedManyWithoutBrute2Input
     logs?: LogUncheckedCreateNestedManyWithoutCurrentBruteInput
     destinyChoices?: DestinyChoiceUncheckedCreateNestedManyWithoutBruteInput
+    levelUpOffers?: LevelUpOfferUncheckedCreateNestedManyWithoutBruteInput
     tournaments?: TournamentUncheckedCreateNestedManyWithoutParticipantsInput
     opponents?: BruteUncheckedCreateNestedManyWithoutOpponentOfInput
     opponentOf?: BruteUncheckedCreateNestedManyWithoutOpponentsInput
@@ -87786,6 +91283,7 @@ export namespace Prisma {
     fights?: FightCreateNestedManyWithoutBrute1Input
     logs?: LogCreateNestedManyWithoutCurrentBruteInput
     destinyChoices?: DestinyChoiceCreateNestedManyWithoutBruteInput
+    levelUpOffers?: LevelUpOfferCreateNestedManyWithoutBruteInput
     tournaments?: TournamentCreateNestedManyWithoutParticipantsInput
     opponents?: BruteCreateNestedManyWithoutOpponentOfInput
     opponentOf?: BruteCreateNestedManyWithoutOpponentsInput
@@ -87880,6 +91378,7 @@ export namespace Prisma {
     fights?: FightUncheckedCreateNestedManyWithoutBrute1Input
     logs?: LogUncheckedCreateNestedManyWithoutCurrentBruteInput
     destinyChoices?: DestinyChoiceUncheckedCreateNestedManyWithoutBruteInput
+    levelUpOffers?: LevelUpOfferUncheckedCreateNestedManyWithoutBruteInput
     tournaments?: TournamentUncheckedCreateNestedManyWithoutParticipantsInput
     opponents?: BruteUncheckedCreateNestedManyWithoutOpponentOfInput
     opponentOf?: BruteUncheckedCreateNestedManyWithoutOpponentsInput
@@ -87981,6 +91480,7 @@ export namespace Prisma {
     moderator?: boolean
     bruteLimit?: number
     gold?: number
+    diamonds?: number
     fightSpeed?: number
     backgroundMusic?: boolean
     dinorpgDone?: Date | string | null
@@ -88013,6 +91513,7 @@ export namespace Prisma {
     logs?: UserLogCreateNestedManyWithoutUserInput
     stats?: UserStatsCreateNestedManyWithoutUserInput
     levelUpStats?: UserLevelUpStatCreateNestedManyWithoutUserInput
+    currencyTransactions?: CurrencyTransactionCreateNestedManyWithoutUserInput
     sharedBrowser?: SharedBrowserCreateNestedOneWithoutUsersInput
   }
 
@@ -88028,6 +91529,7 @@ export namespace Prisma {
     moderator?: boolean
     bruteLimit?: number
     gold?: number
+    diamonds?: number
     fightSpeed?: number
     backgroundMusic?: boolean
     dinorpgDone?: Date | string | null
@@ -88061,6 +91563,7 @@ export namespace Prisma {
     logs?: UserLogUncheckedCreateNestedManyWithoutUserInput
     stats?: UserStatsUncheckedCreateNestedManyWithoutUserInput
     levelUpStats?: UserLevelUpStatUncheckedCreateNestedManyWithoutUserInput
+    currencyTransactions?: CurrencyTransactionUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutFavoriteFightsInput = {
@@ -88179,6 +91682,7 @@ export namespace Prisma {
     fightsAsAdversary?: FightUpdateManyWithoutBrute2NestedInput
     logs?: LogUpdateManyWithoutCurrentBruteNestedInput
     destinyChoices?: DestinyChoiceUpdateManyWithoutBruteNestedInput
+    levelUpOffers?: LevelUpOfferUpdateManyWithoutBruteNestedInput
     tournaments?: TournamentUpdateManyWithoutParticipantsNestedInput
     opponents?: BruteUpdateManyWithoutOpponentOfNestedInput
     opponentOf?: BruteUpdateManyWithoutOpponentsNestedInput
@@ -88273,6 +91777,7 @@ export namespace Prisma {
     fightsAsAdversary?: FightUncheckedUpdateManyWithoutBrute2NestedInput
     logs?: LogUncheckedUpdateManyWithoutCurrentBruteNestedInput
     destinyChoices?: DestinyChoiceUncheckedUpdateManyWithoutBruteNestedInput
+    levelUpOffers?: LevelUpOfferUncheckedUpdateManyWithoutBruteNestedInput
     tournaments?: TournamentUncheckedUpdateManyWithoutParticipantsNestedInput
     opponents?: BruteUncheckedUpdateManyWithoutOpponentOfNestedInput
     opponentOf?: BruteUncheckedUpdateManyWithoutOpponentsNestedInput
@@ -88372,6 +91877,7 @@ export namespace Prisma {
     fights?: FightUpdateManyWithoutBrute1NestedInput
     logs?: LogUpdateManyWithoutCurrentBruteNestedInput
     destinyChoices?: DestinyChoiceUpdateManyWithoutBruteNestedInput
+    levelUpOffers?: LevelUpOfferUpdateManyWithoutBruteNestedInput
     tournaments?: TournamentUpdateManyWithoutParticipantsNestedInput
     opponents?: BruteUpdateManyWithoutOpponentOfNestedInput
     opponentOf?: BruteUpdateManyWithoutOpponentsNestedInput
@@ -88466,6 +91972,7 @@ export namespace Prisma {
     fights?: FightUncheckedUpdateManyWithoutBrute1NestedInput
     logs?: LogUncheckedUpdateManyWithoutCurrentBruteNestedInput
     destinyChoices?: DestinyChoiceUncheckedUpdateManyWithoutBruteNestedInput
+    levelUpOffers?: LevelUpOfferUncheckedUpdateManyWithoutBruteNestedInput
     tournaments?: TournamentUncheckedUpdateManyWithoutParticipantsNestedInput
     opponents?: BruteUncheckedUpdateManyWithoutOpponentOfNestedInput
     opponentOf?: BruteUncheckedUpdateManyWithoutOpponentsNestedInput
@@ -88658,6 +92165,7 @@ export namespace Prisma {
     fights?: FightCreateNestedManyWithoutBrute1Input
     fightsAsAdversary?: FightCreateNestedManyWithoutBrute2Input
     destinyChoices?: DestinyChoiceCreateNestedManyWithoutBruteInput
+    levelUpOffers?: LevelUpOfferCreateNestedManyWithoutBruteInput
     tournaments?: TournamentCreateNestedManyWithoutParticipantsInput
     opponents?: BruteCreateNestedManyWithoutOpponentOfInput
     opponentOf?: BruteCreateNestedManyWithoutOpponentsInput
@@ -88752,6 +92260,7 @@ export namespace Prisma {
     fights?: FightUncheckedCreateNestedManyWithoutBrute1Input
     fightsAsAdversary?: FightUncheckedCreateNestedManyWithoutBrute2Input
     destinyChoices?: DestinyChoiceUncheckedCreateNestedManyWithoutBruteInput
+    levelUpOffers?: LevelUpOfferUncheckedCreateNestedManyWithoutBruteInput
     tournaments?: TournamentUncheckedCreateNestedManyWithoutParticipantsInput
     opponents?: BruteUncheckedCreateNestedManyWithoutOpponentOfInput
     opponentOf?: BruteUncheckedCreateNestedManyWithoutOpponentsInput
@@ -88940,6 +92449,7 @@ export namespace Prisma {
     fights?: FightUpdateManyWithoutBrute1NestedInput
     fightsAsAdversary?: FightUpdateManyWithoutBrute2NestedInput
     destinyChoices?: DestinyChoiceUpdateManyWithoutBruteNestedInput
+    levelUpOffers?: LevelUpOfferUpdateManyWithoutBruteNestedInput
     tournaments?: TournamentUpdateManyWithoutParticipantsNestedInput
     opponents?: BruteUpdateManyWithoutOpponentOfNestedInput
     opponentOf?: BruteUpdateManyWithoutOpponentsNestedInput
@@ -89034,6 +92544,7 @@ export namespace Prisma {
     fights?: FightUncheckedUpdateManyWithoutBrute1NestedInput
     fightsAsAdversary?: FightUncheckedUpdateManyWithoutBrute2NestedInput
     destinyChoices?: DestinyChoiceUncheckedUpdateManyWithoutBruteNestedInput
+    levelUpOffers?: LevelUpOfferUncheckedUpdateManyWithoutBruteNestedInput
     tournaments?: TournamentUncheckedUpdateManyWithoutParticipantsNestedInput
     opponents?: BruteUncheckedUpdateManyWithoutOpponentOfNestedInput
     opponentOf?: BruteUncheckedUpdateManyWithoutOpponentsNestedInput
@@ -89218,6 +92729,7 @@ export namespace Prisma {
     fights?: FightCreateNestedManyWithoutBrute1Input
     fightsAsAdversary?: FightCreateNestedManyWithoutBrute2Input
     logs?: LogCreateNestedManyWithoutCurrentBruteInput
+    levelUpOffers?: LevelUpOfferCreateNestedManyWithoutBruteInput
     tournaments?: TournamentCreateNestedManyWithoutParticipantsInput
     opponents?: BruteCreateNestedManyWithoutOpponentOfInput
     opponentOf?: BruteCreateNestedManyWithoutOpponentsInput
@@ -89312,6 +92824,7 @@ export namespace Prisma {
     fights?: FightUncheckedCreateNestedManyWithoutBrute1Input
     fightsAsAdversary?: FightUncheckedCreateNestedManyWithoutBrute2Input
     logs?: LogUncheckedCreateNestedManyWithoutCurrentBruteInput
+    levelUpOffers?: LevelUpOfferUncheckedCreateNestedManyWithoutBruteInput
     tournaments?: TournamentUncheckedCreateNestedManyWithoutParticipantsInput
     opponents?: BruteUncheckedCreateNestedManyWithoutOpponentOfInput
     opponentOf?: BruteUncheckedCreateNestedManyWithoutOpponentsInput
@@ -89452,6 +92965,7 @@ export namespace Prisma {
     fights?: FightUpdateManyWithoutBrute1NestedInput
     fightsAsAdversary?: FightUpdateManyWithoutBrute2NestedInput
     logs?: LogUpdateManyWithoutCurrentBruteNestedInput
+    levelUpOffers?: LevelUpOfferUpdateManyWithoutBruteNestedInput
     tournaments?: TournamentUpdateManyWithoutParticipantsNestedInput
     opponents?: BruteUpdateManyWithoutOpponentOfNestedInput
     opponentOf?: BruteUpdateManyWithoutOpponentsNestedInput
@@ -89546,6 +93060,7 @@ export namespace Prisma {
     fights?: FightUncheckedUpdateManyWithoutBrute1NestedInput
     fightsAsAdversary?: FightUncheckedUpdateManyWithoutBrute2NestedInput
     logs?: LogUncheckedUpdateManyWithoutCurrentBruteNestedInput
+    levelUpOffers?: LevelUpOfferUncheckedUpdateManyWithoutBruteNestedInput
     tournaments?: TournamentUncheckedUpdateManyWithoutParticipantsNestedInput
     opponents?: BruteUncheckedUpdateManyWithoutOpponentOfNestedInput
     opponentOf?: BruteUncheckedUpdateManyWithoutOpponentsNestedInput
@@ -89651,6 +93166,7 @@ export namespace Prisma {
     fightsAsAdversary?: FightCreateNestedManyWithoutBrute2Input
     logs?: LogCreateNestedManyWithoutCurrentBruteInput
     destinyChoices?: DestinyChoiceCreateNestedManyWithoutBruteInput
+    levelUpOffers?: LevelUpOfferCreateNestedManyWithoutBruteInput
     opponents?: BruteCreateNestedManyWithoutOpponentOfInput
     opponentOf?: BruteCreateNestedManyWithoutOpponentsInput
     achievements?: AchievementCreateNestedManyWithoutBruteInput
@@ -89745,6 +93261,7 @@ export namespace Prisma {
     fightsAsAdversary?: FightUncheckedCreateNestedManyWithoutBrute2Input
     logs?: LogUncheckedCreateNestedManyWithoutCurrentBruteInput
     destinyChoices?: DestinyChoiceUncheckedCreateNestedManyWithoutBruteInput
+    levelUpOffers?: LevelUpOfferUncheckedCreateNestedManyWithoutBruteInput
     opponents?: BruteUncheckedCreateNestedManyWithoutOpponentOfInput
     opponentOf?: BruteUncheckedCreateNestedManyWithoutOpponentsInput
     achievements?: AchievementUncheckedCreateNestedManyWithoutBruteInput
@@ -89988,6 +93505,7 @@ export namespace Prisma {
     fightsAsAdversary?: FightCreateNestedManyWithoutBrute2Input
     logs?: LogCreateNestedManyWithoutCurrentBruteInput
     destinyChoices?: DestinyChoiceCreateNestedManyWithoutBruteInput
+    levelUpOffers?: LevelUpOfferCreateNestedManyWithoutBruteInput
     tournaments?: TournamentCreateNestedManyWithoutParticipantsInput
     opponents?: BruteCreateNestedManyWithoutOpponentOfInput
     opponentOf?: BruteCreateNestedManyWithoutOpponentsInput
@@ -90082,6 +93600,7 @@ export namespace Prisma {
     fightsAsAdversary?: FightUncheckedCreateNestedManyWithoutBrute2Input
     logs?: LogUncheckedCreateNestedManyWithoutCurrentBruteInput
     destinyChoices?: DestinyChoiceUncheckedCreateNestedManyWithoutBruteInput
+    levelUpOffers?: LevelUpOfferUncheckedCreateNestedManyWithoutBruteInput
     tournaments?: TournamentUncheckedCreateNestedManyWithoutParticipantsInput
     opponents?: BruteUncheckedCreateNestedManyWithoutOpponentOfInput
     opponentOf?: BruteUncheckedCreateNestedManyWithoutOpponentsInput
@@ -90123,6 +93642,7 @@ export namespace Prisma {
     moderator?: boolean
     bruteLimit?: number
     gold?: number
+    diamonds?: number
     fightSpeed?: number
     backgroundMusic?: boolean
     dinorpgDone?: Date | string | null
@@ -90155,6 +93675,7 @@ export namespace Prisma {
     logs?: UserLogCreateNestedManyWithoutUserInput
     stats?: UserStatsCreateNestedManyWithoutUserInput
     levelUpStats?: UserLevelUpStatCreateNestedManyWithoutUserInput
+    currencyTransactions?: CurrencyTransactionCreateNestedManyWithoutUserInput
     sharedBrowser?: SharedBrowserCreateNestedOneWithoutUsersInput
   }
 
@@ -90170,6 +93691,7 @@ export namespace Prisma {
     moderator?: boolean
     bruteLimit?: number
     gold?: number
+    diamonds?: number
     fightSpeed?: number
     backgroundMusic?: boolean
     dinorpgDone?: Date | string | null
@@ -90203,6 +93725,7 @@ export namespace Prisma {
     logs?: UserLogUncheckedCreateNestedManyWithoutUserInput
     stats?: UserStatsUncheckedCreateNestedManyWithoutUserInput
     levelUpStats?: UserLevelUpStatUncheckedCreateNestedManyWithoutUserInput
+    currencyTransactions?: CurrencyTransactionUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutPendingAchievementsInput = {
@@ -90285,6 +93808,7 @@ export namespace Prisma {
     fightsAsAdversary?: FightUpdateManyWithoutBrute2NestedInput
     logs?: LogUpdateManyWithoutCurrentBruteNestedInput
     destinyChoices?: DestinyChoiceUpdateManyWithoutBruteNestedInput
+    levelUpOffers?: LevelUpOfferUpdateManyWithoutBruteNestedInput
     tournaments?: TournamentUpdateManyWithoutParticipantsNestedInput
     opponents?: BruteUpdateManyWithoutOpponentOfNestedInput
     opponentOf?: BruteUpdateManyWithoutOpponentsNestedInput
@@ -90379,6 +93903,7 @@ export namespace Prisma {
     fightsAsAdversary?: FightUncheckedUpdateManyWithoutBrute2NestedInput
     logs?: LogUncheckedUpdateManyWithoutCurrentBruteNestedInput
     destinyChoices?: DestinyChoiceUncheckedUpdateManyWithoutBruteNestedInput
+    levelUpOffers?: LevelUpOfferUncheckedUpdateManyWithoutBruteNestedInput
     tournaments?: TournamentUncheckedUpdateManyWithoutParticipantsNestedInput
     opponents?: BruteUncheckedUpdateManyWithoutOpponentOfNestedInput
     opponentOf?: BruteUncheckedUpdateManyWithoutOpponentsNestedInput
@@ -90426,6 +93951,7 @@ export namespace Prisma {
     moderator?: BoolFieldUpdateOperationsInput | boolean
     bruteLimit?: IntFieldUpdateOperationsInput | number
     gold?: IntFieldUpdateOperationsInput | number
+    diamonds?: IntFieldUpdateOperationsInput | number
     fightSpeed?: IntFieldUpdateOperationsInput | number
     backgroundMusic?: BoolFieldUpdateOperationsInput | boolean
     dinorpgDone?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -90458,6 +93984,7 @@ export namespace Prisma {
     logs?: UserLogUpdateManyWithoutUserNestedInput
     stats?: UserStatsUpdateManyWithoutUserNestedInput
     levelUpStats?: UserLevelUpStatUpdateManyWithoutUserNestedInput
+    currencyTransactions?: CurrencyTransactionUpdateManyWithoutUserNestedInput
     sharedBrowser?: SharedBrowserUpdateOneWithoutUsersNestedInput
   }
 
@@ -90473,6 +94000,7 @@ export namespace Prisma {
     moderator?: BoolFieldUpdateOperationsInput | boolean
     bruteLimit?: IntFieldUpdateOperationsInput | number
     gold?: IntFieldUpdateOperationsInput | number
+    diamonds?: IntFieldUpdateOperationsInput | number
     fightSpeed?: IntFieldUpdateOperationsInput | number
     backgroundMusic?: BoolFieldUpdateOperationsInput | boolean
     dinorpgDone?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -90506,6 +94034,7 @@ export namespace Prisma {
     logs?: UserLogUncheckedUpdateManyWithoutUserNestedInput
     stats?: UserStatsUncheckedUpdateManyWithoutUserNestedInput
     levelUpStats?: UserLevelUpStatUncheckedUpdateManyWithoutUserNestedInput
+    currencyTransactions?: CurrencyTransactionUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserCreateWithoutTournamentGoldsInput = {
@@ -90520,6 +94049,7 @@ export namespace Prisma {
     moderator?: boolean
     bruteLimit?: number
     gold?: number
+    diamonds?: number
     fightSpeed?: number
     backgroundMusic?: boolean
     dinorpgDone?: Date | string | null
@@ -90552,6 +94082,7 @@ export namespace Prisma {
     logs?: UserLogCreateNestedManyWithoutUserInput
     stats?: UserStatsCreateNestedManyWithoutUserInput
     levelUpStats?: UserLevelUpStatCreateNestedManyWithoutUserInput
+    currencyTransactions?: CurrencyTransactionCreateNestedManyWithoutUserInput
     sharedBrowser?: SharedBrowserCreateNestedOneWithoutUsersInput
   }
 
@@ -90567,6 +94098,7 @@ export namespace Prisma {
     moderator?: boolean
     bruteLimit?: number
     gold?: number
+    diamonds?: number
     fightSpeed?: number
     backgroundMusic?: boolean
     dinorpgDone?: Date | string | null
@@ -90600,6 +94132,7 @@ export namespace Prisma {
     logs?: UserLogUncheckedCreateNestedManyWithoutUserInput
     stats?: UserStatsUncheckedCreateNestedManyWithoutUserInput
     levelUpStats?: UserLevelUpStatUncheckedCreateNestedManyWithoutUserInput
+    currencyTransactions?: CurrencyTransactionUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutTournamentGoldsInput = {
@@ -90630,6 +94163,7 @@ export namespace Prisma {
     moderator?: BoolFieldUpdateOperationsInput | boolean
     bruteLimit?: IntFieldUpdateOperationsInput | number
     gold?: IntFieldUpdateOperationsInput | number
+    diamonds?: IntFieldUpdateOperationsInput | number
     fightSpeed?: IntFieldUpdateOperationsInput | number
     backgroundMusic?: BoolFieldUpdateOperationsInput | boolean
     dinorpgDone?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -90662,6 +94196,7 @@ export namespace Prisma {
     logs?: UserLogUpdateManyWithoutUserNestedInput
     stats?: UserStatsUpdateManyWithoutUserNestedInput
     levelUpStats?: UserLevelUpStatUpdateManyWithoutUserNestedInput
+    currencyTransactions?: CurrencyTransactionUpdateManyWithoutUserNestedInput
     sharedBrowser?: SharedBrowserUpdateOneWithoutUsersNestedInput
   }
 
@@ -90677,6 +94212,7 @@ export namespace Prisma {
     moderator?: BoolFieldUpdateOperationsInput | boolean
     bruteLimit?: IntFieldUpdateOperationsInput | number
     gold?: IntFieldUpdateOperationsInput | number
+    diamonds?: IntFieldUpdateOperationsInput | number
     fightSpeed?: IntFieldUpdateOperationsInput | number
     backgroundMusic?: BoolFieldUpdateOperationsInput | boolean
     dinorpgDone?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -90710,6 +94246,7 @@ export namespace Prisma {
     logs?: UserLogUncheckedUpdateManyWithoutUserNestedInput
     stats?: UserStatsUncheckedUpdateManyWithoutUserNestedInput
     levelUpStats?: UserLevelUpStatUncheckedUpdateManyWithoutUserNestedInput
+    currencyTransactions?: CurrencyTransactionUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type BruteCreateWithoutTournamentXpsInput = {
@@ -90776,6 +94313,7 @@ export namespace Prisma {
     fightsAsAdversary?: FightCreateNestedManyWithoutBrute2Input
     logs?: LogCreateNestedManyWithoutCurrentBruteInput
     destinyChoices?: DestinyChoiceCreateNestedManyWithoutBruteInput
+    levelUpOffers?: LevelUpOfferCreateNestedManyWithoutBruteInput
     tournaments?: TournamentCreateNestedManyWithoutParticipantsInput
     opponents?: BruteCreateNestedManyWithoutOpponentOfInput
     opponentOf?: BruteCreateNestedManyWithoutOpponentsInput
@@ -90870,6 +94408,7 @@ export namespace Prisma {
     fightsAsAdversary?: FightUncheckedCreateNestedManyWithoutBrute2Input
     logs?: LogUncheckedCreateNestedManyWithoutCurrentBruteInput
     destinyChoices?: DestinyChoiceUncheckedCreateNestedManyWithoutBruteInput
+    levelUpOffers?: LevelUpOfferUncheckedCreateNestedManyWithoutBruteInput
     tournaments?: TournamentUncheckedCreateNestedManyWithoutParticipantsInput
     opponents?: BruteUncheckedCreateNestedManyWithoutOpponentOfInput
     opponentOf?: BruteUncheckedCreateNestedManyWithoutOpponentsInput
@@ -90974,6 +94513,7 @@ export namespace Prisma {
     fightsAsAdversary?: FightUpdateManyWithoutBrute2NestedInput
     logs?: LogUpdateManyWithoutCurrentBruteNestedInput
     destinyChoices?: DestinyChoiceUpdateManyWithoutBruteNestedInput
+    levelUpOffers?: LevelUpOfferUpdateManyWithoutBruteNestedInput
     tournaments?: TournamentUpdateManyWithoutParticipantsNestedInput
     opponents?: BruteUpdateManyWithoutOpponentOfNestedInput
     opponentOf?: BruteUpdateManyWithoutOpponentsNestedInput
@@ -91068,6 +94608,7 @@ export namespace Prisma {
     fightsAsAdversary?: FightUncheckedUpdateManyWithoutBrute2NestedInput
     logs?: LogUncheckedUpdateManyWithoutCurrentBruteNestedInput
     destinyChoices?: DestinyChoiceUncheckedUpdateManyWithoutBruteNestedInput
+    levelUpOffers?: LevelUpOfferUncheckedUpdateManyWithoutBruteNestedInput
     tournaments?: TournamentUncheckedUpdateManyWithoutParticipantsNestedInput
     opponents?: BruteUncheckedUpdateManyWithoutOpponentOfNestedInput
     opponentOf?: BruteUncheckedUpdateManyWithoutOpponentsNestedInput
@@ -91156,6 +94697,7 @@ export namespace Prisma {
     fightsAsAdversary?: FightCreateNestedManyWithoutBrute2Input
     logs?: LogCreateNestedManyWithoutCurrentBruteInput
     destinyChoices?: DestinyChoiceCreateNestedManyWithoutBruteInput
+    levelUpOffers?: LevelUpOfferCreateNestedManyWithoutBruteInput
     tournaments?: TournamentCreateNestedManyWithoutParticipantsInput
     opponents?: BruteCreateNestedManyWithoutOpponentOfInput
     opponentOf?: BruteCreateNestedManyWithoutOpponentsInput
@@ -91250,6 +94792,7 @@ export namespace Prisma {
     fightsAsAdversary?: FightUncheckedCreateNestedManyWithoutBrute2Input
     logs?: LogUncheckedCreateNestedManyWithoutCurrentBruteInput
     destinyChoices?: DestinyChoiceUncheckedCreateNestedManyWithoutBruteInput
+    levelUpOffers?: LevelUpOfferUncheckedCreateNestedManyWithoutBruteInput
     tournaments?: TournamentUncheckedCreateNestedManyWithoutParticipantsInput
     opponents?: BruteUncheckedCreateNestedManyWithoutOpponentOfInput
     opponentOf?: BruteUncheckedCreateNestedManyWithoutOpponentsInput
@@ -91354,6 +94897,7 @@ export namespace Prisma {
     fightsAsAdversary?: FightUpdateManyWithoutBrute2NestedInput
     logs?: LogUpdateManyWithoutCurrentBruteNestedInput
     destinyChoices?: DestinyChoiceUpdateManyWithoutBruteNestedInput
+    levelUpOffers?: LevelUpOfferUpdateManyWithoutBruteNestedInput
     tournaments?: TournamentUpdateManyWithoutParticipantsNestedInput
     opponents?: BruteUpdateManyWithoutOpponentOfNestedInput
     opponentOf?: BruteUpdateManyWithoutOpponentsNestedInput
@@ -91448,6 +94992,7 @@ export namespace Prisma {
     fightsAsAdversary?: FightUncheckedUpdateManyWithoutBrute2NestedInput
     logs?: LogUncheckedUpdateManyWithoutCurrentBruteNestedInput
     destinyChoices?: DestinyChoiceUncheckedUpdateManyWithoutBruteNestedInput
+    levelUpOffers?: LevelUpOfferUncheckedUpdateManyWithoutBruteNestedInput
     tournaments?: TournamentUncheckedUpdateManyWithoutParticipantsNestedInput
     opponents?: BruteUncheckedUpdateManyWithoutOpponentOfNestedInput
     opponentOf?: BruteUncheckedUpdateManyWithoutOpponentsNestedInput
@@ -91484,6 +95029,7 @@ export namespace Prisma {
     moderator?: boolean
     bruteLimit?: number
     gold?: number
+    diamonds?: number
     fightSpeed?: number
     backgroundMusic?: boolean
     dinorpgDone?: Date | string | null
@@ -91516,6 +95062,7 @@ export namespace Prisma {
     logs?: UserLogCreateNestedManyWithoutUserInput
     stats?: UserStatsCreateNestedManyWithoutUserInput
     levelUpStats?: UserLevelUpStatCreateNestedManyWithoutUserInput
+    currencyTransactions?: CurrencyTransactionCreateNestedManyWithoutUserInput
     sharedBrowser?: SharedBrowserCreateNestedOneWithoutUsersInput
   }
 
@@ -91531,6 +95078,7 @@ export namespace Prisma {
     moderator?: boolean
     bruteLimit?: number
     gold?: number
+    diamonds?: number
     fightSpeed?: number
     backgroundMusic?: boolean
     dinorpgDone?: Date | string | null
@@ -91564,6 +95112,7 @@ export namespace Prisma {
     logs?: UserLogUncheckedCreateNestedManyWithoutUserInput
     stats?: UserStatsUncheckedCreateNestedManyWithoutUserInput
     levelUpStats?: UserLevelUpStatUncheckedCreateNestedManyWithoutUserInput
+    currencyTransactions?: CurrencyTransactionUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutTitlesInput = {
@@ -91635,6 +95184,7 @@ export namespace Prisma {
     fightsAsAdversary?: FightCreateNestedManyWithoutBrute2Input
     logs?: LogCreateNestedManyWithoutCurrentBruteInput
     destinyChoices?: DestinyChoiceCreateNestedManyWithoutBruteInput
+    levelUpOffers?: LevelUpOfferCreateNestedManyWithoutBruteInput
     tournaments?: TournamentCreateNestedManyWithoutParticipantsInput
     opponents?: BruteCreateNestedManyWithoutOpponentOfInput
     opponentOf?: BruteCreateNestedManyWithoutOpponentsInput
@@ -91729,6 +95279,7 @@ export namespace Prisma {
     fightsAsAdversary?: FightUncheckedCreateNestedManyWithoutBrute2Input
     logs?: LogUncheckedCreateNestedManyWithoutCurrentBruteInput
     destinyChoices?: DestinyChoiceUncheckedCreateNestedManyWithoutBruteInput
+    levelUpOffers?: LevelUpOfferUncheckedCreateNestedManyWithoutBruteInput
     tournaments?: TournamentUncheckedCreateNestedManyWithoutParticipantsInput
     opponents?: BruteUncheckedCreateNestedManyWithoutOpponentOfInput
     opponentOf?: BruteUncheckedCreateNestedManyWithoutOpponentsInput
@@ -91781,6 +95332,7 @@ export namespace Prisma {
     moderator?: BoolFieldUpdateOperationsInput | boolean
     bruteLimit?: IntFieldUpdateOperationsInput | number
     gold?: IntFieldUpdateOperationsInput | number
+    diamonds?: IntFieldUpdateOperationsInput | number
     fightSpeed?: IntFieldUpdateOperationsInput | number
     backgroundMusic?: BoolFieldUpdateOperationsInput | boolean
     dinorpgDone?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -91813,6 +95365,7 @@ export namespace Prisma {
     logs?: UserLogUpdateManyWithoutUserNestedInput
     stats?: UserStatsUpdateManyWithoutUserNestedInput
     levelUpStats?: UserLevelUpStatUpdateManyWithoutUserNestedInput
+    currencyTransactions?: CurrencyTransactionUpdateManyWithoutUserNestedInput
     sharedBrowser?: SharedBrowserUpdateOneWithoutUsersNestedInput
   }
 
@@ -91828,6 +95381,7 @@ export namespace Prisma {
     moderator?: BoolFieldUpdateOperationsInput | boolean
     bruteLimit?: IntFieldUpdateOperationsInput | number
     gold?: IntFieldUpdateOperationsInput | number
+    diamonds?: IntFieldUpdateOperationsInput | number
     fightSpeed?: IntFieldUpdateOperationsInput | number
     backgroundMusic?: BoolFieldUpdateOperationsInput | boolean
     dinorpgDone?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -91861,6 +95415,7 @@ export namespace Prisma {
     logs?: UserLogUncheckedUpdateManyWithoutUserNestedInput
     stats?: UserStatsUncheckedUpdateManyWithoutUserNestedInput
     levelUpStats?: UserLevelUpStatUncheckedUpdateManyWithoutUserNestedInput
+    currencyTransactions?: CurrencyTransactionUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type BruteUpsertWithoutTitlesInput = {
@@ -91938,6 +95493,7 @@ export namespace Prisma {
     fightsAsAdversary?: FightUpdateManyWithoutBrute2NestedInput
     logs?: LogUpdateManyWithoutCurrentBruteNestedInput
     destinyChoices?: DestinyChoiceUpdateManyWithoutBruteNestedInput
+    levelUpOffers?: LevelUpOfferUpdateManyWithoutBruteNestedInput
     tournaments?: TournamentUpdateManyWithoutParticipantsNestedInput
     opponents?: BruteUpdateManyWithoutOpponentOfNestedInput
     opponentOf?: BruteUpdateManyWithoutOpponentsNestedInput
@@ -92032,6 +95588,7 @@ export namespace Prisma {
     fightsAsAdversary?: FightUncheckedUpdateManyWithoutBrute2NestedInput
     logs?: LogUncheckedUpdateManyWithoutCurrentBruteNestedInput
     destinyChoices?: DestinyChoiceUncheckedUpdateManyWithoutBruteNestedInput
+    levelUpOffers?: LevelUpOfferUncheckedUpdateManyWithoutBruteNestedInput
     tournaments?: TournamentUncheckedUpdateManyWithoutParticipantsNestedInput
     opponents?: BruteUncheckedUpdateManyWithoutOpponentOfNestedInput
     opponentOf?: BruteUncheckedUpdateManyWithoutOpponentsNestedInput
@@ -92120,6 +95677,7 @@ export namespace Prisma {
     fightsAsAdversary?: FightCreateNestedManyWithoutBrute2Input
     logs?: LogCreateNestedManyWithoutCurrentBruteInput
     destinyChoices?: DestinyChoiceCreateNestedManyWithoutBruteInput
+    levelUpOffers?: LevelUpOfferCreateNestedManyWithoutBruteInput
     tournaments?: TournamentCreateNestedManyWithoutParticipantsInput
     opponents?: BruteCreateNestedManyWithoutOpponentOfInput
     opponentOf?: BruteCreateNestedManyWithoutOpponentsInput
@@ -92214,6 +95772,7 @@ export namespace Prisma {
     fightsAsAdversary?: FightUncheckedCreateNestedManyWithoutBrute2Input
     logs?: LogUncheckedCreateNestedManyWithoutCurrentBruteInput
     destinyChoices?: DestinyChoiceUncheckedCreateNestedManyWithoutBruteInput
+    levelUpOffers?: LevelUpOfferUncheckedCreateNestedManyWithoutBruteInput
     tournaments?: TournamentUncheckedCreateNestedManyWithoutParticipantsInput
     opponents?: BruteUncheckedCreateNestedManyWithoutOpponentOfInput
     opponentOf?: BruteUncheckedCreateNestedManyWithoutOpponentsInput
@@ -92255,6 +95814,7 @@ export namespace Prisma {
     moderator?: boolean
     bruteLimit?: number
     gold?: number
+    diamonds?: number
     fightSpeed?: number
     backgroundMusic?: boolean
     dinorpgDone?: Date | string | null
@@ -92287,6 +95847,7 @@ export namespace Prisma {
     logs?: UserLogCreateNestedManyWithoutUserInput
     stats?: UserStatsCreateNestedManyWithoutUserInput
     levelUpStats?: UserLevelUpStatCreateNestedManyWithoutUserInput
+    currencyTransactions?: CurrencyTransactionCreateNestedManyWithoutUserInput
     sharedBrowser?: SharedBrowserCreateNestedOneWithoutUsersInput
   }
 
@@ -92302,6 +95863,7 @@ export namespace Prisma {
     moderator?: boolean
     bruteLimit?: number
     gold?: number
+    diamonds?: number
     fightSpeed?: number
     backgroundMusic?: boolean
     dinorpgDone?: Date | string | null
@@ -92335,6 +95897,7 @@ export namespace Prisma {
     logs?: UserLogUncheckedCreateNestedManyWithoutUserInput
     stats?: UserStatsUncheckedCreateNestedManyWithoutUserInput
     levelUpStats?: UserLevelUpStatUncheckedCreateNestedManyWithoutUserInput
+    currencyTransactions?: CurrencyTransactionUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutAchievementsInput = {
@@ -92417,6 +95980,7 @@ export namespace Prisma {
     fightsAsAdversary?: FightUpdateManyWithoutBrute2NestedInput
     logs?: LogUpdateManyWithoutCurrentBruteNestedInput
     destinyChoices?: DestinyChoiceUpdateManyWithoutBruteNestedInput
+    levelUpOffers?: LevelUpOfferUpdateManyWithoutBruteNestedInput
     tournaments?: TournamentUpdateManyWithoutParticipantsNestedInput
     opponents?: BruteUpdateManyWithoutOpponentOfNestedInput
     opponentOf?: BruteUpdateManyWithoutOpponentsNestedInput
@@ -92511,6 +96075,7 @@ export namespace Prisma {
     fightsAsAdversary?: FightUncheckedUpdateManyWithoutBrute2NestedInput
     logs?: LogUncheckedUpdateManyWithoutCurrentBruteNestedInput
     destinyChoices?: DestinyChoiceUncheckedUpdateManyWithoutBruteNestedInput
+    levelUpOffers?: LevelUpOfferUncheckedUpdateManyWithoutBruteNestedInput
     tournaments?: TournamentUncheckedUpdateManyWithoutParticipantsNestedInput
     opponents?: BruteUncheckedUpdateManyWithoutOpponentOfNestedInput
     opponentOf?: BruteUncheckedUpdateManyWithoutOpponentsNestedInput
@@ -92558,6 +96123,7 @@ export namespace Prisma {
     moderator?: BoolFieldUpdateOperationsInput | boolean
     bruteLimit?: IntFieldUpdateOperationsInput | number
     gold?: IntFieldUpdateOperationsInput | number
+    diamonds?: IntFieldUpdateOperationsInput | number
     fightSpeed?: IntFieldUpdateOperationsInput | number
     backgroundMusic?: BoolFieldUpdateOperationsInput | boolean
     dinorpgDone?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -92590,6 +96156,7 @@ export namespace Prisma {
     logs?: UserLogUpdateManyWithoutUserNestedInput
     stats?: UserStatsUpdateManyWithoutUserNestedInput
     levelUpStats?: UserLevelUpStatUpdateManyWithoutUserNestedInput
+    currencyTransactions?: CurrencyTransactionUpdateManyWithoutUserNestedInput
     sharedBrowser?: SharedBrowserUpdateOneWithoutUsersNestedInput
   }
 
@@ -92605,6 +96172,7 @@ export namespace Prisma {
     moderator?: BoolFieldUpdateOperationsInput | boolean
     bruteLimit?: IntFieldUpdateOperationsInput | number
     gold?: IntFieldUpdateOperationsInput | number
+    diamonds?: IntFieldUpdateOperationsInput | number
     fightSpeed?: IntFieldUpdateOperationsInput | number
     backgroundMusic?: BoolFieldUpdateOperationsInput | boolean
     dinorpgDone?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -92638,6 +96206,7 @@ export namespace Prisma {
     logs?: UserLogUncheckedUpdateManyWithoutUserNestedInput
     stats?: UserStatsUncheckedUpdateManyWithoutUserNestedInput
     levelUpStats?: UserLevelUpStatUncheckedUpdateManyWithoutUserNestedInput
+    currencyTransactions?: CurrencyTransactionUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type BruteCreateWithoutReportsInput = {
@@ -92704,6 +96273,7 @@ export namespace Prisma {
     fightsAsAdversary?: FightCreateNestedManyWithoutBrute2Input
     logs?: LogCreateNestedManyWithoutCurrentBruteInput
     destinyChoices?: DestinyChoiceCreateNestedManyWithoutBruteInput
+    levelUpOffers?: LevelUpOfferCreateNestedManyWithoutBruteInput
     tournaments?: TournamentCreateNestedManyWithoutParticipantsInput
     opponents?: BruteCreateNestedManyWithoutOpponentOfInput
     opponentOf?: BruteCreateNestedManyWithoutOpponentsInput
@@ -92798,6 +96368,7 @@ export namespace Prisma {
     fightsAsAdversary?: FightUncheckedCreateNestedManyWithoutBrute2Input
     logs?: LogUncheckedCreateNestedManyWithoutCurrentBruteInput
     destinyChoices?: DestinyChoiceUncheckedCreateNestedManyWithoutBruteInput
+    levelUpOffers?: LevelUpOfferUncheckedCreateNestedManyWithoutBruteInput
     tournaments?: TournamentUncheckedCreateNestedManyWithoutParticipantsInput
     opponents?: BruteUncheckedCreateNestedManyWithoutOpponentOfInput
     opponentOf?: BruteUncheckedCreateNestedManyWithoutOpponentsInput
@@ -92839,6 +96410,7 @@ export namespace Prisma {
     moderator?: boolean
     bruteLimit?: number
     gold?: number
+    diamonds?: number
     fightSpeed?: number
     backgroundMusic?: boolean
     dinorpgDone?: Date | string | null
@@ -92871,6 +96443,7 @@ export namespace Prisma {
     logs?: UserLogCreateNestedManyWithoutUserInput
     stats?: UserStatsCreateNestedManyWithoutUserInput
     levelUpStats?: UserLevelUpStatCreateNestedManyWithoutUserInput
+    currencyTransactions?: CurrencyTransactionCreateNestedManyWithoutUserInput
     sharedBrowser?: SharedBrowserCreateNestedOneWithoutUsersInput
   }
 
@@ -92886,6 +96459,7 @@ export namespace Prisma {
     moderator?: boolean
     bruteLimit?: number
     gold?: number
+    diamonds?: number
     fightSpeed?: number
     backgroundMusic?: boolean
     dinorpgDone?: Date | string | null
@@ -92919,6 +96493,7 @@ export namespace Prisma {
     logs?: UserLogUncheckedCreateNestedManyWithoutUserInput
     stats?: UserStatsUncheckedCreateNestedManyWithoutUserInput
     levelUpStats?: UserLevelUpStatUncheckedCreateNestedManyWithoutUserInput
+    currencyTransactions?: CurrencyTransactionUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutReportsInput = {
@@ -92938,6 +96513,7 @@ export namespace Prisma {
     moderator?: boolean
     bruteLimit?: number
     gold?: number
+    diamonds?: number
     fightSpeed?: number
     backgroundMusic?: boolean
     dinorpgDone?: Date | string | null
@@ -92970,6 +96546,7 @@ export namespace Prisma {
     logs?: UserLogCreateNestedManyWithoutUserInput
     stats?: UserStatsCreateNestedManyWithoutUserInput
     levelUpStats?: UserLevelUpStatCreateNestedManyWithoutUserInput
+    currencyTransactions?: CurrencyTransactionCreateNestedManyWithoutUserInput
     sharedBrowser?: SharedBrowserCreateNestedOneWithoutUsersInput
   }
 
@@ -92985,6 +96562,7 @@ export namespace Prisma {
     moderator?: boolean
     bruteLimit?: number
     gold?: number
+    diamonds?: number
     fightSpeed?: number
     backgroundMusic?: boolean
     dinorpgDone?: Date | string | null
@@ -93018,6 +96596,7 @@ export namespace Prisma {
     logs?: UserLogUncheckedCreateNestedManyWithoutUserInput
     stats?: UserStatsUncheckedCreateNestedManyWithoutUserInput
     levelUpStats?: UserLevelUpStatUncheckedCreateNestedManyWithoutUserInput
+    currencyTransactions?: CurrencyTransactionUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutReportsHandledInput = {
@@ -93100,6 +96679,7 @@ export namespace Prisma {
     fightsAsAdversary?: FightUpdateManyWithoutBrute2NestedInput
     logs?: LogUpdateManyWithoutCurrentBruteNestedInput
     destinyChoices?: DestinyChoiceUpdateManyWithoutBruteNestedInput
+    levelUpOffers?: LevelUpOfferUpdateManyWithoutBruteNestedInput
     tournaments?: TournamentUpdateManyWithoutParticipantsNestedInput
     opponents?: BruteUpdateManyWithoutOpponentOfNestedInput
     opponentOf?: BruteUpdateManyWithoutOpponentsNestedInput
@@ -93194,6 +96774,7 @@ export namespace Prisma {
     fightsAsAdversary?: FightUncheckedUpdateManyWithoutBrute2NestedInput
     logs?: LogUncheckedUpdateManyWithoutCurrentBruteNestedInput
     destinyChoices?: DestinyChoiceUncheckedUpdateManyWithoutBruteNestedInput
+    levelUpOffers?: LevelUpOfferUncheckedUpdateManyWithoutBruteNestedInput
     tournaments?: TournamentUncheckedUpdateManyWithoutParticipantsNestedInput
     opponents?: BruteUncheckedUpdateManyWithoutOpponentOfNestedInput
     opponentOf?: BruteUncheckedUpdateManyWithoutOpponentsNestedInput
@@ -93257,6 +96838,7 @@ export namespace Prisma {
     moderator?: BoolFieldUpdateOperationsInput | boolean
     bruteLimit?: IntFieldUpdateOperationsInput | number
     gold?: IntFieldUpdateOperationsInput | number
+    diamonds?: IntFieldUpdateOperationsInput | number
     fightSpeed?: IntFieldUpdateOperationsInput | number
     backgroundMusic?: BoolFieldUpdateOperationsInput | boolean
     dinorpgDone?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -93289,6 +96871,7 @@ export namespace Prisma {
     logs?: UserLogUpdateManyWithoutUserNestedInput
     stats?: UserStatsUpdateManyWithoutUserNestedInput
     levelUpStats?: UserLevelUpStatUpdateManyWithoutUserNestedInput
+    currencyTransactions?: CurrencyTransactionUpdateManyWithoutUserNestedInput
     sharedBrowser?: SharedBrowserUpdateOneWithoutUsersNestedInput
   }
 
@@ -93304,6 +96887,7 @@ export namespace Prisma {
     moderator?: BoolFieldUpdateOperationsInput | boolean
     bruteLimit?: IntFieldUpdateOperationsInput | number
     gold?: IntFieldUpdateOperationsInput | number
+    diamonds?: IntFieldUpdateOperationsInput | number
     fightSpeed?: IntFieldUpdateOperationsInput | number
     backgroundMusic?: BoolFieldUpdateOperationsInput | boolean
     dinorpgDone?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -93337,6 +96921,7 @@ export namespace Prisma {
     logs?: UserLogUncheckedUpdateManyWithoutUserNestedInput
     stats?: UserStatsUncheckedUpdateManyWithoutUserNestedInput
     levelUpStats?: UserLevelUpStatUncheckedUpdateManyWithoutUserNestedInput
+    currencyTransactions?: CurrencyTransactionUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserCreateWithoutSharedBrowserInput = {
@@ -93351,6 +96936,7 @@ export namespace Prisma {
     moderator?: boolean
     bruteLimit?: number
     gold?: number
+    diamonds?: number
     fightSpeed?: number
     backgroundMusic?: boolean
     dinorpgDone?: Date | string | null
@@ -93384,6 +96970,7 @@ export namespace Prisma {
     logs?: UserLogCreateNestedManyWithoutUserInput
     stats?: UserStatsCreateNestedManyWithoutUserInput
     levelUpStats?: UserLevelUpStatCreateNestedManyWithoutUserInput
+    currencyTransactions?: CurrencyTransactionCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutSharedBrowserInput = {
@@ -93398,6 +96985,7 @@ export namespace Prisma {
     moderator?: boolean
     bruteLimit?: number
     gold?: number
+    diamonds?: number
     fightSpeed?: number
     backgroundMusic?: boolean
     dinorpgDone?: Date | string | null
@@ -93431,6 +97019,7 @@ export namespace Prisma {
     logs?: UserLogUncheckedCreateNestedManyWithoutUserInput
     stats?: UserStatsUncheckedCreateNestedManyWithoutUserInput
     levelUpStats?: UserLevelUpStatUncheckedCreateNestedManyWithoutUserInput
+    currencyTransactions?: CurrencyTransactionUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutSharedBrowserInput = {
@@ -93530,6 +97119,7 @@ export namespace Prisma {
     moderator?: boolean
     bruteLimit?: number
     gold?: number
+    diamonds?: number
     fightSpeed?: number
     backgroundMusic?: boolean
     dinorpgDone?: Date | string | null
@@ -93562,6 +97152,7 @@ export namespace Prisma {
     logs?: UserLogCreateNestedManyWithoutUserInput
     stats?: UserStatsCreateNestedManyWithoutUserInput
     levelUpStats?: UserLevelUpStatCreateNestedManyWithoutUserInput
+    currencyTransactions?: CurrencyTransactionCreateNestedManyWithoutUserInput
     sharedBrowser?: SharedBrowserCreateNestedOneWithoutUsersInput
   }
 
@@ -93577,6 +97168,7 @@ export namespace Prisma {
     moderator?: boolean
     bruteLimit?: number
     gold?: number
+    diamonds?: number
     fightSpeed?: number
     backgroundMusic?: boolean
     dinorpgDone?: Date | string | null
@@ -93610,6 +97202,7 @@ export namespace Prisma {
     logs?: UserLogUncheckedCreateNestedManyWithoutUserInput
     stats?: UserStatsUncheckedCreateNestedManyWithoutUserInput
     levelUpStats?: UserLevelUpStatUncheckedCreateNestedManyWithoutUserInput
+    currencyTransactions?: CurrencyTransactionUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutSharedBrowserExemptionsInput = {
@@ -93665,6 +97258,7 @@ export namespace Prisma {
     moderator?: BoolFieldUpdateOperationsInput | boolean
     bruteLimit?: IntFieldUpdateOperationsInput | number
     gold?: IntFieldUpdateOperationsInput | number
+    diamonds?: IntFieldUpdateOperationsInput | number
     fightSpeed?: IntFieldUpdateOperationsInput | number
     backgroundMusic?: BoolFieldUpdateOperationsInput | boolean
     dinorpgDone?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -93697,6 +97291,7 @@ export namespace Prisma {
     logs?: UserLogUpdateManyWithoutUserNestedInput
     stats?: UserStatsUpdateManyWithoutUserNestedInput
     levelUpStats?: UserLevelUpStatUpdateManyWithoutUserNestedInput
+    currencyTransactions?: CurrencyTransactionUpdateManyWithoutUserNestedInput
     sharedBrowser?: SharedBrowserUpdateOneWithoutUsersNestedInput
   }
 
@@ -93712,6 +97307,7 @@ export namespace Prisma {
     moderator?: BoolFieldUpdateOperationsInput | boolean
     bruteLimit?: IntFieldUpdateOperationsInput | number
     gold?: IntFieldUpdateOperationsInput | number
+    diamonds?: IntFieldUpdateOperationsInput | number
     fightSpeed?: IntFieldUpdateOperationsInput | number
     backgroundMusic?: BoolFieldUpdateOperationsInput | boolean
     dinorpgDone?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -93745,6 +97341,7 @@ export namespace Prisma {
     logs?: UserLogUncheckedUpdateManyWithoutUserNestedInput
     stats?: UserStatsUncheckedUpdateManyWithoutUserNestedInput
     levelUpStats?: UserLevelUpStatUncheckedUpdateManyWithoutUserNestedInput
+    currencyTransactions?: CurrencyTransactionUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type MultipleAccountCaseReviewCreateWithoutCaseInput = {
@@ -94176,6 +97773,7 @@ export namespace Prisma {
     fightsAsAdversary?: FightCreateNestedManyWithoutBrute2Input
     logs?: LogCreateNestedManyWithoutCurrentBruteInput
     destinyChoices?: DestinyChoiceCreateNestedManyWithoutBruteInput
+    levelUpOffers?: LevelUpOfferCreateNestedManyWithoutBruteInput
     tournaments?: TournamentCreateNestedManyWithoutParticipantsInput
     opponents?: BruteCreateNestedManyWithoutOpponentOfInput
     opponentOf?: BruteCreateNestedManyWithoutOpponentsInput
@@ -94270,6 +97868,7 @@ export namespace Prisma {
     fightsAsAdversary?: FightUncheckedCreateNestedManyWithoutBrute2Input
     logs?: LogUncheckedCreateNestedManyWithoutCurrentBruteInput
     destinyChoices?: DestinyChoiceUncheckedCreateNestedManyWithoutBruteInput
+    levelUpOffers?: LevelUpOfferUncheckedCreateNestedManyWithoutBruteInput
     tournaments?: TournamentUncheckedCreateNestedManyWithoutParticipantsInput
     opponents?: BruteUncheckedCreateNestedManyWithoutOpponentOfInput
     opponentOf?: BruteUncheckedCreateNestedManyWithoutOpponentsInput
@@ -94362,6 +97961,7 @@ export namespace Prisma {
     fightsAsAdversary?: FightCreateNestedManyWithoutBrute2Input
     logs?: LogCreateNestedManyWithoutCurrentBruteInput
     destinyChoices?: DestinyChoiceCreateNestedManyWithoutBruteInput
+    levelUpOffers?: LevelUpOfferCreateNestedManyWithoutBruteInput
     tournaments?: TournamentCreateNestedManyWithoutParticipantsInput
     opponents?: BruteCreateNestedManyWithoutOpponentOfInput
     opponentOf?: BruteCreateNestedManyWithoutOpponentsInput
@@ -94456,6 +98056,7 @@ export namespace Prisma {
     fightsAsAdversary?: FightUncheckedCreateNestedManyWithoutBrute2Input
     logs?: LogUncheckedCreateNestedManyWithoutCurrentBruteInput
     destinyChoices?: DestinyChoiceUncheckedCreateNestedManyWithoutBruteInput
+    levelUpOffers?: LevelUpOfferUncheckedCreateNestedManyWithoutBruteInput
     tournaments?: TournamentUncheckedCreateNestedManyWithoutParticipantsInput
     opponents?: BruteUncheckedCreateNestedManyWithoutOpponentOfInput
     opponentOf?: BruteUncheckedCreateNestedManyWithoutOpponentsInput
@@ -94555,6 +98156,7 @@ export namespace Prisma {
     fightsAsAdversary?: FightCreateNestedManyWithoutBrute2Input
     logs?: LogCreateNestedManyWithoutCurrentBruteInput
     destinyChoices?: DestinyChoiceCreateNestedManyWithoutBruteInput
+    levelUpOffers?: LevelUpOfferCreateNestedManyWithoutBruteInput
     tournaments?: TournamentCreateNestedManyWithoutParticipantsInput
     opponents?: BruteCreateNestedManyWithoutOpponentOfInput
     opponentOf?: BruteCreateNestedManyWithoutOpponentsInput
@@ -94648,6 +98250,7 @@ export namespace Prisma {
     fightsAsAdversary?: FightUncheckedCreateNestedManyWithoutBrute2Input
     logs?: LogUncheckedCreateNestedManyWithoutCurrentBruteInput
     destinyChoices?: DestinyChoiceUncheckedCreateNestedManyWithoutBruteInput
+    levelUpOffers?: LevelUpOfferUncheckedCreateNestedManyWithoutBruteInput
     tournaments?: TournamentUncheckedCreateNestedManyWithoutParticipantsInput
     opponents?: BruteUncheckedCreateNestedManyWithoutOpponentOfInput
     opponentOf?: BruteUncheckedCreateNestedManyWithoutOpponentsInput
@@ -94966,6 +98569,7 @@ export namespace Prisma {
     fightsAsAdversary?: FightUpdateManyWithoutBrute2NestedInput
     logs?: LogUpdateManyWithoutCurrentBruteNestedInput
     destinyChoices?: DestinyChoiceUpdateManyWithoutBruteNestedInput
+    levelUpOffers?: LevelUpOfferUpdateManyWithoutBruteNestedInput
     tournaments?: TournamentUpdateManyWithoutParticipantsNestedInput
     opponents?: BruteUpdateManyWithoutOpponentOfNestedInput
     opponentOf?: BruteUpdateManyWithoutOpponentsNestedInput
@@ -95060,6 +98664,7 @@ export namespace Prisma {
     fightsAsAdversary?: FightUncheckedUpdateManyWithoutBrute2NestedInput
     logs?: LogUncheckedUpdateManyWithoutCurrentBruteNestedInput
     destinyChoices?: DestinyChoiceUncheckedUpdateManyWithoutBruteNestedInput
+    levelUpOffers?: LevelUpOfferUncheckedUpdateManyWithoutBruteNestedInput
     tournaments?: TournamentUncheckedUpdateManyWithoutParticipantsNestedInput
     opponents?: BruteUncheckedUpdateManyWithoutOpponentOfNestedInput
     opponentOf?: BruteUncheckedUpdateManyWithoutOpponentsNestedInput
@@ -95350,6 +98955,7 @@ export namespace Prisma {
     fightsAsAdversary?: FightCreateNestedManyWithoutBrute2Input
     logs?: LogCreateNestedManyWithoutCurrentBruteInput
     destinyChoices?: DestinyChoiceCreateNestedManyWithoutBruteInput
+    levelUpOffers?: LevelUpOfferCreateNestedManyWithoutBruteInput
     tournaments?: TournamentCreateNestedManyWithoutParticipantsInput
     opponents?: BruteCreateNestedManyWithoutOpponentOfInput
     opponentOf?: BruteCreateNestedManyWithoutOpponentsInput
@@ -95444,6 +99050,7 @@ export namespace Prisma {
     fightsAsAdversary?: FightUncheckedCreateNestedManyWithoutBrute2Input
     logs?: LogUncheckedCreateNestedManyWithoutCurrentBruteInput
     destinyChoices?: DestinyChoiceUncheckedCreateNestedManyWithoutBruteInput
+    levelUpOffers?: LevelUpOfferUncheckedCreateNestedManyWithoutBruteInput
     tournaments?: TournamentUncheckedCreateNestedManyWithoutParticipantsInput
     opponents?: BruteUncheckedCreateNestedManyWithoutOpponentOfInput
     opponentOf?: BruteUncheckedCreateNestedManyWithoutOpponentsInput
@@ -95623,6 +99230,7 @@ export namespace Prisma {
     fightsAsAdversary?: FightUpdateManyWithoutBrute2NestedInput
     logs?: LogUpdateManyWithoutCurrentBruteNestedInput
     destinyChoices?: DestinyChoiceUpdateManyWithoutBruteNestedInput
+    levelUpOffers?: LevelUpOfferUpdateManyWithoutBruteNestedInput
     tournaments?: TournamentUpdateManyWithoutParticipantsNestedInput
     opponents?: BruteUpdateManyWithoutOpponentOfNestedInput
     opponentOf?: BruteUpdateManyWithoutOpponentsNestedInput
@@ -95717,6 +99325,7 @@ export namespace Prisma {
     fightsAsAdversary?: FightUncheckedUpdateManyWithoutBrute2NestedInput
     logs?: LogUncheckedUpdateManyWithoutCurrentBruteNestedInput
     destinyChoices?: DestinyChoiceUncheckedUpdateManyWithoutBruteNestedInput
+    levelUpOffers?: LevelUpOfferUncheckedUpdateManyWithoutBruteNestedInput
     tournaments?: TournamentUncheckedUpdateManyWithoutParticipantsNestedInput
     opponents?: BruteUncheckedUpdateManyWithoutOpponentOfNestedInput
     opponentOf?: BruteUncheckedUpdateManyWithoutOpponentsNestedInput
@@ -95850,6 +99459,7 @@ export namespace Prisma {
     fightsAsAdversary?: FightCreateNestedManyWithoutBrute2Input
     logs?: LogCreateNestedManyWithoutCurrentBruteInput
     destinyChoices?: DestinyChoiceCreateNestedManyWithoutBruteInput
+    levelUpOffers?: LevelUpOfferCreateNestedManyWithoutBruteInput
     tournaments?: TournamentCreateNestedManyWithoutParticipantsInput
     opponents?: BruteCreateNestedManyWithoutOpponentOfInput
     opponentOf?: BruteCreateNestedManyWithoutOpponentsInput
@@ -95944,6 +99554,7 @@ export namespace Prisma {
     fightsAsAdversary?: FightUncheckedCreateNestedManyWithoutBrute2Input
     logs?: LogUncheckedCreateNestedManyWithoutCurrentBruteInput
     destinyChoices?: DestinyChoiceUncheckedCreateNestedManyWithoutBruteInput
+    levelUpOffers?: LevelUpOfferUncheckedCreateNestedManyWithoutBruteInput
     tournaments?: TournamentUncheckedCreateNestedManyWithoutParticipantsInput
     opponents?: BruteUncheckedCreateNestedManyWithoutOpponentOfInput
     opponentOf?: BruteUncheckedCreateNestedManyWithoutOpponentsInput
@@ -96083,6 +99694,7 @@ export namespace Prisma {
     fightsAsAdversary?: FightUpdateManyWithoutBrute2NestedInput
     logs?: LogUpdateManyWithoutCurrentBruteNestedInput
     destinyChoices?: DestinyChoiceUpdateManyWithoutBruteNestedInput
+    levelUpOffers?: LevelUpOfferUpdateManyWithoutBruteNestedInput
     tournaments?: TournamentUpdateManyWithoutParticipantsNestedInput
     opponents?: BruteUpdateManyWithoutOpponentOfNestedInput
     opponentOf?: BruteUpdateManyWithoutOpponentsNestedInput
@@ -96177,6 +99789,7 @@ export namespace Prisma {
     fightsAsAdversary?: FightUncheckedUpdateManyWithoutBrute2NestedInput
     logs?: LogUncheckedUpdateManyWithoutCurrentBruteNestedInput
     destinyChoices?: DestinyChoiceUncheckedUpdateManyWithoutBruteNestedInput
+    levelUpOffers?: LevelUpOfferUncheckedUpdateManyWithoutBruteNestedInput
     tournaments?: TournamentUncheckedUpdateManyWithoutParticipantsNestedInput
     opponents?: BruteUncheckedUpdateManyWithoutOpponentOfNestedInput
     opponentOf?: BruteUncheckedUpdateManyWithoutOpponentsNestedInput
@@ -96265,6 +99878,7 @@ export namespace Prisma {
     fightsAsAdversary?: FightCreateNestedManyWithoutBrute2Input
     logs?: LogCreateNestedManyWithoutCurrentBruteInput
     destinyChoices?: DestinyChoiceCreateNestedManyWithoutBruteInput
+    levelUpOffers?: LevelUpOfferCreateNestedManyWithoutBruteInput
     tournaments?: TournamentCreateNestedManyWithoutParticipantsInput
     opponents?: BruteCreateNestedManyWithoutOpponentOfInput
     opponentOf?: BruteCreateNestedManyWithoutOpponentsInput
@@ -96359,6 +99973,7 @@ export namespace Prisma {
     fightsAsAdversary?: FightUncheckedCreateNestedManyWithoutBrute2Input
     logs?: LogUncheckedCreateNestedManyWithoutCurrentBruteInput
     destinyChoices?: DestinyChoiceUncheckedCreateNestedManyWithoutBruteInput
+    levelUpOffers?: LevelUpOfferUncheckedCreateNestedManyWithoutBruteInput
     tournaments?: TournamentUncheckedCreateNestedManyWithoutParticipantsInput
     opponents?: BruteUncheckedCreateNestedManyWithoutOpponentOfInput
     opponentOf?: BruteUncheckedCreateNestedManyWithoutOpponentsInput
@@ -96508,6 +100123,7 @@ export namespace Prisma {
     fightsAsAdversary?: FightUpdateManyWithoutBrute2NestedInput
     logs?: LogUpdateManyWithoutCurrentBruteNestedInput
     destinyChoices?: DestinyChoiceUpdateManyWithoutBruteNestedInput
+    levelUpOffers?: LevelUpOfferUpdateManyWithoutBruteNestedInput
     tournaments?: TournamentUpdateManyWithoutParticipantsNestedInput
     opponents?: BruteUpdateManyWithoutOpponentOfNestedInput
     opponentOf?: BruteUpdateManyWithoutOpponentsNestedInput
@@ -96602,6 +100218,7 @@ export namespace Prisma {
     fightsAsAdversary?: FightUncheckedUpdateManyWithoutBrute2NestedInput
     logs?: LogUncheckedUpdateManyWithoutCurrentBruteNestedInput
     destinyChoices?: DestinyChoiceUncheckedUpdateManyWithoutBruteNestedInput
+    levelUpOffers?: LevelUpOfferUncheckedUpdateManyWithoutBruteNestedInput
     tournaments?: TournamentUncheckedUpdateManyWithoutParticipantsNestedInput
     opponents?: BruteUncheckedUpdateManyWithoutOpponentOfNestedInput
     opponentOf?: BruteUncheckedUpdateManyWithoutOpponentsNestedInput
@@ -97172,6 +100789,7 @@ export namespace Prisma {
     fightsAsAdversary?: FightCreateNestedManyWithoutBrute2Input
     logs?: LogCreateNestedManyWithoutCurrentBruteInput
     destinyChoices?: DestinyChoiceCreateNestedManyWithoutBruteInput
+    levelUpOffers?: LevelUpOfferCreateNestedManyWithoutBruteInput
     tournaments?: TournamentCreateNestedManyWithoutParticipantsInput
     opponents?: BruteCreateNestedManyWithoutOpponentOfInput
     opponentOf?: BruteCreateNestedManyWithoutOpponentsInput
@@ -97266,6 +100884,7 @@ export namespace Prisma {
     fightsAsAdversary?: FightUncheckedCreateNestedManyWithoutBrute2Input
     logs?: LogUncheckedCreateNestedManyWithoutCurrentBruteInput
     destinyChoices?: DestinyChoiceUncheckedCreateNestedManyWithoutBruteInput
+    levelUpOffers?: LevelUpOfferUncheckedCreateNestedManyWithoutBruteInput
     tournaments?: TournamentUncheckedCreateNestedManyWithoutParticipantsInput
     opponents?: BruteUncheckedCreateNestedManyWithoutOpponentOfInput
     opponentOf?: BruteUncheckedCreateNestedManyWithoutOpponentsInput
@@ -97359,6 +100978,7 @@ export namespace Prisma {
     fightsAsAdversary?: FightCreateNestedManyWithoutBrute2Input
     logs?: LogCreateNestedManyWithoutCurrentBruteInput
     destinyChoices?: DestinyChoiceCreateNestedManyWithoutBruteInput
+    levelUpOffers?: LevelUpOfferCreateNestedManyWithoutBruteInput
     tournaments?: TournamentCreateNestedManyWithoutParticipantsInput
     opponents?: BruteCreateNestedManyWithoutOpponentOfInput
     opponentOf?: BruteCreateNestedManyWithoutOpponentsInput
@@ -97453,6 +101073,7 @@ export namespace Prisma {
     fightsAsAdversary?: FightUncheckedCreateNestedManyWithoutBrute2Input
     logs?: LogUncheckedCreateNestedManyWithoutCurrentBruteInput
     destinyChoices?: DestinyChoiceUncheckedCreateNestedManyWithoutBruteInput
+    levelUpOffers?: LevelUpOfferUncheckedCreateNestedManyWithoutBruteInput
     tournaments?: TournamentUncheckedCreateNestedManyWithoutParticipantsInput
     opponents?: BruteUncheckedCreateNestedManyWithoutOpponentOfInput
     opponentOf?: BruteUncheckedCreateNestedManyWithoutOpponentsInput
@@ -97621,6 +101242,7 @@ export namespace Prisma {
     fightsAsAdversary?: FightCreateNestedManyWithoutBrute2Input
     logs?: LogCreateNestedManyWithoutCurrentBruteInput
     destinyChoices?: DestinyChoiceCreateNestedManyWithoutBruteInput
+    levelUpOffers?: LevelUpOfferCreateNestedManyWithoutBruteInput
     tournaments?: TournamentCreateNestedManyWithoutParticipantsInput
     opponents?: BruteCreateNestedManyWithoutOpponentOfInput
     opponentOf?: BruteCreateNestedManyWithoutOpponentsInput
@@ -97715,6 +101337,7 @@ export namespace Prisma {
     fightsAsAdversary?: FightUncheckedCreateNestedManyWithoutBrute2Input
     logs?: LogUncheckedCreateNestedManyWithoutCurrentBruteInput
     destinyChoices?: DestinyChoiceUncheckedCreateNestedManyWithoutBruteInput
+    levelUpOffers?: LevelUpOfferUncheckedCreateNestedManyWithoutBruteInput
     tournaments?: TournamentUncheckedCreateNestedManyWithoutParticipantsInput
     opponents?: BruteUncheckedCreateNestedManyWithoutOpponentOfInput
     opponentOf?: BruteUncheckedCreateNestedManyWithoutOpponentsInput
@@ -97756,6 +101379,7 @@ export namespace Prisma {
     moderator?: boolean
     bruteLimit?: number
     gold?: number
+    diamonds?: number
     fightSpeed?: number
     backgroundMusic?: boolean
     dinorpgDone?: Date | string | null
@@ -97788,6 +101412,7 @@ export namespace Prisma {
     logs?: UserLogCreateNestedManyWithoutUserInput
     stats?: UserStatsCreateNestedManyWithoutUserInput
     levelUpStats?: UserLevelUpStatCreateNestedManyWithoutUserInput
+    currencyTransactions?: CurrencyTransactionCreateNestedManyWithoutUserInput
     sharedBrowser?: SharedBrowserCreateNestedOneWithoutUsersInput
   }
 
@@ -97803,6 +101428,7 @@ export namespace Prisma {
     moderator?: boolean
     bruteLimit?: number
     gold?: number
+    diamonds?: number
     fightSpeed?: number
     backgroundMusic?: boolean
     dinorpgDone?: Date | string | null
@@ -97836,6 +101462,7 @@ export namespace Prisma {
     logs?: UserLogUncheckedCreateNestedManyWithoutUserInput
     stats?: UserStatsUncheckedCreateNestedManyWithoutUserInput
     levelUpStats?: UserLevelUpStatUncheckedCreateNestedManyWithoutUserInput
+    currencyTransactions?: CurrencyTransactionUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutInventoryInput = {
@@ -97918,6 +101545,7 @@ export namespace Prisma {
     fightsAsAdversary?: FightUpdateManyWithoutBrute2NestedInput
     logs?: LogUpdateManyWithoutCurrentBruteNestedInput
     destinyChoices?: DestinyChoiceUpdateManyWithoutBruteNestedInput
+    levelUpOffers?: LevelUpOfferUpdateManyWithoutBruteNestedInput
     tournaments?: TournamentUpdateManyWithoutParticipantsNestedInput
     opponents?: BruteUpdateManyWithoutOpponentOfNestedInput
     opponentOf?: BruteUpdateManyWithoutOpponentsNestedInput
@@ -98012,6 +101640,7 @@ export namespace Prisma {
     fightsAsAdversary?: FightUncheckedUpdateManyWithoutBrute2NestedInput
     logs?: LogUncheckedUpdateManyWithoutCurrentBruteNestedInput
     destinyChoices?: DestinyChoiceUncheckedUpdateManyWithoutBruteNestedInput
+    levelUpOffers?: LevelUpOfferUncheckedUpdateManyWithoutBruteNestedInput
     tournaments?: TournamentUncheckedUpdateManyWithoutParticipantsNestedInput
     opponents?: BruteUncheckedUpdateManyWithoutOpponentOfNestedInput
     opponentOf?: BruteUncheckedUpdateManyWithoutOpponentsNestedInput
@@ -98059,6 +101688,7 @@ export namespace Prisma {
     moderator?: BoolFieldUpdateOperationsInput | boolean
     bruteLimit?: IntFieldUpdateOperationsInput | number
     gold?: IntFieldUpdateOperationsInput | number
+    diamonds?: IntFieldUpdateOperationsInput | number
     fightSpeed?: IntFieldUpdateOperationsInput | number
     backgroundMusic?: BoolFieldUpdateOperationsInput | boolean
     dinorpgDone?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -98091,6 +101721,7 @@ export namespace Prisma {
     logs?: UserLogUpdateManyWithoutUserNestedInput
     stats?: UserStatsUpdateManyWithoutUserNestedInput
     levelUpStats?: UserLevelUpStatUpdateManyWithoutUserNestedInput
+    currencyTransactions?: CurrencyTransactionUpdateManyWithoutUserNestedInput
     sharedBrowser?: SharedBrowserUpdateOneWithoutUsersNestedInput
   }
 
@@ -98106,6 +101737,7 @@ export namespace Prisma {
     moderator?: BoolFieldUpdateOperationsInput | boolean
     bruteLimit?: IntFieldUpdateOperationsInput | number
     gold?: IntFieldUpdateOperationsInput | number
+    diamonds?: IntFieldUpdateOperationsInput | number
     fightSpeed?: IntFieldUpdateOperationsInput | number
     backgroundMusic?: BoolFieldUpdateOperationsInput | boolean
     dinorpgDone?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -98139,6 +101771,7 @@ export namespace Prisma {
     logs?: UserLogUncheckedUpdateManyWithoutUserNestedInput
     stats?: UserStatsUncheckedUpdateManyWithoutUserNestedInput
     levelUpStats?: UserLevelUpStatUncheckedUpdateManyWithoutUserNestedInput
+    currencyTransactions?: CurrencyTransactionUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type BruteCreateWithoutEventInput = {
@@ -98205,6 +101838,7 @@ export namespace Prisma {
     fightsAsAdversary?: FightCreateNestedManyWithoutBrute2Input
     logs?: LogCreateNestedManyWithoutCurrentBruteInput
     destinyChoices?: DestinyChoiceCreateNestedManyWithoutBruteInput
+    levelUpOffers?: LevelUpOfferCreateNestedManyWithoutBruteInput
     tournaments?: TournamentCreateNestedManyWithoutParticipantsInput
     opponents?: BruteCreateNestedManyWithoutOpponentOfInput
     opponentOf?: BruteCreateNestedManyWithoutOpponentsInput
@@ -98298,6 +101932,7 @@ export namespace Prisma {
     fightsAsAdversary?: FightUncheckedCreateNestedManyWithoutBrute2Input
     logs?: LogUncheckedCreateNestedManyWithoutCurrentBruteInput
     destinyChoices?: DestinyChoiceUncheckedCreateNestedManyWithoutBruteInput
+    levelUpOffers?: LevelUpOfferUncheckedCreateNestedManyWithoutBruteInput
     tournaments?: TournamentUncheckedCreateNestedManyWithoutParticipantsInput
     opponents?: BruteUncheckedCreateNestedManyWithoutOpponentOfInput
     opponentOf?: BruteUncheckedCreateNestedManyWithoutOpponentsInput
@@ -98420,6 +102055,7 @@ export namespace Prisma {
     fightsAsAdversary?: FightCreateNestedManyWithoutBrute2Input
     logs?: LogCreateNestedManyWithoutCurrentBruteInput
     destinyChoices?: DestinyChoiceCreateNestedManyWithoutBruteInput
+    levelUpOffers?: LevelUpOfferCreateNestedManyWithoutBruteInput
     tournaments?: TournamentCreateNestedManyWithoutParticipantsInput
     opponents?: BruteCreateNestedManyWithoutOpponentOfInput
     opponentOf?: BruteCreateNestedManyWithoutOpponentsInput
@@ -98514,6 +102150,7 @@ export namespace Prisma {
     fightsAsAdversary?: FightUncheckedCreateNestedManyWithoutBrute2Input
     logs?: LogUncheckedCreateNestedManyWithoutCurrentBruteInput
     destinyChoices?: DestinyChoiceUncheckedCreateNestedManyWithoutBruteInput
+    levelUpOffers?: LevelUpOfferUncheckedCreateNestedManyWithoutBruteInput
     tournaments?: TournamentUncheckedCreateNestedManyWithoutParticipantsInput
     opponents?: BruteUncheckedCreateNestedManyWithoutOpponentOfInput
     opponentOf?: BruteUncheckedCreateNestedManyWithoutOpponentsInput
@@ -98663,6 +102300,7 @@ export namespace Prisma {
     fightsAsAdversary?: FightUpdateManyWithoutBrute2NestedInput
     logs?: LogUpdateManyWithoutCurrentBruteNestedInput
     destinyChoices?: DestinyChoiceUpdateManyWithoutBruteNestedInput
+    levelUpOffers?: LevelUpOfferUpdateManyWithoutBruteNestedInput
     tournaments?: TournamentUpdateManyWithoutParticipantsNestedInput
     opponents?: BruteUpdateManyWithoutOpponentOfNestedInput
     opponentOf?: BruteUpdateManyWithoutOpponentsNestedInput
@@ -98757,6 +102395,7 @@ export namespace Prisma {
     fightsAsAdversary?: FightUncheckedUpdateManyWithoutBrute2NestedInput
     logs?: LogUncheckedUpdateManyWithoutCurrentBruteNestedInput
     destinyChoices?: DestinyChoiceUncheckedUpdateManyWithoutBruteNestedInput
+    levelUpOffers?: LevelUpOfferUncheckedUpdateManyWithoutBruteNestedInput
     tournaments?: TournamentUncheckedUpdateManyWithoutParticipantsNestedInput
     opponents?: BruteUncheckedUpdateManyWithoutOpponentOfNestedInput
     opponentOf?: BruteUncheckedUpdateManyWithoutOpponentsNestedInput
@@ -98793,6 +102432,7 @@ export namespace Prisma {
     moderator?: boolean
     bruteLimit?: number
     gold?: number
+    diamonds?: number
     fightSpeed?: number
     backgroundMusic?: boolean
     dinorpgDone?: Date | string | null
@@ -98825,6 +102465,7 @@ export namespace Prisma {
     logs?: UserLogCreateNestedManyWithoutUserInput
     stats?: UserStatsCreateNestedManyWithoutUserInput
     levelUpStats?: UserLevelUpStatCreateNestedManyWithoutUserInput
+    currencyTransactions?: CurrencyTransactionCreateNestedManyWithoutUserInput
     sharedBrowser?: SharedBrowserCreateNestedOneWithoutUsersInput
   }
 
@@ -98840,6 +102481,7 @@ export namespace Prisma {
     moderator?: boolean
     bruteLimit?: number
     gold?: number
+    diamonds?: number
     fightSpeed?: number
     backgroundMusic?: boolean
     dinorpgDone?: Date | string | null
@@ -98873,6 +102515,7 @@ export namespace Prisma {
     logs?: UserLogUncheckedCreateNestedManyWithoutUserInput
     stats?: UserStatsUncheckedCreateNestedManyWithoutUserInput
     levelUpStats?: UserLevelUpStatUncheckedCreateNestedManyWithoutUserInput
+    currencyTransactions?: CurrencyTransactionUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutNotificationsInput = {
@@ -98903,6 +102546,7 @@ export namespace Prisma {
     moderator?: BoolFieldUpdateOperationsInput | boolean
     bruteLimit?: IntFieldUpdateOperationsInput | number
     gold?: IntFieldUpdateOperationsInput | number
+    diamonds?: IntFieldUpdateOperationsInput | number
     fightSpeed?: IntFieldUpdateOperationsInput | number
     backgroundMusic?: BoolFieldUpdateOperationsInput | boolean
     dinorpgDone?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -98935,6 +102579,7 @@ export namespace Prisma {
     logs?: UserLogUpdateManyWithoutUserNestedInput
     stats?: UserStatsUpdateManyWithoutUserNestedInput
     levelUpStats?: UserLevelUpStatUpdateManyWithoutUserNestedInput
+    currencyTransactions?: CurrencyTransactionUpdateManyWithoutUserNestedInput
     sharedBrowser?: SharedBrowserUpdateOneWithoutUsersNestedInput
   }
 
@@ -98950,6 +102595,7 @@ export namespace Prisma {
     moderator?: BoolFieldUpdateOperationsInput | boolean
     bruteLimit?: IntFieldUpdateOperationsInput | number
     gold?: IntFieldUpdateOperationsInput | number
+    diamonds?: IntFieldUpdateOperationsInput | number
     fightSpeed?: IntFieldUpdateOperationsInput | number
     backgroundMusic?: BoolFieldUpdateOperationsInput | boolean
     dinorpgDone?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -98983,6 +102629,7 @@ export namespace Prisma {
     logs?: UserLogUncheckedUpdateManyWithoutUserNestedInput
     stats?: UserStatsUncheckedUpdateManyWithoutUserNestedInput
     levelUpStats?: UserLevelUpStatUncheckedUpdateManyWithoutUserNestedInput
+    currencyTransactions?: CurrencyTransactionUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type ClanCreateWithoutRolesInput = {
@@ -99094,6 +102741,7 @@ export namespace Prisma {
     fightsAsAdversary?: FightCreateNestedManyWithoutBrute2Input
     logs?: LogCreateNestedManyWithoutCurrentBruteInput
     destinyChoices?: DestinyChoiceCreateNestedManyWithoutBruteInput
+    levelUpOffers?: LevelUpOfferCreateNestedManyWithoutBruteInput
     tournaments?: TournamentCreateNestedManyWithoutParticipantsInput
     opponents?: BruteCreateNestedManyWithoutOpponentOfInput
     opponentOf?: BruteCreateNestedManyWithoutOpponentsInput
@@ -99187,6 +102835,7 @@ export namespace Prisma {
     fightsAsAdversary?: FightUncheckedCreateNestedManyWithoutBrute2Input
     logs?: LogUncheckedCreateNestedManyWithoutCurrentBruteInput
     destinyChoices?: DestinyChoiceUncheckedCreateNestedManyWithoutBruteInput
+    levelUpOffers?: LevelUpOfferUncheckedCreateNestedManyWithoutBruteInput
     tournaments?: TournamentUncheckedCreateNestedManyWithoutParticipantsInput
     opponents?: BruteUncheckedCreateNestedManyWithoutOpponentOfInput
     opponentOf?: BruteUncheckedCreateNestedManyWithoutOpponentsInput
@@ -99301,6 +102950,7 @@ export namespace Prisma {
     moderator?: boolean
     bruteLimit?: number
     gold?: number
+    diamonds?: number
     fightSpeed?: number
     backgroundMusic?: boolean
     dinorpgDone?: Date | string | null
@@ -99333,6 +102983,7 @@ export namespace Prisma {
     reportsHandled?: BruteReportCreateNestedManyWithoutHandlerInput
     logs?: UserLogCreateNestedManyWithoutUserInput
     levelUpStats?: UserLevelUpStatCreateNestedManyWithoutUserInput
+    currencyTransactions?: CurrencyTransactionCreateNestedManyWithoutUserInput
     sharedBrowser?: SharedBrowserCreateNestedOneWithoutUsersInput
   }
 
@@ -99348,6 +102999,7 @@ export namespace Prisma {
     moderator?: boolean
     bruteLimit?: number
     gold?: number
+    diamonds?: number
     fightSpeed?: number
     backgroundMusic?: boolean
     dinorpgDone?: Date | string | null
@@ -99381,6 +103033,7 @@ export namespace Prisma {
     reportsHandled?: BruteReportUncheckedCreateNestedManyWithoutHandlerInput
     logs?: UserLogUncheckedCreateNestedManyWithoutUserInput
     levelUpStats?: UserLevelUpStatUncheckedCreateNestedManyWithoutUserInput
+    currencyTransactions?: CurrencyTransactionUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutStatsInput = {
@@ -99411,6 +103064,7 @@ export namespace Prisma {
     moderator?: BoolFieldUpdateOperationsInput | boolean
     bruteLimit?: IntFieldUpdateOperationsInput | number
     gold?: IntFieldUpdateOperationsInput | number
+    diamonds?: IntFieldUpdateOperationsInput | number
     fightSpeed?: IntFieldUpdateOperationsInput | number
     backgroundMusic?: BoolFieldUpdateOperationsInput | boolean
     dinorpgDone?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -99443,6 +103097,7 @@ export namespace Prisma {
     reportsHandled?: BruteReportUpdateManyWithoutHandlerNestedInput
     logs?: UserLogUpdateManyWithoutUserNestedInput
     levelUpStats?: UserLevelUpStatUpdateManyWithoutUserNestedInput
+    currencyTransactions?: CurrencyTransactionUpdateManyWithoutUserNestedInput
     sharedBrowser?: SharedBrowserUpdateOneWithoutUsersNestedInput
   }
 
@@ -99458,6 +103113,7 @@ export namespace Prisma {
     moderator?: BoolFieldUpdateOperationsInput | boolean
     bruteLimit?: IntFieldUpdateOperationsInput | number
     gold?: IntFieldUpdateOperationsInput | number
+    diamonds?: IntFieldUpdateOperationsInput | number
     fightSpeed?: IntFieldUpdateOperationsInput | number
     backgroundMusic?: BoolFieldUpdateOperationsInput | boolean
     dinorpgDone?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -99491,6 +103147,7 @@ export namespace Prisma {
     reportsHandled?: BruteReportUncheckedUpdateManyWithoutHandlerNestedInput
     logs?: UserLogUncheckedUpdateManyWithoutUserNestedInput
     levelUpStats?: UserLevelUpStatUncheckedUpdateManyWithoutUserNestedInput
+    currencyTransactions?: CurrencyTransactionUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type BruteCreateWithoutStatsInput = {
@@ -99557,6 +103214,7 @@ export namespace Prisma {
     fightsAsAdversary?: FightCreateNestedManyWithoutBrute2Input
     logs?: LogCreateNestedManyWithoutCurrentBruteInput
     destinyChoices?: DestinyChoiceCreateNestedManyWithoutBruteInput
+    levelUpOffers?: LevelUpOfferCreateNestedManyWithoutBruteInput
     tournaments?: TournamentCreateNestedManyWithoutParticipantsInput
     opponents?: BruteCreateNestedManyWithoutOpponentOfInput
     opponentOf?: BruteCreateNestedManyWithoutOpponentsInput
@@ -99651,6 +103309,7 @@ export namespace Prisma {
     fightsAsAdversary?: FightUncheckedCreateNestedManyWithoutBrute2Input
     logs?: LogUncheckedCreateNestedManyWithoutCurrentBruteInput
     destinyChoices?: DestinyChoiceUncheckedCreateNestedManyWithoutBruteInput
+    levelUpOffers?: LevelUpOfferUncheckedCreateNestedManyWithoutBruteInput
     tournaments?: TournamentUncheckedCreateNestedManyWithoutParticipantsInput
     opponents?: BruteUncheckedCreateNestedManyWithoutOpponentOfInput
     opponentOf?: BruteUncheckedCreateNestedManyWithoutOpponentsInput
@@ -99755,6 +103414,7 @@ export namespace Prisma {
     fightsAsAdversary?: FightUpdateManyWithoutBrute2NestedInput
     logs?: LogUpdateManyWithoutCurrentBruteNestedInput
     destinyChoices?: DestinyChoiceUpdateManyWithoutBruteNestedInput
+    levelUpOffers?: LevelUpOfferUpdateManyWithoutBruteNestedInput
     tournaments?: TournamentUpdateManyWithoutParticipantsNestedInput
     opponents?: BruteUpdateManyWithoutOpponentOfNestedInput
     opponentOf?: BruteUpdateManyWithoutOpponentsNestedInput
@@ -99849,6 +103509,7 @@ export namespace Prisma {
     fightsAsAdversary?: FightUncheckedUpdateManyWithoutBrute2NestedInput
     logs?: LogUncheckedUpdateManyWithoutCurrentBruteNestedInput
     destinyChoices?: DestinyChoiceUncheckedUpdateManyWithoutBruteNestedInput
+    levelUpOffers?: LevelUpOfferUncheckedUpdateManyWithoutBruteNestedInput
     tournaments?: TournamentUncheckedUpdateManyWithoutParticipantsNestedInput
     opponents?: BruteUncheckedUpdateManyWithoutOpponentOfNestedInput
     opponentOf?: BruteUncheckedUpdateManyWithoutOpponentsNestedInput
@@ -99885,6 +103546,7 @@ export namespace Prisma {
     moderator?: boolean
     bruteLimit?: number
     gold?: number
+    diamonds?: number
     fightSpeed?: number
     backgroundMusic?: boolean
     dinorpgDone?: Date | string | null
@@ -99917,6 +103579,7 @@ export namespace Prisma {
     reportsHandled?: BruteReportCreateNestedManyWithoutHandlerInput
     logs?: UserLogCreateNestedManyWithoutUserInput
     stats?: UserStatsCreateNestedManyWithoutUserInput
+    currencyTransactions?: CurrencyTransactionCreateNestedManyWithoutUserInput
     sharedBrowser?: SharedBrowserCreateNestedOneWithoutUsersInput
   }
 
@@ -99932,6 +103595,7 @@ export namespace Prisma {
     moderator?: boolean
     bruteLimit?: number
     gold?: number
+    diamonds?: number
     fightSpeed?: number
     backgroundMusic?: boolean
     dinorpgDone?: Date | string | null
@@ -99965,6 +103629,7 @@ export namespace Prisma {
     reportsHandled?: BruteReportUncheckedCreateNestedManyWithoutHandlerInput
     logs?: UserLogUncheckedCreateNestedManyWithoutUserInput
     stats?: UserStatsUncheckedCreateNestedManyWithoutUserInput
+    currencyTransactions?: CurrencyTransactionUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutLevelUpStatsInput = {
@@ -99995,6 +103660,7 @@ export namespace Prisma {
     moderator?: BoolFieldUpdateOperationsInput | boolean
     bruteLimit?: IntFieldUpdateOperationsInput | number
     gold?: IntFieldUpdateOperationsInput | number
+    diamonds?: IntFieldUpdateOperationsInput | number
     fightSpeed?: IntFieldUpdateOperationsInput | number
     backgroundMusic?: BoolFieldUpdateOperationsInput | boolean
     dinorpgDone?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -100027,6 +103693,7 @@ export namespace Prisma {
     reportsHandled?: BruteReportUpdateManyWithoutHandlerNestedInput
     logs?: UserLogUpdateManyWithoutUserNestedInput
     stats?: UserStatsUpdateManyWithoutUserNestedInput
+    currencyTransactions?: CurrencyTransactionUpdateManyWithoutUserNestedInput
     sharedBrowser?: SharedBrowserUpdateOneWithoutUsersNestedInput
   }
 
@@ -100042,6 +103709,7 @@ export namespace Prisma {
     moderator?: BoolFieldUpdateOperationsInput | boolean
     bruteLimit?: IntFieldUpdateOperationsInput | number
     gold?: IntFieldUpdateOperationsInput | number
+    diamonds?: IntFieldUpdateOperationsInput | number
     fightSpeed?: IntFieldUpdateOperationsInput | number
     backgroundMusic?: BoolFieldUpdateOperationsInput | boolean
     dinorpgDone?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -100075,6 +103743,7 @@ export namespace Prisma {
     reportsHandled?: BruteReportUncheckedUpdateManyWithoutHandlerNestedInput
     logs?: UserLogUncheckedUpdateManyWithoutUserNestedInput
     stats?: UserStatsUncheckedUpdateManyWithoutUserNestedInput
+    currencyTransactions?: CurrencyTransactionUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type BruteCreateWithoutLevelUpStatsInput = {
@@ -100141,6 +103810,7 @@ export namespace Prisma {
     fightsAsAdversary?: FightCreateNestedManyWithoutBrute2Input
     logs?: LogCreateNestedManyWithoutCurrentBruteInput
     destinyChoices?: DestinyChoiceCreateNestedManyWithoutBruteInput
+    levelUpOffers?: LevelUpOfferCreateNestedManyWithoutBruteInput
     tournaments?: TournamentCreateNestedManyWithoutParticipantsInput
     opponents?: BruteCreateNestedManyWithoutOpponentOfInput
     opponentOf?: BruteCreateNestedManyWithoutOpponentsInput
@@ -100235,6 +103905,7 @@ export namespace Prisma {
     fightsAsAdversary?: FightUncheckedCreateNestedManyWithoutBrute2Input
     logs?: LogUncheckedCreateNestedManyWithoutCurrentBruteInput
     destinyChoices?: DestinyChoiceUncheckedCreateNestedManyWithoutBruteInput
+    levelUpOffers?: LevelUpOfferUncheckedCreateNestedManyWithoutBruteInput
     tournaments?: TournamentUncheckedCreateNestedManyWithoutParticipantsInput
     opponents?: BruteUncheckedCreateNestedManyWithoutOpponentOfInput
     opponentOf?: BruteUncheckedCreateNestedManyWithoutOpponentsInput
@@ -100339,6 +104010,7 @@ export namespace Prisma {
     fightsAsAdversary?: FightUpdateManyWithoutBrute2NestedInput
     logs?: LogUpdateManyWithoutCurrentBruteNestedInput
     destinyChoices?: DestinyChoiceUpdateManyWithoutBruteNestedInput
+    levelUpOffers?: LevelUpOfferUpdateManyWithoutBruteNestedInput
     tournaments?: TournamentUpdateManyWithoutParticipantsNestedInput
     opponents?: BruteUpdateManyWithoutOpponentOfNestedInput
     opponentOf?: BruteUpdateManyWithoutOpponentsNestedInput
@@ -100433,6 +104105,7 @@ export namespace Prisma {
     fightsAsAdversary?: FightUncheckedUpdateManyWithoutBrute2NestedInput
     logs?: LogUncheckedUpdateManyWithoutCurrentBruteNestedInput
     destinyChoices?: DestinyChoiceUncheckedUpdateManyWithoutBruteNestedInput
+    levelUpOffers?: LevelUpOfferUncheckedUpdateManyWithoutBruteNestedInput
     tournaments?: TournamentUncheckedUpdateManyWithoutParticipantsNestedInput
     opponents?: BruteUncheckedUpdateManyWithoutOpponentOfNestedInput
     opponentOf?: BruteUncheckedUpdateManyWithoutOpponentsNestedInput
@@ -100455,6 +104128,602 @@ export namespace Prisma {
     unlockedColors?: UnlockedColorsUncheckedUpdateManyWithoutBruteNestedInput
     bruteRanking?: BruteRankingUncheckedUpdateOneWithoutBruteNestedInput
     stats?: BruteStatsUncheckedUpdateManyWithoutBruteNestedInput
+  }
+
+  export type UserCreateWithoutCurrencyTransactionsInput = {
+    id: string
+    appealReference?: string
+    lang?: $Enums.Lang
+    name: string
+    username?: string | null
+    email?: string | null
+    passwordHash?: string | null
+    admin?: boolean
+    moderator?: boolean
+    bruteLimit?: number
+    gold?: number
+    diamonds?: number
+    fightSpeed?: number
+    backgroundMusic?: boolean
+    dinorpgDone?: Date | string | null
+    ips?: UserCreateipsInput | string[]
+    fingerprints?: UserCreatefingerprintsInput | string[]
+    browserIds?: UserCreatebrowserIdsInput | string[]
+    createdAt?: Date | string
+    bannedAt?: Date | string | null
+    banReason?: string | null
+    banAppealCode?: string | null
+    displayVersusPage?: boolean
+    alwaysDisplayScrubber?: boolean
+    displayOpponentDetails?: boolean
+    transferedBrutesCount?: number
+    termsAccepted?: boolean
+    lastSeen?: Date | string
+    accountObservations?: AccountObservationCreateNestedManyWithoutUserInput
+    accountActivitySamples?: AccountActivitySampleCreateNestedManyWithoutUserInput
+    sharedBrowserExemptions?: SharedBrowserExemptionCreateNestedManyWithoutUserInput
+    brutes?: BruteCreateNestedManyWithoutUserInput
+    achievements?: AchievementCreateNestedManyWithoutUserInput
+    pendingAchievements?: TournamentAchievementCreateNestedManyWithoutUserInput
+    titles?: TitleProgressCreateNestedManyWithoutUserInput
+    reports?: BruteReportCreateNestedManyWithoutUsersInput
+    tournamentGolds?: TournamentGoldCreateNestedManyWithoutUserInput
+    inventory?: InventoryItemCreateNestedManyWithoutUserInput
+    favoriteFights?: FightCreateNestedManyWithoutFavoritedByInput
+    following?: BruteCreateNestedManyWithoutFollowersInput
+    notifications?: NotificationCreateNestedManyWithoutUserInput
+    reportsHandled?: BruteReportCreateNestedManyWithoutHandlerInput
+    logs?: UserLogCreateNestedManyWithoutUserInput
+    stats?: UserStatsCreateNestedManyWithoutUserInput
+    levelUpStats?: UserLevelUpStatCreateNestedManyWithoutUserInput
+    sharedBrowser?: SharedBrowserCreateNestedOneWithoutUsersInput
+  }
+
+  export type UserUncheckedCreateWithoutCurrencyTransactionsInput = {
+    id: string
+    appealReference?: string
+    lang?: $Enums.Lang
+    name: string
+    username?: string | null
+    email?: string | null
+    passwordHash?: string | null
+    admin?: boolean
+    moderator?: boolean
+    bruteLimit?: number
+    gold?: number
+    diamonds?: number
+    fightSpeed?: number
+    backgroundMusic?: boolean
+    dinorpgDone?: Date | string | null
+    ips?: UserCreateipsInput | string[]
+    fingerprints?: UserCreatefingerprintsInput | string[]
+    browserIds?: UserCreatebrowserIdsInput | string[]
+    createdAt?: Date | string
+    bannedAt?: Date | string | null
+    banReason?: string | null
+    banAppealCode?: string | null
+    displayVersusPage?: boolean
+    alwaysDisplayScrubber?: boolean
+    displayOpponentDetails?: boolean
+    transferedBrutesCount?: number
+    termsAccepted?: boolean
+    lastSeen?: Date | string
+    sharedBrowserId?: string | null
+    accountObservations?: AccountObservationUncheckedCreateNestedManyWithoutUserInput
+    accountActivitySamples?: AccountActivitySampleUncheckedCreateNestedManyWithoutUserInput
+    sharedBrowserExemptions?: SharedBrowserExemptionUncheckedCreateNestedManyWithoutUserInput
+    brutes?: BruteUncheckedCreateNestedManyWithoutUserInput
+    achievements?: AchievementUncheckedCreateNestedManyWithoutUserInput
+    pendingAchievements?: TournamentAchievementUncheckedCreateNestedManyWithoutUserInput
+    titles?: TitleProgressUncheckedCreateNestedManyWithoutUserInput
+    reports?: BruteReportUncheckedCreateNestedManyWithoutUsersInput
+    tournamentGolds?: TournamentGoldUncheckedCreateNestedManyWithoutUserInput
+    inventory?: InventoryItemUncheckedCreateNestedManyWithoutUserInput
+    favoriteFights?: FightUncheckedCreateNestedManyWithoutFavoritedByInput
+    following?: BruteUncheckedCreateNestedManyWithoutFollowersInput
+    notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
+    reportsHandled?: BruteReportUncheckedCreateNestedManyWithoutHandlerInput
+    logs?: UserLogUncheckedCreateNestedManyWithoutUserInput
+    stats?: UserStatsUncheckedCreateNestedManyWithoutUserInput
+    levelUpStats?: UserLevelUpStatUncheckedCreateNestedManyWithoutUserInput
+  }
+
+  export type UserCreateOrConnectWithoutCurrencyTransactionsInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutCurrencyTransactionsInput, UserUncheckedCreateWithoutCurrencyTransactionsInput>
+  }
+
+  export type UserUpsertWithoutCurrencyTransactionsInput = {
+    update: XOR<UserUpdateWithoutCurrencyTransactionsInput, UserUncheckedUpdateWithoutCurrencyTransactionsInput>
+    create: XOR<UserCreateWithoutCurrencyTransactionsInput, UserUncheckedCreateWithoutCurrencyTransactionsInput>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutCurrencyTransactionsInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutCurrencyTransactionsInput, UserUncheckedUpdateWithoutCurrencyTransactionsInput>
+  }
+
+  export type UserUpdateWithoutCurrencyTransactionsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    appealReference?: StringFieldUpdateOperationsInput | string
+    lang?: EnumLangFieldUpdateOperationsInput | $Enums.Lang
+    name?: StringFieldUpdateOperationsInput | string
+    username?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    passwordHash?: NullableStringFieldUpdateOperationsInput | string | null
+    admin?: BoolFieldUpdateOperationsInput | boolean
+    moderator?: BoolFieldUpdateOperationsInput | boolean
+    bruteLimit?: IntFieldUpdateOperationsInput | number
+    gold?: IntFieldUpdateOperationsInput | number
+    diamonds?: IntFieldUpdateOperationsInput | number
+    fightSpeed?: IntFieldUpdateOperationsInput | number
+    backgroundMusic?: BoolFieldUpdateOperationsInput | boolean
+    dinorpgDone?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    ips?: UserUpdateipsInput | string[]
+    fingerprints?: UserUpdatefingerprintsInput | string[]
+    browserIds?: UserUpdatebrowserIdsInput | string[]
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    bannedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    banReason?: NullableStringFieldUpdateOperationsInput | string | null
+    banAppealCode?: NullableStringFieldUpdateOperationsInput | string | null
+    displayVersusPage?: BoolFieldUpdateOperationsInput | boolean
+    alwaysDisplayScrubber?: BoolFieldUpdateOperationsInput | boolean
+    displayOpponentDetails?: BoolFieldUpdateOperationsInput | boolean
+    transferedBrutesCount?: IntFieldUpdateOperationsInput | number
+    termsAccepted?: BoolFieldUpdateOperationsInput | boolean
+    lastSeen?: DateTimeFieldUpdateOperationsInput | Date | string
+    accountObservations?: AccountObservationUpdateManyWithoutUserNestedInput
+    accountActivitySamples?: AccountActivitySampleUpdateManyWithoutUserNestedInput
+    sharedBrowserExemptions?: SharedBrowserExemptionUpdateManyWithoutUserNestedInput
+    brutes?: BruteUpdateManyWithoutUserNestedInput
+    achievements?: AchievementUpdateManyWithoutUserNestedInput
+    pendingAchievements?: TournamentAchievementUpdateManyWithoutUserNestedInput
+    titles?: TitleProgressUpdateManyWithoutUserNestedInput
+    reports?: BruteReportUpdateManyWithoutUsersNestedInput
+    tournamentGolds?: TournamentGoldUpdateManyWithoutUserNestedInput
+    inventory?: InventoryItemUpdateManyWithoutUserNestedInput
+    favoriteFights?: FightUpdateManyWithoutFavoritedByNestedInput
+    following?: BruteUpdateManyWithoutFollowersNestedInput
+    notifications?: NotificationUpdateManyWithoutUserNestedInput
+    reportsHandled?: BruteReportUpdateManyWithoutHandlerNestedInput
+    logs?: UserLogUpdateManyWithoutUserNestedInput
+    stats?: UserStatsUpdateManyWithoutUserNestedInput
+    levelUpStats?: UserLevelUpStatUpdateManyWithoutUserNestedInput
+    sharedBrowser?: SharedBrowserUpdateOneWithoutUsersNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutCurrencyTransactionsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    appealReference?: StringFieldUpdateOperationsInput | string
+    lang?: EnumLangFieldUpdateOperationsInput | $Enums.Lang
+    name?: StringFieldUpdateOperationsInput | string
+    username?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    passwordHash?: NullableStringFieldUpdateOperationsInput | string | null
+    admin?: BoolFieldUpdateOperationsInput | boolean
+    moderator?: BoolFieldUpdateOperationsInput | boolean
+    bruteLimit?: IntFieldUpdateOperationsInput | number
+    gold?: IntFieldUpdateOperationsInput | number
+    diamonds?: IntFieldUpdateOperationsInput | number
+    fightSpeed?: IntFieldUpdateOperationsInput | number
+    backgroundMusic?: BoolFieldUpdateOperationsInput | boolean
+    dinorpgDone?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    ips?: UserUpdateipsInput | string[]
+    fingerprints?: UserUpdatefingerprintsInput | string[]
+    browserIds?: UserUpdatebrowserIdsInput | string[]
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    bannedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    banReason?: NullableStringFieldUpdateOperationsInput | string | null
+    banAppealCode?: NullableStringFieldUpdateOperationsInput | string | null
+    displayVersusPage?: BoolFieldUpdateOperationsInput | boolean
+    alwaysDisplayScrubber?: BoolFieldUpdateOperationsInput | boolean
+    displayOpponentDetails?: BoolFieldUpdateOperationsInput | boolean
+    transferedBrutesCount?: IntFieldUpdateOperationsInput | number
+    termsAccepted?: BoolFieldUpdateOperationsInput | boolean
+    lastSeen?: DateTimeFieldUpdateOperationsInput | Date | string
+    sharedBrowserId?: NullableStringFieldUpdateOperationsInput | string | null
+    accountObservations?: AccountObservationUncheckedUpdateManyWithoutUserNestedInput
+    accountActivitySamples?: AccountActivitySampleUncheckedUpdateManyWithoutUserNestedInput
+    sharedBrowserExemptions?: SharedBrowserExemptionUncheckedUpdateManyWithoutUserNestedInput
+    brutes?: BruteUncheckedUpdateManyWithoutUserNestedInput
+    achievements?: AchievementUncheckedUpdateManyWithoutUserNestedInput
+    pendingAchievements?: TournamentAchievementUncheckedUpdateManyWithoutUserNestedInput
+    titles?: TitleProgressUncheckedUpdateManyWithoutUserNestedInput
+    reports?: BruteReportUncheckedUpdateManyWithoutUsersNestedInput
+    tournamentGolds?: TournamentGoldUncheckedUpdateManyWithoutUserNestedInput
+    inventory?: InventoryItemUncheckedUpdateManyWithoutUserNestedInput
+    favoriteFights?: FightUncheckedUpdateManyWithoutFavoritedByNestedInput
+    following?: BruteUncheckedUpdateManyWithoutFollowersNestedInput
+    notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
+    reportsHandled?: BruteReportUncheckedUpdateManyWithoutHandlerNestedInput
+    logs?: UserLogUncheckedUpdateManyWithoutUserNestedInput
+    stats?: UserStatsUncheckedUpdateManyWithoutUserNestedInput
+    levelUpStats?: UserLevelUpStatUncheckedUpdateManyWithoutUserNestedInput
+  }
+
+  export type BruteCreateWithoutLevelUpOffersInput = {
+    id?: string
+    name: string
+    nameLower?: string
+    deletedAt?: Date | string | null
+    createdAt?: Date | string
+    willBeDeletedAt?: Date | string | null
+    deletionReason?: string | null
+    destinyPath?: BruteCreatedestinyPathInput | $Enums.DestinyChoiceSide[]
+    previousDestinyPath?: BruteCreatepreviousDestinyPathInput | $Enums.DestinyChoiceSide[]
+    level?: number
+    xp?: number
+    hpStat?: number
+    hpModifier?: number
+    hpValue?: number
+    strengthStat?: number
+    strengthModifier?: number
+    strengthValue?: number
+    agilityStat?: number
+    agilityModifier?: number
+    agilityValue?: number
+    speedStat?: number
+    speedModifier?: number
+    speedValue?: number
+    ranking?: number
+    gender: $Enums.Gender
+    body?: string
+    colors?: string
+    weapons?: BruteCreateweaponsInput | $Enums.WeaponName[]
+    weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
+    skills?: BruteCreateskillsInput | $Enums.SkillName[]
+    pets?: BruteCreatepetsInput | $Enums.PetName[]
+    ascensions?: number
+    ascendedWeapons?: BruteCreateascendedWeaponsInput | $Enums.WeaponName[]
+    ascendedSkills?: BruteCreateascendedSkillsInput | $Enums.SkillName[]
+    ascendedPets?: BruteCreateascendedPetsInput | $Enums.PetName[]
+    pupilsCount?: number
+    registeredForTournament?: boolean
+    nextTournamentDate?: Date | string | null
+    currentTournamentDate?: Date | string | null
+    currentTournamentStepWatched?: number | null
+    globalTournamentWatchedDate?: Date | string | null
+    globalTournamentRoundWatched?: number | null
+    eventTournamentWatchedDate?: Date | string | null
+    eventTournamentRoundWatched?: number | null
+    lastFight?: Date | string | null
+    lastFightAt?: Date | string | null
+    fightsLeft?: number
+    victories?: number
+    losses?: number
+    opponentsGeneratedAt?: Date | string | null
+    canRankUpSince?: Date | string | null
+    favorite?: boolean
+    tournamentWins?: number
+    resets?: number
+    user?: UserCreateNestedOneWithoutBrutesInput
+    brutePets?: BrutePetCreateNestedManyWithoutBruteInput
+    master?: BruteCreateNestedOneWithoutPupilsInput
+    pupils?: BruteCreateNestedManyWithoutMasterInput
+    clan?: ClanCreateNestedOneWithoutBrutesInput
+    fights?: FightCreateNestedManyWithoutBrute1Input
+    fightsAsAdversary?: FightCreateNestedManyWithoutBrute2Input
+    logs?: LogCreateNestedManyWithoutCurrentBruteInput
+    destinyChoices?: DestinyChoiceCreateNestedManyWithoutBruteInput
+    tournaments?: TournamentCreateNestedManyWithoutParticipantsInput
+    opponents?: BruteCreateNestedManyWithoutOpponentOfInput
+    opponentOf?: BruteCreateNestedManyWithoutOpponentsInput
+    achievements?: AchievementCreateNestedManyWithoutBruteInput
+    titles?: TitleProgressCreateNestedManyWithoutBruteInput
+    reports?: BruteReportCreateNestedManyWithoutBruteInput
+    masterOfClan?: ClanCreateNestedOneWithoutMasterInput
+    clanPosts?: ClanPostCreateNestedManyWithoutAuthorInput
+    wantToJoinClan?: ClanCreateNestedOneWithoutJoinRequestsInput
+    threads?: ClanThreadCreateNestedManyWithoutCreatorInput
+    inventory?: InventoryItemCreateNestedManyWithoutBruteInput
+    tournamentAchievements?: TournamentAchievementCreateNestedManyWithoutBruteInput
+    tournamentXps?: TournamentXpCreateNestedManyWithoutBruteInput
+    startingStats?: BruteStartingStatsCreateNestedOneWithoutBruteInput
+    damageOnBosses?: BossDamageCreateNestedManyWithoutBruteInput
+    followers?: UserCreateNestedManyWithoutFollowingInput
+    inClanWarAttackerFighters?: ClanWarFightersCreateNestedManyWithoutAttackersInput
+    inClanWarDefenderFighters?: ClanWarFightersCreateNestedManyWithoutDefendersInput
+    event?: EventCreateNestedOneWithoutBrutesInput
+    wonEvents?: EventCreateNestedManyWithoutWinnerInput
+    userlogs?: UserLogCreateNestedManyWithoutBruteInput
+    clanRole?: ClanRoleCreateNestedOneWithoutBrutesInput
+    unlockedColors?: UnlockedColorsCreateNestedManyWithoutBruteInput
+    bruteRanking?: BruteRankingCreateNestedOneWithoutBruteInput
+    stats?: BruteStatsCreateNestedManyWithoutBruteInput
+    levelUpStats?: BruteLevelUpStatCreateNestedManyWithoutBruteInput
+  }
+
+  export type BruteUncheckedCreateWithoutLevelUpOffersInput = {
+    id?: string
+    name: string
+    nameLower?: string
+    deletedAt?: Date | string | null
+    createdAt?: Date | string
+    willBeDeletedAt?: Date | string | null
+    deletionReason?: string | null
+    destinyPath?: BruteCreatedestinyPathInput | $Enums.DestinyChoiceSide[]
+    previousDestinyPath?: BruteCreatepreviousDestinyPathInput | $Enums.DestinyChoiceSide[]
+    level?: number
+    xp?: number
+    hpStat?: number
+    hpModifier?: number
+    hpValue?: number
+    strengthStat?: number
+    strengthModifier?: number
+    strengthValue?: number
+    agilityStat?: number
+    agilityModifier?: number
+    agilityValue?: number
+    speedStat?: number
+    speedModifier?: number
+    speedValue?: number
+    ranking?: number
+    gender: $Enums.Gender
+    userId?: string | null
+    body?: string
+    colors?: string
+    weapons?: BruteCreateweaponsInput | $Enums.WeaponName[]
+    weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
+    skills?: BruteCreateskillsInput | $Enums.SkillName[]
+    pets?: BruteCreatepetsInput | $Enums.PetName[]
+    ascensions?: number
+    ascendedWeapons?: BruteCreateascendedWeaponsInput | $Enums.WeaponName[]
+    ascendedSkills?: BruteCreateascendedSkillsInput | $Enums.SkillName[]
+    ascendedPets?: BruteCreateascendedPetsInput | $Enums.PetName[]
+    masterId?: string | null
+    pupilsCount?: number
+    clanId?: string | null
+    registeredForTournament?: boolean
+    nextTournamentDate?: Date | string | null
+    currentTournamentDate?: Date | string | null
+    currentTournamentStepWatched?: number | null
+    globalTournamentWatchedDate?: Date | string | null
+    globalTournamentRoundWatched?: number | null
+    eventTournamentWatchedDate?: Date | string | null
+    eventTournamentRoundWatched?: number | null
+    lastFight?: Date | string | null
+    lastFightAt?: Date | string | null
+    fightsLeft?: number
+    victories?: number
+    losses?: number
+    opponentsGeneratedAt?: Date | string | null
+    canRankUpSince?: Date | string | null
+    favorite?: boolean
+    wantToJoinClanId?: string | null
+    tournamentWins?: number
+    eventId?: string | null
+    resets?: number
+    clanRoleId?: string | null
+    brutePets?: BrutePetUncheckedCreateNestedManyWithoutBruteInput
+    pupils?: BruteUncheckedCreateNestedManyWithoutMasterInput
+    fights?: FightUncheckedCreateNestedManyWithoutBrute1Input
+    fightsAsAdversary?: FightUncheckedCreateNestedManyWithoutBrute2Input
+    logs?: LogUncheckedCreateNestedManyWithoutCurrentBruteInput
+    destinyChoices?: DestinyChoiceUncheckedCreateNestedManyWithoutBruteInput
+    tournaments?: TournamentUncheckedCreateNestedManyWithoutParticipantsInput
+    opponents?: BruteUncheckedCreateNestedManyWithoutOpponentOfInput
+    opponentOf?: BruteUncheckedCreateNestedManyWithoutOpponentsInput
+    achievements?: AchievementUncheckedCreateNestedManyWithoutBruteInput
+    titles?: TitleProgressUncheckedCreateNestedManyWithoutBruteInput
+    reports?: BruteReportUncheckedCreateNestedManyWithoutBruteInput
+    masterOfClan?: ClanUncheckedCreateNestedOneWithoutMasterInput
+    clanPosts?: ClanPostUncheckedCreateNestedManyWithoutAuthorInput
+    threads?: ClanThreadUncheckedCreateNestedManyWithoutCreatorInput
+    inventory?: InventoryItemUncheckedCreateNestedManyWithoutBruteInput
+    tournamentAchievements?: TournamentAchievementUncheckedCreateNestedManyWithoutBruteInput
+    tournamentXps?: TournamentXpUncheckedCreateNestedManyWithoutBruteInput
+    startingStats?: BruteStartingStatsUncheckedCreateNestedOneWithoutBruteInput
+    damageOnBosses?: BossDamageUncheckedCreateNestedManyWithoutBruteInput
+    followers?: UserUncheckedCreateNestedManyWithoutFollowingInput
+    inClanWarAttackerFighters?: ClanWarFightersUncheckedCreateNestedManyWithoutAttackersInput
+    inClanWarDefenderFighters?: ClanWarFightersUncheckedCreateNestedManyWithoutDefendersInput
+    wonEvents?: EventUncheckedCreateNestedManyWithoutWinnerInput
+    userlogs?: UserLogUncheckedCreateNestedManyWithoutBruteInput
+    unlockedColors?: UnlockedColorsUncheckedCreateNestedManyWithoutBruteInput
+    bruteRanking?: BruteRankingUncheckedCreateNestedOneWithoutBruteInput
+    stats?: BruteStatsUncheckedCreateNestedManyWithoutBruteInput
+    levelUpStats?: BruteLevelUpStatUncheckedCreateNestedManyWithoutBruteInput
+  }
+
+  export type BruteCreateOrConnectWithoutLevelUpOffersInput = {
+    where: BruteWhereUniqueInput
+    create: XOR<BruteCreateWithoutLevelUpOffersInput, BruteUncheckedCreateWithoutLevelUpOffersInput>
+  }
+
+  export type BruteUpsertWithoutLevelUpOffersInput = {
+    update: XOR<BruteUpdateWithoutLevelUpOffersInput, BruteUncheckedUpdateWithoutLevelUpOffersInput>
+    create: XOR<BruteCreateWithoutLevelUpOffersInput, BruteUncheckedCreateWithoutLevelUpOffersInput>
+    where?: BruteWhereInput
+  }
+
+  export type BruteUpdateToOneWithWhereWithoutLevelUpOffersInput = {
+    where?: BruteWhereInput
+    data: XOR<BruteUpdateWithoutLevelUpOffersInput, BruteUncheckedUpdateWithoutLevelUpOffersInput>
+  }
+
+  export type BruteUpdateWithoutLevelUpOffersInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    nameLower?: StringFieldUpdateOperationsInput | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    willBeDeletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    deletionReason?: NullableStringFieldUpdateOperationsInput | string | null
+    destinyPath?: BruteUpdatedestinyPathInput | $Enums.DestinyChoiceSide[]
+    previousDestinyPath?: BruteUpdatepreviousDestinyPathInput | $Enums.DestinyChoiceSide[]
+    level?: IntFieldUpdateOperationsInput | number
+    xp?: IntFieldUpdateOperationsInput | number
+    hpStat?: IntFieldUpdateOperationsInput | number
+    hpModifier?: FloatFieldUpdateOperationsInput | number
+    hpValue?: IntFieldUpdateOperationsInput | number
+    strengthStat?: IntFieldUpdateOperationsInput | number
+    strengthModifier?: FloatFieldUpdateOperationsInput | number
+    strengthValue?: IntFieldUpdateOperationsInput | number
+    agilityStat?: IntFieldUpdateOperationsInput | number
+    agilityModifier?: FloatFieldUpdateOperationsInput | number
+    agilityValue?: IntFieldUpdateOperationsInput | number
+    speedStat?: IntFieldUpdateOperationsInput | number
+    speedModifier?: FloatFieldUpdateOperationsInput | number
+    speedValue?: IntFieldUpdateOperationsInput | number
+    ranking?: IntFieldUpdateOperationsInput | number
+    gender?: EnumGenderFieldUpdateOperationsInput | $Enums.Gender
+    body?: StringFieldUpdateOperationsInput | string
+    colors?: StringFieldUpdateOperationsInput | string
+    weapons?: BruteUpdateweaponsInput | $Enums.WeaponName[]
+    weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
+    skills?: BruteUpdateskillsInput | $Enums.SkillName[]
+    pets?: BruteUpdatepetsInput | $Enums.PetName[]
+    ascensions?: IntFieldUpdateOperationsInput | number
+    ascendedWeapons?: BruteUpdateascendedWeaponsInput | $Enums.WeaponName[]
+    ascendedSkills?: BruteUpdateascendedSkillsInput | $Enums.SkillName[]
+    ascendedPets?: BruteUpdateascendedPetsInput | $Enums.PetName[]
+    pupilsCount?: IntFieldUpdateOperationsInput | number
+    registeredForTournament?: BoolFieldUpdateOperationsInput | boolean
+    nextTournamentDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    currentTournamentDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    currentTournamentStepWatched?: NullableIntFieldUpdateOperationsInput | number | null
+    globalTournamentWatchedDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    globalTournamentRoundWatched?: NullableIntFieldUpdateOperationsInput | number | null
+    eventTournamentWatchedDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    eventTournamentRoundWatched?: NullableIntFieldUpdateOperationsInput | number | null
+    lastFight?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastFightAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    fightsLeft?: IntFieldUpdateOperationsInput | number
+    victories?: IntFieldUpdateOperationsInput | number
+    losses?: IntFieldUpdateOperationsInput | number
+    opponentsGeneratedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    canRankUpSince?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    favorite?: BoolFieldUpdateOperationsInput | boolean
+    tournamentWins?: IntFieldUpdateOperationsInput | number
+    resets?: IntFieldUpdateOperationsInput | number
+    user?: UserUpdateOneWithoutBrutesNestedInput
+    brutePets?: BrutePetUpdateManyWithoutBruteNestedInput
+    master?: BruteUpdateOneWithoutPupilsNestedInput
+    pupils?: BruteUpdateManyWithoutMasterNestedInput
+    clan?: ClanUpdateOneWithoutBrutesNestedInput
+    fights?: FightUpdateManyWithoutBrute1NestedInput
+    fightsAsAdversary?: FightUpdateManyWithoutBrute2NestedInput
+    logs?: LogUpdateManyWithoutCurrentBruteNestedInput
+    destinyChoices?: DestinyChoiceUpdateManyWithoutBruteNestedInput
+    tournaments?: TournamentUpdateManyWithoutParticipantsNestedInput
+    opponents?: BruteUpdateManyWithoutOpponentOfNestedInput
+    opponentOf?: BruteUpdateManyWithoutOpponentsNestedInput
+    achievements?: AchievementUpdateManyWithoutBruteNestedInput
+    titles?: TitleProgressUpdateManyWithoutBruteNestedInput
+    reports?: BruteReportUpdateManyWithoutBruteNestedInput
+    masterOfClan?: ClanUpdateOneWithoutMasterNestedInput
+    clanPosts?: ClanPostUpdateManyWithoutAuthorNestedInput
+    wantToJoinClan?: ClanUpdateOneWithoutJoinRequestsNestedInput
+    threads?: ClanThreadUpdateManyWithoutCreatorNestedInput
+    inventory?: InventoryItemUpdateManyWithoutBruteNestedInput
+    tournamentAchievements?: TournamentAchievementUpdateManyWithoutBruteNestedInput
+    tournamentXps?: TournamentXpUpdateManyWithoutBruteNestedInput
+    startingStats?: BruteStartingStatsUpdateOneWithoutBruteNestedInput
+    damageOnBosses?: BossDamageUpdateManyWithoutBruteNestedInput
+    followers?: UserUpdateManyWithoutFollowingNestedInput
+    inClanWarAttackerFighters?: ClanWarFightersUpdateManyWithoutAttackersNestedInput
+    inClanWarDefenderFighters?: ClanWarFightersUpdateManyWithoutDefendersNestedInput
+    event?: EventUpdateOneWithoutBrutesNestedInput
+    wonEvents?: EventUpdateManyWithoutWinnerNestedInput
+    userlogs?: UserLogUpdateManyWithoutBruteNestedInput
+    clanRole?: ClanRoleUpdateOneWithoutBrutesNestedInput
+    unlockedColors?: UnlockedColorsUpdateManyWithoutBruteNestedInput
+    bruteRanking?: BruteRankingUpdateOneWithoutBruteNestedInput
+    stats?: BruteStatsUpdateManyWithoutBruteNestedInput
+    levelUpStats?: BruteLevelUpStatUpdateManyWithoutBruteNestedInput
+  }
+
+  export type BruteUncheckedUpdateWithoutLevelUpOffersInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    nameLower?: StringFieldUpdateOperationsInput | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    willBeDeletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    deletionReason?: NullableStringFieldUpdateOperationsInput | string | null
+    destinyPath?: BruteUpdatedestinyPathInput | $Enums.DestinyChoiceSide[]
+    previousDestinyPath?: BruteUpdatepreviousDestinyPathInput | $Enums.DestinyChoiceSide[]
+    level?: IntFieldUpdateOperationsInput | number
+    xp?: IntFieldUpdateOperationsInput | number
+    hpStat?: IntFieldUpdateOperationsInput | number
+    hpModifier?: FloatFieldUpdateOperationsInput | number
+    hpValue?: IntFieldUpdateOperationsInput | number
+    strengthStat?: IntFieldUpdateOperationsInput | number
+    strengthModifier?: FloatFieldUpdateOperationsInput | number
+    strengthValue?: IntFieldUpdateOperationsInput | number
+    agilityStat?: IntFieldUpdateOperationsInput | number
+    agilityModifier?: FloatFieldUpdateOperationsInput | number
+    agilityValue?: IntFieldUpdateOperationsInput | number
+    speedStat?: IntFieldUpdateOperationsInput | number
+    speedModifier?: FloatFieldUpdateOperationsInput | number
+    speedValue?: IntFieldUpdateOperationsInput | number
+    ranking?: IntFieldUpdateOperationsInput | number
+    gender?: EnumGenderFieldUpdateOperationsInput | $Enums.Gender
+    userId?: NullableStringFieldUpdateOperationsInput | string | null
+    body?: StringFieldUpdateOperationsInput | string
+    colors?: StringFieldUpdateOperationsInput | string
+    weapons?: BruteUpdateweaponsInput | $Enums.WeaponName[]
+    weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
+    skills?: BruteUpdateskillsInput | $Enums.SkillName[]
+    pets?: BruteUpdatepetsInput | $Enums.PetName[]
+    ascensions?: IntFieldUpdateOperationsInput | number
+    ascendedWeapons?: BruteUpdateascendedWeaponsInput | $Enums.WeaponName[]
+    ascendedSkills?: BruteUpdateascendedSkillsInput | $Enums.SkillName[]
+    ascendedPets?: BruteUpdateascendedPetsInput | $Enums.PetName[]
+    masterId?: NullableStringFieldUpdateOperationsInput | string | null
+    pupilsCount?: IntFieldUpdateOperationsInput | number
+    clanId?: NullableStringFieldUpdateOperationsInput | string | null
+    registeredForTournament?: BoolFieldUpdateOperationsInput | boolean
+    nextTournamentDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    currentTournamentDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    currentTournamentStepWatched?: NullableIntFieldUpdateOperationsInput | number | null
+    globalTournamentWatchedDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    globalTournamentRoundWatched?: NullableIntFieldUpdateOperationsInput | number | null
+    eventTournamentWatchedDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    eventTournamentRoundWatched?: NullableIntFieldUpdateOperationsInput | number | null
+    lastFight?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastFightAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    fightsLeft?: IntFieldUpdateOperationsInput | number
+    victories?: IntFieldUpdateOperationsInput | number
+    losses?: IntFieldUpdateOperationsInput | number
+    opponentsGeneratedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    canRankUpSince?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    favorite?: BoolFieldUpdateOperationsInput | boolean
+    wantToJoinClanId?: NullableStringFieldUpdateOperationsInput | string | null
+    tournamentWins?: IntFieldUpdateOperationsInput | number
+    eventId?: NullableStringFieldUpdateOperationsInput | string | null
+    resets?: IntFieldUpdateOperationsInput | number
+    clanRoleId?: NullableStringFieldUpdateOperationsInput | string | null
+    brutePets?: BrutePetUncheckedUpdateManyWithoutBruteNestedInput
+    pupils?: BruteUncheckedUpdateManyWithoutMasterNestedInput
+    fights?: FightUncheckedUpdateManyWithoutBrute1NestedInput
+    fightsAsAdversary?: FightUncheckedUpdateManyWithoutBrute2NestedInput
+    logs?: LogUncheckedUpdateManyWithoutCurrentBruteNestedInput
+    destinyChoices?: DestinyChoiceUncheckedUpdateManyWithoutBruteNestedInput
+    tournaments?: TournamentUncheckedUpdateManyWithoutParticipantsNestedInput
+    opponents?: BruteUncheckedUpdateManyWithoutOpponentOfNestedInput
+    opponentOf?: BruteUncheckedUpdateManyWithoutOpponentsNestedInput
+    achievements?: AchievementUncheckedUpdateManyWithoutBruteNestedInput
+    titles?: TitleProgressUncheckedUpdateManyWithoutBruteNestedInput
+    reports?: BruteReportUncheckedUpdateManyWithoutBruteNestedInput
+    masterOfClan?: ClanUncheckedUpdateOneWithoutMasterNestedInput
+    clanPosts?: ClanPostUncheckedUpdateManyWithoutAuthorNestedInput
+    threads?: ClanThreadUncheckedUpdateManyWithoutCreatorNestedInput
+    inventory?: InventoryItemUncheckedUpdateManyWithoutBruteNestedInput
+    tournamentAchievements?: TournamentAchievementUncheckedUpdateManyWithoutBruteNestedInput
+    tournamentXps?: TournamentXpUncheckedUpdateManyWithoutBruteNestedInput
+    startingStats?: BruteStartingStatsUncheckedUpdateOneWithoutBruteNestedInput
+    damageOnBosses?: BossDamageUncheckedUpdateManyWithoutBruteNestedInput
+    followers?: UserUncheckedUpdateManyWithoutFollowingNestedInput
+    inClanWarAttackerFighters?: ClanWarFightersUncheckedUpdateManyWithoutAttackersNestedInput
+    inClanWarDefenderFighters?: ClanWarFightersUncheckedUpdateManyWithoutDefendersNestedInput
+    wonEvents?: EventUncheckedUpdateManyWithoutWinnerNestedInput
+    userlogs?: UserLogUncheckedUpdateManyWithoutBruteNestedInput
+    unlockedColors?: UnlockedColorsUncheckedUpdateManyWithoutBruteNestedInput
+    bruteRanking?: BruteRankingUncheckedUpdateOneWithoutBruteNestedInput
+    stats?: BruteStatsUncheckedUpdateManyWithoutBruteNestedInput
+    levelUpStats?: BruteLevelUpStatUncheckedUpdateManyWithoutBruteNestedInput
   }
 
   export type AccountObservationCreateManyUserInput = {
@@ -100650,6 +104919,16 @@ export namespace Prisma {
     updatedAt?: Date | string
   }
 
+  export type CurrencyTransactionCreateManyUserInput = {
+    id?: string
+    currency: $Enums.CurrencyType
+    amount: number
+    balanceAfter: number
+    reason: string
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+  }
+
   export type AccountObservationUpdateWithoutUserInput = {
     id?: StringFieldUpdateOperationsInput | string
     browserId?: StringFieldUpdateOperationsInput | string
@@ -100800,6 +105079,7 @@ export namespace Prisma {
     fightsAsAdversary?: FightUpdateManyWithoutBrute2NestedInput
     logs?: LogUpdateManyWithoutCurrentBruteNestedInput
     destinyChoices?: DestinyChoiceUpdateManyWithoutBruteNestedInput
+    levelUpOffers?: LevelUpOfferUpdateManyWithoutBruteNestedInput
     tournaments?: TournamentUpdateManyWithoutParticipantsNestedInput
     opponents?: BruteUpdateManyWithoutOpponentOfNestedInput
     opponentOf?: BruteUpdateManyWithoutOpponentsNestedInput
@@ -100894,6 +105174,7 @@ export namespace Prisma {
     fightsAsAdversary?: FightUncheckedUpdateManyWithoutBrute2NestedInput
     logs?: LogUncheckedUpdateManyWithoutCurrentBruteNestedInput
     destinyChoices?: DestinyChoiceUncheckedUpdateManyWithoutBruteNestedInput
+    levelUpOffers?: LevelUpOfferUncheckedUpdateManyWithoutBruteNestedInput
     tournaments?: TournamentUncheckedUpdateManyWithoutParticipantsNestedInput
     opponents?: BruteUncheckedUpdateManyWithoutOpponentOfNestedInput
     opponentOf?: BruteUncheckedUpdateManyWithoutOpponentsNestedInput
@@ -101260,6 +105541,7 @@ export namespace Prisma {
     fightsAsAdversary?: FightUpdateManyWithoutBrute2NestedInput
     logs?: LogUpdateManyWithoutCurrentBruteNestedInput
     destinyChoices?: DestinyChoiceUpdateManyWithoutBruteNestedInput
+    levelUpOffers?: LevelUpOfferUpdateManyWithoutBruteNestedInput
     tournaments?: TournamentUpdateManyWithoutParticipantsNestedInput
     opponents?: BruteUpdateManyWithoutOpponentOfNestedInput
     opponentOf?: BruteUpdateManyWithoutOpponentsNestedInput
@@ -101354,6 +105636,7 @@ export namespace Prisma {
     fightsAsAdversary?: FightUncheckedUpdateManyWithoutBrute2NestedInput
     logs?: LogUncheckedUpdateManyWithoutCurrentBruteNestedInput
     destinyChoices?: DestinyChoiceUncheckedUpdateManyWithoutBruteNestedInput
+    levelUpOffers?: LevelUpOfferUncheckedUpdateManyWithoutBruteNestedInput
     tournaments?: TournamentUncheckedUpdateManyWithoutParticipantsNestedInput
     opponents?: BruteUncheckedUpdateManyWithoutOpponentOfNestedInput
     opponentOf?: BruteUncheckedUpdateManyWithoutOpponentsNestedInput
@@ -101629,6 +105912,36 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type CurrencyTransactionUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    currency?: EnumCurrencyTypeFieldUpdateOperationsInput | $Enums.CurrencyType
+    amount?: IntFieldUpdateOperationsInput | number
+    balanceAfter?: IntFieldUpdateOperationsInput | number
+    reason?: StringFieldUpdateOperationsInput | string
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type CurrencyTransactionUncheckedUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    currency?: EnumCurrencyTypeFieldUpdateOperationsInput | $Enums.CurrencyType
+    amount?: IntFieldUpdateOperationsInput | number
+    balanceAfter?: IntFieldUpdateOperationsInput | number
+    reason?: StringFieldUpdateOperationsInput | string
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type CurrencyTransactionUncheckedUpdateManyWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    currency?: EnumCurrencyTypeFieldUpdateOperationsInput | $Enums.CurrencyType
+    amount?: IntFieldUpdateOperationsInput | number
+    balanceAfter?: IntFieldUpdateOperationsInput | number
+    reason?: StringFieldUpdateOperationsInput | string
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type BrutePetCreateManyBruteInput = {
     id?: string
     pet: $Enums.PetName
@@ -101761,6 +106074,19 @@ export namespace Prisma {
     stat1Value?: number | null
     stat2?: $Enums.BruteStat | null
     stat2Value?: number | null
+  }
+
+  export type LevelUpOfferCreateManyBruteInput = {
+    id?: string
+    targetLevel: number
+    resets?: number
+    options: JsonNullValueInput | InputJsonValue
+    goldRerollsUsed?: number
+    diamondRerollsUsed?: number
+    consumedAt?: Date | string | null
+    chosenOptionIndex?: number | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
   }
 
   export type AchievementCreateManyBruteInput = {
@@ -101976,6 +106302,7 @@ export namespace Prisma {
     fightsAsAdversary?: FightUpdateManyWithoutBrute2NestedInput
     logs?: LogUpdateManyWithoutCurrentBruteNestedInput
     destinyChoices?: DestinyChoiceUpdateManyWithoutBruteNestedInput
+    levelUpOffers?: LevelUpOfferUpdateManyWithoutBruteNestedInput
     tournaments?: TournamentUpdateManyWithoutParticipantsNestedInput
     opponents?: BruteUpdateManyWithoutOpponentOfNestedInput
     opponentOf?: BruteUpdateManyWithoutOpponentsNestedInput
@@ -102070,6 +106397,7 @@ export namespace Prisma {
     fightsAsAdversary?: FightUncheckedUpdateManyWithoutBrute2NestedInput
     logs?: LogUncheckedUpdateManyWithoutCurrentBruteNestedInput
     destinyChoices?: DestinyChoiceUncheckedUpdateManyWithoutBruteNestedInput
+    levelUpOffers?: LevelUpOfferUncheckedUpdateManyWithoutBruteNestedInput
     tournaments?: TournamentUncheckedUpdateManyWithoutParticipantsNestedInput
     opponents?: BruteUncheckedUpdateManyWithoutOpponentOfNestedInput
     opponentOf?: BruteUncheckedUpdateManyWithoutOpponentsNestedInput
@@ -102362,6 +106690,45 @@ export namespace Prisma {
     stat2Value?: NullableIntFieldUpdateOperationsInput | number | null
   }
 
+  export type LevelUpOfferUpdateWithoutBruteInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    targetLevel?: IntFieldUpdateOperationsInput | number
+    resets?: IntFieldUpdateOperationsInput | number
+    options?: JsonNullValueInput | InputJsonValue
+    goldRerollsUsed?: IntFieldUpdateOperationsInput | number
+    diamondRerollsUsed?: IntFieldUpdateOperationsInput | number
+    consumedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    chosenOptionIndex?: NullableIntFieldUpdateOperationsInput | number | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type LevelUpOfferUncheckedUpdateWithoutBruteInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    targetLevel?: IntFieldUpdateOperationsInput | number
+    resets?: IntFieldUpdateOperationsInput | number
+    options?: JsonNullValueInput | InputJsonValue
+    goldRerollsUsed?: IntFieldUpdateOperationsInput | number
+    diamondRerollsUsed?: IntFieldUpdateOperationsInput | number
+    consumedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    chosenOptionIndex?: NullableIntFieldUpdateOperationsInput | number | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type LevelUpOfferUncheckedUpdateManyWithoutBruteInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    targetLevel?: IntFieldUpdateOperationsInput | number
+    resets?: IntFieldUpdateOperationsInput | number
+    options?: JsonNullValueInput | InputJsonValue
+    goldRerollsUsed?: IntFieldUpdateOperationsInput | number
+    diamondRerollsUsed?: IntFieldUpdateOperationsInput | number
+    consumedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    chosenOptionIndex?: NullableIntFieldUpdateOperationsInput | number | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type TournamentUpdateWithoutParticipantsInput = {
     id?: StringFieldUpdateOperationsInput | string
     date?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -102452,6 +106819,7 @@ export namespace Prisma {
     fightsAsAdversary?: FightUpdateManyWithoutBrute2NestedInput
     logs?: LogUpdateManyWithoutCurrentBruteNestedInput
     destinyChoices?: DestinyChoiceUpdateManyWithoutBruteNestedInput
+    levelUpOffers?: LevelUpOfferUpdateManyWithoutBruteNestedInput
     tournaments?: TournamentUpdateManyWithoutParticipantsNestedInput
     opponents?: BruteUpdateManyWithoutOpponentOfNestedInput
     achievements?: AchievementUpdateManyWithoutBruteNestedInput
@@ -102546,6 +106914,7 @@ export namespace Prisma {
     fightsAsAdversary?: FightUncheckedUpdateManyWithoutBrute2NestedInput
     logs?: LogUncheckedUpdateManyWithoutCurrentBruteNestedInput
     destinyChoices?: DestinyChoiceUncheckedUpdateManyWithoutBruteNestedInput
+    levelUpOffers?: LevelUpOfferUncheckedUpdateManyWithoutBruteNestedInput
     tournaments?: TournamentUncheckedUpdateManyWithoutParticipantsNestedInput
     opponents?: BruteUncheckedUpdateManyWithoutOpponentOfNestedInput
     achievements?: AchievementUncheckedUpdateManyWithoutBruteNestedInput
@@ -102697,6 +107066,7 @@ export namespace Prisma {
     fightsAsAdversary?: FightUpdateManyWithoutBrute2NestedInput
     logs?: LogUpdateManyWithoutCurrentBruteNestedInput
     destinyChoices?: DestinyChoiceUpdateManyWithoutBruteNestedInput
+    levelUpOffers?: LevelUpOfferUpdateManyWithoutBruteNestedInput
     tournaments?: TournamentUpdateManyWithoutParticipantsNestedInput
     opponentOf?: BruteUpdateManyWithoutOpponentsNestedInput
     achievements?: AchievementUpdateManyWithoutBruteNestedInput
@@ -102791,6 +107161,7 @@ export namespace Prisma {
     fightsAsAdversary?: FightUncheckedUpdateManyWithoutBrute2NestedInput
     logs?: LogUncheckedUpdateManyWithoutCurrentBruteNestedInput
     destinyChoices?: DestinyChoiceUncheckedUpdateManyWithoutBruteNestedInput
+    levelUpOffers?: LevelUpOfferUncheckedUpdateManyWithoutBruteNestedInput
     tournaments?: TournamentUncheckedUpdateManyWithoutParticipantsNestedInput
     opponentOf?: BruteUncheckedUpdateManyWithoutOpponentsNestedInput
     achievements?: AchievementUncheckedUpdateManyWithoutBruteNestedInput
@@ -103119,6 +107490,7 @@ export namespace Prisma {
     moderator?: BoolFieldUpdateOperationsInput | boolean
     bruteLimit?: IntFieldUpdateOperationsInput | number
     gold?: IntFieldUpdateOperationsInput | number
+    diamonds?: IntFieldUpdateOperationsInput | number
     fightSpeed?: IntFieldUpdateOperationsInput | number
     backgroundMusic?: BoolFieldUpdateOperationsInput | boolean
     dinorpgDone?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -103151,6 +107523,7 @@ export namespace Prisma {
     logs?: UserLogUpdateManyWithoutUserNestedInput
     stats?: UserStatsUpdateManyWithoutUserNestedInput
     levelUpStats?: UserLevelUpStatUpdateManyWithoutUserNestedInput
+    currencyTransactions?: CurrencyTransactionUpdateManyWithoutUserNestedInput
     sharedBrowser?: SharedBrowserUpdateOneWithoutUsersNestedInput
   }
 
@@ -103166,6 +107539,7 @@ export namespace Prisma {
     moderator?: BoolFieldUpdateOperationsInput | boolean
     bruteLimit?: IntFieldUpdateOperationsInput | number
     gold?: IntFieldUpdateOperationsInput | number
+    diamonds?: IntFieldUpdateOperationsInput | number
     fightSpeed?: IntFieldUpdateOperationsInput | number
     backgroundMusic?: BoolFieldUpdateOperationsInput | boolean
     dinorpgDone?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -103199,6 +107573,7 @@ export namespace Prisma {
     logs?: UserLogUncheckedUpdateManyWithoutUserNestedInput
     stats?: UserStatsUncheckedUpdateManyWithoutUserNestedInput
     levelUpStats?: UserLevelUpStatUncheckedUpdateManyWithoutUserNestedInput
+    currencyTransactions?: CurrencyTransactionUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateManyWithoutFollowingInput = {
@@ -103213,6 +107588,7 @@ export namespace Prisma {
     moderator?: BoolFieldUpdateOperationsInput | boolean
     bruteLimit?: IntFieldUpdateOperationsInput | number
     gold?: IntFieldUpdateOperationsInput | number
+    diamonds?: IntFieldUpdateOperationsInput | number
     fightSpeed?: IntFieldUpdateOperationsInput | number
     backgroundMusic?: BoolFieldUpdateOperationsInput | boolean
     dinorpgDone?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -103502,6 +107878,7 @@ export namespace Prisma {
     moderator?: BoolFieldUpdateOperationsInput | boolean
     bruteLimit?: IntFieldUpdateOperationsInput | number
     gold?: IntFieldUpdateOperationsInput | number
+    diamonds?: IntFieldUpdateOperationsInput | number
     fightSpeed?: IntFieldUpdateOperationsInput | number
     backgroundMusic?: BoolFieldUpdateOperationsInput | boolean
     dinorpgDone?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -103534,6 +107911,7 @@ export namespace Prisma {
     logs?: UserLogUpdateManyWithoutUserNestedInput
     stats?: UserStatsUpdateManyWithoutUserNestedInput
     levelUpStats?: UserLevelUpStatUpdateManyWithoutUserNestedInput
+    currencyTransactions?: CurrencyTransactionUpdateManyWithoutUserNestedInput
     sharedBrowser?: SharedBrowserUpdateOneWithoutUsersNestedInput
   }
 
@@ -103549,6 +107927,7 @@ export namespace Prisma {
     moderator?: BoolFieldUpdateOperationsInput | boolean
     bruteLimit?: IntFieldUpdateOperationsInput | number
     gold?: IntFieldUpdateOperationsInput | number
+    diamonds?: IntFieldUpdateOperationsInput | number
     fightSpeed?: IntFieldUpdateOperationsInput | number
     backgroundMusic?: BoolFieldUpdateOperationsInput | boolean
     dinorpgDone?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -103582,6 +107961,7 @@ export namespace Prisma {
     logs?: UserLogUncheckedUpdateManyWithoutUserNestedInput
     stats?: UserStatsUncheckedUpdateManyWithoutUserNestedInput
     levelUpStats?: UserLevelUpStatUncheckedUpdateManyWithoutUserNestedInput
+    currencyTransactions?: CurrencyTransactionUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateManyWithoutFavoriteFightsInput = {
@@ -103596,6 +107976,7 @@ export namespace Prisma {
     moderator?: BoolFieldUpdateOperationsInput | boolean
     bruteLimit?: IntFieldUpdateOperationsInput | number
     gold?: IntFieldUpdateOperationsInput | number
+    diamonds?: IntFieldUpdateOperationsInput | number
     fightSpeed?: IntFieldUpdateOperationsInput | number
     backgroundMusic?: BoolFieldUpdateOperationsInput | boolean
     dinorpgDone?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -103749,6 +108130,7 @@ export namespace Prisma {
     fightsAsAdversary?: FightUpdateManyWithoutBrute2NestedInput
     logs?: LogUpdateManyWithoutCurrentBruteNestedInput
     destinyChoices?: DestinyChoiceUpdateManyWithoutBruteNestedInput
+    levelUpOffers?: LevelUpOfferUpdateManyWithoutBruteNestedInput
     opponents?: BruteUpdateManyWithoutOpponentOfNestedInput
     opponentOf?: BruteUpdateManyWithoutOpponentsNestedInput
     achievements?: AchievementUpdateManyWithoutBruteNestedInput
@@ -103843,6 +108225,7 @@ export namespace Prisma {
     fightsAsAdversary?: FightUncheckedUpdateManyWithoutBrute2NestedInput
     logs?: LogUncheckedUpdateManyWithoutCurrentBruteNestedInput
     destinyChoices?: DestinyChoiceUncheckedUpdateManyWithoutBruteNestedInput
+    levelUpOffers?: LevelUpOfferUncheckedUpdateManyWithoutBruteNestedInput
     opponents?: BruteUncheckedUpdateManyWithoutOpponentOfNestedInput
     opponentOf?: BruteUncheckedUpdateManyWithoutOpponentsNestedInput
     achievements?: AchievementUncheckedUpdateManyWithoutBruteNestedInput
@@ -104000,6 +108383,7 @@ export namespace Prisma {
     moderator?: BoolFieldUpdateOperationsInput | boolean
     bruteLimit?: IntFieldUpdateOperationsInput | number
     gold?: IntFieldUpdateOperationsInput | number
+    diamonds?: IntFieldUpdateOperationsInput | number
     fightSpeed?: IntFieldUpdateOperationsInput | number
     backgroundMusic?: BoolFieldUpdateOperationsInput | boolean
     dinorpgDone?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -104032,6 +108416,7 @@ export namespace Prisma {
     logs?: UserLogUpdateManyWithoutUserNestedInput
     stats?: UserStatsUpdateManyWithoutUserNestedInput
     levelUpStats?: UserLevelUpStatUpdateManyWithoutUserNestedInput
+    currencyTransactions?: CurrencyTransactionUpdateManyWithoutUserNestedInput
     sharedBrowser?: SharedBrowserUpdateOneWithoutUsersNestedInput
   }
 
@@ -104047,6 +108432,7 @@ export namespace Prisma {
     moderator?: BoolFieldUpdateOperationsInput | boolean
     bruteLimit?: IntFieldUpdateOperationsInput | number
     gold?: IntFieldUpdateOperationsInput | number
+    diamonds?: IntFieldUpdateOperationsInput | number
     fightSpeed?: IntFieldUpdateOperationsInput | number
     backgroundMusic?: BoolFieldUpdateOperationsInput | boolean
     dinorpgDone?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -104080,6 +108466,7 @@ export namespace Prisma {
     logs?: UserLogUncheckedUpdateManyWithoutUserNestedInput
     stats?: UserStatsUncheckedUpdateManyWithoutUserNestedInput
     levelUpStats?: UserLevelUpStatUncheckedUpdateManyWithoutUserNestedInput
+    currencyTransactions?: CurrencyTransactionUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateManyWithoutReportsInput = {
@@ -104094,6 +108481,7 @@ export namespace Prisma {
     moderator?: BoolFieldUpdateOperationsInput | boolean
     bruteLimit?: IntFieldUpdateOperationsInput | number
     gold?: IntFieldUpdateOperationsInput | number
+    diamonds?: IntFieldUpdateOperationsInput | number
     fightSpeed?: IntFieldUpdateOperationsInput | number
     backgroundMusic?: BoolFieldUpdateOperationsInput | boolean
     dinorpgDone?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -104125,6 +108513,7 @@ export namespace Prisma {
     moderator?: boolean
     bruteLimit?: number
     gold?: number
+    diamonds?: number
     fightSpeed?: number
     backgroundMusic?: boolean
     dinorpgDone?: Date | string | null
@@ -104162,6 +108551,7 @@ export namespace Prisma {
     moderator?: BoolFieldUpdateOperationsInput | boolean
     bruteLimit?: IntFieldUpdateOperationsInput | number
     gold?: IntFieldUpdateOperationsInput | number
+    diamonds?: IntFieldUpdateOperationsInput | number
     fightSpeed?: IntFieldUpdateOperationsInput | number
     backgroundMusic?: BoolFieldUpdateOperationsInput | boolean
     dinorpgDone?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -104195,6 +108585,7 @@ export namespace Prisma {
     logs?: UserLogUpdateManyWithoutUserNestedInput
     stats?: UserStatsUpdateManyWithoutUserNestedInput
     levelUpStats?: UserLevelUpStatUpdateManyWithoutUserNestedInput
+    currencyTransactions?: CurrencyTransactionUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutSharedBrowserInput = {
@@ -104209,6 +108600,7 @@ export namespace Prisma {
     moderator?: BoolFieldUpdateOperationsInput | boolean
     bruteLimit?: IntFieldUpdateOperationsInput | number
     gold?: IntFieldUpdateOperationsInput | number
+    diamonds?: IntFieldUpdateOperationsInput | number
     fightSpeed?: IntFieldUpdateOperationsInput | number
     backgroundMusic?: BoolFieldUpdateOperationsInput | boolean
     dinorpgDone?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -104242,6 +108634,7 @@ export namespace Prisma {
     logs?: UserLogUncheckedUpdateManyWithoutUserNestedInput
     stats?: UserStatsUncheckedUpdateManyWithoutUserNestedInput
     levelUpStats?: UserLevelUpStatUncheckedUpdateManyWithoutUserNestedInput
+    currencyTransactions?: CurrencyTransactionUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateManyWithoutSharedBrowserInput = {
@@ -104256,6 +108649,7 @@ export namespace Prisma {
     moderator?: BoolFieldUpdateOperationsInput | boolean
     bruteLimit?: IntFieldUpdateOperationsInput | number
     gold?: IntFieldUpdateOperationsInput | number
+    diamonds?: IntFieldUpdateOperationsInput | number
     fightSpeed?: IntFieldUpdateOperationsInput | number
     backgroundMusic?: BoolFieldUpdateOperationsInput | boolean
     dinorpgDone?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -104624,6 +109018,7 @@ export namespace Prisma {
     fightsAsAdversary?: FightUpdateManyWithoutBrute2NestedInput
     logs?: LogUpdateManyWithoutCurrentBruteNestedInput
     destinyChoices?: DestinyChoiceUpdateManyWithoutBruteNestedInput
+    levelUpOffers?: LevelUpOfferUpdateManyWithoutBruteNestedInput
     tournaments?: TournamentUpdateManyWithoutParticipantsNestedInput
     opponents?: BruteUpdateManyWithoutOpponentOfNestedInput
     opponentOf?: BruteUpdateManyWithoutOpponentsNestedInput
@@ -104718,6 +109113,7 @@ export namespace Prisma {
     fightsAsAdversary?: FightUncheckedUpdateManyWithoutBrute2NestedInput
     logs?: LogUncheckedUpdateManyWithoutCurrentBruteNestedInput
     destinyChoices?: DestinyChoiceUncheckedUpdateManyWithoutBruteNestedInput
+    levelUpOffers?: LevelUpOfferUncheckedUpdateManyWithoutBruteNestedInput
     tournaments?: TournamentUncheckedUpdateManyWithoutParticipantsNestedInput
     opponents?: BruteUncheckedUpdateManyWithoutOpponentOfNestedInput
     opponentOf?: BruteUncheckedUpdateManyWithoutOpponentsNestedInput
@@ -104869,6 +109265,7 @@ export namespace Prisma {
     fightsAsAdversary?: FightUpdateManyWithoutBrute2NestedInput
     logs?: LogUpdateManyWithoutCurrentBruteNestedInput
     destinyChoices?: DestinyChoiceUpdateManyWithoutBruteNestedInput
+    levelUpOffers?: LevelUpOfferUpdateManyWithoutBruteNestedInput
     tournaments?: TournamentUpdateManyWithoutParticipantsNestedInput
     opponents?: BruteUpdateManyWithoutOpponentOfNestedInput
     opponentOf?: BruteUpdateManyWithoutOpponentsNestedInput
@@ -104962,6 +109359,7 @@ export namespace Prisma {
     fightsAsAdversary?: FightUncheckedUpdateManyWithoutBrute2NestedInput
     logs?: LogUncheckedUpdateManyWithoutCurrentBruteNestedInput
     destinyChoices?: DestinyChoiceUncheckedUpdateManyWithoutBruteNestedInput
+    levelUpOffers?: LevelUpOfferUncheckedUpdateManyWithoutBruteNestedInput
     tournaments?: TournamentUncheckedUpdateManyWithoutParticipantsNestedInput
     opponents?: BruteUncheckedUpdateManyWithoutOpponentOfNestedInput
     opponentOf?: BruteUncheckedUpdateManyWithoutOpponentsNestedInput
@@ -105455,6 +109853,7 @@ export namespace Prisma {
     fightsAsAdversary?: FightUpdateManyWithoutBrute2NestedInput
     logs?: LogUpdateManyWithoutCurrentBruteNestedInput
     destinyChoices?: DestinyChoiceUpdateManyWithoutBruteNestedInput
+    levelUpOffers?: LevelUpOfferUpdateManyWithoutBruteNestedInput
     tournaments?: TournamentUpdateManyWithoutParticipantsNestedInput
     opponents?: BruteUpdateManyWithoutOpponentOfNestedInput
     opponentOf?: BruteUpdateManyWithoutOpponentsNestedInput
@@ -105549,6 +109948,7 @@ export namespace Prisma {
     fightsAsAdversary?: FightUncheckedUpdateManyWithoutBrute2NestedInput
     logs?: LogUncheckedUpdateManyWithoutCurrentBruteNestedInput
     destinyChoices?: DestinyChoiceUncheckedUpdateManyWithoutBruteNestedInput
+    levelUpOffers?: LevelUpOfferUncheckedUpdateManyWithoutBruteNestedInput
     tournaments?: TournamentUncheckedUpdateManyWithoutParticipantsNestedInput
     opponents?: BruteUncheckedUpdateManyWithoutOpponentOfNestedInput
     opponentOf?: BruteUncheckedUpdateManyWithoutOpponentsNestedInput
@@ -105700,6 +110100,7 @@ export namespace Prisma {
     fightsAsAdversary?: FightUpdateManyWithoutBrute2NestedInput
     logs?: LogUpdateManyWithoutCurrentBruteNestedInput
     destinyChoices?: DestinyChoiceUpdateManyWithoutBruteNestedInput
+    levelUpOffers?: LevelUpOfferUpdateManyWithoutBruteNestedInput
     tournaments?: TournamentUpdateManyWithoutParticipantsNestedInput
     opponents?: BruteUpdateManyWithoutOpponentOfNestedInput
     opponentOf?: BruteUpdateManyWithoutOpponentsNestedInput
@@ -105794,6 +110195,7 @@ export namespace Prisma {
     fightsAsAdversary?: FightUncheckedUpdateManyWithoutBrute2NestedInput
     logs?: LogUncheckedUpdateManyWithoutCurrentBruteNestedInput
     destinyChoices?: DestinyChoiceUncheckedUpdateManyWithoutBruteNestedInput
+    levelUpOffers?: LevelUpOfferUncheckedUpdateManyWithoutBruteNestedInput
     tournaments?: TournamentUncheckedUpdateManyWithoutParticipantsNestedInput
     opponents?: BruteUncheckedUpdateManyWithoutOpponentOfNestedInput
     opponentOf?: BruteUncheckedUpdateManyWithoutOpponentsNestedInput
@@ -106007,6 +110409,7 @@ export namespace Prisma {
     fightsAsAdversary?: FightUpdateManyWithoutBrute2NestedInput
     logs?: LogUpdateManyWithoutCurrentBruteNestedInput
     destinyChoices?: DestinyChoiceUpdateManyWithoutBruteNestedInput
+    levelUpOffers?: LevelUpOfferUpdateManyWithoutBruteNestedInput
     tournaments?: TournamentUpdateManyWithoutParticipantsNestedInput
     opponents?: BruteUpdateManyWithoutOpponentOfNestedInput
     opponentOf?: BruteUpdateManyWithoutOpponentsNestedInput
@@ -106100,6 +110503,7 @@ export namespace Prisma {
     fightsAsAdversary?: FightUncheckedUpdateManyWithoutBrute2NestedInput
     logs?: LogUncheckedUpdateManyWithoutCurrentBruteNestedInput
     destinyChoices?: DestinyChoiceUncheckedUpdateManyWithoutBruteNestedInput
+    levelUpOffers?: LevelUpOfferUncheckedUpdateManyWithoutBruteNestedInput
     tournaments?: TournamentUncheckedUpdateManyWithoutParticipantsNestedInput
     opponents?: BruteUncheckedUpdateManyWithoutOpponentOfNestedInput
     opponentOf?: BruteUncheckedUpdateManyWithoutOpponentsNestedInput
@@ -106313,6 +110717,7 @@ export namespace Prisma {
     fightsAsAdversary?: FightUpdateManyWithoutBrute2NestedInput
     logs?: LogUpdateManyWithoutCurrentBruteNestedInput
     destinyChoices?: DestinyChoiceUpdateManyWithoutBruteNestedInput
+    levelUpOffers?: LevelUpOfferUpdateManyWithoutBruteNestedInput
     tournaments?: TournamentUpdateManyWithoutParticipantsNestedInput
     opponents?: BruteUpdateManyWithoutOpponentOfNestedInput
     opponentOf?: BruteUpdateManyWithoutOpponentsNestedInput
@@ -106406,6 +110811,7 @@ export namespace Prisma {
     fightsAsAdversary?: FightUncheckedUpdateManyWithoutBrute2NestedInput
     logs?: LogUncheckedUpdateManyWithoutCurrentBruteNestedInput
     destinyChoices?: DestinyChoiceUncheckedUpdateManyWithoutBruteNestedInput
+    levelUpOffers?: LevelUpOfferUncheckedUpdateManyWithoutBruteNestedInput
     tournaments?: TournamentUncheckedUpdateManyWithoutParticipantsNestedInput
     opponents?: BruteUncheckedUpdateManyWithoutOpponentOfNestedInput
     opponentOf?: BruteUncheckedUpdateManyWithoutOpponentsNestedInput
