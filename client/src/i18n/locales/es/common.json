@@ -587,7 +587,7 @@
   "pantheon.unlimitedArena": "Arena ilimitada (5s de enfriamiento)",
   "pantheon.cooldownCountdown": "Enfriamiento: {{seconds}}s",
   "pantheon.weaponBeltButton": "Cinturón Táctico ({{count}}/{{max}})",
-  "pantheon.weaponBeltSubtitle": "Selecciona y ordena hasta 12 armas poseídas. Se extraerán en orden estricto de #1 a #12.",
+  "pantheon.weaponBeltSubtitle": "Orden en que tu Bruto sacará sus armas al iniciar el combate (del #1 al #12).",
   "pantheon.weaponBeltEquipped": "Orden equipado",
   "pantheon.weaponBeltEmpty": "Orden por defecto (añade armas abajo para personalizar).",
   "pantheon.weaponBeltAvailable": "Armas poseídas disponibles",
@@ -660,5 +660,8 @@
   "pantheon.weaponStat.disarm": "Desarme",
   "pantheon.weaponStat.reversal": "Contraataque",
   "pantheon.weaponStat.dexterity": "Destreza",
-  "pantheon.weaponStat.deflect": "Desvío"
+  "pantheon.weaponStat.deflect": "Desvío",
+  "pantheon.weaponBeltEquip": "Equipar",
+  "pantheon.weaponBeltSlotEmpty": "Ranura vacía",
+  "pantheon.close": "Cerrar"
 }

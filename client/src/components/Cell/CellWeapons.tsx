@@ -232,7 +232,7 @@ const getRotatedShadow = (transform: string): string => {
   return `drop-shadow(${rotatedX.toFixed(2)}px ${rotatedY.toFixed(2)}px 0 rgba(0, 0, 0, 0.3))`;
 };
 
-const getWeaponBadgeCenter = (
+const getWeaponBadgeCorner = (
   props: { transform: string; width: string; height: string },
 ): { cx: number; cy: number } => {
   const match = props.transform.match(
@@ -245,7 +245,7 @@ const getWeaponBadgeCenter = (
   if (!match) {
     return {
       cx: 16,
-      cy: 16,
+      cy: 12,
     };
   }
 
@@ -256,12 +256,33 @@ const getWeaponBadgeCenter = (
   const e = parseFloat(match[5] ?? '0');
   const f = parseFloat(match[6] ?? '0');
 
-  const rawX = a * (w / 2) + c * (h / 2) + e;
-  const rawY = b * (w / 2) + d * (h / 2) + f;
+  const corners = [
+    [0, 0],
+    [w, 0],
+    [0, h],
+    [w, h],
+  ] as const;
 
+  let maxX = -Infinity;
+  let minY = Infinity;
+
+  for (const [x, y] of corners) {
+    const tx = a * x + c * y + e;
+    const ty = b * x + d * y + f;
+
+    if (tx > maxX) {
+      maxX = tx;
+    }
+
+    if (ty < minY) {
+      minY = ty;
+    }
+  }
+
+  // Place compact badge at top-right corner of weapon box so the artwork stays unobstructed.
   return {
-    cx: Math.max(12, Math.min(292, rawX)),
-    cy: Math.max(10, Math.min(196, rawY)),
+    cx: Math.max(12, Math.min(293, maxX - 2)),
+    cy: Math.max(9, Math.min(196, minY + 2)),
   };
 };
 
@@ -522,7 +543,7 @@ export const CellWeapons = (
               return null;
             }
 
-            const { cx, cy } = getWeaponBadgeCenter(weaponSvgProps[weapon]);
+            const { cx, cy } = getWeaponBadgeCorner(weaponSvgProps[weapon]);
 
             return (
               <g
@@ -531,23 +552,23 @@ export const CellWeapons = (
                 pointerEvents="none"
               >
                 <rect
-                  x={-10}
-                  y={-7}
-                  width={20}
-                  height={14}
-                  rx={4}
-                  fill="#1f160d"
-                  fillOpacity={0.88}
-                  stroke="#f5c542"
-                  strokeWidth={1}
+                  x={-8}
+                  y={-5.5}
+                  width={16}
+                  height={11}
+                  rx={3}
+                  fill="#2B180E"
+                  fillOpacity={0.92}
+                  stroke="#F6E7C1"
+                  strokeWidth={0.9}
                 />
                 <text
                   x={0}
-                  y={3.5}
+                  y={2.8}
                   textAnchor="middle"
-                  fill="#ffe07a"
-                  fontSize={8.5}
-                  fontWeight={700}
+                  fill="#FFF8E7"
+                  fontSize={7.2}
+                  fontWeight={800}
                   fontFamily="sans-serif"
                 >
                   {`#${order}`}

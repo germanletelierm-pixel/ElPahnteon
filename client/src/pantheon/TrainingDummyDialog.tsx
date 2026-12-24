@@ -13,10 +13,8 @@ import {
   Dialog,
   DialogActions,
   DialogContent,
-  DialogTitle,
   Grid,
   IconButton,
-  Paper,
   Typography,
 } from '@mui/material';
 import React, {
@@ -27,6 +25,7 @@ import { FightComponent } from '../components/Arena/FightComponent';
 import { useAlert } from '../hooks/useAlert';
 import { useServer } from '../hooks/useServer';
 import { catchError } from '../utils/catchError';
+import { PANTHEON_COLORS, PANTHEON_UI } from './pantheonUiTheme';
 import { useFightCooldown } from './useFightCooldown';
 
 export type TrainingDummyDialogProps = {
@@ -153,28 +152,37 @@ export const TrainingDummyDialog = ({
   ] : [];
 
   return (
-    <Dialog open={open} onClose={onClose} maxWidth="md" fullWidth>
-      <DialogTitle sx={{
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'space-between',
-      }}>
-        <Box sx={{
-          display: 'flex',
-          alignItems: 'center',
-          gap: 1,
-        }}>
-          <FitnessCenter color="warning" />
-          <Typography variant="h6" component="span">
-            {t('pantheon.trainingDummyButton')}
-          </Typography>
-        </Box>
-        <IconButton size="small" onClick={onClose} aria-label={t('cancel')}>
+    <Dialog
+      open={open}
+      onClose={onClose}
+      maxWidth="md"
+      fullWidth
+      PaperProps={{ sx: PANTHEON_UI.modalPaper }}
+    >
+      <Box sx={PANTHEON_UI.modalHeader}>
+        <Typography component="h2" sx={PANTHEON_UI.modalHeaderTitle}>
+          <FitnessCenter />
+          {t('pantheon.trainingDummyButton')}
+        </Typography>
+        <IconButton
+          size="small"
+          onClick={onClose}
+          aria-label={t('pantheon.close')}
+          sx={PANTHEON_UI.modalCloseIcon}
+        >
           <Close />
         </IconButton>
-      </DialogTitle>
-      <DialogContent dividers>
-        <Typography variant="body2" color="text.secondary" sx={{ mb: 1.5 }}>
+      </Box>
+
+      <DialogContent sx={{ p: 2.5 }}>
+        <Typography
+          variant="body2"
+          sx={{
+            color: PANTHEON_COLORS.textSecondary,
+            fontWeight: 600,
+            mb: 1.5,
+          }}
+        >
           {t('pantheon.trainingDummySubtitle')}
         </Typography>
 
@@ -185,7 +193,7 @@ export const TrainingDummyDialog = ({
             alignItems: 'center',
             height: 300,
           }}>
-            <CircularProgress />
+            <CircularProgress sx={{ color: PANTHEON_COLORS.orangePrimary }} />
           </Box>
         )}
 
@@ -199,39 +207,60 @@ export const TrainingDummyDialog = ({
         )}
 
         {metricCards.length > 0 && (
-          <Grid container spacing={1} sx={{ mt: 1.5 }}>
+          <Grid container spacing={1} sx={{ mt: 2 }}>
             {metricCards.map((metric) => (
               <Grid item xs={6} sm={2.4} key={metric.label}>
-                <Paper
-                  variant="outlined"
+                <Box
                   sx={{
+                    ...PANTHEON_UI.cardEquipped,
                     p: 1,
                     textAlign: 'center',
-                    bgcolor: 'background.paperAccent',
                   }}
                 >
-                  <Typography variant="caption" color="text.secondary" display="block">
+                  <Typography
+                    variant="caption"
+                    display="block"
+                    sx={{
+                      color: PANTHEON_COLORS.textSecondary,
+                      fontWeight: 700,
+                    }}
+                  >
                     {metric.label}
                   </Typography>
-                  <Typography variant="h6" fontWeight={700}>
+                  <Typography
+                    sx={{
+                      color: PANTHEON_COLORS.textPrimary,
+                      fontSize: '22px',
+                      fontWeight: 800,
+                      lineHeight: 1.2,
+                    }}
+                  >
                     {metric.value}
                   </Typography>
-                </Paper>
+                </Box>
               </Grid>
             ))}
           </Grid>
         )}
       </DialogContent>
-      <DialogActions>
-        <Button onClick={onClose}>
-          {t('cancel')}
+
+      <DialogActions sx={{
+        px: 2.5,
+        py: 1.5,
+        bgcolor: PANTHEON_COLORS.parchmentDark,
+        borderTop: `1.5px solid ${PANTHEON_COLORS.woodBorder}`,
+        gap: 1,
+      }}>
+        <Button onClick={onClose} sx={PANTHEON_UI.secondaryBtn}>
+          {t('pantheon.close')}
         </Button>
         <Button
-          variant="contained"
-          color="warning"
           startIcon={loading ? <CircularProgress size={16} color="inherit" /> : <Replay />}
           disabled={loading || isCoolingDown}
-          onClick={runTraining}
+          onClick={() => {
+            void runTraining();
+          }}
+          sx={PANTHEON_UI.primaryOrangeBtn}
         >
           {isCoolingDown
             ? t('pantheon.trainAgainCooldown', { seconds: remainingSeconds })

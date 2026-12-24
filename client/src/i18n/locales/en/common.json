@@ -587,7 +587,7 @@
   "pantheon.unlimitedArena": "Unlimited Arena (5s cooldown)",
   "pantheon.cooldownCountdown": "Cooldown: {{seconds}}s",
   "pantheon.weaponBeltButton": "Tactical Belt ({{count}}/{{max}})",
-  "pantheon.weaponBeltSubtitle": "Select and order up to 12 owned weapons. They will be drawn strictly from #1 to #12.",
+  "pantheon.weaponBeltSubtitle": "Order in which your Brute draws weapons when combat starts (#1 to #12).",
   "pantheon.weaponBeltEquipped": "Equipped Order",
   "pantheon.weaponBeltEmpty": "Default weapon order (add weapons below to customize).",
   "pantheon.weaponBeltAvailable": "Available Owned Weapons",
@@ -660,5 +660,8 @@
   "pantheon.weaponStat.disarm": "Disarm",
   "pantheon.weaponStat.reversal": "Reversal",
   "pantheon.weaponStat.dexterity": "Dexterity",
-  "pantheon.weaponStat.deflect": "Deflect"
+  "pantheon.weaponStat.deflect": "Deflect",
+  "pantheon.weaponBeltEquip": "Equip",
+  "pantheon.weaponBeltSlotEmpty": "Empty slot",
+  "pantheon.close": "Close"
 }

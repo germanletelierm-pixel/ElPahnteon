@@ -4,21 +4,16 @@ import {
 } from '@labrute/core';
 import { WeaponName } from '@labrute/prisma';
 import {
-  Add, ArrowDownward, ArrowUpward, Close, RestartAlt,
+  Add, ArrowDownward, ArrowUpward, Close, DragIndicator, Hardware, RestartAlt,
 } from '@mui/icons-material';
 import {
   Box,
   Button,
-  Chip,
   Dialog,
   DialogActions,
   DialogContent,
-  DialogTitle,
-  Divider,
+  Grid,
   IconButton,
-  List,
-  ListItem,
-  ListItemText,
   Stack,
   Typography,
 } from '@mui/material';
@@ -27,6 +22,7 @@ import { useTranslation } from 'react-i18next';
 import { useAlert } from '../hooks/useAlert';
 import { useServer } from '../hooks/useServer';
 import { catchError } from '../utils/catchError';
+import { PANTHEON_COLORS, PANTHEON_UI } from './pantheonUiTheme';
 
 export type WeaponBeltDialogProps = {
   open: boolean;
@@ -50,6 +46,8 @@ export const WeaponBeltDialog = ({
   const Server = useServer();
 
   const [draftBelt, setDraftBelt] = useState<WeaponName[]>([]);
+  const [dragIndex, setDragIndex] = useState<number | null>(null);
+  const [dragOverIndex, setDragOverIndex] = useState<number | null>(null);
   const [saving, setSaving] = useState(false);
 
   useEffect(() => {
@@ -58,10 +56,13 @@ export const WeaponBeltDialog = ({
     }
 
     setDraftBelt(normalizePantheonWeaponBelt(ownedWeapons, currentBelt));
+    setDragIndex(null);
+    setDragOverIndex(null);
   }, [currentBelt, open, ownedWeapons]);
 
   const availableWeapons = ownedWeapons.filter((weapon) => !draftBelt.includes(weapon));
   const isFull = draftBelt.length >= PANTHEON_MAX_BELT_WEAPONS;
+  const emptySlotCount = Math.max(0, PANTHEON_MAX_BELT_WEAPONS - draftBelt.length);
 
   const moveItem = (index: number, delta: -1 | 1) => {
     const targetIndex = index + delta;
@@ -81,6 +82,29 @@ export const WeaponBeltDialog = ({
 
       next[index] = targetItem;
       next[targetIndex] = currentItem;
+
+      return next;
+    });
+  };
+
+  const reorderItem = (fromIndex: number, toIndex: number) => {
+    if (fromIndex === toIndex || fromIndex < 0 || toIndex < 0) {
+      return;
+    }
+
+    setDraftBelt((prev) => {
+      if (fromIndex >= prev.length || toIndex >= prev.length) {
+        return prev;
+      }
+
+      const next = [...prev];
+      const [moved] = next.splice(fromIndex, 1);
+
+      if (!moved) {
+        return prev;
+      }
+
+      next.splice(toIndex, 0, moved);
 
       return next;
     });
@@ -120,45 +144,199 @@ export const WeaponBeltDialog = ({
     setSaving(false);
   };
 
-  return (
-    <Dialog open={open} onClose={onClose} maxWidth="sm" fullWidth>
-      <DialogTitle>
-        {t('pantheon.weaponBeltButton', {
-          count: draftBelt.length,
-          max: PANTHEON_MAX_BELT_WEAPONS,
-        })}
-      </DialogTitle>
-      <DialogContent dividers>
-        <Typography variant="body2" color="text.secondary" sx={{ mb: 1.5 }}>
-          {t('pantheon.weaponBeltSubtitle')}
-        </Typography>
+  const smallActionBtnSx = {
+    bgcolor: PANTHEON_COLORS.parchment,
+    border: `1.5px solid ${PANTHEON_COLORS.woodBtnBorder}`,
+    color: PANTHEON_COLORS.textPrimary,
+    borderRadius: 1,
+    width: 28,
+    height: 28,
+    p: 0,
+    '&:hover': {
+      bgcolor: PANTHEON_COLORS.secondaryHover,
+    },
+    '&.Mui-disabled': {
+      bgcolor: '#EDE0C2',
+      borderColor: '#C2A883',
+      color: '#9F866B',
+    },
+  };
 
-        <Typography variant="subtitle2" sx={{ mb: 0.5 }}>
-          {t('pantheon.weaponBeltEquipped')}
+  return (
+    <Dialog
+      open={open}
+      onClose={saving ? undefined : onClose}
+      maxWidth="md"
+      fullWidth
+      PaperProps={{ sx: PANTHEON_UI.modalPaper }}
+    >
+      <Box sx={PANTHEON_UI.modalHeader}>
+        <Typography component="h2" sx={PANTHEON_UI.modalHeaderTitle}>
+          <Hardware />
+          {t('pantheon.weaponBeltButton', {
+            count: draftBelt.length,
+            max: PANTHEON_MAX_BELT_WEAPONS,
+          })}
         </Typography>
-        {draftBelt.length === 0 ? (
-          <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>
-            {t('pantheon.weaponBeltEmpty')}
+        <IconButton
+          size="small"
+          onClick={onClose}
+          disabled={saving}
+          aria-label={t('cancel')}
+          sx={PANTHEON_UI.modalCloseIcon}
+        >
+          <Close />
+        </IconButton>
+      </Box>
+
+      <DialogContent sx={{ p: 2.5 }}>
+        <Box sx={{
+          ...PANTHEON_UI.cardEquipped,
+          px: 1.75,
+          py: 1,
+          mb: 2,
+        }}>
+          <Typography
+            variant="body2"
+            sx={{
+              color: PANTHEON_COLORS.textPrimary,
+              fontWeight: 600,
+            }}
+          >
+            {t('pantheon.weaponBeltSubtitle')}
           </Typography>
-        ) : (
-          <List dense sx={{ mb: 1 }}>
-            {draftBelt.map((weapon, index) => (
-              <ListItem
-                key={weapon}
+        </Box>
+
+        <Grid container spacing={2.5}>
+          {/* Column 1: Active Belt */}
+          <Grid item xs={12} md={6}>
+            <Box sx={{
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              mb: 1,
+            }}>
+              <Typography
+                variant="subtitle1"
                 sx={{
-                  border: 1,
-                  borderColor: 'divider',
-                  borderRadius: 1,
-                  mb: 0.5,
-                  py: 0.25,
+                  color: PANTHEON_COLORS.textPrimary,
+                  fontWeight: 800,
                 }}
-                secondaryAction={(
-                  <Stack direction="row" spacing={0.5}>
+              >
+                {t('pantheon.weaponBeltEquipped')} ({draftBelt.length}/{PANTHEON_MAX_BELT_WEAPONS})
+              </Typography>
+            </Box>
+
+            <Stack
+              spacing={0.75}
+              sx={{
+                maxHeight: 420,
+                overflowY: 'auto',
+                pr: 0.5,
+              }}
+            >
+              {draftBelt.map((weapon, index) => (
+                <Box
+                  key={weapon}
+                  draggable
+                  onDragStart={() => setDragIndex(index)}
+                  onDragOver={(event) => {
+                    event.preventDefault();
+                    setDragOverIndex(index);
+                  }}
+                  onDragLeave={() => {
+                    if (dragOverIndex === index) {
+                      setDragOverIndex(null);
+                    }
+                  }}
+                  onDrop={(event) => {
+                    event.preventDefault();
+
+                    if (dragIndex !== null) {
+                      reorderItem(dragIndex, index);
+                    }
+
+                    setDragIndex(null);
+                    setDragOverIndex(null);
+                  }}
+                  onDragEnd={() => {
+                    setDragIndex(null);
+                    setDragOverIndex(null);
+                  }}
+                  sx={{
+                    ...PANTHEON_UI.cardEquipped,
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'space-between',
+                    gap: 1,
+                    px: 1,
+                    py: 0.75,
+                    cursor: 'grab',
+                    outline: dragOverIndex === index
+                      ? `2px solid ${PANTHEON_COLORS.orangePrimary}`
+                      : 'none',
+                  }}
+                >
+                  <Box sx={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: 1,
+                    minWidth: 0,
+                  }}>
+                    <DragIndicator
+                      fontSize="small"
+                      sx={{
+                        color: PANTHEON_COLORS.textSecondary,
+                        flexShrink: 0,
+                      }}
+                    />
+                    <Box sx={{
+                      width: 26,
+                      height: 26,
+                      borderRadius: '50%',
+                      bgcolor: PANTHEON_COLORS.orangePrimary,
+                      color: '#FFFFFF',
+                      fontWeight: 800,
+                      fontSize: 12,
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      flexShrink: 0,
+                      border: `1.5px solid ${PANTHEON_COLORS.wood}`,
+                    }}>
+                      {index + 1}
+                    </Box>
+                    <Box
+                      component="img"
+                      src={`/images/weapons/${weapon}.png`}
+                      alt={weapon}
+                      sx={{
+                        width: 36,
+                        height: 36,
+                        objectFit: 'contain',
+                        flexShrink: 0,
+                        filter: 'drop-shadow(1px 1px 0 rgba(43, 24, 14, 0.35))',
+                      }}
+                    />
+                    <Typography
+                      noWrap
+                      sx={{
+                        color: PANTHEON_COLORS.textPrimary,
+                        fontWeight: 700,
+                        fontSize: 14,
+                      }}
+                    >
+                      {t(weapon)}
+                    </Typography>
+                  </Box>
+
+                  <Stack direction="row" spacing={0.5} flexShrink={0}>
                     <IconButton
                       size="small"
                       disabled={index === 0}
                       onClick={() => moveItem(index, -1)}
                       aria-label={t('pantheon.moveUp')}
+                      sx={smallActionBtnSx}
                     >
                       <ArrowUpward fontSize="small" />
                     </IconButton>
@@ -167,6 +345,7 @@ export const WeaponBeltDialog = ({
                       disabled={index === draftBelt.length - 1}
                       onClick={() => moveItem(index, 1)}
                       aria-label={t('pantheon.moveDown')}
+                      sx={smallActionBtnSx}
                     >
                       <ArrowDownward fontSize="small" />
                     </IconButton>
@@ -174,77 +353,200 @@ export const WeaponBeltDialog = ({
                       size="small"
                       onClick={() => removeItem(weapon)}
                       aria-label={t('pantheon.removeWeapon')}
+                      sx={{
+                        ...smallActionBtnSx,
+                        color: PANTHEON_COLORS.errorText,
+                      }}
                     >
                       <Close fontSize="small" />
                     </IconButton>
                   </Stack>
-                )}
+                </Box>
+              ))}
+
+              {Array.from({ length: emptySlotCount }).map((_, idx) => {
+                const slotNumber = draftBelt.length + idx + 1;
+
+                return (
+                  <Box
+                    key={`empty-${slotNumber}`}
+                    sx={{
+                      ...PANTHEON_UI.slotEmpty,
+                      px: 1.5,
+                      py: 0.75,
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: 1,
+                    }}
+                  >
+                    <Box sx={{
+                      width: 24,
+                      height: 24,
+                      borderRadius: '50%',
+                      border: `1.5px dashed ${PANTHEON_COLORS.woodBorderSoft}`,
+                      color: PANTHEON_COLORS.textSecondary,
+                      fontWeight: 700,
+                      fontSize: 11,
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      flexShrink: 0,
+                    }}>
+                      {slotNumber}
+                    </Box>
+                    <Typography
+                      variant="caption"
+                      sx={{
+                        color: PANTHEON_COLORS.textSecondary,
+                        fontWeight: 600,
+                      }}
+                    >
+                      {t('pantheon.weaponBeltSlotEmpty')}
+                    </Typography>
+                  </Box>
+                );
+              })}
+            </Stack>
+          </Grid>
+
+          {/* Column 2: Available Arsenal */}
+          <Grid item xs={12} md={6}>
+            <Box sx={{
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              gap: 1,
+              mb: 1,
+            }}>
+              <Typography
+                variant="subtitle1"
+                sx={{
+                  color: PANTHEON_COLORS.textPrimary,
+                  fontWeight: 800,
+                }}
               >
-                <Chip
-                  size="small"
-                  color="warning"
-                  label={`#${index + 1}`}
+                {t('pantheon.weaponBeltAvailable')} ({availableWeapons.length})
+              </Typography>
+              <Button
+                size="small"
+                startIcon={<RestartAlt />}
+                onClick={autoFill}
+                sx={PANTHEON_UI.secondaryBtn}
+              >
+                {t('pantheon.weaponBeltAutoFill')}
+              </Button>
+            </Box>
+
+            {availableWeapons.length === 0 ? (
+              <Box sx={{
+                ...PANTHEON_UI.slotEmpty,
+                p: 2,
+                textAlign: 'center',
+              }}>
+                <Typography
+                  variant="body2"
                   sx={{
-                    mr: 1.25,
-                    fontWeight: 700,
-                    minWidth: 38,
+                    color: PANTHEON_COLORS.textSecondary,
+                    fontWeight: 600,
                   }}
-                />
-                <ListItemText primary={t(weapon)} />
-              </ListItem>
-            ))}
-          </List>
-        )}
-
-        <Divider sx={{ my: 1.5 }} />
-
-        <Box sx={{
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          mb: 1,
-        }}>
-          <Typography variant="subtitle2">
-            {t('pantheon.weaponBeltAvailable')}
-          </Typography>
-          <Button
-            size="small"
-            startIcon={<RestartAlt />}
-            onClick={autoFill}
-          >
-            {t('pantheon.weaponBeltAutoFill')}
-          </Button>
-        </Box>
-
-        {availableWeapons.length === 0 ? (
-          <Typography variant="body2" color="text.secondary">
-            {t('pantheon.weaponBeltNoMore')}
-          </Typography>
-        ) : (
-          <Stack direction="row" flexWrap="wrap" gap={0.75}>
-            {availableWeapons.map((weapon) => (
-              <Chip
-                key={weapon}
-                label={t(weapon)}
-                icon={<Add />}
-                clickable={!isFull}
-                disabled={isFull}
-                onClick={() => addItem(weapon)}
-                variant="outlined"
-              />
-            ))}
-          </Stack>
-        )}
+                >
+                  {t('pantheon.weaponBeltNoMore')}
+                </Typography>
+              </Box>
+            ) : (
+              <Stack
+                spacing={0.75}
+                sx={{
+                  maxHeight: 420,
+                  overflowY: 'auto',
+                  pr: 0.5,
+                }}
+              >
+                {availableWeapons.map((weapon) => (
+                  <Box
+                    key={weapon}
+                    sx={{
+                      ...PANTHEON_UI.cardEquipped,
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'space-between',
+                      gap: 1,
+                      px: 1.25,
+                      py: 0.75,
+                    }}
+                  >
+                    <Box sx={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: 1,
+                      minWidth: 0,
+                    }}>
+                      <Box
+                        component="img"
+                        src={`/images/weapons/${weapon}.png`}
+                        alt={weapon}
+                        sx={{
+                          width: 36,
+                          height: 36,
+                          objectFit: 'contain',
+                          flexShrink: 0,
+                          filter: 'drop-shadow(1px 1px 0 rgba(43, 24, 14, 0.35))',
+                        }}
+                      />
+                      <Typography
+                        noWrap
+                        sx={{
+                          color: PANTHEON_COLORS.textPrimary,
+                          fontWeight: 700,
+                          fontSize: 14,
+                        }}
+                      >
+                        {t(weapon)}
+                      </Typography>
+                    </Box>
+                    <Button
+                      size="small"
+                      startIcon={<Add />}
+                      disabled={isFull}
+                      onClick={() => addItem(weapon)}
+                      sx={{
+                        ...PANTHEON_UI.primaryOrangeBtn,
+                        px: 1.25,
+                        py: 0.25,
+                        fontSize: 12,
+                        flexShrink: 0,
+                      }}
+                    >
+                      {t('pantheon.weaponBeltEquip')}
+                    </Button>
+                  </Box>
+                ))}
+              </Stack>
+            )}
+          </Grid>
+        </Grid>
       </DialogContent>
-      <DialogActions>
-        <Button onClick={onClose} disabled={saving}>
+
+      <DialogActions sx={{
+        px: 2.5,
+        py: 1.5,
+        bgcolor: PANTHEON_COLORS.parchmentDark,
+        borderTop: `1.5px solid ${PANTHEON_COLORS.woodBorder}`,
+        gap: 1,
+      }}>
+        <Button
+          onClick={onClose}
+          disabled={saving}
+          sx={PANTHEON_UI.secondaryBtn}
+        >
           {t('cancel')}
         </Button>
         <Button
-          onClick={handleSave}
-          variant="contained"
-          color="success"
+          onClick={() => {
+            void handleSave();
+          }}
           disabled={saving}
+          sx={PANTHEON_UI.primaryGreenBtn}
         >
           {t('pantheon.saveBelt')}
         </Button>
