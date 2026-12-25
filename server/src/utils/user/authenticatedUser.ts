@@ -33,6 +33,7 @@ export const authenticatedUserSelect = {
         select: {
           god: true,
           level: true,
+          unlockedNodeIds: true,
           completedAt: true,
           order: true,
         },

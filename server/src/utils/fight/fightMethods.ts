@@ -7,6 +7,8 @@ import {
   FightStat, FightWeapon, getSkillScaledStat, HasteStep, HitStep, keys, LeaveStep,
   NO_SKILL_TOSS,
   NO_WEAPON_TOSS,
+  PANTHEON_MAX_BLOCK_CAP,
+  PANTHEON_MAX_EVASION_CAP,
   randomBetween, randomItem, Skill,
   SkillActivateStep,
   SkillByName, StepType, Tiered, TreatStep, updateAchievement, WeaponByName,
@@ -1927,12 +1929,14 @@ const block = ({
   opponent,
   thrown = false,
   ease = 1,
+  pantheonEnabled = false,
 }: {
   chaos: boolean,
   fighter: DetailedFighter,
   opponent: DetailedFighter,
   thrown?: boolean,
   ease?: number,
+  pantheonEnabled?: boolean,
 }) => {
   // No block if opponent is dead
   if (opponent.hp <= 0) {
@@ -1967,10 +1971,12 @@ const block = ({
     opponentBlock += getSkillScaledStat(chaos, opponent.skills[SkillName.survival], FightStat.BLOCK, 'percent');
   }
 
+  const maxBlock = pantheonEnabled ? PANTHEON_MAX_BLOCK_CAP : 0.9;
+
   return Math.random() * ease
     < Math.min(
       opponentBlock - getFighterStat(chaos, fighter, 'accuracy'),
-      0.9 * ease,
+      maxBlock * ease,
     );
 };
 
@@ -1979,6 +1985,7 @@ const evade = (
   fighter: DetailedFighter,
   opponent: DetailedFighter,
   difficulty = 1,
+  pantheonEnabled = false,
 ) => {
   // No evasion if opponent is dead
   if (opponent.hp <= 0) {
@@ -2025,6 +2032,7 @@ const evade = (
   );
 
   const random = Math.random();
+  const maxEvasion = pantheonEnabled ? PANTHEON_MAX_EVASION_CAP : 0.9;
 
   return random * difficulty
     < Math.min(
@@ -2032,7 +2040,7 @@ const evade = (
         + agilityDifference * 0.01
         - getFighterStat(chaos, fighter, 'accuracy')
         - getFighterStat(chaos, fighter, 'dexterity')),
-      0.9 * difficulty,
+      maxEvasion * difficulty,
     );
 };
 
@@ -2178,13 +2186,15 @@ const attack = (
     });
   }
 
+  const pantheonEnabled = !!fightData.pantheon?.enabled;
+
   // Get damage
   const damageResult = getDamage(
     chaos,
     fighter,
     opponent,
     undefined,
-    !!fightData.pantheon?.enabled,
+    pantheonEnabled,
   );
 
   let { damage } = damageResult;
@@ -2194,9 +2204,10 @@ const attack = (
     chaos,
     fighter,
     opponent,
+    pantheonEnabled,
   });
 
-  const evaded = evade(chaos, fighter, opponent);
+  const evaded = evade(chaos, fighter, opponent, 1, pantheonEnabled);
   const brokeShield = breakShield(chaos, fighter, opponent);
 
   // Add attempt step
@@ -2994,6 +3005,7 @@ const executeFighterTurn = (
           opponent: currentOpponent,
           thrown: true,
           ease: 2,
+          pantheonEnabled: !!fightData.pantheon?.enabled,
         })) {
           damage = 0;
           // Add block step
@@ -3012,7 +3024,13 @@ const executeFighterTurn = (
         }
 
         // Check if opponent evaded (harder than melee)
-        if (damage && evade(chaos, currentFighter, currentOpponent, 2)) {
+        if (damage && evade(
+          chaos,
+          currentFighter,
+          currentOpponent,
+          2,
+          !!fightData.pantheon?.enabled,
+        )) {
           damage = 0;
 
           // Add evade step

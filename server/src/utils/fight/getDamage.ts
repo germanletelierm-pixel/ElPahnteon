@@ -1,6 +1,6 @@
 import {
   FightStat, getScaledStat,
-  getWeaponScaledStat, SkillDamageModifiers, Tiered, Weapon,
+  getWeaponScaledStat, PANTHEON_MAX_ARMOR_CAP, SkillDamageModifiers, Tiered, Weapon,
 } from '@labrute/core';
 import { SkillName, WeaponName } from '@labrute/prisma';
 import { getFighterStat } from './getFighterStat.js';
@@ -193,9 +193,11 @@ export const getDamage = (
   }
 
   // Reduce damage with opponent's armor if not thrown
-  // Max 90% armor reduction
+  // Pantheon caps armor reduction at 65%; legacy keeps 90%.
   if (!thrown) {
-    damage = Math.ceil(damage * (1 - Math.min(opponent.armor, 0.9)));
+    const maxArmorReduction = pantheonEnabled ? PANTHEON_MAX_ARMOR_CAP : 0.9;
+
+    damage = Math.ceil(damage * (1 - Math.min(opponent.armor, maxArmorReduction)));
   }
 
   if (pantheonEnabled) {

@@ -291,6 +291,7 @@ export const Brutes = {
             select: {
               god: true,
               level: true,
+              unlockedNodeIds: true,
               completedAt: true,
               order: true,
             },

@@ -1,6 +1,8 @@
 import {
   aggregatePantheonGodBonuses,
   BrutePantheonCombatProfile,
+  PANTHEON_MAX_ARMOR_CAP,
+  PANTHEON_PARALYSIS_IMMUNITY_TURNS,
   SkillId,
   StepType,
 } from '@labrute/core';
@@ -50,6 +52,7 @@ export const applyDivinePreCombatToBrute = (
     isGodState: profile.isGodState,
     isFallenGod: profile.isFallenGod,
     supremeSkill: profile.supremeSkill,
+    godUnlockedNodes: profile.godUnlockedNodes,
   });
 
   const bonus = aggregated.bruteBonusesPct;
@@ -66,7 +69,7 @@ export const applyDivinePreCombatToBrute = (
   fighter.speed = Math.max(1, Math.round(fighter.speed * pctMultiplier(bonus.speedPct)));
   fighter.tempo = getTempo(fighter.speed);
 
-  fighter.armor = Math.min(0.9, fighter.armor + (bonus.armorPct / 100));
+  fighter.armor = Math.min(PANTHEON_MAX_ARMOR_CAP, fighter.armor + (bonus.armorPct / 100));
   fighter.criticalChance = Math.min(0.95, fighter.criticalChance + (bonus.critChancePct / 100));
   fighter.criticalDamage += bonus.critDamagePct / 100;
   fighter.evasion += bonus.evasionPct / 100;
@@ -100,6 +103,7 @@ export const applyDivinePreCombatToPet = (
     isGodState: profile.isGodState,
     isFallenGod: profile.isFallenGod,
     supremeSkill: profile.supremeSkill,
+    godUnlockedNodes: profile.godUnlockedNodes,
   });
 
   const bonus = aggregated.petBonusesPct;
@@ -136,10 +140,10 @@ export const handleDivineTurnStart = ({
     return false;
   }
 
-  // Zeus paralysis: skips exactly 1 turn and grants 1-turn immunity afterward.
+  // Zeus paralysis: skips exactly 1 turn and grants 2-turn immunity afterward.
   if (fighter.paralyzedTurns && fighter.paralyzedTurns > 0) {
     fighter.paralyzedTurns = 0;
-    fighter.paralysisImmunityTurns = 1;
+    fighter.paralysisImmunityTurns = PANTHEON_PARALYSIS_IMMUNITY_TURNS;
 
     fightData.steps.push({
       a: StepType.SkillExpire,

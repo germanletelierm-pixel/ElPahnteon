@@ -146,6 +146,7 @@ export const Fights = {
             select: {
               god: true,
               level: true,
+              unlockedNodeIds: true,
               completedAt: true,
               order: true,
             },
@@ -175,6 +176,7 @@ export const Fights = {
             select: {
               god: true,
               level: true,
+              unlockedNodeIds: true,
               completedAt: true,
               order: true,
             },

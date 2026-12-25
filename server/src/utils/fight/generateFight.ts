@@ -329,6 +329,7 @@ export const generateFight = async ({
             select: {
               god: true,
               level: true,
+              unlockedNodeIds: true,
               completedAt: true,
               order: true,
             },
@@ -365,6 +366,7 @@ export const generateFight = async ({
             select: {
               god: true,
               level: true,
+              unlockedNodeIds: true,
               completedAt: true,
               order: true,
             },

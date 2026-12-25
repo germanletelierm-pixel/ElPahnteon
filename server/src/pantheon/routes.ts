@@ -221,6 +221,7 @@ export const initPantheonRoutes = (
                 select: {
                   god: true,
                   level: true,
+                  unlockedNodeIds: true,
                   completedAt: true,
                   order: true,
                 },

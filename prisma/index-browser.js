@@ -719,6 +719,7 @@ exports.Prisma.BruteGodProgressScalarFieldEnum = {
   bruteId: 'bruteId',
   god: 'god',
   level: 'level',
+  unlockedNodeIds: 'unlockedNodeIds',
   completedAt: 'completedAt',
   order: 'order',
   createdAt: 'createdAt',

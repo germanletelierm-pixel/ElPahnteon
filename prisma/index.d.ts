@@ -66462,6 +66462,7 @@ export namespace Prisma {
     bruteId: number
     god: number
     level: number
+    unlockedNodeIds: number
     completedAt: number
     order: number
     createdAt: number
@@ -66507,6 +66508,7 @@ export namespace Prisma {
     bruteId?: true
     god?: true
     level?: true
+    unlockedNodeIds?: true
     completedAt?: true
     order?: true
     createdAt?: true
@@ -66605,6 +66607,7 @@ export namespace Prisma {
     bruteId: string
     god: $Enums.GodName
     level: number
+    unlockedNodeIds: string[]
     completedAt: Date | null
     order: number
     createdAt: Date
@@ -66635,6 +66638,7 @@ export namespace Prisma {
     bruteId?: boolean
     god?: boolean
     level?: boolean
+    unlockedNodeIds?: boolean
     completedAt?: boolean
     order?: boolean
     createdAt?: boolean
@@ -66647,6 +66651,7 @@ export namespace Prisma {
     bruteId?: boolean
     god?: boolean
     level?: boolean
+    unlockedNodeIds?: boolean
     completedAt?: boolean
     order?: boolean
     createdAt?: boolean
@@ -66659,6 +66664,7 @@ export namespace Prisma {
     bruteId?: boolean
     god?: boolean
     level?: boolean
+    unlockedNodeIds?: boolean
     completedAt?: boolean
     order?: boolean
     createdAt?: boolean
@@ -66671,13 +66677,14 @@ export namespace Prisma {
     bruteId?: boolean
     god?: boolean
     level?: boolean
+    unlockedNodeIds?: boolean
     completedAt?: boolean
     order?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }
 
-  export type BruteGodProgressOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "bruteId" | "god" | "level" | "completedAt" | "order" | "createdAt" | "updatedAt", ExtArgs["result"]["bruteGodProgress"]>
+  export type BruteGodProgressOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "bruteId" | "god" | "level" | "unlockedNodeIds" | "completedAt" | "order" | "createdAt" | "updatedAt", ExtArgs["result"]["bruteGodProgress"]>
   export type BruteGodProgressInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     brute?: boolean | BruteDefaultArgs<ExtArgs>
   }
@@ -66698,6 +66705,7 @@ export namespace Prisma {
       bruteId: string
       god: $Enums.GodName
       level: number
+      unlockedNodeIds: string[]
       completedAt: Date | null
       order: number
       createdAt: Date
@@ -67130,6 +67138,7 @@ export namespace Prisma {
     readonly bruteId: FieldRef<"BruteGodProgress", 'String'>
     readonly god: FieldRef<"BruteGodProgress", 'GodName'>
     readonly level: FieldRef<"BruteGodProgress", 'Int'>
+    readonly unlockedNodeIds: FieldRef<"BruteGodProgress", 'String[]'>
     readonly completedAt: FieldRef<"BruteGodProgress", 'DateTime'>
     readonly order: FieldRef<"BruteGodProgress", 'Int'>
     readonly createdAt: FieldRef<"BruteGodProgress", 'DateTime'>
@@ -68322,6 +68331,7 @@ export namespace Prisma {
     bruteId: 'bruteId',
     god: 'god',
     level: 'level',
+    unlockedNodeIds: 'unlockedNodeIds',
     completedAt: 'completedAt',
     order: 'order',
     createdAt: 'createdAt',
@@ -72883,6 +72893,7 @@ export namespace Prisma {
     bruteId?: UuidFilter<"BruteGodProgress"> | string
     god?: EnumGodNameFilter<"BruteGodProgress"> | $Enums.GodName
     level?: IntFilter<"BruteGodProgress"> | number
+    unlockedNodeIds?: StringNullableListFilter<"BruteGodProgress">
     completedAt?: DateTimeNullableFilter<"BruteGodProgress"> | Date | string | null
     order?: IntFilter<"BruteGodProgress"> | number
     createdAt?: DateTimeFilter<"BruteGodProgress"> | Date | string
@@ -72895,6 +72906,7 @@ export namespace Prisma {
     bruteId?: SortOrder
     god?: SortOrder
     level?: SortOrder
+    unlockedNodeIds?: SortOrder
     completedAt?: SortOrderInput | SortOrder
     order?: SortOrder
     createdAt?: SortOrder
@@ -72911,6 +72923,7 @@ export namespace Prisma {
     bruteId?: UuidFilter<"BruteGodProgress"> | string
     god?: EnumGodNameFilter<"BruteGodProgress"> | $Enums.GodName
     level?: IntFilter<"BruteGodProgress"> | number
+    unlockedNodeIds?: StringNullableListFilter<"BruteGodProgress">
     completedAt?: DateTimeNullableFilter<"BruteGodProgress"> | Date | string | null
     order?: IntFilter<"BruteGodProgress"> | number
     createdAt?: DateTimeFilter<"BruteGodProgress"> | Date | string
@@ -72923,6 +72936,7 @@ export namespace Prisma {
     bruteId?: SortOrder
     god?: SortOrder
     level?: SortOrder
+    unlockedNodeIds?: SortOrder
     completedAt?: SortOrderInput | SortOrder
     order?: SortOrder
     createdAt?: SortOrder
@@ -72942,6 +72956,7 @@ export namespace Prisma {
     bruteId?: UuidWithAggregatesFilter<"BruteGodProgress"> | string
     god?: EnumGodNameWithAggregatesFilter<"BruteGodProgress"> | $Enums.GodName
     level?: IntWithAggregatesFilter<"BruteGodProgress"> | number
+    unlockedNodeIds?: StringNullableListFilter<"BruteGodProgress">
     completedAt?: DateTimeNullableWithAggregatesFilter<"BruteGodProgress"> | Date | string | null
     order?: IntWithAggregatesFilter<"BruteGodProgress"> | number
     createdAt?: DateTimeWithAggregatesFilter<"BruteGodProgress"> | Date | string
@@ -77308,6 +77323,7 @@ export namespace Prisma {
     id?: string
     god: $Enums.GodName
     level?: number
+    unlockedNodeIds?: BruteGodProgressCreateunlockedNodeIdsInput | string[]
     completedAt?: Date | string | null
     order: number
     createdAt?: Date | string
@@ -77320,6 +77336,7 @@ export namespace Prisma {
     bruteId: string
     god: $Enums.GodName
     level?: number
+    unlockedNodeIds?: BruteGodProgressCreateunlockedNodeIdsInput | string[]
     completedAt?: Date | string | null
     order: number
     createdAt?: Date | string
@@ -77330,6 +77347,7 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     god?: EnumGodNameFieldUpdateOperationsInput | $Enums.GodName
     level?: IntFieldUpdateOperationsInput | number
+    unlockedNodeIds?: BruteGodProgressUpdateunlockedNodeIdsInput | string[]
     completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     order?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -77342,6 +77360,7 @@ export namespace Prisma {
     bruteId?: StringFieldUpdateOperationsInput | string
     god?: EnumGodNameFieldUpdateOperationsInput | $Enums.GodName
     level?: IntFieldUpdateOperationsInput | number
+    unlockedNodeIds?: BruteGodProgressUpdateunlockedNodeIdsInput | string[]
     completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     order?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -77353,6 +77372,7 @@ export namespace Prisma {
     bruteId: string
     god: $Enums.GodName
     level?: number
+    unlockedNodeIds?: BruteGodProgressCreateunlockedNodeIdsInput | string[]
     completedAt?: Date | string | null
     order: number
     createdAt?: Date | string
@@ -77363,6 +77383,7 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     god?: EnumGodNameFieldUpdateOperationsInput | $Enums.GodName
     level?: IntFieldUpdateOperationsInput | number
+    unlockedNodeIds?: BruteGodProgressUpdateunlockedNodeIdsInput | string[]
     completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     order?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -77374,6 +77395,7 @@ export namespace Prisma {
     bruteId?: StringFieldUpdateOperationsInput | string
     god?: EnumGodNameFieldUpdateOperationsInput | $Enums.GodName
     level?: IntFieldUpdateOperationsInput | number
+    unlockedNodeIds?: BruteGodProgressUpdateunlockedNodeIdsInput | string[]
     completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     order?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -80971,6 +80993,7 @@ export namespace Prisma {
     bruteId?: SortOrder
     god?: SortOrder
     level?: SortOrder
+    unlockedNodeIds?: SortOrder
     completedAt?: SortOrder
     order?: SortOrder
     createdAt?: SortOrder
@@ -85314,6 +85337,10 @@ export namespace Prisma {
     update?: XOR<XOR<BruteUpdateToOneWithWhereWithoutLevelUpOffersInput, BruteUpdateWithoutLevelUpOffersInput>, BruteUncheckedUpdateWithoutLevelUpOffersInput>
   }
 
+  export type BruteGodProgressCreateunlockedNodeIdsInput = {
+    set: string[]
+  }
+
   export type BruteCreateNestedOneWithoutGodProgressInput = {
     create?: XOR<BruteCreateWithoutGodProgressInput, BruteUncheckedCreateWithoutGodProgressInput>
     connectOrCreate?: BruteCreateOrConnectWithoutGodProgressInput
@@ -85322,6 +85349,11 @@ export namespace Prisma {
 
   export type EnumGodNameFieldUpdateOperationsInput = {
     set?: $Enums.GodName
+  }
+
+  export type BruteGodProgressUpdateunlockedNodeIdsInput = {
+    set?: string[]
+    push?: string | string[]
   }
 
   export type BruteUpdateOneRequiredWithoutGodProgressNestedInput = {
@@ -88798,6 +88830,7 @@ export namespace Prisma {
     id?: string
     god: $Enums.GodName
     level?: number
+    unlockedNodeIds?: BruteGodProgressCreateunlockedNodeIdsInput | string[]
     completedAt?: Date | string | null
     order: number
     createdAt?: Date | string
@@ -88808,6 +88841,7 @@ export namespace Prisma {
     id?: string
     god: $Enums.GodName
     level?: number
+    unlockedNodeIds?: BruteGodProgressCreateunlockedNodeIdsInput | string[]
     completedAt?: Date | string | null
     order: number
     createdAt?: Date | string
@@ -90810,6 +90844,7 @@ export namespace Prisma {
     bruteId?: UuidFilter<"BruteGodProgress"> | string
     god?: EnumGodNameFilter<"BruteGodProgress"> | $Enums.GodName
     level?: IntFilter<"BruteGodProgress"> | number
+    unlockedNodeIds?: StringNullableListFilter<"BruteGodProgress">
     completedAt?: DateTimeNullableFilter<"BruteGodProgress"> | Date | string | null
     order?: IntFilter<"BruteGodProgress"> | number
     createdAt?: DateTimeFilter<"BruteGodProgress"> | Date | string
@@ -109167,6 +109202,7 @@ export namespace Prisma {
     id?: string
     god: $Enums.GodName
     level?: number
+    unlockedNodeIds?: BruteGodProgressCreateunlockedNodeIdsInput | string[]
     completedAt?: Date | string | null
     order: number
     createdAt?: Date | string
@@ -109473,6 +109509,7 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     god?: EnumGodNameFieldUpdateOperationsInput | $Enums.GodName
     level?: IntFieldUpdateOperationsInput | number
+    unlockedNodeIds?: BruteGodProgressUpdateunlockedNodeIdsInput | string[]
     completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     order?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -109483,6 +109520,7 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     god?: EnumGodNameFieldUpdateOperationsInput | $Enums.GodName
     level?: IntFieldUpdateOperationsInput | number
+    unlockedNodeIds?: BruteGodProgressUpdateunlockedNodeIdsInput | string[]
     completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     order?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -109493,6 +109531,7 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     god?: EnumGodNameFieldUpdateOperationsInput | $Enums.GodName
     level?: IntFieldUpdateOperationsInput | number
+    unlockedNodeIds?: BruteGodProgressUpdateunlockedNodeIdsInput | string[]
     completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     order?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string

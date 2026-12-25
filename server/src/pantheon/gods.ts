@@ -2,8 +2,11 @@ import {
   aggregatePantheonGodBonuses,
   BruteGodProgressDTO,
   BrutePantheonCombatProfile,
+  canUnlockGodNode,
   findSupremeSkillById,
   getGodProgressLevelsMap,
+  getGodUnlockedNodesMap,
+  getNextAutoUnlockableGodNode,
   getTotalDivinePointsForLevel,
   InvalidAPIUseError,
   LimitError,
@@ -16,6 +19,7 @@ import {
   PANTHEON_SUPREME_LEVEL,
   PANTHEON_TOTAL_GOD_NODES,
   PantheonGodsStateResponse,
+  resolveUnlockedGodNodeIds,
 } from '@labrute/core';
 import {
   GodName, Prisma, PrismaClient,
@@ -45,6 +49,7 @@ type GodInactivitySubject = {
 type ProgressRowInput = {
   god: GodName;
   level: number;
+  unlockedNodeIds: string[];
   completedAt: Date | null;
   order: number;
 };
@@ -60,10 +65,11 @@ export const toCombatGodProfile = (brute: {
   supremeSkill: string | null;
   isGodState: boolean;
   isFallenGod: boolean;
-  godProgress?: readonly Pick<BruteGodProgressDTO, 'god' | 'level'>[];
+  godProgress?: readonly Pick<BruteGodProgressDTO, 'god' | 'level' | 'unlockedNodeIds'>[];
 }): BrutePantheonCombatProfile => ({
   activeGod: brute.activeGod,
   godLevels: getGodProgressLevelsMap(brute.godProgress),
+  godUnlockedNodes: getGodUnlockedNodesMap(brute.godProgress),
   supremeSkill: brute.supremeSkill,
   isGodState: brute.isGodState,
   isFallenGod: brute.isFallenGod,
@@ -200,11 +206,13 @@ const buildGodsStateResponse = (
   ) || Boolean(brute.activeGod && activeGodLevel < PANTHEON_GOD_MAX_TREE_LEVEL);
 
   const godLevels = getGodProgressLevelsMap(progressRows);
+  const godUnlockedNodes = getGodUnlockedNodesMap(progressRows);
 
   const bonuses = aggregatePantheonGodBonuses(godLevels, {
     isGodState: brute.isGodState,
     isFallenGod: brute.isFallenGod,
     supremeSkill: brute.supremeSkill,
+    godUnlockedNodes,
   });
 
   const canChooseSupreme = brute.level >= PANTHEON_SUPREME_LEVEL
@@ -223,6 +231,7 @@ const buildGodsStateResponse = (
     progress: progressRows.map((row) => ({
       god: row.god,
       level: row.level,
+      unlockedNodeIds: resolveUnlockedGodNodeIds(row.god, row.level, row.unlockedNodeIds),
       completedAt: row.completedAt ? row.completedAt.toISOString() : null,
       order: row.order,
     })),
@@ -249,6 +258,10 @@ type SupremeSkillBody = {
   supremeSkill?: unknown;
 };
 
+type UpgradeGodBody = {
+  nodeId?: unknown;
+};
+
 const loadProgressRows = (
   tx: Prisma.TransactionClient,
   bruteId: string,
@@ -257,6 +270,7 @@ const loadProgressRows = (
   select: {
     god: true,
     level: true,
+    unlockedNodeIds: true,
     completedAt: true,
     order: true,
   },
@@ -297,6 +311,7 @@ export const PantheonGods = {
             select: {
               god: true,
               level: true,
+              unlockedNodeIds: true,
               completedAt: true,
               order: true,
             },
@@ -435,14 +450,19 @@ export const PantheonGods = {
   },
 
   upgrade: (prisma: PrismaClient) => async (
-    req: Request<{ name: string }>,
+    req: Request<{ name: string }, unknown, UpgradeGodBody>,
     res: Response<PantheonGodsStateResponse>,
   ) => {
     try {
       const authed = await auth(prisma, req);
       const bruteName = req.params.name?.trim();
+      const rawNodeId = req.body?.nodeId;
 
       if (!bruteName) {
+        throw new InvalidAPIUseError(authed, translate('invalidParameters', authed));
+      }
+
+      if (rawNodeId !== undefined && typeof rawNodeId !== 'string') {
         throw new InvalidAPIUseError(authed, translate('invalidParameters', authed));
       }
 
@@ -490,7 +510,34 @@ export const PantheonGods = {
           throw new LimitError(`${activeGod} is already completed (20/20)`);
         }
 
-        const nextLevel = currentLevel + 1;
+        const currentUnlocked = resolveUnlockedGodNodeIds(
+          activeGod,
+          currentLevel,
+          currentRow?.unlockedNodeIds,
+        );
+
+        let targetNodeId: string;
+
+        if (rawNodeId) {
+          const check = canUnlockGodNode(activeGod, currentUnlocked, rawNodeId);
+
+          if (!check.ok) {
+            throw new LimitError(check.reason ?? 'Node cannot be unlocked yet');
+          }
+
+          targetNodeId = rawNodeId;
+        } else {
+          const nextNode = getNextAutoUnlockableGodNode(activeGod, currentUnlocked);
+
+          if (!nextNode) {
+            throw new LimitError(`${activeGod} has no remaining unlockable nodes`);
+          }
+
+          targetNodeId = nextNode.id;
+        }
+
+        const nextUnlocked = [...currentUnlocked, targetNodeId];
+        const nextLevel = nextUnlocked.length;
         const completedAt = nextLevel >= PANTHEON_GOD_MAX_TREE_LEVEL ? now : null;
 
         await traced('pantheon.gods.upgradeProgress', () => tx.bruteGodProgress.upsert({
@@ -504,11 +551,13 @@ export const PantheonGods = {
             bruteId: brute.id,
             god: activeGod,
             level: nextLevel,
+            unlockedNodeIds: nextUnlocked,
             completedAt,
             order: progressRows.length + 1,
           },
           update: {
             level: nextLevel,
+            unlockedNodeIds: nextUnlocked,
             ...(completedAt ? { completedAt } : {}),
           },
           select: { id: true },

@@ -18,6 +18,15 @@ export const PANTHEON_FALLEN_GOD_INACTIVITY_MS = (
 
 export const PANTHEON_FALLEN_GOD_RITUAL_WINS = 5;
 
+// Hard combat balance caps enforced exclusively under `pantheon?.enabled`.
+export const PANTHEON_MAX_EVASION_CAP = 0.55;
+
+export const PANTHEON_MAX_BLOCK_CAP = 0.55;
+
+export const PANTHEON_MAX_ARMOR_CAP = 0.65;
+
+export const PANTHEON_PARALYSIS_IMMUNITY_TURNS = 2;
+
 export const PANTHEON_GOD_ORDER: readonly GodName[] = [
   'zeus',
   'ares',
@@ -28,7 +37,31 @@ export const PANTHEON_GOD_ORDER: readonly GodName[] = [
   'poseidon',
 ] as const;
 
+export const PANTHEON_GOD_SECTOR_ANGLES_DEG: Record<GodName, number> = {
+  zeus: -90,
+  ares: -38.57,
+  gaia: 12.86,
+  apollo: 64.29,
+  athena: 115.71,
+  hades: 167.14,
+  poseidon: -141.43,
+};
+
+export const PANTHEON_GOD_PORTRAIT_PATHS: Record<GodName, string> = {
+  zeus: '/images/pantheon/zeus.png',
+  ares: '/images/pantheon/ares.png',
+  gaia: '/images/pantheon/gaia.png',
+  apollo: '/images/pantheon/apolo.png',
+  hades: '/images/pantheon/hades.png',
+  athena: '/images/pantheon/atenea.png',
+  poseidon: '/images/pantheon/poseidon.png',
+};
+
 export type PantheonDivineSkillTier = 'blue' | 'red' | 'gold';
+
+export type PantheonGodNodeKind = 'minor' | 'notable' | 'blue' | 'red' | 'gold';
+
+export type PantheonGodNodeBranch = 'A' | 'B' | 'core';
 
 export type PantheonLocalizedText = {
   es: string;
@@ -76,7 +109,15 @@ export type PantheonSupremeSkillDefinition = {
 };
 
 export type PantheonGodNodeDefinition = {
+  id: string;
   level: number;
+  kind: PantheonGodNodeKind;
+  branch: PantheonGodNodeBranch;
+  branchLabel: PantheonLocalizedText;
+  angleOffsetDeg: number;
+  radiusNorm: number;
+  edges: readonly string[];
+  milestoneRequiredCount?: number;
   name: PantheonLocalizedText;
   description: PantheonLocalizedText;
   bruteBonusesPct: PantheonStatBonusPct;
@@ -91,6 +132,8 @@ export type PantheonGodDefinition = {
   lore: PantheonLocalizedText;
   color: string;
   accentColor: string;
+  branchALabel: PantheonLocalizedText;
+  branchBLabel: PantheonLocalizedText;
   nodes: readonly PantheonGodNodeDefinition[];
   divineSkills: readonly [
     PantheonDivineSkillDefinition,
@@ -103,6 +146,7 @@ export type PantheonGodDefinition = {
 export type BruteGodProgressDTO = {
   god: GodName;
   level: number;
+  unlockedNodeIds?: string[];
   completedAt: string | Date | null;
   order: number;
 };
@@ -158,6 +202,7 @@ export type PantheonDivineVfx =
 export type BrutePantheonCombatProfile = {
   activeGod: GodName | null;
   godLevels: Partial<Record<GodName, number>>;
+  godUnlockedNodes?: Partial<Record<GodName, string[]>>;
   supremeSkill: string | null;
   isGodState: boolean;
   isFallenGod: boolean;
@@ -271,6 +316,204 @@ const formatNodeDesc = (
   };
 };
 
+type NodeLayoutSpec = {
+  suffix: string;
+  level: number;
+  kind: PantheonGodNodeKind;
+  branch: PantheonGodNodeBranch;
+  angleOffsetDeg: number;
+  radiusNorm: number;
+  edges: readonly string[];
+  milestoneRequiredCount?: number;
+};
+
+// Symmetrical 20-node radial layout: 2 tactical branches (A vs B) converging at Lv 7, 14, and 20.
+const NODE_LAYOUT_SPECS: readonly NodeLayoutSpec[] = [
+  {
+    suffix: 'a1',
+    level: 1,
+    kind: 'minor',
+    branch: 'A',
+    angleOffsetDeg: -10.5,
+    radiusNorm: 0.30,
+    edges: [],
+  },
+  {
+    suffix: 'a2',
+    level: 2,
+    kind: 'minor',
+    branch: 'A',
+    angleOffsetDeg: -13.5,
+    radiusNorm: 0.38,
+    edges: ['a1'],
+  },
+  {
+    suffix: 'a3',
+    level: 3,
+    kind: 'notable',
+    branch: 'A',
+    angleOffsetDeg: -11.5,
+    radiusNorm: 0.46,
+    edges: ['a2'],
+  },
+  {
+    suffix: 'b1',
+    level: 4,
+    kind: 'minor',
+    branch: 'B',
+    angleOffsetDeg: 10.5,
+    radiusNorm: 0.30,
+    edges: [],
+  },
+  {
+    suffix: 'b2',
+    level: 5,
+    kind: 'minor',
+    branch: 'B',
+    angleOffsetDeg: 13.5,
+    radiusNorm: 0.38,
+    edges: ['b1'],
+  },
+  {
+    suffix: 'b3',
+    level: 6,
+    kind: 'notable',
+    branch: 'B',
+    angleOffsetDeg: 11.5,
+    radiusNorm: 0.46,
+    edges: ['b2'],
+  },
+  {
+    suffix: 'm7',
+    level: 7,
+    kind: 'blue',
+    branch: 'core',
+    angleOffsetDeg: 0,
+    radiusNorm: 0.50,
+    edges: ['a3', 'b3'],
+    milestoneRequiredCount: 6,
+  },
+  {
+    suffix: 'a4',
+    level: 8,
+    kind: 'minor',
+    branch: 'A',
+    angleOffsetDeg: -11.0,
+    radiusNorm: 0.57,
+    edges: ['m7'],
+  },
+  {
+    suffix: 'a5',
+    level: 9,
+    kind: 'minor',
+    branch: 'A',
+    angleOffsetDeg: -14.5,
+    radiusNorm: 0.64,
+    edges: ['a4'],
+  },
+  {
+    suffix: 'a6',
+    level: 10,
+    kind: 'notable',
+    branch: 'A',
+    angleOffsetDeg: -11.0,
+    radiusNorm: 0.71,
+    edges: ['a5'],
+  },
+  {
+    suffix: 'b4',
+    level: 11,
+    kind: 'minor',
+    branch: 'B',
+    angleOffsetDeg: 11.0,
+    radiusNorm: 0.57,
+    edges: ['m7'],
+  },
+  {
+    suffix: 'b5',
+    level: 12,
+    kind: 'minor',
+    branch: 'B',
+    angleOffsetDeg: 14.5,
+    radiusNorm: 0.64,
+    edges: ['b4'],
+  },
+  {
+    suffix: 'b6',
+    level: 13,
+    kind: 'notable',
+    branch: 'B',
+    angleOffsetDeg: 11.0,
+    radiusNorm: 0.71,
+    edges: ['b5'],
+  },
+  {
+    suffix: 'm14',
+    level: 14,
+    kind: 'red',
+    branch: 'core',
+    angleOffsetDeg: 0,
+    radiusNorm: 0.73,
+    edges: ['a6', 'b6'],
+    milestoneRequiredCount: 13,
+  },
+  {
+    suffix: 'a7',
+    level: 15,
+    kind: 'minor',
+    branch: 'A',
+    angleOffsetDeg: -10.5,
+    radiusNorm: 0.79,
+    edges: ['m14'],
+  },
+  {
+    suffix: 'a8',
+    level: 16,
+    kind: 'notable',
+    branch: 'A',
+    angleOffsetDeg: -10.0,
+    radiusNorm: 0.85,
+    edges: ['a7'],
+  },
+  {
+    suffix: 'b7',
+    level: 17,
+    kind: 'minor',
+    branch: 'B',
+    angleOffsetDeg: 10.5,
+    radiusNorm: 0.79,
+    edges: ['m14'],
+  },
+  {
+    suffix: 'b8',
+    level: 18,
+    kind: 'notable',
+    branch: 'B',
+    angleOffsetDeg: 10.0,
+    radiusNorm: 0.85,
+    edges: ['b7'],
+  },
+  {
+    suffix: 'c19',
+    level: 19,
+    kind: 'notable',
+    branch: 'core',
+    angleOffsetDeg: 0,
+    radiusNorm: 0.865,
+    edges: ['a8', 'b8'],
+  },
+  {
+    suffix: 'm20',
+    level: 20,
+    kind: 'gold',
+    branch: 'core',
+    angleOffsetDeg: 0,
+    radiusNorm: 0.925,
+    edges: ['c19'],
+    milestoneRequiredCount: 19,
+  },
+];
+
 type GodBlueprint = {
   id: GodName;
   name: PantheonLocalizedText;
@@ -278,14 +521,23 @@ type GodBlueprint = {
   lore: PantheonLocalizedText;
   color: string;
   accentColor: string;
-  stepBrute: (level: number, milestone: boolean) => PantheonStatBonusPct;
-  stepPet: (level: number, milestone: boolean) => PantheonPetBonusPct;
+  branchALabel: PantheonLocalizedText;
+  branchBLabel: PantheonLocalizedText;
+  branchABrute: (notable: boolean) => PantheonStatBonusPct;
+  branchBBrute: (notable: boolean) => PantheonStatBonusPct;
+  coreBrute: (tier: PantheonGodNodeKind) => PantheonStatBonusPct;
+  stepPet: (branch: PantheonGodNodeBranch, notable: boolean) => PantheonPetBonusPct;
   skills: [
     PantheonDivineSkillDefinition,
     PantheonDivineSkillDefinition,
     PantheonDivineSkillDefinition,
   ];
   supreme: PantheonSupremeSkillDefinition;
+};
+
+const CORE_LABEL: PantheonLocalizedText = {
+  es: 'Convergencia Divina',
+  en: 'Divine Convergence',
 };
 
 const buildGodNodes = (blueprint: GodBlueprint): PantheonGodNodeDefinition[] => {
@@ -295,23 +547,62 @@ const buildGodNodes = (blueprint: GodBlueprint): PantheonGodNodeDefinition[] => 
     [20, blueprint.skills[2]],
   ]);
 
-  const nodes: PantheonGodNodeDefinition[] = [];
+  return NODE_LAYOUT_SPECS.map((spec) => {
+    const id = `${blueprint.id}_${spec.suffix}`;
+    const edges = spec.edges.map((parentSuffix) => `${blueprint.id}_${parentSuffix}`);
+    const divineSkill = skillByLevel.get(spec.level);
+    const isNotable = spec.kind !== 'minor';
 
-  for (let level = 1; level <= PANTHEON_GOD_MAX_TREE_LEVEL; level++) {
-    const divineSkill = skillByLevel.get(level);
-    const milestone = Boolean(divineSkill);
-    const bruteBonusesPct = blueprint.stepBrute(level, milestone);
-    const petBonusesPct = blueprint.stepPet(level, milestone);
+    let bruteBonusesPct: PantheonStatBonusPct;
+    let branchLabel: PantheonLocalizedText = CORE_LABEL;
+
+    if (spec.branch === 'A') {
+      bruteBonusesPct = blueprint.branchABrute(isNotable);
+      branchLabel = blueprint.branchALabel;
+    } else if (spec.branch === 'B') {
+      bruteBonusesPct = blueprint.branchBBrute(isNotable);
+      branchLabel = blueprint.branchBLabel;
+    } else {
+      bruteBonusesPct = blueprint.coreBrute(spec.kind);
+    }
+
+    const petBonusesPct = blueprint.stepPet(spec.branch, isNotable);
     const statSummary = formatNodeDesc(bruteBonusesPct, petBonusesPct);
 
-    nodes.push({
-      level,
-      name: divineSkill
-        ? divineSkill.name
-        : {
-          es: `${blueprint.name.es} — Grado ${level}`,
-          en: `${blueprint.name.en} — Rank ${level}`,
-        },
+    let name: PantheonLocalizedText;
+
+    if (divineSkill) {
+      name = divineSkill.name;
+    } else if (spec.branch === 'A') {
+      name = {
+        es: `${blueprint.branchALabel.es} (${spec.suffix.toUpperCase()})`,
+        en: `${blueprint.branchALabel.en} (${spec.suffix.toUpperCase()})`,
+      };
+    } else if (spec.branch === 'B') {
+      name = {
+        es: `${blueprint.branchBLabel.es} (${spec.suffix.toUpperCase()})`,
+        en: `${blueprint.branchBLabel.en} (${spec.suffix.toUpperCase()})`,
+      };
+    } else {
+      name = {
+        es: `Sello de ${blueprint.name.es}`,
+        en: `Seal of ${blueprint.name.en}`,
+      };
+    }
+
+    return {
+      id,
+      level: spec.level,
+      kind: spec.kind,
+      branch: spec.branch,
+      branchLabel,
+      angleOffsetDeg: spec.angleOffsetDeg,
+      radiusNorm: spec.radiusNorm,
+      edges,
+      ...(spec.milestoneRequiredCount !== undefined
+        ? { milestoneRequiredCount: spec.milestoneRequiredCount }
+        : {}),
+      name,
       description: divineSkill
         ? {
           es: `${statSummary.es} · ${divineSkill.description.es}`,
@@ -320,11 +611,9 @@ const buildGodNodes = (blueprint: GodBlueprint): PantheonGodNodeDefinition[] => 
         : statSummary,
       bruteBonusesPct,
       petBonusesPct,
-      divineSkill,
-    });
-  }
-
-  return nodes;
+      ...(divineSkill ? { divineSkill } : {}),
+    };
+  });
 };
 
 const createGodDefinition = (blueprint: GodBlueprint): PantheonGodDefinition => ({
@@ -334,6 +623,8 @@ const createGodDefinition = (blueprint: GodBlueprint): PantheonGodDefinition => 
   lore: blueprint.lore,
   color: blueprint.color,
   accentColor: blueprint.accentColor,
+  branchALabel: blueprint.branchALabel,
+  branchBLabel: blueprint.branchBLabel,
   nodes: buildGodNodes(blueprint),
   divineSkills: blueprint.skills,
   supremeSkill: blueprint.supreme,
@@ -347,23 +638,39 @@ export const PANTHEON_GODS_CATALOG: Record<GodName, PantheonGodDefinition> = {
       en: 'Zeus',
     },
     title: {
-      es: 'Señor del Trueno',
+      es: 'Señor del Rayo',
       en: 'Lord of Thunder',
     },
     lore: {
-      es: 'Gobierna los cielos con rayos implacables que paralizan a sus enemigos y aceleran a toda su manada.',
-      en: 'Commands the skies with relentless lightning that paralyzes foes and electrifies your pack.',
+      es: 'Sus truenos castigan al rival y paralizan sus reflejos por un turno.',
+      en: 'His thunderbolts strike foes and paralyze their reflexes for a turn.',
     },
-    color: '#29B6F6',
-    accentColor: '#0288D1',
-    stepBrute: (_lvl, milestone) => ({
-      speedPct: milestone ? 4 : 2,
-      critChancePct: milestone ? 3 : 1,
-      critDamagePct: milestone ? 5 : 2,
+    color: '#1976D2',
+    accentColor: '#64B5F6',
+    branchALabel: {
+      es: 'Tormenta Crítica',
+      en: 'Critical Storm',
+    },
+    branchBLabel: {
+      es: 'Control Eléctrico',
+      en: 'Electric Control',
+    },
+    branchABrute: (notable) => ({
+      critChancePct: notable ? 2 : 1,
+      critDamagePct: notable ? 6 : 3,
     }),
-    stepPet: (_lvl, milestone) => ({
-      speedPct: milestone ? 4 : 2,
-      damagePct: milestone ? 3 : 1,
+    branchBBrute: (notable) => ({
+      speedPct: notable ? 3 : 2,
+      accuracyPct: notable ? 2 : 1,
+    }),
+    coreBrute: (kind) => ({
+      speedPct: kind === 'gold' ? 5 : 3,
+      critChancePct: kind === 'gold' ? 3 : 2,
+      critDamagePct: kind === 'gold' ? 10 : 5,
+    }),
+    stepPet: (_branch, notable) => ({
+      speedPct: notable ? 3 : 1,
+      damagePct: notable ? 2 : 1,
     }),
     skills: [
       {
@@ -376,8 +683,8 @@ export const PANTHEON_GODS_CATALOG: Record<GodName, PantheonGodDefinition> = {
           en: 'Storm Spark',
         },
         description: {
-          es: 'Probabilidad de descarga eléctrica al golpear y mayor velocidad para tus mascotas.',
-          en: 'Chance to unleash a lightning spark on hit and grants faster pets.',
+          es: 'Al atacar puedes descargar un rayo eléctrico adicional.',
+          en: 'Attacks have a chance to call down a bonus lightning bolt.',
         },
       },
       {
@@ -390,8 +697,8 @@ export const PANTHEON_GODS_CATALOG: Record<GodName, PantheonGodDefinition> = {
           en: 'Thunder Judgment',
         },
         description: {
-          es: 'Descarga un rayo celestial que paraliza al enemigo durante 1 turno.',
-          en: 'Calls a celestial bolt that paralyzes the enemy for 1 turn.',
+          es: 'Los rayos paralizan al rival durante 1 turno completo.',
+          en: 'Lightning strikes paralyze the enemy for 1 full turn.',
         },
       },
       {
@@ -404,8 +711,8 @@ export const PANTHEON_GODS_CATALOG: Record<GodName, PantheonGodDefinition> = {
           en: 'Avatar of Olympus',
         },
         description: {
-          es: 'Sobrecarga crítica y contra-rayo al recibir ataques directos.',
-          en: 'Critical overload and counter-lightning when struck.',
+          es: 'Contraataque eléctrico al recibir golpes y sinergia total con mascotas.',
+          en: 'Counter-lightning when struck and amplified pet lightning synergy.',
         },
       },
     ],
@@ -417,8 +724,8 @@ export const PANTHEON_GODS_CATALOG: Record<GodName, PantheonGodDefinition> = {
         en: 'Wrath of the Eternal Sky',
       },
       description: {
-        es: 'Alta frecuencia de rayos paralizantes de 1 turno, +20% velocidad y +25% daño crítico divino.',
-        en: 'High frequency 1-turn paralyzing lightning, +20% speed, and +25% divine crit damage.',
+        es: 'Rayos frecuentes con parálisis, +20% velocidad y +25% daño crítico.',
+        en: 'Frequent paralyzing lightning bolts, +20% speed, and +25% crit damage.',
       },
       bruteBonusesPct: {
         speedPct: 20,
@@ -439,23 +746,38 @@ export const PANTHEON_GODS_CATALOG: Record<GodName, PantheonGodDefinition> = {
       en: 'Ares',
     },
     title: {
-      es: 'Dios de la Carnicería',
-      en: 'God of Carnage',
+      es: 'Dios de la Guerra',
+      en: 'God of War',
     },
     lore: {
-      es: 'Desata sangrado acumulable y furia salvaje cuanto más cerca está la muerte.',
-      en: 'Unleashes stacking bleed and savage fury the closer defeat draws.',
+      es: 'Cuanto más cerca de caer estás, más feroz se vuelve tu espada.',
+      en: 'The closer you are to falling, the fiercer your blade becomes.',
     },
-    color: '#EF5350',
-    accentColor: '#C62828',
-    stepBrute: (_lvl, milestone) => ({
-      strengthPct: milestone ? 4 : 2,
-      critDamagePct: milestone ? 5 : 2,
-      comboPct: milestone ? 2 : 1,
+    color: '#C62828',
+    accentColor: '#EF5350',
+    branchALabel: {
+      es: 'Carnicero',
+      en: 'Butcher',
+    },
+    branchBLabel: {
+      es: 'Desangrador',
+      en: 'Bleeder',
+    },
+    branchABrute: (notable) => ({
+      strengthPct: notable ? 4 : 2,
+      critDamagePct: notable ? 4 : 2,
     }),
-    stepPet: (_lvl, milestone) => ({
-      damagePct: milestone ? 4 : 2,
-      hpPct: milestone ? 2 : 1,
+    branchBBrute: (notable) => ({
+      comboPct: notable ? 2 : 1,
+      strengthPct: notable ? 2 : 1,
+    }),
+    coreBrute: (kind) => ({
+      strengthPct: kind === 'gold' ? 6 : 3,
+      comboPct: kind === 'gold' ? 3 : 1,
+    }),
+    stepPet: (_branch, notable) => ({
+      damagePct: notable ? 4 : 2,
+      hpPct: notable ? 2 : 1,
     }),
     skills: [
       {
@@ -468,8 +790,8 @@ export const PANTHEON_GODS_CATALOG: Record<GodName, PantheonGodDefinition> = {
           en: 'Blood Edge',
         },
         description: {
-          es: 'Tus golpes aplican sangrado acumulable hasta 4 cargas.',
-          en: 'Your strikes apply stacking bleed up to 4 charges.',
+          es: 'Tus golpes aplican sangrado acumulable por turno.',
+          en: 'Your strikes inflict stacking bleed damage each turn.',
         },
       },
       {
@@ -482,8 +804,8 @@ export const PANTHEON_GODS_CATALOG: Record<GodName, PantheonGodDefinition> = {
           en: 'Spartan Fury',
         },
         description: {
-          es: 'Aumenta el daño del bruto y sus mascotas cuanto menos vida tengan.',
-          en: 'Boosts brute and pet damage as health drops.',
+          es: 'Hasta +35% de daño adicional cuanto menos PV tengas.',
+          en: 'Up to +35% bonus damage as your HP drops.',
         },
       },
       {
@@ -496,8 +818,8 @@ export const PANTHEON_GODS_CATALOG: Record<GodName, PantheonGodDefinition> = {
           en: 'Warlord Frenzy',
         },
         description: {
-          es: 'Sangrado profundo y combos devastadores en el clímax de la batalla.',
-          en: 'Deep bleed and devastating combos at battle climax.',
+          es: 'Sangrado reforzado para ti y tus mascotas.',
+          en: 'Empowered bleed for you and your pets.',
         },
       },
     ],
@@ -505,17 +827,17 @@ export const PANTHEON_GODS_CATALOG: Record<GodName, PantheonGodDefinition> = {
       id: 'supreme_ares_carnage',
       god: 'ares',
       name: {
-        es: 'Hecatombe Inmortal',
-        en: 'Immortal Carnage',
+        es: 'Grito de Guerra Olímpico',
+        en: 'Olympic Warcry',
       },
       description: {
-        es: 'Furia máxima, +25% fuerza y sangrado letal en cada golpe.',
-        en: 'Maximum fury, +25% strength, and lethal bleed on every strike.',
+        es: 'Furia devastadora a baja vida, +25% fuerza y sangrado letal.',
+        en: 'Devastating low-HP fury, +25% strength, and lethal bleeding.',
       },
       bruteBonusesPct: {
         strengthPct: 25,
-        critDamagePct: 25,
-        comboPct: 10,
+        comboPct: 8,
+        critDamagePct: 20,
       },
       petBonusesPct: {
         damagePct: 25,
@@ -531,22 +853,37 @@ export const PANTHEON_GODS_CATALOG: Record<GodName, PantheonGodDefinition> = {
       en: 'Gaia',
     },
     title: {
-      es: 'Madre Primordial',
-      en: 'Primordial Mother',
+      es: 'Madre Tierra',
+      en: 'Mother Earth',
     },
     lore: {
-      es: 'Fortalece el cuerpo como la montaña y protege a cada mascota con raíces inquebrantables.',
-      en: 'Hardens the body like stone and shields every pet with unbreakable roots.',
+      es: 'Vitalidad ancestral, piel de roble y raíces que sostienen la manada.',
+      en: 'Ancient vitality, oak-bark resilience, and roots that nourish your pack.',
     },
-    color: '#66BB6A',
-    accentColor: '#2E7D32',
-    stepBrute: (_lvl, milestone) => ({
-      hpPct: milestone ? 5 : 2,
-      armorPct: milestone ? 2 : 1,
+    color: '#2E7D32',
+    accentColor: '#66BB6A',
+    branchALabel: {
+      es: 'Coloso',
+      en: 'Colossus',
+    },
+    branchBLabel: {
+      es: 'Corteza',
+      en: 'Bark',
+    },
+    branchABrute: (notable) => ({
+      hpPct: notable ? 5 : 3,
     }),
-    stepPet: (_lvl, milestone) => ({
-      hpPct: milestone ? 5 : 2,
-      damagePct: milestone ? 2 : 1,
+    branchBBrute: (notable) => ({
+      armorPct: notable ? 3 : 2,
+      hpPct: notable ? 2 : 1,
+    }),
+    coreBrute: (kind) => ({
+      hpPct: kind === 'gold' ? 7 : 4,
+      armorPct: kind === 'gold' ? 4 : 2,
+    }),
+    stepPet: (_branch, notable) => ({
+      hpPct: notable ? 5 : 2,
+      damagePct: notable ? 1 : 0,
     }),
     skills: [
       {
@@ -559,8 +896,8 @@ export const PANTHEON_GODS_CATALOG: Record<GodName, PantheonGodDefinition> = {
           en: 'Living Bark',
         },
         description: {
-          es: 'Reduce porcentualmente el daño recibido por tu bruto y tus mascotas.',
-          en: 'Reduces percentage damage taken by your brute and pets.',
+          es: 'Reduce un 10% el daño recibido de todo impacto.',
+          en: 'Reduces incoming damage by 10%.',
         },
       },
       {
@@ -573,8 +910,8 @@ export const PANTHEON_GODS_CATALOG: Record<GodName, PantheonGodDefinition> = {
           en: 'Primordial Roots',
         },
         description: {
-          es: 'Aporta resistencia ante aturdimientos y regeneración terrestre.',
-          en: 'Grants stun resistance and earthy regeneration.',
+          es: 'Recuperas un 3% de PV al recibir golpes fuertes.',
+          en: 'Heal 3% max HP whenever taking a heavy hit.',
         },
       },
       {
@@ -584,11 +921,11 @@ export const PANTHEON_GODS_CATALOG: Record<GodName, PantheonGodDefinition> = {
         unlockLevel: 20,
         name: {
           es: 'Corazón de Titán',
-          en: 'Titan Heart',
+          en: 'Heart of the Titan',
         },
         description: {
-          es: 'Vitalidad colosal y armadura natural superior.',
-          en: 'Colossal vitality and superior natural armor.',
+          es: 'Fortaleza natural masiva compartida con tus mascotas.',
+          en: 'Massive natural fortitude shared with all your pets.',
         },
       },
     ],
@@ -596,19 +933,19 @@ export const PANTHEON_GODS_CATALOG: Record<GodName, PantheonGodDefinition> = {
       id: 'supreme_gaia_worldtree',
       god: 'gaia',
       name: {
-        es: 'Égida del Árbol del Mundo',
-        en: 'Worldtree Aegis',
+        es: 'Égida de la Madre Tierra',
+        en: 'Aegis of Mother Earth',
       },
       description: {
-        es: '+25% PV, +15% armadura divina y curación al recibir golpes.',
-        en: '+25% HP, +15% divine armor, and healing when struck.',
+        es: '+30% PV, +15% armadura y tus mascotas se vuelven casi indestructibles.',
+        en: '+30% HP, +15% armor, and dramatically tougher pets.',
       },
       bruteBonusesPct: {
-        hpPct: 25,
+        hpPct: 30,
         armorPct: 15,
       },
       petBonusesPct: {
-        hpPct: 30,
+        hpPct: 35,
         damagePct: 10,
       },
     },
@@ -621,23 +958,39 @@ export const PANTHEON_GODS_CATALOG: Record<GodName, PantheonGodDefinition> = {
       en: 'Apollo',
     },
     title: {
-      es: 'Sol Radiante',
-      en: 'Radiant Sun',
+      es: 'Heraldo Solar',
+      en: 'Solar Herald',
     },
     lore: {
-      es: 'Su luz solar restaura vitalidad turno tras turno y guía cada golpe al punto débil.',
-      en: 'His solar light restores vitality each turn and guides strikes to weak points.',
+      es: 'Luz curativa al inicio de cada turno y golpes precisos como el mediodía.',
+      en: 'Healing light at the start of every turn and strikes as exact as noon.',
     },
-    color: '#FFA726',
-    accentColor: '#F57C00',
-    stepBrute: (_lvl, milestone) => ({
-      accuracyPct: milestone ? 3 : 1,
-      critChancePct: milestone ? 3 : 1,
-      hpPct: milestone ? 3 : 1,
+    color: '#D4A017',
+    accentColor: '#FFD54F',
+    branchALabel: {
+      es: 'Llama Solar',
+      en: 'Solar Flame',
+    },
+    branchBLabel: {
+      es: 'Luz Sanadora',
+      en: 'Healing Light',
+    },
+    branchABrute: (notable) => ({
+      accuracyPct: notable ? 3 : 1,
+      strengthPct: notable ? 2 : 1,
     }),
-    stepPet: (_lvl, milestone) => ({
-      hpPct: milestone ? 3 : 1,
-      speedPct: milestone ? 3 : 1,
+    branchBBrute: (notable) => ({
+      hpPct: notable ? 3 : 2,
+      speedPct: notable ? 2 : 1,
+    }),
+    coreBrute: (kind) => ({
+      accuracyPct: kind === 'gold' ? 4 : 2,
+      hpPct: kind === 'gold' ? 5 : 3,
+      speedPct: kind === 'gold' ? 3 : 1,
+    }),
+    stepPet: (_branch, notable) => ({
+      hpPct: notable ? 3 : 1,
+      agilityPct: notable ? 2 : 1,
     }),
     skills: [
       {
@@ -650,12 +1003,12 @@ export const PANTHEON_GODS_CATALOG: Record<GodName, PantheonGodDefinition> = {
           en: 'Solar Grace',
         },
         description: {
-          es: 'Regeneración solar suave al inicio de cada turno.',
-          en: 'Gentle solar regeneration at the start of each turn.',
+          es: 'Regeneras un 2.5% de tus PV al inicio de cada turno.',
+          en: 'Regenerate 2.5% of max HP at the start of each turn.',
         },
       },
       {
-        id: 'apollo_blinding_flare',
+        id: 'apollo_solar_flare',
         god: 'apollo',
         tier: 'red',
         unlockLevel: 14,
@@ -664,8 +1017,8 @@ export const PANTHEON_GODS_CATALOG: Record<GodName, PantheonGodDefinition> = {
           en: 'Blinding Flare',
         },
         description: {
-          es: 'Aumenta tu precisión y reduce la puntería del rival.',
-          en: 'Boosts accuracy and lowers opponent aim.',
+          es: 'Aumenta tu precisión y complica la evasión enemiga.',
+          en: 'Boosts accuracy and disrupts enemy evasion.',
         },
       },
       {
@@ -678,8 +1031,8 @@ export const PANTHEON_GODS_CATALOG: Record<GodName, PantheonGodDefinition> = {
           en: 'Phoenix Radiance',
         },
         description: {
-          es: 'Pulso solar curativo reforzado al caer por debajo del 50% de PV.',
-          en: 'Empowered solar healing pulse below 50% HP.',
+          es: 'Estallido curativo de emergencia al caer bajo el 50% de vida.',
+          en: 'Emergency solar heal once you drop below 50% HP.',
         },
       },
     ],
@@ -687,20 +1040,20 @@ export const PANTHEON_GODS_CATALOG: Record<GodName, PantheonGodDefinition> = {
       id: 'supreme_apollo_supernova',
       god: 'apollo',
       name: {
-        es: 'Supernova Dorada',
-        en: 'Golden Supernova',
+        es: 'Cenizas del Fénix',
+        en: 'Ashes of the Phoenix',
       },
       description: {
-        es: 'Regeneración solar continua, +20% precisión y daño radiante adicional.',
-        en: 'Continuous solar regen, +20% accuracy, and bonus radiant strikes.',
+        es: 'Regeneración solar superior, +20% PV y +15% precisión absoluta.',
+        en: 'Superior solar regeneration, +20% HP, and +15% absolute accuracy.',
       },
       bruteBonusesPct: {
-        accuracyPct: 20,
-        critChancePct: 12,
-        hpPct: 15,
+        hpPct: 20,
+        accuracyPct: 15,
+        speedPct: 12,
       },
       petBonusesPct: {
-        hpPct: 15,
+        hpPct: 20,
         speedPct: 15,
       },
     },
@@ -713,23 +1066,39 @@ export const PANTHEON_GODS_CATALOG: Record<GodName, PantheonGodDefinition> = {
       en: 'Hades',
     },
     title: {
-      es: 'Soberano del Inframundo',
-      en: 'Sovereign of the Underworld',
+      es: 'Señor del Inframundo',
+      en: 'Lord of the Underworld',
     },
     lore: {
-      es: 'Envenena las armas con aguas del Estigia y drena la esencia de los condenados.',
-      en: 'Coats strikes in Styx venom and siphons the essence of doomed foes.',
+      es: 'El veneno del Estigia drena la fuerza vital de quien ose enfrentarte.',
+      en: 'Stygian venom drains the life force of all who dare oppose you.',
     },
-    color: '#AB47BC',
-    accentColor: '#6A1B9A',
-    stepBrute: (_lvl, milestone) => ({
-      strengthPct: milestone ? 3 : 1,
-      hpPct: milestone ? 3 : 1,
-      critChancePct: milestone ? 2 : 1,
+    color: '#6A1B9A',
+    accentColor: '#BA68C8',
+    branchALabel: {
+      es: 'Plaga del Estigia',
+      en: 'Stygian Plague',
+    },
+    branchBLabel: {
+      es: 'Cosecha de Almas',
+      en: 'Soul Harvest',
+    },
+    branchABrute: (notable) => ({
+      agilityPct: notable ? 3 : 2,
+      speedPct: notable ? 2 : 1,
     }),
-    stepPet: (_lvl, milestone) => ({
-      damagePct: milestone ? 4 : 2,
-      hpPct: milestone ? 2 : 1,
+    branchBBrute: (notable) => ({
+      critChancePct: notable ? 2 : 1,
+      strengthPct: notable ? 3 : 1,
+    }),
+    coreBrute: (kind) => ({
+      strengthPct: kind === 'gold' ? 4 : 2,
+      agilityPct: kind === 'gold' ? 4 : 2,
+      critChancePct: kind === 'gold' ? 3 : 1,
+    }),
+    stepPet: (_branch, notable) => ({
+      damagePct: notable ? 3 : 2,
+      agilityPct: notable ? 2 : 1,
     }),
     skills: [
       {
@@ -742,8 +1111,8 @@ export const PANTHEON_GODS_CATALOG: Record<GodName, PantheonGodDefinition> = {
           en: 'Styx Toxin',
         },
         description: {
-          es: 'Tus ataques envenenan al enemigo durante 2–3 turnos.',
-          en: 'Your strikes poison the enemy for 2–3 turns.',
+          es: 'Tus impactos envenenan al enemigo durante 2 turnos.',
+          en: 'Your hits poison the enemy for 2 turns.',
         },
       },
       {
@@ -756,8 +1125,8 @@ export const PANTHEON_GODS_CATALOG: Record<GodName, PantheonGodDefinition> = {
           en: 'Soul Siphon',
         },
         description: {
-          es: 'Drena vida del enemigo cada vez que sufre veneno.',
-          en: 'Drains health whenever an enemy suffers poison damage.',
+          es: 'El daño de veneno te cura un 50% de lo infligido.',
+          en: 'Poison damage heals you for 50% of the damage dealt.',
         },
       },
       {
@@ -770,8 +1139,8 @@ export const PANTHEON_GODS_CATALOG: Record<GodName, PantheonGodDefinition> = {
           en: 'Lord of Shadows',
         },
         description: {
-          es: 'Veneno corrosivo superior y remate espectral contra rivales debilitados.',
-          en: 'Superior corrosive poison and spectral execute vs weakened foes.',
+          es: '+20% de daño contra objetivos envenenados y mascotas sombrías.',
+          en: '+20% damage against poisoned targets and empowered shadow pets.',
         },
       },
     ],
@@ -779,21 +1148,21 @@ export const PANTHEON_GODS_CATALOG: Record<GodName, PantheonGodDefinition> = {
       id: 'supreme_hades_reaper',
       god: 'hades',
       name: {
-        es: 'Guadaña del Tártaro',
-        en: 'Scythe of Tartarus',
+        es: 'Pacto del Inframundo',
+        en: 'Pact of the Underworld',
       },
       description: {
-        es: 'Peste perpetua, robo de vida divino y +20% fuerza/daño de mascotas.',
-        en: 'Perpetual plague, divine lifesteal, and +20% strength/pet damage.',
+        es: 'Veneno prolongado de 3 turnos con drenaje letal y +20% agilidad.',
+        en: 'Extended 3-turn poison with lethal life drain and +20% agility.',
       },
       bruteBonusesPct: {
-        strengthPct: 20,
-        critChancePct: 10,
-        hpPct: 15,
+        agilityPct: 20,
+        critChancePct: 8,
+        strengthPct: 15,
       },
       petBonusesPct: {
         damagePct: 20,
-        hpPct: 15,
+        agilityPct: 15,
       },
     },
   }),
@@ -805,23 +1174,39 @@ export const PANTHEON_GODS_CATALOG: Record<GodName, PantheonGodDefinition> = {
       en: 'Athena',
     },
     title: {
-      es: 'Égida Estratégica',
-      en: 'Strategic Aegis',
+      es: 'Guardiana de la Égida',
+      en: 'Guardian of the Aegis',
     },
     lore: {
-      es: 'Conjura escudos divinos que absorben los golpes más duros y castigan al atacante.',
-      en: 'Summons divine shields that absorb crushing blows and punish attackers.',
+      es: 'Su escudo sagrado desvía los golpes letales y responde con disciplina.',
+      en: 'Her sacred shield deflects lethal blows and answers with discipline.',
     },
-    color: '#42A5F5',
-    accentColor: '#1565C0',
-    stepBrute: (_lvl, milestone) => ({
-      blockPct: milestone ? 3 : 1,
-      evasionPct: milestone ? 2 : 1,
-      counterPct: milestone ? 2 : 1,
+    color: '#00838F',
+    accentColor: '#4DD0E1',
+    branchALabel: {
+      es: 'Muralla',
+      en: 'Bulwark',
+    },
+    branchBLabel: {
+      es: 'Estratega',
+      en: 'Strategist',
+    },
+    branchABrute: (notable) => ({
+      blockPct: notable ? 3 : 1,
+      armorPct: notable ? 2 : 1,
     }),
-    stepPet: (_lvl, milestone) => ({
-      hpPct: milestone ? 3 : 1,
-      agilityPct: milestone ? 3 : 1,
+    branchBBrute: (notable) => ({
+      counterPct: notable ? 3 : 1,
+      accuracyPct: notable ? 2 : 1,
+    }),
+    coreBrute: (kind) => ({
+      blockPct: kind === 'gold' ? 4 : 2,
+      armorPct: kind === 'gold' ? 3 : 2,
+      counterPct: kind === 'gold' ? 3 : 1,
+    }),
+    stepPet: (_branch, notable) => ({
+      hpPct: notable ? 3 : 1,
+      damagePct: notable ? 2 : 1,
     }),
     skills: [
       {
@@ -834,8 +1219,8 @@ export const PANTHEON_GODS_CATALOG: Record<GodName, PantheonGodDefinition> = {
           en: 'Aegis Barrier',
         },
         description: {
-          es: 'Escudo divino que absorbe parte del primer golpe fuerte del combate.',
-          en: 'Divine shield that absorbs part of the first heavy hit in combat.',
+          es: 'Un escudo divino absorbe el 45% del primer golpe fuerte.',
+          en: 'A divine shield absorbs 45% of the first heavy hit.',
         },
       },
       {
@@ -848,8 +1233,8 @@ export const PANTHEON_GODS_CATALOG: Record<GodName, PantheonGodDefinition> = {
           en: 'Tactical Riposte',
         },
         description: {
-          es: 'Eleva el bloqueo y recarga periódicamente el Escudo Divino.',
-          en: 'Raises block and periodically recharges the Divine Shield.',
+          es: 'El Escudo Divino se recarga cada 3 turnos durante el combate.',
+          en: 'The Divine Shield recharges every 3 turns during combat.',
         },
       },
       {
@@ -862,8 +1247,8 @@ export const PANTHEON_GODS_CATALOG: Record<GodName, PantheonGodDefinition> = {
           en: 'Unbreakable Bastion',
         },
         description: {
-          es: 'Mayor absorción del Escudo Divino para tu bruto y sus mascotas.',
-          en: 'Stronger Divine Shield absorption for your brute and pets.',
+          es: 'El Escudo absorbe un 60% de daño y protege tu estrategia.',
+          en: 'Shield absorbs 60% of heavy hits and fortifies your stance.',
         },
       },
     ],
@@ -871,21 +1256,21 @@ export const PANTHEON_GODS_CATALOG: Record<GodName, PantheonGodDefinition> = {
       id: 'supreme_athena_invictus',
       god: 'athena',
       name: {
-        es: 'Égida Invicta',
-        en: 'Invictus Aegis',
+        es: 'Sabiduría de la Guerra',
+        en: 'Wisdom of War',
       },
       description: {
-        es: 'Barrera divina recurrente, +15% bloqueo/evasión y contraataque magistral.',
-        en: 'Recurring divine barrier, +15% block/evasion, and master counterattacks.',
+        es: 'Escudo divino casi constante (75% absorción), +15% bloqueo y contraataque.',
+        en: 'Frequent divine shield (75% absorption), +15% block, and counter.',
       },
       bruteBonusesPct: {
         blockPct: 15,
-        evasionPct: 15,
-        counterPct: 15,
+        armorPct: 15,
+        counterPct: 12,
       },
       petBonusesPct: {
         hpPct: 20,
-        agilityPct: 20,
+        damagePct: 15,
       },
     },
   }),
@@ -897,23 +1282,39 @@ export const PANTHEON_GODS_CATALOG: Record<GodName, PantheonGodDefinition> = {
       en: 'Poseidon',
     },
     title: {
-      es: 'Furia de los Mares',
-      en: 'Fury of the Seas',
+      es: 'Soberano de las Mareas',
+      en: 'Sovereign of the Tides',
     },
     lore: {
-      es: 'Marea imparable de agilidad, combos encadenados y contraataques oceánicos.',
-      en: 'Unstoppable tide of agility, chained combos, and oceanic counterattacks.',
+      es: 'Fluye como el océano: esquiva con gracia y devuelve olas implacables.',
+      en: 'Flow like the ocean: evade with grace and answer with relentless waves.',
     },
-    color: '#26C6DA',
-    accentColor: '#00838F',
-    stepBrute: (_lvl, milestone) => ({
-      agilityPct: milestone ? 4 : 2,
-      comboPct: milestone ? 2 : 1,
-      speedPct: milestone ? 2 : 1,
+    color: '#0277BD',
+    accentColor: '#26C6DA',
+    branchALabel: {
+      es: 'Marea Veloz',
+      en: 'Swift Tide',
+    },
+    branchBLabel: {
+      es: 'Oleaje Brutal',
+      en: 'Brutal Surge',
+    },
+    branchABrute: (notable) => ({
+      agilityPct: notable ? 3 : 2,
+      evasionPct: notable ? 2 : 1,
     }),
-    stepPet: (_lvl, milestone) => ({
-      agilityPct: milestone ? 4 : 2,
-      speedPct: milestone ? 3 : 1,
+    branchBBrute: (notable) => ({
+      speedPct: notable ? 3 : 1,
+      comboPct: notable ? 2 : 1,
+    }),
+    coreBrute: (kind) => ({
+      agilityPct: kind === 'gold' ? 5 : 3,
+      evasionPct: kind === 'gold' ? 3 : 1,
+      comboPct: kind === 'gold' ? 3 : 1,
+    }),
+    stepPet: (_branch, notable) => ({
+      agilityPct: notable ? 4 : 2,
+      speedPct: notable ? 3 : 1,
     }),
     skills: [
       {
@@ -963,8 +1364,8 @@ export const PANTHEON_GODS_CATALOG: Record<GodName, PantheonGodDefinition> = {
       id: 'supreme_poseidon_leviathan',
       god: 'poseidon',
       name: {
-        es: 'Maremoto del Leviatán',
-        en: 'Leviathan Surge',
+        es: 'Tsunami Abisal',
+        en: 'Abyssal Tsunami',
       },
       description: {
         es: 'Contraataque oceánico devastador, +20% agilidad y dominio de iniciativa.',
@@ -1022,6 +1423,116 @@ export const getTotalDivinePointsForLevel = (level: number): number => {
   );
 };
 
+export const getAllGodNodeIds = (god: GodName): string[] => (
+  PANTHEON_GODS_CATALOG[god].nodes.map((node) => node.id)
+);
+
+/**
+ * Normalizes a God's unlocked node list and backfills legacy rows whose numeric
+ * `level` predates the `unlockedNodeIds` graph column.
+ */
+export const resolveUnlockedGodNodeIds = (
+  god: GodName,
+  level: number,
+  unlockedNodeIds?: readonly string[],
+): string[] => {
+  const definition = PANTHEON_GODS_CATALOG[god];
+  const validIds = new Set(definition.nodes.map((node) => node.id));
+  const result: string[] = [];
+  const seen = new Set<string>();
+
+  if (unlockedNodeIds) {
+    for (const rawId of unlockedNodeIds) {
+      if (validIds.has(rawId) && !seen.has(rawId)) {
+        seen.add(rawId);
+        result.push(rawId);
+      }
+    }
+  }
+
+  const clampedLevel = Math.max(0, Math.min(PANTHEON_GOD_MAX_TREE_LEVEL, Math.floor(level)));
+
+  if (result.length < clampedLevel) {
+    for (const node of definition.nodes) {
+      if (result.length >= clampedLevel) {
+        break;
+      }
+
+      if (!seen.has(node.id)) {
+        seen.add(node.id);
+        result.push(node.id);
+      }
+    }
+  }
+
+  return result;
+};
+
+/**
+ * Authoritative graph connectivity and milestone validation (Blue 7, Red 14, Gold 20).
+ */
+export const canUnlockGodNode = (
+  god: GodName,
+  unlockedNodeIds: readonly string[],
+  nodeId: string,
+): { ok: boolean; reason?: string } => {
+  const definition = PANTHEON_GODS_CATALOG[god];
+  const node = definition.nodes.find((entry) => entry.id === nodeId);
+
+  if (!node) {
+    return {
+      ok: false,
+      reason: `Node ${nodeId} does not belong to ${god}`,
+    };
+  }
+
+  const unlockedSet = new Set(unlockedNodeIds);
+
+  if (unlockedSet.has(nodeId)) {
+    return {
+      ok: false,
+      reason: `Node ${nodeId} is already unlocked`,
+    };
+  }
+
+  const hasParent = node.edges.length === 0
+    || node.edges.some((parentId) => unlockedSet.has(parentId));
+
+  if (!hasParent) {
+    return {
+      ok: false,
+      reason: `Node ${nodeId} is not connected to an unlocked parent node`,
+    };
+  }
+
+  if (
+    node.milestoneRequiredCount !== undefined
+    && unlockedSet.size < node.milestoneRequiredCount
+  ) {
+    return {
+      ok: false,
+      reason: `Node ${nodeId} requires ${node.milestoneRequiredCount} unlocked nodes in ${god}`,
+    };
+  }
+
+  return { ok: true };
+};
+
+export const getNextAutoUnlockableGodNode = (
+  god: GodName,
+  unlockedNodeIds: readonly string[],
+): PantheonGodNodeDefinition | null => {
+  const definition = PANTHEON_GODS_CATALOG[god];
+
+  for (const node of definition.nodes) {
+    if (canUnlockGodNode(god, unlockedNodeIds, node.id).ok) {
+      return node;
+    }
+  }
+
+  return null;
+};
+
 export const getGodProgressLevelsMap = (
   rows: readonly Pick<BruteGodProgressDTO, 'god' | 'level'>[] | undefined,
 ): Partial<Record<GodName, number>> => {
@@ -1038,12 +1549,29 @@ export const getGodProgressLevelsMap = (
   return levels;
 };
 
+export const getGodUnlockedNodesMap = (
+  rows: readonly Pick<BruteGodProgressDTO, 'god' | 'level' | 'unlockedNodeIds'>[] | undefined,
+): Partial<Record<GodName, string[]>> => {
+  const map: Partial<Record<GodName, string[]>> = {};
+
+  if (!rows) {
+    return map;
+  }
+
+  for (const row of rows) {
+    map[row.god] = resolveUnlockedGodNodeIds(row.god, row.level, row.unlockedNodeIds);
+  }
+
+  return map;
+};
+
 export const aggregatePantheonGodBonuses = (
   godLevels: Partial<Record<GodName, number>>,
   options: {
     isGodState?: boolean;
     isFallenGod?: boolean;
     supremeSkill?: string | null;
+    godUnlockedNodes?: Partial<Record<GodName, string[]>>;
   } = {},
 ): PantheonAggregatedBonuses => {
   const bruteBonusesPct = emptyBruteBonuses();
@@ -1057,15 +1585,22 @@ export const aggregatePantheonGodBonuses = (
       Math.min(PANTHEON_GOD_MAX_TREE_LEVEL, Math.floor(godLevels[god] ?? 0)),
     );
 
-    if (level <= 0) {
+    const unlockedIds = resolveUnlockedGodNodeIds(
+      god,
+      level,
+      options.godUnlockedNodes?.[god],
+    );
+
+    if (unlockedIds.length === 0) {
       continue;
     }
 
+    const unlockedSet = new Set(unlockedIds);
     const definition = PANTHEON_GODS_CATALOG[god];
 
     for (const node of definition.nodes) {
-      if (node.level > level) {
-        break;
+      if (!unlockedSet.has(node.id)) {
+        continue;
       }
 
       addBruteBonuses(bruteBonusesPct, node.bruteBonusesPct);

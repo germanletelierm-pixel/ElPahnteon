@@ -1400,15 +1400,16 @@ model LevelUpOffer {
 }
 
 model BruteGodProgress {
-  id          String    @id @unique @default(dbgenerated("uuid_generate_v4()")) @db.Uuid
-  brute       Brute     @relation(fields: [bruteId], references: [id], onDelete: Cascade)
-  bruteId     String    @db.Uuid
-  god         GodName
-  level       Int       @default(0)
-  completedAt DateTime? @db.Timestamptz(3)
-  order       Int
-  createdAt   DateTime  @default(now()) @db.Timestamptz(3)
-  updatedAt   DateTime  @updatedAt @db.Timestamptz(3)
+  id              String    @id @unique @default(dbgenerated("uuid_generate_v4()")) @db.Uuid
+  brute           Brute     @relation(fields: [bruteId], references: [id], onDelete: Cascade)
+  bruteId         String    @db.Uuid
+  god             GodName
+  level           Int       @default(0)
+  unlockedNodeIds String[]  @default([])
+  completedAt     DateTime? @db.Timestamptz(3)
+  order           Int
+  createdAt       DateTime  @default(now()) @db.Timestamptz(3)
+  updatedAt       DateTime  @updatedAt @db.Timestamptz(3)
 
   @@unique([bruteId, god])
   @@index([bruteId, order])

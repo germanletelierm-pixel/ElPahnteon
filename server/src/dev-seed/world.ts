@@ -1,5 +1,6 @@
 import {
   ARENA_OPPONENTS_COUNT,
+  getAllGodNodeIds,
   getBruteHP,
   getCalculatedBrute,
   getRandomBody,
@@ -278,6 +279,7 @@ export const seedWorld = async (
         bruteId: god1000.id,
         god,
         level: 20,
+        unlockedNodeIds: getAllGodNodeIds(god),
         completedAt: now,
         order: orderIdx + 1,
       },
