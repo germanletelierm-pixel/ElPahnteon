@@ -1,7 +1,7 @@
-import { getPantheonTitleById } from '@labrute/core';
+import { getPantheonTitleById, PANTHEON_MAX_ARMOR_CAP } from '@labrute/core';
 import type { DetailedFighter } from '../utils/fight/generateFight.js';
 
-const ARMOR_CAP = 0.65;
+const getTempo = (speed: number) => 0.10 + (20 / Math.max(1, 10 + (speed * 1.5))) * 0.90;
 
 export const getValidatedEquippedTitle = (brute: {
   equippedTitle: string | null;
@@ -51,14 +51,15 @@ export const applyTitlePreCombatToBrute = (
 
   if (bonuses.speedPct) {
     fighter.speed = Math.max(1, Math.round(fighter.speed * (1 + (bonuses.speedPct / 100))));
+    fighter.tempo = getTempo(fighter.speed);
   }
 
   if (bonuses.critChancePct) {
-    fighter.criticalChance += bonuses.critChancePct / 100;
+    fighter.criticalChance = Math.min(0.95, fighter.criticalChance + (bonuses.critChancePct / 100));
   }
 
   if (bonuses.armorPct) {
-    fighter.armor = Math.min(ARMOR_CAP, fighter.armor + (bonuses.armorPct / 100));
+    fighter.armor = Math.min(PANTHEON_MAX_ARMOR_CAP, fighter.armor + (bonuses.armorPct / 100));
   }
 };
 
@@ -82,5 +83,6 @@ export const applyTitlePreCombatToPet = (
   petFighter.strength = Math.max(1, Math.round(petFighter.strength * mult));
   petFighter.agility = Math.max(1, Math.round(petFighter.agility * mult));
   petFighter.speed = Math.max(1, Math.round(petFighter.speed * mult));
+  petFighter.tempo = getTempo(petFighter.speed);
   petFighter.baseDamage = Math.max(1, Math.round(petFighter.baseDamage * mult));
 };

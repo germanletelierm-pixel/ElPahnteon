@@ -110,7 +110,8 @@ export const applyPantheonSkillOnHitEffects = ({
 
   if (bloodlust && fighter.hp > 0 && fighter.hp < fighter.maxHp) {
     const ratio = ExtraTieredSkillData[SkillName.bloodlust]?.[bloodlust.tier - 1] ?? 0.12;
-    const rawHeal = Math.max(1, Math.floor(dealt * ratio));
+    const healMult = 1 + ((fighter.pantheonHealingBonusPct ?? 0) / 100);
+    const rawHeal = Math.max(1, Math.floor(dealt * ratio * healMult));
     const heal = Math.min(rawHeal, fighter.maxHp - fighter.hp);
 
     if (heal > 0) {

@@ -443,7 +443,12 @@ const healFighter = (
   updateStats(stats, fighter.id, 'hpHealed', amount);
 };
 
-const increaseInitiative = (chaos: boolean, fighter: DetailedFighter, multiplicator = 1) => {
+const increaseInitiative = (
+  chaos: boolean,
+  fighter: DetailedFighter,
+  multiplicator = 1,
+  pantheonEnabled = false,
+) => {
   const random = randomBetween(0, 10);
 
   let tempo = getFighterStat(chaos, fighter, 'tempo')
@@ -459,6 +464,11 @@ const increaseInitiative = (chaos: boolean, fighter: DetailedFighter, multiplica
 
   // Apply hit speed modifier
   tempo *= 1 - fighter.hitSpeed;
+
+  // Gaia Primordial Roots slow down the rooted opponent.
+  if (pantheonEnabled && fighter.gaiaRootedTurns && fighter.gaiaRootedTurns > 0) {
+    tempo *= 1.12;
+  }
 
   fighter.initiative += tempo * multiplicator;
 };
@@ -2022,6 +2032,11 @@ const evade = (
     opponentEvasion += getSkillScaledStat(chaos, opponent.skills[SkillName.survival], FightStat.EVASION, 'percent');
   }
 
+  // Gaia Primordial Roots reduce the rooted opponent's evasion.
+  if (pantheonEnabled && opponent.gaiaRootedTurns && opponent.gaiaRootedTurns > 0) {
+    opponentEvasion -= 0.08;
+  }
+
   // Get agility difference (-40 > diff > 40)
   const agilityDifference = Math.min(
     Math.max(
@@ -2683,7 +2698,7 @@ const executeFighterTurn = (
       healFighter(stats, target, amount);
     },
     advanceInitiative: () => {
-      increaseInitiative(chaos, fighter, 1);
+      increaseInitiative(chaos, fighter, 1, !!fightData.pantheon?.enabled);
     },
   })) {
     return;
@@ -2905,7 +2920,7 @@ const executeFighterTurn = (
             }
 
             // Fighter only loses half a turn of initiative
-            increaseInitiative(chaos, fighter, 0.5);
+            increaseInitiative(chaos, fighter, 0.5, !!fightData.pantheon?.enabled);
 
             // Cancel turn
             return;
@@ -3193,7 +3208,7 @@ const executeFighterTurn = (
     }
   }
 
-  increaseInitiative(chaos, fighter);
+  increaseInitiative(chaos, fighter, 1, !!fightData.pantheon?.enabled);
 };
 
 const advanceRewindInitiative = (fighter: DetailedFighter, fightData: DetailedFight) => {
