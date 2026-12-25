@@ -36,6 +36,7 @@ import {
   PantheonAuthLoginRequest,
   PantheonAuthLogoutResponse,
   PantheonAuthRegisterRequest,
+  PantheonGodsStateResponse,
   PantheonLevelUpChooseResponse,
   PantheonLevelUpOfferResponse,
   PantheonLevelUpRerollRequest,
@@ -67,7 +68,7 @@ import {
 } from '@labrute/core';
 import {
   Brute, BruteReportReason, BruteReportStatus,
-  Gender, InventoryItemType, Lang, PetName, SkillName, WeaponName,
+  Gender, GodName, InventoryItemType, Lang, PetName, SkillName, WeaponName,
 } from '@labrute/prisma';
 import { Fetch } from './Fetch';
 import { GetResult } from '@fingerprintjs/fingerprintjs';
@@ -459,6 +460,24 @@ export const Server = {
     }) => Fetch<PantheonTrainingDummyResponse>(
       '/api/pantheon/training-dummy',
       payload,
+      'POST',
+    ),
+    getGods: (name: string) => Fetch<PantheonGodsStateResponse>(
+      `/api/pantheon/brute/${encodeURIComponent(name)}/gods`,
+    ),
+    selectGod: (name: string, god: GodName) => Fetch<PantheonGodsStateResponse>(
+      `/api/pantheon/brute/${encodeURIComponent(name)}/gods/select`,
+      { god },
+      'POST',
+    ),
+    upgradeGod: (name: string) => Fetch<PantheonGodsStateResponse>(
+      `/api/pantheon/brute/${encodeURIComponent(name)}/gods/upgrade`,
+      {},
+      'POST',
+    ),
+    chooseSupreme: (name: string, supremeSkill: string) => Fetch<PantheonGodsStateResponse>(
+      `/api/pantheon/brute/${encodeURIComponent(name)}/gods/supreme`,
+      { supremeSkill },
       'POST',
     ),
   },

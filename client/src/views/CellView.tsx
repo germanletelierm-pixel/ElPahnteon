@@ -5,8 +5,11 @@ import {
   keys,
   normalizePantheonWeaponBelt,
   PANTHEON_MAX_BELT_WEAPONS,
+  PantheonGodsStateResponse,
 } from '@labrute/core';
-import { BruteReportReason, WeaponName } from '@labrute/prisma';
+import {
+  BruteReportReason, GodName, WeaponName,
+} from '@labrute/prisma';
 import {
   GpsFixed, History, NavigateBefore, NavigateNext, Policy, Shield,
 } from '@mui/icons-material';
@@ -43,6 +46,8 @@ import { useServer } from '../hooks/useServer';
 import { catchError } from '../utils/catchError';
 import { WeaponBeltDialog } from '../pantheon/WeaponBeltDialog';
 import { TrainingDummyDialog } from '../pantheon/TrainingDummyDialog';
+import { CellDivineSkillsTray } from '../pantheon/CellDivineSkillsTray';
+import { PantheonAltarDialog } from '../pantheon/PantheonAltarDialog';
 import { PANTHEON_UI } from '../pantheon/pantheonUiTheme';
 
 /**
@@ -70,6 +75,7 @@ export const CellView = () => {
   const { data: logs } = useStateAsync([], Server.Log.list, bruteName || '');
   const [beltDialogOpen, setBeltDialogOpen] = useState(false);
   const [dummyDialogOpen, setDummyDialogOpen] = useState(false);
+  const [altarDialogOpen, setAltarDialogOpen] = useState(false);
 
   const ownedWeapons = useMemo(() => (brute ? keys(brute.weapons) : []), [brute]);
 
@@ -92,6 +98,34 @@ export const CellView = () => {
       brutes: data.brutes.map((b) => (b.id === brute.id ? {
         ...b,
         weaponBelt: savedBelt,
+      } : b)),
+    } : null));
+  }, [brute, updateBrute, updateData]);
+
+  const handleGodsUpdated = useCallback((godState: PantheonGodsStateResponse) => {
+    if (!brute) {
+      return;
+    }
+
+    const patch = {
+      activeGod: godState.activeGod as GodName | null,
+      supremeSkill: godState.supremeSkill,
+      isGodState: godState.isGodState,
+      isFallenGod: godState.isFallenGod,
+      fallenGodRitualWins: godState.fallenGodRitualWins,
+      godProgress: godState.progress,
+    };
+
+    updateBrute((prev) => (prev ? {
+      ...prev,
+      ...patch,
+    } : null));
+
+    updateData((data) => (data ? {
+      ...data,
+      brutes: data.brutes.map((b) => (b.id === brute.id ? {
+        ...b,
+        ...patch,
       } : b)),
     } : null));
   }, [brute, updateBrute, updateData]);
@@ -314,7 +348,15 @@ export const CellView = () => {
           confirmReset={confirmReset}
           onOpenWeaponBelt={() => setBeltDialogOpen(true)}
           onOpenTrainingDummy={() => setDummyDialogOpen(true)}
+          onOpenAltar={() => setAltarDialogOpen(true)}
           weaponBeltCount={effectiveBeltCount}
+        />
+        <PantheonAltarDialog
+          open={altarDialogOpen}
+          onClose={() => setAltarDialogOpen(false)}
+          bruteName={brute.name}
+          isOwner={Boolean(owner)}
+          onUpdated={handleGodsUpdated}
         />
         {owner && (
           <>
@@ -444,6 +486,11 @@ export const CellView = () => {
                 )}
                 {/* SKILLS */}
                 <CellSkills />
+                {/* DIVINE SKILLS (PANTHEON) */}
+                <CellDivineSkillsTray
+                  brute={brute}
+                  onOpenAltar={() => setAltarDialogOpen(true)}
+                />
                 {/* PETS */}
                 <CellPets sx={{ mt: 2 }} />
               </Box>
@@ -577,6 +624,13 @@ export const CellView = () => {
             />
           </>
         )}
+        <PantheonAltarDialog
+          open={altarDialogOpen}
+          onClose={() => setAltarDialogOpen(false)}
+          bruteName={brute.name}
+          isOwner={Boolean(owner)}
+          onUpdated={handleGodsUpdated}
+        />
       </Page>
     ));
 };

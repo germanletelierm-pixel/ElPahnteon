@@ -1213,6 +1213,7 @@ export type TieredPerks = {
   skills: Partial<Record<SkillName, number>>;
   pets: Partial<Record<PetName, number>>;
   brutePets?: BrutePetProgress[];
+  godProgress?: BruteGodProgressDTO[];
   /* Only used to display the random weapon differently in the brute cell */
   randomWeapon?: WeaponName;
   /* Only used to display the random skill differently in the brute cell */

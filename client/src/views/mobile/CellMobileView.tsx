@@ -25,6 +25,7 @@ import { Text } from '../../components/Text';
 import { useAuth } from '../../hooks/useAuth';
 import { useBrute } from '../../hooks/useBrute';
 import { AdSlot } from '../../pantheon/AdSlot';
+import { CellDivineSkillsTray } from '../../pantheon/CellDivineSkillsTray';
 import { PANTHEON_UI } from '../../pantheon/pantheonUiTheme';
 import { keys, PANTHEON_MAX_BELT_WEAPONS } from '@labrute/core';
 
@@ -36,6 +37,7 @@ export type CellMobileViewProps = {
   confirmReset: () => void;
   onOpenWeaponBelt: () => void;
   onOpenTrainingDummy: () => void;
+  onOpenAltar: () => void;
   weaponBeltCount: number;
 }
 
@@ -47,6 +49,7 @@ export const CellMobileView = ({
   confirmReset,
   onOpenWeaponBelt,
   onOpenTrainingDummy,
+  onOpenAltar,
   weaponBeltCount,
 }: CellMobileViewProps) => {
   const { t } = useTranslation('cell');
@@ -141,6 +144,11 @@ export const CellMobileView = ({
             )}
             {/* SKILLS */}
             <CellSkills />
+            {/* DIVINE SKILLS (PANTHEON) */}
+            <CellDivineSkillsTray
+              brute={brute}
+              onOpenAltar={onOpenAltar}
+            />
           </Box>
         </Grid>
         <Grid item xs={12} sm={6} order={isXs ? 2 : 0}>

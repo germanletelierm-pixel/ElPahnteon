@@ -1,9 +1,12 @@
 import {
-  ARENA_OPPONENTS_COUNT, getCalculatedBrute, getXPNeeded,
+  ARENA_OPPONENTS_COUNT,
+  getCalculatedBrute,
+  getXPNeeded,
+  PANTHEON_GOD_ORDER,
 } from '@labrute/core';
 import {
   AchievementName, BossName, Brute, BruteReportStatus, ClanPermission, ClanWarStatus, ClanWarType,
-  DestinyChoiceType, EventStatus, FightModifier, InventoryItemType, Lang, LogType,
+  DestinyChoiceType, EventStatus, FightModifier, GodName, InventoryItemType, Lang, LogType,
   MultipleAccountCaseDecision, NotificationSeverity, PetName, Prisma, PrismaClient,
   SkillName, StatsGranularity, TournamentType, UserLogType, WeaponName,
 } from '@labrute/prisma';
@@ -191,6 +194,84 @@ export const seedWorld = async (
     willBeDeletedAt: day(7),
     deletionReason: 'Development moderation',
   });
+
+  // Pantheon Phase 2 showcase brutes: Lv 60 Altar tester & Lv 1000 God-State Zeus tester.
+  await playable('PanteonLv60', 60, {
+    gender: 'male',
+    favorite: true,
+    skills: [
+      SkillName.lightningReflexes,
+      SkillName.bloodlust,
+      SkillName.packLeader,
+      SkillName.venomBlade,
+    ],
+    pets: [PetName.dog1, PetName.panther],
+    weapons: [WeaponName.sword, WeaponName.scimitar, WeaponName.halbard],
+    weaponBelt: [WeaponName.sword, WeaponName.scimitar, WeaponName.halbard],
+    hpStat: 450,
+    hpValue: 450,
+    strengthStat: 45,
+    strengthValue: 45,
+    agilityStat: 35,
+    agilityValue: 35,
+    speedStat: 38,
+    speedValue: 38,
+  });
+
+  const god1000 = await playable('ZeusDios1000', 1000, {
+    gender: 'male',
+    favorite: true,
+    activeGod: GodName.zeus,
+    supremeSkill: 'supreme_zeus_wrath',
+    isGodState: true,
+    isFallenGod: false,
+    fallenGodRitualWins: 0,
+    lastActiveAt: now,
+    skills: [
+      SkillName.lightningReflexes,
+      SkillName.bloodlust,
+      SkillName.ironWill,
+      SkillName.venomBlade,
+      SkillName.stoneSkin,
+      SkillName.packLeader,
+      SkillName.executioner,
+    ],
+    pets: [PetName.dog1, PetName.panther, PetName.bear],
+    weapons: [WeaponName.sword, WeaponName.scimitar, WeaponName.trident, WeaponName.whip],
+    weaponBelt: [WeaponName.sword, WeaponName.scimitar, WeaponName.trident, WeaponName.whip],
+    hpStat: 2400,
+    hpValue: 2400,
+    strengthStat: 180,
+    strengthValue: 180,
+    agilityStat: 140,
+    agilityValue: 140,
+    speedStat: 165,
+    speedValue: 165,
+  });
+
+  for (const [orderIdx, god] of PANTHEON_GOD_ORDER.entries()) {
+    await db.bruteGodProgress.create({
+      data: {
+        bruteId: god1000.id,
+        god,
+        level: 20,
+        completedAt: now,
+        order: orderIdx + 1,
+      },
+    });
+  }
+
+  for (const pet of [PetName.dog1, PetName.panther, PetName.bear]) {
+    await db.brutePet.create({
+      data: {
+        bruteId: god1000.id,
+        pet,
+        level: 50,
+        xp: 0,
+      },
+    });
+  }
+
   await db.brute.update({
     where: { id: novice.id },
     data: {
