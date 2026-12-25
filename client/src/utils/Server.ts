@@ -41,6 +41,7 @@ import {
   PantheonLevelUpOfferResponse,
   PantheonLevelUpRerollRequest,
   PantheonTrainingDummyResponse,
+  PantheonUpdateThemeResponse,
   PantheonUpdateWeaponBeltResponse,
   ServerHookBrute,
   ServerReadyResponse,
@@ -478,6 +479,16 @@ export const Server = {
     chooseSupreme: (name: string, supremeSkill: string) => Fetch<PantheonGodsStateResponse>(
       `/api/pantheon/brute/${encodeURIComponent(name)}/gods/supreme`,
       { supremeSkill },
+      'POST',
+    ),
+    setTheme: (themeId: string) => Fetch<PantheonUpdateThemeResponse>(
+      '/api/pantheon/user/theme',
+      { themeId },
+      'PUT',
+    ),
+    unlockTheme: (themeId: string) => Fetch<PantheonUpdateThemeResponse>(
+      '/api/pantheon/user/theme/unlock',
+      { themeId },
       'POST',
     ),
   },

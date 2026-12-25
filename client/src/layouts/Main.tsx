@@ -2,6 +2,7 @@ import {
   getFightsLeft,
   getGoldNeededForNewBrute,
   PANTHEON_FIGHT_SPEEDS,
+  PantheonCellThemeId,
   PantheonFightSpeed,
   UserUpdateSettingsRequest,
 } from '@labrute/core';
@@ -53,6 +54,8 @@ import {
   parseStoredFightSpeed,
 } from '../pantheon/fightSpeed';
 import { AuthDialog } from '../pantheon/AuthDialog';
+import { CellBackdropLayer } from '../pantheon/CellBackdropLayer';
+import { CellThemeDialog } from '../pantheon/CellThemeDialog';
 
 const LANGUAGE_LABELS: Record<Lang, string> = {
   [Lang.es]: 'Español',
@@ -102,8 +105,29 @@ export const Main = () => {
   const Server = useServer();
 
   const [open, setOpen] = useState(false);
+  const [themeDialogOpen, setThemeDialogOpen] = useState(false);
+  const [previewThemeId, setPreviewThemeId] = useState<PantheonCellThemeId | null>(null);
   const [sfxEnabled, setSfxEnabled] = useState(() => localStorage.getItem(LS_KEY_FIGHT_SFX) !== 'false');
   const [isFullscreen, setIsFullscreen] = useState(() => Boolean(document.fullscreenElement));
+
+  const isCellRoute = /^\/[^/]+\/cell\/?$/.test(pathname);
+
+  const activeBackdropTheme = previewThemeId
+    ?? brute?.user?.activeCellTheme
+    ?? user?.activeCellTheme
+    ?? 'classic_colosseum';
+
+  useEffect(() => {
+    const onOpenThemes = () => {
+      setThemeDialogOpen(true);
+    };
+
+    window.addEventListener('pantheon-open-themes', onOpenThemes);
+
+    return () => {
+      window.removeEventListener('pantheon-open-themes', onOpenThemes);
+    };
+  }, []);
 
   const [settings, setSettings] = useState<UserUpdateSettingsRequest>(() => ({
     fightSpeed: parseStoredFightSpeed(localStorage.getItem(LS_KEY_FIGHT_SPEED)),
@@ -942,6 +966,26 @@ export const Main = () => {
             </ListItem>
             <ListItem>
               <ListItemIcon>
+                <Palette />
+              </ListItemIcon>
+              <ListItemText primary={t('pantheon.themes.button')} />
+              <Button
+                size="small"
+                variant="outlined"
+                onClick={() => {
+                  setOpen(false);
+                  setThemeDialogOpen(true);
+                }}
+                sx={{
+                  fontSize: 12,
+                  fontWeight: 700,
+                }}
+              >
+                {t('pantheon.themes.change')}
+              </Button>
+            </ListItem>
+            <ListItem>
+              <ListItemIcon>
                 <Speed />
               </ListItemIcon>
               <ListItemText id="switch-fightSpeed" primary={t('fasterFights')} />
@@ -1066,7 +1110,10 @@ export const Main = () => {
           </List>
         </ThemeProvider>
       </Drawer>
+      {isCellRoute && <CellBackdropLayer themeId={activeBackdropTheme} />}
       <Box sx={{
+        position: 'relative',
+        zIndex: 1,
         height: 1,
         m: '0 auto',
         width: 930,
@@ -1085,13 +1132,21 @@ export const Main = () => {
           },
           '#root': {
             minHeight: '100%',
-            background: `linear-gradient(180deg, ${theme.palette.background.light} 0%, ${theme.palette.background.default} 160px)`,
+            background: isCellRoute
+              ? 'transparent'
+              : `linear-gradient(180deg, ${theme.palette.background.light} 0%, ${theme.palette.background.default} 160px)`,
           },
         }}
         />
         <Outlet />
       </Box>
       <AuthDialog />
+      <CellThemeDialog
+        open={themeDialogOpen}
+        onClose={() => setThemeDialogOpen(false)}
+        previewThemeId={previewThemeId}
+        onPreviewTheme={setPreviewThemeId}
+      />
     </>
   );
 };

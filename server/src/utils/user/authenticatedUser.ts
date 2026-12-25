@@ -10,6 +10,8 @@ export const authenticatedUserSelect = {
   bruteLimit: true,
   gold: true,
   diamonds: true,
+  activeCellTheme: true,
+  unlockedCellThemes: true,
   fightSpeed: true,
   backgroundMusic: true,
   dinorpgDone: true,

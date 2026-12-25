@@ -1,5 +1,6 @@
 import {
-  AccountTree, BookmarkAdd, BookmarkRemove, CopyAll, MilitaryTech, Person, SmartToy, Today,
+  AccountTree, BookmarkAdd, BookmarkRemove, CopyAll, MilitaryTech, Palette,
+  Person, SmartToy, Today,
 } from '@mui/icons-material';
 import {
   Box, Button, Grid, IconButton, Paper, PaperProps, Tooltip,
@@ -29,7 +30,7 @@ export const CellSocials = ({
   sx,
   ...rest
 }: CellSocialsProps) => {
-  const { brute } = useBrute();
+  const { brute, owner } = useBrute();
   const { user, updateData } = useAuth();
   const { t } = useTranslation();
   const Alert = useAlert();
@@ -206,6 +207,33 @@ export const CellSocials = ({
           </Grid>
         </Grid>
       </Grid>
+      {/* OWNER QUICK THEME PICKER */}
+      {owner && (
+        <Tooltip title={t('pantheon.themes.title')}>
+          <Button
+            size="small"
+            startIcon={<Palette sx={{ fontSize: 14 }} />}
+            onClick={() => window.dispatchEvent(new window.Event('pantheon-open-themes'))}
+            sx={{
+              position: 'absolute',
+              top: 4,
+              right: 6,
+              minWidth: 'auto',
+              px: 1,
+              py: 0.25,
+              fontSize: 11,
+              fontWeight: 800,
+              color: '#5C3A21',
+              bgcolor: '#F6E7C1',
+              border: '1.5px solid #8C6239',
+              textTransform: 'none',
+              '&:hover': { bgcolor: '#EAD39C' },
+            }}
+          >
+            {t('pantheon.themes.button')}
+          </Button>
+        </Tooltip>
+      )}
       {/* FOLLOW BUTTON */}
       {user && brute.userId !== user.id && (
         <Tooltip title={isFollowing ? t('unfollow') : t('follow')}>

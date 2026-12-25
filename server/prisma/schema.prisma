@@ -39,6 +39,8 @@ model User {
   bruteLimit              Int                      @default(3)
   gold                    Int                      @default(0)
   diamonds                Int                      @default(0)
+  activeCellTheme         String                   @default("classic_colosseum") @db.VarChar(64)
+  unlockedCellThemes      String[]                 @default(["classic_colosseum", "sunset_arena"])
   fightSpeed              Int                      @default(2)
   backgroundMusic         Boolean                  @default(true)
   dinorpgDone             DateTime?                @db.Date

@@ -709,5 +709,17 @@
   "pantheon.hub.petsNoOwned": "Tu bruto aún no posee mascotas.",
   "pantheon.hub.petsTierLabel": "Escala visual: Nv. {{tier}} ({{scale}}x)",
   "pantheon.hub.petsBaseTier": "Escala base (1.00x) · próximo hito Nv. 15",
-  "pantheon.hub.petsDivineSynergy": "Sinergia Divina Activa para Mascotas"
+  "pantheon.hub.petsDivineSynergy": "Sinergia Divina Activa para Mascotas",
+  "pantheon.themes.button": "Temas",
+  "pantheon.themes.change": "Cambiar",
+  "pantheon.themes.title": "Temas de la Celda",
+  "pantheon.themes.subtitle": "Personaliza el fondo panorámico detrás del pergamino de tu Celda sin alterar el diseño clásico.",
+  "pantheon.themes.freeBadge": "Gratis",
+  "pantheon.themes.activeBadge": "Activo",
+  "pantheon.themes.preview": "Previsualizar",
+  "pantheon.themes.stopPreview": "Restaurar",
+  "pantheon.themes.activate": "Activar",
+  "pantheon.themes.unlock": "Desbloquear ({{price}})",
+  "pantheon.themes.activated": "¡Tema de Celda actualizado!",
+  "pantheon.themes.unlocked": "¡Tema desbloqueado y activado!"
 }

@@ -709,5 +709,17 @@
   "pantheon.hub.petsNoOwned": "Your brute does not own any pets yet.",
   "pantheon.hub.petsTierLabel": "Visual scale: Lv. {{tier}} ({{scale}}x)",
   "pantheon.hub.petsBaseTier": "Base scale (1.00x) · next milestone Lv. 15",
-  "pantheon.hub.petsDivineSynergy": "Active Divine Pet Synergy"
+  "pantheon.hub.petsDivineSynergy": "Active Divine Pet Synergy",
+  "pantheon.themes.button": "Themes",
+  "pantheon.themes.change": "Change",
+  "pantheon.themes.title": "Cell Themes",
+  "pantheon.themes.subtitle": "Customize the panoramic backdrop behind your Cell parchment without altering the classic layout.",
+  "pantheon.themes.freeBadge": "Free",
+  "pantheon.themes.activeBadge": "Active",
+  "pantheon.themes.preview": "Preview",
+  "pantheon.themes.stopPreview": "Reset",
+  "pantheon.themes.activate": "Activate",
+  "pantheon.themes.unlock": "Unlock ({{price}})",
+  "pantheon.themes.activated": "Cell theme updated!",
+  "pantheon.themes.unlocked": "Theme unlocked and activated!"
 }

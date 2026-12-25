@@ -260,6 +260,7 @@ export const Brutes = {
               id: true,
               name: true,
               lastSeen: true,
+              activeCellTheme: true,
             },
           },
           tournaments: {

@@ -24,6 +24,7 @@ import { PantheonAuth } from './auth.js';
 import { pantheonArenaCooldown } from './fightCooldown.js';
 import { PantheonGods, toCombatGodProfile } from './gods.js';
 import { PantheonLevelUp } from './levelUp.js';
+import { PantheonThemes } from './themes.js';
 import { simulateTrainingDummyFight, TrainingDummyResult } from './trainingDummy.js';
 import { normalizeWeaponBelt } from './weaponBelt.js';
 
@@ -121,6 +122,10 @@ export const initPantheonRoutes = (
   app.post('/api/pantheon/brute/:name/gods/select', PantheonGods.select(prisma));
   app.post('/api/pantheon/brute/:name/gods/upgrade', PantheonGods.upgrade(prisma));
   app.post('/api/pantheon/brute/:name/gods/supreme', PantheonGods.chooseSupreme(prisma));
+
+  // Interchangeable Cell backdrop themes (free & Diamond unlocks).
+  app.put('/api/pantheon/user/theme', PantheonThemes.setActive(prisma));
+  app.post('/api/pantheon/user/theme/unlock', PantheonThemes.unlock(prisma));
 
   // Persists the owner's tactical weapon belt (strict order, max 12 owned weapons).
   app.put(

@@ -535,7 +535,8 @@ export type UserWithBrutes = User & {
   brutes: Brute[];
 };
 export type AuthenticatedUser = Pick<User,
-  'id' | 'name' | 'lang' | 'admin' | 'moderator' | 'bruteLimit' | 'gold' | 'diamonds' | 'fightSpeed'
+  'id' | 'name' | 'lang' | 'admin' | 'moderator' | 'bruteLimit' | 'gold' | 'diamonds'
+  | 'activeCellTheme' | 'unlockedCellThemes' | 'fightSpeed'
   | 'backgroundMusic' | 'dinorpgDone' | 'displayVersusPage' | 'alwaysDisplayScrubber'
   | 'displayOpponentDetails' | 'transferedBrutesCount' | 'termsAccepted'
 > & {
@@ -556,14 +557,14 @@ export type ServerHookBrute = Brute & {
   godProgress?: BruteGodProgressDTO[];
   master: Pick<Brute, 'id' | 'name'> | null;
   clan: Pick<Clan, 'id' | 'name'> | null;
-  user: Pick<User, 'id' | 'name' | 'lastSeen'> | null;
+  user: Pick<User, 'id' | 'name' | 'lastSeen' | 'activeCellTheme'> | null;
   tournaments: Tournament[];
   clanRole: Pick<ClanRole, 'clanId' | 'permissions'> | null;
 };
 export type HookBrute = CalculatedBrute & {
   master: Pick<Brute, 'id' | 'name'> | null;
   clan: Pick<Clan, 'id' | 'name'> | null;
-  user: Pick<User, 'id' | 'name' | 'lastSeen'> | null;
+  user: Pick<User, 'id' | 'name' | 'lastSeen' | 'activeCellTheme'> | null;
   tournaments: Tournament[];
   clanRole: Pick<ClanRole, 'clanId' | 'permissions'> | null;
 };

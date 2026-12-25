@@ -262,6 +262,7 @@ export const resetBrute = async ({
           id: true,
           name: true,
           lastSeen: true,
+          activeCellTheme: true,
         },
       },
       tournaments: {

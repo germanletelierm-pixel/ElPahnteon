@@ -26,7 +26,7 @@ const arrayFields: Partial<Record<keyof LockedModels, ReadonlySet<string>>> = {
     'ascendedWeapons',
   ]),
   Fight: new Set<keyof Fight>(['modifiers']),
-  User: new Set<keyof User>(['ips', 'fingerprints', 'browserIds']),
+  User: new Set<keyof User>(['ips', 'fingerprints', 'browserIds', 'unlockedCellThemes']),
 };
 
 const identifier = (name: string) => Prisma.raw(`"${name.replace(/"/g, '""')}"`);
