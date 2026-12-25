@@ -71,3 +71,20 @@ test('syncDivineStatusVisuals is a strict no-op during seeking mode', () => {
     dead: false,
   }, true);
 });
+
+test('getGodAuraStyle returns unique motifs and palettes for all 7 gods', () => {
+  const gods = ['zeus', 'ares', 'gaia', 'apollo', 'hades', 'athena', 'poseidon'];
+  const motifs = new Set();
+  const primaries = new Set();
+
+  for (const god of gods) {
+    const style = divineVfx.getGodAuraStyle(god);
+
+    assert.equal(style.god, god);
+    motifs.add(style.motif);
+    primaries.add(style.primary);
+  }
+
+  assert.equal(motifs.size, 7);
+  assert.equal(primaries.size, 7);
+});

@@ -1,4 +1,5 @@
 import { PantheonDivineVfx } from '@labrute/core';
+import type { GodName } from '@labrute/prisma';
 import {
   Application, Container, Graphics, Text, Ticker,
 } from 'pixi.js';
@@ -7,6 +8,85 @@ import { getFightClock } from '../utils/fight/utils/FightClock';
 import { tween } from '../utils/fight/utils/tween';
 
 export const ZEUS_BOLT_SEGMENTS = 7;
+
+export type GodAuraMotif =
+  | 'lightning'
+  | 'flames'
+  | 'leaves'
+  | 'sunbeams'
+  | 'wisps'
+  | 'aegis'
+  | 'waves';
+
+export type GodAuraStyle = {
+  god: GodName;
+  primary: number;
+  secondary: number;
+  runeColor: number;
+  motif: GodAuraMotif;
+};
+
+export const getGodAuraStyle = (god: GodName | undefined): GodAuraStyle => {
+  switch (god) {
+    case 'ares':
+      return {
+        god: 'ares',
+        primary: 0xe53935,
+        secondary: 0xff6d00,
+        runeColor: 0xffab91,
+        motif: 'flames',
+      };
+    case 'gaia':
+      return {
+        god: 'gaia',
+        primary: 0x43a047,
+        secondary: 0xa5d6a7,
+        runeColor: 0xc8e6c9,
+        motif: 'leaves',
+      };
+    case 'apollo':
+      return {
+        god: 'apollo',
+        primary: 0xffd54f,
+        secondary: 0xffa726,
+        runeColor: 0xfff8e1,
+        motif: 'sunbeams',
+      };
+    case 'hades':
+      return {
+        god: 'hades',
+        primary: 0x8e24aa,
+        secondary: 0xce93d8,
+        runeColor: 0xe1bee7,
+        motif: 'wisps',
+      };
+    case 'athena':
+      return {
+        god: 'athena',
+        primary: 0x26c6da,
+        secondary: 0xffd54f,
+        runeColor: 0xffe082,
+        motif: 'aegis',
+      };
+    case 'poseidon':
+      return {
+        god: 'poseidon',
+        primary: 0x00e5ff,
+        secondary: 0x0288d1,
+        runeColor: 0xb3e5fc,
+        motif: 'waves',
+      };
+    case 'zeus':
+    default:
+      return {
+        god: 'zeus',
+        primary: 0x29b6f6,
+        secondary: 0xffd54f,
+        runeColor: 0xe1f5fe,
+        motif: 'lightning',
+      };
+  }
+};
 
 export const generateLightningPoints = (
   startX: number,
@@ -181,12 +261,176 @@ export const syncDivineStatusVisuals = (
   }
 };
 
+const drawGroundRuneRing = (
+  graphic: Graphics,
+  style: GodAuraStyle,
+  elapsed: number,
+  shining: boolean,
+): void => {
+  const pulse = 0.92 + (0.08 * Math.sin(elapsed * 3.4));
+  const rxOuter = (shining ? 36 : 30) * pulse;
+  const ryOuter = (shining ? 12 : 9.5) * pulse;
+  const rxInner = rxOuter * 0.74;
+  const ryInner = ryOuter * 0.74;
+
+  graphic.clear();
+
+  // Outer ground halo glow.
+  graphic.ellipse(0, -2, rxOuter, ryOuter).fill({
+    color: style.primary,
+    alpha: shining ? 0.18 : 0.11,
+  });
+
+  // Double perspective runic ring stroke.
+  graphic.ellipse(0, -2, rxOuter, ryOuter).stroke({
+    color: style.primary,
+    width: shining ? 2.5 : 1.8,
+    alpha: shining ? 0.9 : 0.65,
+  });
+  graphic.ellipse(0, -2, rxInner, ryInner).stroke({
+    color: style.secondary,
+    width: 1.5,
+    alpha: shining ? 0.85 : 0.55,
+  });
+
+  // Orbital rune ticks around the perspective ring.
+  const tickCount = 6;
+
+  for (let i = 0; i < tickCount; i += 1) {
+    const angle = (elapsed * 1.15) + ((i / tickCount) * Math.PI * 2);
+    const tx = Math.cos(angle) * rxOuter;
+    const ty = -2 + (Math.sin(angle) * ryOuter);
+
+    graphic.circle(tx, ty, shining ? 2.4 : 1.8).fill({
+      color: style.runeColor,
+      alpha: 0.9,
+    });
+  }
+};
+
+const drawAuraParticles = (
+  graphic: Graphics,
+  style: GodAuraStyle,
+  elapsed: number,
+  baseHeight: number,
+  shining: boolean,
+): void => {
+  const count = shining ? 8 : 5;
+  const maxRise = Math.max(46, baseHeight * 0.92);
+
+  graphic.clear();
+
+  for (let i = 0; i < count; i += 1) {
+    const seed = (i * 0.6180339) % 1;
+    const cycle = ((elapsed * (0.45 + ((i % 3) * 0.14))) + seed) % 1;
+    const alpha = Math.sin(cycle * Math.PI) * (shining ? 0.88 : 0.62);
+    const angle = (seed * Math.PI * 2) + (elapsed * (style.motif === 'waves' ? 1.8 : 0.7));
+    const radiusX = 16 + ((i % 3) * 7);
+    const x = Math.cos(angle) * radiusX;
+    const y = -4 - (cycle * maxRise);
+    const color = i % 2 === 0 ? style.primary : style.secondary;
+
+    switch (style.motif) {
+      case 'lightning': {
+        const zig = i % 2 === 0 ? 5 : -5;
+
+        graphic.moveTo(x, y + 8)
+          .lineTo(x + zig, y + 2)
+          .lineTo(x - (zig * 0.4), y - 6)
+          .stroke({
+            color,
+            width: 1.8,
+            alpha,
+          });
+        break;
+      }
+
+      case 'flames': {
+        graphic.poly([
+          x, y - 8,
+          x + 4, y + 2,
+          x, y + 5,
+          x - 4, y + 2,
+        ]).fill({
+          color,
+          alpha,
+        });
+        break;
+      }
+
+      case 'leaves': {
+        graphic.ellipse(x, y, 4.5, 2.2).fill({
+          color,
+          alpha,
+        });
+        break;
+      }
+
+      case 'sunbeams': {
+        graphic.moveTo(x * 0.8, 0)
+          .lineTo(x, y - 6)
+          .stroke({
+            color,
+            width: shining ? 2.2 : 1.5,
+            alpha: alpha * 0.55,
+          });
+        graphic.circle(x, y, 2.3).fill({
+          color: style.runeColor,
+          alpha,
+        });
+        break;
+      }
+
+      case 'wisps': {
+        graphic.circle(x, y, 4.5).fill({
+          color,
+          alpha: alpha * 0.6,
+        });
+        graphic.circle(x + Math.sin(elapsed * 4 + i) * 3, y - 4, 2.2).fill({
+          color: style.runeColor,
+          alpha,
+        });
+        break;
+      }
+
+      case 'aegis': {
+        graphic.poly([
+          x, y - 5,
+          x + 4.5, y,
+          x, y + 5,
+          x - 4.5, y,
+        ]).stroke({
+          color,
+          width: 1.6,
+          alpha,
+        });
+        break;
+      }
+
+      case 'waves': {
+        graphic.arc(x, y, 5, Math.PI * 0.15, Math.PI * 1.15).stroke({
+          color,
+          width: 2,
+          alpha,
+        });
+        graphic.circle(x + 2, y - 3, 1.8).fill({
+          color: style.runeColor,
+          alpha,
+        });
+        break;
+      }
+    }
+  }
+};
+
 export const attachShiningDivineAura = (
   app: Application,
   fighter: AnimationFighter,
   speed: React.RefObject<number>,
 ): void => {
-  if (!fighter.divine?.shiningArmor || !app.stage || app.stage.destroyed) {
+  const hasDivine = Boolean(fighter.divine?.shiningArmor || fighter.divine?.activeGod);
+
+  if (!hasDivine || !app.stage || app.stage.destroyed) {
     return;
   }
 
@@ -194,28 +438,17 @@ export const attachShiningDivineAura = (
     return;
   }
 
+  const style = getGodAuraStyle(fighter.divine?.activeGod);
+  const shining = Boolean(fighter.divine?.shiningArmor);
   const aura = new Container();
-  const outer = new Graphics();
-  const inner = new Graphics();
-  const centerY = -fighter.animation.baseHeight * 0.48;
+  const groundRing = new Graphics();
+  const particlesLayer = new Graphics();
 
-  outer.ellipse(0, centerY, 34, 48).fill({
-    color: 0xffd700,
-    alpha: 0.22,
-  });
-  outer.ellipse(0, centerY, 34, 48).stroke({
-    color: 0xfff8e1,
-    width: 2,
-    alpha: 0.55,
-  });
+  drawGroundRuneRing(groundRing, style, 0, shining);
+  drawAuraParticles(particlesLayer, style, 0, fighter.animation.baseHeight, shining);
 
-  inner.ellipse(0, centerY, 24, 36).fill({
-    color: 0xfff59d,
-    alpha: 0.25,
-  });
-
-  aura.addChild(outer);
-  aura.addChild(inner);
+  aura.addChild(groundRing);
+  aura.addChild(particlesLayer);
   aura.eventMode = 'none';
   aura.zIndex = -2;
 
@@ -236,12 +469,10 @@ export const attachShiningDivineAura = (
       return;
     }
 
+    aura.visible = fighter.animation.seekPose.visible;
     elapsed += (Math.max(0, ticker.elapsedMS) / 1000) * currentSpeed;
-    const pulse = 0.85 + (0.15 * Math.sin(elapsed * 4.2));
-
-    aura.alpha = pulse;
-    outer.scale.set(0.95 + (0.08 * Math.sin(elapsed * 3.1)));
-    inner.scale.set(0.94 + (0.06 * Math.cos(elapsed * 4.5)));
+    drawGroundRuneRing(groundRing, style, elapsed, shining);
+    drawAuraParticles(particlesLayer, style, elapsed, fighter.animation.baseHeight, shining);
   };
 
   aura.once('destroyed', () => {
