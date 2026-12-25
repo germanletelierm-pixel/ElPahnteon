@@ -88,6 +88,13 @@ Auditoría generada desde la fuente de verdad real del simulador:
 | 53 | `stickyHands` | Sticky hands | Manos pegajosas | `passive` | `+50%/+60%/+70%` Agarre de arma (`weaponGrip`) contra desarmes | Ninguna | Pasiva / No | Conservar. |
 | 54 | `rewind` | Rewind | Retroceso | `super` | Al morir, rebobina `3/4/5` turnos restaurando estado previo vivo (una vez por combate) | No recargable; no puede copiarse con `mimic` | `1/1/1` / No | Evaluar interacción con futuras habilidades supremas de Fase 2. |
 | 55 | `reload` | Reload | Recarga | `super` | Recarga todas las armas/habilidades `canReload: true` una vez agotadas | No recargable | `1/2/3` / No | Muy fuerte combinada con cinturón táctico y `flashFlood`. |
+| 56 | `lightningReflexes` | Lightning Reflexes | Reflejos de Relámpago | `passive` | `+15/+22/+30` Iniciativa y `+15%/+20%/+25%` Contraataque (`counter`) | Ninguna | Pasiva / No | Añadida en Fase 2 (`F2-1`). |
+| 57 | `bloodlust` | Bloodlust | Sed de Sangre | `passive` | Robo de vida: cura `12%/16%/20%` del daño infligido (bajo `pantheon.enabled`) | Ninguna | Pasiva / No | Añadida en Fase 2 (`F2-1`). |
+| 58 | `ironWill` | Iron Will | Voluntad de Hierro | `passive` | Reduce daño recibido `25%/32%/40%` bajo `40%` de PV (bajo `pantheon.enabled`) | Solo activa bajo `40%` PV | Pasiva / No | Añadida en Fase 2 (`F2-1`). |
+| 59 | `venomBlade` | Venom Blade | Filo Venenoso | `passive` | Golpes con arma aplican veneno `2/2/3` turnos (`4%` PV máx./turno) | Requiere arma cuerpo a cuerpo | Pasiva / No | Añadida en Fase 2 (`F2-1`). |
+| 60 | `stoneSkin` | Stone Skin | Piel de Piedra | `passive` | `+15%/+20%/+25%` Armadura, `-15%` prob. crítico recibido y `-25%/-32%/-40%` daño crítico | Ninguna | Pasiva / No | Añadida en Fase 2 (`F2-1`). |
+| 61 | `packLeader` | Pack Leader | Líder de Manada | `passive` | `+20%/+28%/+35%` PV y ataque a todas las mascotas activas (bajo `pantheon.enabled`) | Requiere mascotas activas | Pasiva / No | Añadida en Fase 2 (`F2-1`). |
+| 62 | `executioner` | Executioner | Verdugo | `passive` | `+25%/+32%/+40%` daño extra contra enemigos con `<30%` PV (bajo `pantheon.enabled`) | Solo activa bajo `30%` PV rival | Pasiva / No | Añadida en Fase 2 (`F2-1`). |
 
 ## Recomendaciones Prioritarias antes de Fase 2
 1. **Rework de `regeneration` (Vendaje)**: con Arena Ilimitada activa, su efecto principal de `+2` combates/día perdió utilidad en el modo principal. Conviene convertirla en regeneración de PV real por combate (ej. pequeño porcentaje por turno o cura post-ronda).
