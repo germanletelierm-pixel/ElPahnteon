@@ -20,6 +20,7 @@ import {
   PantheonLevelUpOfferResponse,
   PantheonLevelUpOption,
   pets,
+  resolvePantheonWeekendEvent,
 } from '@labrute/core';
 import {
   DestinyChoiceSide, DestinyChoiceType, Lang, LogType, PetName,
@@ -291,9 +292,18 @@ export const PantheonLevelUp = {
           throw new LimitError('Maximum diamond rerolls reached for this level');
         }
 
-        const cost = currency === 'GOLD'
-          ? PANTHEON_GOLD_REROLL_COST
-          : PANTHEON_DIAMOND_REROLL_COST;
+        const weekendState = resolvePantheonWeekendEvent(
+          new Date(),
+          process.env.PANTHEON_FORCE_WEEKEND_EVENT,
+        );
+
+        let cost = PANTHEON_DIAMOND_REROLL_COST;
+
+        if (currency === 'GOLD') {
+          const discount = weekendState.active ? weekendState.event.goldRerollDiscountPct : 0;
+
+          cost = Math.max(1, Math.round(PANTHEON_GOLD_REROLL_COST * (1 - (discount / 100))));
+        }
 
         const nextRerollIndex = currency === 'GOLD'
           ? offer.goldRerollsUsed + 1

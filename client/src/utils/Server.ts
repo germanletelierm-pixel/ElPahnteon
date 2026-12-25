@@ -46,6 +46,9 @@ import {
   PantheonRankedFightResponse,
   PantheonRankedLeaderboardResponse,
   PantheonRankedOpponentsResponse,
+  PantheonTitanClaimMilestoneResponse,
+  PantheonTitanFightResponse,
+  PantheonTitanStateResponse,
   PantheonTrainingDummyResponse,
   PantheonUpdateThemeResponse,
   PantheonUpdateTitleResponse,
@@ -525,6 +528,21 @@ export const Server = {
     claimStreak: () => Fetch<PantheonClaimStreakResponse>(
       '/api/pantheon/streak/claim',
       {},
+      'POST',
+    ),
+    getTitan: (bruteName?: string) => Fetch<PantheonTitanStateResponse>(
+      bruteName
+        ? `/api/pantheon/titan?bruteName=${encodeURIComponent(bruteName)}`
+        : '/api/pantheon/titan',
+    ),
+    fightTitan: (name: string) => Fetch<PantheonTitanFightResponse>(
+      `/api/pantheon/brute/${encodeURIComponent(name)}/titan/fight`,
+      {},
+      'POST',
+    ),
+    claimTitanMilestone: (milestone: number) => Fetch<PantheonTitanClaimMilestoneResponse>(
+      '/api/pantheon/titan/claim-milestone',
+      { milestone },
       'POST',
     ),
   },

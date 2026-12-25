@@ -30,6 +30,7 @@ import {
 } from './missions.js';
 import { PantheonRanked } from './ranked.js';
 import { PantheonThemes } from './themes.js';
+import { PantheonTitan } from './titan.js';
 import { getValidatedEquippedTitle } from './titleCombat.js';
 import { simulateTrainingDummyFight, TrainingDummyResult } from './trainingDummy.js';
 import { normalizeWeaponBelt } from './weaponBelt.js';
@@ -143,6 +144,11 @@ export const initPantheonRoutes = (
   app.get('/api/pantheon/missions', PantheonMissions.get(prisma));
   app.post('/api/pantheon/missions/:id/claim', PantheonMissions.claimMission(prisma));
   app.post('/api/pantheon/streak/claim', PantheonMissions.claimStreak(prisma));
+
+  // Weekly community Titan boss & milestone claims.
+  app.get('/api/pantheon/titan', PantheonTitan.get(prisma));
+  app.post('/api/pantheon/brute/:name/titan/fight', PantheonTitan.fight(prisma));
+  app.post('/api/pantheon/titan/claim-milestone', PantheonTitan.claimMilestone(prisma));
 
   // Persists the owner's tactical weapon belt (strict order, max 12 owned weapons).
   app.put(

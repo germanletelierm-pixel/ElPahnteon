@@ -742,5 +742,19 @@
   "pantheon.missions.claimBtn": "Claim",
   "pantheon.missions.claimedBadge": "Claimed",
   "pantheon.missions.claimedSuccess": "Mission reward credited!",
-  "pantheon.missions.streakClaimed": "Daily streak reward credited!"
+  "pantheon.missions.streakClaimed": "Daily streak reward credited!",
+  "pantheon.weekend.activeBadge": "Active Event",
+  "pantheon.weekend.upcomingBadge": "Next Event",
+  "pantheon.weekend.endsIn": "Ends in {{time}}",
+  "pantheon.weekend.startsIn": "Starts in {{time}}",
+  "pantheon.titan.title": "Weekly Community Titan",
+  "pantheon.titan.weekSubtitle": "Week {{week}} · Max 3 daily attempts per brute",
+  "pantheon.titan.fightBtn": "Attack ({{left}}/{{max}})",
+  "pantheon.titan.fightCooldown": "Wait {{seconds}}s",
+  "pantheon.titan.yourDamage": "Your damage: {{damage}}",
+  "pantheon.titan.lastDamage": "Damage dealt: {{damage}}",
+  "pantheon.titan.milestonesHeading": "Reward Milestones",
+  "pantheon.titan.leaderboardHeading": "Top Damage Dealers",
+  "pantheon.titan.noAttemptsYet": "Be the first to strike the Titan this week.",
+  "pantheon.titan.milestoneClaimed": "Titan milestone reward credited!"
 }

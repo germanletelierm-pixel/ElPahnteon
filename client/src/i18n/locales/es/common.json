@@ -742,5 +742,19 @@
   "pantheon.missions.claimBtn": "Cobrar",
   "pantheon.missions.claimedBadge": "Cobrado",
   "pantheon.missions.claimedSuccess": "¡Recompensa de misión acreditada!",
-  "pantheon.missions.streakClaimed": "¡Recompensa diaria de racha acreditada!"
+  "pantheon.missions.streakClaimed": "¡Recompensa diaria de racha acreditada!",
+  "pantheon.weekend.activeBadge": "Evento Activo",
+  "pantheon.weekend.upcomingBadge": "Próximo Evento",
+  "pantheon.weekend.endsIn": "Termina en {{time}}",
+  "pantheon.weekend.startsIn": "Empieza en {{time}}",
+  "pantheon.titan.title": "Titán Semanal de Comunidad",
+  "pantheon.titan.weekSubtitle": "Semana {{week}} · Máx. 3 intentos diarios por bruto",
+  "pantheon.titan.fightBtn": "Atacar ({{left}}/{{max}})",
+  "pantheon.titan.fightCooldown": "Espera {{seconds}}s",
+  "pantheon.titan.yourDamage": "Tu daño: {{damage}}",
+  "pantheon.titan.lastDamage": "Daño infligido: {{damage}}",
+  "pantheon.titan.milestonesHeading": "Hitos de Recompensa",
+  "pantheon.titan.leaderboardHeading": "Mayores Verdugos",
+  "pantheon.titan.noAttemptsYet": "Sé el primero en golpear al Titán esta semana.",
+  "pantheon.titan.milestoneClaimed": "¡Hito del Titán acreditado!"
 }

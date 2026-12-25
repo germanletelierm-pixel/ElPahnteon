@@ -11,7 +11,7 @@ import {
   getXPNeeded,
   isUuid,
   isWinner,
-  randomBetween,
+  randomBetween, resolvePantheonWeekendEvent,
 } from '@labrute/core';
 import {
   InventoryItemType,
@@ -302,6 +302,23 @@ export const Fights = {
         }
       }
 
+      const weekendState = resolvePantheonWeekendEvent(
+        new Date(),
+        process.env.PANTHEON_FORCE_WEEKEND_EVENT,
+      );
+
+      const activeBruteXpMult = weekendState.active
+        ? weekendState.event.bruteXpMultiplier
+        : 1;
+
+      const activePetXpMult = weekendState.active
+        ? weekendState.event.petXpMultiplier
+        : 1;
+
+      if (arenaFight && xpGained > 0 && activeBruteXpMult > 1) {
+        xpGained = Math.round(xpGained * activeBruteXpMult);
+      }
+
       // Sample outside the transaction so the credit row is held only during persistence.
       const newOpponents = arenaFight ? await getOpponents(prisma, brute1) : [];
 
@@ -360,7 +377,7 @@ export const Fights = {
           const activeOwnedPets = selectPetsForMode(getTieredPets(baseBrute1), '1v1');
 
           if (activeOwnedPets.length > 0) {
-            const petXpGain = getPetFightXpReward(brute1Won);
+            const petXpGain = Math.round(getPetFightXpReward(brute1Won) * activePetXpMult);
 
             const existingByPet = new Map(
               baseBrute1.brutePets.map((row) => [row.pet, row]),

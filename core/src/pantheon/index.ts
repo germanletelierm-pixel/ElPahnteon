@@ -6,5 +6,7 @@ export * from './missions.js';
 export * from './progression.js';
 export * from './ranked.js';
 export * from './themes.js';
+export * from './titan.js';
 export * from './titles.js';
 export * from './weaponRarity.js';
+export * from './weekendEvents.js';

@@ -26,6 +26,7 @@ import {
   applyPetXpGain,
   getPetFightXpReward,
   randomBetween,
+  resolvePantheonWeekendEvent,
 } from '@labrute/core';
 import {
   LogType, PetName, Prisma, PrismaClient,
@@ -460,10 +461,19 @@ export const PantheonRanked = {
 
       const won = isWinner(brute1, generatedFight);
 
+      const weekendState = resolvePantheonWeekendEvent(
+        new Date(),
+        process.env.PANTHEON_FORCE_WEEKEND_EVENT,
+      );
+
       let xpWon = 0;
 
       if (brute1.level < PANTHEON_MAX_BRUTE_LEVEL) {
-        xpWon = won ? 2 : 1;
+        const baseXp = won ? 2 : 1;
+
+        xpWon = weekendState.active
+          ? Math.round(baseXp * weekendState.event.bruteXpMultiplier)
+          : baseXp;
       }
 
       const txResult = await prisma.$transaction(async (tx) => {
@@ -543,7 +553,12 @@ export const PantheonRanked = {
         const activeOwnedPets = selectPetsForMode(getTieredPets(baseBrute1), '1v1');
 
         if (activeOwnedPets.length > 0) {
-          const petXpGain = getPetFightXpReward(won);
+          const petXpMult = weekendState.active
+            ? weekendState.event.petXpMultiplier
+            : 1;
+
+          const petXpGain = Math.round(getPetFightXpReward(won) * petXpMult);
+
           const existingByPet = new Map(baseBrute1.brutePets.map((row) => [row.pet, row]));
 
           for (const [petName] of activeOwnedPets) {
@@ -598,7 +613,10 @@ export const PantheonRanked = {
         let goldReward = 0;
 
         if (won) {
-          goldReward = getPantheonRankedWinGoldReward(ratingBefore);
+          const baseGold = getPantheonRankedWinGoldReward(ratingBefore);
+          const goldMult = weekendState.active ? weekendState.event.goldMultiplier : 1;
+
+          goldReward = Math.round(baseGold * goldMult);
           await recordCurrencyDelta(tx, {
             userId: user.id,
             currency: 'GOLD',

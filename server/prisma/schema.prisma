@@ -78,6 +78,7 @@ model User {
   levelUpStats            UserLevelUpStat[]
   currencyTransactions    CurrencyTransaction[]
   dailyMissions           UserDailyMission[]
+  titanMilestoneClaims    WeeklyTitanMilestoneClaim[]
   // Users sharing the same browser (big families) (manually updated)
   sharedBrowser           SharedBrowser?           @relation(fields: [sharedBrowserId], references: [id])
   sharedBrowserId         String?                  @db.VarChar(255)
@@ -390,6 +391,7 @@ model Brute {
   logs                         Log[]
   destinyChoices               DestinyChoice[]
   levelUpOffers                LevelUpOffer[]
+  titanAttempts                WeeklyTitanAttempt[]
   tournaments                  Tournament[]
   opponents                    Brute[]                 @relation("Opponents")
   opponentOf                   Brute[]                 @relation("Opponents")
@@ -1442,4 +1444,43 @@ model UserDailyMission {
 
   @@unique([userId, dateKey, missionKey])
   @@index([userId, dateKey])
+}
+
+model WeeklyTitan {
+  id              String                      @id @unique @default(dbgenerated("uuid_generate_v4()")) @db.Uuid
+  weekKey         String                      @unique @db.VarChar(16)
+  name            String                      @db.VarChar(128)
+  themeGod        GodName
+  maxHp           BigInt
+  currentHp       BigInt
+  defeatedAt      DateTime?                   @db.Timestamptz(3)
+  createdAt       DateTime                    @default(now()) @db.Timestamptz(3)
+  attempts        WeeklyTitanAttempt[]
+  milestoneClaims WeeklyTitanMilestoneClaim[]
+}
+
+model WeeklyTitanAttempt {
+  id        String      @id @unique @default(dbgenerated("uuid_generate_v4()")) @db.Uuid
+  titan     WeeklyTitan @relation(fields: [titanId], references: [id], onDelete: Cascade)
+  titanId   String      @db.Uuid
+  brute     Brute       @relation(fields: [bruteId], references: [id], onDelete: Cascade)
+  bruteId   String      @db.Uuid
+  damage    Int
+  fightId   String?     @db.Uuid
+  createdAt DateTime    @default(now()) @db.Timestamptz(3)
+
+  @@index([titanId, bruteId, createdAt])
+  @@index([titanId, damage])
+}
+
+model WeeklyTitanMilestoneClaim {
+  titan     WeeklyTitan @relation(fields: [titanId], references: [id], onDelete: Cascade)
+  titanId   String      @db.Uuid
+  user      User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId    String      @db.Uuid
+  milestone Int
+  claimedAt DateTime    @default(now()) @db.Timestamptz(3)
+
+  @@id([titanId, userId, milestone])
+  @@index([userId])
 }
