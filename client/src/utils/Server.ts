@@ -68,7 +68,7 @@ import {
 } from '@labrute/core';
 import {
   Brute, BruteReportReason, BruteReportStatus,
-  Gender, GodName, InventoryItemType, Lang, PetName, SkillName, WeaponName,
+  Gender, type GodName, InventoryItemType, Lang, PetName, SkillName, WeaponName,
 } from '@labrute/prisma';
 import { Fetch } from './Fetch';
 import { GetResult } from '@fingerprintjs/fingerprintjs';

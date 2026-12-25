@@ -8,7 +8,7 @@ import {
   PantheonPetBonusPct,
   PantheonStatBonusPct,
 } from '@labrute/core';
-import { GodName } from '@labrute/prisma';
+import type { GodName } from '@labrute/prisma';
 import {
   AutoAwesome, Bolt, CheckCircle, Close, Lock, WarningAmber,
 } from '@mui/icons-material';
@@ -90,7 +90,7 @@ export const PantheonAltarDialog = ({
   const Alert = useAlert();
 
   const [state, setState] = useState<PantheonGodsStateResponse | null>(null);
-  const [selectedGod, setSelectedGod] = useState<GodName>(GodName.zeus);
+  const [selectedGod, setSelectedGod] = useState<GodName>('zeus');
   const [tab, setTab] = useState<'trees' | 'supreme'>('trees');
   const [loading, setLoading] = useState(false);
   const [submitting, setSubmitting] = useState(false);
@@ -102,7 +102,7 @@ export const PantheonAltarDialog = ({
       const data = await Server.Pantheon.getGods(bruteName);
 
       setState(data);
-      setSelectedGod(data.activeGod ?? GodName.zeus);
+      setSelectedGod(data.activeGod ?? 'zeus');
       onUpdated?.(data);
     } catch (error) {
       catchError(Alert, error);

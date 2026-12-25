@@ -8,7 +8,7 @@ import {
   PantheonGodsStateResponse,
 } from '@labrute/core';
 import {
-  BruteReportReason, GodName, WeaponName,
+  BruteReportReason, type GodName, WeaponName,
 } from '@labrute/prisma';
 import {
   GpsFixed, History, NavigateBefore, NavigateNext, Policy, Shield,

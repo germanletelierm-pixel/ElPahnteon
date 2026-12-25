@@ -1,4 +1,4 @@
-import { GodName } from '@labrute/prisma';
+import type { GodName } from '@labrute/prisma';
 
 export const PANTHEON_GOD_UNLOCK_LEVEL = 50;
 
@@ -19,13 +19,13 @@ export const PANTHEON_FALLEN_GOD_INACTIVITY_MS = (
 export const PANTHEON_FALLEN_GOD_RITUAL_WINS = 5;
 
 export const PANTHEON_GOD_ORDER: readonly GodName[] = [
-  GodName.zeus,
-  GodName.ares,
-  GodName.gaia,
-  GodName.apollo,
-  GodName.hades,
-  GodName.athena,
-  GodName.poseidon,
+  'zeus',
+  'ares',
+  'gaia',
+  'apollo',
+  'hades',
+  'athena',
+  'poseidon',
 ] as const;
 
 export type PantheonDivineSkillTier = 'blue' | 'red' | 'gold';
@@ -340,8 +340,8 @@ const createGodDefinition = (blueprint: GodBlueprint): PantheonGodDefinition => 
 });
 
 export const PANTHEON_GODS_CATALOG: Record<GodName, PantheonGodDefinition> = {
-  [GodName.zeus]: createGodDefinition({
-    id: GodName.zeus,
+  zeus: createGodDefinition({
+    id: 'zeus',
     name: {
       es: 'Zeus',
       en: 'Zeus',
@@ -368,7 +368,7 @@ export const PANTHEON_GODS_CATALOG: Record<GodName, PantheonGodDefinition> = {
     skills: [
       {
         id: 'zeus_storm_spark',
-        god: GodName.zeus,
+        god: 'zeus',
         tier: 'blue',
         unlockLevel: 7,
         name: {
@@ -382,7 +382,7 @@ export const PANTHEON_GODS_CATALOG: Record<GodName, PantheonGodDefinition> = {
       },
       {
         id: 'zeus_thunder_judgment',
-        god: GodName.zeus,
+        god: 'zeus',
         tier: 'red',
         unlockLevel: 14,
         name: {
@@ -396,7 +396,7 @@ export const PANTHEON_GODS_CATALOG: Record<GodName, PantheonGodDefinition> = {
       },
       {
         id: 'zeus_olympus_avatar',
-        god: GodName.zeus,
+        god: 'zeus',
         tier: 'gold',
         unlockLevel: 20,
         name: {
@@ -411,7 +411,7 @@ export const PANTHEON_GODS_CATALOG: Record<GodName, PantheonGodDefinition> = {
     ],
     supreme: {
       id: 'supreme_zeus_wrath',
-      god: GodName.zeus,
+      god: 'zeus',
       name: {
         es: 'Ira del Cielo Eterno',
         en: 'Wrath of the Eternal Sky',
@@ -432,8 +432,8 @@ export const PANTHEON_GODS_CATALOG: Record<GodName, PantheonGodDefinition> = {
     },
   }),
 
-  [GodName.ares]: createGodDefinition({
-    id: GodName.ares,
+  ares: createGodDefinition({
+    id: 'ares',
     name: {
       es: 'Ares',
       en: 'Ares',
@@ -460,7 +460,7 @@ export const PANTHEON_GODS_CATALOG: Record<GodName, PantheonGodDefinition> = {
     skills: [
       {
         id: 'ares_blood_edge',
-        god: GodName.ares,
+        god: 'ares',
         tier: 'blue',
         unlockLevel: 7,
         name: {
@@ -474,7 +474,7 @@ export const PANTHEON_GODS_CATALOG: Record<GodName, PantheonGodDefinition> = {
       },
       {
         id: 'ares_berserker_rage',
-        god: GodName.ares,
+        god: 'ares',
         tier: 'red',
         unlockLevel: 14,
         name: {
@@ -488,7 +488,7 @@ export const PANTHEON_GODS_CATALOG: Record<GodName, PantheonGodDefinition> = {
       },
       {
         id: 'ares_warlord_frenzy',
-        god: GodName.ares,
+        god: 'ares',
         tier: 'gold',
         unlockLevel: 20,
         name: {
@@ -503,7 +503,7 @@ export const PANTHEON_GODS_CATALOG: Record<GodName, PantheonGodDefinition> = {
     ],
     supreme: {
       id: 'supreme_ares_carnage',
-      god: GodName.ares,
+      god: 'ares',
       name: {
         es: 'Hecatombe Inmortal',
         en: 'Immortal Carnage',
@@ -524,8 +524,8 @@ export const PANTHEON_GODS_CATALOG: Record<GodName, PantheonGodDefinition> = {
     },
   }),
 
-  [GodName.gaia]: createGodDefinition({
-    id: GodName.gaia,
+  gaia: createGodDefinition({
+    id: 'gaia',
     name: {
       es: 'Gaia',
       en: 'Gaia',
@@ -551,7 +551,7 @@ export const PANTHEON_GODS_CATALOG: Record<GodName, PantheonGodDefinition> = {
     skills: [
       {
         id: 'gaia_bark_ward',
-        god: GodName.gaia,
+        god: 'gaia',
         tier: 'blue',
         unlockLevel: 7,
         name: {
@@ -565,7 +565,7 @@ export const PANTHEON_GODS_CATALOG: Record<GodName, PantheonGodDefinition> = {
       },
       {
         id: 'gaia_earth_roots',
-        god: GodName.gaia,
+        god: 'gaia',
         tier: 'red',
         unlockLevel: 14,
         name: {
@@ -579,7 +579,7 @@ export const PANTHEON_GODS_CATALOG: Record<GodName, PantheonGodDefinition> = {
       },
       {
         id: 'gaia_titan_heart',
-        god: GodName.gaia,
+        god: 'gaia',
         tier: 'gold',
         unlockLevel: 20,
         name: {
@@ -594,7 +594,7 @@ export const PANTHEON_GODS_CATALOG: Record<GodName, PantheonGodDefinition> = {
     ],
     supreme: {
       id: 'supreme_gaia_worldtree',
-      god: GodName.gaia,
+      god: 'gaia',
       name: {
         es: 'Égida del Árbol del Mundo',
         en: 'Worldtree Aegis',
@@ -614,8 +614,8 @@ export const PANTHEON_GODS_CATALOG: Record<GodName, PantheonGodDefinition> = {
     },
   }),
 
-  [GodName.apollo]: createGodDefinition({
-    id: GodName.apollo,
+  apollo: createGodDefinition({
+    id: 'apollo',
     name: {
       es: 'Apolo',
       en: 'Apollo',
@@ -642,7 +642,7 @@ export const PANTHEON_GODS_CATALOG: Record<GodName, PantheonGodDefinition> = {
     skills: [
       {
         id: 'apollo_sun_grace',
-        god: GodName.apollo,
+        god: 'apollo',
         tier: 'blue',
         unlockLevel: 7,
         name: {
@@ -656,7 +656,7 @@ export const PANTHEON_GODS_CATALOG: Record<GodName, PantheonGodDefinition> = {
       },
       {
         id: 'apollo_blinding_flare',
-        god: GodName.apollo,
+        god: 'apollo',
         tier: 'red',
         unlockLevel: 14,
         name: {
@@ -670,7 +670,7 @@ export const PANTHEON_GODS_CATALOG: Record<GodName, PantheonGodDefinition> = {
       },
       {
         id: 'apollo_phoenix_radiance',
-        god: GodName.apollo,
+        god: 'apollo',
         tier: 'gold',
         unlockLevel: 20,
         name: {
@@ -685,7 +685,7 @@ export const PANTHEON_GODS_CATALOG: Record<GodName, PantheonGodDefinition> = {
     ],
     supreme: {
       id: 'supreme_apollo_supernova',
-      god: GodName.apollo,
+      god: 'apollo',
       name: {
         es: 'Supernova Dorada',
         en: 'Golden Supernova',
@@ -706,8 +706,8 @@ export const PANTHEON_GODS_CATALOG: Record<GodName, PantheonGodDefinition> = {
     },
   }),
 
-  [GodName.hades]: createGodDefinition({
-    id: GodName.hades,
+  hades: createGodDefinition({
+    id: 'hades',
     name: {
       es: 'Hades',
       en: 'Hades',
@@ -734,7 +734,7 @@ export const PANTHEON_GODS_CATALOG: Record<GodName, PantheonGodDefinition> = {
     skills: [
       {
         id: 'hades_styx_toxin',
-        god: GodName.hades,
+        god: 'hades',
         tier: 'blue',
         unlockLevel: 7,
         name: {
@@ -748,7 +748,7 @@ export const PANTHEON_GODS_CATALOG: Record<GodName, PantheonGodDefinition> = {
       },
       {
         id: 'hades_soul_siphon',
-        god: GodName.hades,
+        god: 'hades',
         tier: 'red',
         unlockLevel: 14,
         name: {
@@ -762,7 +762,7 @@ export const PANTHEON_GODS_CATALOG: Record<GodName, PantheonGodDefinition> = {
       },
       {
         id: 'hades_underworld_lord',
-        god: GodName.hades,
+        god: 'hades',
         tier: 'gold',
         unlockLevel: 20,
         name: {
@@ -777,7 +777,7 @@ export const PANTHEON_GODS_CATALOG: Record<GodName, PantheonGodDefinition> = {
     ],
     supreme: {
       id: 'supreme_hades_reaper',
-      god: GodName.hades,
+      god: 'hades',
       name: {
         es: 'Guadaña del Tártaro',
         en: 'Scythe of Tartarus',
@@ -798,8 +798,8 @@ export const PANTHEON_GODS_CATALOG: Record<GodName, PantheonGodDefinition> = {
     },
   }),
 
-  [GodName.athena]: createGodDefinition({
-    id: GodName.athena,
+  athena: createGodDefinition({
+    id: 'athena',
     name: {
       es: 'Atenea',
       en: 'Athena',
@@ -826,7 +826,7 @@ export const PANTHEON_GODS_CATALOG: Record<GodName, PantheonGodDefinition> = {
     skills: [
       {
         id: 'athena_aegis_barrier',
-        god: GodName.athena,
+        god: 'athena',
         tier: 'blue',
         unlockLevel: 7,
         name: {
@@ -840,7 +840,7 @@ export const PANTHEON_GODS_CATALOG: Record<GodName, PantheonGodDefinition> = {
       },
       {
         id: 'athena_tactical_riposte',
-        god: GodName.athena,
+        god: 'athena',
         tier: 'red',
         unlockLevel: 14,
         name: {
@@ -854,7 +854,7 @@ export const PANTHEON_GODS_CATALOG: Record<GodName, PantheonGodDefinition> = {
       },
       {
         id: 'athena_divine_bastion',
-        god: GodName.athena,
+        god: 'athena',
         tier: 'gold',
         unlockLevel: 20,
         name: {
@@ -869,7 +869,7 @@ export const PANTHEON_GODS_CATALOG: Record<GodName, PantheonGodDefinition> = {
     ],
     supreme: {
       id: 'supreme_athena_invictus',
-      god: GodName.athena,
+      god: 'athena',
       name: {
         es: 'Égida Invicta',
         en: 'Invictus Aegis',
@@ -890,8 +890,8 @@ export const PANTHEON_GODS_CATALOG: Record<GodName, PantheonGodDefinition> = {
     },
   }),
 
-  [GodName.poseidon]: createGodDefinition({
-    id: GodName.poseidon,
+  poseidon: createGodDefinition({
+    id: 'poseidon',
     name: {
       es: 'Poseidón',
       en: 'Poseidon',
@@ -918,7 +918,7 @@ export const PANTHEON_GODS_CATALOG: Record<GodName, PantheonGodDefinition> = {
     skills: [
       {
         id: 'poseidon_riptide',
-        god: GodName.poseidon,
+        god: 'poseidon',
         tier: 'blue',
         unlockLevel: 7,
         name: {
@@ -932,7 +932,7 @@ export const PANTHEON_GODS_CATALOG: Record<GodName, PantheonGodDefinition> = {
       },
       {
         id: 'poseidon_crushing_wave',
-        god: GodName.poseidon,
+        god: 'poseidon',
         tier: 'red',
         unlockLevel: 14,
         name: {
@@ -946,7 +946,7 @@ export const PANTHEON_GODS_CATALOG: Record<GodName, PantheonGodDefinition> = {
       },
       {
         id: 'poseidon_maelstrom_king',
-        god: GodName.poseidon,
+        god: 'poseidon',
         tier: 'gold',
         unlockLevel: 20,
         name: {
@@ -961,7 +961,7 @@ export const PANTHEON_GODS_CATALOG: Record<GodName, PantheonGodDefinition> = {
     ],
     supreme: {
       id: 'supreme_poseidon_leviathan',
-      god: GodName.poseidon,
+      god: 'poseidon',
       name: {
         es: 'Maremoto del Leviatán',
         en: 'Leviathan Surge',

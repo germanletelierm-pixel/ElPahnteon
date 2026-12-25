@@ -1,4 +1,4 @@
-import {
+import type {
   GodName, PetName, WeaponName,
 } from '@labrute/prisma';
 import type { BrutePantheonCombatProfile } from './gods.js';
