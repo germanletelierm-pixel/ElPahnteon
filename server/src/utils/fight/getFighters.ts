@@ -390,7 +390,7 @@ export const getFighters = ({
         if (pantheon?.enabled) {
           const petLevel = pantheon.petLevelsByBruteId?.[brute.id]?.[petName] ?? 1;
 
-          applyPetLevelScaling(petFighter, petLevel);
+          applyPetLevelScaling(petFighter, petLevel, fighter);
           applyPackLeaderToPet(fighter, petFighter);
           applyDivinePreCombatToPet(petFighter, fighter, pantheon.godsByBruteId?.[brute.id]);
         }

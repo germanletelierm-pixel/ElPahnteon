@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { getPetVisualScale } from '@labrute/core';
+import { StepType, getPetVisualScale } from '@labrute/core';
 import { getFighters } from '../lib/utils/fight/getFighters.js';
 import {
   checkDeaths,
@@ -208,4 +208,120 @@ test('post-mortem victory: dead brute wins when its level-50 pet defeats the opp
 
   assert.equal(fightData.loser, 'right', 'right brute must lose to the surviving bear');
   assert.equal(hasLivingTeamUnit(fightData, 'L'), true);
+});
+
+test('level 1000 fight: active pets take turns and execute real attacks', () => {
+  const left = makeBrute('left1000', {
+    level: 1000,
+    hpValue: 14000,
+    hpStat: 11800,
+    strengthValue: 750,
+    agilityValue: 700,
+    speedValue: 750,
+    pets: {
+      dog1: 1,
+      panther: 1,
+      bear: 1,
+    },
+  });
+
+  const right = makeBrute('right1000', {
+    level: 1000,
+    hpValue: 14000,
+    hpStat: 11800,
+    strengthValue: 750,
+    agilityValue: 700,
+    speedValue: 750,
+    pets: {},
+  });
+
+  const pantheon = {
+    enabled: true,
+    mode: '1v1',
+    petLevelsByBruteId: {
+      left1000: {
+        dog1: 50,
+        panther: 50,
+        bear: 50,
+      },
+    },
+  };
+
+  const fighters = getFighters({
+    team1: {
+      brutes: [left],
+      backups: [],
+      bosses: [],
+    },
+    team2: {
+      brutes: [right],
+      backups: [],
+      bosses: [],
+    },
+    modifiers: {},
+    pantheon,
+  });
+
+  const leftFighter = fighters.find((f) => f.id === 'left1000');
+  const pets = fighters.filter((f) => f.type === 'pet');
+
+  assert.ok(leftFighter);
+  assert.equal(pets.length, 3);
+
+  for (const pet of pets) {
+    assert.ok(
+      pet.initiative < 0,
+      'pet starting initiative must be anchored near level 1000 master',
+    );
+    assert.ok(
+      pet.tempo <= Math.max(0.14, leftFighter.tempo * 1.45) + 0.001,
+      'pet tempo must scale with owner so it gets turns at level 1000',
+    );
+  }
+
+  const fightData = {
+    modifiers: {},
+    fighters,
+    initialFighters: structuredClone(fighters),
+    steps: [],
+    initiative: 0,
+    winner: null,
+    loser: null,
+    overtime: false,
+    pantheon,
+  };
+
+  const stats = {
+    left1000: { userId: null },
+    right1000: { userId: null },
+  };
+
+  const achievements = {
+    left1000: {
+      userId: null,
+      achievements: {},
+    },
+    right1000: {
+      userId: null,
+      achievements: {},
+    },
+  };
+
+  for (let turn = 0; turn < 60 && !fightData.loser; turn += 1) {
+    orderFighters(fightData);
+    fightData.initiative = fightData.fighters[0].initiative;
+    playFighterTurn(fightData, stats, achievements);
+    checkDeaths(fightData, stats);
+  }
+
+  const petAttacks = fightData.steps.filter(
+    (step) => (step.a === StepType.AttemptHit || step.a === StepType.Hit)
+      && typeof step.f === 'number'
+      && step.f < 0,
+  );
+
+  assert.ok(
+    petAttacks.length > 0,
+    'active pets must execute real attacks during a level 1000 fight',
+  );
 });

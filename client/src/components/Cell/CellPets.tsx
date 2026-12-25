@@ -131,7 +131,72 @@ export const CellPets = ({
     selectCallback(clicked);
   };
 
-  return brute && (keys(brute.pets).length ? (
+  const petSlotOrder: PetName[] = [
+    PetName.dog1,
+    PetName.dog2,
+    PetName.dog3,
+    PetName.panther,
+    PetName.bear,
+  ];
+
+  const getPetSlotConfig = (petName: PetName) => {
+    switch (petName) {
+      case PetName.dog1:
+        return {
+          href: '#pets-sprite0',
+          viewBox: '-6 -6 84 116',
+          width: 72,
+          height: 82,
+          zIndex: 4,
+          spriteW: '72.5',
+          spriteH: '103.35',
+        };
+      case PetName.dog2:
+        return {
+          href: '#pets-sprite0-2',
+          viewBox: '-6 -6 84 116',
+          width: 72,
+          height: 82,
+          zIndex: 4,
+          spriteW: '72.5',
+          spriteH: '103.35',
+        };
+      case PetName.dog3:
+        return {
+          href: '#pets-sprite0-3',
+          viewBox: '-6 -6 84 116',
+          width: 72,
+          height: 82,
+          zIndex: 4,
+          spriteW: '72.5',
+          spriteH: '103.35',
+        };
+      case PetName.panther:
+        return {
+          href: '#pets-sprite4',
+          viewBox: '-8 -8 212 154',
+          width: 112,
+          height: 82,
+          zIndex: 3,
+          spriteW: '196.25',
+          spriteH: '137.45',
+        };
+      case PetName.bear:
+        return {
+          href: '#bear-sprite0',
+          viewBox: '-8 -8 168 196',
+          width: 96,
+          height: 102,
+          zIndex: 2,
+          spriteW: '152.35',
+          spriteH: '179.55',
+        };
+    }
+  };
+
+  const ownedPets = petSlotOrder.filter((petName) => Boolean(brute?.pets[petName]));
+
+  return brute && (ownedPets.length ? (
     <PetTooltip
       pet={hoveredPet && pets[hoveredPet]}
       tier={hoveredPetTier}
@@ -142,24 +207,19 @@ export const CellPets = ({
         textAlign: 'center',
         ...sx,
       }} {...rest}>
-        <svg xmlnsXlink="http://www.w3.org/1999/xlink" height="210px" width="290px" xmlns="http://www.w3.org/2000/svg">
-          <g transform="matrix(1.0, 0.0, 0.0, 1.0, -24.0, 218.15)">
-            {brute.pets[PetName.dog3] && (
-              <use onMouseEnter={hoverPet(PetName.dog3, brute.pets[PetName.dog3])} onMouseLeave={leavePet} onClick={onPetClick(PetName.dog3)} height="103.35" id="{K-3" transform="matrix(0.6576, 0.0, 0.0, 0.6576, 83.9865, -122.7795)" width="72.5" xlinkHref="#pets-sprite0-3" style={{ filter: getFilter(PetName.dog3, brute.pets[PetName.dog3]) }} cursor="pointer" />
-            )}
-            {brute.pets[PetName.dog2] && (
-              <use onMouseEnter={hoverPet(PetName.dog2, brute.pets[PetName.dog2])} onMouseLeave={leavePet} onClick={onPetClick(PetName.dog2)} height="103.35" id="{K-2" transform="matrix(0.6576, 0.0, 0.0, 0.6576, 28.9865, -142.7795)" width="72.5" xlinkHref="#pets-sprite0-2" style={{ filter: getFilter(PetName.dog2, brute.pets[PetName.dog2]) }} cursor="pointer" />
-            )}
-            {brute.pets[PetName.dog1] && (
-              <use onMouseEnter={hoverPet(PetName.dog1, brute.pets[PetName.dog1])} onMouseLeave={leavePet} onClick={onPetClick(PetName.dog1)} height="103.35" id="{K-" transform="matrix(0.6576, 0.0, 0.0, 0.6576, 53.9865, -102.7795)" width="72.5" xlinkHref="#pets-sprite0" style={{ filter: getFilter(PetName.dog1, brute.pets[PetName.dog1]) }} cursor="pointer" />
-            )}
-            {brute.pets[PetName.panther] && (
-              <use onMouseEnter={hoverPet(PetName.panther, brute.pets[PetName.panther])} onMouseLeave={leavePet} onClick={onPetClick(PetName.panther)} height="201.15" id="3=*" transform="matrix(1.0, 0.0, 0.0, 1.0, 124.9, -208.15)" width="170.65" xlinkHref="#pets-sprite3" style={{ filter: getFilter(PetName.panther, brute.pets[PetName.panther]) }} cursor="pointer" />
-            )}
-            {brute.pets[PetName.bear] && (
-              <use onMouseEnter={hoverPet(PetName.bear, brute.pets[PetName.bear])} onMouseLeave={leavePet} onClick={onPetClick(PetName.bear)} height="179.55" id="0A0)" transform="matrix(-1.1204, 0, 0, 1, 300, -208.15)" width="152.35" xlinkHref="#bear-sprite0" style={{ filter: getFilter(PetName.bear, brute.pets[PetName.bear]) }} cursor="pointer" />
-            )}
-          </g>
+        {/* Shared SVG definitions kept hidden so every pet renders in its own isolated slot */}
+        <svg
+          xmlnsXlink="http://www.w3.org/1999/xlink"
+          xmlns="http://www.w3.org/2000/svg"
+          width="0"
+          height="0"
+          aria-hidden="true"
+          style={{
+            position: 'absolute',
+            pointerEvents: 'none',
+            overflow: 'hidden',
+          }}
+        >
           <defs>
             {/* Black border for all pets */}
             <filter id="pet-border" x="-20%" y="-20%" width="140%" height="140%">
@@ -295,6 +355,74 @@ export const CellPets = ({
             </radialGradient>
           </defs>
         </svg>
+        {/* Separate horizontal pedestals so large Bear tiers never overlap smaller pets */}
+        <Box
+          sx={{
+            display: 'flex',
+            justifyContent: 'space-around',
+            alignItems: 'flex-end',
+            flexWrap: 'wrap',
+            gap: '12px',
+            px: 0.75,
+            pt: 1,
+            pb: 0.5,
+          }}
+        >
+          {ownedPets.map((petName) => {
+            const tier = brute.pets[petName];
+            const config = getPetSlotConfig(petName);
+
+            return (
+              <Box
+                key={petName}
+                onMouseEnter={hoverPet(petName, tier)}
+                onMouseLeave={leavePet}
+                onClick={onPetClick(petName)}
+                sx={{
+                  position: 'relative',
+                  zIndex: config.zIndex,
+                  display: 'flex',
+                  flexDirection: 'column',
+                  alignItems: 'center',
+                  justifyContent: 'flex-end',
+                  width: config.width,
+                  minHeight: 84,
+                  p: 0.5,
+                  borderRadius: 1.5,
+                  bgcolor: 'rgba(92, 58, 33, 0.08)',
+                  border: '1px solid rgba(140, 98, 57, 0.35)',
+                  cursor: 'pointer',
+                  overflow: 'hidden',
+                  transition: 'transform 120ms ease, box-shadow 120ms ease',
+                  '&:hover': {
+                    transform: 'translateY(-2px)',
+                    boxShadow: '0 4px 10px rgba(43, 24, 14, 0.22)',
+                  },
+                }}
+              >
+                <svg
+                  xmlnsXlink="http://www.w3.org/1999/xlink"
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox={config.viewBox}
+                  width="100%"
+                  height={config.height}
+                  style={{
+                    display: 'block',
+                    overflow: 'visible',
+                  }}
+                >
+                  <use
+                    href={config.href}
+                    xlinkHref={config.href}
+                    width={config.spriteW}
+                    height={config.spriteH}
+                    style={{ filter: getFilter(petName, tier) }}
+                  />
+                </svg>
+              </Box>
+            );
+          })}
+        </Box>
         <Stack
           spacing={0.5}
           sx={{
