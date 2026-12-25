@@ -38,6 +38,7 @@ import {
   PantheonAuthRegisterRequest,
   PantheonClaimMissionResponse,
   PantheonClaimStreakResponse,
+  PantheonColosseumSummaryResponse,
   PantheonGodsStateResponse,
   PantheonLevelUpChooseResponse,
   PantheonLevelUpOfferResponse,
@@ -566,6 +567,9 @@ export const Server = {
       `/api/pantheon/brute/${encodeURIComponent(name)}/work/cancel`,
       {},
       'POST',
+    ),
+    getColosseumSummary: (name: string) => Fetch<PantheonColosseumSummaryResponse>(
+      `/api/pantheon/brute/${encodeURIComponent(name)}/colosseum-summary`,
     ),
   },
 };

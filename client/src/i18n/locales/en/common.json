@@ -765,5 +765,15 @@
   "pantheon.work.cancelBtn": "Cancel shift",
   "pantheon.work.startedSuccess": "Work shift started!",
   "pantheon.work.claimedSuccess": "Claimed +{{gold}} Gold!",
-  "pantheon.work.cancelledSuccess": "Shift cancelled with no reward."
+  "pantheon.work.cancelledSuccess": "Shift cancelled with no reward.",
+  "pantheon.colosseum.title": "Colosseum Activities",
+  "pantheon.colosseum.rankedBtn": "Ranked 1v1 League",
+  "pantheon.colosseum.missionsBtn": "Missions & Streak",
+  "pantheon.colosseum.missionsSub": "{{done}}/{{total}} today",
+  "pantheon.colosseum.titanBtn": "Weekly Titan",
+  "pantheon.colosseum.titanLoading": "Loading boss...",
+  "pantheon.colosseum.workBtn": "AFK Work",
+  "pantheon.colosseum.workAvailable": "Available",
+  "pantheon.colosseum.workReady": "Ready to claim!",
+  "pantheon.colosseum.loginHint": "Sign in"
 }

@@ -134,6 +134,10 @@ exports.Prisma.UserScalarFieldEnum = {
   bruteLimit: 'bruteLimit',
   gold: 'gold',
   diamonds: 'diamonds',
+  loginStreak: 'loginStreak',
+  lastStreakClaimDate: 'lastStreakClaimDate',
+  activeCellTheme: 'activeCellTheme',
+  unlockedCellThemes: 'unlockedCellThemes',
   fightSpeed: 'fightSpeed',
   backgroundMusic: 'backgroundMusic',
   dinorpgDone: 'dinorpgDone',
@@ -252,6 +256,12 @@ exports.Prisma.BruteScalarFieldEnum = {
   fightsLeft: 'fightsLeft',
   victories: 'victories',
   losses: 'losses',
+  rankedRating: 'rankedRating',
+  rankedWins: 'rankedWins',
+  rankedLosses: 'rankedLosses',
+  rankedPeakRating: 'rankedPeakRating',
+  equippedTitle: 'equippedTitle',
+  unlockedTitles: 'unlockedTitles',
   opponentsGeneratedAt: 'opponentsGeneratedAt',
   canRankUpSince: 'canRankUpSince',
   favorite: 'favorite',
@@ -724,6 +734,58 @@ exports.Prisma.BruteGodProgressScalarFieldEnum = {
   order: 'order',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
+};
+
+exports.Prisma.UserDailyMissionScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  dateKey: 'dateKey',
+  missionKey: 'missionKey',
+  target: 'target',
+  progress: 'progress',
+  rewardGold: 'rewardGold',
+  rewardDiamonds: 'rewardDiamonds',
+  claimedAt: 'claimedAt',
+  createdAt: 'createdAt'
+};
+
+exports.Prisma.WeeklyTitanScalarFieldEnum = {
+  id: 'id',
+  weekKey: 'weekKey',
+  name: 'name',
+  themeGod: 'themeGod',
+  maxHp: 'maxHp',
+  currentHp: 'currentHp',
+  defeatedAt: 'defeatedAt',
+  createdAt: 'createdAt'
+};
+
+exports.Prisma.WeeklyTitanAttemptScalarFieldEnum = {
+  id: 'id',
+  titanId: 'titanId',
+  bruteId: 'bruteId',
+  damage: 'damage',
+  fightId: 'fightId',
+  createdAt: 'createdAt'
+};
+
+exports.Prisma.WeeklyTitanMilestoneClaimScalarFieldEnum = {
+  titanId: 'titanId',
+  userId: 'userId',
+  milestone: 'milestone',
+  claimedAt: 'claimedAt'
+};
+
+exports.Prisma.BruteWorkSessionScalarFieldEnum = {
+  id: 'id',
+  bruteId: 'bruteId',
+  jobKey: 'jobKey',
+  durationMinutes: 'durationMinutes',
+  startedAt: 'startedAt',
+  endsAt: 'endsAt',
+  rewardGold: 'rewardGold',
+  claimedAt: 'claimedAt',
+  createdAt: 'createdAt'
 };
 
 exports.Prisma.SortOrder = {
@@ -1206,7 +1268,12 @@ exports.Prisma.ModelName = {
   BruteLevelUpStat: 'BruteLevelUpStat',
   CurrencyTransaction: 'CurrencyTransaction',
   LevelUpOffer: 'LevelUpOffer',
-  BruteGodProgress: 'BruteGodProgress'
+  BruteGodProgress: 'BruteGodProgress',
+  UserDailyMission: 'UserDailyMission',
+  WeeklyTitan: 'WeeklyTitan',
+  WeeklyTitanAttempt: 'WeeklyTitanAttempt',
+  WeeklyTitanMilestoneClaim: 'WeeklyTitanMilestoneClaim',
+  BruteWorkSession: 'BruteWorkSession'
 };
 
 /**

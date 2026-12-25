@@ -765,5 +765,15 @@
   "pantheon.work.cancelBtn": "Cancelar turno",
   "pantheon.work.startedSuccess": "¡Turno de trabajo iniciado!",
   "pantheon.work.claimedSuccess": "¡Cobraste +{{gold}} de Oro!",
-  "pantheon.work.cancelledSuccess": "Turno cancelado sin recompensa."
+  "pantheon.work.cancelledSuccess": "Turno cancelado sin recompensa.",
+  "pantheon.colosseum.title": "Actividades del Coliseo",
+  "pantheon.colosseum.rankedBtn": "Liga Ranked 1v1",
+  "pantheon.colosseum.missionsBtn": "Misiones y Racha",
+  "pantheon.colosseum.missionsSub": "{{done}}/{{total}} hoy",
+  "pantheon.colosseum.titanBtn": "Titán Semanal",
+  "pantheon.colosseum.titanLoading": "Cargando jefe...",
+  "pantheon.colosseum.workBtn": "Trabajo AFK",
+  "pantheon.colosseum.workAvailable": "Disponible",
+  "pantheon.colosseum.workReady": "¡Listo para cobrar!",
+  "pantheon.colosseum.loginHint": "Inicia sesión"
 }

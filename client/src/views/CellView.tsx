@@ -48,6 +48,11 @@ import { TrainingDummyDialog } from '../pantheon/TrainingDummyDialog';
 import { CellDivineSkillsTray } from '../pantheon/CellDivineSkillsTray';
 import { PantheonAltarDialog, PantheonHubTab } from '../pantheon/PantheonAltarDialog';
 import { BrutePlaqueButton } from '../pantheon/BrutePlaqueButton';
+import {
+  CellColosseumActivities,
+  useColosseumSummary,
+} from '../pantheon/CellColosseumActivities';
+import { WeekendEventBanner } from '../pantheon/WeekendEventBanner';
 
 /**
  * CellView component
@@ -72,6 +77,7 @@ export const CellView = () => {
 
   const Server = useServer();
   const { data: logs } = useStateAsync([], Server.Log.list, bruteName || '');
+  const { summary: colosseumSummary, refresh: refreshColosseum } = useColosseumSummary(brute?.name);
   const [beltDialogOpen, setBeltDialogOpen] = useState(false);
   const [dummyDialogOpen, setDummyDialogOpen] = useState(false);
   const [altarDialogOpen, setAltarDialogOpen] = useState(false);
@@ -355,6 +361,8 @@ export const CellView = () => {
           onOpenTrainingDummy={() => setDummyDialogOpen(true)}
           onOpenAltar={() => openHubTab('pantheon')}
           weaponBeltCount={effectiveBeltCount}
+          colosseumSummary={colosseumSummary}
+          onRefreshColosseum={refreshColosseum}
         />
         <PantheonAltarDialog
           open={altarDialogOpen}
@@ -391,6 +399,7 @@ export const CellView = () => {
       <Page
         headerUrl={`/${brute.name}/cell`}
       >
+        <WeekendEventBanner weekendEvent={colosseumSummary?.weekendEvent} />
         {previousBruteArrow}
         <Box display="flex" zIndex={1}>
           {/* BRUTE NAME + SOCIALS */}
@@ -568,6 +577,13 @@ export const CellView = () => {
                   {t('eventHistory')}
                 </FantasyButton>
               </Box>
+              {/* COLOSSEUM ACTIVITIES (PHASE 3) */}
+              <CellColosseumActivities
+                brute={brute}
+                isOwner={Boolean(owner)}
+                summary={colosseumSummary}
+                onRefresh={refreshColosseum}
+              />
               {user && brute.userId !== user.id && (
                 <Text
                   smallCaps

@@ -23,41 +23,45 @@ enum Lang {
 }
 
 model User {
-  id                      String                   @id @unique @db.Uuid
-  appealReference         String                   @unique @default(dbgenerated("upper((\"left\"((gen_random_uuid())::text, 8) || \"right\"((gen_random_uuid())::text, 8)))")) @db.VarChar(16)
-  lang                    Lang                     @default(es)
-  name                    String                   @db.VarChar(255)
-  username                String?                  @unique @db.VarChar(64)
-  email                   String?                  @unique @db.VarChar(255)
-  passwordHash            String?                  @db.VarChar(255)
-  admin                   Boolean                  @default(false)
-  moderator               Boolean                  @default(false)
+  id                      String                      @id @unique @db.Uuid
+  appealReference         String                      @unique @default(dbgenerated("upper((\"left\"((gen_random_uuid())::text, 8) || \"right\"((gen_random_uuid())::text, 8)))")) @db.VarChar(16)
+  lang                    Lang                        @default(es)
+  name                    String                      @db.VarChar(255)
+  username                String?                     @unique @db.VarChar(64)
+  email                   String?                     @unique @db.VarChar(255)
+  passwordHash            String?                     @db.VarChar(255)
+  admin                   Boolean                     @default(false)
+  moderator               Boolean                     @default(false)
   // Session fields are accessed only by the authentication SQL.
-  sessionTokenHash        Bytes?                   @unique @ignore
-  sessionBrowserId        String?                  @ignore @db.Uuid
-  sessionExpiresAt        DateTime?                @ignore @db.Timestamptz(3)
-  bruteLimit              Int                      @default(3)
-  gold                    Int                      @default(0)
-  diamonds                Int                      @default(0)
-  fightSpeed              Int                      @default(2)
-  backgroundMusic         Boolean                  @default(true)
-  dinorpgDone             DateTime?                @db.Date
-  ips                     String[]                 @default([])
-  fingerprints            String[]                 @default([])
-  browserIds              String[]                 @default([])
+  sessionTokenHash        Bytes?                      @unique @ignore
+  sessionBrowserId        String?                     @ignore @db.Uuid
+  sessionExpiresAt        DateTime?                   @ignore @db.Timestamptz(3)
+  bruteLimit              Int                         @default(3)
+  gold                    Int                         @default(0)
+  diamonds                Int                         @default(0)
+  loginStreak             Int                         @default(0)
+  lastStreakClaimDate     String?                     @db.VarChar(16)
+  activeCellTheme         String                      @default("classic_colosseum") @db.VarChar(64)
+  unlockedCellThemes      String[]                    @default(["classic_colosseum", "sunset_arena"])
+  fightSpeed              Int                         @default(2)
+  backgroundMusic         Boolean                     @default(true)
+  dinorpgDone             DateTime?                   @db.Date
+  ips                     String[]                    @default([])
+  fingerprints            String[]                    @default([])
+  browserIds              String[]                    @default([])
   accountObservations     AccountObservation[]
   accountActivitySamples  AccountActivitySample[]
   sharedBrowserExemptions SharedBrowserExemption[]
-  createdAt               DateTime                 @default(now()) @db.Timestamp()
-  bannedAt                DateTime?                @db.Timestamp()
+  createdAt               DateTime                    @default(now()) @db.Timestamp()
+  bannedAt                DateTime?                   @db.Timestamp()
   banReason               String?
-  banAppealCode           String?                  @db.Uuid
-  displayVersusPage       Boolean                  @default(true)
-  alwaysDisplayScrubber   Boolean                  @default(false)
-  displayOpponentDetails  Boolean                  @default(false)
-  transferedBrutesCount   Int                      @default(0)
-  termsAccepted           Boolean                  @default(false)
-  lastSeen                DateTime                 @default(now()) @db.Date
+  banAppealCode           String?                     @db.Uuid
+  displayVersusPage       Boolean                     @default(true)
+  alwaysDisplayScrubber   Boolean                     @default(false)
+  displayOpponentDetails  Boolean                     @default(false)
+  transferedBrutesCount   Int                         @default(0)
+  termsAccepted           Boolean                     @default(false)
+  lastSeen                DateTime                    @default(now()) @db.Date
   brutes                  Brute[]
   achievements            Achievement[]
   pendingAchievements     TournamentAchievement[]
@@ -65,17 +69,19 @@ model User {
   reports                 BruteReport[]
   tournamentGolds         TournamentGold[]
   inventory               InventoryItem[]
-  favoriteFights          Fight[]                  @relation("FavoriteFights")
-  following               Brute[]                  @relation("Followers")
+  favoriteFights          Fight[]                     @relation("FavoriteFights")
+  following               Brute[]                     @relation("Followers")
   notifications           Notification[]
-  reportsHandled          BruteReport[]            @relation("BruteReportHandler")
+  reportsHandled          BruteReport[]               @relation("BruteReportHandler")
   logs                    UserLog[]
   stats                   UserStats[]
   levelUpStats            UserLevelUpStat[]
   currencyTransactions    CurrencyTransaction[]
+  dailyMissions           UserDailyMission[]
+  titanMilestoneClaims    WeeklyTitanMilestoneClaim[]
   // Users sharing the same browser (big families) (manually updated)
-  sharedBrowser           SharedBrowser?           @relation(fields: [sharedBrowserId], references: [id])
-  sharedBrowserId         String?                  @db.VarChar(255)
+  sharedBrowser           SharedBrowser?              @relation(fields: [sharedBrowserId], references: [id])
+  sharedBrowserId         String?                     @db.VarChar(255)
 
   @@index([lastSeen])
   @@index([bannedAt])
@@ -374,11 +380,19 @@ model Brute {
   friendlyFightsLeft           Int                     @default(100) @ignore
   victories                    Int                     @default(0)
   losses                       Int                     @default(0)
+  rankedRating                 Int                     @default(1000)
+  rankedWins                   Int                     @default(0)
+  rankedLosses                 Int                     @default(0)
+  rankedPeakRating             Int                     @default(1000)
+  equippedTitle                String?                 @db.VarChar(64)
+  unlockedTitles               String[]                @default([])
   fights                       Fight[]
   fightsAsAdversary            Fight[]                 @relation("Adversary")
   logs                         Log[]
   destinyChoices               DestinyChoice[]
   levelUpOffers                LevelUpOffer[]
+  titanAttempts                WeeklyTitanAttempt[]
+  workSessions                 BruteWorkSession[]
   tournaments                  Tournament[]
   opponents                    Brute[]                 @relation("Opponents")
   opponentOf                   Brute[]                 @relation("Opponents")
@@ -422,6 +436,7 @@ model Brute {
   // - 20261204180000_index_arena_opponents
 
   @@index([deletedAt, eventId, ranking])
+  @@index([deletedAt, rankedRating(sort: Desc)])
   @@index([ascensions, level, xp])
   @@index([deletedAt])
   // The SQL migration also enforces uniqueness of nameLower for live brutes.
@@ -1413,4 +1428,75 @@ model BruteGodProgress {
 
   @@unique([bruteId, god])
   @@index([bruteId, order])
+}
+
+model UserDailyMission {
+  id             String    @id @unique @default(dbgenerated("uuid_generate_v4()")) @db.Uuid
+  user           User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId         String    @db.Uuid
+  dateKey        String    @db.VarChar(16)
+  missionKey     String    @db.VarChar(64)
+  target         Int
+  progress       Int       @default(0)
+  rewardGold     Int
+  rewardDiamonds Int       @default(0)
+  claimedAt      DateTime? @db.Timestamptz(3)
+  createdAt      DateTime  @default(now()) @db.Timestamptz(3)
+
+  @@unique([userId, dateKey, missionKey])
+  @@index([userId, dateKey])
+}
+
+model WeeklyTitan {
+  id              String                      @id @unique @default(dbgenerated("uuid_generate_v4()")) @db.Uuid
+  weekKey         String                      @unique @db.VarChar(16)
+  name            String                      @db.VarChar(128)
+  themeGod        GodName
+  maxHp           BigInt
+  currentHp       BigInt
+  defeatedAt      DateTime?                   @db.Timestamptz(3)
+  createdAt       DateTime                    @default(now()) @db.Timestamptz(3)
+  attempts        WeeklyTitanAttempt[]
+  milestoneClaims WeeklyTitanMilestoneClaim[]
+}
+
+model WeeklyTitanAttempt {
+  id        String      @id @unique @default(dbgenerated("uuid_generate_v4()")) @db.Uuid
+  titan     WeeklyTitan @relation(fields: [titanId], references: [id], onDelete: Cascade)
+  titanId   String      @db.Uuid
+  brute     Brute       @relation(fields: [bruteId], references: [id], onDelete: Cascade)
+  bruteId   String      @db.Uuid
+  damage    Int
+  fightId   String?     @db.Uuid
+  createdAt DateTime    @default(now()) @db.Timestamptz(3)
+
+  @@index([titanId, bruteId, createdAt])
+  @@index([titanId, damage])
+}
+
+model WeeklyTitanMilestoneClaim {
+  titan     WeeklyTitan @relation(fields: [titanId], references: [id], onDelete: Cascade)
+  titanId   String      @db.Uuid
+  user      User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId    String      @db.Uuid
+  milestone Int
+  claimedAt DateTime    @default(now()) @db.Timestamptz(3)
+
+  @@id([titanId, userId, milestone])
+  @@index([userId])
+}
+
+model BruteWorkSession {
+  id              String    @id @unique @default(dbgenerated("uuid_generate_v4()")) @db.Uuid
+  brute           Brute     @relation(fields: [bruteId], references: [id], onDelete: Cascade)
+  bruteId         String    @db.Uuid
+  jobKey          String    @db.VarChar(64)
+  durationMinutes Int
+  startedAt       DateTime  @db.Timestamptz(3)
+  endsAt          DateTime  @db.Timestamptz(3)
+  rewardGold      Int
+  claimedAt       DateTime? @db.Timestamptz(3)
+  createdAt       DateTime  @default(now()) @db.Timestamptz(3)
+
+  @@index([bruteId, claimedAt])
 }

@@ -26,7 +26,11 @@ import { useBrute } from '../../hooks/useBrute';
 import { AdSlot } from '../../pantheon/AdSlot';
 import { BrutePlaqueButton } from '../../pantheon/BrutePlaqueButton';
 import { CellDivineSkillsTray } from '../../pantheon/CellDivineSkillsTray';
-import { keys, PANTHEON_MAX_BELT_WEAPONS } from '@labrute/core';
+import { CellColosseumActivities } from '../../pantheon/CellColosseumActivities';
+import { WeekendEventBanner } from '../../pantheon/WeekendEventBanner';
+import {
+  keys, PANTHEON_MAX_BELT_WEAPONS, PantheonColosseumSummaryResponse,
+} from '@labrute/core';
 
 export type CellMobileViewProps = {
   logs: (Log & { currentBrute: { name: string } })[];
@@ -38,6 +42,8 @@ export type CellMobileViewProps = {
   onOpenTrainingDummy: () => void;
   onOpenAltar: () => void;
   weaponBeltCount: number;
+  colosseumSummary: PantheonColosseumSummaryResponse | null;
+  onRefreshColosseum: () => void;
 }
 
 export const CellMobileView = ({
@@ -50,6 +56,8 @@ export const CellMobileView = ({
   onOpenTrainingDummy,
   onOpenAltar,
   weaponBeltCount,
+  colosseumSummary,
+  onRefreshColosseum,
 }: CellMobileViewProps) => {
   const { t } = useTranslation('cell');
   const { brute, owner } = useBrute();
@@ -61,6 +69,7 @@ export const CellMobileView = ({
     <Page
       headerUrl={`/${brute.name}/cell`}
     >
+      <WeekendEventBanner weekendEvent={colosseumSummary?.weekendEvent} />
       <Grid container spacing={1} alignItems="center">
         {/* BRUTE NAME + SOCIALS */}
         <Grid item xs={12} sm={6} order={isXs ? 1 : 0}>
@@ -199,6 +208,12 @@ export const CellMobileView = ({
         </Grid>
       </Grid>
       {/* LOGS */}
+      <CellColosseumActivities
+        brute={brute}
+        isOwner={Boolean(owner)}
+        summary={colosseumSummary}
+        onRefresh={onRefreshColosseum}
+      />
       {!!logs.length && (
         <Paper
           sx={{

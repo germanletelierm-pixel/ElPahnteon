@@ -2,10 +2,13 @@ import {
   BrutePetProgress,
   clampPetLevel,
   getCalculatedBrute,
+  getPantheonRankedDivision,
   InvalidAPIUseError,
   NotFoundError,
   PANTHEON_FIGHT_COOLDOWN_MS,
+  PantheonColosseumSummaryResponse,
   PantheonUpdateWeaponBeltResponse,
+  PantheonWorkJobKey,
   weapons,
   pets,
 } from '@labrute/core';
@@ -25,12 +28,14 @@ import { pantheonArenaCooldown } from './fightCooldown.js';
 import { PantheonGods, toCombatGodProfile } from './gods.js';
 import { PantheonLevelUp } from './levelUp.js';
 import {
+  ensureUserDailyMissions,
+  getStreakClaimStatus,
   incrementUserDailyMissionProgress,
   PantheonMissions,
 } from './missions.js';
 import { PantheonRanked } from './ranked.js';
 import { PantheonThemes } from './themes.js';
-import { PantheonTitan } from './titan.js';
+import { buildTitanStateResponse, PantheonTitan } from './titan.js';
 import { PantheonWork } from './work.js';
 import { getValidatedEquippedTitle } from './titleCombat.js';
 import { simulateTrainingDummyFight, TrainingDummyResult } from './trainingDummy.js';
@@ -156,6 +161,133 @@ export const initPantheonRoutes = (
   app.post('/api/pantheon/brute/:name/work/start', PantheonWork.start(prisma));
   app.post('/api/pantheon/brute/:name/work/claim', PantheonWork.claim(prisma));
   app.post('/api/pantheon/brute/:name/work/cancel', PantheonWork.cancel(prisma));
+
+  // Public + owner-enriched summary powering the Cell right-column activities panel.
+  app.get(
+    '/api/pantheon/brute/:name/colosseum-summary',
+    async (
+      req: Request<{ name: string }>,
+      res: Response<PantheonColosseumSummaryResponse>,
+    ) => {
+      try {
+        const bruteName = req.params.name?.trim();
+
+        if (!bruteName) {
+          throw new NotFoundError('Brute not found');
+        }
+
+        const user = await auth(prisma, req).catch(() => null);
+
+        const brute = await prisma.brute.findFirst({
+          where: {
+            nameLower: bruteName.toLowerCase(),
+            deletedAt: null,
+          },
+          select: {
+            id: true,
+            userId: true,
+            rankedRating: true,
+            rankedWins: true,
+            rankedLosses: true,
+            equippedTitle: true,
+          },
+        });
+
+        if (!brute) {
+          throw new NotFoundError('Brute not found');
+        }
+
+        const now = new Date();
+        const isOwner = Boolean(user && brute.userId === user.id);
+
+        const titanState = await buildTitanStateResponse(prisma, {
+          userId: isOwner && user ? user.id : null,
+          bruteId: isOwner ? brute.id : null,
+          now,
+        });
+
+        let ownerActivities: PantheonColosseumSummaryResponse['ownerActivities'] = null;
+
+        if (isOwner && user) {
+          const [missions, account, activeWork] = await Promise.all([
+            ensureUserDailyMissions(prisma, user.id),
+            prisma.user.findUnique({
+              where: { id: user.id },
+              select: {
+                loginStreak: true,
+                lastStreakClaimDate: true,
+              },
+            }),
+            prisma.bruteWorkSession.findFirst({
+              where: {
+                bruteId: brute.id,
+                claimedAt: null,
+              },
+              orderBy: { createdAt: 'desc' },
+            }),
+          ]);
+
+          const streakStatus = getStreakClaimStatus(
+            account?.loginStreak ?? 0,
+            account?.lastStreakClaimDate ?? null,
+            now,
+          );
+
+          const hasClaimableTitanMilestone = titanState.milestones.some((m) => (
+            !titanState.claimedMilestones.includes(m.milestone)
+            && titanState.userTotalDamage >= m.damageRequired
+            && (!m.requiresDefeat || titanState.titan.defeated)
+          ));
+
+          ownerActivities = {
+            missionsCompleted: missions.filter((m) => m.progress >= m.target).length,
+            missionsTotal: missions.length || 3,
+            hasClaimableMission: missions.some(
+              (m) => m.progress >= m.target && m.claimedAt === null,
+            ),
+            canClaimStreak: streakStatus.canClaimStreakToday,
+            loginStreak: account?.loginStreak ?? 0,
+            hasClaimableTitanMilestone,
+            titanAttemptsLeft: Math.max(
+              0,
+              titanState.maxDailyAttempts - titanState.bruteAttemptsUsedToday,
+            ),
+            activeWork: activeWork
+              ? {
+                jobKey: activeWork.jobKey as PantheonWorkJobKey,
+                endsAtIso: activeWork.endsAt.toISOString(),
+                rewardGold: activeWork.rewardGold,
+                readyToClaim: now.getTime() >= activeWork.endsAt.getTime(),
+              }
+              : null,
+          };
+        }
+
+        res.status(200).send({
+          ranked: {
+            rating: brute.rankedRating,
+            division: getPantheonRankedDivision(brute.rankedRating).id,
+            wins: brute.rankedWins,
+            losses: brute.rankedLosses,
+            equippedTitle: brute.equippedTitle,
+          },
+          titan: {
+            name: titanState.titan.name,
+            weekKey: titanState.titan.weekKey,
+            themeGod: titanState.titan.themeGod,
+            currentHp: titanState.titan.currentHp,
+            maxHp: titanState.titan.maxHp,
+            hpPercent: titanState.titan.hpPercent,
+            defeated: titanState.titan.defeated,
+          },
+          weekendEvent: titanState.weekendEvent,
+          ownerActivities,
+        });
+      } catch (error) {
+        sendError(res, error);
+      }
+    },
+  );
 
   // Persists the owner's tactical weapon belt (strict order, max 12 owned weapons).
   app.put(

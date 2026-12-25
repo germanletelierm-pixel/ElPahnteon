@@ -26,6 +26,7 @@ const SESSION_COOKIE = '__Host-labrute-session';
 const enabled = !!process.env.OBSERVATION_TEST_DATABASE_URL;
 let fixture;
 let db;
+let prevWeekendForce;
 
 const makeSession = async (userId) => {
   const token = randomBytes(32).toString('base64url');
@@ -106,6 +107,9 @@ const invoke = async (handler, req) => {
 };
 
 before(async () => {
+  prevWeekendForce = process.env.PANTHEON_FORCE_WEEKEND_EVENT;
+  process.env.PANTHEON_FORCE_WEEKEND_EVENT = 'none';
+
   if (enabled) {
     await i18next.init({
       lng: 'es',
@@ -120,6 +124,12 @@ before(async () => {
 });
 
 after(async () => {
+  if (prevWeekendForce === undefined) {
+    delete process.env.PANTHEON_FORCE_WEEKEND_EVENT;
+  } else {
+    process.env.PANTHEON_FORCE_WEEKEND_EVENT = prevWeekendForce;
+  }
+
   await fixture?.close();
   await GLOBAL.close();
 });

@@ -61,4 +61,4 @@ Checklist atómico. Tras cada tarea: `pnpm compile`, check de `client`, ESLint e
 - [x] **F3-3**: Misiones diarias (3/día UTC) + racha de 7 días con cobro atómico (`CurrencyTransaction`), hooks en controladores reales y `MissionsStreakDialog.tsx`.
 - [x] **F3-4**: Titán Semanal (jefe de comunidad, `BigInt` HP, máx. 3 intentos/día, hitos con cobro atómico) + eventos rotativos de fin de semana (`WeekendEventBanner.tsx`).
 - [x] **F3-5**: Trabajo AFK estilo Gladiatus (1h / 4h / 8h), unicidad activa por índice parcial en PostgreSQL, cobro/cancelación autoritativos y `AfkWorkDialog.tsx`.
-- [ ] **F3-6**: Integración ordenada en columna derecha (`CellColosseumActivities.tsx`), endpoint resumen `colosseum-summary`, 3 suites de integración PostgreSQL y verificación final en navegador.
+- [x] **F3-6**: Integración ordenada en columna derecha (`CellColosseumActivities.tsx`), endpoint resumen `colosseum-summary`, 3 suites de integración PostgreSQL y verificación final en navegador.

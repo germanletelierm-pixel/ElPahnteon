@@ -118,6 +118,10 @@ export const resolvePantheonWeekendEvent = (
   const rotationIndex = Math.abs(weekNumber) % PANTHEON_WEEKEND_EVENTS.length;
   let chosen = PANTHEON_WEEKEND_EVENTS[rotationIndex] as PantheonWeekendEventDefinition;
 
+  const forcedOff = normalizedForce === 'none'
+    || normalizedForce === 'false'
+    || normalizedForce === 'off';
+
   const forcedMatch = normalizedForce ? EVENT_MAP.get(normalizedForce) : undefined;
   const isForced = normalizedForce === 'true' || Boolean(forcedMatch);
 
@@ -125,7 +129,7 @@ export const resolvePantheonWeekendEvent = (
     chosen = forcedMatch;
   }
 
-  const active = isNaturalWeekend || isForced;
+  const active = forcedOff ? false : (isNaturalWeekend || isForced);
 
   // Compute current or next Friday 00:00 UTC -> Sunday 23:59:59 UTC window.
   const start = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()));

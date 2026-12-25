@@ -268,6 +268,31 @@ export type LevelUpOffer = $Result.DefaultSelection<Prisma.$LevelUpOfferPayload>
  * 
  */
 export type BruteGodProgress = $Result.DefaultSelection<Prisma.$BruteGodProgressPayload>
+/**
+ * Model UserDailyMission
+ * 
+ */
+export type UserDailyMission = $Result.DefaultSelection<Prisma.$UserDailyMissionPayload>
+/**
+ * Model WeeklyTitan
+ * 
+ */
+export type WeeklyTitan = $Result.DefaultSelection<Prisma.$WeeklyTitanPayload>
+/**
+ * Model WeeklyTitanAttempt
+ * 
+ */
+export type WeeklyTitanAttempt = $Result.DefaultSelection<Prisma.$WeeklyTitanAttemptPayload>
+/**
+ * Model WeeklyTitanMilestoneClaim
+ * 
+ */
+export type WeeklyTitanMilestoneClaim = $Result.DefaultSelection<Prisma.$WeeklyTitanMilestoneClaimPayload>
+/**
+ * Model BruteWorkSession
+ * 
+ */
+export type BruteWorkSession = $Result.DefaultSelection<Prisma.$BruteWorkSessionPayload>
 
 /**
  * Enums
@@ -1502,6 +1527,56 @@ export class PrismaClient<
     * ```
     */
   get bruteGodProgress(): Prisma.BruteGodProgressDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.userDailyMission`: Exposes CRUD operations for the **UserDailyMission** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more UserDailyMissions
+    * const userDailyMissions = await prisma.userDailyMission.findMany()
+    * ```
+    */
+  get userDailyMission(): Prisma.UserDailyMissionDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.weeklyTitan`: Exposes CRUD operations for the **WeeklyTitan** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more WeeklyTitans
+    * const weeklyTitans = await prisma.weeklyTitan.findMany()
+    * ```
+    */
+  get weeklyTitan(): Prisma.WeeklyTitanDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.weeklyTitanAttempt`: Exposes CRUD operations for the **WeeklyTitanAttempt** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more WeeklyTitanAttempts
+    * const weeklyTitanAttempts = await prisma.weeklyTitanAttempt.findMany()
+    * ```
+    */
+  get weeklyTitanAttempt(): Prisma.WeeklyTitanAttemptDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.weeklyTitanMilestoneClaim`: Exposes CRUD operations for the **WeeklyTitanMilestoneClaim** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more WeeklyTitanMilestoneClaims
+    * const weeklyTitanMilestoneClaims = await prisma.weeklyTitanMilestoneClaim.findMany()
+    * ```
+    */
+  get weeklyTitanMilestoneClaim(): Prisma.WeeklyTitanMilestoneClaimDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.bruteWorkSession`: Exposes CRUD operations for the **BruteWorkSession** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more BruteWorkSessions
+    * const bruteWorkSessions = await prisma.bruteWorkSession.findMany()
+    * ```
+    */
+  get bruteWorkSession(): Prisma.BruteWorkSessionDelegate<ExtArgs, ClientOptions>;
 }
 
 export namespace Prisma {
@@ -1993,7 +2068,12 @@ export namespace Prisma {
     BruteLevelUpStat: 'BruteLevelUpStat',
     CurrencyTransaction: 'CurrencyTransaction',
     LevelUpOffer: 'LevelUpOffer',
-    BruteGodProgress: 'BruteGodProgress'
+    BruteGodProgress: 'BruteGodProgress',
+    UserDailyMission: 'UserDailyMission',
+    WeeklyTitan: 'WeeklyTitan',
+    WeeklyTitanAttempt: 'WeeklyTitanAttempt',
+    WeeklyTitanMilestoneClaim: 'WeeklyTitanMilestoneClaim',
+    BruteWorkSession: 'BruteWorkSession'
   };
 
   export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -2012,7 +2092,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "user" | "accountActivitySample" | "accountObservation" | "userLog" | "brute" | "brutePet" | "bruteStartingStats" | "unlockedColors" | "fight" | "log" | "destinyChoice" | "tournament" | "tournamentAchievement" | "tournamentGold" | "tournamentXp" | "bruteRanking" | "titleRequirement" | "titleProgress" | "achievement" | "bruteReport" | "serverState" | "bannedWord" | "bannedIp" | "bannedFingerprint" | "knownFingerprint" | "sharedBrowser" | "sharedBrowserExemption" | "securityAction" | "bannedBrowser" | "multipleAccountCase" | "multipleAccountCaseAction" | "multipleAccountCaseReview" | "clan" | "clanThread" | "clanPost" | "bossDamage" | "clanWar" | "clanWarFighters" | "inventoryItem" | "release" | "event" | "notification" | "config" | "clanRole" | "userStats" | "bruteStats" | "userLevelUpStat" | "bruteLevelUpStat" | "currencyTransaction" | "levelUpOffer" | "bruteGodProgress"
+      modelProps: "user" | "accountActivitySample" | "accountObservation" | "userLog" | "brute" | "brutePet" | "bruteStartingStats" | "unlockedColors" | "fight" | "log" | "destinyChoice" | "tournament" | "tournamentAchievement" | "tournamentGold" | "tournamentXp" | "bruteRanking" | "titleRequirement" | "titleProgress" | "achievement" | "bruteReport" | "serverState" | "bannedWord" | "bannedIp" | "bannedFingerprint" | "knownFingerprint" | "sharedBrowser" | "sharedBrowserExemption" | "securityAction" | "bannedBrowser" | "multipleAccountCase" | "multipleAccountCaseAction" | "multipleAccountCaseReview" | "clan" | "clanThread" | "clanPost" | "bossDamage" | "clanWar" | "clanWarFighters" | "inventoryItem" | "release" | "event" | "notification" | "config" | "clanRole" | "userStats" | "bruteStats" | "userLevelUpStat" | "bruteLevelUpStat" | "currencyTransaction" | "levelUpOffer" | "bruteGodProgress" | "userDailyMission" | "weeklyTitan" | "weeklyTitanAttempt" | "weeklyTitanMilestoneClaim" | "bruteWorkSession"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -5790,6 +5870,376 @@ export namespace Prisma {
           }
         }
       }
+      UserDailyMission: {
+        payload: Prisma.$UserDailyMissionPayload<ExtArgs>
+        fields: Prisma.UserDailyMissionFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.UserDailyMissionFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$UserDailyMissionPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.UserDailyMissionFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$UserDailyMissionPayload>
+          }
+          findFirst: {
+            args: Prisma.UserDailyMissionFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$UserDailyMissionPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.UserDailyMissionFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$UserDailyMissionPayload>
+          }
+          findMany: {
+            args: Prisma.UserDailyMissionFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$UserDailyMissionPayload>[]
+          }
+          create: {
+            args: Prisma.UserDailyMissionCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$UserDailyMissionPayload>
+          }
+          createMany: {
+            args: Prisma.UserDailyMissionCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.UserDailyMissionCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$UserDailyMissionPayload>[]
+          }
+          delete: {
+            args: Prisma.UserDailyMissionDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$UserDailyMissionPayload>
+          }
+          update: {
+            args: Prisma.UserDailyMissionUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$UserDailyMissionPayload>
+          }
+          deleteMany: {
+            args: Prisma.UserDailyMissionDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.UserDailyMissionUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.UserDailyMissionUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$UserDailyMissionPayload>[]
+          }
+          upsert: {
+            args: Prisma.UserDailyMissionUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$UserDailyMissionPayload>
+          }
+          aggregate: {
+            args: Prisma.UserDailyMissionAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateUserDailyMission>
+          }
+          groupBy: {
+            args: Prisma.UserDailyMissionGroupByArgs<ExtArgs>
+            result: $Utils.Optional<UserDailyMissionGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.UserDailyMissionCountArgs<ExtArgs>
+            result: $Utils.Optional<UserDailyMissionCountAggregateOutputType> | number
+          }
+        }
+      }
+      WeeklyTitan: {
+        payload: Prisma.$WeeklyTitanPayload<ExtArgs>
+        fields: Prisma.WeeklyTitanFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.WeeklyTitanFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$WeeklyTitanPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.WeeklyTitanFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$WeeklyTitanPayload>
+          }
+          findFirst: {
+            args: Prisma.WeeklyTitanFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$WeeklyTitanPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.WeeklyTitanFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$WeeklyTitanPayload>
+          }
+          findMany: {
+            args: Prisma.WeeklyTitanFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$WeeklyTitanPayload>[]
+          }
+          create: {
+            args: Prisma.WeeklyTitanCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$WeeklyTitanPayload>
+          }
+          createMany: {
+            args: Prisma.WeeklyTitanCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.WeeklyTitanCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$WeeklyTitanPayload>[]
+          }
+          delete: {
+            args: Prisma.WeeklyTitanDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$WeeklyTitanPayload>
+          }
+          update: {
+            args: Prisma.WeeklyTitanUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$WeeklyTitanPayload>
+          }
+          deleteMany: {
+            args: Prisma.WeeklyTitanDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.WeeklyTitanUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.WeeklyTitanUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$WeeklyTitanPayload>[]
+          }
+          upsert: {
+            args: Prisma.WeeklyTitanUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$WeeklyTitanPayload>
+          }
+          aggregate: {
+            args: Prisma.WeeklyTitanAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateWeeklyTitan>
+          }
+          groupBy: {
+            args: Prisma.WeeklyTitanGroupByArgs<ExtArgs>
+            result: $Utils.Optional<WeeklyTitanGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.WeeklyTitanCountArgs<ExtArgs>
+            result: $Utils.Optional<WeeklyTitanCountAggregateOutputType> | number
+          }
+        }
+      }
+      WeeklyTitanAttempt: {
+        payload: Prisma.$WeeklyTitanAttemptPayload<ExtArgs>
+        fields: Prisma.WeeklyTitanAttemptFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.WeeklyTitanAttemptFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$WeeklyTitanAttemptPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.WeeklyTitanAttemptFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$WeeklyTitanAttemptPayload>
+          }
+          findFirst: {
+            args: Prisma.WeeklyTitanAttemptFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$WeeklyTitanAttemptPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.WeeklyTitanAttemptFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$WeeklyTitanAttemptPayload>
+          }
+          findMany: {
+            args: Prisma.WeeklyTitanAttemptFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$WeeklyTitanAttemptPayload>[]
+          }
+          create: {
+            args: Prisma.WeeklyTitanAttemptCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$WeeklyTitanAttemptPayload>
+          }
+          createMany: {
+            args: Prisma.WeeklyTitanAttemptCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.WeeklyTitanAttemptCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$WeeklyTitanAttemptPayload>[]
+          }
+          delete: {
+            args: Prisma.WeeklyTitanAttemptDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$WeeklyTitanAttemptPayload>
+          }
+          update: {
+            args: Prisma.WeeklyTitanAttemptUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$WeeklyTitanAttemptPayload>
+          }
+          deleteMany: {
+            args: Prisma.WeeklyTitanAttemptDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.WeeklyTitanAttemptUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.WeeklyTitanAttemptUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$WeeklyTitanAttemptPayload>[]
+          }
+          upsert: {
+            args: Prisma.WeeklyTitanAttemptUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$WeeklyTitanAttemptPayload>
+          }
+          aggregate: {
+            args: Prisma.WeeklyTitanAttemptAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateWeeklyTitanAttempt>
+          }
+          groupBy: {
+            args: Prisma.WeeklyTitanAttemptGroupByArgs<ExtArgs>
+            result: $Utils.Optional<WeeklyTitanAttemptGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.WeeklyTitanAttemptCountArgs<ExtArgs>
+            result: $Utils.Optional<WeeklyTitanAttemptCountAggregateOutputType> | number
+          }
+        }
+      }
+      WeeklyTitanMilestoneClaim: {
+        payload: Prisma.$WeeklyTitanMilestoneClaimPayload<ExtArgs>
+        fields: Prisma.WeeklyTitanMilestoneClaimFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.WeeklyTitanMilestoneClaimFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$WeeklyTitanMilestoneClaimPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.WeeklyTitanMilestoneClaimFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$WeeklyTitanMilestoneClaimPayload>
+          }
+          findFirst: {
+            args: Prisma.WeeklyTitanMilestoneClaimFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$WeeklyTitanMilestoneClaimPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.WeeklyTitanMilestoneClaimFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$WeeklyTitanMilestoneClaimPayload>
+          }
+          findMany: {
+            args: Prisma.WeeklyTitanMilestoneClaimFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$WeeklyTitanMilestoneClaimPayload>[]
+          }
+          create: {
+            args: Prisma.WeeklyTitanMilestoneClaimCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$WeeklyTitanMilestoneClaimPayload>
+          }
+          createMany: {
+            args: Prisma.WeeklyTitanMilestoneClaimCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.WeeklyTitanMilestoneClaimCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$WeeklyTitanMilestoneClaimPayload>[]
+          }
+          delete: {
+            args: Prisma.WeeklyTitanMilestoneClaimDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$WeeklyTitanMilestoneClaimPayload>
+          }
+          update: {
+            args: Prisma.WeeklyTitanMilestoneClaimUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$WeeklyTitanMilestoneClaimPayload>
+          }
+          deleteMany: {
+            args: Prisma.WeeklyTitanMilestoneClaimDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.WeeklyTitanMilestoneClaimUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.WeeklyTitanMilestoneClaimUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$WeeklyTitanMilestoneClaimPayload>[]
+          }
+          upsert: {
+            args: Prisma.WeeklyTitanMilestoneClaimUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$WeeklyTitanMilestoneClaimPayload>
+          }
+          aggregate: {
+            args: Prisma.WeeklyTitanMilestoneClaimAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateWeeklyTitanMilestoneClaim>
+          }
+          groupBy: {
+            args: Prisma.WeeklyTitanMilestoneClaimGroupByArgs<ExtArgs>
+            result: $Utils.Optional<WeeklyTitanMilestoneClaimGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.WeeklyTitanMilestoneClaimCountArgs<ExtArgs>
+            result: $Utils.Optional<WeeklyTitanMilestoneClaimCountAggregateOutputType> | number
+          }
+        }
+      }
+      BruteWorkSession: {
+        payload: Prisma.$BruteWorkSessionPayload<ExtArgs>
+        fields: Prisma.BruteWorkSessionFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.BruteWorkSessionFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BruteWorkSessionPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.BruteWorkSessionFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BruteWorkSessionPayload>
+          }
+          findFirst: {
+            args: Prisma.BruteWorkSessionFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BruteWorkSessionPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.BruteWorkSessionFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BruteWorkSessionPayload>
+          }
+          findMany: {
+            args: Prisma.BruteWorkSessionFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BruteWorkSessionPayload>[]
+          }
+          create: {
+            args: Prisma.BruteWorkSessionCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BruteWorkSessionPayload>
+          }
+          createMany: {
+            args: Prisma.BruteWorkSessionCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.BruteWorkSessionCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BruteWorkSessionPayload>[]
+          }
+          delete: {
+            args: Prisma.BruteWorkSessionDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BruteWorkSessionPayload>
+          }
+          update: {
+            args: Prisma.BruteWorkSessionUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BruteWorkSessionPayload>
+          }
+          deleteMany: {
+            args: Prisma.BruteWorkSessionDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.BruteWorkSessionUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.BruteWorkSessionUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BruteWorkSessionPayload>[]
+          }
+          upsert: {
+            args: Prisma.BruteWorkSessionUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BruteWorkSessionPayload>
+          }
+          aggregate: {
+            args: Prisma.BruteWorkSessionAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateBruteWorkSession>
+          }
+          groupBy: {
+            args: Prisma.BruteWorkSessionGroupByArgs<ExtArgs>
+            result: $Utils.Optional<BruteWorkSessionGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.BruteWorkSessionCountArgs<ExtArgs>
+            result: $Utils.Optional<BruteWorkSessionCountAggregateOutputType> | number
+          }
+        }
+      }
     }
   } & {
     other: {
@@ -5937,6 +6387,11 @@ export namespace Prisma {
     currencyTransaction?: CurrencyTransactionOmit
     levelUpOffer?: LevelUpOfferOmit
     bruteGodProgress?: BruteGodProgressOmit
+    userDailyMission?: UserDailyMissionOmit
+    weeklyTitan?: WeeklyTitanOmit
+    weeklyTitanAttempt?: WeeklyTitanAttemptOmit
+    weeklyTitanMilestoneClaim?: WeeklyTitanMilestoneClaimOmit
+    bruteWorkSession?: BruteWorkSessionOmit
   }
 
   /* Types for Logging */
@@ -6035,6 +6490,8 @@ export namespace Prisma {
     stats: number
     levelUpStats: number
     currencyTransactions: number
+    dailyMissions: number
+    titanMilestoneClaims: number
   }
 
   export type UserCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -6056,6 +6513,8 @@ export namespace Prisma {
     stats?: boolean | UserCountOutputTypeCountStatsArgs
     levelUpStats?: boolean | UserCountOutputTypeCountLevelUpStatsArgs
     currencyTransactions?: boolean | UserCountOutputTypeCountCurrencyTransactionsArgs
+    dailyMissions?: boolean | UserCountOutputTypeCountDailyMissionsArgs
+    titanMilestoneClaims?: boolean | UserCountOutputTypeCountTitanMilestoneClaimsArgs
   }
 
   // Custom InputTypes
@@ -6195,6 +6654,20 @@ export namespace Prisma {
     where?: CurrencyTransactionWhereInput
   }
 
+  /**
+   * UserCountOutputType without action
+   */
+  export type UserCountOutputTypeCountDailyMissionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: UserDailyMissionWhereInput
+  }
+
+  /**
+   * UserCountOutputType without action
+   */
+  export type UserCountOutputTypeCountTitanMilestoneClaimsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: WeeklyTitanMilestoneClaimWhereInput
+  }
+
 
   /**
    * Count Type BruteCountOutputType
@@ -6209,6 +6682,8 @@ export namespace Prisma {
     logs: number
     destinyChoices: number
     levelUpOffers: number
+    titanAttempts: number
+    workSessions: number
     tournaments: number
     opponents: number
     opponentOf: number
@@ -6240,6 +6715,8 @@ export namespace Prisma {
     logs?: boolean | BruteCountOutputTypeCountLogsArgs
     destinyChoices?: boolean | BruteCountOutputTypeCountDestinyChoicesArgs
     levelUpOffers?: boolean | BruteCountOutputTypeCountLevelUpOffersArgs
+    titanAttempts?: boolean | BruteCountOutputTypeCountTitanAttemptsArgs
+    workSessions?: boolean | BruteCountOutputTypeCountWorkSessionsArgs
     tournaments?: boolean | BruteCountOutputTypeCountTournamentsArgs
     opponents?: boolean | BruteCountOutputTypeCountOpponentsArgs
     opponentOf?: boolean | BruteCountOutputTypeCountOpponentOfArgs
@@ -6327,6 +6804,20 @@ export namespace Prisma {
    */
   export type BruteCountOutputTypeCountLevelUpOffersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: LevelUpOfferWhereInput
+  }
+
+  /**
+   * BruteCountOutputType without action
+   */
+  export type BruteCountOutputTypeCountTitanAttemptsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: WeeklyTitanAttemptWhereInput
+  }
+
+  /**
+   * BruteCountOutputType without action
+   */
+  export type BruteCountOutputTypeCountWorkSessionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: BruteWorkSessionWhereInput
   }
 
   /**
@@ -6960,6 +7451,46 @@ export namespace Prisma {
 
 
   /**
+   * Count Type WeeklyTitanCountOutputType
+   */
+
+  export type WeeklyTitanCountOutputType = {
+    attempts: number
+    milestoneClaims: number
+  }
+
+  export type WeeklyTitanCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    attempts?: boolean | WeeklyTitanCountOutputTypeCountAttemptsArgs
+    milestoneClaims?: boolean | WeeklyTitanCountOutputTypeCountMilestoneClaimsArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * WeeklyTitanCountOutputType without action
+   */
+  export type WeeklyTitanCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WeeklyTitanCountOutputType
+     */
+    select?: WeeklyTitanCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * WeeklyTitanCountOutputType without action
+   */
+  export type WeeklyTitanCountOutputTypeCountAttemptsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: WeeklyTitanAttemptWhereInput
+  }
+
+  /**
+   * WeeklyTitanCountOutputType without action
+   */
+  export type WeeklyTitanCountOutputTypeCountMilestoneClaimsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: WeeklyTitanMilestoneClaimWhereInput
+  }
+
+
+  /**
    * Models
    */
 
@@ -6979,6 +7510,7 @@ export namespace Prisma {
     bruteLimit: number | null
     gold: number | null
     diamonds: number | null
+    loginStreak: number | null
     fightSpeed: number | null
     transferedBrutesCount: number | null
   }
@@ -6987,6 +7519,7 @@ export namespace Prisma {
     bruteLimit: number | null
     gold: number | null
     diamonds: number | null
+    loginStreak: number | null
     fightSpeed: number | null
     transferedBrutesCount: number | null
   }
@@ -7004,6 +7537,9 @@ export namespace Prisma {
     bruteLimit: number | null
     gold: number | null
     diamonds: number | null
+    loginStreak: number | null
+    lastStreakClaimDate: string | null
+    activeCellTheme: string | null
     fightSpeed: number | null
     backgroundMusic: boolean | null
     dinorpgDone: Date | null
@@ -7033,6 +7569,9 @@ export namespace Prisma {
     bruteLimit: number | null
     gold: number | null
     diamonds: number | null
+    loginStreak: number | null
+    lastStreakClaimDate: string | null
+    activeCellTheme: string | null
     fightSpeed: number | null
     backgroundMusic: boolean | null
     dinorpgDone: Date | null
@@ -7062,6 +7601,10 @@ export namespace Prisma {
     bruteLimit: number
     gold: number
     diamonds: number
+    loginStreak: number
+    lastStreakClaimDate: number
+    activeCellTheme: number
+    unlockedCellThemes: number
     fightSpeed: number
     backgroundMusic: number
     dinorpgDone: number
@@ -7087,6 +7630,7 @@ export namespace Prisma {
     bruteLimit?: true
     gold?: true
     diamonds?: true
+    loginStreak?: true
     fightSpeed?: true
     transferedBrutesCount?: true
   }
@@ -7095,6 +7639,7 @@ export namespace Prisma {
     bruteLimit?: true
     gold?: true
     diamonds?: true
+    loginStreak?: true
     fightSpeed?: true
     transferedBrutesCount?: true
   }
@@ -7112,6 +7657,9 @@ export namespace Prisma {
     bruteLimit?: true
     gold?: true
     diamonds?: true
+    loginStreak?: true
+    lastStreakClaimDate?: true
+    activeCellTheme?: true
     fightSpeed?: true
     backgroundMusic?: true
     dinorpgDone?: true
@@ -7141,6 +7689,9 @@ export namespace Prisma {
     bruteLimit?: true
     gold?: true
     diamonds?: true
+    loginStreak?: true
+    lastStreakClaimDate?: true
+    activeCellTheme?: true
     fightSpeed?: true
     backgroundMusic?: true
     dinorpgDone?: true
@@ -7170,6 +7721,10 @@ export namespace Prisma {
     bruteLimit?: true
     gold?: true
     diamonds?: true
+    loginStreak?: true
+    lastStreakClaimDate?: true
+    activeCellTheme?: true
+    unlockedCellThemes?: true
     fightSpeed?: true
     backgroundMusic?: true
     dinorpgDone?: true
@@ -7289,6 +7844,10 @@ export namespace Prisma {
     bruteLimit: number
     gold: number
     diamonds: number
+    loginStreak: number
+    lastStreakClaimDate: string | null
+    activeCellTheme: string
+    unlockedCellThemes: string[]
     fightSpeed: number
     backgroundMusic: boolean
     dinorpgDone: Date | null
@@ -7340,6 +7899,10 @@ export namespace Prisma {
     bruteLimit?: boolean
     gold?: boolean
     diamonds?: boolean
+    loginStreak?: boolean
+    lastStreakClaimDate?: boolean
+    activeCellTheme?: boolean
+    unlockedCellThemes?: boolean
     fightSpeed?: boolean
     backgroundMusic?: boolean
     dinorpgDone?: boolean
@@ -7375,6 +7938,8 @@ export namespace Prisma {
     stats?: boolean | User$statsArgs<ExtArgs>
     levelUpStats?: boolean | User$levelUpStatsArgs<ExtArgs>
     currencyTransactions?: boolean | User$currencyTransactionsArgs<ExtArgs>
+    dailyMissions?: boolean | User$dailyMissionsArgs<ExtArgs>
+    titanMilestoneClaims?: boolean | User$titanMilestoneClaimsArgs<ExtArgs>
     sharedBrowser?: boolean | User$sharedBrowserArgs<ExtArgs>
     _count?: boolean | UserCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["user"]>
@@ -7392,6 +7957,10 @@ export namespace Prisma {
     bruteLimit?: boolean
     gold?: boolean
     diamonds?: boolean
+    loginStreak?: boolean
+    lastStreakClaimDate?: boolean
+    activeCellTheme?: boolean
+    unlockedCellThemes?: boolean
     fightSpeed?: boolean
     backgroundMusic?: boolean
     dinorpgDone?: boolean
@@ -7425,6 +7994,10 @@ export namespace Prisma {
     bruteLimit?: boolean
     gold?: boolean
     diamonds?: boolean
+    loginStreak?: boolean
+    lastStreakClaimDate?: boolean
+    activeCellTheme?: boolean
+    unlockedCellThemes?: boolean
     fightSpeed?: boolean
     backgroundMusic?: boolean
     dinorpgDone?: boolean
@@ -7458,6 +8031,10 @@ export namespace Prisma {
     bruteLimit?: boolean
     gold?: boolean
     diamonds?: boolean
+    loginStreak?: boolean
+    lastStreakClaimDate?: boolean
+    activeCellTheme?: boolean
+    unlockedCellThemes?: boolean
     fightSpeed?: boolean
     backgroundMusic?: boolean
     dinorpgDone?: boolean
@@ -7477,7 +8054,7 @@ export namespace Prisma {
     sharedBrowserId?: boolean
   }
 
-  export type UserOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "appealReference" | "lang" | "name" | "username" | "email" | "passwordHash" | "admin" | "moderator" | "bruteLimit" | "gold" | "diamonds" | "fightSpeed" | "backgroundMusic" | "dinorpgDone" | "ips" | "fingerprints" | "browserIds" | "createdAt" | "bannedAt" | "banReason" | "banAppealCode" | "displayVersusPage" | "alwaysDisplayScrubber" | "displayOpponentDetails" | "transferedBrutesCount" | "termsAccepted" | "lastSeen" | "sharedBrowserId", ExtArgs["result"]["user"]>
+  export type UserOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "appealReference" | "lang" | "name" | "username" | "email" | "passwordHash" | "admin" | "moderator" | "bruteLimit" | "gold" | "diamonds" | "loginStreak" | "lastStreakClaimDate" | "activeCellTheme" | "unlockedCellThemes" | "fightSpeed" | "backgroundMusic" | "dinorpgDone" | "ips" | "fingerprints" | "browserIds" | "createdAt" | "bannedAt" | "banReason" | "banAppealCode" | "displayVersusPage" | "alwaysDisplayScrubber" | "displayOpponentDetails" | "transferedBrutesCount" | "termsAccepted" | "lastSeen" | "sharedBrowserId", ExtArgs["result"]["user"]>
   export type UserInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     accountObservations?: boolean | User$accountObservationsArgs<ExtArgs>
     accountActivitySamples?: boolean | User$accountActivitySamplesArgs<ExtArgs>
@@ -7497,6 +8074,8 @@ export namespace Prisma {
     stats?: boolean | User$statsArgs<ExtArgs>
     levelUpStats?: boolean | User$levelUpStatsArgs<ExtArgs>
     currencyTransactions?: boolean | User$currencyTransactionsArgs<ExtArgs>
+    dailyMissions?: boolean | User$dailyMissionsArgs<ExtArgs>
+    titanMilestoneClaims?: boolean | User$titanMilestoneClaimsArgs<ExtArgs>
     sharedBrowser?: boolean | User$sharedBrowserArgs<ExtArgs>
     _count?: boolean | UserCountOutputTypeDefaultArgs<ExtArgs>
   }
@@ -7528,6 +8107,8 @@ export namespace Prisma {
       stats: Prisma.$UserStatsPayload<ExtArgs>[]
       levelUpStats: Prisma.$UserLevelUpStatPayload<ExtArgs>[]
       currencyTransactions: Prisma.$CurrencyTransactionPayload<ExtArgs>[]
+      dailyMissions: Prisma.$UserDailyMissionPayload<ExtArgs>[]
+      titanMilestoneClaims: Prisma.$WeeklyTitanMilestoneClaimPayload<ExtArgs>[]
       sharedBrowser: Prisma.$SharedBrowserPayload<ExtArgs> | null
     }
     scalars: $Extensions.GetPayloadResult<{
@@ -7543,6 +8124,10 @@ export namespace Prisma {
       bruteLimit: number
       gold: number
       diamonds: number
+      loginStreak: number
+      lastStreakClaimDate: string | null
+      activeCellTheme: string
+      unlockedCellThemes: string[]
       fightSpeed: number
       backgroundMusic: boolean
       dinorpgDone: Date | null
@@ -7972,6 +8557,8 @@ export namespace Prisma {
     stats<T extends User$statsArgs<ExtArgs> = {}>(args?: Subset<T, User$statsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$UserStatsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     levelUpStats<T extends User$levelUpStatsArgs<ExtArgs> = {}>(args?: Subset<T, User$levelUpStatsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$UserLevelUpStatPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     currencyTransactions<T extends User$currencyTransactionsArgs<ExtArgs> = {}>(args?: Subset<T, User$currencyTransactionsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CurrencyTransactionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    dailyMissions<T extends User$dailyMissionsArgs<ExtArgs> = {}>(args?: Subset<T, User$dailyMissionsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$UserDailyMissionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    titanMilestoneClaims<T extends User$titanMilestoneClaimsArgs<ExtArgs> = {}>(args?: Subset<T, User$titanMilestoneClaimsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$WeeklyTitanMilestoneClaimPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     sharedBrowser<T extends User$sharedBrowserArgs<ExtArgs> = {}>(args?: Subset<T, User$sharedBrowserArgs<ExtArgs>>): Prisma__SharedBrowserClient<$Result.GetResult<Prisma.$SharedBrowserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -8014,6 +8601,10 @@ export namespace Prisma {
     readonly bruteLimit: FieldRef<"User", 'Int'>
     readonly gold: FieldRef<"User", 'Int'>
     readonly diamonds: FieldRef<"User", 'Int'>
+    readonly loginStreak: FieldRef<"User", 'Int'>
+    readonly lastStreakClaimDate: FieldRef<"User", 'String'>
+    readonly activeCellTheme: FieldRef<"User", 'String'>
+    readonly unlockedCellThemes: FieldRef<"User", 'String[]'>
     readonly fightSpeed: FieldRef<"User", 'Int'>
     readonly backgroundMusic: FieldRef<"User", 'Boolean'>
     readonly dinorpgDone: FieldRef<"User", 'DateTime'>
@@ -8865,6 +9456,54 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: CurrencyTransactionScalarFieldEnum | CurrencyTransactionScalarFieldEnum[]
+  }
+
+  /**
+   * User.dailyMissions
+   */
+  export type User$dailyMissionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the UserDailyMission
+     */
+    select?: UserDailyMissionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the UserDailyMission
+     */
+    omit?: UserDailyMissionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserDailyMissionInclude<ExtArgs> | null
+    where?: UserDailyMissionWhereInput
+    orderBy?: UserDailyMissionOrderByWithRelationInput | UserDailyMissionOrderByWithRelationInput[]
+    cursor?: UserDailyMissionWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: UserDailyMissionScalarFieldEnum | UserDailyMissionScalarFieldEnum[]
+  }
+
+  /**
+   * User.titanMilestoneClaims
+   */
+  export type User$titanMilestoneClaimsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WeeklyTitanMilestoneClaim
+     */
+    select?: WeeklyTitanMilestoneClaimSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the WeeklyTitanMilestoneClaim
+     */
+    omit?: WeeklyTitanMilestoneClaimOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WeeklyTitanMilestoneClaimInclude<ExtArgs> | null
+    where?: WeeklyTitanMilestoneClaimWhereInput
+    orderBy?: WeeklyTitanMilestoneClaimOrderByWithRelationInput | WeeklyTitanMilestoneClaimOrderByWithRelationInput[]
+    cursor?: WeeklyTitanMilestoneClaimWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: WeeklyTitanMilestoneClaimScalarFieldEnum | WeeklyTitanMilestoneClaimScalarFieldEnum[]
   }
 
   /**
@@ -12400,6 +13039,10 @@ export namespace Prisma {
     fightsLeft: number | null
     victories: number | null
     losses: number | null
+    rankedRating: number | null
+    rankedWins: number | null
+    rankedLosses: number | null
+    rankedPeakRating: number | null
     tournamentWins: number | null
     resets: number | null
   }
@@ -12429,6 +13072,10 @@ export namespace Prisma {
     fightsLeft: number | null
     victories: number | null
     losses: number | null
+    rankedRating: number | null
+    rankedWins: number | null
+    rankedLosses: number | null
+    rankedPeakRating: number | null
     tournamentWins: number | null
     resets: number | null
   }
@@ -12483,6 +13130,11 @@ export namespace Prisma {
     fightsLeft: number | null
     victories: number | null
     losses: number | null
+    rankedRating: number | null
+    rankedWins: number | null
+    rankedLosses: number | null
+    rankedPeakRating: number | null
+    equippedTitle: string | null
     opponentsGeneratedAt: Date | null
     canRankUpSince: Date | null
     favorite: boolean | null
@@ -12543,6 +13195,11 @@ export namespace Prisma {
     fightsLeft: number | null
     victories: number | null
     losses: number | null
+    rankedRating: number | null
+    rankedWins: number | null
+    rankedLosses: number | null
+    rankedPeakRating: number | null
+    equippedTitle: string | null
     opponentsGeneratedAt: Date | null
     canRankUpSince: Date | null
     favorite: boolean | null
@@ -12612,6 +13269,12 @@ export namespace Prisma {
     fightsLeft: number
     victories: number
     losses: number
+    rankedRating: number
+    rankedWins: number
+    rankedLosses: number
+    rankedPeakRating: number
+    equippedTitle: number
+    unlockedTitles: number
     opponentsGeneratedAt: number
     canRankUpSince: number
     favorite: number
@@ -12649,6 +13312,10 @@ export namespace Prisma {
     fightsLeft?: true
     victories?: true
     losses?: true
+    rankedRating?: true
+    rankedWins?: true
+    rankedLosses?: true
+    rankedPeakRating?: true
     tournamentWins?: true
     resets?: true
   }
@@ -12678,6 +13345,10 @@ export namespace Prisma {
     fightsLeft?: true
     victories?: true
     losses?: true
+    rankedRating?: true
+    rankedWins?: true
+    rankedLosses?: true
+    rankedPeakRating?: true
     tournamentWins?: true
     resets?: true
   }
@@ -12732,6 +13403,11 @@ export namespace Prisma {
     fightsLeft?: true
     victories?: true
     losses?: true
+    rankedRating?: true
+    rankedWins?: true
+    rankedLosses?: true
+    rankedPeakRating?: true
+    equippedTitle?: true
     opponentsGeneratedAt?: true
     canRankUpSince?: true
     favorite?: true
@@ -12792,6 +13468,11 @@ export namespace Prisma {
     fightsLeft?: true
     victories?: true
     losses?: true
+    rankedRating?: true
+    rankedWins?: true
+    rankedLosses?: true
+    rankedPeakRating?: true
+    equippedTitle?: true
     opponentsGeneratedAt?: true
     canRankUpSince?: true
     favorite?: true
@@ -12861,6 +13542,12 @@ export namespace Prisma {
     fightsLeft?: true
     victories?: true
     losses?: true
+    rankedRating?: true
+    rankedWins?: true
+    rankedLosses?: true
+    rankedPeakRating?: true
+    equippedTitle?: true
+    unlockedTitles?: true
     opponentsGeneratedAt?: true
     canRankUpSince?: true
     favorite?: true
@@ -13017,6 +13704,12 @@ export namespace Prisma {
     fightsLeft: number
     victories: number
     losses: number
+    rankedRating: number
+    rankedWins: number
+    rankedLosses: number
+    rankedPeakRating: number
+    equippedTitle: string | null
+    unlockedTitles: string[]
     opponentsGeneratedAt: Date | null
     canRankUpSince: Date | null
     favorite: boolean
@@ -13105,6 +13798,12 @@ export namespace Prisma {
     fightsLeft?: boolean
     victories?: boolean
     losses?: boolean
+    rankedRating?: boolean
+    rankedWins?: boolean
+    rankedLosses?: boolean
+    rankedPeakRating?: boolean
+    equippedTitle?: boolean
+    unlockedTitles?: boolean
     opponentsGeneratedAt?: boolean
     canRankUpSince?: boolean
     favorite?: boolean
@@ -13124,6 +13823,8 @@ export namespace Prisma {
     logs?: boolean | Brute$logsArgs<ExtArgs>
     destinyChoices?: boolean | Brute$destinyChoicesArgs<ExtArgs>
     levelUpOffers?: boolean | Brute$levelUpOffersArgs<ExtArgs>
+    titanAttempts?: boolean | Brute$titanAttemptsArgs<ExtArgs>
+    workSessions?: boolean | Brute$workSessionsArgs<ExtArgs>
     tournaments?: boolean | Brute$tournamentsArgs<ExtArgs>
     opponents?: boolean | Brute$opponentsArgs<ExtArgs>
     opponentOf?: boolean | Brute$opponentOfArgs<ExtArgs>
@@ -13212,6 +13913,12 @@ export namespace Prisma {
     fightsLeft?: boolean
     victories?: boolean
     losses?: boolean
+    rankedRating?: boolean
+    rankedWins?: boolean
+    rankedLosses?: boolean
+    rankedPeakRating?: boolean
+    equippedTitle?: boolean
+    unlockedTitles?: boolean
     opponentsGeneratedAt?: boolean
     canRankUpSince?: boolean
     favorite?: boolean
@@ -13287,6 +13994,12 @@ export namespace Prisma {
     fightsLeft?: boolean
     victories?: boolean
     losses?: boolean
+    rankedRating?: boolean
+    rankedWins?: boolean
+    rankedLosses?: boolean
+    rankedPeakRating?: boolean
+    equippedTitle?: boolean
+    unlockedTitles?: boolean
     opponentsGeneratedAt?: boolean
     canRankUpSince?: boolean
     favorite?: boolean
@@ -13362,6 +14075,12 @@ export namespace Prisma {
     fightsLeft?: boolean
     victories?: boolean
     losses?: boolean
+    rankedRating?: boolean
+    rankedWins?: boolean
+    rankedLosses?: boolean
+    rankedPeakRating?: boolean
+    equippedTitle?: boolean
+    unlockedTitles?: boolean
     opponentsGeneratedAt?: boolean
     canRankUpSince?: boolean
     favorite?: boolean
@@ -13372,7 +14091,7 @@ export namespace Prisma {
     clanRoleId?: boolean
   }
 
-  export type BruteOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "nameLower" | "deletedAt" | "createdAt" | "willBeDeletedAt" | "deletionReason" | "destinyPath" | "previousDestinyPath" | "level" | "xp" | "hpStat" | "hpModifier" | "hpValue" | "strengthStat" | "strengthModifier" | "strengthValue" | "agilityStat" | "agilityModifier" | "agilityValue" | "speedStat" | "speedModifier" | "speedValue" | "ranking" | "gender" | "userId" | "body" | "colors" | "weapons" | "weaponBelt" | "skills" | "pets" | "activeGod" | "supremeSkill" | "isGodState" | "isFallenGod" | "fallenGodRitualWins" | "lastActiveAt" | "ascensions" | "ascendedWeapons" | "ascendedSkills" | "ascendedPets" | "masterId" | "pupilsCount" | "clanId" | "registeredForTournament" | "nextTournamentDate" | "currentTournamentDate" | "currentTournamentStepWatched" | "globalTournamentWatchedDate" | "globalTournamentRoundWatched" | "eventTournamentWatchedDate" | "eventTournamentRoundWatched" | "lastFight" | "lastFightAt" | "fightsLeft" | "victories" | "losses" | "opponentsGeneratedAt" | "canRankUpSince" | "favorite" | "wantToJoinClanId" | "tournamentWins" | "eventId" | "resets" | "clanRoleId", ExtArgs["result"]["brute"]>
+  export type BruteOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "nameLower" | "deletedAt" | "createdAt" | "willBeDeletedAt" | "deletionReason" | "destinyPath" | "previousDestinyPath" | "level" | "xp" | "hpStat" | "hpModifier" | "hpValue" | "strengthStat" | "strengthModifier" | "strengthValue" | "agilityStat" | "agilityModifier" | "agilityValue" | "speedStat" | "speedModifier" | "speedValue" | "ranking" | "gender" | "userId" | "body" | "colors" | "weapons" | "weaponBelt" | "skills" | "pets" | "activeGod" | "supremeSkill" | "isGodState" | "isFallenGod" | "fallenGodRitualWins" | "lastActiveAt" | "ascensions" | "ascendedWeapons" | "ascendedSkills" | "ascendedPets" | "masterId" | "pupilsCount" | "clanId" | "registeredForTournament" | "nextTournamentDate" | "currentTournamentDate" | "currentTournamentStepWatched" | "globalTournamentWatchedDate" | "globalTournamentRoundWatched" | "eventTournamentWatchedDate" | "eventTournamentRoundWatched" | "lastFight" | "lastFightAt" | "fightsLeft" | "victories" | "losses" | "rankedRating" | "rankedWins" | "rankedLosses" | "rankedPeakRating" | "equippedTitle" | "unlockedTitles" | "opponentsGeneratedAt" | "canRankUpSince" | "favorite" | "wantToJoinClanId" | "tournamentWins" | "eventId" | "resets" | "clanRoleId", ExtArgs["result"]["brute"]>
   export type BruteInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     user?: boolean | Brute$userArgs<ExtArgs>
     brutePets?: boolean | Brute$brutePetsArgs<ExtArgs>
@@ -13385,6 +14104,8 @@ export namespace Prisma {
     logs?: boolean | Brute$logsArgs<ExtArgs>
     destinyChoices?: boolean | Brute$destinyChoicesArgs<ExtArgs>
     levelUpOffers?: boolean | Brute$levelUpOffersArgs<ExtArgs>
+    titanAttempts?: boolean | Brute$titanAttemptsArgs<ExtArgs>
+    workSessions?: boolean | Brute$workSessionsArgs<ExtArgs>
     tournaments?: boolean | Brute$tournamentsArgs<ExtArgs>
     opponents?: boolean | Brute$opponentsArgs<ExtArgs>
     opponentOf?: boolean | Brute$opponentOfArgs<ExtArgs>
@@ -13444,6 +14165,8 @@ export namespace Prisma {
       logs: Prisma.$LogPayload<ExtArgs>[]
       destinyChoices: Prisma.$DestinyChoicePayload<ExtArgs>[]
       levelUpOffers: Prisma.$LevelUpOfferPayload<ExtArgs>[]
+      titanAttempts: Prisma.$WeeklyTitanAttemptPayload<ExtArgs>[]
+      workSessions: Prisma.$BruteWorkSessionPayload<ExtArgs>[]
       tournaments: Prisma.$TournamentPayload<ExtArgs>[]
       opponents: Prisma.$BrutePayload<ExtArgs>[]
       opponentOf: Prisma.$BrutePayload<ExtArgs>[]
@@ -13530,6 +14253,12 @@ export namespace Prisma {
       fightsLeft: number
       victories: number
       losses: number
+      rankedRating: number
+      rankedWins: number
+      rankedLosses: number
+      rankedPeakRating: number
+      equippedTitle: string | null
+      unlockedTitles: string[]
       opponentsGeneratedAt: Date | null
       canRankUpSince: Date | null
       favorite: boolean
@@ -13943,6 +14672,8 @@ export namespace Prisma {
     logs<T extends Brute$logsArgs<ExtArgs> = {}>(args?: Subset<T, Brute$logsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$LogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     destinyChoices<T extends Brute$destinyChoicesArgs<ExtArgs> = {}>(args?: Subset<T, Brute$destinyChoicesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DestinyChoicePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     levelUpOffers<T extends Brute$levelUpOffersArgs<ExtArgs> = {}>(args?: Subset<T, Brute$levelUpOffersArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$LevelUpOfferPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    titanAttempts<T extends Brute$titanAttemptsArgs<ExtArgs> = {}>(args?: Subset<T, Brute$titanAttemptsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$WeeklyTitanAttemptPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    workSessions<T extends Brute$workSessionsArgs<ExtArgs> = {}>(args?: Subset<T, Brute$workSessionsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$BruteWorkSessionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     tournaments<T extends Brute$tournamentsArgs<ExtArgs> = {}>(args?: Subset<T, Brute$tournamentsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TournamentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     opponents<T extends Brute$opponentsArgs<ExtArgs> = {}>(args?: Subset<T, Brute$opponentsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$BrutePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     opponentOf<T extends Brute$opponentOfArgs<ExtArgs> = {}>(args?: Subset<T, Brute$opponentOfArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$BrutePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -14056,6 +14787,12 @@ export namespace Prisma {
     readonly fightsLeft: FieldRef<"Brute", 'Int'>
     readonly victories: FieldRef<"Brute", 'Int'>
     readonly losses: FieldRef<"Brute", 'Int'>
+    readonly rankedRating: FieldRef<"Brute", 'Int'>
+    readonly rankedWins: FieldRef<"Brute", 'Int'>
+    readonly rankedLosses: FieldRef<"Brute", 'Int'>
+    readonly rankedPeakRating: FieldRef<"Brute", 'Int'>
+    readonly equippedTitle: FieldRef<"Brute", 'String'>
+    readonly unlockedTitles: FieldRef<"Brute", 'String[]'>
     readonly opponentsGeneratedAt: FieldRef<"Brute", 'DateTime'>
     readonly canRankUpSince: FieldRef<"Brute", 'DateTime'>
     readonly favorite: FieldRef<"Brute", 'Boolean'>
@@ -14715,6 +15452,54 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: LevelUpOfferScalarFieldEnum | LevelUpOfferScalarFieldEnum[]
+  }
+
+  /**
+   * Brute.titanAttempts
+   */
+  export type Brute$titanAttemptsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WeeklyTitanAttempt
+     */
+    select?: WeeklyTitanAttemptSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the WeeklyTitanAttempt
+     */
+    omit?: WeeklyTitanAttemptOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WeeklyTitanAttemptInclude<ExtArgs> | null
+    where?: WeeklyTitanAttemptWhereInput
+    orderBy?: WeeklyTitanAttemptOrderByWithRelationInput | WeeklyTitanAttemptOrderByWithRelationInput[]
+    cursor?: WeeklyTitanAttemptWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: WeeklyTitanAttemptScalarFieldEnum | WeeklyTitanAttemptScalarFieldEnum[]
+  }
+
+  /**
+   * Brute.workSessions
+   */
+  export type Brute$workSessionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BruteWorkSession
+     */
+    select?: BruteWorkSessionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the BruteWorkSession
+     */
+    omit?: BruteWorkSessionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BruteWorkSessionInclude<ExtArgs> | null
+    where?: BruteWorkSessionWhereInput
+    orderBy?: BruteWorkSessionOrderByWithRelationInput | BruteWorkSessionOrderByWithRelationInput[]
+    cursor?: BruteWorkSessionWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: BruteWorkSessionScalarFieldEnum | BruteWorkSessionScalarFieldEnum[]
   }
 
   /**
@@ -67567,6 +68352,5743 @@ export namespace Prisma {
 
 
   /**
+   * Model UserDailyMission
+   */
+
+  export type AggregateUserDailyMission = {
+    _count: UserDailyMissionCountAggregateOutputType | null
+    _avg: UserDailyMissionAvgAggregateOutputType | null
+    _sum: UserDailyMissionSumAggregateOutputType | null
+    _min: UserDailyMissionMinAggregateOutputType | null
+    _max: UserDailyMissionMaxAggregateOutputType | null
+  }
+
+  export type UserDailyMissionAvgAggregateOutputType = {
+    target: number | null
+    progress: number | null
+    rewardGold: number | null
+    rewardDiamonds: number | null
+  }
+
+  export type UserDailyMissionSumAggregateOutputType = {
+    target: number | null
+    progress: number | null
+    rewardGold: number | null
+    rewardDiamonds: number | null
+  }
+
+  export type UserDailyMissionMinAggregateOutputType = {
+    id: string | null
+    userId: string | null
+    dateKey: string | null
+    missionKey: string | null
+    target: number | null
+    progress: number | null
+    rewardGold: number | null
+    rewardDiamonds: number | null
+    claimedAt: Date | null
+    createdAt: Date | null
+  }
+
+  export type UserDailyMissionMaxAggregateOutputType = {
+    id: string | null
+    userId: string | null
+    dateKey: string | null
+    missionKey: string | null
+    target: number | null
+    progress: number | null
+    rewardGold: number | null
+    rewardDiamonds: number | null
+    claimedAt: Date | null
+    createdAt: Date | null
+  }
+
+  export type UserDailyMissionCountAggregateOutputType = {
+    id: number
+    userId: number
+    dateKey: number
+    missionKey: number
+    target: number
+    progress: number
+    rewardGold: number
+    rewardDiamonds: number
+    claimedAt: number
+    createdAt: number
+    _all: number
+  }
+
+
+  export type UserDailyMissionAvgAggregateInputType = {
+    target?: true
+    progress?: true
+    rewardGold?: true
+    rewardDiamonds?: true
+  }
+
+  export type UserDailyMissionSumAggregateInputType = {
+    target?: true
+    progress?: true
+    rewardGold?: true
+    rewardDiamonds?: true
+  }
+
+  export type UserDailyMissionMinAggregateInputType = {
+    id?: true
+    userId?: true
+    dateKey?: true
+    missionKey?: true
+    target?: true
+    progress?: true
+    rewardGold?: true
+    rewardDiamonds?: true
+    claimedAt?: true
+    createdAt?: true
+  }
+
+  export type UserDailyMissionMaxAggregateInputType = {
+    id?: true
+    userId?: true
+    dateKey?: true
+    missionKey?: true
+    target?: true
+    progress?: true
+    rewardGold?: true
+    rewardDiamonds?: true
+    claimedAt?: true
+    createdAt?: true
+  }
+
+  export type UserDailyMissionCountAggregateInputType = {
+    id?: true
+    userId?: true
+    dateKey?: true
+    missionKey?: true
+    target?: true
+    progress?: true
+    rewardGold?: true
+    rewardDiamonds?: true
+    claimedAt?: true
+    createdAt?: true
+    _all?: true
+  }
+
+  export type UserDailyMissionAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which UserDailyMission to aggregate.
+     */
+    where?: UserDailyMissionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of UserDailyMissions to fetch.
+     */
+    orderBy?: UserDailyMissionOrderByWithRelationInput | UserDailyMissionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: UserDailyMissionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` UserDailyMissions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` UserDailyMissions.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned UserDailyMissions
+    **/
+    _count?: true | UserDailyMissionCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: UserDailyMissionAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: UserDailyMissionSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: UserDailyMissionMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: UserDailyMissionMaxAggregateInputType
+  }
+
+  export type GetUserDailyMissionAggregateType<T extends UserDailyMissionAggregateArgs> = {
+        [P in keyof T & keyof AggregateUserDailyMission]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateUserDailyMission[P]>
+      : GetScalarType<T[P], AggregateUserDailyMission[P]>
+  }
+
+
+
+
+  export type UserDailyMissionGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: UserDailyMissionWhereInput
+    orderBy?: UserDailyMissionOrderByWithAggregationInput | UserDailyMissionOrderByWithAggregationInput[]
+    by: UserDailyMissionScalarFieldEnum[] | UserDailyMissionScalarFieldEnum
+    having?: UserDailyMissionScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: UserDailyMissionCountAggregateInputType | true
+    _avg?: UserDailyMissionAvgAggregateInputType
+    _sum?: UserDailyMissionSumAggregateInputType
+    _min?: UserDailyMissionMinAggregateInputType
+    _max?: UserDailyMissionMaxAggregateInputType
+  }
+
+  export type UserDailyMissionGroupByOutputType = {
+    id: string
+    userId: string
+    dateKey: string
+    missionKey: string
+    target: number
+    progress: number
+    rewardGold: number
+    rewardDiamonds: number
+    claimedAt: Date | null
+    createdAt: Date
+    _count: UserDailyMissionCountAggregateOutputType | null
+    _avg: UserDailyMissionAvgAggregateOutputType | null
+    _sum: UserDailyMissionSumAggregateOutputType | null
+    _min: UserDailyMissionMinAggregateOutputType | null
+    _max: UserDailyMissionMaxAggregateOutputType | null
+  }
+
+  type GetUserDailyMissionGroupByPayload<T extends UserDailyMissionGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<UserDailyMissionGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof UserDailyMissionGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], UserDailyMissionGroupByOutputType[P]>
+            : GetScalarType<T[P], UserDailyMissionGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type UserDailyMissionSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    dateKey?: boolean
+    missionKey?: boolean
+    target?: boolean
+    progress?: boolean
+    rewardGold?: boolean
+    rewardDiamonds?: boolean
+    claimedAt?: boolean
+    createdAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["userDailyMission"]>
+
+  export type UserDailyMissionSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    dateKey?: boolean
+    missionKey?: boolean
+    target?: boolean
+    progress?: boolean
+    rewardGold?: boolean
+    rewardDiamonds?: boolean
+    claimedAt?: boolean
+    createdAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["userDailyMission"]>
+
+  export type UserDailyMissionSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    dateKey?: boolean
+    missionKey?: boolean
+    target?: boolean
+    progress?: boolean
+    rewardGold?: boolean
+    rewardDiamonds?: boolean
+    claimedAt?: boolean
+    createdAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["userDailyMission"]>
+
+  export type UserDailyMissionSelectScalar = {
+    id?: boolean
+    userId?: boolean
+    dateKey?: boolean
+    missionKey?: boolean
+    target?: boolean
+    progress?: boolean
+    rewardGold?: boolean
+    rewardDiamonds?: boolean
+    claimedAt?: boolean
+    createdAt?: boolean
+  }
+
+  export type UserDailyMissionOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "userId" | "dateKey" | "missionKey" | "target" | "progress" | "rewardGold" | "rewardDiamonds" | "claimedAt" | "createdAt", ExtArgs["result"]["userDailyMission"]>
+  export type UserDailyMissionInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+  export type UserDailyMissionIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+  export type UserDailyMissionIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+
+  export type $UserDailyMissionPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "UserDailyMission"
+    objects: {
+      user: Prisma.$UserPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      userId: string
+      dateKey: string
+      missionKey: string
+      target: number
+      progress: number
+      rewardGold: number
+      rewardDiamonds: number
+      claimedAt: Date | null
+      createdAt: Date
+    }, ExtArgs["result"]["userDailyMission"]>
+    composites: {}
+  }
+
+  type UserDailyMissionGetPayload<S extends boolean | null | undefined | UserDailyMissionDefaultArgs> = $Result.GetResult<Prisma.$UserDailyMissionPayload, S>
+
+  type UserDailyMissionCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<UserDailyMissionFindManyArgs, 'select' | 'include' | 'distinct' | 'omit' | 'relationLoadStrategy'> & {
+      select?: UserDailyMissionCountAggregateInputType | true
+    }
+
+  export interface UserDailyMissionDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['UserDailyMission'], meta: { name: 'UserDailyMission' } }
+    /**
+     * Find zero or one UserDailyMission that matches the filter.
+     * @param {UserDailyMissionFindUniqueArgs} args - Arguments to find a UserDailyMission
+     * @example
+     * // Get one UserDailyMission
+     * const userDailyMission = await prisma.userDailyMission.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends UserDailyMissionFindUniqueArgs>(args: SelectSubset<T, UserDailyMissionFindUniqueArgs<ExtArgs>>): Prisma__UserDailyMissionClient<$Result.GetResult<Prisma.$UserDailyMissionPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one UserDailyMission that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {UserDailyMissionFindUniqueOrThrowArgs} args - Arguments to find a UserDailyMission
+     * @example
+     * // Get one UserDailyMission
+     * const userDailyMission = await prisma.userDailyMission.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends UserDailyMissionFindUniqueOrThrowArgs>(args: SelectSubset<T, UserDailyMissionFindUniqueOrThrowArgs<ExtArgs>>): Prisma__UserDailyMissionClient<$Result.GetResult<Prisma.$UserDailyMissionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first UserDailyMission that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {UserDailyMissionFindFirstArgs} args - Arguments to find a UserDailyMission
+     * @example
+     * // Get one UserDailyMission
+     * const userDailyMission = await prisma.userDailyMission.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends UserDailyMissionFindFirstArgs>(args?: SelectSubset<T, UserDailyMissionFindFirstArgs<ExtArgs>>): Prisma__UserDailyMissionClient<$Result.GetResult<Prisma.$UserDailyMissionPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first UserDailyMission that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {UserDailyMissionFindFirstOrThrowArgs} args - Arguments to find a UserDailyMission
+     * @example
+     * // Get one UserDailyMission
+     * const userDailyMission = await prisma.userDailyMission.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends UserDailyMissionFindFirstOrThrowArgs>(args?: SelectSubset<T, UserDailyMissionFindFirstOrThrowArgs<ExtArgs>>): Prisma__UserDailyMissionClient<$Result.GetResult<Prisma.$UserDailyMissionPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more UserDailyMissions that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {UserDailyMissionFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all UserDailyMissions
+     * const userDailyMissions = await prisma.userDailyMission.findMany()
+     * 
+     * // Get first 10 UserDailyMissions
+     * const userDailyMissions = await prisma.userDailyMission.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const userDailyMissionWithIdOnly = await prisma.userDailyMission.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends UserDailyMissionFindManyArgs>(args?: SelectSubset<T, UserDailyMissionFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$UserDailyMissionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a UserDailyMission.
+     * @param {UserDailyMissionCreateArgs} args - Arguments to create a UserDailyMission.
+     * @example
+     * // Create one UserDailyMission
+     * const UserDailyMission = await prisma.userDailyMission.create({
+     *   data: {
+     *     // ... data to create a UserDailyMission
+     *   }
+     * })
+     * 
+     */
+    create<T extends UserDailyMissionCreateArgs>(args: SelectSubset<T, UserDailyMissionCreateArgs<ExtArgs>>): Prisma__UserDailyMissionClient<$Result.GetResult<Prisma.$UserDailyMissionPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many UserDailyMissions.
+     * @param {UserDailyMissionCreateManyArgs} args - Arguments to create many UserDailyMissions.
+     * @example
+     * // Create many UserDailyMissions
+     * const userDailyMission = await prisma.userDailyMission.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends UserDailyMissionCreateManyArgs>(args?: SelectSubset<T, UserDailyMissionCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many UserDailyMissions and returns the data saved in the database.
+     * @param {UserDailyMissionCreateManyAndReturnArgs} args - Arguments to create many UserDailyMissions.
+     * @example
+     * // Create many UserDailyMissions
+     * const userDailyMission = await prisma.userDailyMission.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many UserDailyMissions and only return the `id`
+     * const userDailyMissionWithIdOnly = await prisma.userDailyMission.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends UserDailyMissionCreateManyAndReturnArgs>(args?: SelectSubset<T, UserDailyMissionCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$UserDailyMissionPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a UserDailyMission.
+     * @param {UserDailyMissionDeleteArgs} args - Arguments to delete one UserDailyMission.
+     * @example
+     * // Delete one UserDailyMission
+     * const UserDailyMission = await prisma.userDailyMission.delete({
+     *   where: {
+     *     // ... filter to delete one UserDailyMission
+     *   }
+     * })
+     * 
+     */
+    delete<T extends UserDailyMissionDeleteArgs>(args: SelectSubset<T, UserDailyMissionDeleteArgs<ExtArgs>>): Prisma__UserDailyMissionClient<$Result.GetResult<Prisma.$UserDailyMissionPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one UserDailyMission.
+     * @param {UserDailyMissionUpdateArgs} args - Arguments to update one UserDailyMission.
+     * @example
+     * // Update one UserDailyMission
+     * const userDailyMission = await prisma.userDailyMission.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends UserDailyMissionUpdateArgs>(args: SelectSubset<T, UserDailyMissionUpdateArgs<ExtArgs>>): Prisma__UserDailyMissionClient<$Result.GetResult<Prisma.$UserDailyMissionPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more UserDailyMissions.
+     * @param {UserDailyMissionDeleteManyArgs} args - Arguments to filter UserDailyMissions to delete.
+     * @example
+     * // Delete a few UserDailyMissions
+     * const { count } = await prisma.userDailyMission.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends UserDailyMissionDeleteManyArgs>(args?: SelectSubset<T, UserDailyMissionDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more UserDailyMissions.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {UserDailyMissionUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many UserDailyMissions
+     * const userDailyMission = await prisma.userDailyMission.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends UserDailyMissionUpdateManyArgs>(args: SelectSubset<T, UserDailyMissionUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more UserDailyMissions and returns the data updated in the database.
+     * @param {UserDailyMissionUpdateManyAndReturnArgs} args - Arguments to update many UserDailyMissions.
+     * @example
+     * // Update many UserDailyMissions
+     * const userDailyMission = await prisma.userDailyMission.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more UserDailyMissions and only return the `id`
+     * const userDailyMissionWithIdOnly = await prisma.userDailyMission.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends UserDailyMissionUpdateManyAndReturnArgs>(args: SelectSubset<T, UserDailyMissionUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$UserDailyMissionPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one UserDailyMission.
+     * @param {UserDailyMissionUpsertArgs} args - Arguments to update or create a UserDailyMission.
+     * @example
+     * // Update or create a UserDailyMission
+     * const userDailyMission = await prisma.userDailyMission.upsert({
+     *   create: {
+     *     // ... data to create a UserDailyMission
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the UserDailyMission we want to update
+     *   }
+     * })
+     */
+    upsert<T extends UserDailyMissionUpsertArgs>(args: SelectSubset<T, UserDailyMissionUpsertArgs<ExtArgs>>): Prisma__UserDailyMissionClient<$Result.GetResult<Prisma.$UserDailyMissionPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of UserDailyMissions.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {UserDailyMissionCountArgs} args - Arguments to filter UserDailyMissions to count.
+     * @example
+     * // Count the number of UserDailyMissions
+     * const count = await prisma.userDailyMission.count({
+     *   where: {
+     *     // ... the filter for the UserDailyMissions we want to count
+     *   }
+     * })
+    **/
+    count<T extends UserDailyMissionCountArgs>(
+      args?: Subset<T, UserDailyMissionCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], UserDailyMissionCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a UserDailyMission.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {UserDailyMissionAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends UserDailyMissionAggregateArgs>(args: Subset<T, UserDailyMissionAggregateArgs>): Prisma.PrismaPromise<GetUserDailyMissionAggregateType<T>>
+
+    /**
+     * Group by UserDailyMission.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {UserDailyMissionGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends UserDailyMissionGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: UserDailyMissionGroupByArgs['orderBy'] }
+        : { orderBy?: UserDailyMissionGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, UserDailyMissionGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetUserDailyMissionGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the UserDailyMission model
+   */
+  readonly fields: UserDailyMissionFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for UserDailyMission.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__UserDailyMissionClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    user<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the UserDailyMission model
+   */
+  interface UserDailyMissionFieldRefs {
+    readonly id: FieldRef<"UserDailyMission", 'String'>
+    readonly userId: FieldRef<"UserDailyMission", 'String'>
+    readonly dateKey: FieldRef<"UserDailyMission", 'String'>
+    readonly missionKey: FieldRef<"UserDailyMission", 'String'>
+    readonly target: FieldRef<"UserDailyMission", 'Int'>
+    readonly progress: FieldRef<"UserDailyMission", 'Int'>
+    readonly rewardGold: FieldRef<"UserDailyMission", 'Int'>
+    readonly rewardDiamonds: FieldRef<"UserDailyMission", 'Int'>
+    readonly claimedAt: FieldRef<"UserDailyMission", 'DateTime'>
+    readonly createdAt: FieldRef<"UserDailyMission", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * UserDailyMission findUnique
+   */
+  export type UserDailyMissionFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the UserDailyMission
+     */
+    select?: UserDailyMissionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the UserDailyMission
+     */
+    omit?: UserDailyMissionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserDailyMissionInclude<ExtArgs> | null
+    /**
+     * Filter, which UserDailyMission to fetch.
+     */
+    where: UserDailyMissionWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * UserDailyMission findUniqueOrThrow
+   */
+  export type UserDailyMissionFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the UserDailyMission
+     */
+    select?: UserDailyMissionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the UserDailyMission
+     */
+    omit?: UserDailyMissionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserDailyMissionInclude<ExtArgs> | null
+    /**
+     * Filter, which UserDailyMission to fetch.
+     */
+    where: UserDailyMissionWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * UserDailyMission findFirst
+   */
+  export type UserDailyMissionFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the UserDailyMission
+     */
+    select?: UserDailyMissionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the UserDailyMission
+     */
+    omit?: UserDailyMissionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserDailyMissionInclude<ExtArgs> | null
+    /**
+     * Filter, which UserDailyMission to fetch.
+     */
+    where?: UserDailyMissionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of UserDailyMissions to fetch.
+     */
+    orderBy?: UserDailyMissionOrderByWithRelationInput | UserDailyMissionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for UserDailyMissions.
+     */
+    cursor?: UserDailyMissionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` UserDailyMissions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` UserDailyMissions.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of UserDailyMissions.
+     */
+    distinct?: UserDailyMissionScalarFieldEnum | UserDailyMissionScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * UserDailyMission findFirstOrThrow
+   */
+  export type UserDailyMissionFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the UserDailyMission
+     */
+    select?: UserDailyMissionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the UserDailyMission
+     */
+    omit?: UserDailyMissionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserDailyMissionInclude<ExtArgs> | null
+    /**
+     * Filter, which UserDailyMission to fetch.
+     */
+    where?: UserDailyMissionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of UserDailyMissions to fetch.
+     */
+    orderBy?: UserDailyMissionOrderByWithRelationInput | UserDailyMissionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for UserDailyMissions.
+     */
+    cursor?: UserDailyMissionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` UserDailyMissions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` UserDailyMissions.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of UserDailyMissions.
+     */
+    distinct?: UserDailyMissionScalarFieldEnum | UserDailyMissionScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * UserDailyMission findMany
+   */
+  export type UserDailyMissionFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the UserDailyMission
+     */
+    select?: UserDailyMissionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the UserDailyMission
+     */
+    omit?: UserDailyMissionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserDailyMissionInclude<ExtArgs> | null
+    /**
+     * Filter, which UserDailyMissions to fetch.
+     */
+    where?: UserDailyMissionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of UserDailyMissions to fetch.
+     */
+    orderBy?: UserDailyMissionOrderByWithRelationInput | UserDailyMissionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing UserDailyMissions.
+     */
+    cursor?: UserDailyMissionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` UserDailyMissions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` UserDailyMissions.
+     */
+    skip?: number
+    distinct?: UserDailyMissionScalarFieldEnum | UserDailyMissionScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * UserDailyMission create
+   */
+  export type UserDailyMissionCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the UserDailyMission
+     */
+    select?: UserDailyMissionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the UserDailyMission
+     */
+    omit?: UserDailyMissionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserDailyMissionInclude<ExtArgs> | null
+    /**
+     * The data needed to create a UserDailyMission.
+     */
+    data: XOR<UserDailyMissionCreateInput, UserDailyMissionUncheckedCreateInput>
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * UserDailyMission createMany
+   */
+  export type UserDailyMissionCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many UserDailyMissions.
+     */
+    data: UserDailyMissionCreateManyInput | UserDailyMissionCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * UserDailyMission createManyAndReturn
+   */
+  export type UserDailyMissionCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the UserDailyMission
+     */
+    select?: UserDailyMissionSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the UserDailyMission
+     */
+    omit?: UserDailyMissionOmit<ExtArgs> | null
+    /**
+     * The data used to create many UserDailyMissions.
+     */
+    data: UserDailyMissionCreateManyInput | UserDailyMissionCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserDailyMissionIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * UserDailyMission update
+   */
+  export type UserDailyMissionUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the UserDailyMission
+     */
+    select?: UserDailyMissionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the UserDailyMission
+     */
+    omit?: UserDailyMissionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserDailyMissionInclude<ExtArgs> | null
+    /**
+     * The data needed to update a UserDailyMission.
+     */
+    data: XOR<UserDailyMissionUpdateInput, UserDailyMissionUncheckedUpdateInput>
+    /**
+     * Choose, which UserDailyMission to update.
+     */
+    where: UserDailyMissionWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * UserDailyMission updateMany
+   */
+  export type UserDailyMissionUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update UserDailyMissions.
+     */
+    data: XOR<UserDailyMissionUpdateManyMutationInput, UserDailyMissionUncheckedUpdateManyInput>
+    /**
+     * Filter which UserDailyMissions to update
+     */
+    where?: UserDailyMissionWhereInput
+    /**
+     * Limit how many UserDailyMissions to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * UserDailyMission updateManyAndReturn
+   */
+  export type UserDailyMissionUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the UserDailyMission
+     */
+    select?: UserDailyMissionSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the UserDailyMission
+     */
+    omit?: UserDailyMissionOmit<ExtArgs> | null
+    /**
+     * The data used to update UserDailyMissions.
+     */
+    data: XOR<UserDailyMissionUpdateManyMutationInput, UserDailyMissionUncheckedUpdateManyInput>
+    /**
+     * Filter which UserDailyMissions to update
+     */
+    where?: UserDailyMissionWhereInput
+    /**
+     * Limit how many UserDailyMissions to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserDailyMissionIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * UserDailyMission upsert
+   */
+  export type UserDailyMissionUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the UserDailyMission
+     */
+    select?: UserDailyMissionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the UserDailyMission
+     */
+    omit?: UserDailyMissionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserDailyMissionInclude<ExtArgs> | null
+    /**
+     * The filter to search for the UserDailyMission to update in case it exists.
+     */
+    where: UserDailyMissionWhereUniqueInput
+    /**
+     * In case the UserDailyMission found by the `where` argument doesn't exist, create a new UserDailyMission with this data.
+     */
+    create: XOR<UserDailyMissionCreateInput, UserDailyMissionUncheckedCreateInput>
+    /**
+     * In case the UserDailyMission was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<UserDailyMissionUpdateInput, UserDailyMissionUncheckedUpdateInput>
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * UserDailyMission delete
+   */
+  export type UserDailyMissionDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the UserDailyMission
+     */
+    select?: UserDailyMissionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the UserDailyMission
+     */
+    omit?: UserDailyMissionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserDailyMissionInclude<ExtArgs> | null
+    /**
+     * Filter which UserDailyMission to delete.
+     */
+    where: UserDailyMissionWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * UserDailyMission deleteMany
+   */
+  export type UserDailyMissionDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which UserDailyMissions to delete
+     */
+    where?: UserDailyMissionWhereInput
+    /**
+     * Limit how many UserDailyMissions to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * UserDailyMission without action
+   */
+  export type UserDailyMissionDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the UserDailyMission
+     */
+    select?: UserDailyMissionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the UserDailyMission
+     */
+    omit?: UserDailyMissionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserDailyMissionInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model WeeklyTitan
+   */
+
+  export type AggregateWeeklyTitan = {
+    _count: WeeklyTitanCountAggregateOutputType | null
+    _avg: WeeklyTitanAvgAggregateOutputType | null
+    _sum: WeeklyTitanSumAggregateOutputType | null
+    _min: WeeklyTitanMinAggregateOutputType | null
+    _max: WeeklyTitanMaxAggregateOutputType | null
+  }
+
+  export type WeeklyTitanAvgAggregateOutputType = {
+    maxHp: number | null
+    currentHp: number | null
+  }
+
+  export type WeeklyTitanSumAggregateOutputType = {
+    maxHp: bigint | null
+    currentHp: bigint | null
+  }
+
+  export type WeeklyTitanMinAggregateOutputType = {
+    id: string | null
+    weekKey: string | null
+    name: string | null
+    themeGod: $Enums.GodName | null
+    maxHp: bigint | null
+    currentHp: bigint | null
+    defeatedAt: Date | null
+    createdAt: Date | null
+  }
+
+  export type WeeklyTitanMaxAggregateOutputType = {
+    id: string | null
+    weekKey: string | null
+    name: string | null
+    themeGod: $Enums.GodName | null
+    maxHp: bigint | null
+    currentHp: bigint | null
+    defeatedAt: Date | null
+    createdAt: Date | null
+  }
+
+  export type WeeklyTitanCountAggregateOutputType = {
+    id: number
+    weekKey: number
+    name: number
+    themeGod: number
+    maxHp: number
+    currentHp: number
+    defeatedAt: number
+    createdAt: number
+    _all: number
+  }
+
+
+  export type WeeklyTitanAvgAggregateInputType = {
+    maxHp?: true
+    currentHp?: true
+  }
+
+  export type WeeklyTitanSumAggregateInputType = {
+    maxHp?: true
+    currentHp?: true
+  }
+
+  export type WeeklyTitanMinAggregateInputType = {
+    id?: true
+    weekKey?: true
+    name?: true
+    themeGod?: true
+    maxHp?: true
+    currentHp?: true
+    defeatedAt?: true
+    createdAt?: true
+  }
+
+  export type WeeklyTitanMaxAggregateInputType = {
+    id?: true
+    weekKey?: true
+    name?: true
+    themeGod?: true
+    maxHp?: true
+    currentHp?: true
+    defeatedAt?: true
+    createdAt?: true
+  }
+
+  export type WeeklyTitanCountAggregateInputType = {
+    id?: true
+    weekKey?: true
+    name?: true
+    themeGod?: true
+    maxHp?: true
+    currentHp?: true
+    defeatedAt?: true
+    createdAt?: true
+    _all?: true
+  }
+
+  export type WeeklyTitanAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which WeeklyTitan to aggregate.
+     */
+    where?: WeeklyTitanWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of WeeklyTitans to fetch.
+     */
+    orderBy?: WeeklyTitanOrderByWithRelationInput | WeeklyTitanOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: WeeklyTitanWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` WeeklyTitans from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` WeeklyTitans.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned WeeklyTitans
+    **/
+    _count?: true | WeeklyTitanCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: WeeklyTitanAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: WeeklyTitanSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: WeeklyTitanMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: WeeklyTitanMaxAggregateInputType
+  }
+
+  export type GetWeeklyTitanAggregateType<T extends WeeklyTitanAggregateArgs> = {
+        [P in keyof T & keyof AggregateWeeklyTitan]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateWeeklyTitan[P]>
+      : GetScalarType<T[P], AggregateWeeklyTitan[P]>
+  }
+
+
+
+
+  export type WeeklyTitanGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: WeeklyTitanWhereInput
+    orderBy?: WeeklyTitanOrderByWithAggregationInput | WeeklyTitanOrderByWithAggregationInput[]
+    by: WeeklyTitanScalarFieldEnum[] | WeeklyTitanScalarFieldEnum
+    having?: WeeklyTitanScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: WeeklyTitanCountAggregateInputType | true
+    _avg?: WeeklyTitanAvgAggregateInputType
+    _sum?: WeeklyTitanSumAggregateInputType
+    _min?: WeeklyTitanMinAggregateInputType
+    _max?: WeeklyTitanMaxAggregateInputType
+  }
+
+  export type WeeklyTitanGroupByOutputType = {
+    id: string
+    weekKey: string
+    name: string
+    themeGod: $Enums.GodName
+    maxHp: bigint
+    currentHp: bigint
+    defeatedAt: Date | null
+    createdAt: Date
+    _count: WeeklyTitanCountAggregateOutputType | null
+    _avg: WeeklyTitanAvgAggregateOutputType | null
+    _sum: WeeklyTitanSumAggregateOutputType | null
+    _min: WeeklyTitanMinAggregateOutputType | null
+    _max: WeeklyTitanMaxAggregateOutputType | null
+  }
+
+  type GetWeeklyTitanGroupByPayload<T extends WeeklyTitanGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<WeeklyTitanGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof WeeklyTitanGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], WeeklyTitanGroupByOutputType[P]>
+            : GetScalarType<T[P], WeeklyTitanGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type WeeklyTitanSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    weekKey?: boolean
+    name?: boolean
+    themeGod?: boolean
+    maxHp?: boolean
+    currentHp?: boolean
+    defeatedAt?: boolean
+    createdAt?: boolean
+    attempts?: boolean | WeeklyTitan$attemptsArgs<ExtArgs>
+    milestoneClaims?: boolean | WeeklyTitan$milestoneClaimsArgs<ExtArgs>
+    _count?: boolean | WeeklyTitanCountOutputTypeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["weeklyTitan"]>
+
+  export type WeeklyTitanSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    weekKey?: boolean
+    name?: boolean
+    themeGod?: boolean
+    maxHp?: boolean
+    currentHp?: boolean
+    defeatedAt?: boolean
+    createdAt?: boolean
+  }, ExtArgs["result"]["weeklyTitan"]>
+
+  export type WeeklyTitanSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    weekKey?: boolean
+    name?: boolean
+    themeGod?: boolean
+    maxHp?: boolean
+    currentHp?: boolean
+    defeatedAt?: boolean
+    createdAt?: boolean
+  }, ExtArgs["result"]["weeklyTitan"]>
+
+  export type WeeklyTitanSelectScalar = {
+    id?: boolean
+    weekKey?: boolean
+    name?: boolean
+    themeGod?: boolean
+    maxHp?: boolean
+    currentHp?: boolean
+    defeatedAt?: boolean
+    createdAt?: boolean
+  }
+
+  export type WeeklyTitanOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "weekKey" | "name" | "themeGod" | "maxHp" | "currentHp" | "defeatedAt" | "createdAt", ExtArgs["result"]["weeklyTitan"]>
+  export type WeeklyTitanInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    attempts?: boolean | WeeklyTitan$attemptsArgs<ExtArgs>
+    milestoneClaims?: boolean | WeeklyTitan$milestoneClaimsArgs<ExtArgs>
+    _count?: boolean | WeeklyTitanCountOutputTypeDefaultArgs<ExtArgs>
+  }
+  export type WeeklyTitanIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
+  export type WeeklyTitanIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
+
+  export type $WeeklyTitanPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "WeeklyTitan"
+    objects: {
+      attempts: Prisma.$WeeklyTitanAttemptPayload<ExtArgs>[]
+      milestoneClaims: Prisma.$WeeklyTitanMilestoneClaimPayload<ExtArgs>[]
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      weekKey: string
+      name: string
+      themeGod: $Enums.GodName
+      maxHp: bigint
+      currentHp: bigint
+      defeatedAt: Date | null
+      createdAt: Date
+    }, ExtArgs["result"]["weeklyTitan"]>
+    composites: {}
+  }
+
+  type WeeklyTitanGetPayload<S extends boolean | null | undefined | WeeklyTitanDefaultArgs> = $Result.GetResult<Prisma.$WeeklyTitanPayload, S>
+
+  type WeeklyTitanCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<WeeklyTitanFindManyArgs, 'select' | 'include' | 'distinct' | 'omit' | 'relationLoadStrategy'> & {
+      select?: WeeklyTitanCountAggregateInputType | true
+    }
+
+  export interface WeeklyTitanDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['WeeklyTitan'], meta: { name: 'WeeklyTitan' } }
+    /**
+     * Find zero or one WeeklyTitan that matches the filter.
+     * @param {WeeklyTitanFindUniqueArgs} args - Arguments to find a WeeklyTitan
+     * @example
+     * // Get one WeeklyTitan
+     * const weeklyTitan = await prisma.weeklyTitan.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends WeeklyTitanFindUniqueArgs>(args: SelectSubset<T, WeeklyTitanFindUniqueArgs<ExtArgs>>): Prisma__WeeklyTitanClient<$Result.GetResult<Prisma.$WeeklyTitanPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one WeeklyTitan that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {WeeklyTitanFindUniqueOrThrowArgs} args - Arguments to find a WeeklyTitan
+     * @example
+     * // Get one WeeklyTitan
+     * const weeklyTitan = await prisma.weeklyTitan.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends WeeklyTitanFindUniqueOrThrowArgs>(args: SelectSubset<T, WeeklyTitanFindUniqueOrThrowArgs<ExtArgs>>): Prisma__WeeklyTitanClient<$Result.GetResult<Prisma.$WeeklyTitanPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first WeeklyTitan that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {WeeklyTitanFindFirstArgs} args - Arguments to find a WeeklyTitan
+     * @example
+     * // Get one WeeklyTitan
+     * const weeklyTitan = await prisma.weeklyTitan.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends WeeklyTitanFindFirstArgs>(args?: SelectSubset<T, WeeklyTitanFindFirstArgs<ExtArgs>>): Prisma__WeeklyTitanClient<$Result.GetResult<Prisma.$WeeklyTitanPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first WeeklyTitan that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {WeeklyTitanFindFirstOrThrowArgs} args - Arguments to find a WeeklyTitan
+     * @example
+     * // Get one WeeklyTitan
+     * const weeklyTitan = await prisma.weeklyTitan.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends WeeklyTitanFindFirstOrThrowArgs>(args?: SelectSubset<T, WeeklyTitanFindFirstOrThrowArgs<ExtArgs>>): Prisma__WeeklyTitanClient<$Result.GetResult<Prisma.$WeeklyTitanPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more WeeklyTitans that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {WeeklyTitanFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all WeeklyTitans
+     * const weeklyTitans = await prisma.weeklyTitan.findMany()
+     * 
+     * // Get first 10 WeeklyTitans
+     * const weeklyTitans = await prisma.weeklyTitan.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const weeklyTitanWithIdOnly = await prisma.weeklyTitan.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends WeeklyTitanFindManyArgs>(args?: SelectSubset<T, WeeklyTitanFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$WeeklyTitanPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a WeeklyTitan.
+     * @param {WeeklyTitanCreateArgs} args - Arguments to create a WeeklyTitan.
+     * @example
+     * // Create one WeeklyTitan
+     * const WeeklyTitan = await prisma.weeklyTitan.create({
+     *   data: {
+     *     // ... data to create a WeeklyTitan
+     *   }
+     * })
+     * 
+     */
+    create<T extends WeeklyTitanCreateArgs>(args: SelectSubset<T, WeeklyTitanCreateArgs<ExtArgs>>): Prisma__WeeklyTitanClient<$Result.GetResult<Prisma.$WeeklyTitanPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many WeeklyTitans.
+     * @param {WeeklyTitanCreateManyArgs} args - Arguments to create many WeeklyTitans.
+     * @example
+     * // Create many WeeklyTitans
+     * const weeklyTitan = await prisma.weeklyTitan.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends WeeklyTitanCreateManyArgs>(args?: SelectSubset<T, WeeklyTitanCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many WeeklyTitans and returns the data saved in the database.
+     * @param {WeeklyTitanCreateManyAndReturnArgs} args - Arguments to create many WeeklyTitans.
+     * @example
+     * // Create many WeeklyTitans
+     * const weeklyTitan = await prisma.weeklyTitan.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many WeeklyTitans and only return the `id`
+     * const weeklyTitanWithIdOnly = await prisma.weeklyTitan.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends WeeklyTitanCreateManyAndReturnArgs>(args?: SelectSubset<T, WeeklyTitanCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$WeeklyTitanPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a WeeklyTitan.
+     * @param {WeeklyTitanDeleteArgs} args - Arguments to delete one WeeklyTitan.
+     * @example
+     * // Delete one WeeklyTitan
+     * const WeeklyTitan = await prisma.weeklyTitan.delete({
+     *   where: {
+     *     // ... filter to delete one WeeklyTitan
+     *   }
+     * })
+     * 
+     */
+    delete<T extends WeeklyTitanDeleteArgs>(args: SelectSubset<T, WeeklyTitanDeleteArgs<ExtArgs>>): Prisma__WeeklyTitanClient<$Result.GetResult<Prisma.$WeeklyTitanPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one WeeklyTitan.
+     * @param {WeeklyTitanUpdateArgs} args - Arguments to update one WeeklyTitan.
+     * @example
+     * // Update one WeeklyTitan
+     * const weeklyTitan = await prisma.weeklyTitan.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends WeeklyTitanUpdateArgs>(args: SelectSubset<T, WeeklyTitanUpdateArgs<ExtArgs>>): Prisma__WeeklyTitanClient<$Result.GetResult<Prisma.$WeeklyTitanPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more WeeklyTitans.
+     * @param {WeeklyTitanDeleteManyArgs} args - Arguments to filter WeeklyTitans to delete.
+     * @example
+     * // Delete a few WeeklyTitans
+     * const { count } = await prisma.weeklyTitan.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends WeeklyTitanDeleteManyArgs>(args?: SelectSubset<T, WeeklyTitanDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more WeeklyTitans.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {WeeklyTitanUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many WeeklyTitans
+     * const weeklyTitan = await prisma.weeklyTitan.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends WeeklyTitanUpdateManyArgs>(args: SelectSubset<T, WeeklyTitanUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more WeeklyTitans and returns the data updated in the database.
+     * @param {WeeklyTitanUpdateManyAndReturnArgs} args - Arguments to update many WeeklyTitans.
+     * @example
+     * // Update many WeeklyTitans
+     * const weeklyTitan = await prisma.weeklyTitan.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more WeeklyTitans and only return the `id`
+     * const weeklyTitanWithIdOnly = await prisma.weeklyTitan.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends WeeklyTitanUpdateManyAndReturnArgs>(args: SelectSubset<T, WeeklyTitanUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$WeeklyTitanPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one WeeklyTitan.
+     * @param {WeeklyTitanUpsertArgs} args - Arguments to update or create a WeeklyTitan.
+     * @example
+     * // Update or create a WeeklyTitan
+     * const weeklyTitan = await prisma.weeklyTitan.upsert({
+     *   create: {
+     *     // ... data to create a WeeklyTitan
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the WeeklyTitan we want to update
+     *   }
+     * })
+     */
+    upsert<T extends WeeklyTitanUpsertArgs>(args: SelectSubset<T, WeeklyTitanUpsertArgs<ExtArgs>>): Prisma__WeeklyTitanClient<$Result.GetResult<Prisma.$WeeklyTitanPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of WeeklyTitans.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {WeeklyTitanCountArgs} args - Arguments to filter WeeklyTitans to count.
+     * @example
+     * // Count the number of WeeklyTitans
+     * const count = await prisma.weeklyTitan.count({
+     *   where: {
+     *     // ... the filter for the WeeklyTitans we want to count
+     *   }
+     * })
+    **/
+    count<T extends WeeklyTitanCountArgs>(
+      args?: Subset<T, WeeklyTitanCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], WeeklyTitanCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a WeeklyTitan.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {WeeklyTitanAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends WeeklyTitanAggregateArgs>(args: Subset<T, WeeklyTitanAggregateArgs>): Prisma.PrismaPromise<GetWeeklyTitanAggregateType<T>>
+
+    /**
+     * Group by WeeklyTitan.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {WeeklyTitanGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends WeeklyTitanGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: WeeklyTitanGroupByArgs['orderBy'] }
+        : { orderBy?: WeeklyTitanGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, WeeklyTitanGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetWeeklyTitanGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the WeeklyTitan model
+   */
+  readonly fields: WeeklyTitanFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for WeeklyTitan.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__WeeklyTitanClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    attempts<T extends WeeklyTitan$attemptsArgs<ExtArgs> = {}>(args?: Subset<T, WeeklyTitan$attemptsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$WeeklyTitanAttemptPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    milestoneClaims<T extends WeeklyTitan$milestoneClaimsArgs<ExtArgs> = {}>(args?: Subset<T, WeeklyTitan$milestoneClaimsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$WeeklyTitanMilestoneClaimPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the WeeklyTitan model
+   */
+  interface WeeklyTitanFieldRefs {
+    readonly id: FieldRef<"WeeklyTitan", 'String'>
+    readonly weekKey: FieldRef<"WeeklyTitan", 'String'>
+    readonly name: FieldRef<"WeeklyTitan", 'String'>
+    readonly themeGod: FieldRef<"WeeklyTitan", 'GodName'>
+    readonly maxHp: FieldRef<"WeeklyTitan", 'BigInt'>
+    readonly currentHp: FieldRef<"WeeklyTitan", 'BigInt'>
+    readonly defeatedAt: FieldRef<"WeeklyTitan", 'DateTime'>
+    readonly createdAt: FieldRef<"WeeklyTitan", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * WeeklyTitan findUnique
+   */
+  export type WeeklyTitanFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WeeklyTitan
+     */
+    select?: WeeklyTitanSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the WeeklyTitan
+     */
+    omit?: WeeklyTitanOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WeeklyTitanInclude<ExtArgs> | null
+    /**
+     * Filter, which WeeklyTitan to fetch.
+     */
+    where: WeeklyTitanWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * WeeklyTitan findUniqueOrThrow
+   */
+  export type WeeklyTitanFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WeeklyTitan
+     */
+    select?: WeeklyTitanSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the WeeklyTitan
+     */
+    omit?: WeeklyTitanOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WeeklyTitanInclude<ExtArgs> | null
+    /**
+     * Filter, which WeeklyTitan to fetch.
+     */
+    where: WeeklyTitanWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * WeeklyTitan findFirst
+   */
+  export type WeeklyTitanFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WeeklyTitan
+     */
+    select?: WeeklyTitanSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the WeeklyTitan
+     */
+    omit?: WeeklyTitanOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WeeklyTitanInclude<ExtArgs> | null
+    /**
+     * Filter, which WeeklyTitan to fetch.
+     */
+    where?: WeeklyTitanWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of WeeklyTitans to fetch.
+     */
+    orderBy?: WeeklyTitanOrderByWithRelationInput | WeeklyTitanOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for WeeklyTitans.
+     */
+    cursor?: WeeklyTitanWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` WeeklyTitans from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` WeeklyTitans.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of WeeklyTitans.
+     */
+    distinct?: WeeklyTitanScalarFieldEnum | WeeklyTitanScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * WeeklyTitan findFirstOrThrow
+   */
+  export type WeeklyTitanFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WeeklyTitan
+     */
+    select?: WeeklyTitanSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the WeeklyTitan
+     */
+    omit?: WeeklyTitanOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WeeklyTitanInclude<ExtArgs> | null
+    /**
+     * Filter, which WeeklyTitan to fetch.
+     */
+    where?: WeeklyTitanWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of WeeklyTitans to fetch.
+     */
+    orderBy?: WeeklyTitanOrderByWithRelationInput | WeeklyTitanOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for WeeklyTitans.
+     */
+    cursor?: WeeklyTitanWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` WeeklyTitans from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` WeeklyTitans.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of WeeklyTitans.
+     */
+    distinct?: WeeklyTitanScalarFieldEnum | WeeklyTitanScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * WeeklyTitan findMany
+   */
+  export type WeeklyTitanFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WeeklyTitan
+     */
+    select?: WeeklyTitanSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the WeeklyTitan
+     */
+    omit?: WeeklyTitanOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WeeklyTitanInclude<ExtArgs> | null
+    /**
+     * Filter, which WeeklyTitans to fetch.
+     */
+    where?: WeeklyTitanWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of WeeklyTitans to fetch.
+     */
+    orderBy?: WeeklyTitanOrderByWithRelationInput | WeeklyTitanOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing WeeklyTitans.
+     */
+    cursor?: WeeklyTitanWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` WeeklyTitans from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` WeeklyTitans.
+     */
+    skip?: number
+    distinct?: WeeklyTitanScalarFieldEnum | WeeklyTitanScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * WeeklyTitan create
+   */
+  export type WeeklyTitanCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WeeklyTitan
+     */
+    select?: WeeklyTitanSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the WeeklyTitan
+     */
+    omit?: WeeklyTitanOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WeeklyTitanInclude<ExtArgs> | null
+    /**
+     * The data needed to create a WeeklyTitan.
+     */
+    data: XOR<WeeklyTitanCreateInput, WeeklyTitanUncheckedCreateInput>
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * WeeklyTitan createMany
+   */
+  export type WeeklyTitanCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many WeeklyTitans.
+     */
+    data: WeeklyTitanCreateManyInput | WeeklyTitanCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * WeeklyTitan createManyAndReturn
+   */
+  export type WeeklyTitanCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WeeklyTitan
+     */
+    select?: WeeklyTitanSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the WeeklyTitan
+     */
+    omit?: WeeklyTitanOmit<ExtArgs> | null
+    /**
+     * The data used to create many WeeklyTitans.
+     */
+    data: WeeklyTitanCreateManyInput | WeeklyTitanCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * WeeklyTitan update
+   */
+  export type WeeklyTitanUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WeeklyTitan
+     */
+    select?: WeeklyTitanSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the WeeklyTitan
+     */
+    omit?: WeeklyTitanOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WeeklyTitanInclude<ExtArgs> | null
+    /**
+     * The data needed to update a WeeklyTitan.
+     */
+    data: XOR<WeeklyTitanUpdateInput, WeeklyTitanUncheckedUpdateInput>
+    /**
+     * Choose, which WeeklyTitan to update.
+     */
+    where: WeeklyTitanWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * WeeklyTitan updateMany
+   */
+  export type WeeklyTitanUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update WeeklyTitans.
+     */
+    data: XOR<WeeklyTitanUpdateManyMutationInput, WeeklyTitanUncheckedUpdateManyInput>
+    /**
+     * Filter which WeeklyTitans to update
+     */
+    where?: WeeklyTitanWhereInput
+    /**
+     * Limit how many WeeklyTitans to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * WeeklyTitan updateManyAndReturn
+   */
+  export type WeeklyTitanUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WeeklyTitan
+     */
+    select?: WeeklyTitanSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the WeeklyTitan
+     */
+    omit?: WeeklyTitanOmit<ExtArgs> | null
+    /**
+     * The data used to update WeeklyTitans.
+     */
+    data: XOR<WeeklyTitanUpdateManyMutationInput, WeeklyTitanUncheckedUpdateManyInput>
+    /**
+     * Filter which WeeklyTitans to update
+     */
+    where?: WeeklyTitanWhereInput
+    /**
+     * Limit how many WeeklyTitans to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * WeeklyTitan upsert
+   */
+  export type WeeklyTitanUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WeeklyTitan
+     */
+    select?: WeeklyTitanSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the WeeklyTitan
+     */
+    omit?: WeeklyTitanOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WeeklyTitanInclude<ExtArgs> | null
+    /**
+     * The filter to search for the WeeklyTitan to update in case it exists.
+     */
+    where: WeeklyTitanWhereUniqueInput
+    /**
+     * In case the WeeklyTitan found by the `where` argument doesn't exist, create a new WeeklyTitan with this data.
+     */
+    create: XOR<WeeklyTitanCreateInput, WeeklyTitanUncheckedCreateInput>
+    /**
+     * In case the WeeklyTitan was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<WeeklyTitanUpdateInput, WeeklyTitanUncheckedUpdateInput>
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * WeeklyTitan delete
+   */
+  export type WeeklyTitanDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WeeklyTitan
+     */
+    select?: WeeklyTitanSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the WeeklyTitan
+     */
+    omit?: WeeklyTitanOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WeeklyTitanInclude<ExtArgs> | null
+    /**
+     * Filter which WeeklyTitan to delete.
+     */
+    where: WeeklyTitanWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * WeeklyTitan deleteMany
+   */
+  export type WeeklyTitanDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which WeeklyTitans to delete
+     */
+    where?: WeeklyTitanWhereInput
+    /**
+     * Limit how many WeeklyTitans to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * WeeklyTitan.attempts
+   */
+  export type WeeklyTitan$attemptsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WeeklyTitanAttempt
+     */
+    select?: WeeklyTitanAttemptSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the WeeklyTitanAttempt
+     */
+    omit?: WeeklyTitanAttemptOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WeeklyTitanAttemptInclude<ExtArgs> | null
+    where?: WeeklyTitanAttemptWhereInput
+    orderBy?: WeeklyTitanAttemptOrderByWithRelationInput | WeeklyTitanAttemptOrderByWithRelationInput[]
+    cursor?: WeeklyTitanAttemptWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: WeeklyTitanAttemptScalarFieldEnum | WeeklyTitanAttemptScalarFieldEnum[]
+  }
+
+  /**
+   * WeeklyTitan.milestoneClaims
+   */
+  export type WeeklyTitan$milestoneClaimsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WeeklyTitanMilestoneClaim
+     */
+    select?: WeeklyTitanMilestoneClaimSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the WeeklyTitanMilestoneClaim
+     */
+    omit?: WeeklyTitanMilestoneClaimOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WeeklyTitanMilestoneClaimInclude<ExtArgs> | null
+    where?: WeeklyTitanMilestoneClaimWhereInput
+    orderBy?: WeeklyTitanMilestoneClaimOrderByWithRelationInput | WeeklyTitanMilestoneClaimOrderByWithRelationInput[]
+    cursor?: WeeklyTitanMilestoneClaimWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: WeeklyTitanMilestoneClaimScalarFieldEnum | WeeklyTitanMilestoneClaimScalarFieldEnum[]
+  }
+
+  /**
+   * WeeklyTitan without action
+   */
+  export type WeeklyTitanDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WeeklyTitan
+     */
+    select?: WeeklyTitanSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the WeeklyTitan
+     */
+    omit?: WeeklyTitanOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WeeklyTitanInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model WeeklyTitanAttempt
+   */
+
+  export type AggregateWeeklyTitanAttempt = {
+    _count: WeeklyTitanAttemptCountAggregateOutputType | null
+    _avg: WeeklyTitanAttemptAvgAggregateOutputType | null
+    _sum: WeeklyTitanAttemptSumAggregateOutputType | null
+    _min: WeeklyTitanAttemptMinAggregateOutputType | null
+    _max: WeeklyTitanAttemptMaxAggregateOutputType | null
+  }
+
+  export type WeeklyTitanAttemptAvgAggregateOutputType = {
+    damage: number | null
+  }
+
+  export type WeeklyTitanAttemptSumAggregateOutputType = {
+    damage: number | null
+  }
+
+  export type WeeklyTitanAttemptMinAggregateOutputType = {
+    id: string | null
+    titanId: string | null
+    bruteId: string | null
+    damage: number | null
+    fightId: string | null
+    createdAt: Date | null
+  }
+
+  export type WeeklyTitanAttemptMaxAggregateOutputType = {
+    id: string | null
+    titanId: string | null
+    bruteId: string | null
+    damage: number | null
+    fightId: string | null
+    createdAt: Date | null
+  }
+
+  export type WeeklyTitanAttemptCountAggregateOutputType = {
+    id: number
+    titanId: number
+    bruteId: number
+    damage: number
+    fightId: number
+    createdAt: number
+    _all: number
+  }
+
+
+  export type WeeklyTitanAttemptAvgAggregateInputType = {
+    damage?: true
+  }
+
+  export type WeeklyTitanAttemptSumAggregateInputType = {
+    damage?: true
+  }
+
+  export type WeeklyTitanAttemptMinAggregateInputType = {
+    id?: true
+    titanId?: true
+    bruteId?: true
+    damage?: true
+    fightId?: true
+    createdAt?: true
+  }
+
+  export type WeeklyTitanAttemptMaxAggregateInputType = {
+    id?: true
+    titanId?: true
+    bruteId?: true
+    damage?: true
+    fightId?: true
+    createdAt?: true
+  }
+
+  export type WeeklyTitanAttemptCountAggregateInputType = {
+    id?: true
+    titanId?: true
+    bruteId?: true
+    damage?: true
+    fightId?: true
+    createdAt?: true
+    _all?: true
+  }
+
+  export type WeeklyTitanAttemptAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which WeeklyTitanAttempt to aggregate.
+     */
+    where?: WeeklyTitanAttemptWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of WeeklyTitanAttempts to fetch.
+     */
+    orderBy?: WeeklyTitanAttemptOrderByWithRelationInput | WeeklyTitanAttemptOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: WeeklyTitanAttemptWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` WeeklyTitanAttempts from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` WeeklyTitanAttempts.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned WeeklyTitanAttempts
+    **/
+    _count?: true | WeeklyTitanAttemptCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: WeeklyTitanAttemptAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: WeeklyTitanAttemptSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: WeeklyTitanAttemptMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: WeeklyTitanAttemptMaxAggregateInputType
+  }
+
+  export type GetWeeklyTitanAttemptAggregateType<T extends WeeklyTitanAttemptAggregateArgs> = {
+        [P in keyof T & keyof AggregateWeeklyTitanAttempt]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateWeeklyTitanAttempt[P]>
+      : GetScalarType<T[P], AggregateWeeklyTitanAttempt[P]>
+  }
+
+
+
+
+  export type WeeklyTitanAttemptGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: WeeklyTitanAttemptWhereInput
+    orderBy?: WeeklyTitanAttemptOrderByWithAggregationInput | WeeklyTitanAttemptOrderByWithAggregationInput[]
+    by: WeeklyTitanAttemptScalarFieldEnum[] | WeeklyTitanAttemptScalarFieldEnum
+    having?: WeeklyTitanAttemptScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: WeeklyTitanAttemptCountAggregateInputType | true
+    _avg?: WeeklyTitanAttemptAvgAggregateInputType
+    _sum?: WeeklyTitanAttemptSumAggregateInputType
+    _min?: WeeklyTitanAttemptMinAggregateInputType
+    _max?: WeeklyTitanAttemptMaxAggregateInputType
+  }
+
+  export type WeeklyTitanAttemptGroupByOutputType = {
+    id: string
+    titanId: string
+    bruteId: string
+    damage: number
+    fightId: string | null
+    createdAt: Date
+    _count: WeeklyTitanAttemptCountAggregateOutputType | null
+    _avg: WeeklyTitanAttemptAvgAggregateOutputType | null
+    _sum: WeeklyTitanAttemptSumAggregateOutputType | null
+    _min: WeeklyTitanAttemptMinAggregateOutputType | null
+    _max: WeeklyTitanAttemptMaxAggregateOutputType | null
+  }
+
+  type GetWeeklyTitanAttemptGroupByPayload<T extends WeeklyTitanAttemptGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<WeeklyTitanAttemptGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof WeeklyTitanAttemptGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], WeeklyTitanAttemptGroupByOutputType[P]>
+            : GetScalarType<T[P], WeeklyTitanAttemptGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type WeeklyTitanAttemptSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    titanId?: boolean
+    bruteId?: boolean
+    damage?: boolean
+    fightId?: boolean
+    createdAt?: boolean
+    titan?: boolean | WeeklyTitanDefaultArgs<ExtArgs>
+    brute?: boolean | BruteDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["weeklyTitanAttempt"]>
+
+  export type WeeklyTitanAttemptSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    titanId?: boolean
+    bruteId?: boolean
+    damage?: boolean
+    fightId?: boolean
+    createdAt?: boolean
+    titan?: boolean | WeeklyTitanDefaultArgs<ExtArgs>
+    brute?: boolean | BruteDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["weeklyTitanAttempt"]>
+
+  export type WeeklyTitanAttemptSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    titanId?: boolean
+    bruteId?: boolean
+    damage?: boolean
+    fightId?: boolean
+    createdAt?: boolean
+    titan?: boolean | WeeklyTitanDefaultArgs<ExtArgs>
+    brute?: boolean | BruteDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["weeklyTitanAttempt"]>
+
+  export type WeeklyTitanAttemptSelectScalar = {
+    id?: boolean
+    titanId?: boolean
+    bruteId?: boolean
+    damage?: boolean
+    fightId?: boolean
+    createdAt?: boolean
+  }
+
+  export type WeeklyTitanAttemptOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "titanId" | "bruteId" | "damage" | "fightId" | "createdAt", ExtArgs["result"]["weeklyTitanAttempt"]>
+  export type WeeklyTitanAttemptInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    titan?: boolean | WeeklyTitanDefaultArgs<ExtArgs>
+    brute?: boolean | BruteDefaultArgs<ExtArgs>
+  }
+  export type WeeklyTitanAttemptIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    titan?: boolean | WeeklyTitanDefaultArgs<ExtArgs>
+    brute?: boolean | BruteDefaultArgs<ExtArgs>
+  }
+  export type WeeklyTitanAttemptIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    titan?: boolean | WeeklyTitanDefaultArgs<ExtArgs>
+    brute?: boolean | BruteDefaultArgs<ExtArgs>
+  }
+
+  export type $WeeklyTitanAttemptPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "WeeklyTitanAttempt"
+    objects: {
+      titan: Prisma.$WeeklyTitanPayload<ExtArgs>
+      brute: Prisma.$BrutePayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      titanId: string
+      bruteId: string
+      damage: number
+      fightId: string | null
+      createdAt: Date
+    }, ExtArgs["result"]["weeklyTitanAttempt"]>
+    composites: {}
+  }
+
+  type WeeklyTitanAttemptGetPayload<S extends boolean | null | undefined | WeeklyTitanAttemptDefaultArgs> = $Result.GetResult<Prisma.$WeeklyTitanAttemptPayload, S>
+
+  type WeeklyTitanAttemptCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<WeeklyTitanAttemptFindManyArgs, 'select' | 'include' | 'distinct' | 'omit' | 'relationLoadStrategy'> & {
+      select?: WeeklyTitanAttemptCountAggregateInputType | true
+    }
+
+  export interface WeeklyTitanAttemptDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['WeeklyTitanAttempt'], meta: { name: 'WeeklyTitanAttempt' } }
+    /**
+     * Find zero or one WeeklyTitanAttempt that matches the filter.
+     * @param {WeeklyTitanAttemptFindUniqueArgs} args - Arguments to find a WeeklyTitanAttempt
+     * @example
+     * // Get one WeeklyTitanAttempt
+     * const weeklyTitanAttempt = await prisma.weeklyTitanAttempt.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends WeeklyTitanAttemptFindUniqueArgs>(args: SelectSubset<T, WeeklyTitanAttemptFindUniqueArgs<ExtArgs>>): Prisma__WeeklyTitanAttemptClient<$Result.GetResult<Prisma.$WeeklyTitanAttemptPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one WeeklyTitanAttempt that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {WeeklyTitanAttemptFindUniqueOrThrowArgs} args - Arguments to find a WeeklyTitanAttempt
+     * @example
+     * // Get one WeeklyTitanAttempt
+     * const weeklyTitanAttempt = await prisma.weeklyTitanAttempt.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends WeeklyTitanAttemptFindUniqueOrThrowArgs>(args: SelectSubset<T, WeeklyTitanAttemptFindUniqueOrThrowArgs<ExtArgs>>): Prisma__WeeklyTitanAttemptClient<$Result.GetResult<Prisma.$WeeklyTitanAttemptPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first WeeklyTitanAttempt that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {WeeklyTitanAttemptFindFirstArgs} args - Arguments to find a WeeklyTitanAttempt
+     * @example
+     * // Get one WeeklyTitanAttempt
+     * const weeklyTitanAttempt = await prisma.weeklyTitanAttempt.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends WeeklyTitanAttemptFindFirstArgs>(args?: SelectSubset<T, WeeklyTitanAttemptFindFirstArgs<ExtArgs>>): Prisma__WeeklyTitanAttemptClient<$Result.GetResult<Prisma.$WeeklyTitanAttemptPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first WeeklyTitanAttempt that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {WeeklyTitanAttemptFindFirstOrThrowArgs} args - Arguments to find a WeeklyTitanAttempt
+     * @example
+     * // Get one WeeklyTitanAttempt
+     * const weeklyTitanAttempt = await prisma.weeklyTitanAttempt.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends WeeklyTitanAttemptFindFirstOrThrowArgs>(args?: SelectSubset<T, WeeklyTitanAttemptFindFirstOrThrowArgs<ExtArgs>>): Prisma__WeeklyTitanAttemptClient<$Result.GetResult<Prisma.$WeeklyTitanAttemptPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more WeeklyTitanAttempts that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {WeeklyTitanAttemptFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all WeeklyTitanAttempts
+     * const weeklyTitanAttempts = await prisma.weeklyTitanAttempt.findMany()
+     * 
+     * // Get first 10 WeeklyTitanAttempts
+     * const weeklyTitanAttempts = await prisma.weeklyTitanAttempt.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const weeklyTitanAttemptWithIdOnly = await prisma.weeklyTitanAttempt.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends WeeklyTitanAttemptFindManyArgs>(args?: SelectSubset<T, WeeklyTitanAttemptFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$WeeklyTitanAttemptPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a WeeklyTitanAttempt.
+     * @param {WeeklyTitanAttemptCreateArgs} args - Arguments to create a WeeklyTitanAttempt.
+     * @example
+     * // Create one WeeklyTitanAttempt
+     * const WeeklyTitanAttempt = await prisma.weeklyTitanAttempt.create({
+     *   data: {
+     *     // ... data to create a WeeklyTitanAttempt
+     *   }
+     * })
+     * 
+     */
+    create<T extends WeeklyTitanAttemptCreateArgs>(args: SelectSubset<T, WeeklyTitanAttemptCreateArgs<ExtArgs>>): Prisma__WeeklyTitanAttemptClient<$Result.GetResult<Prisma.$WeeklyTitanAttemptPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many WeeklyTitanAttempts.
+     * @param {WeeklyTitanAttemptCreateManyArgs} args - Arguments to create many WeeklyTitanAttempts.
+     * @example
+     * // Create many WeeklyTitanAttempts
+     * const weeklyTitanAttempt = await prisma.weeklyTitanAttempt.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends WeeklyTitanAttemptCreateManyArgs>(args?: SelectSubset<T, WeeklyTitanAttemptCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many WeeklyTitanAttempts and returns the data saved in the database.
+     * @param {WeeklyTitanAttemptCreateManyAndReturnArgs} args - Arguments to create many WeeklyTitanAttempts.
+     * @example
+     * // Create many WeeklyTitanAttempts
+     * const weeklyTitanAttempt = await prisma.weeklyTitanAttempt.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many WeeklyTitanAttempts and only return the `id`
+     * const weeklyTitanAttemptWithIdOnly = await prisma.weeklyTitanAttempt.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends WeeklyTitanAttemptCreateManyAndReturnArgs>(args?: SelectSubset<T, WeeklyTitanAttemptCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$WeeklyTitanAttemptPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a WeeklyTitanAttempt.
+     * @param {WeeklyTitanAttemptDeleteArgs} args - Arguments to delete one WeeklyTitanAttempt.
+     * @example
+     * // Delete one WeeklyTitanAttempt
+     * const WeeklyTitanAttempt = await prisma.weeklyTitanAttempt.delete({
+     *   where: {
+     *     // ... filter to delete one WeeklyTitanAttempt
+     *   }
+     * })
+     * 
+     */
+    delete<T extends WeeklyTitanAttemptDeleteArgs>(args: SelectSubset<T, WeeklyTitanAttemptDeleteArgs<ExtArgs>>): Prisma__WeeklyTitanAttemptClient<$Result.GetResult<Prisma.$WeeklyTitanAttemptPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one WeeklyTitanAttempt.
+     * @param {WeeklyTitanAttemptUpdateArgs} args - Arguments to update one WeeklyTitanAttempt.
+     * @example
+     * // Update one WeeklyTitanAttempt
+     * const weeklyTitanAttempt = await prisma.weeklyTitanAttempt.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends WeeklyTitanAttemptUpdateArgs>(args: SelectSubset<T, WeeklyTitanAttemptUpdateArgs<ExtArgs>>): Prisma__WeeklyTitanAttemptClient<$Result.GetResult<Prisma.$WeeklyTitanAttemptPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more WeeklyTitanAttempts.
+     * @param {WeeklyTitanAttemptDeleteManyArgs} args - Arguments to filter WeeklyTitanAttempts to delete.
+     * @example
+     * // Delete a few WeeklyTitanAttempts
+     * const { count } = await prisma.weeklyTitanAttempt.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends WeeklyTitanAttemptDeleteManyArgs>(args?: SelectSubset<T, WeeklyTitanAttemptDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more WeeklyTitanAttempts.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {WeeklyTitanAttemptUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many WeeklyTitanAttempts
+     * const weeklyTitanAttempt = await prisma.weeklyTitanAttempt.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends WeeklyTitanAttemptUpdateManyArgs>(args: SelectSubset<T, WeeklyTitanAttemptUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more WeeklyTitanAttempts and returns the data updated in the database.
+     * @param {WeeklyTitanAttemptUpdateManyAndReturnArgs} args - Arguments to update many WeeklyTitanAttempts.
+     * @example
+     * // Update many WeeklyTitanAttempts
+     * const weeklyTitanAttempt = await prisma.weeklyTitanAttempt.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more WeeklyTitanAttempts and only return the `id`
+     * const weeklyTitanAttemptWithIdOnly = await prisma.weeklyTitanAttempt.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends WeeklyTitanAttemptUpdateManyAndReturnArgs>(args: SelectSubset<T, WeeklyTitanAttemptUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$WeeklyTitanAttemptPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one WeeklyTitanAttempt.
+     * @param {WeeklyTitanAttemptUpsertArgs} args - Arguments to update or create a WeeklyTitanAttempt.
+     * @example
+     * // Update or create a WeeklyTitanAttempt
+     * const weeklyTitanAttempt = await prisma.weeklyTitanAttempt.upsert({
+     *   create: {
+     *     // ... data to create a WeeklyTitanAttempt
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the WeeklyTitanAttempt we want to update
+     *   }
+     * })
+     */
+    upsert<T extends WeeklyTitanAttemptUpsertArgs>(args: SelectSubset<T, WeeklyTitanAttemptUpsertArgs<ExtArgs>>): Prisma__WeeklyTitanAttemptClient<$Result.GetResult<Prisma.$WeeklyTitanAttemptPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of WeeklyTitanAttempts.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {WeeklyTitanAttemptCountArgs} args - Arguments to filter WeeklyTitanAttempts to count.
+     * @example
+     * // Count the number of WeeklyTitanAttempts
+     * const count = await prisma.weeklyTitanAttempt.count({
+     *   where: {
+     *     // ... the filter for the WeeklyTitanAttempts we want to count
+     *   }
+     * })
+    **/
+    count<T extends WeeklyTitanAttemptCountArgs>(
+      args?: Subset<T, WeeklyTitanAttemptCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], WeeklyTitanAttemptCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a WeeklyTitanAttempt.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {WeeklyTitanAttemptAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends WeeklyTitanAttemptAggregateArgs>(args: Subset<T, WeeklyTitanAttemptAggregateArgs>): Prisma.PrismaPromise<GetWeeklyTitanAttemptAggregateType<T>>
+
+    /**
+     * Group by WeeklyTitanAttempt.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {WeeklyTitanAttemptGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends WeeklyTitanAttemptGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: WeeklyTitanAttemptGroupByArgs['orderBy'] }
+        : { orderBy?: WeeklyTitanAttemptGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, WeeklyTitanAttemptGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetWeeklyTitanAttemptGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the WeeklyTitanAttempt model
+   */
+  readonly fields: WeeklyTitanAttemptFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for WeeklyTitanAttempt.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__WeeklyTitanAttemptClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    titan<T extends WeeklyTitanDefaultArgs<ExtArgs> = {}>(args?: Subset<T, WeeklyTitanDefaultArgs<ExtArgs>>): Prisma__WeeklyTitanClient<$Result.GetResult<Prisma.$WeeklyTitanPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    brute<T extends BruteDefaultArgs<ExtArgs> = {}>(args?: Subset<T, BruteDefaultArgs<ExtArgs>>): Prisma__BruteClient<$Result.GetResult<Prisma.$BrutePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the WeeklyTitanAttempt model
+   */
+  interface WeeklyTitanAttemptFieldRefs {
+    readonly id: FieldRef<"WeeklyTitanAttempt", 'String'>
+    readonly titanId: FieldRef<"WeeklyTitanAttempt", 'String'>
+    readonly bruteId: FieldRef<"WeeklyTitanAttempt", 'String'>
+    readonly damage: FieldRef<"WeeklyTitanAttempt", 'Int'>
+    readonly fightId: FieldRef<"WeeklyTitanAttempt", 'String'>
+    readonly createdAt: FieldRef<"WeeklyTitanAttempt", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * WeeklyTitanAttempt findUnique
+   */
+  export type WeeklyTitanAttemptFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WeeklyTitanAttempt
+     */
+    select?: WeeklyTitanAttemptSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the WeeklyTitanAttempt
+     */
+    omit?: WeeklyTitanAttemptOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WeeklyTitanAttemptInclude<ExtArgs> | null
+    /**
+     * Filter, which WeeklyTitanAttempt to fetch.
+     */
+    where: WeeklyTitanAttemptWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * WeeklyTitanAttempt findUniqueOrThrow
+   */
+  export type WeeklyTitanAttemptFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WeeklyTitanAttempt
+     */
+    select?: WeeklyTitanAttemptSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the WeeklyTitanAttempt
+     */
+    omit?: WeeklyTitanAttemptOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WeeklyTitanAttemptInclude<ExtArgs> | null
+    /**
+     * Filter, which WeeklyTitanAttempt to fetch.
+     */
+    where: WeeklyTitanAttemptWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * WeeklyTitanAttempt findFirst
+   */
+  export type WeeklyTitanAttemptFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WeeklyTitanAttempt
+     */
+    select?: WeeklyTitanAttemptSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the WeeklyTitanAttempt
+     */
+    omit?: WeeklyTitanAttemptOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WeeklyTitanAttemptInclude<ExtArgs> | null
+    /**
+     * Filter, which WeeklyTitanAttempt to fetch.
+     */
+    where?: WeeklyTitanAttemptWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of WeeklyTitanAttempts to fetch.
+     */
+    orderBy?: WeeklyTitanAttemptOrderByWithRelationInput | WeeklyTitanAttemptOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for WeeklyTitanAttempts.
+     */
+    cursor?: WeeklyTitanAttemptWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` WeeklyTitanAttempts from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` WeeklyTitanAttempts.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of WeeklyTitanAttempts.
+     */
+    distinct?: WeeklyTitanAttemptScalarFieldEnum | WeeklyTitanAttemptScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * WeeklyTitanAttempt findFirstOrThrow
+   */
+  export type WeeklyTitanAttemptFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WeeklyTitanAttempt
+     */
+    select?: WeeklyTitanAttemptSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the WeeklyTitanAttempt
+     */
+    omit?: WeeklyTitanAttemptOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WeeklyTitanAttemptInclude<ExtArgs> | null
+    /**
+     * Filter, which WeeklyTitanAttempt to fetch.
+     */
+    where?: WeeklyTitanAttemptWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of WeeklyTitanAttempts to fetch.
+     */
+    orderBy?: WeeklyTitanAttemptOrderByWithRelationInput | WeeklyTitanAttemptOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for WeeklyTitanAttempts.
+     */
+    cursor?: WeeklyTitanAttemptWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` WeeklyTitanAttempts from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` WeeklyTitanAttempts.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of WeeklyTitanAttempts.
+     */
+    distinct?: WeeklyTitanAttemptScalarFieldEnum | WeeklyTitanAttemptScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * WeeklyTitanAttempt findMany
+   */
+  export type WeeklyTitanAttemptFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WeeklyTitanAttempt
+     */
+    select?: WeeklyTitanAttemptSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the WeeklyTitanAttempt
+     */
+    omit?: WeeklyTitanAttemptOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WeeklyTitanAttemptInclude<ExtArgs> | null
+    /**
+     * Filter, which WeeklyTitanAttempts to fetch.
+     */
+    where?: WeeklyTitanAttemptWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of WeeklyTitanAttempts to fetch.
+     */
+    orderBy?: WeeklyTitanAttemptOrderByWithRelationInput | WeeklyTitanAttemptOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing WeeklyTitanAttempts.
+     */
+    cursor?: WeeklyTitanAttemptWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` WeeklyTitanAttempts from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` WeeklyTitanAttempts.
+     */
+    skip?: number
+    distinct?: WeeklyTitanAttemptScalarFieldEnum | WeeklyTitanAttemptScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * WeeklyTitanAttempt create
+   */
+  export type WeeklyTitanAttemptCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WeeklyTitanAttempt
+     */
+    select?: WeeklyTitanAttemptSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the WeeklyTitanAttempt
+     */
+    omit?: WeeklyTitanAttemptOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WeeklyTitanAttemptInclude<ExtArgs> | null
+    /**
+     * The data needed to create a WeeklyTitanAttempt.
+     */
+    data: XOR<WeeklyTitanAttemptCreateInput, WeeklyTitanAttemptUncheckedCreateInput>
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * WeeklyTitanAttempt createMany
+   */
+  export type WeeklyTitanAttemptCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many WeeklyTitanAttempts.
+     */
+    data: WeeklyTitanAttemptCreateManyInput | WeeklyTitanAttemptCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * WeeklyTitanAttempt createManyAndReturn
+   */
+  export type WeeklyTitanAttemptCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WeeklyTitanAttempt
+     */
+    select?: WeeklyTitanAttemptSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the WeeklyTitanAttempt
+     */
+    omit?: WeeklyTitanAttemptOmit<ExtArgs> | null
+    /**
+     * The data used to create many WeeklyTitanAttempts.
+     */
+    data: WeeklyTitanAttemptCreateManyInput | WeeklyTitanAttemptCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WeeklyTitanAttemptIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * WeeklyTitanAttempt update
+   */
+  export type WeeklyTitanAttemptUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WeeklyTitanAttempt
+     */
+    select?: WeeklyTitanAttemptSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the WeeklyTitanAttempt
+     */
+    omit?: WeeklyTitanAttemptOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WeeklyTitanAttemptInclude<ExtArgs> | null
+    /**
+     * The data needed to update a WeeklyTitanAttempt.
+     */
+    data: XOR<WeeklyTitanAttemptUpdateInput, WeeklyTitanAttemptUncheckedUpdateInput>
+    /**
+     * Choose, which WeeklyTitanAttempt to update.
+     */
+    where: WeeklyTitanAttemptWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * WeeklyTitanAttempt updateMany
+   */
+  export type WeeklyTitanAttemptUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update WeeklyTitanAttempts.
+     */
+    data: XOR<WeeklyTitanAttemptUpdateManyMutationInput, WeeklyTitanAttemptUncheckedUpdateManyInput>
+    /**
+     * Filter which WeeklyTitanAttempts to update
+     */
+    where?: WeeklyTitanAttemptWhereInput
+    /**
+     * Limit how many WeeklyTitanAttempts to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * WeeklyTitanAttempt updateManyAndReturn
+   */
+  export type WeeklyTitanAttemptUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WeeklyTitanAttempt
+     */
+    select?: WeeklyTitanAttemptSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the WeeklyTitanAttempt
+     */
+    omit?: WeeklyTitanAttemptOmit<ExtArgs> | null
+    /**
+     * The data used to update WeeklyTitanAttempts.
+     */
+    data: XOR<WeeklyTitanAttemptUpdateManyMutationInput, WeeklyTitanAttemptUncheckedUpdateManyInput>
+    /**
+     * Filter which WeeklyTitanAttempts to update
+     */
+    where?: WeeklyTitanAttemptWhereInput
+    /**
+     * Limit how many WeeklyTitanAttempts to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WeeklyTitanAttemptIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * WeeklyTitanAttempt upsert
+   */
+  export type WeeklyTitanAttemptUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WeeklyTitanAttempt
+     */
+    select?: WeeklyTitanAttemptSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the WeeklyTitanAttempt
+     */
+    omit?: WeeklyTitanAttemptOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WeeklyTitanAttemptInclude<ExtArgs> | null
+    /**
+     * The filter to search for the WeeklyTitanAttempt to update in case it exists.
+     */
+    where: WeeklyTitanAttemptWhereUniqueInput
+    /**
+     * In case the WeeklyTitanAttempt found by the `where` argument doesn't exist, create a new WeeklyTitanAttempt with this data.
+     */
+    create: XOR<WeeklyTitanAttemptCreateInput, WeeklyTitanAttemptUncheckedCreateInput>
+    /**
+     * In case the WeeklyTitanAttempt was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<WeeklyTitanAttemptUpdateInput, WeeklyTitanAttemptUncheckedUpdateInput>
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * WeeklyTitanAttempt delete
+   */
+  export type WeeklyTitanAttemptDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WeeklyTitanAttempt
+     */
+    select?: WeeklyTitanAttemptSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the WeeklyTitanAttempt
+     */
+    omit?: WeeklyTitanAttemptOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WeeklyTitanAttemptInclude<ExtArgs> | null
+    /**
+     * Filter which WeeklyTitanAttempt to delete.
+     */
+    where: WeeklyTitanAttemptWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * WeeklyTitanAttempt deleteMany
+   */
+  export type WeeklyTitanAttemptDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which WeeklyTitanAttempts to delete
+     */
+    where?: WeeklyTitanAttemptWhereInput
+    /**
+     * Limit how many WeeklyTitanAttempts to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * WeeklyTitanAttempt without action
+   */
+  export type WeeklyTitanAttemptDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WeeklyTitanAttempt
+     */
+    select?: WeeklyTitanAttemptSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the WeeklyTitanAttempt
+     */
+    omit?: WeeklyTitanAttemptOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WeeklyTitanAttemptInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model WeeklyTitanMilestoneClaim
+   */
+
+  export type AggregateWeeklyTitanMilestoneClaim = {
+    _count: WeeklyTitanMilestoneClaimCountAggregateOutputType | null
+    _avg: WeeklyTitanMilestoneClaimAvgAggregateOutputType | null
+    _sum: WeeklyTitanMilestoneClaimSumAggregateOutputType | null
+    _min: WeeklyTitanMilestoneClaimMinAggregateOutputType | null
+    _max: WeeklyTitanMilestoneClaimMaxAggregateOutputType | null
+  }
+
+  export type WeeklyTitanMilestoneClaimAvgAggregateOutputType = {
+    milestone: number | null
+  }
+
+  export type WeeklyTitanMilestoneClaimSumAggregateOutputType = {
+    milestone: number | null
+  }
+
+  export type WeeklyTitanMilestoneClaimMinAggregateOutputType = {
+    titanId: string | null
+    userId: string | null
+    milestone: number | null
+    claimedAt: Date | null
+  }
+
+  export type WeeklyTitanMilestoneClaimMaxAggregateOutputType = {
+    titanId: string | null
+    userId: string | null
+    milestone: number | null
+    claimedAt: Date | null
+  }
+
+  export type WeeklyTitanMilestoneClaimCountAggregateOutputType = {
+    titanId: number
+    userId: number
+    milestone: number
+    claimedAt: number
+    _all: number
+  }
+
+
+  export type WeeklyTitanMilestoneClaimAvgAggregateInputType = {
+    milestone?: true
+  }
+
+  export type WeeklyTitanMilestoneClaimSumAggregateInputType = {
+    milestone?: true
+  }
+
+  export type WeeklyTitanMilestoneClaimMinAggregateInputType = {
+    titanId?: true
+    userId?: true
+    milestone?: true
+    claimedAt?: true
+  }
+
+  export type WeeklyTitanMilestoneClaimMaxAggregateInputType = {
+    titanId?: true
+    userId?: true
+    milestone?: true
+    claimedAt?: true
+  }
+
+  export type WeeklyTitanMilestoneClaimCountAggregateInputType = {
+    titanId?: true
+    userId?: true
+    milestone?: true
+    claimedAt?: true
+    _all?: true
+  }
+
+  export type WeeklyTitanMilestoneClaimAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which WeeklyTitanMilestoneClaim to aggregate.
+     */
+    where?: WeeklyTitanMilestoneClaimWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of WeeklyTitanMilestoneClaims to fetch.
+     */
+    orderBy?: WeeklyTitanMilestoneClaimOrderByWithRelationInput | WeeklyTitanMilestoneClaimOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: WeeklyTitanMilestoneClaimWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` WeeklyTitanMilestoneClaims from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` WeeklyTitanMilestoneClaims.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned WeeklyTitanMilestoneClaims
+    **/
+    _count?: true | WeeklyTitanMilestoneClaimCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: WeeklyTitanMilestoneClaimAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: WeeklyTitanMilestoneClaimSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: WeeklyTitanMilestoneClaimMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: WeeklyTitanMilestoneClaimMaxAggregateInputType
+  }
+
+  export type GetWeeklyTitanMilestoneClaimAggregateType<T extends WeeklyTitanMilestoneClaimAggregateArgs> = {
+        [P in keyof T & keyof AggregateWeeklyTitanMilestoneClaim]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateWeeklyTitanMilestoneClaim[P]>
+      : GetScalarType<T[P], AggregateWeeklyTitanMilestoneClaim[P]>
+  }
+
+
+
+
+  export type WeeklyTitanMilestoneClaimGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: WeeklyTitanMilestoneClaimWhereInput
+    orderBy?: WeeklyTitanMilestoneClaimOrderByWithAggregationInput | WeeklyTitanMilestoneClaimOrderByWithAggregationInput[]
+    by: WeeklyTitanMilestoneClaimScalarFieldEnum[] | WeeklyTitanMilestoneClaimScalarFieldEnum
+    having?: WeeklyTitanMilestoneClaimScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: WeeklyTitanMilestoneClaimCountAggregateInputType | true
+    _avg?: WeeklyTitanMilestoneClaimAvgAggregateInputType
+    _sum?: WeeklyTitanMilestoneClaimSumAggregateInputType
+    _min?: WeeklyTitanMilestoneClaimMinAggregateInputType
+    _max?: WeeklyTitanMilestoneClaimMaxAggregateInputType
+  }
+
+  export type WeeklyTitanMilestoneClaimGroupByOutputType = {
+    titanId: string
+    userId: string
+    milestone: number
+    claimedAt: Date
+    _count: WeeklyTitanMilestoneClaimCountAggregateOutputType | null
+    _avg: WeeklyTitanMilestoneClaimAvgAggregateOutputType | null
+    _sum: WeeklyTitanMilestoneClaimSumAggregateOutputType | null
+    _min: WeeklyTitanMilestoneClaimMinAggregateOutputType | null
+    _max: WeeklyTitanMilestoneClaimMaxAggregateOutputType | null
+  }
+
+  type GetWeeklyTitanMilestoneClaimGroupByPayload<T extends WeeklyTitanMilestoneClaimGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<WeeklyTitanMilestoneClaimGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof WeeklyTitanMilestoneClaimGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], WeeklyTitanMilestoneClaimGroupByOutputType[P]>
+            : GetScalarType<T[P], WeeklyTitanMilestoneClaimGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type WeeklyTitanMilestoneClaimSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    titanId?: boolean
+    userId?: boolean
+    milestone?: boolean
+    claimedAt?: boolean
+    titan?: boolean | WeeklyTitanDefaultArgs<ExtArgs>
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["weeklyTitanMilestoneClaim"]>
+
+  export type WeeklyTitanMilestoneClaimSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    titanId?: boolean
+    userId?: boolean
+    milestone?: boolean
+    claimedAt?: boolean
+    titan?: boolean | WeeklyTitanDefaultArgs<ExtArgs>
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["weeklyTitanMilestoneClaim"]>
+
+  export type WeeklyTitanMilestoneClaimSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    titanId?: boolean
+    userId?: boolean
+    milestone?: boolean
+    claimedAt?: boolean
+    titan?: boolean | WeeklyTitanDefaultArgs<ExtArgs>
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["weeklyTitanMilestoneClaim"]>
+
+  export type WeeklyTitanMilestoneClaimSelectScalar = {
+    titanId?: boolean
+    userId?: boolean
+    milestone?: boolean
+    claimedAt?: boolean
+  }
+
+  export type WeeklyTitanMilestoneClaimOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"titanId" | "userId" | "milestone" | "claimedAt", ExtArgs["result"]["weeklyTitanMilestoneClaim"]>
+  export type WeeklyTitanMilestoneClaimInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    titan?: boolean | WeeklyTitanDefaultArgs<ExtArgs>
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+  export type WeeklyTitanMilestoneClaimIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    titan?: boolean | WeeklyTitanDefaultArgs<ExtArgs>
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+  export type WeeklyTitanMilestoneClaimIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    titan?: boolean | WeeklyTitanDefaultArgs<ExtArgs>
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+
+  export type $WeeklyTitanMilestoneClaimPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "WeeklyTitanMilestoneClaim"
+    objects: {
+      titan: Prisma.$WeeklyTitanPayload<ExtArgs>
+      user: Prisma.$UserPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      titanId: string
+      userId: string
+      milestone: number
+      claimedAt: Date
+    }, ExtArgs["result"]["weeklyTitanMilestoneClaim"]>
+    composites: {}
+  }
+
+  type WeeklyTitanMilestoneClaimGetPayload<S extends boolean | null | undefined | WeeklyTitanMilestoneClaimDefaultArgs> = $Result.GetResult<Prisma.$WeeklyTitanMilestoneClaimPayload, S>
+
+  type WeeklyTitanMilestoneClaimCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<WeeklyTitanMilestoneClaimFindManyArgs, 'select' | 'include' | 'distinct' | 'omit' | 'relationLoadStrategy'> & {
+      select?: WeeklyTitanMilestoneClaimCountAggregateInputType | true
+    }
+
+  export interface WeeklyTitanMilestoneClaimDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['WeeklyTitanMilestoneClaim'], meta: { name: 'WeeklyTitanMilestoneClaim' } }
+    /**
+     * Find zero or one WeeklyTitanMilestoneClaim that matches the filter.
+     * @param {WeeklyTitanMilestoneClaimFindUniqueArgs} args - Arguments to find a WeeklyTitanMilestoneClaim
+     * @example
+     * // Get one WeeklyTitanMilestoneClaim
+     * const weeklyTitanMilestoneClaim = await prisma.weeklyTitanMilestoneClaim.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends WeeklyTitanMilestoneClaimFindUniqueArgs>(args: SelectSubset<T, WeeklyTitanMilestoneClaimFindUniqueArgs<ExtArgs>>): Prisma__WeeklyTitanMilestoneClaimClient<$Result.GetResult<Prisma.$WeeklyTitanMilestoneClaimPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one WeeklyTitanMilestoneClaim that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {WeeklyTitanMilestoneClaimFindUniqueOrThrowArgs} args - Arguments to find a WeeklyTitanMilestoneClaim
+     * @example
+     * // Get one WeeklyTitanMilestoneClaim
+     * const weeklyTitanMilestoneClaim = await prisma.weeklyTitanMilestoneClaim.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends WeeklyTitanMilestoneClaimFindUniqueOrThrowArgs>(args: SelectSubset<T, WeeklyTitanMilestoneClaimFindUniqueOrThrowArgs<ExtArgs>>): Prisma__WeeklyTitanMilestoneClaimClient<$Result.GetResult<Prisma.$WeeklyTitanMilestoneClaimPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first WeeklyTitanMilestoneClaim that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {WeeklyTitanMilestoneClaimFindFirstArgs} args - Arguments to find a WeeklyTitanMilestoneClaim
+     * @example
+     * // Get one WeeklyTitanMilestoneClaim
+     * const weeklyTitanMilestoneClaim = await prisma.weeklyTitanMilestoneClaim.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends WeeklyTitanMilestoneClaimFindFirstArgs>(args?: SelectSubset<T, WeeklyTitanMilestoneClaimFindFirstArgs<ExtArgs>>): Prisma__WeeklyTitanMilestoneClaimClient<$Result.GetResult<Prisma.$WeeklyTitanMilestoneClaimPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first WeeklyTitanMilestoneClaim that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {WeeklyTitanMilestoneClaimFindFirstOrThrowArgs} args - Arguments to find a WeeklyTitanMilestoneClaim
+     * @example
+     * // Get one WeeklyTitanMilestoneClaim
+     * const weeklyTitanMilestoneClaim = await prisma.weeklyTitanMilestoneClaim.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends WeeklyTitanMilestoneClaimFindFirstOrThrowArgs>(args?: SelectSubset<T, WeeklyTitanMilestoneClaimFindFirstOrThrowArgs<ExtArgs>>): Prisma__WeeklyTitanMilestoneClaimClient<$Result.GetResult<Prisma.$WeeklyTitanMilestoneClaimPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more WeeklyTitanMilestoneClaims that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {WeeklyTitanMilestoneClaimFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all WeeklyTitanMilestoneClaims
+     * const weeklyTitanMilestoneClaims = await prisma.weeklyTitanMilestoneClaim.findMany()
+     * 
+     * // Get first 10 WeeklyTitanMilestoneClaims
+     * const weeklyTitanMilestoneClaims = await prisma.weeklyTitanMilestoneClaim.findMany({ take: 10 })
+     * 
+     * // Only select the `titanId`
+     * const weeklyTitanMilestoneClaimWithTitanIdOnly = await prisma.weeklyTitanMilestoneClaim.findMany({ select: { titanId: true } })
+     * 
+     */
+    findMany<T extends WeeklyTitanMilestoneClaimFindManyArgs>(args?: SelectSubset<T, WeeklyTitanMilestoneClaimFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$WeeklyTitanMilestoneClaimPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a WeeklyTitanMilestoneClaim.
+     * @param {WeeklyTitanMilestoneClaimCreateArgs} args - Arguments to create a WeeklyTitanMilestoneClaim.
+     * @example
+     * // Create one WeeklyTitanMilestoneClaim
+     * const WeeklyTitanMilestoneClaim = await prisma.weeklyTitanMilestoneClaim.create({
+     *   data: {
+     *     // ... data to create a WeeklyTitanMilestoneClaim
+     *   }
+     * })
+     * 
+     */
+    create<T extends WeeklyTitanMilestoneClaimCreateArgs>(args: SelectSubset<T, WeeklyTitanMilestoneClaimCreateArgs<ExtArgs>>): Prisma__WeeklyTitanMilestoneClaimClient<$Result.GetResult<Prisma.$WeeklyTitanMilestoneClaimPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many WeeklyTitanMilestoneClaims.
+     * @param {WeeklyTitanMilestoneClaimCreateManyArgs} args - Arguments to create many WeeklyTitanMilestoneClaims.
+     * @example
+     * // Create many WeeklyTitanMilestoneClaims
+     * const weeklyTitanMilestoneClaim = await prisma.weeklyTitanMilestoneClaim.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends WeeklyTitanMilestoneClaimCreateManyArgs>(args?: SelectSubset<T, WeeklyTitanMilestoneClaimCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many WeeklyTitanMilestoneClaims and returns the data saved in the database.
+     * @param {WeeklyTitanMilestoneClaimCreateManyAndReturnArgs} args - Arguments to create many WeeklyTitanMilestoneClaims.
+     * @example
+     * // Create many WeeklyTitanMilestoneClaims
+     * const weeklyTitanMilestoneClaim = await prisma.weeklyTitanMilestoneClaim.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many WeeklyTitanMilestoneClaims and only return the `titanId`
+     * const weeklyTitanMilestoneClaimWithTitanIdOnly = await prisma.weeklyTitanMilestoneClaim.createManyAndReturn({
+     *   select: { titanId: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends WeeklyTitanMilestoneClaimCreateManyAndReturnArgs>(args?: SelectSubset<T, WeeklyTitanMilestoneClaimCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$WeeklyTitanMilestoneClaimPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a WeeklyTitanMilestoneClaim.
+     * @param {WeeklyTitanMilestoneClaimDeleteArgs} args - Arguments to delete one WeeklyTitanMilestoneClaim.
+     * @example
+     * // Delete one WeeklyTitanMilestoneClaim
+     * const WeeklyTitanMilestoneClaim = await prisma.weeklyTitanMilestoneClaim.delete({
+     *   where: {
+     *     // ... filter to delete one WeeklyTitanMilestoneClaim
+     *   }
+     * })
+     * 
+     */
+    delete<T extends WeeklyTitanMilestoneClaimDeleteArgs>(args: SelectSubset<T, WeeklyTitanMilestoneClaimDeleteArgs<ExtArgs>>): Prisma__WeeklyTitanMilestoneClaimClient<$Result.GetResult<Prisma.$WeeklyTitanMilestoneClaimPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one WeeklyTitanMilestoneClaim.
+     * @param {WeeklyTitanMilestoneClaimUpdateArgs} args - Arguments to update one WeeklyTitanMilestoneClaim.
+     * @example
+     * // Update one WeeklyTitanMilestoneClaim
+     * const weeklyTitanMilestoneClaim = await prisma.weeklyTitanMilestoneClaim.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends WeeklyTitanMilestoneClaimUpdateArgs>(args: SelectSubset<T, WeeklyTitanMilestoneClaimUpdateArgs<ExtArgs>>): Prisma__WeeklyTitanMilestoneClaimClient<$Result.GetResult<Prisma.$WeeklyTitanMilestoneClaimPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more WeeklyTitanMilestoneClaims.
+     * @param {WeeklyTitanMilestoneClaimDeleteManyArgs} args - Arguments to filter WeeklyTitanMilestoneClaims to delete.
+     * @example
+     * // Delete a few WeeklyTitanMilestoneClaims
+     * const { count } = await prisma.weeklyTitanMilestoneClaim.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends WeeklyTitanMilestoneClaimDeleteManyArgs>(args?: SelectSubset<T, WeeklyTitanMilestoneClaimDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more WeeklyTitanMilestoneClaims.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {WeeklyTitanMilestoneClaimUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many WeeklyTitanMilestoneClaims
+     * const weeklyTitanMilestoneClaim = await prisma.weeklyTitanMilestoneClaim.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends WeeklyTitanMilestoneClaimUpdateManyArgs>(args: SelectSubset<T, WeeklyTitanMilestoneClaimUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more WeeklyTitanMilestoneClaims and returns the data updated in the database.
+     * @param {WeeklyTitanMilestoneClaimUpdateManyAndReturnArgs} args - Arguments to update many WeeklyTitanMilestoneClaims.
+     * @example
+     * // Update many WeeklyTitanMilestoneClaims
+     * const weeklyTitanMilestoneClaim = await prisma.weeklyTitanMilestoneClaim.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more WeeklyTitanMilestoneClaims and only return the `titanId`
+     * const weeklyTitanMilestoneClaimWithTitanIdOnly = await prisma.weeklyTitanMilestoneClaim.updateManyAndReturn({
+     *   select: { titanId: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends WeeklyTitanMilestoneClaimUpdateManyAndReturnArgs>(args: SelectSubset<T, WeeklyTitanMilestoneClaimUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$WeeklyTitanMilestoneClaimPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one WeeklyTitanMilestoneClaim.
+     * @param {WeeklyTitanMilestoneClaimUpsertArgs} args - Arguments to update or create a WeeklyTitanMilestoneClaim.
+     * @example
+     * // Update or create a WeeklyTitanMilestoneClaim
+     * const weeklyTitanMilestoneClaim = await prisma.weeklyTitanMilestoneClaim.upsert({
+     *   create: {
+     *     // ... data to create a WeeklyTitanMilestoneClaim
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the WeeklyTitanMilestoneClaim we want to update
+     *   }
+     * })
+     */
+    upsert<T extends WeeklyTitanMilestoneClaimUpsertArgs>(args: SelectSubset<T, WeeklyTitanMilestoneClaimUpsertArgs<ExtArgs>>): Prisma__WeeklyTitanMilestoneClaimClient<$Result.GetResult<Prisma.$WeeklyTitanMilestoneClaimPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of WeeklyTitanMilestoneClaims.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {WeeklyTitanMilestoneClaimCountArgs} args - Arguments to filter WeeklyTitanMilestoneClaims to count.
+     * @example
+     * // Count the number of WeeklyTitanMilestoneClaims
+     * const count = await prisma.weeklyTitanMilestoneClaim.count({
+     *   where: {
+     *     // ... the filter for the WeeklyTitanMilestoneClaims we want to count
+     *   }
+     * })
+    **/
+    count<T extends WeeklyTitanMilestoneClaimCountArgs>(
+      args?: Subset<T, WeeklyTitanMilestoneClaimCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], WeeklyTitanMilestoneClaimCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a WeeklyTitanMilestoneClaim.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {WeeklyTitanMilestoneClaimAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends WeeklyTitanMilestoneClaimAggregateArgs>(args: Subset<T, WeeklyTitanMilestoneClaimAggregateArgs>): Prisma.PrismaPromise<GetWeeklyTitanMilestoneClaimAggregateType<T>>
+
+    /**
+     * Group by WeeklyTitanMilestoneClaim.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {WeeklyTitanMilestoneClaimGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends WeeklyTitanMilestoneClaimGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: WeeklyTitanMilestoneClaimGroupByArgs['orderBy'] }
+        : { orderBy?: WeeklyTitanMilestoneClaimGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, WeeklyTitanMilestoneClaimGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetWeeklyTitanMilestoneClaimGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the WeeklyTitanMilestoneClaim model
+   */
+  readonly fields: WeeklyTitanMilestoneClaimFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for WeeklyTitanMilestoneClaim.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__WeeklyTitanMilestoneClaimClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    titan<T extends WeeklyTitanDefaultArgs<ExtArgs> = {}>(args?: Subset<T, WeeklyTitanDefaultArgs<ExtArgs>>): Prisma__WeeklyTitanClient<$Result.GetResult<Prisma.$WeeklyTitanPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    user<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the WeeklyTitanMilestoneClaim model
+   */
+  interface WeeklyTitanMilestoneClaimFieldRefs {
+    readonly titanId: FieldRef<"WeeklyTitanMilestoneClaim", 'String'>
+    readonly userId: FieldRef<"WeeklyTitanMilestoneClaim", 'String'>
+    readonly milestone: FieldRef<"WeeklyTitanMilestoneClaim", 'Int'>
+    readonly claimedAt: FieldRef<"WeeklyTitanMilestoneClaim", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * WeeklyTitanMilestoneClaim findUnique
+   */
+  export type WeeklyTitanMilestoneClaimFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WeeklyTitanMilestoneClaim
+     */
+    select?: WeeklyTitanMilestoneClaimSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the WeeklyTitanMilestoneClaim
+     */
+    omit?: WeeklyTitanMilestoneClaimOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WeeklyTitanMilestoneClaimInclude<ExtArgs> | null
+    /**
+     * Filter, which WeeklyTitanMilestoneClaim to fetch.
+     */
+    where: WeeklyTitanMilestoneClaimWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * WeeklyTitanMilestoneClaim findUniqueOrThrow
+   */
+  export type WeeklyTitanMilestoneClaimFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WeeklyTitanMilestoneClaim
+     */
+    select?: WeeklyTitanMilestoneClaimSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the WeeklyTitanMilestoneClaim
+     */
+    omit?: WeeklyTitanMilestoneClaimOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WeeklyTitanMilestoneClaimInclude<ExtArgs> | null
+    /**
+     * Filter, which WeeklyTitanMilestoneClaim to fetch.
+     */
+    where: WeeklyTitanMilestoneClaimWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * WeeklyTitanMilestoneClaim findFirst
+   */
+  export type WeeklyTitanMilestoneClaimFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WeeklyTitanMilestoneClaim
+     */
+    select?: WeeklyTitanMilestoneClaimSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the WeeklyTitanMilestoneClaim
+     */
+    omit?: WeeklyTitanMilestoneClaimOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WeeklyTitanMilestoneClaimInclude<ExtArgs> | null
+    /**
+     * Filter, which WeeklyTitanMilestoneClaim to fetch.
+     */
+    where?: WeeklyTitanMilestoneClaimWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of WeeklyTitanMilestoneClaims to fetch.
+     */
+    orderBy?: WeeklyTitanMilestoneClaimOrderByWithRelationInput | WeeklyTitanMilestoneClaimOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for WeeklyTitanMilestoneClaims.
+     */
+    cursor?: WeeklyTitanMilestoneClaimWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` WeeklyTitanMilestoneClaims from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` WeeklyTitanMilestoneClaims.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of WeeklyTitanMilestoneClaims.
+     */
+    distinct?: WeeklyTitanMilestoneClaimScalarFieldEnum | WeeklyTitanMilestoneClaimScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * WeeklyTitanMilestoneClaim findFirstOrThrow
+   */
+  export type WeeklyTitanMilestoneClaimFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WeeklyTitanMilestoneClaim
+     */
+    select?: WeeklyTitanMilestoneClaimSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the WeeklyTitanMilestoneClaim
+     */
+    omit?: WeeklyTitanMilestoneClaimOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WeeklyTitanMilestoneClaimInclude<ExtArgs> | null
+    /**
+     * Filter, which WeeklyTitanMilestoneClaim to fetch.
+     */
+    where?: WeeklyTitanMilestoneClaimWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of WeeklyTitanMilestoneClaims to fetch.
+     */
+    orderBy?: WeeklyTitanMilestoneClaimOrderByWithRelationInput | WeeklyTitanMilestoneClaimOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for WeeklyTitanMilestoneClaims.
+     */
+    cursor?: WeeklyTitanMilestoneClaimWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` WeeklyTitanMilestoneClaims from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` WeeklyTitanMilestoneClaims.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of WeeklyTitanMilestoneClaims.
+     */
+    distinct?: WeeklyTitanMilestoneClaimScalarFieldEnum | WeeklyTitanMilestoneClaimScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * WeeklyTitanMilestoneClaim findMany
+   */
+  export type WeeklyTitanMilestoneClaimFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WeeklyTitanMilestoneClaim
+     */
+    select?: WeeklyTitanMilestoneClaimSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the WeeklyTitanMilestoneClaim
+     */
+    omit?: WeeklyTitanMilestoneClaimOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WeeklyTitanMilestoneClaimInclude<ExtArgs> | null
+    /**
+     * Filter, which WeeklyTitanMilestoneClaims to fetch.
+     */
+    where?: WeeklyTitanMilestoneClaimWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of WeeklyTitanMilestoneClaims to fetch.
+     */
+    orderBy?: WeeklyTitanMilestoneClaimOrderByWithRelationInput | WeeklyTitanMilestoneClaimOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing WeeklyTitanMilestoneClaims.
+     */
+    cursor?: WeeklyTitanMilestoneClaimWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` WeeklyTitanMilestoneClaims from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` WeeklyTitanMilestoneClaims.
+     */
+    skip?: number
+    distinct?: WeeklyTitanMilestoneClaimScalarFieldEnum | WeeklyTitanMilestoneClaimScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * WeeklyTitanMilestoneClaim create
+   */
+  export type WeeklyTitanMilestoneClaimCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WeeklyTitanMilestoneClaim
+     */
+    select?: WeeklyTitanMilestoneClaimSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the WeeklyTitanMilestoneClaim
+     */
+    omit?: WeeklyTitanMilestoneClaimOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WeeklyTitanMilestoneClaimInclude<ExtArgs> | null
+    /**
+     * The data needed to create a WeeklyTitanMilestoneClaim.
+     */
+    data: XOR<WeeklyTitanMilestoneClaimCreateInput, WeeklyTitanMilestoneClaimUncheckedCreateInput>
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * WeeklyTitanMilestoneClaim createMany
+   */
+  export type WeeklyTitanMilestoneClaimCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many WeeklyTitanMilestoneClaims.
+     */
+    data: WeeklyTitanMilestoneClaimCreateManyInput | WeeklyTitanMilestoneClaimCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * WeeklyTitanMilestoneClaim createManyAndReturn
+   */
+  export type WeeklyTitanMilestoneClaimCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WeeklyTitanMilestoneClaim
+     */
+    select?: WeeklyTitanMilestoneClaimSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the WeeklyTitanMilestoneClaim
+     */
+    omit?: WeeklyTitanMilestoneClaimOmit<ExtArgs> | null
+    /**
+     * The data used to create many WeeklyTitanMilestoneClaims.
+     */
+    data: WeeklyTitanMilestoneClaimCreateManyInput | WeeklyTitanMilestoneClaimCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WeeklyTitanMilestoneClaimIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * WeeklyTitanMilestoneClaim update
+   */
+  export type WeeklyTitanMilestoneClaimUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WeeklyTitanMilestoneClaim
+     */
+    select?: WeeklyTitanMilestoneClaimSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the WeeklyTitanMilestoneClaim
+     */
+    omit?: WeeklyTitanMilestoneClaimOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WeeklyTitanMilestoneClaimInclude<ExtArgs> | null
+    /**
+     * The data needed to update a WeeklyTitanMilestoneClaim.
+     */
+    data: XOR<WeeklyTitanMilestoneClaimUpdateInput, WeeklyTitanMilestoneClaimUncheckedUpdateInput>
+    /**
+     * Choose, which WeeklyTitanMilestoneClaim to update.
+     */
+    where: WeeklyTitanMilestoneClaimWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * WeeklyTitanMilestoneClaim updateMany
+   */
+  export type WeeklyTitanMilestoneClaimUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update WeeklyTitanMilestoneClaims.
+     */
+    data: XOR<WeeklyTitanMilestoneClaimUpdateManyMutationInput, WeeklyTitanMilestoneClaimUncheckedUpdateManyInput>
+    /**
+     * Filter which WeeklyTitanMilestoneClaims to update
+     */
+    where?: WeeklyTitanMilestoneClaimWhereInput
+    /**
+     * Limit how many WeeklyTitanMilestoneClaims to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * WeeklyTitanMilestoneClaim updateManyAndReturn
+   */
+  export type WeeklyTitanMilestoneClaimUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WeeklyTitanMilestoneClaim
+     */
+    select?: WeeklyTitanMilestoneClaimSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the WeeklyTitanMilestoneClaim
+     */
+    omit?: WeeklyTitanMilestoneClaimOmit<ExtArgs> | null
+    /**
+     * The data used to update WeeklyTitanMilestoneClaims.
+     */
+    data: XOR<WeeklyTitanMilestoneClaimUpdateManyMutationInput, WeeklyTitanMilestoneClaimUncheckedUpdateManyInput>
+    /**
+     * Filter which WeeklyTitanMilestoneClaims to update
+     */
+    where?: WeeklyTitanMilestoneClaimWhereInput
+    /**
+     * Limit how many WeeklyTitanMilestoneClaims to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WeeklyTitanMilestoneClaimIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * WeeklyTitanMilestoneClaim upsert
+   */
+  export type WeeklyTitanMilestoneClaimUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WeeklyTitanMilestoneClaim
+     */
+    select?: WeeklyTitanMilestoneClaimSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the WeeklyTitanMilestoneClaim
+     */
+    omit?: WeeklyTitanMilestoneClaimOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WeeklyTitanMilestoneClaimInclude<ExtArgs> | null
+    /**
+     * The filter to search for the WeeklyTitanMilestoneClaim to update in case it exists.
+     */
+    where: WeeklyTitanMilestoneClaimWhereUniqueInput
+    /**
+     * In case the WeeklyTitanMilestoneClaim found by the `where` argument doesn't exist, create a new WeeklyTitanMilestoneClaim with this data.
+     */
+    create: XOR<WeeklyTitanMilestoneClaimCreateInput, WeeklyTitanMilestoneClaimUncheckedCreateInput>
+    /**
+     * In case the WeeklyTitanMilestoneClaim was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<WeeklyTitanMilestoneClaimUpdateInput, WeeklyTitanMilestoneClaimUncheckedUpdateInput>
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * WeeklyTitanMilestoneClaim delete
+   */
+  export type WeeklyTitanMilestoneClaimDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WeeklyTitanMilestoneClaim
+     */
+    select?: WeeklyTitanMilestoneClaimSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the WeeklyTitanMilestoneClaim
+     */
+    omit?: WeeklyTitanMilestoneClaimOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WeeklyTitanMilestoneClaimInclude<ExtArgs> | null
+    /**
+     * Filter which WeeklyTitanMilestoneClaim to delete.
+     */
+    where: WeeklyTitanMilestoneClaimWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * WeeklyTitanMilestoneClaim deleteMany
+   */
+  export type WeeklyTitanMilestoneClaimDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which WeeklyTitanMilestoneClaims to delete
+     */
+    where?: WeeklyTitanMilestoneClaimWhereInput
+    /**
+     * Limit how many WeeklyTitanMilestoneClaims to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * WeeklyTitanMilestoneClaim without action
+   */
+  export type WeeklyTitanMilestoneClaimDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WeeklyTitanMilestoneClaim
+     */
+    select?: WeeklyTitanMilestoneClaimSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the WeeklyTitanMilestoneClaim
+     */
+    omit?: WeeklyTitanMilestoneClaimOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WeeklyTitanMilestoneClaimInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model BruteWorkSession
+   */
+
+  export type AggregateBruteWorkSession = {
+    _count: BruteWorkSessionCountAggregateOutputType | null
+    _avg: BruteWorkSessionAvgAggregateOutputType | null
+    _sum: BruteWorkSessionSumAggregateOutputType | null
+    _min: BruteWorkSessionMinAggregateOutputType | null
+    _max: BruteWorkSessionMaxAggregateOutputType | null
+  }
+
+  export type BruteWorkSessionAvgAggregateOutputType = {
+    durationMinutes: number | null
+    rewardGold: number | null
+  }
+
+  export type BruteWorkSessionSumAggregateOutputType = {
+    durationMinutes: number | null
+    rewardGold: number | null
+  }
+
+  export type BruteWorkSessionMinAggregateOutputType = {
+    id: string | null
+    bruteId: string | null
+    jobKey: string | null
+    durationMinutes: number | null
+    startedAt: Date | null
+    endsAt: Date | null
+    rewardGold: number | null
+    claimedAt: Date | null
+    createdAt: Date | null
+  }
+
+  export type BruteWorkSessionMaxAggregateOutputType = {
+    id: string | null
+    bruteId: string | null
+    jobKey: string | null
+    durationMinutes: number | null
+    startedAt: Date | null
+    endsAt: Date | null
+    rewardGold: number | null
+    claimedAt: Date | null
+    createdAt: Date | null
+  }
+
+  export type BruteWorkSessionCountAggregateOutputType = {
+    id: number
+    bruteId: number
+    jobKey: number
+    durationMinutes: number
+    startedAt: number
+    endsAt: number
+    rewardGold: number
+    claimedAt: number
+    createdAt: number
+    _all: number
+  }
+
+
+  export type BruteWorkSessionAvgAggregateInputType = {
+    durationMinutes?: true
+    rewardGold?: true
+  }
+
+  export type BruteWorkSessionSumAggregateInputType = {
+    durationMinutes?: true
+    rewardGold?: true
+  }
+
+  export type BruteWorkSessionMinAggregateInputType = {
+    id?: true
+    bruteId?: true
+    jobKey?: true
+    durationMinutes?: true
+    startedAt?: true
+    endsAt?: true
+    rewardGold?: true
+    claimedAt?: true
+    createdAt?: true
+  }
+
+  export type BruteWorkSessionMaxAggregateInputType = {
+    id?: true
+    bruteId?: true
+    jobKey?: true
+    durationMinutes?: true
+    startedAt?: true
+    endsAt?: true
+    rewardGold?: true
+    claimedAt?: true
+    createdAt?: true
+  }
+
+  export type BruteWorkSessionCountAggregateInputType = {
+    id?: true
+    bruteId?: true
+    jobKey?: true
+    durationMinutes?: true
+    startedAt?: true
+    endsAt?: true
+    rewardGold?: true
+    claimedAt?: true
+    createdAt?: true
+    _all?: true
+  }
+
+  export type BruteWorkSessionAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which BruteWorkSession to aggregate.
+     */
+    where?: BruteWorkSessionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of BruteWorkSessions to fetch.
+     */
+    orderBy?: BruteWorkSessionOrderByWithRelationInput | BruteWorkSessionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: BruteWorkSessionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` BruteWorkSessions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` BruteWorkSessions.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned BruteWorkSessions
+    **/
+    _count?: true | BruteWorkSessionCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: BruteWorkSessionAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: BruteWorkSessionSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: BruteWorkSessionMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: BruteWorkSessionMaxAggregateInputType
+  }
+
+  export type GetBruteWorkSessionAggregateType<T extends BruteWorkSessionAggregateArgs> = {
+        [P in keyof T & keyof AggregateBruteWorkSession]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateBruteWorkSession[P]>
+      : GetScalarType<T[P], AggregateBruteWorkSession[P]>
+  }
+
+
+
+
+  export type BruteWorkSessionGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: BruteWorkSessionWhereInput
+    orderBy?: BruteWorkSessionOrderByWithAggregationInput | BruteWorkSessionOrderByWithAggregationInput[]
+    by: BruteWorkSessionScalarFieldEnum[] | BruteWorkSessionScalarFieldEnum
+    having?: BruteWorkSessionScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: BruteWorkSessionCountAggregateInputType | true
+    _avg?: BruteWorkSessionAvgAggregateInputType
+    _sum?: BruteWorkSessionSumAggregateInputType
+    _min?: BruteWorkSessionMinAggregateInputType
+    _max?: BruteWorkSessionMaxAggregateInputType
+  }
+
+  export type BruteWorkSessionGroupByOutputType = {
+    id: string
+    bruteId: string
+    jobKey: string
+    durationMinutes: number
+    startedAt: Date
+    endsAt: Date
+    rewardGold: number
+    claimedAt: Date | null
+    createdAt: Date
+    _count: BruteWorkSessionCountAggregateOutputType | null
+    _avg: BruteWorkSessionAvgAggregateOutputType | null
+    _sum: BruteWorkSessionSumAggregateOutputType | null
+    _min: BruteWorkSessionMinAggregateOutputType | null
+    _max: BruteWorkSessionMaxAggregateOutputType | null
+  }
+
+  type GetBruteWorkSessionGroupByPayload<T extends BruteWorkSessionGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<BruteWorkSessionGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof BruteWorkSessionGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], BruteWorkSessionGroupByOutputType[P]>
+            : GetScalarType<T[P], BruteWorkSessionGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type BruteWorkSessionSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    bruteId?: boolean
+    jobKey?: boolean
+    durationMinutes?: boolean
+    startedAt?: boolean
+    endsAt?: boolean
+    rewardGold?: boolean
+    claimedAt?: boolean
+    createdAt?: boolean
+    brute?: boolean | BruteDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["bruteWorkSession"]>
+
+  export type BruteWorkSessionSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    bruteId?: boolean
+    jobKey?: boolean
+    durationMinutes?: boolean
+    startedAt?: boolean
+    endsAt?: boolean
+    rewardGold?: boolean
+    claimedAt?: boolean
+    createdAt?: boolean
+    brute?: boolean | BruteDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["bruteWorkSession"]>
+
+  export type BruteWorkSessionSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    bruteId?: boolean
+    jobKey?: boolean
+    durationMinutes?: boolean
+    startedAt?: boolean
+    endsAt?: boolean
+    rewardGold?: boolean
+    claimedAt?: boolean
+    createdAt?: boolean
+    brute?: boolean | BruteDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["bruteWorkSession"]>
+
+  export type BruteWorkSessionSelectScalar = {
+    id?: boolean
+    bruteId?: boolean
+    jobKey?: boolean
+    durationMinutes?: boolean
+    startedAt?: boolean
+    endsAt?: boolean
+    rewardGold?: boolean
+    claimedAt?: boolean
+    createdAt?: boolean
+  }
+
+  export type BruteWorkSessionOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "bruteId" | "jobKey" | "durationMinutes" | "startedAt" | "endsAt" | "rewardGold" | "claimedAt" | "createdAt", ExtArgs["result"]["bruteWorkSession"]>
+  export type BruteWorkSessionInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    brute?: boolean | BruteDefaultArgs<ExtArgs>
+  }
+  export type BruteWorkSessionIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    brute?: boolean | BruteDefaultArgs<ExtArgs>
+  }
+  export type BruteWorkSessionIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    brute?: boolean | BruteDefaultArgs<ExtArgs>
+  }
+
+  export type $BruteWorkSessionPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "BruteWorkSession"
+    objects: {
+      brute: Prisma.$BrutePayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      bruteId: string
+      jobKey: string
+      durationMinutes: number
+      startedAt: Date
+      endsAt: Date
+      rewardGold: number
+      claimedAt: Date | null
+      createdAt: Date
+    }, ExtArgs["result"]["bruteWorkSession"]>
+    composites: {}
+  }
+
+  type BruteWorkSessionGetPayload<S extends boolean | null | undefined | BruteWorkSessionDefaultArgs> = $Result.GetResult<Prisma.$BruteWorkSessionPayload, S>
+
+  type BruteWorkSessionCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<BruteWorkSessionFindManyArgs, 'select' | 'include' | 'distinct' | 'omit' | 'relationLoadStrategy'> & {
+      select?: BruteWorkSessionCountAggregateInputType | true
+    }
+
+  export interface BruteWorkSessionDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['BruteWorkSession'], meta: { name: 'BruteWorkSession' } }
+    /**
+     * Find zero or one BruteWorkSession that matches the filter.
+     * @param {BruteWorkSessionFindUniqueArgs} args - Arguments to find a BruteWorkSession
+     * @example
+     * // Get one BruteWorkSession
+     * const bruteWorkSession = await prisma.bruteWorkSession.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends BruteWorkSessionFindUniqueArgs>(args: SelectSubset<T, BruteWorkSessionFindUniqueArgs<ExtArgs>>): Prisma__BruteWorkSessionClient<$Result.GetResult<Prisma.$BruteWorkSessionPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one BruteWorkSession that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {BruteWorkSessionFindUniqueOrThrowArgs} args - Arguments to find a BruteWorkSession
+     * @example
+     * // Get one BruteWorkSession
+     * const bruteWorkSession = await prisma.bruteWorkSession.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends BruteWorkSessionFindUniqueOrThrowArgs>(args: SelectSubset<T, BruteWorkSessionFindUniqueOrThrowArgs<ExtArgs>>): Prisma__BruteWorkSessionClient<$Result.GetResult<Prisma.$BruteWorkSessionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first BruteWorkSession that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {BruteWorkSessionFindFirstArgs} args - Arguments to find a BruteWorkSession
+     * @example
+     * // Get one BruteWorkSession
+     * const bruteWorkSession = await prisma.bruteWorkSession.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends BruteWorkSessionFindFirstArgs>(args?: SelectSubset<T, BruteWorkSessionFindFirstArgs<ExtArgs>>): Prisma__BruteWorkSessionClient<$Result.GetResult<Prisma.$BruteWorkSessionPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first BruteWorkSession that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {BruteWorkSessionFindFirstOrThrowArgs} args - Arguments to find a BruteWorkSession
+     * @example
+     * // Get one BruteWorkSession
+     * const bruteWorkSession = await prisma.bruteWorkSession.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends BruteWorkSessionFindFirstOrThrowArgs>(args?: SelectSubset<T, BruteWorkSessionFindFirstOrThrowArgs<ExtArgs>>): Prisma__BruteWorkSessionClient<$Result.GetResult<Prisma.$BruteWorkSessionPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more BruteWorkSessions that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {BruteWorkSessionFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all BruteWorkSessions
+     * const bruteWorkSessions = await prisma.bruteWorkSession.findMany()
+     * 
+     * // Get first 10 BruteWorkSessions
+     * const bruteWorkSessions = await prisma.bruteWorkSession.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const bruteWorkSessionWithIdOnly = await prisma.bruteWorkSession.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends BruteWorkSessionFindManyArgs>(args?: SelectSubset<T, BruteWorkSessionFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$BruteWorkSessionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a BruteWorkSession.
+     * @param {BruteWorkSessionCreateArgs} args - Arguments to create a BruteWorkSession.
+     * @example
+     * // Create one BruteWorkSession
+     * const BruteWorkSession = await prisma.bruteWorkSession.create({
+     *   data: {
+     *     // ... data to create a BruteWorkSession
+     *   }
+     * })
+     * 
+     */
+    create<T extends BruteWorkSessionCreateArgs>(args: SelectSubset<T, BruteWorkSessionCreateArgs<ExtArgs>>): Prisma__BruteWorkSessionClient<$Result.GetResult<Prisma.$BruteWorkSessionPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many BruteWorkSessions.
+     * @param {BruteWorkSessionCreateManyArgs} args - Arguments to create many BruteWorkSessions.
+     * @example
+     * // Create many BruteWorkSessions
+     * const bruteWorkSession = await prisma.bruteWorkSession.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends BruteWorkSessionCreateManyArgs>(args?: SelectSubset<T, BruteWorkSessionCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many BruteWorkSessions and returns the data saved in the database.
+     * @param {BruteWorkSessionCreateManyAndReturnArgs} args - Arguments to create many BruteWorkSessions.
+     * @example
+     * // Create many BruteWorkSessions
+     * const bruteWorkSession = await prisma.bruteWorkSession.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many BruteWorkSessions and only return the `id`
+     * const bruteWorkSessionWithIdOnly = await prisma.bruteWorkSession.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends BruteWorkSessionCreateManyAndReturnArgs>(args?: SelectSubset<T, BruteWorkSessionCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$BruteWorkSessionPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a BruteWorkSession.
+     * @param {BruteWorkSessionDeleteArgs} args - Arguments to delete one BruteWorkSession.
+     * @example
+     * // Delete one BruteWorkSession
+     * const BruteWorkSession = await prisma.bruteWorkSession.delete({
+     *   where: {
+     *     // ... filter to delete one BruteWorkSession
+     *   }
+     * })
+     * 
+     */
+    delete<T extends BruteWorkSessionDeleteArgs>(args: SelectSubset<T, BruteWorkSessionDeleteArgs<ExtArgs>>): Prisma__BruteWorkSessionClient<$Result.GetResult<Prisma.$BruteWorkSessionPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one BruteWorkSession.
+     * @param {BruteWorkSessionUpdateArgs} args - Arguments to update one BruteWorkSession.
+     * @example
+     * // Update one BruteWorkSession
+     * const bruteWorkSession = await prisma.bruteWorkSession.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends BruteWorkSessionUpdateArgs>(args: SelectSubset<T, BruteWorkSessionUpdateArgs<ExtArgs>>): Prisma__BruteWorkSessionClient<$Result.GetResult<Prisma.$BruteWorkSessionPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more BruteWorkSessions.
+     * @param {BruteWorkSessionDeleteManyArgs} args - Arguments to filter BruteWorkSessions to delete.
+     * @example
+     * // Delete a few BruteWorkSessions
+     * const { count } = await prisma.bruteWorkSession.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends BruteWorkSessionDeleteManyArgs>(args?: SelectSubset<T, BruteWorkSessionDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more BruteWorkSessions.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {BruteWorkSessionUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many BruteWorkSessions
+     * const bruteWorkSession = await prisma.bruteWorkSession.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends BruteWorkSessionUpdateManyArgs>(args: SelectSubset<T, BruteWorkSessionUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more BruteWorkSessions and returns the data updated in the database.
+     * @param {BruteWorkSessionUpdateManyAndReturnArgs} args - Arguments to update many BruteWorkSessions.
+     * @example
+     * // Update many BruteWorkSessions
+     * const bruteWorkSession = await prisma.bruteWorkSession.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more BruteWorkSessions and only return the `id`
+     * const bruteWorkSessionWithIdOnly = await prisma.bruteWorkSession.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends BruteWorkSessionUpdateManyAndReturnArgs>(args: SelectSubset<T, BruteWorkSessionUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$BruteWorkSessionPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one BruteWorkSession.
+     * @param {BruteWorkSessionUpsertArgs} args - Arguments to update or create a BruteWorkSession.
+     * @example
+     * // Update or create a BruteWorkSession
+     * const bruteWorkSession = await prisma.bruteWorkSession.upsert({
+     *   create: {
+     *     // ... data to create a BruteWorkSession
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the BruteWorkSession we want to update
+     *   }
+     * })
+     */
+    upsert<T extends BruteWorkSessionUpsertArgs>(args: SelectSubset<T, BruteWorkSessionUpsertArgs<ExtArgs>>): Prisma__BruteWorkSessionClient<$Result.GetResult<Prisma.$BruteWorkSessionPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of BruteWorkSessions.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {BruteWorkSessionCountArgs} args - Arguments to filter BruteWorkSessions to count.
+     * @example
+     * // Count the number of BruteWorkSessions
+     * const count = await prisma.bruteWorkSession.count({
+     *   where: {
+     *     // ... the filter for the BruteWorkSessions we want to count
+     *   }
+     * })
+    **/
+    count<T extends BruteWorkSessionCountArgs>(
+      args?: Subset<T, BruteWorkSessionCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], BruteWorkSessionCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a BruteWorkSession.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {BruteWorkSessionAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends BruteWorkSessionAggregateArgs>(args: Subset<T, BruteWorkSessionAggregateArgs>): Prisma.PrismaPromise<GetBruteWorkSessionAggregateType<T>>
+
+    /**
+     * Group by BruteWorkSession.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {BruteWorkSessionGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends BruteWorkSessionGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: BruteWorkSessionGroupByArgs['orderBy'] }
+        : { orderBy?: BruteWorkSessionGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, BruteWorkSessionGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetBruteWorkSessionGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the BruteWorkSession model
+   */
+  readonly fields: BruteWorkSessionFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for BruteWorkSession.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__BruteWorkSessionClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    brute<T extends BruteDefaultArgs<ExtArgs> = {}>(args?: Subset<T, BruteDefaultArgs<ExtArgs>>): Prisma__BruteClient<$Result.GetResult<Prisma.$BrutePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the BruteWorkSession model
+   */
+  interface BruteWorkSessionFieldRefs {
+    readonly id: FieldRef<"BruteWorkSession", 'String'>
+    readonly bruteId: FieldRef<"BruteWorkSession", 'String'>
+    readonly jobKey: FieldRef<"BruteWorkSession", 'String'>
+    readonly durationMinutes: FieldRef<"BruteWorkSession", 'Int'>
+    readonly startedAt: FieldRef<"BruteWorkSession", 'DateTime'>
+    readonly endsAt: FieldRef<"BruteWorkSession", 'DateTime'>
+    readonly rewardGold: FieldRef<"BruteWorkSession", 'Int'>
+    readonly claimedAt: FieldRef<"BruteWorkSession", 'DateTime'>
+    readonly createdAt: FieldRef<"BruteWorkSession", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * BruteWorkSession findUnique
+   */
+  export type BruteWorkSessionFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BruteWorkSession
+     */
+    select?: BruteWorkSessionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the BruteWorkSession
+     */
+    omit?: BruteWorkSessionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BruteWorkSessionInclude<ExtArgs> | null
+    /**
+     * Filter, which BruteWorkSession to fetch.
+     */
+    where: BruteWorkSessionWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * BruteWorkSession findUniqueOrThrow
+   */
+  export type BruteWorkSessionFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BruteWorkSession
+     */
+    select?: BruteWorkSessionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the BruteWorkSession
+     */
+    omit?: BruteWorkSessionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BruteWorkSessionInclude<ExtArgs> | null
+    /**
+     * Filter, which BruteWorkSession to fetch.
+     */
+    where: BruteWorkSessionWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * BruteWorkSession findFirst
+   */
+  export type BruteWorkSessionFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BruteWorkSession
+     */
+    select?: BruteWorkSessionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the BruteWorkSession
+     */
+    omit?: BruteWorkSessionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BruteWorkSessionInclude<ExtArgs> | null
+    /**
+     * Filter, which BruteWorkSession to fetch.
+     */
+    where?: BruteWorkSessionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of BruteWorkSessions to fetch.
+     */
+    orderBy?: BruteWorkSessionOrderByWithRelationInput | BruteWorkSessionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for BruteWorkSessions.
+     */
+    cursor?: BruteWorkSessionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` BruteWorkSessions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` BruteWorkSessions.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of BruteWorkSessions.
+     */
+    distinct?: BruteWorkSessionScalarFieldEnum | BruteWorkSessionScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * BruteWorkSession findFirstOrThrow
+   */
+  export type BruteWorkSessionFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BruteWorkSession
+     */
+    select?: BruteWorkSessionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the BruteWorkSession
+     */
+    omit?: BruteWorkSessionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BruteWorkSessionInclude<ExtArgs> | null
+    /**
+     * Filter, which BruteWorkSession to fetch.
+     */
+    where?: BruteWorkSessionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of BruteWorkSessions to fetch.
+     */
+    orderBy?: BruteWorkSessionOrderByWithRelationInput | BruteWorkSessionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for BruteWorkSessions.
+     */
+    cursor?: BruteWorkSessionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` BruteWorkSessions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` BruteWorkSessions.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of BruteWorkSessions.
+     */
+    distinct?: BruteWorkSessionScalarFieldEnum | BruteWorkSessionScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * BruteWorkSession findMany
+   */
+  export type BruteWorkSessionFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BruteWorkSession
+     */
+    select?: BruteWorkSessionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the BruteWorkSession
+     */
+    omit?: BruteWorkSessionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BruteWorkSessionInclude<ExtArgs> | null
+    /**
+     * Filter, which BruteWorkSessions to fetch.
+     */
+    where?: BruteWorkSessionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of BruteWorkSessions to fetch.
+     */
+    orderBy?: BruteWorkSessionOrderByWithRelationInput | BruteWorkSessionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing BruteWorkSessions.
+     */
+    cursor?: BruteWorkSessionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` BruteWorkSessions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` BruteWorkSessions.
+     */
+    skip?: number
+    distinct?: BruteWorkSessionScalarFieldEnum | BruteWorkSessionScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * BruteWorkSession create
+   */
+  export type BruteWorkSessionCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BruteWorkSession
+     */
+    select?: BruteWorkSessionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the BruteWorkSession
+     */
+    omit?: BruteWorkSessionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BruteWorkSessionInclude<ExtArgs> | null
+    /**
+     * The data needed to create a BruteWorkSession.
+     */
+    data: XOR<BruteWorkSessionCreateInput, BruteWorkSessionUncheckedCreateInput>
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * BruteWorkSession createMany
+   */
+  export type BruteWorkSessionCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many BruteWorkSessions.
+     */
+    data: BruteWorkSessionCreateManyInput | BruteWorkSessionCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * BruteWorkSession createManyAndReturn
+   */
+  export type BruteWorkSessionCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BruteWorkSession
+     */
+    select?: BruteWorkSessionSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the BruteWorkSession
+     */
+    omit?: BruteWorkSessionOmit<ExtArgs> | null
+    /**
+     * The data used to create many BruteWorkSessions.
+     */
+    data: BruteWorkSessionCreateManyInput | BruteWorkSessionCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BruteWorkSessionIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * BruteWorkSession update
+   */
+  export type BruteWorkSessionUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BruteWorkSession
+     */
+    select?: BruteWorkSessionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the BruteWorkSession
+     */
+    omit?: BruteWorkSessionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BruteWorkSessionInclude<ExtArgs> | null
+    /**
+     * The data needed to update a BruteWorkSession.
+     */
+    data: XOR<BruteWorkSessionUpdateInput, BruteWorkSessionUncheckedUpdateInput>
+    /**
+     * Choose, which BruteWorkSession to update.
+     */
+    where: BruteWorkSessionWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * BruteWorkSession updateMany
+   */
+  export type BruteWorkSessionUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update BruteWorkSessions.
+     */
+    data: XOR<BruteWorkSessionUpdateManyMutationInput, BruteWorkSessionUncheckedUpdateManyInput>
+    /**
+     * Filter which BruteWorkSessions to update
+     */
+    where?: BruteWorkSessionWhereInput
+    /**
+     * Limit how many BruteWorkSessions to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * BruteWorkSession updateManyAndReturn
+   */
+  export type BruteWorkSessionUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BruteWorkSession
+     */
+    select?: BruteWorkSessionSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the BruteWorkSession
+     */
+    omit?: BruteWorkSessionOmit<ExtArgs> | null
+    /**
+     * The data used to update BruteWorkSessions.
+     */
+    data: XOR<BruteWorkSessionUpdateManyMutationInput, BruteWorkSessionUncheckedUpdateManyInput>
+    /**
+     * Filter which BruteWorkSessions to update
+     */
+    where?: BruteWorkSessionWhereInput
+    /**
+     * Limit how many BruteWorkSessions to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BruteWorkSessionIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * BruteWorkSession upsert
+   */
+  export type BruteWorkSessionUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BruteWorkSession
+     */
+    select?: BruteWorkSessionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the BruteWorkSession
+     */
+    omit?: BruteWorkSessionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BruteWorkSessionInclude<ExtArgs> | null
+    /**
+     * The filter to search for the BruteWorkSession to update in case it exists.
+     */
+    where: BruteWorkSessionWhereUniqueInput
+    /**
+     * In case the BruteWorkSession found by the `where` argument doesn't exist, create a new BruteWorkSession with this data.
+     */
+    create: XOR<BruteWorkSessionCreateInput, BruteWorkSessionUncheckedCreateInput>
+    /**
+     * In case the BruteWorkSession was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<BruteWorkSessionUpdateInput, BruteWorkSessionUncheckedUpdateInput>
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * BruteWorkSession delete
+   */
+  export type BruteWorkSessionDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BruteWorkSession
+     */
+    select?: BruteWorkSessionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the BruteWorkSession
+     */
+    omit?: BruteWorkSessionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BruteWorkSessionInclude<ExtArgs> | null
+    /**
+     * Filter which BruteWorkSession to delete.
+     */
+    where: BruteWorkSessionWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * BruteWorkSession deleteMany
+   */
+  export type BruteWorkSessionDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which BruteWorkSessions to delete
+     */
+    where?: BruteWorkSessionWhereInput
+    /**
+     * Limit how many BruteWorkSessions to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * BruteWorkSession without action
+   */
+  export type BruteWorkSessionDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BruteWorkSession
+     */
+    select?: BruteWorkSessionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the BruteWorkSession
+     */
+    omit?: BruteWorkSessionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BruteWorkSessionInclude<ExtArgs> | null
+  }
+
+
+  /**
    * Enums
    */
 
@@ -67593,6 +74115,10 @@ export namespace Prisma {
     bruteLimit: 'bruteLimit',
     gold: 'gold',
     diamonds: 'diamonds',
+    loginStreak: 'loginStreak',
+    lastStreakClaimDate: 'lastStreakClaimDate',
+    activeCellTheme: 'activeCellTheme',
+    unlockedCellThemes: 'unlockedCellThemes',
     fightSpeed: 'fightSpeed',
     backgroundMusic: 'backgroundMusic',
     dinorpgDone: 'dinorpgDone',
@@ -67726,6 +74252,12 @@ export namespace Prisma {
     fightsLeft: 'fightsLeft',
     victories: 'victories',
     losses: 'losses',
+    rankedRating: 'rankedRating',
+    rankedWins: 'rankedWins',
+    rankedLosses: 'rankedLosses',
+    rankedPeakRating: 'rankedPeakRating',
+    equippedTitle: 'equippedTitle',
+    unlockedTitles: 'unlockedTitles',
     opponentsGeneratedAt: 'opponentsGeneratedAt',
     canRankUpSince: 'canRankUpSince',
     favorite: 'favorite',
@@ -68341,6 +74873,73 @@ export namespace Prisma {
   export type BruteGodProgressScalarFieldEnum = (typeof BruteGodProgressScalarFieldEnum)[keyof typeof BruteGodProgressScalarFieldEnum]
 
 
+  export const UserDailyMissionScalarFieldEnum: {
+    id: 'id',
+    userId: 'userId',
+    dateKey: 'dateKey',
+    missionKey: 'missionKey',
+    target: 'target',
+    progress: 'progress',
+    rewardGold: 'rewardGold',
+    rewardDiamonds: 'rewardDiamonds',
+    claimedAt: 'claimedAt',
+    createdAt: 'createdAt'
+  };
+
+  export type UserDailyMissionScalarFieldEnum = (typeof UserDailyMissionScalarFieldEnum)[keyof typeof UserDailyMissionScalarFieldEnum]
+
+
+  export const WeeklyTitanScalarFieldEnum: {
+    id: 'id',
+    weekKey: 'weekKey',
+    name: 'name',
+    themeGod: 'themeGod',
+    maxHp: 'maxHp',
+    currentHp: 'currentHp',
+    defeatedAt: 'defeatedAt',
+    createdAt: 'createdAt'
+  };
+
+  export type WeeklyTitanScalarFieldEnum = (typeof WeeklyTitanScalarFieldEnum)[keyof typeof WeeklyTitanScalarFieldEnum]
+
+
+  export const WeeklyTitanAttemptScalarFieldEnum: {
+    id: 'id',
+    titanId: 'titanId',
+    bruteId: 'bruteId',
+    damage: 'damage',
+    fightId: 'fightId',
+    createdAt: 'createdAt'
+  };
+
+  export type WeeklyTitanAttemptScalarFieldEnum = (typeof WeeklyTitanAttemptScalarFieldEnum)[keyof typeof WeeklyTitanAttemptScalarFieldEnum]
+
+
+  export const WeeklyTitanMilestoneClaimScalarFieldEnum: {
+    titanId: 'titanId',
+    userId: 'userId',
+    milestone: 'milestone',
+    claimedAt: 'claimedAt'
+  };
+
+  export type WeeklyTitanMilestoneClaimScalarFieldEnum = (typeof WeeklyTitanMilestoneClaimScalarFieldEnum)[keyof typeof WeeklyTitanMilestoneClaimScalarFieldEnum]
+
+
+  export const BruteWorkSessionScalarFieldEnum: {
+    id: 'id',
+    bruteId: 'bruteId',
+    jobKey: 'jobKey',
+    durationMinutes: 'durationMinutes',
+    startedAt: 'startedAt',
+    endsAt: 'endsAt',
+    rewardGold: 'rewardGold',
+    claimedAt: 'claimedAt',
+    createdAt: 'createdAt'
+  };
+
+  export type BruteWorkSessionScalarFieldEnum = (typeof BruteWorkSessionScalarFieldEnum)[keyof typeof BruteWorkSessionScalarFieldEnum]
+
+
   export const SortOrder: {
     asc: 'asc',
     desc: 'desc'
@@ -68847,6 +75446,20 @@ export namespace Prisma {
    */
   export type ListEnumCurrencyTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'CurrencyType[]'>
     
+
+
+  /**
+   * Reference to a field of type 'BigInt'
+   */
+  export type BigIntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'BigInt'>
+    
+
+
+  /**
+   * Reference to a field of type 'BigInt[]'
+   */
+  export type ListBigIntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'BigInt[]'>
+    
   /**
    * Deep Input Types
    */
@@ -68868,6 +75481,10 @@ export namespace Prisma {
     bruteLimit?: IntFilter<"User"> | number
     gold?: IntFilter<"User"> | number
     diamonds?: IntFilter<"User"> | number
+    loginStreak?: IntFilter<"User"> | number
+    lastStreakClaimDate?: StringNullableFilter<"User"> | string | null
+    activeCellTheme?: StringFilter<"User"> | string
+    unlockedCellThemes?: StringNullableListFilter<"User">
     fightSpeed?: IntFilter<"User"> | number
     backgroundMusic?: BoolFilter<"User"> | boolean
     dinorpgDone?: DateTimeNullableFilter<"User"> | Date | string | null
@@ -68903,6 +75520,8 @@ export namespace Prisma {
     stats?: UserStatsListRelationFilter
     levelUpStats?: UserLevelUpStatListRelationFilter
     currencyTransactions?: CurrencyTransactionListRelationFilter
+    dailyMissions?: UserDailyMissionListRelationFilter
+    titanMilestoneClaims?: WeeklyTitanMilestoneClaimListRelationFilter
     sharedBrowser?: XOR<SharedBrowserNullableScalarRelationFilter, SharedBrowserWhereInput> | null
   }
 
@@ -68919,6 +75538,10 @@ export namespace Prisma {
     bruteLimit?: SortOrder
     gold?: SortOrder
     diamonds?: SortOrder
+    loginStreak?: SortOrder
+    lastStreakClaimDate?: SortOrderInput | SortOrder
+    activeCellTheme?: SortOrder
+    unlockedCellThemes?: SortOrder
     fightSpeed?: SortOrder
     backgroundMusic?: SortOrder
     dinorpgDone?: SortOrderInput | SortOrder
@@ -68954,6 +75577,8 @@ export namespace Prisma {
     stats?: UserStatsOrderByRelationAggregateInput
     levelUpStats?: UserLevelUpStatOrderByRelationAggregateInput
     currencyTransactions?: CurrencyTransactionOrderByRelationAggregateInput
+    dailyMissions?: UserDailyMissionOrderByRelationAggregateInput
+    titanMilestoneClaims?: WeeklyTitanMilestoneClaimOrderByRelationAggregateInput
     sharedBrowser?: SharedBrowserOrderByWithRelationInput
   }
 
@@ -68973,6 +75598,10 @@ export namespace Prisma {
     bruteLimit?: IntFilter<"User"> | number
     gold?: IntFilter<"User"> | number
     diamonds?: IntFilter<"User"> | number
+    loginStreak?: IntFilter<"User"> | number
+    lastStreakClaimDate?: StringNullableFilter<"User"> | string | null
+    activeCellTheme?: StringFilter<"User"> | string
+    unlockedCellThemes?: StringNullableListFilter<"User">
     fightSpeed?: IntFilter<"User"> | number
     backgroundMusic?: BoolFilter<"User"> | boolean
     dinorpgDone?: DateTimeNullableFilter<"User"> | Date | string | null
@@ -69008,6 +75637,8 @@ export namespace Prisma {
     stats?: UserStatsListRelationFilter
     levelUpStats?: UserLevelUpStatListRelationFilter
     currencyTransactions?: CurrencyTransactionListRelationFilter
+    dailyMissions?: UserDailyMissionListRelationFilter
+    titanMilestoneClaims?: WeeklyTitanMilestoneClaimListRelationFilter
     sharedBrowser?: XOR<SharedBrowserNullableScalarRelationFilter, SharedBrowserWhereInput> | null
   }, "id" | "id" | "appealReference" | "username" | "email" | "sessionTokenHash">
 
@@ -69024,6 +75655,10 @@ export namespace Prisma {
     bruteLimit?: SortOrder
     gold?: SortOrder
     diamonds?: SortOrder
+    loginStreak?: SortOrder
+    lastStreakClaimDate?: SortOrderInput | SortOrder
+    activeCellTheme?: SortOrder
+    unlockedCellThemes?: SortOrder
     fightSpeed?: SortOrder
     backgroundMusic?: SortOrder
     dinorpgDone?: SortOrderInput | SortOrder
@@ -69064,6 +75699,10 @@ export namespace Prisma {
     bruteLimit?: IntWithAggregatesFilter<"User"> | number
     gold?: IntWithAggregatesFilter<"User"> | number
     diamonds?: IntWithAggregatesFilter<"User"> | number
+    loginStreak?: IntWithAggregatesFilter<"User"> | number
+    lastStreakClaimDate?: StringNullableWithAggregatesFilter<"User"> | string | null
+    activeCellTheme?: StringWithAggregatesFilter<"User"> | string
+    unlockedCellThemes?: StringNullableListFilter<"User">
     fightSpeed?: IntWithAggregatesFilter<"User"> | number
     backgroundMusic?: BoolWithAggregatesFilter<"User"> | boolean
     dinorpgDone?: DateTimeNullableWithAggregatesFilter<"User"> | Date | string | null
@@ -69372,6 +76011,12 @@ export namespace Prisma {
     fightsLeft?: IntFilter<"Brute"> | number
     victories?: IntFilter<"Brute"> | number
     losses?: IntFilter<"Brute"> | number
+    rankedRating?: IntFilter<"Brute"> | number
+    rankedWins?: IntFilter<"Brute"> | number
+    rankedLosses?: IntFilter<"Brute"> | number
+    rankedPeakRating?: IntFilter<"Brute"> | number
+    equippedTitle?: StringNullableFilter<"Brute"> | string | null
+    unlockedTitles?: StringNullableListFilter<"Brute">
     opponentsGeneratedAt?: DateTimeNullableFilter<"Brute"> | Date | string | null
     canRankUpSince?: DateTimeNullableFilter<"Brute"> | Date | string | null
     favorite?: BoolFilter<"Brute"> | boolean
@@ -69391,6 +76036,8 @@ export namespace Prisma {
     logs?: LogListRelationFilter
     destinyChoices?: DestinyChoiceListRelationFilter
     levelUpOffers?: LevelUpOfferListRelationFilter
+    titanAttempts?: WeeklyTitanAttemptListRelationFilter
+    workSessions?: BruteWorkSessionListRelationFilter
     tournaments?: TournamentListRelationFilter
     opponents?: BruteListRelationFilter
     opponentOf?: BruteListRelationFilter
@@ -69478,6 +76125,12 @@ export namespace Prisma {
     fightsLeft?: SortOrder
     victories?: SortOrder
     losses?: SortOrder
+    rankedRating?: SortOrder
+    rankedWins?: SortOrder
+    rankedLosses?: SortOrder
+    rankedPeakRating?: SortOrder
+    equippedTitle?: SortOrderInput | SortOrder
+    unlockedTitles?: SortOrder
     opponentsGeneratedAt?: SortOrderInput | SortOrder
     canRankUpSince?: SortOrderInput | SortOrder
     favorite?: SortOrder
@@ -69497,6 +76150,8 @@ export namespace Prisma {
     logs?: LogOrderByRelationAggregateInput
     destinyChoices?: DestinyChoiceOrderByRelationAggregateInput
     levelUpOffers?: LevelUpOfferOrderByRelationAggregateInput
+    titanAttempts?: WeeklyTitanAttemptOrderByRelationAggregateInput
+    workSessions?: BruteWorkSessionOrderByRelationAggregateInput
     tournaments?: TournamentOrderByRelationAggregateInput
     opponents?: BruteOrderByRelationAggregateInput
     opponentOf?: BruteOrderByRelationAggregateInput
@@ -69587,6 +76242,12 @@ export namespace Prisma {
     fightsLeft?: IntFilter<"Brute"> | number
     victories?: IntFilter<"Brute"> | number
     losses?: IntFilter<"Brute"> | number
+    rankedRating?: IntFilter<"Brute"> | number
+    rankedWins?: IntFilter<"Brute"> | number
+    rankedLosses?: IntFilter<"Brute"> | number
+    rankedPeakRating?: IntFilter<"Brute"> | number
+    equippedTitle?: StringNullableFilter<"Brute"> | string | null
+    unlockedTitles?: StringNullableListFilter<"Brute">
     opponentsGeneratedAt?: DateTimeNullableFilter<"Brute"> | Date | string | null
     canRankUpSince?: DateTimeNullableFilter<"Brute"> | Date | string | null
     favorite?: BoolFilter<"Brute"> | boolean
@@ -69606,6 +76267,8 @@ export namespace Prisma {
     logs?: LogListRelationFilter
     destinyChoices?: DestinyChoiceListRelationFilter
     levelUpOffers?: LevelUpOfferListRelationFilter
+    titanAttempts?: WeeklyTitanAttemptListRelationFilter
+    workSessions?: BruteWorkSessionListRelationFilter
     tournaments?: TournamentListRelationFilter
     opponents?: BruteListRelationFilter
     opponentOf?: BruteListRelationFilter
@@ -69693,6 +76356,12 @@ export namespace Prisma {
     fightsLeft?: SortOrder
     victories?: SortOrder
     losses?: SortOrder
+    rankedRating?: SortOrder
+    rankedWins?: SortOrder
+    rankedLosses?: SortOrder
+    rankedPeakRating?: SortOrder
+    equippedTitle?: SortOrderInput | SortOrder
+    unlockedTitles?: SortOrder
     opponentsGeneratedAt?: SortOrderInput | SortOrder
     canRankUpSince?: SortOrderInput | SortOrder
     favorite?: SortOrder
@@ -69770,6 +76439,12 @@ export namespace Prisma {
     fightsLeft?: IntWithAggregatesFilter<"Brute"> | number
     victories?: IntWithAggregatesFilter<"Brute"> | number
     losses?: IntWithAggregatesFilter<"Brute"> | number
+    rankedRating?: IntWithAggregatesFilter<"Brute"> | number
+    rankedWins?: IntWithAggregatesFilter<"Brute"> | number
+    rankedLosses?: IntWithAggregatesFilter<"Brute"> | number
+    rankedPeakRating?: IntWithAggregatesFilter<"Brute"> | number
+    equippedTitle?: StringNullableWithAggregatesFilter<"Brute"> | string | null
+    unlockedTitles?: StringNullableListFilter<"Brute">
     opponentsGeneratedAt?: DateTimeNullableWithAggregatesFilter<"Brute"> | Date | string | null
     canRankUpSince?: DateTimeNullableWithAggregatesFilter<"Brute"> | Date | string | null
     favorite?: BoolWithAggregatesFilter<"Brute"> | boolean
@@ -72963,6 +79638,362 @@ export namespace Prisma {
     updatedAt?: DateTimeWithAggregatesFilter<"BruteGodProgress"> | Date | string
   }
 
+  export type UserDailyMissionWhereInput = {
+    AND?: UserDailyMissionWhereInput | UserDailyMissionWhereInput[]
+    OR?: UserDailyMissionWhereInput[]
+    NOT?: UserDailyMissionWhereInput | UserDailyMissionWhereInput[]
+    id?: UuidFilter<"UserDailyMission"> | string
+    userId?: UuidFilter<"UserDailyMission"> | string
+    dateKey?: StringFilter<"UserDailyMission"> | string
+    missionKey?: StringFilter<"UserDailyMission"> | string
+    target?: IntFilter<"UserDailyMission"> | number
+    progress?: IntFilter<"UserDailyMission"> | number
+    rewardGold?: IntFilter<"UserDailyMission"> | number
+    rewardDiamonds?: IntFilter<"UserDailyMission"> | number
+    claimedAt?: DateTimeNullableFilter<"UserDailyMission"> | Date | string | null
+    createdAt?: DateTimeFilter<"UserDailyMission"> | Date | string
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+  }
+
+  export type UserDailyMissionOrderByWithRelationInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    dateKey?: SortOrder
+    missionKey?: SortOrder
+    target?: SortOrder
+    progress?: SortOrder
+    rewardGold?: SortOrder
+    rewardDiamonds?: SortOrder
+    claimedAt?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    user?: UserOrderByWithRelationInput
+  }
+
+  export type UserDailyMissionWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    userId_dateKey_missionKey?: UserDailyMissionUserIdDateKeyMissionKeyCompoundUniqueInput
+    AND?: UserDailyMissionWhereInput | UserDailyMissionWhereInput[]
+    OR?: UserDailyMissionWhereInput[]
+    NOT?: UserDailyMissionWhereInput | UserDailyMissionWhereInput[]
+    userId?: UuidFilter<"UserDailyMission"> | string
+    dateKey?: StringFilter<"UserDailyMission"> | string
+    missionKey?: StringFilter<"UserDailyMission"> | string
+    target?: IntFilter<"UserDailyMission"> | number
+    progress?: IntFilter<"UserDailyMission"> | number
+    rewardGold?: IntFilter<"UserDailyMission"> | number
+    rewardDiamonds?: IntFilter<"UserDailyMission"> | number
+    claimedAt?: DateTimeNullableFilter<"UserDailyMission"> | Date | string | null
+    createdAt?: DateTimeFilter<"UserDailyMission"> | Date | string
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+  }, "id" | "id" | "userId_dateKey_missionKey">
+
+  export type UserDailyMissionOrderByWithAggregationInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    dateKey?: SortOrder
+    missionKey?: SortOrder
+    target?: SortOrder
+    progress?: SortOrder
+    rewardGold?: SortOrder
+    rewardDiamonds?: SortOrder
+    claimedAt?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    _count?: UserDailyMissionCountOrderByAggregateInput
+    _avg?: UserDailyMissionAvgOrderByAggregateInput
+    _max?: UserDailyMissionMaxOrderByAggregateInput
+    _min?: UserDailyMissionMinOrderByAggregateInput
+    _sum?: UserDailyMissionSumOrderByAggregateInput
+  }
+
+  export type UserDailyMissionScalarWhereWithAggregatesInput = {
+    AND?: UserDailyMissionScalarWhereWithAggregatesInput | UserDailyMissionScalarWhereWithAggregatesInput[]
+    OR?: UserDailyMissionScalarWhereWithAggregatesInput[]
+    NOT?: UserDailyMissionScalarWhereWithAggregatesInput | UserDailyMissionScalarWhereWithAggregatesInput[]
+    id?: UuidWithAggregatesFilter<"UserDailyMission"> | string
+    userId?: UuidWithAggregatesFilter<"UserDailyMission"> | string
+    dateKey?: StringWithAggregatesFilter<"UserDailyMission"> | string
+    missionKey?: StringWithAggregatesFilter<"UserDailyMission"> | string
+    target?: IntWithAggregatesFilter<"UserDailyMission"> | number
+    progress?: IntWithAggregatesFilter<"UserDailyMission"> | number
+    rewardGold?: IntWithAggregatesFilter<"UserDailyMission"> | number
+    rewardDiamonds?: IntWithAggregatesFilter<"UserDailyMission"> | number
+    claimedAt?: DateTimeNullableWithAggregatesFilter<"UserDailyMission"> | Date | string | null
+    createdAt?: DateTimeWithAggregatesFilter<"UserDailyMission"> | Date | string
+  }
+
+  export type WeeklyTitanWhereInput = {
+    AND?: WeeklyTitanWhereInput | WeeklyTitanWhereInput[]
+    OR?: WeeklyTitanWhereInput[]
+    NOT?: WeeklyTitanWhereInput | WeeklyTitanWhereInput[]
+    id?: UuidFilter<"WeeklyTitan"> | string
+    weekKey?: StringFilter<"WeeklyTitan"> | string
+    name?: StringFilter<"WeeklyTitan"> | string
+    themeGod?: EnumGodNameFilter<"WeeklyTitan"> | $Enums.GodName
+    maxHp?: BigIntFilter<"WeeklyTitan"> | bigint | number
+    currentHp?: BigIntFilter<"WeeklyTitan"> | bigint | number
+    defeatedAt?: DateTimeNullableFilter<"WeeklyTitan"> | Date | string | null
+    createdAt?: DateTimeFilter<"WeeklyTitan"> | Date | string
+    attempts?: WeeklyTitanAttemptListRelationFilter
+    milestoneClaims?: WeeklyTitanMilestoneClaimListRelationFilter
+  }
+
+  export type WeeklyTitanOrderByWithRelationInput = {
+    id?: SortOrder
+    weekKey?: SortOrder
+    name?: SortOrder
+    themeGod?: SortOrder
+    maxHp?: SortOrder
+    currentHp?: SortOrder
+    defeatedAt?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    attempts?: WeeklyTitanAttemptOrderByRelationAggregateInput
+    milestoneClaims?: WeeklyTitanMilestoneClaimOrderByRelationAggregateInput
+  }
+
+  export type WeeklyTitanWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    weekKey?: string
+    AND?: WeeklyTitanWhereInput | WeeklyTitanWhereInput[]
+    OR?: WeeklyTitanWhereInput[]
+    NOT?: WeeklyTitanWhereInput | WeeklyTitanWhereInput[]
+    name?: StringFilter<"WeeklyTitan"> | string
+    themeGod?: EnumGodNameFilter<"WeeklyTitan"> | $Enums.GodName
+    maxHp?: BigIntFilter<"WeeklyTitan"> | bigint | number
+    currentHp?: BigIntFilter<"WeeklyTitan"> | bigint | number
+    defeatedAt?: DateTimeNullableFilter<"WeeklyTitan"> | Date | string | null
+    createdAt?: DateTimeFilter<"WeeklyTitan"> | Date | string
+    attempts?: WeeklyTitanAttemptListRelationFilter
+    milestoneClaims?: WeeklyTitanMilestoneClaimListRelationFilter
+  }, "id" | "id" | "weekKey">
+
+  export type WeeklyTitanOrderByWithAggregationInput = {
+    id?: SortOrder
+    weekKey?: SortOrder
+    name?: SortOrder
+    themeGod?: SortOrder
+    maxHp?: SortOrder
+    currentHp?: SortOrder
+    defeatedAt?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    _count?: WeeklyTitanCountOrderByAggregateInput
+    _avg?: WeeklyTitanAvgOrderByAggregateInput
+    _max?: WeeklyTitanMaxOrderByAggregateInput
+    _min?: WeeklyTitanMinOrderByAggregateInput
+    _sum?: WeeklyTitanSumOrderByAggregateInput
+  }
+
+  export type WeeklyTitanScalarWhereWithAggregatesInput = {
+    AND?: WeeklyTitanScalarWhereWithAggregatesInput | WeeklyTitanScalarWhereWithAggregatesInput[]
+    OR?: WeeklyTitanScalarWhereWithAggregatesInput[]
+    NOT?: WeeklyTitanScalarWhereWithAggregatesInput | WeeklyTitanScalarWhereWithAggregatesInput[]
+    id?: UuidWithAggregatesFilter<"WeeklyTitan"> | string
+    weekKey?: StringWithAggregatesFilter<"WeeklyTitan"> | string
+    name?: StringWithAggregatesFilter<"WeeklyTitan"> | string
+    themeGod?: EnumGodNameWithAggregatesFilter<"WeeklyTitan"> | $Enums.GodName
+    maxHp?: BigIntWithAggregatesFilter<"WeeklyTitan"> | bigint | number
+    currentHp?: BigIntWithAggregatesFilter<"WeeklyTitan"> | bigint | number
+    defeatedAt?: DateTimeNullableWithAggregatesFilter<"WeeklyTitan"> | Date | string | null
+    createdAt?: DateTimeWithAggregatesFilter<"WeeklyTitan"> | Date | string
+  }
+
+  export type WeeklyTitanAttemptWhereInput = {
+    AND?: WeeklyTitanAttemptWhereInput | WeeklyTitanAttemptWhereInput[]
+    OR?: WeeklyTitanAttemptWhereInput[]
+    NOT?: WeeklyTitanAttemptWhereInput | WeeklyTitanAttemptWhereInput[]
+    id?: UuidFilter<"WeeklyTitanAttempt"> | string
+    titanId?: UuidFilter<"WeeklyTitanAttempt"> | string
+    bruteId?: UuidFilter<"WeeklyTitanAttempt"> | string
+    damage?: IntFilter<"WeeklyTitanAttempt"> | number
+    fightId?: UuidNullableFilter<"WeeklyTitanAttempt"> | string | null
+    createdAt?: DateTimeFilter<"WeeklyTitanAttempt"> | Date | string
+    titan?: XOR<WeeklyTitanScalarRelationFilter, WeeklyTitanWhereInput>
+    brute?: XOR<BruteScalarRelationFilter, BruteWhereInput>
+  }
+
+  export type WeeklyTitanAttemptOrderByWithRelationInput = {
+    id?: SortOrder
+    titanId?: SortOrder
+    bruteId?: SortOrder
+    damage?: SortOrder
+    fightId?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    titan?: WeeklyTitanOrderByWithRelationInput
+    brute?: BruteOrderByWithRelationInput
+  }
+
+  export type WeeklyTitanAttemptWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: WeeklyTitanAttemptWhereInput | WeeklyTitanAttemptWhereInput[]
+    OR?: WeeklyTitanAttemptWhereInput[]
+    NOT?: WeeklyTitanAttemptWhereInput | WeeklyTitanAttemptWhereInput[]
+    titanId?: UuidFilter<"WeeklyTitanAttempt"> | string
+    bruteId?: UuidFilter<"WeeklyTitanAttempt"> | string
+    damage?: IntFilter<"WeeklyTitanAttempt"> | number
+    fightId?: UuidNullableFilter<"WeeklyTitanAttempt"> | string | null
+    createdAt?: DateTimeFilter<"WeeklyTitanAttempt"> | Date | string
+    titan?: XOR<WeeklyTitanScalarRelationFilter, WeeklyTitanWhereInput>
+    brute?: XOR<BruteScalarRelationFilter, BruteWhereInput>
+  }, "id" | "id">
+
+  export type WeeklyTitanAttemptOrderByWithAggregationInput = {
+    id?: SortOrder
+    titanId?: SortOrder
+    bruteId?: SortOrder
+    damage?: SortOrder
+    fightId?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    _count?: WeeklyTitanAttemptCountOrderByAggregateInput
+    _avg?: WeeklyTitanAttemptAvgOrderByAggregateInput
+    _max?: WeeklyTitanAttemptMaxOrderByAggregateInput
+    _min?: WeeklyTitanAttemptMinOrderByAggregateInput
+    _sum?: WeeklyTitanAttemptSumOrderByAggregateInput
+  }
+
+  export type WeeklyTitanAttemptScalarWhereWithAggregatesInput = {
+    AND?: WeeklyTitanAttemptScalarWhereWithAggregatesInput | WeeklyTitanAttemptScalarWhereWithAggregatesInput[]
+    OR?: WeeklyTitanAttemptScalarWhereWithAggregatesInput[]
+    NOT?: WeeklyTitanAttemptScalarWhereWithAggregatesInput | WeeklyTitanAttemptScalarWhereWithAggregatesInput[]
+    id?: UuidWithAggregatesFilter<"WeeklyTitanAttempt"> | string
+    titanId?: UuidWithAggregatesFilter<"WeeklyTitanAttempt"> | string
+    bruteId?: UuidWithAggregatesFilter<"WeeklyTitanAttempt"> | string
+    damage?: IntWithAggregatesFilter<"WeeklyTitanAttempt"> | number
+    fightId?: UuidNullableWithAggregatesFilter<"WeeklyTitanAttempt"> | string | null
+    createdAt?: DateTimeWithAggregatesFilter<"WeeklyTitanAttempt"> | Date | string
+  }
+
+  export type WeeklyTitanMilestoneClaimWhereInput = {
+    AND?: WeeklyTitanMilestoneClaimWhereInput | WeeklyTitanMilestoneClaimWhereInput[]
+    OR?: WeeklyTitanMilestoneClaimWhereInput[]
+    NOT?: WeeklyTitanMilestoneClaimWhereInput | WeeklyTitanMilestoneClaimWhereInput[]
+    titanId?: UuidFilter<"WeeklyTitanMilestoneClaim"> | string
+    userId?: UuidFilter<"WeeklyTitanMilestoneClaim"> | string
+    milestone?: IntFilter<"WeeklyTitanMilestoneClaim"> | number
+    claimedAt?: DateTimeFilter<"WeeklyTitanMilestoneClaim"> | Date | string
+    titan?: XOR<WeeklyTitanScalarRelationFilter, WeeklyTitanWhereInput>
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+  }
+
+  export type WeeklyTitanMilestoneClaimOrderByWithRelationInput = {
+    titanId?: SortOrder
+    userId?: SortOrder
+    milestone?: SortOrder
+    claimedAt?: SortOrder
+    titan?: WeeklyTitanOrderByWithRelationInput
+    user?: UserOrderByWithRelationInput
+  }
+
+  export type WeeklyTitanMilestoneClaimWhereUniqueInput = Prisma.AtLeast<{
+    titanId_userId_milestone?: WeeklyTitanMilestoneClaimTitanIdUserIdMilestoneCompoundUniqueInput
+    AND?: WeeklyTitanMilestoneClaimWhereInput | WeeklyTitanMilestoneClaimWhereInput[]
+    OR?: WeeklyTitanMilestoneClaimWhereInput[]
+    NOT?: WeeklyTitanMilestoneClaimWhereInput | WeeklyTitanMilestoneClaimWhereInput[]
+    titanId?: UuidFilter<"WeeklyTitanMilestoneClaim"> | string
+    userId?: UuidFilter<"WeeklyTitanMilestoneClaim"> | string
+    milestone?: IntFilter<"WeeklyTitanMilestoneClaim"> | number
+    claimedAt?: DateTimeFilter<"WeeklyTitanMilestoneClaim"> | Date | string
+    titan?: XOR<WeeklyTitanScalarRelationFilter, WeeklyTitanWhereInput>
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+  }, "titanId_userId_milestone">
+
+  export type WeeklyTitanMilestoneClaimOrderByWithAggregationInput = {
+    titanId?: SortOrder
+    userId?: SortOrder
+    milestone?: SortOrder
+    claimedAt?: SortOrder
+    _count?: WeeklyTitanMilestoneClaimCountOrderByAggregateInput
+    _avg?: WeeklyTitanMilestoneClaimAvgOrderByAggregateInput
+    _max?: WeeklyTitanMilestoneClaimMaxOrderByAggregateInput
+    _min?: WeeklyTitanMilestoneClaimMinOrderByAggregateInput
+    _sum?: WeeklyTitanMilestoneClaimSumOrderByAggregateInput
+  }
+
+  export type WeeklyTitanMilestoneClaimScalarWhereWithAggregatesInput = {
+    AND?: WeeklyTitanMilestoneClaimScalarWhereWithAggregatesInput | WeeklyTitanMilestoneClaimScalarWhereWithAggregatesInput[]
+    OR?: WeeklyTitanMilestoneClaimScalarWhereWithAggregatesInput[]
+    NOT?: WeeklyTitanMilestoneClaimScalarWhereWithAggregatesInput | WeeklyTitanMilestoneClaimScalarWhereWithAggregatesInput[]
+    titanId?: UuidWithAggregatesFilter<"WeeklyTitanMilestoneClaim"> | string
+    userId?: UuidWithAggregatesFilter<"WeeklyTitanMilestoneClaim"> | string
+    milestone?: IntWithAggregatesFilter<"WeeklyTitanMilestoneClaim"> | number
+    claimedAt?: DateTimeWithAggregatesFilter<"WeeklyTitanMilestoneClaim"> | Date | string
+  }
+
+  export type BruteWorkSessionWhereInput = {
+    AND?: BruteWorkSessionWhereInput | BruteWorkSessionWhereInput[]
+    OR?: BruteWorkSessionWhereInput[]
+    NOT?: BruteWorkSessionWhereInput | BruteWorkSessionWhereInput[]
+    id?: UuidFilter<"BruteWorkSession"> | string
+    bruteId?: UuidFilter<"BruteWorkSession"> | string
+    jobKey?: StringFilter<"BruteWorkSession"> | string
+    durationMinutes?: IntFilter<"BruteWorkSession"> | number
+    startedAt?: DateTimeFilter<"BruteWorkSession"> | Date | string
+    endsAt?: DateTimeFilter<"BruteWorkSession"> | Date | string
+    rewardGold?: IntFilter<"BruteWorkSession"> | number
+    claimedAt?: DateTimeNullableFilter<"BruteWorkSession"> | Date | string | null
+    createdAt?: DateTimeFilter<"BruteWorkSession"> | Date | string
+    brute?: XOR<BruteScalarRelationFilter, BruteWhereInput>
+  }
+
+  export type BruteWorkSessionOrderByWithRelationInput = {
+    id?: SortOrder
+    bruteId?: SortOrder
+    jobKey?: SortOrder
+    durationMinutes?: SortOrder
+    startedAt?: SortOrder
+    endsAt?: SortOrder
+    rewardGold?: SortOrder
+    claimedAt?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    brute?: BruteOrderByWithRelationInput
+  }
+
+  export type BruteWorkSessionWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: BruteWorkSessionWhereInput | BruteWorkSessionWhereInput[]
+    OR?: BruteWorkSessionWhereInput[]
+    NOT?: BruteWorkSessionWhereInput | BruteWorkSessionWhereInput[]
+    bruteId?: UuidFilter<"BruteWorkSession"> | string
+    jobKey?: StringFilter<"BruteWorkSession"> | string
+    durationMinutes?: IntFilter<"BruteWorkSession"> | number
+    startedAt?: DateTimeFilter<"BruteWorkSession"> | Date | string
+    endsAt?: DateTimeFilter<"BruteWorkSession"> | Date | string
+    rewardGold?: IntFilter<"BruteWorkSession"> | number
+    claimedAt?: DateTimeNullableFilter<"BruteWorkSession"> | Date | string | null
+    createdAt?: DateTimeFilter<"BruteWorkSession"> | Date | string
+    brute?: XOR<BruteScalarRelationFilter, BruteWhereInput>
+  }, "id" | "id">
+
+  export type BruteWorkSessionOrderByWithAggregationInput = {
+    id?: SortOrder
+    bruteId?: SortOrder
+    jobKey?: SortOrder
+    durationMinutes?: SortOrder
+    startedAt?: SortOrder
+    endsAt?: SortOrder
+    rewardGold?: SortOrder
+    claimedAt?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    _count?: BruteWorkSessionCountOrderByAggregateInput
+    _avg?: BruteWorkSessionAvgOrderByAggregateInput
+    _max?: BruteWorkSessionMaxOrderByAggregateInput
+    _min?: BruteWorkSessionMinOrderByAggregateInput
+    _sum?: BruteWorkSessionSumOrderByAggregateInput
+  }
+
+  export type BruteWorkSessionScalarWhereWithAggregatesInput = {
+    AND?: BruteWorkSessionScalarWhereWithAggregatesInput | BruteWorkSessionScalarWhereWithAggregatesInput[]
+    OR?: BruteWorkSessionScalarWhereWithAggregatesInput[]
+    NOT?: BruteWorkSessionScalarWhereWithAggregatesInput | BruteWorkSessionScalarWhereWithAggregatesInput[]
+    id?: UuidWithAggregatesFilter<"BruteWorkSession"> | string
+    bruteId?: UuidWithAggregatesFilter<"BruteWorkSession"> | string
+    jobKey?: StringWithAggregatesFilter<"BruteWorkSession"> | string
+    durationMinutes?: IntWithAggregatesFilter<"BruteWorkSession"> | number
+    startedAt?: DateTimeWithAggregatesFilter<"BruteWorkSession"> | Date | string
+    endsAt?: DateTimeWithAggregatesFilter<"BruteWorkSession"> | Date | string
+    rewardGold?: IntWithAggregatesFilter<"BruteWorkSession"> | number
+    claimedAt?: DateTimeNullableWithAggregatesFilter<"BruteWorkSession"> | Date | string | null
+    createdAt?: DateTimeWithAggregatesFilter<"BruteWorkSession"> | Date | string
+  }
+
   export type UserCreateInput = {
     id: string
     appealReference?: string
@@ -72976,6 +80007,10 @@ export namespace Prisma {
     bruteLimit?: number
     gold?: number
     diamonds?: number
+    loginStreak?: number
+    lastStreakClaimDate?: string | null
+    activeCellTheme?: string
+    unlockedCellThemes?: UserCreateunlockedCellThemesInput | string[]
     fightSpeed?: number
     backgroundMusic?: boolean
     dinorpgDone?: Date | string | null
@@ -73010,6 +80045,8 @@ export namespace Prisma {
     stats?: UserStatsCreateNestedManyWithoutUserInput
     levelUpStats?: UserLevelUpStatCreateNestedManyWithoutUserInput
     currencyTransactions?: CurrencyTransactionCreateNestedManyWithoutUserInput
+    dailyMissions?: UserDailyMissionCreateNestedManyWithoutUserInput
+    titanMilestoneClaims?: WeeklyTitanMilestoneClaimCreateNestedManyWithoutUserInput
     sharedBrowser?: SharedBrowserCreateNestedOneWithoutUsersInput
   }
 
@@ -73026,6 +80063,10 @@ export namespace Prisma {
     bruteLimit?: number
     gold?: number
     diamonds?: number
+    loginStreak?: number
+    lastStreakClaimDate?: string | null
+    activeCellTheme?: string
+    unlockedCellThemes?: UserCreateunlockedCellThemesInput | string[]
     fightSpeed?: number
     backgroundMusic?: boolean
     dinorpgDone?: Date | string | null
@@ -73061,6 +80102,8 @@ export namespace Prisma {
     stats?: UserStatsUncheckedCreateNestedManyWithoutUserInput
     levelUpStats?: UserLevelUpStatUncheckedCreateNestedManyWithoutUserInput
     currencyTransactions?: CurrencyTransactionUncheckedCreateNestedManyWithoutUserInput
+    dailyMissions?: UserDailyMissionUncheckedCreateNestedManyWithoutUserInput
+    titanMilestoneClaims?: WeeklyTitanMilestoneClaimUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserUpdateInput = {
@@ -73076,6 +80119,10 @@ export namespace Prisma {
     bruteLimit?: IntFieldUpdateOperationsInput | number
     gold?: IntFieldUpdateOperationsInput | number
     diamonds?: IntFieldUpdateOperationsInput | number
+    loginStreak?: IntFieldUpdateOperationsInput | number
+    lastStreakClaimDate?: NullableStringFieldUpdateOperationsInput | string | null
+    activeCellTheme?: StringFieldUpdateOperationsInput | string
+    unlockedCellThemes?: UserUpdateunlockedCellThemesInput | string[]
     fightSpeed?: IntFieldUpdateOperationsInput | number
     backgroundMusic?: BoolFieldUpdateOperationsInput | boolean
     dinorpgDone?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -73110,6 +80157,8 @@ export namespace Prisma {
     stats?: UserStatsUpdateManyWithoutUserNestedInput
     levelUpStats?: UserLevelUpStatUpdateManyWithoutUserNestedInput
     currencyTransactions?: CurrencyTransactionUpdateManyWithoutUserNestedInput
+    dailyMissions?: UserDailyMissionUpdateManyWithoutUserNestedInput
+    titanMilestoneClaims?: WeeklyTitanMilestoneClaimUpdateManyWithoutUserNestedInput
     sharedBrowser?: SharedBrowserUpdateOneWithoutUsersNestedInput
   }
 
@@ -73126,6 +80175,10 @@ export namespace Prisma {
     bruteLimit?: IntFieldUpdateOperationsInput | number
     gold?: IntFieldUpdateOperationsInput | number
     diamonds?: IntFieldUpdateOperationsInput | number
+    loginStreak?: IntFieldUpdateOperationsInput | number
+    lastStreakClaimDate?: NullableStringFieldUpdateOperationsInput | string | null
+    activeCellTheme?: StringFieldUpdateOperationsInput | string
+    unlockedCellThemes?: UserUpdateunlockedCellThemesInput | string[]
     fightSpeed?: IntFieldUpdateOperationsInput | number
     backgroundMusic?: BoolFieldUpdateOperationsInput | boolean
     dinorpgDone?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -73161,6 +80214,8 @@ export namespace Prisma {
     stats?: UserStatsUncheckedUpdateManyWithoutUserNestedInput
     levelUpStats?: UserLevelUpStatUncheckedUpdateManyWithoutUserNestedInput
     currencyTransactions?: CurrencyTransactionUncheckedUpdateManyWithoutUserNestedInput
+    dailyMissions?: UserDailyMissionUncheckedUpdateManyWithoutUserNestedInput
+    titanMilestoneClaims?: WeeklyTitanMilestoneClaimUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserCreateManyInput = {
@@ -73176,6 +80231,10 @@ export namespace Prisma {
     bruteLimit?: number
     gold?: number
     diamonds?: number
+    loginStreak?: number
+    lastStreakClaimDate?: string | null
+    activeCellTheme?: string
+    unlockedCellThemes?: UserCreateunlockedCellThemesInput | string[]
     fightSpeed?: number
     backgroundMusic?: boolean
     dinorpgDone?: Date | string | null
@@ -73208,6 +80267,10 @@ export namespace Prisma {
     bruteLimit?: IntFieldUpdateOperationsInput | number
     gold?: IntFieldUpdateOperationsInput | number
     diamonds?: IntFieldUpdateOperationsInput | number
+    loginStreak?: IntFieldUpdateOperationsInput | number
+    lastStreakClaimDate?: NullableStringFieldUpdateOperationsInput | string | null
+    activeCellTheme?: StringFieldUpdateOperationsInput | string
+    unlockedCellThemes?: UserUpdateunlockedCellThemesInput | string[]
     fightSpeed?: IntFieldUpdateOperationsInput | number
     backgroundMusic?: BoolFieldUpdateOperationsInput | boolean
     dinorpgDone?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -73239,6 +80302,10 @@ export namespace Prisma {
     bruteLimit?: IntFieldUpdateOperationsInput | number
     gold?: IntFieldUpdateOperationsInput | number
     diamonds?: IntFieldUpdateOperationsInput | number
+    loginStreak?: IntFieldUpdateOperationsInput | number
+    lastStreakClaimDate?: NullableStringFieldUpdateOperationsInput | string | null
+    activeCellTheme?: StringFieldUpdateOperationsInput | string
+    unlockedCellThemes?: UserUpdateunlockedCellThemesInput | string[]
     fightSpeed?: IntFieldUpdateOperationsInput | number
     backgroundMusic?: BoolFieldUpdateOperationsInput | boolean
     dinorpgDone?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -73555,6 +80622,12 @@ export namespace Prisma {
     fightsLeft?: number
     victories?: number
     losses?: number
+    rankedRating?: number
+    rankedWins?: number
+    rankedLosses?: number
+    rankedPeakRating?: number
+    equippedTitle?: string | null
+    unlockedTitles?: BruteCreateunlockedTitlesInput | string[]
     opponentsGeneratedAt?: Date | string | null
     canRankUpSince?: Date | string | null
     favorite?: boolean
@@ -73571,6 +80644,8 @@ export namespace Prisma {
     logs?: LogCreateNestedManyWithoutCurrentBruteInput
     destinyChoices?: DestinyChoiceCreateNestedManyWithoutBruteInput
     levelUpOffers?: LevelUpOfferCreateNestedManyWithoutBruteInput
+    titanAttempts?: WeeklyTitanAttemptCreateNestedManyWithoutBruteInput
+    workSessions?: BruteWorkSessionCreateNestedManyWithoutBruteInput
     tournaments?: TournamentCreateNestedManyWithoutParticipantsInput
     opponents?: BruteCreateNestedManyWithoutOpponentOfInput
     opponentOf?: BruteCreateNestedManyWithoutOpponentsInput
@@ -73658,6 +80733,12 @@ export namespace Prisma {
     fightsLeft?: number
     victories?: number
     losses?: number
+    rankedRating?: number
+    rankedWins?: number
+    rankedLosses?: number
+    rankedPeakRating?: number
+    equippedTitle?: string | null
+    unlockedTitles?: BruteCreateunlockedTitlesInput | string[]
     opponentsGeneratedAt?: Date | string | null
     canRankUpSince?: Date | string | null
     favorite?: boolean
@@ -73674,6 +80755,8 @@ export namespace Prisma {
     logs?: LogUncheckedCreateNestedManyWithoutCurrentBruteInput
     destinyChoices?: DestinyChoiceUncheckedCreateNestedManyWithoutBruteInput
     levelUpOffers?: LevelUpOfferUncheckedCreateNestedManyWithoutBruteInput
+    titanAttempts?: WeeklyTitanAttemptUncheckedCreateNestedManyWithoutBruteInput
+    workSessions?: BruteWorkSessionUncheckedCreateNestedManyWithoutBruteInput
     tournaments?: TournamentUncheckedCreateNestedManyWithoutParticipantsInput
     opponents?: BruteUncheckedCreateNestedManyWithoutOpponentOfInput
     opponentOf?: BruteUncheckedCreateNestedManyWithoutOpponentsInput
@@ -73755,6 +80838,12 @@ export namespace Prisma {
     fightsLeft?: IntFieldUpdateOperationsInput | number
     victories?: IntFieldUpdateOperationsInput | number
     losses?: IntFieldUpdateOperationsInput | number
+    rankedRating?: IntFieldUpdateOperationsInput | number
+    rankedWins?: IntFieldUpdateOperationsInput | number
+    rankedLosses?: IntFieldUpdateOperationsInput | number
+    rankedPeakRating?: IntFieldUpdateOperationsInput | number
+    equippedTitle?: NullableStringFieldUpdateOperationsInput | string | null
+    unlockedTitles?: BruteUpdateunlockedTitlesInput | string[]
     opponentsGeneratedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     canRankUpSince?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     favorite?: BoolFieldUpdateOperationsInput | boolean
@@ -73771,6 +80860,8 @@ export namespace Prisma {
     logs?: LogUpdateManyWithoutCurrentBruteNestedInput
     destinyChoices?: DestinyChoiceUpdateManyWithoutBruteNestedInput
     levelUpOffers?: LevelUpOfferUpdateManyWithoutBruteNestedInput
+    titanAttempts?: WeeklyTitanAttemptUpdateManyWithoutBruteNestedInput
+    workSessions?: BruteWorkSessionUpdateManyWithoutBruteNestedInput
     tournaments?: TournamentUpdateManyWithoutParticipantsNestedInput
     opponents?: BruteUpdateManyWithoutOpponentOfNestedInput
     opponentOf?: BruteUpdateManyWithoutOpponentsNestedInput
@@ -73858,6 +80949,12 @@ export namespace Prisma {
     fightsLeft?: IntFieldUpdateOperationsInput | number
     victories?: IntFieldUpdateOperationsInput | number
     losses?: IntFieldUpdateOperationsInput | number
+    rankedRating?: IntFieldUpdateOperationsInput | number
+    rankedWins?: IntFieldUpdateOperationsInput | number
+    rankedLosses?: IntFieldUpdateOperationsInput | number
+    rankedPeakRating?: IntFieldUpdateOperationsInput | number
+    equippedTitle?: NullableStringFieldUpdateOperationsInput | string | null
+    unlockedTitles?: BruteUpdateunlockedTitlesInput | string[]
     opponentsGeneratedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     canRankUpSince?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     favorite?: BoolFieldUpdateOperationsInput | boolean
@@ -73874,6 +80971,8 @@ export namespace Prisma {
     logs?: LogUncheckedUpdateManyWithoutCurrentBruteNestedInput
     destinyChoices?: DestinyChoiceUncheckedUpdateManyWithoutBruteNestedInput
     levelUpOffers?: LevelUpOfferUncheckedUpdateManyWithoutBruteNestedInput
+    titanAttempts?: WeeklyTitanAttemptUncheckedUpdateManyWithoutBruteNestedInput
+    workSessions?: BruteWorkSessionUncheckedUpdateManyWithoutBruteNestedInput
     tournaments?: TournamentUncheckedUpdateManyWithoutParticipantsNestedInput
     opponents?: BruteUncheckedUpdateManyWithoutOpponentOfNestedInput
     opponentOf?: BruteUncheckedUpdateManyWithoutOpponentsNestedInput
@@ -73958,6 +81057,12 @@ export namespace Prisma {
     fightsLeft?: number
     victories?: number
     losses?: number
+    rankedRating?: number
+    rankedWins?: number
+    rankedLosses?: number
+    rankedPeakRating?: number
+    equippedTitle?: string | null
+    unlockedTitles?: BruteCreateunlockedTitlesInput | string[]
     opponentsGeneratedAt?: Date | string | null
     canRankUpSince?: Date | string | null
     favorite?: boolean
@@ -74024,6 +81129,12 @@ export namespace Prisma {
     fightsLeft?: IntFieldUpdateOperationsInput | number
     victories?: IntFieldUpdateOperationsInput | number
     losses?: IntFieldUpdateOperationsInput | number
+    rankedRating?: IntFieldUpdateOperationsInput | number
+    rankedWins?: IntFieldUpdateOperationsInput | number
+    rankedLosses?: IntFieldUpdateOperationsInput | number
+    rankedPeakRating?: IntFieldUpdateOperationsInput | number
+    equippedTitle?: NullableStringFieldUpdateOperationsInput | string | null
+    unlockedTitles?: BruteUpdateunlockedTitlesInput | string[]
     opponentsGeneratedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     canRankUpSince?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     favorite?: BoolFieldUpdateOperationsInput | boolean
@@ -74090,6 +81201,12 @@ export namespace Prisma {
     fightsLeft?: IntFieldUpdateOperationsInput | number
     victories?: IntFieldUpdateOperationsInput | number
     losses?: IntFieldUpdateOperationsInput | number
+    rankedRating?: IntFieldUpdateOperationsInput | number
+    rankedWins?: IntFieldUpdateOperationsInput | number
+    rankedLosses?: IntFieldUpdateOperationsInput | number
+    rankedPeakRating?: IntFieldUpdateOperationsInput | number
+    equippedTitle?: NullableStringFieldUpdateOperationsInput | string | null
+    unlockedTitles?: BruteUpdateunlockedTitlesInput | string[]
     opponentsGeneratedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     canRankUpSince?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     favorite?: BoolFieldUpdateOperationsInput | boolean
@@ -77402,6 +84519,372 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type UserDailyMissionCreateInput = {
+    id?: string
+    dateKey: string
+    missionKey: string
+    target: number
+    progress?: number
+    rewardGold: number
+    rewardDiamonds?: number
+    claimedAt?: Date | string | null
+    createdAt?: Date | string
+    user: UserCreateNestedOneWithoutDailyMissionsInput
+  }
+
+  export type UserDailyMissionUncheckedCreateInput = {
+    id?: string
+    userId: string
+    dateKey: string
+    missionKey: string
+    target: number
+    progress?: number
+    rewardGold: number
+    rewardDiamonds?: number
+    claimedAt?: Date | string | null
+    createdAt?: Date | string
+  }
+
+  export type UserDailyMissionUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    dateKey?: StringFieldUpdateOperationsInput | string
+    missionKey?: StringFieldUpdateOperationsInput | string
+    target?: IntFieldUpdateOperationsInput | number
+    progress?: IntFieldUpdateOperationsInput | number
+    rewardGold?: IntFieldUpdateOperationsInput | number
+    rewardDiamonds?: IntFieldUpdateOperationsInput | number
+    claimedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    user?: UserUpdateOneRequiredWithoutDailyMissionsNestedInput
+  }
+
+  export type UserDailyMissionUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    dateKey?: StringFieldUpdateOperationsInput | string
+    missionKey?: StringFieldUpdateOperationsInput | string
+    target?: IntFieldUpdateOperationsInput | number
+    progress?: IntFieldUpdateOperationsInput | number
+    rewardGold?: IntFieldUpdateOperationsInput | number
+    rewardDiamonds?: IntFieldUpdateOperationsInput | number
+    claimedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type UserDailyMissionCreateManyInput = {
+    id?: string
+    userId: string
+    dateKey: string
+    missionKey: string
+    target: number
+    progress?: number
+    rewardGold: number
+    rewardDiamonds?: number
+    claimedAt?: Date | string | null
+    createdAt?: Date | string
+  }
+
+  export type UserDailyMissionUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    dateKey?: StringFieldUpdateOperationsInput | string
+    missionKey?: StringFieldUpdateOperationsInput | string
+    target?: IntFieldUpdateOperationsInput | number
+    progress?: IntFieldUpdateOperationsInput | number
+    rewardGold?: IntFieldUpdateOperationsInput | number
+    rewardDiamonds?: IntFieldUpdateOperationsInput | number
+    claimedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type UserDailyMissionUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    dateKey?: StringFieldUpdateOperationsInput | string
+    missionKey?: StringFieldUpdateOperationsInput | string
+    target?: IntFieldUpdateOperationsInput | number
+    progress?: IntFieldUpdateOperationsInput | number
+    rewardGold?: IntFieldUpdateOperationsInput | number
+    rewardDiamonds?: IntFieldUpdateOperationsInput | number
+    claimedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type WeeklyTitanCreateInput = {
+    id?: string
+    weekKey: string
+    name: string
+    themeGod: $Enums.GodName
+    maxHp: bigint | number
+    currentHp: bigint | number
+    defeatedAt?: Date | string | null
+    createdAt?: Date | string
+    attempts?: WeeklyTitanAttemptCreateNestedManyWithoutTitanInput
+    milestoneClaims?: WeeklyTitanMilestoneClaimCreateNestedManyWithoutTitanInput
+  }
+
+  export type WeeklyTitanUncheckedCreateInput = {
+    id?: string
+    weekKey: string
+    name: string
+    themeGod: $Enums.GodName
+    maxHp: bigint | number
+    currentHp: bigint | number
+    defeatedAt?: Date | string | null
+    createdAt?: Date | string
+    attempts?: WeeklyTitanAttemptUncheckedCreateNestedManyWithoutTitanInput
+    milestoneClaims?: WeeklyTitanMilestoneClaimUncheckedCreateNestedManyWithoutTitanInput
+  }
+
+  export type WeeklyTitanUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    weekKey?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    themeGod?: EnumGodNameFieldUpdateOperationsInput | $Enums.GodName
+    maxHp?: BigIntFieldUpdateOperationsInput | bigint | number
+    currentHp?: BigIntFieldUpdateOperationsInput | bigint | number
+    defeatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    attempts?: WeeklyTitanAttemptUpdateManyWithoutTitanNestedInput
+    milestoneClaims?: WeeklyTitanMilestoneClaimUpdateManyWithoutTitanNestedInput
+  }
+
+  export type WeeklyTitanUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    weekKey?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    themeGod?: EnumGodNameFieldUpdateOperationsInput | $Enums.GodName
+    maxHp?: BigIntFieldUpdateOperationsInput | bigint | number
+    currentHp?: BigIntFieldUpdateOperationsInput | bigint | number
+    defeatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    attempts?: WeeklyTitanAttemptUncheckedUpdateManyWithoutTitanNestedInput
+    milestoneClaims?: WeeklyTitanMilestoneClaimUncheckedUpdateManyWithoutTitanNestedInput
+  }
+
+  export type WeeklyTitanCreateManyInput = {
+    id?: string
+    weekKey: string
+    name: string
+    themeGod: $Enums.GodName
+    maxHp: bigint | number
+    currentHp: bigint | number
+    defeatedAt?: Date | string | null
+    createdAt?: Date | string
+  }
+
+  export type WeeklyTitanUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    weekKey?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    themeGod?: EnumGodNameFieldUpdateOperationsInput | $Enums.GodName
+    maxHp?: BigIntFieldUpdateOperationsInput | bigint | number
+    currentHp?: BigIntFieldUpdateOperationsInput | bigint | number
+    defeatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type WeeklyTitanUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    weekKey?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    themeGod?: EnumGodNameFieldUpdateOperationsInput | $Enums.GodName
+    maxHp?: BigIntFieldUpdateOperationsInput | bigint | number
+    currentHp?: BigIntFieldUpdateOperationsInput | bigint | number
+    defeatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type WeeklyTitanAttemptCreateInput = {
+    id?: string
+    damage: number
+    fightId?: string | null
+    createdAt?: Date | string
+    titan: WeeklyTitanCreateNestedOneWithoutAttemptsInput
+    brute: BruteCreateNestedOneWithoutTitanAttemptsInput
+  }
+
+  export type WeeklyTitanAttemptUncheckedCreateInput = {
+    id?: string
+    titanId: string
+    bruteId: string
+    damage: number
+    fightId?: string | null
+    createdAt?: Date | string
+  }
+
+  export type WeeklyTitanAttemptUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    damage?: IntFieldUpdateOperationsInput | number
+    fightId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    titan?: WeeklyTitanUpdateOneRequiredWithoutAttemptsNestedInput
+    brute?: BruteUpdateOneRequiredWithoutTitanAttemptsNestedInput
+  }
+
+  export type WeeklyTitanAttemptUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    titanId?: StringFieldUpdateOperationsInput | string
+    bruteId?: StringFieldUpdateOperationsInput | string
+    damage?: IntFieldUpdateOperationsInput | number
+    fightId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type WeeklyTitanAttemptCreateManyInput = {
+    id?: string
+    titanId: string
+    bruteId: string
+    damage: number
+    fightId?: string | null
+    createdAt?: Date | string
+  }
+
+  export type WeeklyTitanAttemptUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    damage?: IntFieldUpdateOperationsInput | number
+    fightId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type WeeklyTitanAttemptUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    titanId?: StringFieldUpdateOperationsInput | string
+    bruteId?: StringFieldUpdateOperationsInput | string
+    damage?: IntFieldUpdateOperationsInput | number
+    fightId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type WeeklyTitanMilestoneClaimCreateInput = {
+    milestone: number
+    claimedAt?: Date | string
+    titan: WeeklyTitanCreateNestedOneWithoutMilestoneClaimsInput
+    user: UserCreateNestedOneWithoutTitanMilestoneClaimsInput
+  }
+
+  export type WeeklyTitanMilestoneClaimUncheckedCreateInput = {
+    titanId: string
+    userId: string
+    milestone: number
+    claimedAt?: Date | string
+  }
+
+  export type WeeklyTitanMilestoneClaimUpdateInput = {
+    milestone?: IntFieldUpdateOperationsInput | number
+    claimedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    titan?: WeeklyTitanUpdateOneRequiredWithoutMilestoneClaimsNestedInput
+    user?: UserUpdateOneRequiredWithoutTitanMilestoneClaimsNestedInput
+  }
+
+  export type WeeklyTitanMilestoneClaimUncheckedUpdateInput = {
+    titanId?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    milestone?: IntFieldUpdateOperationsInput | number
+    claimedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type WeeklyTitanMilestoneClaimCreateManyInput = {
+    titanId: string
+    userId: string
+    milestone: number
+    claimedAt?: Date | string
+  }
+
+  export type WeeklyTitanMilestoneClaimUpdateManyMutationInput = {
+    milestone?: IntFieldUpdateOperationsInput | number
+    claimedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type WeeklyTitanMilestoneClaimUncheckedUpdateManyInput = {
+    titanId?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    milestone?: IntFieldUpdateOperationsInput | number
+    claimedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type BruteWorkSessionCreateInput = {
+    id?: string
+    jobKey: string
+    durationMinutes: number
+    startedAt: Date | string
+    endsAt: Date | string
+    rewardGold: number
+    claimedAt?: Date | string | null
+    createdAt?: Date | string
+    brute: BruteCreateNestedOneWithoutWorkSessionsInput
+  }
+
+  export type BruteWorkSessionUncheckedCreateInput = {
+    id?: string
+    bruteId: string
+    jobKey: string
+    durationMinutes: number
+    startedAt: Date | string
+    endsAt: Date | string
+    rewardGold: number
+    claimedAt?: Date | string | null
+    createdAt?: Date | string
+  }
+
+  export type BruteWorkSessionUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    jobKey?: StringFieldUpdateOperationsInput | string
+    durationMinutes?: IntFieldUpdateOperationsInput | number
+    startedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    endsAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    rewardGold?: IntFieldUpdateOperationsInput | number
+    claimedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    brute?: BruteUpdateOneRequiredWithoutWorkSessionsNestedInput
+  }
+
+  export type BruteWorkSessionUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    bruteId?: StringFieldUpdateOperationsInput | string
+    jobKey?: StringFieldUpdateOperationsInput | string
+    durationMinutes?: IntFieldUpdateOperationsInput | number
+    startedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    endsAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    rewardGold?: IntFieldUpdateOperationsInput | number
+    claimedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type BruteWorkSessionCreateManyInput = {
+    id?: string
+    bruteId: string
+    jobKey: string
+    durationMinutes: number
+    startedAt: Date | string
+    endsAt: Date | string
+    rewardGold: number
+    claimedAt?: Date | string | null
+    createdAt?: Date | string
+  }
+
+  export type BruteWorkSessionUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    jobKey?: StringFieldUpdateOperationsInput | string
+    durationMinutes?: IntFieldUpdateOperationsInput | number
+    startedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    endsAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    rewardGold?: IntFieldUpdateOperationsInput | number
+    claimedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type BruteWorkSessionUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    bruteId?: StringFieldUpdateOperationsInput | string
+    jobKey?: StringFieldUpdateOperationsInput | string
+    durationMinutes?: IntFieldUpdateOperationsInput | number
+    startedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    endsAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    rewardGold?: IntFieldUpdateOperationsInput | number
+    claimedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type UuidFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel>
     in?: string[] | ListStringFieldRefInput<$PrismaModel>
@@ -77467,6 +84950,14 @@ export namespace Prisma {
     not?: NestedIntFilter<$PrismaModel> | number
   }
 
+  export type StringNullableListFilter<$PrismaModel = never> = {
+    equals?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+    has?: string | StringFieldRefInput<$PrismaModel> | null
+    hasEvery?: string[] | ListStringFieldRefInput<$PrismaModel>
+    hasSome?: string[] | ListStringFieldRefInput<$PrismaModel>
+    isEmpty?: boolean
+  }
+
   export type DateTimeNullableFilter<$PrismaModel = never> = {
     equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
     in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
@@ -77476,14 +84967,6 @@ export namespace Prisma {
     gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     not?: NestedDateTimeNullableFilter<$PrismaModel> | Date | string | null
-  }
-
-  export type StringNullableListFilter<$PrismaModel = never> = {
-    equals?: string[] | ListStringFieldRefInput<$PrismaModel> | null
-    has?: string | StringFieldRefInput<$PrismaModel> | null
-    hasEvery?: string[] | ListStringFieldRefInput<$PrismaModel>
-    hasSome?: string[] | ListStringFieldRefInput<$PrismaModel>
-    isEmpty?: boolean
   }
 
   export type DateTimeFilter<$PrismaModel = never> = {
@@ -77605,6 +85088,18 @@ export namespace Prisma {
     none?: CurrencyTransactionWhereInput
   }
 
+  export type UserDailyMissionListRelationFilter = {
+    every?: UserDailyMissionWhereInput
+    some?: UserDailyMissionWhereInput
+    none?: UserDailyMissionWhereInput
+  }
+
+  export type WeeklyTitanMilestoneClaimListRelationFilter = {
+    every?: WeeklyTitanMilestoneClaimWhereInput
+    some?: WeeklyTitanMilestoneClaimWhereInput
+    none?: WeeklyTitanMilestoneClaimWhereInput
+  }
+
   export type SharedBrowserNullableScalarRelationFilter = {
     is?: SharedBrowserWhereInput | null
     isNot?: SharedBrowserWhereInput | null
@@ -77679,6 +85174,14 @@ export namespace Prisma {
     _count?: SortOrder
   }
 
+  export type UserDailyMissionOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type WeeklyTitanMilestoneClaimOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
   export type UserCountOrderByAggregateInput = {
     id?: SortOrder
     appealReference?: SortOrder
@@ -77692,6 +85195,10 @@ export namespace Prisma {
     bruteLimit?: SortOrder
     gold?: SortOrder
     diamonds?: SortOrder
+    loginStreak?: SortOrder
+    lastStreakClaimDate?: SortOrder
+    activeCellTheme?: SortOrder
+    unlockedCellThemes?: SortOrder
     fightSpeed?: SortOrder
     backgroundMusic?: SortOrder
     dinorpgDone?: SortOrder
@@ -77715,6 +85222,7 @@ export namespace Prisma {
     bruteLimit?: SortOrder
     gold?: SortOrder
     diamonds?: SortOrder
+    loginStreak?: SortOrder
     fightSpeed?: SortOrder
     transferedBrutesCount?: SortOrder
   }
@@ -77732,6 +85240,9 @@ export namespace Prisma {
     bruteLimit?: SortOrder
     gold?: SortOrder
     diamonds?: SortOrder
+    loginStreak?: SortOrder
+    lastStreakClaimDate?: SortOrder
+    activeCellTheme?: SortOrder
     fightSpeed?: SortOrder
     backgroundMusic?: SortOrder
     dinorpgDone?: SortOrder
@@ -77761,6 +85272,9 @@ export namespace Prisma {
     bruteLimit?: SortOrder
     gold?: SortOrder
     diamonds?: SortOrder
+    loginStreak?: SortOrder
+    lastStreakClaimDate?: SortOrder
+    activeCellTheme?: SortOrder
     fightSpeed?: SortOrder
     backgroundMusic?: SortOrder
     dinorpgDone?: SortOrder
@@ -77781,6 +85295,7 @@ export namespace Prisma {
     bruteLimit?: SortOrder
     gold?: SortOrder
     diamonds?: SortOrder
+    loginStreak?: SortOrder
     fightSpeed?: SortOrder
     transferedBrutesCount?: SortOrder
   }
@@ -78185,6 +85700,18 @@ export namespace Prisma {
     none?: LevelUpOfferWhereInput
   }
 
+  export type WeeklyTitanAttemptListRelationFilter = {
+    every?: WeeklyTitanAttemptWhereInput
+    some?: WeeklyTitanAttemptWhereInput
+    none?: WeeklyTitanAttemptWhereInput
+  }
+
+  export type BruteWorkSessionListRelationFilter = {
+    every?: BruteWorkSessionWhereInput
+    some?: BruteWorkSessionWhereInput
+    none?: BruteWorkSessionWhereInput
+  }
+
   export type TournamentListRelationFilter = {
     every?: TournamentWhereInput
     some?: TournamentWhereInput
@@ -78291,6 +85818,14 @@ export namespace Prisma {
     _count?: SortOrder
   }
 
+  export type WeeklyTitanAttemptOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type BruteWorkSessionOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
   export type TournamentOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
@@ -78394,6 +85929,12 @@ export namespace Prisma {
     fightsLeft?: SortOrder
     victories?: SortOrder
     losses?: SortOrder
+    rankedRating?: SortOrder
+    rankedWins?: SortOrder
+    rankedLosses?: SortOrder
+    rankedPeakRating?: SortOrder
+    equippedTitle?: SortOrder
+    unlockedTitles?: SortOrder
     opponentsGeneratedAt?: SortOrder
     canRankUpSince?: SortOrder
     favorite?: SortOrder
@@ -78429,6 +85970,10 @@ export namespace Prisma {
     fightsLeft?: SortOrder
     victories?: SortOrder
     losses?: SortOrder
+    rankedRating?: SortOrder
+    rankedWins?: SortOrder
+    rankedLosses?: SortOrder
+    rankedPeakRating?: SortOrder
     tournamentWins?: SortOrder
     resets?: SortOrder
   }
@@ -78483,6 +86028,11 @@ export namespace Prisma {
     fightsLeft?: SortOrder
     victories?: SortOrder
     losses?: SortOrder
+    rankedRating?: SortOrder
+    rankedWins?: SortOrder
+    rankedLosses?: SortOrder
+    rankedPeakRating?: SortOrder
+    equippedTitle?: SortOrder
     opponentsGeneratedAt?: SortOrder
     canRankUpSince?: SortOrder
     favorite?: SortOrder
@@ -78543,6 +86093,11 @@ export namespace Prisma {
     fightsLeft?: SortOrder
     victories?: SortOrder
     losses?: SortOrder
+    rankedRating?: SortOrder
+    rankedWins?: SortOrder
+    rankedLosses?: SortOrder
+    rankedPeakRating?: SortOrder
+    equippedTitle?: SortOrder
     opponentsGeneratedAt?: SortOrder
     canRankUpSince?: SortOrder
     favorite?: SortOrder
@@ -78578,6 +86133,10 @@ export namespace Prisma {
     fightsLeft?: SortOrder
     victories?: SortOrder
     losses?: SortOrder
+    rankedRating?: SortOrder
+    rankedWins?: SortOrder
+    rankedLosses?: SortOrder
+    rankedPeakRating?: SortOrder
     tournamentWins?: SortOrder
     resets?: SortOrder
   }
@@ -81042,6 +88601,260 @@ export namespace Prisma {
     _max?: NestedEnumGodNameFilter<$PrismaModel>
   }
 
+  export type UserDailyMissionUserIdDateKeyMissionKeyCompoundUniqueInput = {
+    userId: string
+    dateKey: string
+    missionKey: string
+  }
+
+  export type UserDailyMissionCountOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    dateKey?: SortOrder
+    missionKey?: SortOrder
+    target?: SortOrder
+    progress?: SortOrder
+    rewardGold?: SortOrder
+    rewardDiamonds?: SortOrder
+    claimedAt?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type UserDailyMissionAvgOrderByAggregateInput = {
+    target?: SortOrder
+    progress?: SortOrder
+    rewardGold?: SortOrder
+    rewardDiamonds?: SortOrder
+  }
+
+  export type UserDailyMissionMaxOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    dateKey?: SortOrder
+    missionKey?: SortOrder
+    target?: SortOrder
+    progress?: SortOrder
+    rewardGold?: SortOrder
+    rewardDiamonds?: SortOrder
+    claimedAt?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type UserDailyMissionMinOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    dateKey?: SortOrder
+    missionKey?: SortOrder
+    target?: SortOrder
+    progress?: SortOrder
+    rewardGold?: SortOrder
+    rewardDiamonds?: SortOrder
+    claimedAt?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type UserDailyMissionSumOrderByAggregateInput = {
+    target?: SortOrder
+    progress?: SortOrder
+    rewardGold?: SortOrder
+    rewardDiamonds?: SortOrder
+  }
+
+  export type BigIntFilter<$PrismaModel = never> = {
+    equals?: bigint | number | BigIntFieldRefInput<$PrismaModel>
+    in?: bigint[] | number[] | ListBigIntFieldRefInput<$PrismaModel>
+    notIn?: bigint[] | number[] | ListBigIntFieldRefInput<$PrismaModel>
+    lt?: bigint | number | BigIntFieldRefInput<$PrismaModel>
+    lte?: bigint | number | BigIntFieldRefInput<$PrismaModel>
+    gt?: bigint | number | BigIntFieldRefInput<$PrismaModel>
+    gte?: bigint | number | BigIntFieldRefInput<$PrismaModel>
+    not?: NestedBigIntFilter<$PrismaModel> | bigint | number
+  }
+
+  export type WeeklyTitanCountOrderByAggregateInput = {
+    id?: SortOrder
+    weekKey?: SortOrder
+    name?: SortOrder
+    themeGod?: SortOrder
+    maxHp?: SortOrder
+    currentHp?: SortOrder
+    defeatedAt?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type WeeklyTitanAvgOrderByAggregateInput = {
+    maxHp?: SortOrder
+    currentHp?: SortOrder
+  }
+
+  export type WeeklyTitanMaxOrderByAggregateInput = {
+    id?: SortOrder
+    weekKey?: SortOrder
+    name?: SortOrder
+    themeGod?: SortOrder
+    maxHp?: SortOrder
+    currentHp?: SortOrder
+    defeatedAt?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type WeeklyTitanMinOrderByAggregateInput = {
+    id?: SortOrder
+    weekKey?: SortOrder
+    name?: SortOrder
+    themeGod?: SortOrder
+    maxHp?: SortOrder
+    currentHp?: SortOrder
+    defeatedAt?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type WeeklyTitanSumOrderByAggregateInput = {
+    maxHp?: SortOrder
+    currentHp?: SortOrder
+  }
+
+  export type BigIntWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: bigint | number | BigIntFieldRefInput<$PrismaModel>
+    in?: bigint[] | number[] | ListBigIntFieldRefInput<$PrismaModel>
+    notIn?: bigint[] | number[] | ListBigIntFieldRefInput<$PrismaModel>
+    lt?: bigint | number | BigIntFieldRefInput<$PrismaModel>
+    lte?: bigint | number | BigIntFieldRefInput<$PrismaModel>
+    gt?: bigint | number | BigIntFieldRefInput<$PrismaModel>
+    gte?: bigint | number | BigIntFieldRefInput<$PrismaModel>
+    not?: NestedBigIntWithAggregatesFilter<$PrismaModel> | bigint | number
+    _count?: NestedIntFilter<$PrismaModel>
+    _avg?: NestedFloatFilter<$PrismaModel>
+    _sum?: NestedBigIntFilter<$PrismaModel>
+    _min?: NestedBigIntFilter<$PrismaModel>
+    _max?: NestedBigIntFilter<$PrismaModel>
+  }
+
+  export type WeeklyTitanScalarRelationFilter = {
+    is?: WeeklyTitanWhereInput
+    isNot?: WeeklyTitanWhereInput
+  }
+
+  export type WeeklyTitanAttemptCountOrderByAggregateInput = {
+    id?: SortOrder
+    titanId?: SortOrder
+    bruteId?: SortOrder
+    damage?: SortOrder
+    fightId?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type WeeklyTitanAttemptAvgOrderByAggregateInput = {
+    damage?: SortOrder
+  }
+
+  export type WeeklyTitanAttemptMaxOrderByAggregateInput = {
+    id?: SortOrder
+    titanId?: SortOrder
+    bruteId?: SortOrder
+    damage?: SortOrder
+    fightId?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type WeeklyTitanAttemptMinOrderByAggregateInput = {
+    id?: SortOrder
+    titanId?: SortOrder
+    bruteId?: SortOrder
+    damage?: SortOrder
+    fightId?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type WeeklyTitanAttemptSumOrderByAggregateInput = {
+    damage?: SortOrder
+  }
+
+  export type WeeklyTitanMilestoneClaimTitanIdUserIdMilestoneCompoundUniqueInput = {
+    titanId: string
+    userId: string
+    milestone: number
+  }
+
+  export type WeeklyTitanMilestoneClaimCountOrderByAggregateInput = {
+    titanId?: SortOrder
+    userId?: SortOrder
+    milestone?: SortOrder
+    claimedAt?: SortOrder
+  }
+
+  export type WeeklyTitanMilestoneClaimAvgOrderByAggregateInput = {
+    milestone?: SortOrder
+  }
+
+  export type WeeklyTitanMilestoneClaimMaxOrderByAggregateInput = {
+    titanId?: SortOrder
+    userId?: SortOrder
+    milestone?: SortOrder
+    claimedAt?: SortOrder
+  }
+
+  export type WeeklyTitanMilestoneClaimMinOrderByAggregateInput = {
+    titanId?: SortOrder
+    userId?: SortOrder
+    milestone?: SortOrder
+    claimedAt?: SortOrder
+  }
+
+  export type WeeklyTitanMilestoneClaimSumOrderByAggregateInput = {
+    milestone?: SortOrder
+  }
+
+  export type BruteWorkSessionCountOrderByAggregateInput = {
+    id?: SortOrder
+    bruteId?: SortOrder
+    jobKey?: SortOrder
+    durationMinutes?: SortOrder
+    startedAt?: SortOrder
+    endsAt?: SortOrder
+    rewardGold?: SortOrder
+    claimedAt?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type BruteWorkSessionAvgOrderByAggregateInput = {
+    durationMinutes?: SortOrder
+    rewardGold?: SortOrder
+  }
+
+  export type BruteWorkSessionMaxOrderByAggregateInput = {
+    id?: SortOrder
+    bruteId?: SortOrder
+    jobKey?: SortOrder
+    durationMinutes?: SortOrder
+    startedAt?: SortOrder
+    endsAt?: SortOrder
+    rewardGold?: SortOrder
+    claimedAt?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type BruteWorkSessionMinOrderByAggregateInput = {
+    id?: SortOrder
+    bruteId?: SortOrder
+    jobKey?: SortOrder
+    durationMinutes?: SortOrder
+    startedAt?: SortOrder
+    endsAt?: SortOrder
+    rewardGold?: SortOrder
+    claimedAt?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type BruteWorkSessionSumOrderByAggregateInput = {
+    durationMinutes?: SortOrder
+    rewardGold?: SortOrder
+  }
+
+  export type UserCreateunlockedCellThemesInput = {
+    set: string[]
+  }
+
   export type UserCreateipsInput = {
     set: string[]
   }
@@ -81177,6 +88990,20 @@ export namespace Prisma {
     connect?: CurrencyTransactionWhereUniqueInput | CurrencyTransactionWhereUniqueInput[]
   }
 
+  export type UserDailyMissionCreateNestedManyWithoutUserInput = {
+    create?: XOR<UserDailyMissionCreateWithoutUserInput, UserDailyMissionUncheckedCreateWithoutUserInput> | UserDailyMissionCreateWithoutUserInput[] | UserDailyMissionUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: UserDailyMissionCreateOrConnectWithoutUserInput | UserDailyMissionCreateOrConnectWithoutUserInput[]
+    createMany?: UserDailyMissionCreateManyUserInputEnvelope
+    connect?: UserDailyMissionWhereUniqueInput | UserDailyMissionWhereUniqueInput[]
+  }
+
+  export type WeeklyTitanMilestoneClaimCreateNestedManyWithoutUserInput = {
+    create?: XOR<WeeklyTitanMilestoneClaimCreateWithoutUserInput, WeeklyTitanMilestoneClaimUncheckedCreateWithoutUserInput> | WeeklyTitanMilestoneClaimCreateWithoutUserInput[] | WeeklyTitanMilestoneClaimUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: WeeklyTitanMilestoneClaimCreateOrConnectWithoutUserInput | WeeklyTitanMilestoneClaimCreateOrConnectWithoutUserInput[]
+    createMany?: WeeklyTitanMilestoneClaimCreateManyUserInputEnvelope
+    connect?: WeeklyTitanMilestoneClaimWhereUniqueInput | WeeklyTitanMilestoneClaimWhereUniqueInput[]
+  }
+
   export type SharedBrowserCreateNestedOneWithoutUsersInput = {
     create?: XOR<SharedBrowserCreateWithoutUsersInput, SharedBrowserUncheckedCreateWithoutUsersInput>
     connectOrCreate?: SharedBrowserCreateOrConnectWithoutUsersInput
@@ -81306,6 +89133,20 @@ export namespace Prisma {
     connect?: CurrencyTransactionWhereUniqueInput | CurrencyTransactionWhereUniqueInput[]
   }
 
+  export type UserDailyMissionUncheckedCreateNestedManyWithoutUserInput = {
+    create?: XOR<UserDailyMissionCreateWithoutUserInput, UserDailyMissionUncheckedCreateWithoutUserInput> | UserDailyMissionCreateWithoutUserInput[] | UserDailyMissionUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: UserDailyMissionCreateOrConnectWithoutUserInput | UserDailyMissionCreateOrConnectWithoutUserInput[]
+    createMany?: UserDailyMissionCreateManyUserInputEnvelope
+    connect?: UserDailyMissionWhereUniqueInput | UserDailyMissionWhereUniqueInput[]
+  }
+
+  export type WeeklyTitanMilestoneClaimUncheckedCreateNestedManyWithoutUserInput = {
+    create?: XOR<WeeklyTitanMilestoneClaimCreateWithoutUserInput, WeeklyTitanMilestoneClaimUncheckedCreateWithoutUserInput> | WeeklyTitanMilestoneClaimCreateWithoutUserInput[] | WeeklyTitanMilestoneClaimUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: WeeklyTitanMilestoneClaimCreateOrConnectWithoutUserInput | WeeklyTitanMilestoneClaimCreateOrConnectWithoutUserInput[]
+    createMany?: WeeklyTitanMilestoneClaimCreateManyUserInputEnvelope
+    connect?: WeeklyTitanMilestoneClaimWhereUniqueInput | WeeklyTitanMilestoneClaimWhereUniqueInput[]
+  }
+
   export type StringFieldUpdateOperationsInput = {
     set?: string
   }
@@ -81328,6 +89169,11 @@ export namespace Prisma {
     decrement?: number
     multiply?: number
     divide?: number
+  }
+
+  export type UserUpdateunlockedCellThemesInput = {
+    set?: string[]
+    push?: string | string[]
   }
 
   export type NullableDateTimeFieldUpdateOperationsInput = {
@@ -81602,6 +89448,34 @@ export namespace Prisma {
     deleteMany?: CurrencyTransactionScalarWhereInput | CurrencyTransactionScalarWhereInput[]
   }
 
+  export type UserDailyMissionUpdateManyWithoutUserNestedInput = {
+    create?: XOR<UserDailyMissionCreateWithoutUserInput, UserDailyMissionUncheckedCreateWithoutUserInput> | UserDailyMissionCreateWithoutUserInput[] | UserDailyMissionUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: UserDailyMissionCreateOrConnectWithoutUserInput | UserDailyMissionCreateOrConnectWithoutUserInput[]
+    upsert?: UserDailyMissionUpsertWithWhereUniqueWithoutUserInput | UserDailyMissionUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: UserDailyMissionCreateManyUserInputEnvelope
+    set?: UserDailyMissionWhereUniqueInput | UserDailyMissionWhereUniqueInput[]
+    disconnect?: UserDailyMissionWhereUniqueInput | UserDailyMissionWhereUniqueInput[]
+    delete?: UserDailyMissionWhereUniqueInput | UserDailyMissionWhereUniqueInput[]
+    connect?: UserDailyMissionWhereUniqueInput | UserDailyMissionWhereUniqueInput[]
+    update?: UserDailyMissionUpdateWithWhereUniqueWithoutUserInput | UserDailyMissionUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: UserDailyMissionUpdateManyWithWhereWithoutUserInput | UserDailyMissionUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: UserDailyMissionScalarWhereInput | UserDailyMissionScalarWhereInput[]
+  }
+
+  export type WeeklyTitanMilestoneClaimUpdateManyWithoutUserNestedInput = {
+    create?: XOR<WeeklyTitanMilestoneClaimCreateWithoutUserInput, WeeklyTitanMilestoneClaimUncheckedCreateWithoutUserInput> | WeeklyTitanMilestoneClaimCreateWithoutUserInput[] | WeeklyTitanMilestoneClaimUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: WeeklyTitanMilestoneClaimCreateOrConnectWithoutUserInput | WeeklyTitanMilestoneClaimCreateOrConnectWithoutUserInput[]
+    upsert?: WeeklyTitanMilestoneClaimUpsertWithWhereUniqueWithoutUserInput | WeeklyTitanMilestoneClaimUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: WeeklyTitanMilestoneClaimCreateManyUserInputEnvelope
+    set?: WeeklyTitanMilestoneClaimWhereUniqueInput | WeeklyTitanMilestoneClaimWhereUniqueInput[]
+    disconnect?: WeeklyTitanMilestoneClaimWhereUniqueInput | WeeklyTitanMilestoneClaimWhereUniqueInput[]
+    delete?: WeeklyTitanMilestoneClaimWhereUniqueInput | WeeklyTitanMilestoneClaimWhereUniqueInput[]
+    connect?: WeeklyTitanMilestoneClaimWhereUniqueInput | WeeklyTitanMilestoneClaimWhereUniqueInput[]
+    update?: WeeklyTitanMilestoneClaimUpdateWithWhereUniqueWithoutUserInput | WeeklyTitanMilestoneClaimUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: WeeklyTitanMilestoneClaimUpdateManyWithWhereWithoutUserInput | WeeklyTitanMilestoneClaimUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: WeeklyTitanMilestoneClaimScalarWhereInput | WeeklyTitanMilestoneClaimScalarWhereInput[]
+  }
+
   export type SharedBrowserUpdateOneWithoutUsersNestedInput = {
     create?: XOR<SharedBrowserCreateWithoutUsersInput, SharedBrowserUncheckedCreateWithoutUsersInput>
     connectOrCreate?: SharedBrowserCreateOrConnectWithoutUsersInput
@@ -81861,6 +89735,34 @@ export namespace Prisma {
     deleteMany?: CurrencyTransactionScalarWhereInput | CurrencyTransactionScalarWhereInput[]
   }
 
+  export type UserDailyMissionUncheckedUpdateManyWithoutUserNestedInput = {
+    create?: XOR<UserDailyMissionCreateWithoutUserInput, UserDailyMissionUncheckedCreateWithoutUserInput> | UserDailyMissionCreateWithoutUserInput[] | UserDailyMissionUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: UserDailyMissionCreateOrConnectWithoutUserInput | UserDailyMissionCreateOrConnectWithoutUserInput[]
+    upsert?: UserDailyMissionUpsertWithWhereUniqueWithoutUserInput | UserDailyMissionUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: UserDailyMissionCreateManyUserInputEnvelope
+    set?: UserDailyMissionWhereUniqueInput | UserDailyMissionWhereUniqueInput[]
+    disconnect?: UserDailyMissionWhereUniqueInput | UserDailyMissionWhereUniqueInput[]
+    delete?: UserDailyMissionWhereUniqueInput | UserDailyMissionWhereUniqueInput[]
+    connect?: UserDailyMissionWhereUniqueInput | UserDailyMissionWhereUniqueInput[]
+    update?: UserDailyMissionUpdateWithWhereUniqueWithoutUserInput | UserDailyMissionUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: UserDailyMissionUpdateManyWithWhereWithoutUserInput | UserDailyMissionUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: UserDailyMissionScalarWhereInput | UserDailyMissionScalarWhereInput[]
+  }
+
+  export type WeeklyTitanMilestoneClaimUncheckedUpdateManyWithoutUserNestedInput = {
+    create?: XOR<WeeklyTitanMilestoneClaimCreateWithoutUserInput, WeeklyTitanMilestoneClaimUncheckedCreateWithoutUserInput> | WeeklyTitanMilestoneClaimCreateWithoutUserInput[] | WeeklyTitanMilestoneClaimUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: WeeklyTitanMilestoneClaimCreateOrConnectWithoutUserInput | WeeklyTitanMilestoneClaimCreateOrConnectWithoutUserInput[]
+    upsert?: WeeklyTitanMilestoneClaimUpsertWithWhereUniqueWithoutUserInput | WeeklyTitanMilestoneClaimUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: WeeklyTitanMilestoneClaimCreateManyUserInputEnvelope
+    set?: WeeklyTitanMilestoneClaimWhereUniqueInput | WeeklyTitanMilestoneClaimWhereUniqueInput[]
+    disconnect?: WeeklyTitanMilestoneClaimWhereUniqueInput | WeeklyTitanMilestoneClaimWhereUniqueInput[]
+    delete?: WeeklyTitanMilestoneClaimWhereUniqueInput | WeeklyTitanMilestoneClaimWhereUniqueInput[]
+    connect?: WeeklyTitanMilestoneClaimWhereUniqueInput | WeeklyTitanMilestoneClaimWhereUniqueInput[]
+    update?: WeeklyTitanMilestoneClaimUpdateWithWhereUniqueWithoutUserInput | WeeklyTitanMilestoneClaimUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: WeeklyTitanMilestoneClaimUpdateManyWithWhereWithoutUserInput | WeeklyTitanMilestoneClaimUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: WeeklyTitanMilestoneClaimScalarWhereInput | WeeklyTitanMilestoneClaimScalarWhereInput[]
+  }
+
   export type UserCreateNestedOneWithoutAccountActivitySamplesInput = {
     create?: XOR<UserCreateWithoutAccountActivitySamplesInput, UserUncheckedCreateWithoutAccountActivitySamplesInput>
     connectOrCreate?: UserCreateOrConnectWithoutAccountActivitySamplesInput
@@ -81969,6 +89871,10 @@ export namespace Prisma {
     set: $Enums.PetName[]
   }
 
+  export type BruteCreateunlockedTitlesInput = {
+    set: string[]
+  }
+
   export type UserCreateNestedOneWithoutBrutesInput = {
     create?: XOR<UserCreateWithoutBrutesInput, UserUncheckedCreateWithoutBrutesInput>
     connectOrCreate?: UserCreateOrConnectWithoutBrutesInput
@@ -82041,6 +89947,20 @@ export namespace Prisma {
     connectOrCreate?: LevelUpOfferCreateOrConnectWithoutBruteInput | LevelUpOfferCreateOrConnectWithoutBruteInput[]
     createMany?: LevelUpOfferCreateManyBruteInputEnvelope
     connect?: LevelUpOfferWhereUniqueInput | LevelUpOfferWhereUniqueInput[]
+  }
+
+  export type WeeklyTitanAttemptCreateNestedManyWithoutBruteInput = {
+    create?: XOR<WeeklyTitanAttemptCreateWithoutBruteInput, WeeklyTitanAttemptUncheckedCreateWithoutBruteInput> | WeeklyTitanAttemptCreateWithoutBruteInput[] | WeeklyTitanAttemptUncheckedCreateWithoutBruteInput[]
+    connectOrCreate?: WeeklyTitanAttemptCreateOrConnectWithoutBruteInput | WeeklyTitanAttemptCreateOrConnectWithoutBruteInput[]
+    createMany?: WeeklyTitanAttemptCreateManyBruteInputEnvelope
+    connect?: WeeklyTitanAttemptWhereUniqueInput | WeeklyTitanAttemptWhereUniqueInput[]
+  }
+
+  export type BruteWorkSessionCreateNestedManyWithoutBruteInput = {
+    create?: XOR<BruteWorkSessionCreateWithoutBruteInput, BruteWorkSessionUncheckedCreateWithoutBruteInput> | BruteWorkSessionCreateWithoutBruteInput[] | BruteWorkSessionUncheckedCreateWithoutBruteInput[]
+    connectOrCreate?: BruteWorkSessionCreateOrConnectWithoutBruteInput | BruteWorkSessionCreateOrConnectWithoutBruteInput[]
+    createMany?: BruteWorkSessionCreateManyBruteInputEnvelope
+    connect?: BruteWorkSessionWhereUniqueInput | BruteWorkSessionWhereUniqueInput[]
   }
 
   export type TournamentCreateNestedManyWithoutParticipantsInput = {
@@ -82269,6 +90189,20 @@ export namespace Prisma {
     connect?: LevelUpOfferWhereUniqueInput | LevelUpOfferWhereUniqueInput[]
   }
 
+  export type WeeklyTitanAttemptUncheckedCreateNestedManyWithoutBruteInput = {
+    create?: XOR<WeeklyTitanAttemptCreateWithoutBruteInput, WeeklyTitanAttemptUncheckedCreateWithoutBruteInput> | WeeklyTitanAttemptCreateWithoutBruteInput[] | WeeklyTitanAttemptUncheckedCreateWithoutBruteInput[]
+    connectOrCreate?: WeeklyTitanAttemptCreateOrConnectWithoutBruteInput | WeeklyTitanAttemptCreateOrConnectWithoutBruteInput[]
+    createMany?: WeeklyTitanAttemptCreateManyBruteInputEnvelope
+    connect?: WeeklyTitanAttemptWhereUniqueInput | WeeklyTitanAttemptWhereUniqueInput[]
+  }
+
+  export type BruteWorkSessionUncheckedCreateNestedManyWithoutBruteInput = {
+    create?: XOR<BruteWorkSessionCreateWithoutBruteInput, BruteWorkSessionUncheckedCreateWithoutBruteInput> | BruteWorkSessionCreateWithoutBruteInput[] | BruteWorkSessionUncheckedCreateWithoutBruteInput[]
+    connectOrCreate?: BruteWorkSessionCreateOrConnectWithoutBruteInput | BruteWorkSessionCreateOrConnectWithoutBruteInput[]
+    createMany?: BruteWorkSessionCreateManyBruteInputEnvelope
+    connect?: BruteWorkSessionWhereUniqueInput | BruteWorkSessionWhereUniqueInput[]
+  }
+
   export type TournamentUncheckedCreateNestedManyWithoutParticipantsInput = {
     create?: XOR<TournamentCreateWithoutParticipantsInput, TournamentUncheckedCreateWithoutParticipantsInput> | TournamentCreateWithoutParticipantsInput[] | TournamentUncheckedCreateWithoutParticipantsInput[]
     connectOrCreate?: TournamentCreateOrConnectWithoutParticipantsInput | TournamentCreateOrConnectWithoutParticipantsInput[]
@@ -82482,6 +90416,11 @@ export namespace Prisma {
     push?: $Enums.PetName | $Enums.PetName[]
   }
 
+  export type BruteUpdateunlockedTitlesInput = {
+    set?: string[]
+    push?: string | string[]
+  }
+
   export type UserUpdateOneWithoutBrutesNestedInput = {
     create?: XOR<UserCreateWithoutBrutesInput, UserUncheckedCreateWithoutBrutesInput>
     connectOrCreate?: UserCreateOrConnectWithoutBrutesInput
@@ -82622,6 +90561,34 @@ export namespace Prisma {
     update?: LevelUpOfferUpdateWithWhereUniqueWithoutBruteInput | LevelUpOfferUpdateWithWhereUniqueWithoutBruteInput[]
     updateMany?: LevelUpOfferUpdateManyWithWhereWithoutBruteInput | LevelUpOfferUpdateManyWithWhereWithoutBruteInput[]
     deleteMany?: LevelUpOfferScalarWhereInput | LevelUpOfferScalarWhereInput[]
+  }
+
+  export type WeeklyTitanAttemptUpdateManyWithoutBruteNestedInput = {
+    create?: XOR<WeeklyTitanAttemptCreateWithoutBruteInput, WeeklyTitanAttemptUncheckedCreateWithoutBruteInput> | WeeklyTitanAttemptCreateWithoutBruteInput[] | WeeklyTitanAttemptUncheckedCreateWithoutBruteInput[]
+    connectOrCreate?: WeeklyTitanAttemptCreateOrConnectWithoutBruteInput | WeeklyTitanAttemptCreateOrConnectWithoutBruteInput[]
+    upsert?: WeeklyTitanAttemptUpsertWithWhereUniqueWithoutBruteInput | WeeklyTitanAttemptUpsertWithWhereUniqueWithoutBruteInput[]
+    createMany?: WeeklyTitanAttemptCreateManyBruteInputEnvelope
+    set?: WeeklyTitanAttemptWhereUniqueInput | WeeklyTitanAttemptWhereUniqueInput[]
+    disconnect?: WeeklyTitanAttemptWhereUniqueInput | WeeklyTitanAttemptWhereUniqueInput[]
+    delete?: WeeklyTitanAttemptWhereUniqueInput | WeeklyTitanAttemptWhereUniqueInput[]
+    connect?: WeeklyTitanAttemptWhereUniqueInput | WeeklyTitanAttemptWhereUniqueInput[]
+    update?: WeeklyTitanAttemptUpdateWithWhereUniqueWithoutBruteInput | WeeklyTitanAttemptUpdateWithWhereUniqueWithoutBruteInput[]
+    updateMany?: WeeklyTitanAttemptUpdateManyWithWhereWithoutBruteInput | WeeklyTitanAttemptUpdateManyWithWhereWithoutBruteInput[]
+    deleteMany?: WeeklyTitanAttemptScalarWhereInput | WeeklyTitanAttemptScalarWhereInput[]
+  }
+
+  export type BruteWorkSessionUpdateManyWithoutBruteNestedInput = {
+    create?: XOR<BruteWorkSessionCreateWithoutBruteInput, BruteWorkSessionUncheckedCreateWithoutBruteInput> | BruteWorkSessionCreateWithoutBruteInput[] | BruteWorkSessionUncheckedCreateWithoutBruteInput[]
+    connectOrCreate?: BruteWorkSessionCreateOrConnectWithoutBruteInput | BruteWorkSessionCreateOrConnectWithoutBruteInput[]
+    upsert?: BruteWorkSessionUpsertWithWhereUniqueWithoutBruteInput | BruteWorkSessionUpsertWithWhereUniqueWithoutBruteInput[]
+    createMany?: BruteWorkSessionCreateManyBruteInputEnvelope
+    set?: BruteWorkSessionWhereUniqueInput | BruteWorkSessionWhereUniqueInput[]
+    disconnect?: BruteWorkSessionWhereUniqueInput | BruteWorkSessionWhereUniqueInput[]
+    delete?: BruteWorkSessionWhereUniqueInput | BruteWorkSessionWhereUniqueInput[]
+    connect?: BruteWorkSessionWhereUniqueInput | BruteWorkSessionWhereUniqueInput[]
+    update?: BruteWorkSessionUpdateWithWhereUniqueWithoutBruteInput | BruteWorkSessionUpdateWithWhereUniqueWithoutBruteInput[]
+    updateMany?: BruteWorkSessionUpdateManyWithWhereWithoutBruteInput | BruteWorkSessionUpdateManyWithWhereWithoutBruteInput[]
+    deleteMany?: BruteWorkSessionScalarWhereInput | BruteWorkSessionScalarWhereInput[]
   }
 
   export type TournamentUpdateManyWithoutParticipantsNestedInput = {
@@ -83068,6 +91035,34 @@ export namespace Prisma {
     update?: LevelUpOfferUpdateWithWhereUniqueWithoutBruteInput | LevelUpOfferUpdateWithWhereUniqueWithoutBruteInput[]
     updateMany?: LevelUpOfferUpdateManyWithWhereWithoutBruteInput | LevelUpOfferUpdateManyWithWhereWithoutBruteInput[]
     deleteMany?: LevelUpOfferScalarWhereInput | LevelUpOfferScalarWhereInput[]
+  }
+
+  export type WeeklyTitanAttemptUncheckedUpdateManyWithoutBruteNestedInput = {
+    create?: XOR<WeeklyTitanAttemptCreateWithoutBruteInput, WeeklyTitanAttemptUncheckedCreateWithoutBruteInput> | WeeklyTitanAttemptCreateWithoutBruteInput[] | WeeklyTitanAttemptUncheckedCreateWithoutBruteInput[]
+    connectOrCreate?: WeeklyTitanAttemptCreateOrConnectWithoutBruteInput | WeeklyTitanAttemptCreateOrConnectWithoutBruteInput[]
+    upsert?: WeeklyTitanAttemptUpsertWithWhereUniqueWithoutBruteInput | WeeklyTitanAttemptUpsertWithWhereUniqueWithoutBruteInput[]
+    createMany?: WeeklyTitanAttemptCreateManyBruteInputEnvelope
+    set?: WeeklyTitanAttemptWhereUniqueInput | WeeklyTitanAttemptWhereUniqueInput[]
+    disconnect?: WeeklyTitanAttemptWhereUniqueInput | WeeklyTitanAttemptWhereUniqueInput[]
+    delete?: WeeklyTitanAttemptWhereUniqueInput | WeeklyTitanAttemptWhereUniqueInput[]
+    connect?: WeeklyTitanAttemptWhereUniqueInput | WeeklyTitanAttemptWhereUniqueInput[]
+    update?: WeeklyTitanAttemptUpdateWithWhereUniqueWithoutBruteInput | WeeklyTitanAttemptUpdateWithWhereUniqueWithoutBruteInput[]
+    updateMany?: WeeklyTitanAttemptUpdateManyWithWhereWithoutBruteInput | WeeklyTitanAttemptUpdateManyWithWhereWithoutBruteInput[]
+    deleteMany?: WeeklyTitanAttemptScalarWhereInput | WeeklyTitanAttemptScalarWhereInput[]
+  }
+
+  export type BruteWorkSessionUncheckedUpdateManyWithoutBruteNestedInput = {
+    create?: XOR<BruteWorkSessionCreateWithoutBruteInput, BruteWorkSessionUncheckedCreateWithoutBruteInput> | BruteWorkSessionCreateWithoutBruteInput[] | BruteWorkSessionUncheckedCreateWithoutBruteInput[]
+    connectOrCreate?: BruteWorkSessionCreateOrConnectWithoutBruteInput | BruteWorkSessionCreateOrConnectWithoutBruteInput[]
+    upsert?: BruteWorkSessionUpsertWithWhereUniqueWithoutBruteInput | BruteWorkSessionUpsertWithWhereUniqueWithoutBruteInput[]
+    createMany?: BruteWorkSessionCreateManyBruteInputEnvelope
+    set?: BruteWorkSessionWhereUniqueInput | BruteWorkSessionWhereUniqueInput[]
+    disconnect?: BruteWorkSessionWhereUniqueInput | BruteWorkSessionWhereUniqueInput[]
+    delete?: BruteWorkSessionWhereUniqueInput | BruteWorkSessionWhereUniqueInput[]
+    connect?: BruteWorkSessionWhereUniqueInput | BruteWorkSessionWhereUniqueInput[]
+    update?: BruteWorkSessionUpdateWithWhereUniqueWithoutBruteInput | BruteWorkSessionUpdateWithWhereUniqueWithoutBruteInput[]
+    updateMany?: BruteWorkSessionUpdateManyWithWhereWithoutBruteInput | BruteWorkSessionUpdateManyWithWhereWithoutBruteInput[]
+    deleteMany?: BruteWorkSessionScalarWhereInput | BruteWorkSessionScalarWhereInput[]
   }
 
   export type TournamentUncheckedUpdateManyWithoutParticipantsNestedInput = {
@@ -85364,6 +93359,182 @@ export namespace Prisma {
     update?: XOR<XOR<BruteUpdateToOneWithWhereWithoutGodProgressInput, BruteUpdateWithoutGodProgressInput>, BruteUncheckedUpdateWithoutGodProgressInput>
   }
 
+  export type UserCreateNestedOneWithoutDailyMissionsInput = {
+    create?: XOR<UserCreateWithoutDailyMissionsInput, UserUncheckedCreateWithoutDailyMissionsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutDailyMissionsInput
+    connect?: UserWhereUniqueInput
+  }
+
+  export type UserUpdateOneRequiredWithoutDailyMissionsNestedInput = {
+    create?: XOR<UserCreateWithoutDailyMissionsInput, UserUncheckedCreateWithoutDailyMissionsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutDailyMissionsInput
+    upsert?: UserUpsertWithoutDailyMissionsInput
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutDailyMissionsInput, UserUpdateWithoutDailyMissionsInput>, UserUncheckedUpdateWithoutDailyMissionsInput>
+  }
+
+  export type WeeklyTitanAttemptCreateNestedManyWithoutTitanInput = {
+    create?: XOR<WeeklyTitanAttemptCreateWithoutTitanInput, WeeklyTitanAttemptUncheckedCreateWithoutTitanInput> | WeeklyTitanAttemptCreateWithoutTitanInput[] | WeeklyTitanAttemptUncheckedCreateWithoutTitanInput[]
+    connectOrCreate?: WeeklyTitanAttemptCreateOrConnectWithoutTitanInput | WeeklyTitanAttemptCreateOrConnectWithoutTitanInput[]
+    createMany?: WeeklyTitanAttemptCreateManyTitanInputEnvelope
+    connect?: WeeklyTitanAttemptWhereUniqueInput | WeeklyTitanAttemptWhereUniqueInput[]
+  }
+
+  export type WeeklyTitanMilestoneClaimCreateNestedManyWithoutTitanInput = {
+    create?: XOR<WeeklyTitanMilestoneClaimCreateWithoutTitanInput, WeeklyTitanMilestoneClaimUncheckedCreateWithoutTitanInput> | WeeklyTitanMilestoneClaimCreateWithoutTitanInput[] | WeeklyTitanMilestoneClaimUncheckedCreateWithoutTitanInput[]
+    connectOrCreate?: WeeklyTitanMilestoneClaimCreateOrConnectWithoutTitanInput | WeeklyTitanMilestoneClaimCreateOrConnectWithoutTitanInput[]
+    createMany?: WeeklyTitanMilestoneClaimCreateManyTitanInputEnvelope
+    connect?: WeeklyTitanMilestoneClaimWhereUniqueInput | WeeklyTitanMilestoneClaimWhereUniqueInput[]
+  }
+
+  export type WeeklyTitanAttemptUncheckedCreateNestedManyWithoutTitanInput = {
+    create?: XOR<WeeklyTitanAttemptCreateWithoutTitanInput, WeeklyTitanAttemptUncheckedCreateWithoutTitanInput> | WeeklyTitanAttemptCreateWithoutTitanInput[] | WeeklyTitanAttemptUncheckedCreateWithoutTitanInput[]
+    connectOrCreate?: WeeklyTitanAttemptCreateOrConnectWithoutTitanInput | WeeklyTitanAttemptCreateOrConnectWithoutTitanInput[]
+    createMany?: WeeklyTitanAttemptCreateManyTitanInputEnvelope
+    connect?: WeeklyTitanAttemptWhereUniqueInput | WeeklyTitanAttemptWhereUniqueInput[]
+  }
+
+  export type WeeklyTitanMilestoneClaimUncheckedCreateNestedManyWithoutTitanInput = {
+    create?: XOR<WeeklyTitanMilestoneClaimCreateWithoutTitanInput, WeeklyTitanMilestoneClaimUncheckedCreateWithoutTitanInput> | WeeklyTitanMilestoneClaimCreateWithoutTitanInput[] | WeeklyTitanMilestoneClaimUncheckedCreateWithoutTitanInput[]
+    connectOrCreate?: WeeklyTitanMilestoneClaimCreateOrConnectWithoutTitanInput | WeeklyTitanMilestoneClaimCreateOrConnectWithoutTitanInput[]
+    createMany?: WeeklyTitanMilestoneClaimCreateManyTitanInputEnvelope
+    connect?: WeeklyTitanMilestoneClaimWhereUniqueInput | WeeklyTitanMilestoneClaimWhereUniqueInput[]
+  }
+
+  export type BigIntFieldUpdateOperationsInput = {
+    set?: bigint | number
+    increment?: bigint | number
+    decrement?: bigint | number
+    multiply?: bigint | number
+    divide?: bigint | number
+  }
+
+  export type WeeklyTitanAttemptUpdateManyWithoutTitanNestedInput = {
+    create?: XOR<WeeklyTitanAttemptCreateWithoutTitanInput, WeeklyTitanAttemptUncheckedCreateWithoutTitanInput> | WeeklyTitanAttemptCreateWithoutTitanInput[] | WeeklyTitanAttemptUncheckedCreateWithoutTitanInput[]
+    connectOrCreate?: WeeklyTitanAttemptCreateOrConnectWithoutTitanInput | WeeklyTitanAttemptCreateOrConnectWithoutTitanInput[]
+    upsert?: WeeklyTitanAttemptUpsertWithWhereUniqueWithoutTitanInput | WeeklyTitanAttemptUpsertWithWhereUniqueWithoutTitanInput[]
+    createMany?: WeeklyTitanAttemptCreateManyTitanInputEnvelope
+    set?: WeeklyTitanAttemptWhereUniqueInput | WeeklyTitanAttemptWhereUniqueInput[]
+    disconnect?: WeeklyTitanAttemptWhereUniqueInput | WeeklyTitanAttemptWhereUniqueInput[]
+    delete?: WeeklyTitanAttemptWhereUniqueInput | WeeklyTitanAttemptWhereUniqueInput[]
+    connect?: WeeklyTitanAttemptWhereUniqueInput | WeeklyTitanAttemptWhereUniqueInput[]
+    update?: WeeklyTitanAttemptUpdateWithWhereUniqueWithoutTitanInput | WeeklyTitanAttemptUpdateWithWhereUniqueWithoutTitanInput[]
+    updateMany?: WeeklyTitanAttemptUpdateManyWithWhereWithoutTitanInput | WeeklyTitanAttemptUpdateManyWithWhereWithoutTitanInput[]
+    deleteMany?: WeeklyTitanAttemptScalarWhereInput | WeeklyTitanAttemptScalarWhereInput[]
+  }
+
+  export type WeeklyTitanMilestoneClaimUpdateManyWithoutTitanNestedInput = {
+    create?: XOR<WeeklyTitanMilestoneClaimCreateWithoutTitanInput, WeeklyTitanMilestoneClaimUncheckedCreateWithoutTitanInput> | WeeklyTitanMilestoneClaimCreateWithoutTitanInput[] | WeeklyTitanMilestoneClaimUncheckedCreateWithoutTitanInput[]
+    connectOrCreate?: WeeklyTitanMilestoneClaimCreateOrConnectWithoutTitanInput | WeeklyTitanMilestoneClaimCreateOrConnectWithoutTitanInput[]
+    upsert?: WeeklyTitanMilestoneClaimUpsertWithWhereUniqueWithoutTitanInput | WeeklyTitanMilestoneClaimUpsertWithWhereUniqueWithoutTitanInput[]
+    createMany?: WeeklyTitanMilestoneClaimCreateManyTitanInputEnvelope
+    set?: WeeklyTitanMilestoneClaimWhereUniqueInput | WeeklyTitanMilestoneClaimWhereUniqueInput[]
+    disconnect?: WeeklyTitanMilestoneClaimWhereUniqueInput | WeeklyTitanMilestoneClaimWhereUniqueInput[]
+    delete?: WeeklyTitanMilestoneClaimWhereUniqueInput | WeeklyTitanMilestoneClaimWhereUniqueInput[]
+    connect?: WeeklyTitanMilestoneClaimWhereUniqueInput | WeeklyTitanMilestoneClaimWhereUniqueInput[]
+    update?: WeeklyTitanMilestoneClaimUpdateWithWhereUniqueWithoutTitanInput | WeeklyTitanMilestoneClaimUpdateWithWhereUniqueWithoutTitanInput[]
+    updateMany?: WeeklyTitanMilestoneClaimUpdateManyWithWhereWithoutTitanInput | WeeklyTitanMilestoneClaimUpdateManyWithWhereWithoutTitanInput[]
+    deleteMany?: WeeklyTitanMilestoneClaimScalarWhereInput | WeeklyTitanMilestoneClaimScalarWhereInput[]
+  }
+
+  export type WeeklyTitanAttemptUncheckedUpdateManyWithoutTitanNestedInput = {
+    create?: XOR<WeeklyTitanAttemptCreateWithoutTitanInput, WeeklyTitanAttemptUncheckedCreateWithoutTitanInput> | WeeklyTitanAttemptCreateWithoutTitanInput[] | WeeklyTitanAttemptUncheckedCreateWithoutTitanInput[]
+    connectOrCreate?: WeeklyTitanAttemptCreateOrConnectWithoutTitanInput | WeeklyTitanAttemptCreateOrConnectWithoutTitanInput[]
+    upsert?: WeeklyTitanAttemptUpsertWithWhereUniqueWithoutTitanInput | WeeklyTitanAttemptUpsertWithWhereUniqueWithoutTitanInput[]
+    createMany?: WeeklyTitanAttemptCreateManyTitanInputEnvelope
+    set?: WeeklyTitanAttemptWhereUniqueInput | WeeklyTitanAttemptWhereUniqueInput[]
+    disconnect?: WeeklyTitanAttemptWhereUniqueInput | WeeklyTitanAttemptWhereUniqueInput[]
+    delete?: WeeklyTitanAttemptWhereUniqueInput | WeeklyTitanAttemptWhereUniqueInput[]
+    connect?: WeeklyTitanAttemptWhereUniqueInput | WeeklyTitanAttemptWhereUniqueInput[]
+    update?: WeeklyTitanAttemptUpdateWithWhereUniqueWithoutTitanInput | WeeklyTitanAttemptUpdateWithWhereUniqueWithoutTitanInput[]
+    updateMany?: WeeklyTitanAttemptUpdateManyWithWhereWithoutTitanInput | WeeklyTitanAttemptUpdateManyWithWhereWithoutTitanInput[]
+    deleteMany?: WeeklyTitanAttemptScalarWhereInput | WeeklyTitanAttemptScalarWhereInput[]
+  }
+
+  export type WeeklyTitanMilestoneClaimUncheckedUpdateManyWithoutTitanNestedInput = {
+    create?: XOR<WeeklyTitanMilestoneClaimCreateWithoutTitanInput, WeeklyTitanMilestoneClaimUncheckedCreateWithoutTitanInput> | WeeklyTitanMilestoneClaimCreateWithoutTitanInput[] | WeeklyTitanMilestoneClaimUncheckedCreateWithoutTitanInput[]
+    connectOrCreate?: WeeklyTitanMilestoneClaimCreateOrConnectWithoutTitanInput | WeeklyTitanMilestoneClaimCreateOrConnectWithoutTitanInput[]
+    upsert?: WeeklyTitanMilestoneClaimUpsertWithWhereUniqueWithoutTitanInput | WeeklyTitanMilestoneClaimUpsertWithWhereUniqueWithoutTitanInput[]
+    createMany?: WeeklyTitanMilestoneClaimCreateManyTitanInputEnvelope
+    set?: WeeklyTitanMilestoneClaimWhereUniqueInput | WeeklyTitanMilestoneClaimWhereUniqueInput[]
+    disconnect?: WeeklyTitanMilestoneClaimWhereUniqueInput | WeeklyTitanMilestoneClaimWhereUniqueInput[]
+    delete?: WeeklyTitanMilestoneClaimWhereUniqueInput | WeeklyTitanMilestoneClaimWhereUniqueInput[]
+    connect?: WeeklyTitanMilestoneClaimWhereUniqueInput | WeeklyTitanMilestoneClaimWhereUniqueInput[]
+    update?: WeeklyTitanMilestoneClaimUpdateWithWhereUniqueWithoutTitanInput | WeeklyTitanMilestoneClaimUpdateWithWhereUniqueWithoutTitanInput[]
+    updateMany?: WeeklyTitanMilestoneClaimUpdateManyWithWhereWithoutTitanInput | WeeklyTitanMilestoneClaimUpdateManyWithWhereWithoutTitanInput[]
+    deleteMany?: WeeklyTitanMilestoneClaimScalarWhereInput | WeeklyTitanMilestoneClaimScalarWhereInput[]
+  }
+
+  export type WeeklyTitanCreateNestedOneWithoutAttemptsInput = {
+    create?: XOR<WeeklyTitanCreateWithoutAttemptsInput, WeeklyTitanUncheckedCreateWithoutAttemptsInput>
+    connectOrCreate?: WeeklyTitanCreateOrConnectWithoutAttemptsInput
+    connect?: WeeklyTitanWhereUniqueInput
+  }
+
+  export type BruteCreateNestedOneWithoutTitanAttemptsInput = {
+    create?: XOR<BruteCreateWithoutTitanAttemptsInput, BruteUncheckedCreateWithoutTitanAttemptsInput>
+    connectOrCreate?: BruteCreateOrConnectWithoutTitanAttemptsInput
+    connect?: BruteWhereUniqueInput
+  }
+
+  export type WeeklyTitanUpdateOneRequiredWithoutAttemptsNestedInput = {
+    create?: XOR<WeeklyTitanCreateWithoutAttemptsInput, WeeklyTitanUncheckedCreateWithoutAttemptsInput>
+    connectOrCreate?: WeeklyTitanCreateOrConnectWithoutAttemptsInput
+    upsert?: WeeklyTitanUpsertWithoutAttemptsInput
+    connect?: WeeklyTitanWhereUniqueInput
+    update?: XOR<XOR<WeeklyTitanUpdateToOneWithWhereWithoutAttemptsInput, WeeklyTitanUpdateWithoutAttemptsInput>, WeeklyTitanUncheckedUpdateWithoutAttemptsInput>
+  }
+
+  export type BruteUpdateOneRequiredWithoutTitanAttemptsNestedInput = {
+    create?: XOR<BruteCreateWithoutTitanAttemptsInput, BruteUncheckedCreateWithoutTitanAttemptsInput>
+    connectOrCreate?: BruteCreateOrConnectWithoutTitanAttemptsInput
+    upsert?: BruteUpsertWithoutTitanAttemptsInput
+    connect?: BruteWhereUniqueInput
+    update?: XOR<XOR<BruteUpdateToOneWithWhereWithoutTitanAttemptsInput, BruteUpdateWithoutTitanAttemptsInput>, BruteUncheckedUpdateWithoutTitanAttemptsInput>
+  }
+
+  export type WeeklyTitanCreateNestedOneWithoutMilestoneClaimsInput = {
+    create?: XOR<WeeklyTitanCreateWithoutMilestoneClaimsInput, WeeklyTitanUncheckedCreateWithoutMilestoneClaimsInput>
+    connectOrCreate?: WeeklyTitanCreateOrConnectWithoutMilestoneClaimsInput
+    connect?: WeeklyTitanWhereUniqueInput
+  }
+
+  export type UserCreateNestedOneWithoutTitanMilestoneClaimsInput = {
+    create?: XOR<UserCreateWithoutTitanMilestoneClaimsInput, UserUncheckedCreateWithoutTitanMilestoneClaimsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutTitanMilestoneClaimsInput
+    connect?: UserWhereUniqueInput
+  }
+
+  export type WeeklyTitanUpdateOneRequiredWithoutMilestoneClaimsNestedInput = {
+    create?: XOR<WeeklyTitanCreateWithoutMilestoneClaimsInput, WeeklyTitanUncheckedCreateWithoutMilestoneClaimsInput>
+    connectOrCreate?: WeeklyTitanCreateOrConnectWithoutMilestoneClaimsInput
+    upsert?: WeeklyTitanUpsertWithoutMilestoneClaimsInput
+    connect?: WeeklyTitanWhereUniqueInput
+    update?: XOR<XOR<WeeklyTitanUpdateToOneWithWhereWithoutMilestoneClaimsInput, WeeklyTitanUpdateWithoutMilestoneClaimsInput>, WeeklyTitanUncheckedUpdateWithoutMilestoneClaimsInput>
+  }
+
+  export type UserUpdateOneRequiredWithoutTitanMilestoneClaimsNestedInput = {
+    create?: XOR<UserCreateWithoutTitanMilestoneClaimsInput, UserUncheckedCreateWithoutTitanMilestoneClaimsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutTitanMilestoneClaimsInput
+    upsert?: UserUpsertWithoutTitanMilestoneClaimsInput
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutTitanMilestoneClaimsInput, UserUpdateWithoutTitanMilestoneClaimsInput>, UserUncheckedUpdateWithoutTitanMilestoneClaimsInput>
+  }
+
+  export type BruteCreateNestedOneWithoutWorkSessionsInput = {
+    create?: XOR<BruteCreateWithoutWorkSessionsInput, BruteUncheckedCreateWithoutWorkSessionsInput>
+    connectOrCreate?: BruteCreateOrConnectWithoutWorkSessionsInput
+    connect?: BruteWhereUniqueInput
+  }
+
+  export type BruteUpdateOneRequiredWithoutWorkSessionsNestedInput = {
+    create?: XOR<BruteCreateWithoutWorkSessionsInput, BruteUncheckedCreateWithoutWorkSessionsInput>
+    connectOrCreate?: BruteCreateOrConnectWithoutWorkSessionsInput
+    upsert?: BruteUpsertWithoutWorkSessionsInput
+    connect?: BruteWhereUniqueInput
+    update?: XOR<XOR<BruteUpdateToOneWithWhereWithoutWorkSessionsInput, BruteUpdateWithoutWorkSessionsInput>, BruteUncheckedUpdateWithoutWorkSessionsInput>
+  }
+
   export type NestedUuidFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel>
     in?: string[] | ListStringFieldRefInput<$PrismaModel>
@@ -86119,6 +94290,33 @@ export namespace Prisma {
     _max?: NestedEnumGodNameFilter<$PrismaModel>
   }
 
+  export type NestedBigIntFilter<$PrismaModel = never> = {
+    equals?: bigint | number | BigIntFieldRefInput<$PrismaModel>
+    in?: bigint[] | number[] | ListBigIntFieldRefInput<$PrismaModel>
+    notIn?: bigint[] | number[] | ListBigIntFieldRefInput<$PrismaModel>
+    lt?: bigint | number | BigIntFieldRefInput<$PrismaModel>
+    lte?: bigint | number | BigIntFieldRefInput<$PrismaModel>
+    gt?: bigint | number | BigIntFieldRefInput<$PrismaModel>
+    gte?: bigint | number | BigIntFieldRefInput<$PrismaModel>
+    not?: NestedBigIntFilter<$PrismaModel> | bigint | number
+  }
+
+  export type NestedBigIntWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: bigint | number | BigIntFieldRefInput<$PrismaModel>
+    in?: bigint[] | number[] | ListBigIntFieldRefInput<$PrismaModel>
+    notIn?: bigint[] | number[] | ListBigIntFieldRefInput<$PrismaModel>
+    lt?: bigint | number | BigIntFieldRefInput<$PrismaModel>
+    lte?: bigint | number | BigIntFieldRefInput<$PrismaModel>
+    gt?: bigint | number | BigIntFieldRefInput<$PrismaModel>
+    gte?: bigint | number | BigIntFieldRefInput<$PrismaModel>
+    not?: NestedBigIntWithAggregatesFilter<$PrismaModel> | bigint | number
+    _count?: NestedIntFilter<$PrismaModel>
+    _avg?: NestedFloatFilter<$PrismaModel>
+    _sum?: NestedBigIntFilter<$PrismaModel>
+    _min?: NestedBigIntFilter<$PrismaModel>
+    _max?: NestedBigIntFilter<$PrismaModel>
+  }
+
   export type AccountObservationCreateWithoutUserInput = {
     id: string
     browserId: string
@@ -86263,6 +94461,12 @@ export namespace Prisma {
     fightsLeft?: number
     victories?: number
     losses?: number
+    rankedRating?: number
+    rankedWins?: number
+    rankedLosses?: number
+    rankedPeakRating?: number
+    equippedTitle?: string | null
+    unlockedTitles?: BruteCreateunlockedTitlesInput | string[]
     opponentsGeneratedAt?: Date | string | null
     canRankUpSince?: Date | string | null
     favorite?: boolean
@@ -86278,6 +94482,8 @@ export namespace Prisma {
     logs?: LogCreateNestedManyWithoutCurrentBruteInput
     destinyChoices?: DestinyChoiceCreateNestedManyWithoutBruteInput
     levelUpOffers?: LevelUpOfferCreateNestedManyWithoutBruteInput
+    titanAttempts?: WeeklyTitanAttemptCreateNestedManyWithoutBruteInput
+    workSessions?: BruteWorkSessionCreateNestedManyWithoutBruteInput
     tournaments?: TournamentCreateNestedManyWithoutParticipantsInput
     opponents?: BruteCreateNestedManyWithoutOpponentOfInput
     opponentOf?: BruteCreateNestedManyWithoutOpponentsInput
@@ -86364,6 +94570,12 @@ export namespace Prisma {
     fightsLeft?: number
     victories?: number
     losses?: number
+    rankedRating?: number
+    rankedWins?: number
+    rankedLosses?: number
+    rankedPeakRating?: number
+    equippedTitle?: string | null
+    unlockedTitles?: BruteCreateunlockedTitlesInput | string[]
     opponentsGeneratedAt?: Date | string | null
     canRankUpSince?: Date | string | null
     favorite?: boolean
@@ -86380,6 +94592,8 @@ export namespace Prisma {
     logs?: LogUncheckedCreateNestedManyWithoutCurrentBruteInput
     destinyChoices?: DestinyChoiceUncheckedCreateNestedManyWithoutBruteInput
     levelUpOffers?: LevelUpOfferUncheckedCreateNestedManyWithoutBruteInput
+    titanAttempts?: WeeklyTitanAttemptUncheckedCreateNestedManyWithoutBruteInput
+    workSessions?: BruteWorkSessionUncheckedCreateNestedManyWithoutBruteInput
     tournaments?: TournamentUncheckedCreateNestedManyWithoutParticipantsInput
     opponents?: BruteUncheckedCreateNestedManyWithoutOpponentOfInput
     opponentOf?: BruteUncheckedCreateNestedManyWithoutOpponentsInput
@@ -86675,6 +94889,12 @@ export namespace Prisma {
     fightsLeft?: number
     victories?: number
     losses?: number
+    rankedRating?: number
+    rankedWins?: number
+    rankedLosses?: number
+    rankedPeakRating?: number
+    equippedTitle?: string | null
+    unlockedTitles?: BruteCreateunlockedTitlesInput | string[]
     opponentsGeneratedAt?: Date | string | null
     canRankUpSince?: Date | string | null
     favorite?: boolean
@@ -86691,6 +94911,8 @@ export namespace Prisma {
     logs?: LogCreateNestedManyWithoutCurrentBruteInput
     destinyChoices?: DestinyChoiceCreateNestedManyWithoutBruteInput
     levelUpOffers?: LevelUpOfferCreateNestedManyWithoutBruteInput
+    titanAttempts?: WeeklyTitanAttemptCreateNestedManyWithoutBruteInput
+    workSessions?: BruteWorkSessionCreateNestedManyWithoutBruteInput
     tournaments?: TournamentCreateNestedManyWithoutParticipantsInput
     opponents?: BruteCreateNestedManyWithoutOpponentOfInput
     opponentOf?: BruteCreateNestedManyWithoutOpponentsInput
@@ -86777,6 +94999,12 @@ export namespace Prisma {
     fightsLeft?: number
     victories?: number
     losses?: number
+    rankedRating?: number
+    rankedWins?: number
+    rankedLosses?: number
+    rankedPeakRating?: number
+    equippedTitle?: string | null
+    unlockedTitles?: BruteCreateunlockedTitlesInput | string[]
     opponentsGeneratedAt?: Date | string | null
     canRankUpSince?: Date | string | null
     favorite?: boolean
@@ -86793,6 +95021,8 @@ export namespace Prisma {
     logs?: LogUncheckedCreateNestedManyWithoutCurrentBruteInput
     destinyChoices?: DestinyChoiceUncheckedCreateNestedManyWithoutBruteInput
     levelUpOffers?: LevelUpOfferUncheckedCreateNestedManyWithoutBruteInput
+    titanAttempts?: WeeklyTitanAttemptUncheckedCreateNestedManyWithoutBruteInput
+    workSessions?: BruteWorkSessionUncheckedCreateNestedManyWithoutBruteInput
     tournaments?: TournamentUncheckedCreateNestedManyWithoutParticipantsInput
     opponents?: BruteUncheckedCreateNestedManyWithoutOpponentOfInput
     opponentOf?: BruteUncheckedCreateNestedManyWithoutOpponentsInput
@@ -87028,6 +95258,62 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type UserDailyMissionCreateWithoutUserInput = {
+    id?: string
+    dateKey: string
+    missionKey: string
+    target: number
+    progress?: number
+    rewardGold: number
+    rewardDiamonds?: number
+    claimedAt?: Date | string | null
+    createdAt?: Date | string
+  }
+
+  export type UserDailyMissionUncheckedCreateWithoutUserInput = {
+    id?: string
+    dateKey: string
+    missionKey: string
+    target: number
+    progress?: number
+    rewardGold: number
+    rewardDiamonds?: number
+    claimedAt?: Date | string | null
+    createdAt?: Date | string
+  }
+
+  export type UserDailyMissionCreateOrConnectWithoutUserInput = {
+    where: UserDailyMissionWhereUniqueInput
+    create: XOR<UserDailyMissionCreateWithoutUserInput, UserDailyMissionUncheckedCreateWithoutUserInput>
+  }
+
+  export type UserDailyMissionCreateManyUserInputEnvelope = {
+    data: UserDailyMissionCreateManyUserInput | UserDailyMissionCreateManyUserInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type WeeklyTitanMilestoneClaimCreateWithoutUserInput = {
+    milestone: number
+    claimedAt?: Date | string
+    titan: WeeklyTitanCreateNestedOneWithoutMilestoneClaimsInput
+  }
+
+  export type WeeklyTitanMilestoneClaimUncheckedCreateWithoutUserInput = {
+    titanId: string
+    milestone: number
+    claimedAt?: Date | string
+  }
+
+  export type WeeklyTitanMilestoneClaimCreateOrConnectWithoutUserInput = {
+    where: WeeklyTitanMilestoneClaimWhereUniqueInput
+    create: XOR<WeeklyTitanMilestoneClaimCreateWithoutUserInput, WeeklyTitanMilestoneClaimUncheckedCreateWithoutUserInput>
+  }
+
+  export type WeeklyTitanMilestoneClaimCreateManyUserInputEnvelope = {
+    data: WeeklyTitanMilestoneClaimCreateManyUserInput | WeeklyTitanMilestoneClaimCreateManyUserInput[]
+    skipDuplicates?: boolean
+  }
+
   export type SharedBrowserCreateWithoutUsersInput = {
     id: string
     description?: string | null
@@ -87214,6 +95500,12 @@ export namespace Prisma {
     fightsLeft?: IntFilter<"Brute"> | number
     victories?: IntFilter<"Brute"> | number
     losses?: IntFilter<"Brute"> | number
+    rankedRating?: IntFilter<"Brute"> | number
+    rankedWins?: IntFilter<"Brute"> | number
+    rankedLosses?: IntFilter<"Brute"> | number
+    rankedPeakRating?: IntFilter<"Brute"> | number
+    equippedTitle?: StringNullableFilter<"Brute"> | string | null
+    unlockedTitles?: StringNullableListFilter<"Brute">
     opponentsGeneratedAt?: DateTimeNullableFilter<"Brute"> | Date | string | null
     canRankUpSince?: DateTimeNullableFilter<"Brute"> | Date | string | null
     favorite?: BoolFilter<"Brute"> | boolean
@@ -87626,6 +95918,64 @@ export namespace Prisma {
     createdAt?: DateTimeFilter<"CurrencyTransaction"> | Date | string
   }
 
+  export type UserDailyMissionUpsertWithWhereUniqueWithoutUserInput = {
+    where: UserDailyMissionWhereUniqueInput
+    update: XOR<UserDailyMissionUpdateWithoutUserInput, UserDailyMissionUncheckedUpdateWithoutUserInput>
+    create: XOR<UserDailyMissionCreateWithoutUserInput, UserDailyMissionUncheckedCreateWithoutUserInput>
+  }
+
+  export type UserDailyMissionUpdateWithWhereUniqueWithoutUserInput = {
+    where: UserDailyMissionWhereUniqueInput
+    data: XOR<UserDailyMissionUpdateWithoutUserInput, UserDailyMissionUncheckedUpdateWithoutUserInput>
+  }
+
+  export type UserDailyMissionUpdateManyWithWhereWithoutUserInput = {
+    where: UserDailyMissionScalarWhereInput
+    data: XOR<UserDailyMissionUpdateManyMutationInput, UserDailyMissionUncheckedUpdateManyWithoutUserInput>
+  }
+
+  export type UserDailyMissionScalarWhereInput = {
+    AND?: UserDailyMissionScalarWhereInput | UserDailyMissionScalarWhereInput[]
+    OR?: UserDailyMissionScalarWhereInput[]
+    NOT?: UserDailyMissionScalarWhereInput | UserDailyMissionScalarWhereInput[]
+    id?: UuidFilter<"UserDailyMission"> | string
+    userId?: UuidFilter<"UserDailyMission"> | string
+    dateKey?: StringFilter<"UserDailyMission"> | string
+    missionKey?: StringFilter<"UserDailyMission"> | string
+    target?: IntFilter<"UserDailyMission"> | number
+    progress?: IntFilter<"UserDailyMission"> | number
+    rewardGold?: IntFilter<"UserDailyMission"> | number
+    rewardDiamonds?: IntFilter<"UserDailyMission"> | number
+    claimedAt?: DateTimeNullableFilter<"UserDailyMission"> | Date | string | null
+    createdAt?: DateTimeFilter<"UserDailyMission"> | Date | string
+  }
+
+  export type WeeklyTitanMilestoneClaimUpsertWithWhereUniqueWithoutUserInput = {
+    where: WeeklyTitanMilestoneClaimWhereUniqueInput
+    update: XOR<WeeklyTitanMilestoneClaimUpdateWithoutUserInput, WeeklyTitanMilestoneClaimUncheckedUpdateWithoutUserInput>
+    create: XOR<WeeklyTitanMilestoneClaimCreateWithoutUserInput, WeeklyTitanMilestoneClaimUncheckedCreateWithoutUserInput>
+  }
+
+  export type WeeklyTitanMilestoneClaimUpdateWithWhereUniqueWithoutUserInput = {
+    where: WeeklyTitanMilestoneClaimWhereUniqueInput
+    data: XOR<WeeklyTitanMilestoneClaimUpdateWithoutUserInput, WeeklyTitanMilestoneClaimUncheckedUpdateWithoutUserInput>
+  }
+
+  export type WeeklyTitanMilestoneClaimUpdateManyWithWhereWithoutUserInput = {
+    where: WeeklyTitanMilestoneClaimScalarWhereInput
+    data: XOR<WeeklyTitanMilestoneClaimUpdateManyMutationInput, WeeklyTitanMilestoneClaimUncheckedUpdateManyWithoutUserInput>
+  }
+
+  export type WeeklyTitanMilestoneClaimScalarWhereInput = {
+    AND?: WeeklyTitanMilestoneClaimScalarWhereInput | WeeklyTitanMilestoneClaimScalarWhereInput[]
+    OR?: WeeklyTitanMilestoneClaimScalarWhereInput[]
+    NOT?: WeeklyTitanMilestoneClaimScalarWhereInput | WeeklyTitanMilestoneClaimScalarWhereInput[]
+    titanId?: UuidFilter<"WeeklyTitanMilestoneClaim"> | string
+    userId?: UuidFilter<"WeeklyTitanMilestoneClaim"> | string
+    milestone?: IntFilter<"WeeklyTitanMilestoneClaim"> | number
+    claimedAt?: DateTimeFilter<"WeeklyTitanMilestoneClaim"> | Date | string
+  }
+
   export type SharedBrowserUpsertWithoutUsersInput = {
     update: XOR<SharedBrowserUpdateWithoutUsersInput, SharedBrowserUncheckedUpdateWithoutUsersInput>
     create: XOR<SharedBrowserCreateWithoutUsersInput, SharedBrowserUncheckedCreateWithoutUsersInput>
@@ -87664,6 +96014,10 @@ export namespace Prisma {
     bruteLimit?: number
     gold?: number
     diamonds?: number
+    loginStreak?: number
+    lastStreakClaimDate?: string | null
+    activeCellTheme?: string
+    unlockedCellThemes?: UserCreateunlockedCellThemesInput | string[]
     fightSpeed?: number
     backgroundMusic?: boolean
     dinorpgDone?: Date | string | null
@@ -87697,6 +96051,8 @@ export namespace Prisma {
     stats?: UserStatsCreateNestedManyWithoutUserInput
     levelUpStats?: UserLevelUpStatCreateNestedManyWithoutUserInput
     currencyTransactions?: CurrencyTransactionCreateNestedManyWithoutUserInput
+    dailyMissions?: UserDailyMissionCreateNestedManyWithoutUserInput
+    titanMilestoneClaims?: WeeklyTitanMilestoneClaimCreateNestedManyWithoutUserInput
     sharedBrowser?: SharedBrowserCreateNestedOneWithoutUsersInput
   }
 
@@ -87713,6 +96069,10 @@ export namespace Prisma {
     bruteLimit?: number
     gold?: number
     diamonds?: number
+    loginStreak?: number
+    lastStreakClaimDate?: string | null
+    activeCellTheme?: string
+    unlockedCellThemes?: UserCreateunlockedCellThemesInput | string[]
     fightSpeed?: number
     backgroundMusic?: boolean
     dinorpgDone?: Date | string | null
@@ -87747,6 +96107,8 @@ export namespace Prisma {
     stats?: UserStatsUncheckedCreateNestedManyWithoutUserInput
     levelUpStats?: UserLevelUpStatUncheckedCreateNestedManyWithoutUserInput
     currencyTransactions?: CurrencyTransactionUncheckedCreateNestedManyWithoutUserInput
+    dailyMissions?: UserDailyMissionUncheckedCreateNestedManyWithoutUserInput
+    titanMilestoneClaims?: WeeklyTitanMilestoneClaimUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutAccountActivitySamplesInput = {
@@ -87778,6 +96140,10 @@ export namespace Prisma {
     bruteLimit?: IntFieldUpdateOperationsInput | number
     gold?: IntFieldUpdateOperationsInput | number
     diamonds?: IntFieldUpdateOperationsInput | number
+    loginStreak?: IntFieldUpdateOperationsInput | number
+    lastStreakClaimDate?: NullableStringFieldUpdateOperationsInput | string | null
+    activeCellTheme?: StringFieldUpdateOperationsInput | string
+    unlockedCellThemes?: UserUpdateunlockedCellThemesInput | string[]
     fightSpeed?: IntFieldUpdateOperationsInput | number
     backgroundMusic?: BoolFieldUpdateOperationsInput | boolean
     dinorpgDone?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -87811,6 +96177,8 @@ export namespace Prisma {
     stats?: UserStatsUpdateManyWithoutUserNestedInput
     levelUpStats?: UserLevelUpStatUpdateManyWithoutUserNestedInput
     currencyTransactions?: CurrencyTransactionUpdateManyWithoutUserNestedInput
+    dailyMissions?: UserDailyMissionUpdateManyWithoutUserNestedInput
+    titanMilestoneClaims?: WeeklyTitanMilestoneClaimUpdateManyWithoutUserNestedInput
     sharedBrowser?: SharedBrowserUpdateOneWithoutUsersNestedInput
   }
 
@@ -87827,6 +96195,10 @@ export namespace Prisma {
     bruteLimit?: IntFieldUpdateOperationsInput | number
     gold?: IntFieldUpdateOperationsInput | number
     diamonds?: IntFieldUpdateOperationsInput | number
+    loginStreak?: IntFieldUpdateOperationsInput | number
+    lastStreakClaimDate?: NullableStringFieldUpdateOperationsInput | string | null
+    activeCellTheme?: StringFieldUpdateOperationsInput | string
+    unlockedCellThemes?: UserUpdateunlockedCellThemesInput | string[]
     fightSpeed?: IntFieldUpdateOperationsInput | number
     backgroundMusic?: BoolFieldUpdateOperationsInput | boolean
     dinorpgDone?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -87861,6 +96233,8 @@ export namespace Prisma {
     stats?: UserStatsUncheckedUpdateManyWithoutUserNestedInput
     levelUpStats?: UserLevelUpStatUncheckedUpdateManyWithoutUserNestedInput
     currencyTransactions?: CurrencyTransactionUncheckedUpdateManyWithoutUserNestedInput
+    dailyMissions?: UserDailyMissionUncheckedUpdateManyWithoutUserNestedInput
+    titanMilestoneClaims?: WeeklyTitanMilestoneClaimUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserCreateWithoutAccountObservationsInput = {
@@ -87876,6 +96250,10 @@ export namespace Prisma {
     bruteLimit?: number
     gold?: number
     diamonds?: number
+    loginStreak?: number
+    lastStreakClaimDate?: string | null
+    activeCellTheme?: string
+    unlockedCellThemes?: UserCreateunlockedCellThemesInput | string[]
     fightSpeed?: number
     backgroundMusic?: boolean
     dinorpgDone?: Date | string | null
@@ -87909,6 +96287,8 @@ export namespace Prisma {
     stats?: UserStatsCreateNestedManyWithoutUserInput
     levelUpStats?: UserLevelUpStatCreateNestedManyWithoutUserInput
     currencyTransactions?: CurrencyTransactionCreateNestedManyWithoutUserInput
+    dailyMissions?: UserDailyMissionCreateNestedManyWithoutUserInput
+    titanMilestoneClaims?: WeeklyTitanMilestoneClaimCreateNestedManyWithoutUserInput
     sharedBrowser?: SharedBrowserCreateNestedOneWithoutUsersInput
   }
 
@@ -87925,6 +96305,10 @@ export namespace Prisma {
     bruteLimit?: number
     gold?: number
     diamonds?: number
+    loginStreak?: number
+    lastStreakClaimDate?: string | null
+    activeCellTheme?: string
+    unlockedCellThemes?: UserCreateunlockedCellThemesInput | string[]
     fightSpeed?: number
     backgroundMusic?: boolean
     dinorpgDone?: Date | string | null
@@ -87959,6 +96343,8 @@ export namespace Prisma {
     stats?: UserStatsUncheckedCreateNestedManyWithoutUserInput
     levelUpStats?: UserLevelUpStatUncheckedCreateNestedManyWithoutUserInput
     currencyTransactions?: CurrencyTransactionUncheckedCreateNestedManyWithoutUserInput
+    dailyMissions?: UserDailyMissionUncheckedCreateNestedManyWithoutUserInput
+    titanMilestoneClaims?: WeeklyTitanMilestoneClaimUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutAccountObservationsInput = {
@@ -87990,6 +96376,10 @@ export namespace Prisma {
     bruteLimit?: IntFieldUpdateOperationsInput | number
     gold?: IntFieldUpdateOperationsInput | number
     diamonds?: IntFieldUpdateOperationsInput | number
+    loginStreak?: IntFieldUpdateOperationsInput | number
+    lastStreakClaimDate?: NullableStringFieldUpdateOperationsInput | string | null
+    activeCellTheme?: StringFieldUpdateOperationsInput | string
+    unlockedCellThemes?: UserUpdateunlockedCellThemesInput | string[]
     fightSpeed?: IntFieldUpdateOperationsInput | number
     backgroundMusic?: BoolFieldUpdateOperationsInput | boolean
     dinorpgDone?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -88023,6 +96413,8 @@ export namespace Prisma {
     stats?: UserStatsUpdateManyWithoutUserNestedInput
     levelUpStats?: UserLevelUpStatUpdateManyWithoutUserNestedInput
     currencyTransactions?: CurrencyTransactionUpdateManyWithoutUserNestedInput
+    dailyMissions?: UserDailyMissionUpdateManyWithoutUserNestedInput
+    titanMilestoneClaims?: WeeklyTitanMilestoneClaimUpdateManyWithoutUserNestedInput
     sharedBrowser?: SharedBrowserUpdateOneWithoutUsersNestedInput
   }
 
@@ -88039,6 +96431,10 @@ export namespace Prisma {
     bruteLimit?: IntFieldUpdateOperationsInput | number
     gold?: IntFieldUpdateOperationsInput | number
     diamonds?: IntFieldUpdateOperationsInput | number
+    loginStreak?: IntFieldUpdateOperationsInput | number
+    lastStreakClaimDate?: NullableStringFieldUpdateOperationsInput | string | null
+    activeCellTheme?: StringFieldUpdateOperationsInput | string
+    unlockedCellThemes?: UserUpdateunlockedCellThemesInput | string[]
     fightSpeed?: IntFieldUpdateOperationsInput | number
     backgroundMusic?: BoolFieldUpdateOperationsInput | boolean
     dinorpgDone?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -88073,6 +96469,8 @@ export namespace Prisma {
     stats?: UserStatsUncheckedUpdateManyWithoutUserNestedInput
     levelUpStats?: UserLevelUpStatUncheckedUpdateManyWithoutUserNestedInput
     currencyTransactions?: CurrencyTransactionUncheckedUpdateManyWithoutUserNestedInput
+    dailyMissions?: UserDailyMissionUncheckedUpdateManyWithoutUserNestedInput
+    titanMilestoneClaims?: WeeklyTitanMilestoneClaimUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserCreateWithoutLogsInput = {
@@ -88088,6 +96486,10 @@ export namespace Prisma {
     bruteLimit?: number
     gold?: number
     diamonds?: number
+    loginStreak?: number
+    lastStreakClaimDate?: string | null
+    activeCellTheme?: string
+    unlockedCellThemes?: UserCreateunlockedCellThemesInput | string[]
     fightSpeed?: number
     backgroundMusic?: boolean
     dinorpgDone?: Date | string | null
@@ -88121,6 +96523,8 @@ export namespace Prisma {
     stats?: UserStatsCreateNestedManyWithoutUserInput
     levelUpStats?: UserLevelUpStatCreateNestedManyWithoutUserInput
     currencyTransactions?: CurrencyTransactionCreateNestedManyWithoutUserInput
+    dailyMissions?: UserDailyMissionCreateNestedManyWithoutUserInput
+    titanMilestoneClaims?: WeeklyTitanMilestoneClaimCreateNestedManyWithoutUserInput
     sharedBrowser?: SharedBrowserCreateNestedOneWithoutUsersInput
   }
 
@@ -88137,6 +96541,10 @@ export namespace Prisma {
     bruteLimit?: number
     gold?: number
     diamonds?: number
+    loginStreak?: number
+    lastStreakClaimDate?: string | null
+    activeCellTheme?: string
+    unlockedCellThemes?: UserCreateunlockedCellThemesInput | string[]
     fightSpeed?: number
     backgroundMusic?: boolean
     dinorpgDone?: Date | string | null
@@ -88171,6 +96579,8 @@ export namespace Prisma {
     stats?: UserStatsUncheckedCreateNestedManyWithoutUserInput
     levelUpStats?: UserLevelUpStatUncheckedCreateNestedManyWithoutUserInput
     currencyTransactions?: CurrencyTransactionUncheckedCreateNestedManyWithoutUserInput
+    dailyMissions?: UserDailyMissionUncheckedCreateNestedManyWithoutUserInput
+    titanMilestoneClaims?: WeeklyTitanMilestoneClaimUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutLogsInput = {
@@ -88234,6 +96644,12 @@ export namespace Prisma {
     fightsLeft?: number
     victories?: number
     losses?: number
+    rankedRating?: number
+    rankedWins?: number
+    rankedLosses?: number
+    rankedPeakRating?: number
+    equippedTitle?: string | null
+    unlockedTitles?: BruteCreateunlockedTitlesInput | string[]
     opponentsGeneratedAt?: Date | string | null
     canRankUpSince?: Date | string | null
     favorite?: boolean
@@ -88250,6 +96666,8 @@ export namespace Prisma {
     logs?: LogCreateNestedManyWithoutCurrentBruteInput
     destinyChoices?: DestinyChoiceCreateNestedManyWithoutBruteInput
     levelUpOffers?: LevelUpOfferCreateNestedManyWithoutBruteInput
+    titanAttempts?: WeeklyTitanAttemptCreateNestedManyWithoutBruteInput
+    workSessions?: BruteWorkSessionCreateNestedManyWithoutBruteInput
     tournaments?: TournamentCreateNestedManyWithoutParticipantsInput
     opponents?: BruteCreateNestedManyWithoutOpponentOfInput
     opponentOf?: BruteCreateNestedManyWithoutOpponentsInput
@@ -88336,6 +96754,12 @@ export namespace Prisma {
     fightsLeft?: number
     victories?: number
     losses?: number
+    rankedRating?: number
+    rankedWins?: number
+    rankedLosses?: number
+    rankedPeakRating?: number
+    equippedTitle?: string | null
+    unlockedTitles?: BruteCreateunlockedTitlesInput | string[]
     opponentsGeneratedAt?: Date | string | null
     canRankUpSince?: Date | string | null
     favorite?: boolean
@@ -88352,6 +96776,8 @@ export namespace Prisma {
     logs?: LogUncheckedCreateNestedManyWithoutCurrentBruteInput
     destinyChoices?: DestinyChoiceUncheckedCreateNestedManyWithoutBruteInput
     levelUpOffers?: LevelUpOfferUncheckedCreateNestedManyWithoutBruteInput
+    titanAttempts?: WeeklyTitanAttemptUncheckedCreateNestedManyWithoutBruteInput
+    workSessions?: BruteWorkSessionUncheckedCreateNestedManyWithoutBruteInput
     tournaments?: TournamentUncheckedCreateNestedManyWithoutParticipantsInput
     opponents?: BruteUncheckedCreateNestedManyWithoutOpponentOfInput
     opponentOf?: BruteUncheckedCreateNestedManyWithoutOpponentsInput
@@ -88405,6 +96831,10 @@ export namespace Prisma {
     bruteLimit?: IntFieldUpdateOperationsInput | number
     gold?: IntFieldUpdateOperationsInput | number
     diamonds?: IntFieldUpdateOperationsInput | number
+    loginStreak?: IntFieldUpdateOperationsInput | number
+    lastStreakClaimDate?: NullableStringFieldUpdateOperationsInput | string | null
+    activeCellTheme?: StringFieldUpdateOperationsInput | string
+    unlockedCellThemes?: UserUpdateunlockedCellThemesInput | string[]
     fightSpeed?: IntFieldUpdateOperationsInput | number
     backgroundMusic?: BoolFieldUpdateOperationsInput | boolean
     dinorpgDone?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -88438,6 +96868,8 @@ export namespace Prisma {
     stats?: UserStatsUpdateManyWithoutUserNestedInput
     levelUpStats?: UserLevelUpStatUpdateManyWithoutUserNestedInput
     currencyTransactions?: CurrencyTransactionUpdateManyWithoutUserNestedInput
+    dailyMissions?: UserDailyMissionUpdateManyWithoutUserNestedInput
+    titanMilestoneClaims?: WeeklyTitanMilestoneClaimUpdateManyWithoutUserNestedInput
     sharedBrowser?: SharedBrowserUpdateOneWithoutUsersNestedInput
   }
 
@@ -88454,6 +96886,10 @@ export namespace Prisma {
     bruteLimit?: IntFieldUpdateOperationsInput | number
     gold?: IntFieldUpdateOperationsInput | number
     diamonds?: IntFieldUpdateOperationsInput | number
+    loginStreak?: IntFieldUpdateOperationsInput | number
+    lastStreakClaimDate?: NullableStringFieldUpdateOperationsInput | string | null
+    activeCellTheme?: StringFieldUpdateOperationsInput | string
+    unlockedCellThemes?: UserUpdateunlockedCellThemesInput | string[]
     fightSpeed?: IntFieldUpdateOperationsInput | number
     backgroundMusic?: BoolFieldUpdateOperationsInput | boolean
     dinorpgDone?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -88488,6 +96924,8 @@ export namespace Prisma {
     stats?: UserStatsUncheckedUpdateManyWithoutUserNestedInput
     levelUpStats?: UserLevelUpStatUncheckedUpdateManyWithoutUserNestedInput
     currencyTransactions?: CurrencyTransactionUncheckedUpdateManyWithoutUserNestedInput
+    dailyMissions?: UserDailyMissionUncheckedUpdateManyWithoutUserNestedInput
+    titanMilestoneClaims?: WeeklyTitanMilestoneClaimUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type BruteUpsertWithoutUserlogsInput = {
@@ -88557,6 +96995,12 @@ export namespace Prisma {
     fightsLeft?: IntFieldUpdateOperationsInput | number
     victories?: IntFieldUpdateOperationsInput | number
     losses?: IntFieldUpdateOperationsInput | number
+    rankedRating?: IntFieldUpdateOperationsInput | number
+    rankedWins?: IntFieldUpdateOperationsInput | number
+    rankedLosses?: IntFieldUpdateOperationsInput | number
+    rankedPeakRating?: IntFieldUpdateOperationsInput | number
+    equippedTitle?: NullableStringFieldUpdateOperationsInput | string | null
+    unlockedTitles?: BruteUpdateunlockedTitlesInput | string[]
     opponentsGeneratedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     canRankUpSince?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     favorite?: BoolFieldUpdateOperationsInput | boolean
@@ -88573,6 +97017,8 @@ export namespace Prisma {
     logs?: LogUpdateManyWithoutCurrentBruteNestedInput
     destinyChoices?: DestinyChoiceUpdateManyWithoutBruteNestedInput
     levelUpOffers?: LevelUpOfferUpdateManyWithoutBruteNestedInput
+    titanAttempts?: WeeklyTitanAttemptUpdateManyWithoutBruteNestedInput
+    workSessions?: BruteWorkSessionUpdateManyWithoutBruteNestedInput
     tournaments?: TournamentUpdateManyWithoutParticipantsNestedInput
     opponents?: BruteUpdateManyWithoutOpponentOfNestedInput
     opponentOf?: BruteUpdateManyWithoutOpponentsNestedInput
@@ -88659,6 +97105,12 @@ export namespace Prisma {
     fightsLeft?: IntFieldUpdateOperationsInput | number
     victories?: IntFieldUpdateOperationsInput | number
     losses?: IntFieldUpdateOperationsInput | number
+    rankedRating?: IntFieldUpdateOperationsInput | number
+    rankedWins?: IntFieldUpdateOperationsInput | number
+    rankedLosses?: IntFieldUpdateOperationsInput | number
+    rankedPeakRating?: IntFieldUpdateOperationsInput | number
+    equippedTitle?: NullableStringFieldUpdateOperationsInput | string | null
+    unlockedTitles?: BruteUpdateunlockedTitlesInput | string[]
     opponentsGeneratedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     canRankUpSince?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     favorite?: BoolFieldUpdateOperationsInput | boolean
@@ -88675,6 +97127,8 @@ export namespace Prisma {
     logs?: LogUncheckedUpdateManyWithoutCurrentBruteNestedInput
     destinyChoices?: DestinyChoiceUncheckedUpdateManyWithoutBruteNestedInput
     levelUpOffers?: LevelUpOfferUncheckedUpdateManyWithoutBruteNestedInput
+    titanAttempts?: WeeklyTitanAttemptUncheckedUpdateManyWithoutBruteNestedInput
+    workSessions?: BruteWorkSessionUncheckedUpdateManyWithoutBruteNestedInput
     tournaments?: TournamentUncheckedUpdateManyWithoutParticipantsNestedInput
     opponents?: BruteUncheckedUpdateManyWithoutOpponentOfNestedInput
     opponentOf?: BruteUncheckedUpdateManyWithoutOpponentsNestedInput
@@ -88712,6 +97166,10 @@ export namespace Prisma {
     bruteLimit?: number
     gold?: number
     diamonds?: number
+    loginStreak?: number
+    lastStreakClaimDate?: string | null
+    activeCellTheme?: string
+    unlockedCellThemes?: UserCreateunlockedCellThemesInput | string[]
     fightSpeed?: number
     backgroundMusic?: boolean
     dinorpgDone?: Date | string | null
@@ -88745,6 +97203,8 @@ export namespace Prisma {
     stats?: UserStatsCreateNestedManyWithoutUserInput
     levelUpStats?: UserLevelUpStatCreateNestedManyWithoutUserInput
     currencyTransactions?: CurrencyTransactionCreateNestedManyWithoutUserInput
+    dailyMissions?: UserDailyMissionCreateNestedManyWithoutUserInput
+    titanMilestoneClaims?: WeeklyTitanMilestoneClaimCreateNestedManyWithoutUserInput
     sharedBrowser?: SharedBrowserCreateNestedOneWithoutUsersInput
   }
 
@@ -88761,6 +97221,10 @@ export namespace Prisma {
     bruteLimit?: number
     gold?: number
     diamonds?: number
+    loginStreak?: number
+    lastStreakClaimDate?: string | null
+    activeCellTheme?: string
+    unlockedCellThemes?: UserCreateunlockedCellThemesInput | string[]
     fightSpeed?: number
     backgroundMusic?: boolean
     dinorpgDone?: Date | string | null
@@ -88795,6 +97259,8 @@ export namespace Prisma {
     stats?: UserStatsUncheckedCreateNestedManyWithoutUserInput
     levelUpStats?: UserLevelUpStatUncheckedCreateNestedManyWithoutUserInput
     currencyTransactions?: CurrencyTransactionUncheckedCreateNestedManyWithoutUserInput
+    dailyMissions?: UserDailyMissionUncheckedCreateNestedManyWithoutUserInput
+    titanMilestoneClaims?: WeeklyTitanMilestoneClaimUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutBrutesInput = {
@@ -88914,6 +97380,12 @@ export namespace Prisma {
     fightsLeft?: number
     victories?: number
     losses?: number
+    rankedRating?: number
+    rankedWins?: number
+    rankedLosses?: number
+    rankedPeakRating?: number
+    equippedTitle?: string | null
+    unlockedTitles?: BruteCreateunlockedTitlesInput | string[]
     opponentsGeneratedAt?: Date | string | null
     canRankUpSince?: Date | string | null
     favorite?: boolean
@@ -88929,6 +97401,8 @@ export namespace Prisma {
     logs?: LogCreateNestedManyWithoutCurrentBruteInput
     destinyChoices?: DestinyChoiceCreateNestedManyWithoutBruteInput
     levelUpOffers?: LevelUpOfferCreateNestedManyWithoutBruteInput
+    titanAttempts?: WeeklyTitanAttemptCreateNestedManyWithoutBruteInput
+    workSessions?: BruteWorkSessionCreateNestedManyWithoutBruteInput
     tournaments?: TournamentCreateNestedManyWithoutParticipantsInput
     opponents?: BruteCreateNestedManyWithoutOpponentOfInput
     opponentOf?: BruteCreateNestedManyWithoutOpponentsInput
@@ -89016,6 +97490,12 @@ export namespace Prisma {
     fightsLeft?: number
     victories?: number
     losses?: number
+    rankedRating?: number
+    rankedWins?: number
+    rankedLosses?: number
+    rankedPeakRating?: number
+    equippedTitle?: string | null
+    unlockedTitles?: BruteCreateunlockedTitlesInput | string[]
     opponentsGeneratedAt?: Date | string | null
     canRankUpSince?: Date | string | null
     favorite?: boolean
@@ -89031,6 +97511,8 @@ export namespace Prisma {
     logs?: LogUncheckedCreateNestedManyWithoutCurrentBruteInput
     destinyChoices?: DestinyChoiceUncheckedCreateNestedManyWithoutBruteInput
     levelUpOffers?: LevelUpOfferUncheckedCreateNestedManyWithoutBruteInput
+    titanAttempts?: WeeklyTitanAttemptUncheckedCreateNestedManyWithoutBruteInput
+    workSessions?: BruteWorkSessionUncheckedCreateNestedManyWithoutBruteInput
     tournaments?: TournamentUncheckedCreateNestedManyWithoutParticipantsInput
     opponents?: BruteUncheckedCreateNestedManyWithoutOpponentOfInput
     opponentOf?: BruteUncheckedCreateNestedManyWithoutOpponentsInput
@@ -89117,6 +97599,12 @@ export namespace Prisma {
     fightsLeft?: number
     victories?: number
     losses?: number
+    rankedRating?: number
+    rankedWins?: number
+    rankedLosses?: number
+    rankedPeakRating?: number
+    equippedTitle?: string | null
+    unlockedTitles?: BruteCreateunlockedTitlesInput | string[]
     opponentsGeneratedAt?: Date | string | null
     canRankUpSince?: Date | string | null
     favorite?: boolean
@@ -89132,6 +97620,8 @@ export namespace Prisma {
     logs?: LogCreateNestedManyWithoutCurrentBruteInput
     destinyChoices?: DestinyChoiceCreateNestedManyWithoutBruteInput
     levelUpOffers?: LevelUpOfferCreateNestedManyWithoutBruteInput
+    titanAttempts?: WeeklyTitanAttemptCreateNestedManyWithoutBruteInput
+    workSessions?: BruteWorkSessionCreateNestedManyWithoutBruteInput
     tournaments?: TournamentCreateNestedManyWithoutParticipantsInput
     opponents?: BruteCreateNestedManyWithoutOpponentOfInput
     opponentOf?: BruteCreateNestedManyWithoutOpponentsInput
@@ -89218,6 +97708,12 @@ export namespace Prisma {
     fightsLeft?: number
     victories?: number
     losses?: number
+    rankedRating?: number
+    rankedWins?: number
+    rankedLosses?: number
+    rankedPeakRating?: number
+    equippedTitle?: string | null
+    unlockedTitles?: BruteCreateunlockedTitlesInput | string[]
     opponentsGeneratedAt?: Date | string | null
     canRankUpSince?: Date | string | null
     favorite?: boolean
@@ -89234,6 +97730,8 @@ export namespace Prisma {
     logs?: LogUncheckedCreateNestedManyWithoutCurrentBruteInput
     destinyChoices?: DestinyChoiceUncheckedCreateNestedManyWithoutBruteInput
     levelUpOffers?: LevelUpOfferUncheckedCreateNestedManyWithoutBruteInput
+    titanAttempts?: WeeklyTitanAttemptUncheckedCreateNestedManyWithoutBruteInput
+    workSessions?: BruteWorkSessionUncheckedCreateNestedManyWithoutBruteInput
     tournaments?: TournamentUncheckedCreateNestedManyWithoutParticipantsInput
     opponents?: BruteUncheckedCreateNestedManyWithoutOpponentOfInput
     opponentOf?: BruteUncheckedCreateNestedManyWithoutOpponentsInput
@@ -89530,6 +98028,64 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type WeeklyTitanAttemptCreateWithoutBruteInput = {
+    id?: string
+    damage: number
+    fightId?: string | null
+    createdAt?: Date | string
+    titan: WeeklyTitanCreateNestedOneWithoutAttemptsInput
+  }
+
+  export type WeeklyTitanAttemptUncheckedCreateWithoutBruteInput = {
+    id?: string
+    titanId: string
+    damage: number
+    fightId?: string | null
+    createdAt?: Date | string
+  }
+
+  export type WeeklyTitanAttemptCreateOrConnectWithoutBruteInput = {
+    where: WeeklyTitanAttemptWhereUniqueInput
+    create: XOR<WeeklyTitanAttemptCreateWithoutBruteInput, WeeklyTitanAttemptUncheckedCreateWithoutBruteInput>
+  }
+
+  export type WeeklyTitanAttemptCreateManyBruteInputEnvelope = {
+    data: WeeklyTitanAttemptCreateManyBruteInput | WeeklyTitanAttemptCreateManyBruteInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type BruteWorkSessionCreateWithoutBruteInput = {
+    id?: string
+    jobKey: string
+    durationMinutes: number
+    startedAt: Date | string
+    endsAt: Date | string
+    rewardGold: number
+    claimedAt?: Date | string | null
+    createdAt?: Date | string
+  }
+
+  export type BruteWorkSessionUncheckedCreateWithoutBruteInput = {
+    id?: string
+    jobKey: string
+    durationMinutes: number
+    startedAt: Date | string
+    endsAt: Date | string
+    rewardGold: number
+    claimedAt?: Date | string | null
+    createdAt?: Date | string
+  }
+
+  export type BruteWorkSessionCreateOrConnectWithoutBruteInput = {
+    where: BruteWorkSessionWhereUniqueInput
+    create: XOR<BruteWorkSessionCreateWithoutBruteInput, BruteWorkSessionUncheckedCreateWithoutBruteInput>
+  }
+
+  export type BruteWorkSessionCreateManyBruteInputEnvelope = {
+    data: BruteWorkSessionCreateManyBruteInput | BruteWorkSessionCreateManyBruteInput[]
+    skipDuplicates?: boolean
+  }
+
   export type TournamentCreateWithoutParticipantsInput = {
     id?: string
     date: Date | string
@@ -89609,6 +98165,12 @@ export namespace Prisma {
     fightsLeft?: number
     victories?: number
     losses?: number
+    rankedRating?: number
+    rankedWins?: number
+    rankedLosses?: number
+    rankedPeakRating?: number
+    equippedTitle?: string | null
+    unlockedTitles?: BruteCreateunlockedTitlesInput | string[]
     opponentsGeneratedAt?: Date | string | null
     canRankUpSince?: Date | string | null
     favorite?: boolean
@@ -89625,6 +98187,8 @@ export namespace Prisma {
     logs?: LogCreateNestedManyWithoutCurrentBruteInput
     destinyChoices?: DestinyChoiceCreateNestedManyWithoutBruteInput
     levelUpOffers?: LevelUpOfferCreateNestedManyWithoutBruteInput
+    titanAttempts?: WeeklyTitanAttemptCreateNestedManyWithoutBruteInput
+    workSessions?: BruteWorkSessionCreateNestedManyWithoutBruteInput
     tournaments?: TournamentCreateNestedManyWithoutParticipantsInput
     opponents?: BruteCreateNestedManyWithoutOpponentOfInput
     achievements?: AchievementCreateNestedManyWithoutBruteInput
@@ -89711,6 +98275,12 @@ export namespace Prisma {
     fightsLeft?: number
     victories?: number
     losses?: number
+    rankedRating?: number
+    rankedWins?: number
+    rankedLosses?: number
+    rankedPeakRating?: number
+    equippedTitle?: string | null
+    unlockedTitles?: BruteCreateunlockedTitlesInput | string[]
     opponentsGeneratedAt?: Date | string | null
     canRankUpSince?: Date | string | null
     favorite?: boolean
@@ -89727,6 +98297,8 @@ export namespace Prisma {
     logs?: LogUncheckedCreateNestedManyWithoutCurrentBruteInput
     destinyChoices?: DestinyChoiceUncheckedCreateNestedManyWithoutBruteInput
     levelUpOffers?: LevelUpOfferUncheckedCreateNestedManyWithoutBruteInput
+    titanAttempts?: WeeklyTitanAttemptUncheckedCreateNestedManyWithoutBruteInput
+    workSessions?: BruteWorkSessionUncheckedCreateNestedManyWithoutBruteInput
     tournaments?: TournamentUncheckedCreateNestedManyWithoutParticipantsInput
     opponents?: BruteUncheckedCreateNestedManyWithoutOpponentOfInput
     achievements?: AchievementUncheckedCreateNestedManyWithoutBruteInput
@@ -89812,6 +98384,12 @@ export namespace Prisma {
     fightsLeft?: number
     victories?: number
     losses?: number
+    rankedRating?: number
+    rankedWins?: number
+    rankedLosses?: number
+    rankedPeakRating?: number
+    equippedTitle?: string | null
+    unlockedTitles?: BruteCreateunlockedTitlesInput | string[]
     opponentsGeneratedAt?: Date | string | null
     canRankUpSince?: Date | string | null
     favorite?: boolean
@@ -89828,6 +98406,8 @@ export namespace Prisma {
     logs?: LogCreateNestedManyWithoutCurrentBruteInput
     destinyChoices?: DestinyChoiceCreateNestedManyWithoutBruteInput
     levelUpOffers?: LevelUpOfferCreateNestedManyWithoutBruteInput
+    titanAttempts?: WeeklyTitanAttemptCreateNestedManyWithoutBruteInput
+    workSessions?: BruteWorkSessionCreateNestedManyWithoutBruteInput
     tournaments?: TournamentCreateNestedManyWithoutParticipantsInput
     opponentOf?: BruteCreateNestedManyWithoutOpponentsInput
     achievements?: AchievementCreateNestedManyWithoutBruteInput
@@ -89914,6 +98494,12 @@ export namespace Prisma {
     fightsLeft?: number
     victories?: number
     losses?: number
+    rankedRating?: number
+    rankedWins?: number
+    rankedLosses?: number
+    rankedPeakRating?: number
+    equippedTitle?: string | null
+    unlockedTitles?: BruteCreateunlockedTitlesInput | string[]
     opponentsGeneratedAt?: Date | string | null
     canRankUpSince?: Date | string | null
     favorite?: boolean
@@ -89930,6 +98516,8 @@ export namespace Prisma {
     logs?: LogUncheckedCreateNestedManyWithoutCurrentBruteInput
     destinyChoices?: DestinyChoiceUncheckedCreateNestedManyWithoutBruteInput
     levelUpOffers?: LevelUpOfferUncheckedCreateNestedManyWithoutBruteInput
+    titanAttempts?: WeeklyTitanAttemptUncheckedCreateNestedManyWithoutBruteInput
+    workSessions?: BruteWorkSessionUncheckedCreateNestedManyWithoutBruteInput
     tournaments?: TournamentUncheckedCreateNestedManyWithoutParticipantsInput
     opponentOf?: BruteUncheckedCreateNestedManyWithoutOpponentsInput
     achievements?: AchievementUncheckedCreateNestedManyWithoutBruteInput
@@ -90327,6 +98915,10 @@ export namespace Prisma {
     bruteLimit?: number
     gold?: number
     diamonds?: number
+    loginStreak?: number
+    lastStreakClaimDate?: string | null
+    activeCellTheme?: string
+    unlockedCellThemes?: UserCreateunlockedCellThemesInput | string[]
     fightSpeed?: number
     backgroundMusic?: boolean
     dinorpgDone?: Date | string | null
@@ -90360,6 +98952,8 @@ export namespace Prisma {
     stats?: UserStatsCreateNestedManyWithoutUserInput
     levelUpStats?: UserLevelUpStatCreateNestedManyWithoutUserInput
     currencyTransactions?: CurrencyTransactionCreateNestedManyWithoutUserInput
+    dailyMissions?: UserDailyMissionCreateNestedManyWithoutUserInput
+    titanMilestoneClaims?: WeeklyTitanMilestoneClaimCreateNestedManyWithoutUserInput
     sharedBrowser?: SharedBrowserCreateNestedOneWithoutUsersInput
   }
 
@@ -90376,6 +98970,10 @@ export namespace Prisma {
     bruteLimit?: number
     gold?: number
     diamonds?: number
+    loginStreak?: number
+    lastStreakClaimDate?: string | null
+    activeCellTheme?: string
+    unlockedCellThemes?: UserCreateunlockedCellThemesInput | string[]
     fightSpeed?: number
     backgroundMusic?: boolean
     dinorpgDone?: Date | string | null
@@ -90410,6 +99008,8 @@ export namespace Prisma {
     stats?: UserStatsUncheckedCreateNestedManyWithoutUserInput
     levelUpStats?: UserLevelUpStatUncheckedCreateNestedManyWithoutUserInput
     currencyTransactions?: CurrencyTransactionUncheckedCreateNestedManyWithoutUserInput
+    dailyMissions?: UserDailyMissionUncheckedCreateNestedManyWithoutUserInput
+    titanMilestoneClaims?: WeeklyTitanMilestoneClaimUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutFollowingInput = {
@@ -90708,6 +99308,10 @@ export namespace Prisma {
     bruteLimit?: IntFieldUpdateOperationsInput | number
     gold?: IntFieldUpdateOperationsInput | number
     diamonds?: IntFieldUpdateOperationsInput | number
+    loginStreak?: IntFieldUpdateOperationsInput | number
+    lastStreakClaimDate?: NullableStringFieldUpdateOperationsInput | string | null
+    activeCellTheme?: StringFieldUpdateOperationsInput | string
+    unlockedCellThemes?: UserUpdateunlockedCellThemesInput | string[]
     fightSpeed?: IntFieldUpdateOperationsInput | number
     backgroundMusic?: BoolFieldUpdateOperationsInput | boolean
     dinorpgDone?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -90741,6 +99345,8 @@ export namespace Prisma {
     stats?: UserStatsUpdateManyWithoutUserNestedInput
     levelUpStats?: UserLevelUpStatUpdateManyWithoutUserNestedInput
     currencyTransactions?: CurrencyTransactionUpdateManyWithoutUserNestedInput
+    dailyMissions?: UserDailyMissionUpdateManyWithoutUserNestedInput
+    titanMilestoneClaims?: WeeklyTitanMilestoneClaimUpdateManyWithoutUserNestedInput
     sharedBrowser?: SharedBrowserUpdateOneWithoutUsersNestedInput
   }
 
@@ -90757,6 +99363,10 @@ export namespace Prisma {
     bruteLimit?: IntFieldUpdateOperationsInput | number
     gold?: IntFieldUpdateOperationsInput | number
     diamonds?: IntFieldUpdateOperationsInput | number
+    loginStreak?: IntFieldUpdateOperationsInput | number
+    lastStreakClaimDate?: NullableStringFieldUpdateOperationsInput | string | null
+    activeCellTheme?: StringFieldUpdateOperationsInput | string
+    unlockedCellThemes?: UserUpdateunlockedCellThemesInput | string[]
     fightSpeed?: IntFieldUpdateOperationsInput | number
     backgroundMusic?: BoolFieldUpdateOperationsInput | boolean
     dinorpgDone?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -90791,6 +99401,8 @@ export namespace Prisma {
     stats?: UserStatsUncheckedUpdateManyWithoutUserNestedInput
     levelUpStats?: UserLevelUpStatUncheckedUpdateManyWithoutUserNestedInput
     currencyTransactions?: CurrencyTransactionUncheckedUpdateManyWithoutUserNestedInput
+    dailyMissions?: UserDailyMissionUncheckedUpdateManyWithoutUserNestedInput
+    titanMilestoneClaims?: WeeklyTitanMilestoneClaimUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type BrutePetUpsertWithWhereUniqueWithoutBruteInput = {
@@ -90918,6 +99530,12 @@ export namespace Prisma {
     fightsLeft?: IntFieldUpdateOperationsInput | number
     victories?: IntFieldUpdateOperationsInput | number
     losses?: IntFieldUpdateOperationsInput | number
+    rankedRating?: IntFieldUpdateOperationsInput | number
+    rankedWins?: IntFieldUpdateOperationsInput | number
+    rankedLosses?: IntFieldUpdateOperationsInput | number
+    rankedPeakRating?: IntFieldUpdateOperationsInput | number
+    equippedTitle?: NullableStringFieldUpdateOperationsInput | string | null
+    unlockedTitles?: BruteUpdateunlockedTitlesInput | string[]
     opponentsGeneratedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     canRankUpSince?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     favorite?: BoolFieldUpdateOperationsInput | boolean
@@ -90933,6 +99551,8 @@ export namespace Prisma {
     logs?: LogUpdateManyWithoutCurrentBruteNestedInput
     destinyChoices?: DestinyChoiceUpdateManyWithoutBruteNestedInput
     levelUpOffers?: LevelUpOfferUpdateManyWithoutBruteNestedInput
+    titanAttempts?: WeeklyTitanAttemptUpdateManyWithoutBruteNestedInput
+    workSessions?: BruteWorkSessionUpdateManyWithoutBruteNestedInput
     tournaments?: TournamentUpdateManyWithoutParticipantsNestedInput
     opponents?: BruteUpdateManyWithoutOpponentOfNestedInput
     opponentOf?: BruteUpdateManyWithoutOpponentsNestedInput
@@ -91020,6 +99640,12 @@ export namespace Prisma {
     fightsLeft?: IntFieldUpdateOperationsInput | number
     victories?: IntFieldUpdateOperationsInput | number
     losses?: IntFieldUpdateOperationsInput | number
+    rankedRating?: IntFieldUpdateOperationsInput | number
+    rankedWins?: IntFieldUpdateOperationsInput | number
+    rankedLosses?: IntFieldUpdateOperationsInput | number
+    rankedPeakRating?: IntFieldUpdateOperationsInput | number
+    equippedTitle?: NullableStringFieldUpdateOperationsInput | string | null
+    unlockedTitles?: BruteUpdateunlockedTitlesInput | string[]
     opponentsGeneratedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     canRankUpSince?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     favorite?: BoolFieldUpdateOperationsInput | boolean
@@ -91035,6 +99661,8 @@ export namespace Prisma {
     logs?: LogUncheckedUpdateManyWithoutCurrentBruteNestedInput
     destinyChoices?: DestinyChoiceUncheckedUpdateManyWithoutBruteNestedInput
     levelUpOffers?: LevelUpOfferUncheckedUpdateManyWithoutBruteNestedInput
+    titanAttempts?: WeeklyTitanAttemptUncheckedUpdateManyWithoutBruteNestedInput
+    workSessions?: BruteWorkSessionUncheckedUpdateManyWithoutBruteNestedInput
     tournaments?: TournamentUncheckedUpdateManyWithoutParticipantsNestedInput
     opponents?: BruteUncheckedUpdateManyWithoutOpponentOfNestedInput
     opponentOf?: BruteUncheckedUpdateManyWithoutOpponentsNestedInput
@@ -91259,6 +99887,65 @@ export namespace Prisma {
     chosenOptionIndex?: IntNullableFilter<"LevelUpOffer"> | number | null
     createdAt?: DateTimeFilter<"LevelUpOffer"> | Date | string
     updatedAt?: DateTimeFilter<"LevelUpOffer"> | Date | string
+  }
+
+  export type WeeklyTitanAttemptUpsertWithWhereUniqueWithoutBruteInput = {
+    where: WeeklyTitanAttemptWhereUniqueInput
+    update: XOR<WeeklyTitanAttemptUpdateWithoutBruteInput, WeeklyTitanAttemptUncheckedUpdateWithoutBruteInput>
+    create: XOR<WeeklyTitanAttemptCreateWithoutBruteInput, WeeklyTitanAttemptUncheckedCreateWithoutBruteInput>
+  }
+
+  export type WeeklyTitanAttemptUpdateWithWhereUniqueWithoutBruteInput = {
+    where: WeeklyTitanAttemptWhereUniqueInput
+    data: XOR<WeeklyTitanAttemptUpdateWithoutBruteInput, WeeklyTitanAttemptUncheckedUpdateWithoutBruteInput>
+  }
+
+  export type WeeklyTitanAttemptUpdateManyWithWhereWithoutBruteInput = {
+    where: WeeklyTitanAttemptScalarWhereInput
+    data: XOR<WeeklyTitanAttemptUpdateManyMutationInput, WeeklyTitanAttemptUncheckedUpdateManyWithoutBruteInput>
+  }
+
+  export type WeeklyTitanAttemptScalarWhereInput = {
+    AND?: WeeklyTitanAttemptScalarWhereInput | WeeklyTitanAttemptScalarWhereInput[]
+    OR?: WeeklyTitanAttemptScalarWhereInput[]
+    NOT?: WeeklyTitanAttemptScalarWhereInput | WeeklyTitanAttemptScalarWhereInput[]
+    id?: UuidFilter<"WeeklyTitanAttempt"> | string
+    titanId?: UuidFilter<"WeeklyTitanAttempt"> | string
+    bruteId?: UuidFilter<"WeeklyTitanAttempt"> | string
+    damage?: IntFilter<"WeeklyTitanAttempt"> | number
+    fightId?: UuidNullableFilter<"WeeklyTitanAttempt"> | string | null
+    createdAt?: DateTimeFilter<"WeeklyTitanAttempt"> | Date | string
+  }
+
+  export type BruteWorkSessionUpsertWithWhereUniqueWithoutBruteInput = {
+    where: BruteWorkSessionWhereUniqueInput
+    update: XOR<BruteWorkSessionUpdateWithoutBruteInput, BruteWorkSessionUncheckedUpdateWithoutBruteInput>
+    create: XOR<BruteWorkSessionCreateWithoutBruteInput, BruteWorkSessionUncheckedCreateWithoutBruteInput>
+  }
+
+  export type BruteWorkSessionUpdateWithWhereUniqueWithoutBruteInput = {
+    where: BruteWorkSessionWhereUniqueInput
+    data: XOR<BruteWorkSessionUpdateWithoutBruteInput, BruteWorkSessionUncheckedUpdateWithoutBruteInput>
+  }
+
+  export type BruteWorkSessionUpdateManyWithWhereWithoutBruteInput = {
+    where: BruteWorkSessionScalarWhereInput
+    data: XOR<BruteWorkSessionUpdateManyMutationInput, BruteWorkSessionUncheckedUpdateManyWithoutBruteInput>
+  }
+
+  export type BruteWorkSessionScalarWhereInput = {
+    AND?: BruteWorkSessionScalarWhereInput | BruteWorkSessionScalarWhereInput[]
+    OR?: BruteWorkSessionScalarWhereInput[]
+    NOT?: BruteWorkSessionScalarWhereInput | BruteWorkSessionScalarWhereInput[]
+    id?: UuidFilter<"BruteWorkSession"> | string
+    bruteId?: UuidFilter<"BruteWorkSession"> | string
+    jobKey?: StringFilter<"BruteWorkSession"> | string
+    durationMinutes?: IntFilter<"BruteWorkSession"> | number
+    startedAt?: DateTimeFilter<"BruteWorkSession"> | Date | string
+    endsAt?: DateTimeFilter<"BruteWorkSession"> | Date | string
+    rewardGold?: IntFilter<"BruteWorkSession"> | number
+    claimedAt?: DateTimeNullableFilter<"BruteWorkSession"> | Date | string | null
+    createdAt?: DateTimeFilter<"BruteWorkSession"> | Date | string
   }
 
   export type TournamentUpsertWithWhereUniqueWithoutParticipantsInput = {
@@ -91671,6 +100358,10 @@ export namespace Prisma {
     bruteLimit?: IntFilter<"User"> | number
     gold?: IntFilter<"User"> | number
     diamonds?: IntFilter<"User"> | number
+    loginStreak?: IntFilter<"User"> | number
+    lastStreakClaimDate?: StringNullableFilter<"User"> | string | null
+    activeCellTheme?: StringFilter<"User"> | string
+    unlockedCellThemes?: StringNullableListFilter<"User">
     fightSpeed?: IntFilter<"User"> | number
     backgroundMusic?: BoolFilter<"User"> | boolean
     dinorpgDone?: DateTimeNullableFilter<"User"> | Date | string | null
@@ -92012,6 +100703,12 @@ export namespace Prisma {
     fightsLeft?: number
     victories?: number
     losses?: number
+    rankedRating?: number
+    rankedWins?: number
+    rankedLosses?: number
+    rankedPeakRating?: number
+    equippedTitle?: string | null
+    unlockedTitles?: BruteCreateunlockedTitlesInput | string[]
     opponentsGeneratedAt?: Date | string | null
     canRankUpSince?: Date | string | null
     favorite?: boolean
@@ -92027,6 +100724,8 @@ export namespace Prisma {
     logs?: LogCreateNestedManyWithoutCurrentBruteInput
     destinyChoices?: DestinyChoiceCreateNestedManyWithoutBruteInput
     levelUpOffers?: LevelUpOfferCreateNestedManyWithoutBruteInput
+    titanAttempts?: WeeklyTitanAttemptCreateNestedManyWithoutBruteInput
+    workSessions?: BruteWorkSessionCreateNestedManyWithoutBruteInput
     tournaments?: TournamentCreateNestedManyWithoutParticipantsInput
     opponents?: BruteCreateNestedManyWithoutOpponentOfInput
     opponentOf?: BruteCreateNestedManyWithoutOpponentsInput
@@ -92114,6 +100813,12 @@ export namespace Prisma {
     fightsLeft?: number
     victories?: number
     losses?: number
+    rankedRating?: number
+    rankedWins?: number
+    rankedLosses?: number
+    rankedPeakRating?: number
+    equippedTitle?: string | null
+    unlockedTitles?: BruteCreateunlockedTitlesInput | string[]
     opponentsGeneratedAt?: Date | string | null
     canRankUpSince?: Date | string | null
     favorite?: boolean
@@ -92129,6 +100834,8 @@ export namespace Prisma {
     logs?: LogUncheckedCreateNestedManyWithoutCurrentBruteInput
     destinyChoices?: DestinyChoiceUncheckedCreateNestedManyWithoutBruteInput
     levelUpOffers?: LevelUpOfferUncheckedCreateNestedManyWithoutBruteInput
+    titanAttempts?: WeeklyTitanAttemptUncheckedCreateNestedManyWithoutBruteInput
+    workSessions?: BruteWorkSessionUncheckedCreateNestedManyWithoutBruteInput
     tournaments?: TournamentUncheckedCreateNestedManyWithoutParticipantsInput
     opponents?: BruteUncheckedCreateNestedManyWithoutOpponentOfInput
     opponentOf?: BruteUncheckedCreateNestedManyWithoutOpponentsInput
@@ -92226,6 +100933,12 @@ export namespace Prisma {
     fightsLeft?: IntFieldUpdateOperationsInput | number
     victories?: IntFieldUpdateOperationsInput | number
     losses?: IntFieldUpdateOperationsInput | number
+    rankedRating?: IntFieldUpdateOperationsInput | number
+    rankedWins?: IntFieldUpdateOperationsInput | number
+    rankedLosses?: IntFieldUpdateOperationsInput | number
+    rankedPeakRating?: IntFieldUpdateOperationsInput | number
+    equippedTitle?: NullableStringFieldUpdateOperationsInput | string | null
+    unlockedTitles?: BruteUpdateunlockedTitlesInput | string[]
     opponentsGeneratedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     canRankUpSince?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     favorite?: BoolFieldUpdateOperationsInput | boolean
@@ -92241,6 +100954,8 @@ export namespace Prisma {
     logs?: LogUpdateManyWithoutCurrentBruteNestedInput
     destinyChoices?: DestinyChoiceUpdateManyWithoutBruteNestedInput
     levelUpOffers?: LevelUpOfferUpdateManyWithoutBruteNestedInput
+    titanAttempts?: WeeklyTitanAttemptUpdateManyWithoutBruteNestedInput
+    workSessions?: BruteWorkSessionUpdateManyWithoutBruteNestedInput
     tournaments?: TournamentUpdateManyWithoutParticipantsNestedInput
     opponents?: BruteUpdateManyWithoutOpponentOfNestedInput
     opponentOf?: BruteUpdateManyWithoutOpponentsNestedInput
@@ -92328,6 +101043,12 @@ export namespace Prisma {
     fightsLeft?: IntFieldUpdateOperationsInput | number
     victories?: IntFieldUpdateOperationsInput | number
     losses?: IntFieldUpdateOperationsInput | number
+    rankedRating?: IntFieldUpdateOperationsInput | number
+    rankedWins?: IntFieldUpdateOperationsInput | number
+    rankedLosses?: IntFieldUpdateOperationsInput | number
+    rankedPeakRating?: IntFieldUpdateOperationsInput | number
+    equippedTitle?: NullableStringFieldUpdateOperationsInput | string | null
+    unlockedTitles?: BruteUpdateunlockedTitlesInput | string[]
     opponentsGeneratedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     canRankUpSince?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     favorite?: BoolFieldUpdateOperationsInput | boolean
@@ -92343,6 +101064,8 @@ export namespace Prisma {
     logs?: LogUncheckedUpdateManyWithoutCurrentBruteNestedInput
     destinyChoices?: DestinyChoiceUncheckedUpdateManyWithoutBruteNestedInput
     levelUpOffers?: LevelUpOfferUncheckedUpdateManyWithoutBruteNestedInput
+    titanAttempts?: WeeklyTitanAttemptUncheckedUpdateManyWithoutBruteNestedInput
+    workSessions?: BruteWorkSessionUncheckedUpdateManyWithoutBruteNestedInput
     tournaments?: TournamentUncheckedUpdateManyWithoutParticipantsNestedInput
     opponents?: BruteUncheckedUpdateManyWithoutOpponentOfNestedInput
     opponentOf?: BruteUncheckedUpdateManyWithoutOpponentsNestedInput
@@ -92424,6 +101147,12 @@ export namespace Prisma {
     fightsLeft?: number
     victories?: number
     losses?: number
+    rankedRating?: number
+    rankedWins?: number
+    rankedLosses?: number
+    rankedPeakRating?: number
+    equippedTitle?: string | null
+    unlockedTitles?: BruteCreateunlockedTitlesInput | string[]
     opponentsGeneratedAt?: Date | string | null
     canRankUpSince?: Date | string | null
     favorite?: boolean
@@ -92440,6 +101169,8 @@ export namespace Prisma {
     logs?: LogCreateNestedManyWithoutCurrentBruteInput
     destinyChoices?: DestinyChoiceCreateNestedManyWithoutBruteInput
     levelUpOffers?: LevelUpOfferCreateNestedManyWithoutBruteInput
+    titanAttempts?: WeeklyTitanAttemptCreateNestedManyWithoutBruteInput
+    workSessions?: BruteWorkSessionCreateNestedManyWithoutBruteInput
     tournaments?: TournamentCreateNestedManyWithoutParticipantsInput
     opponents?: BruteCreateNestedManyWithoutOpponentOfInput
     opponentOf?: BruteCreateNestedManyWithoutOpponentsInput
@@ -92526,6 +101257,12 @@ export namespace Prisma {
     fightsLeft?: number
     victories?: number
     losses?: number
+    rankedRating?: number
+    rankedWins?: number
+    rankedLosses?: number
+    rankedPeakRating?: number
+    equippedTitle?: string | null
+    unlockedTitles?: BruteCreateunlockedTitlesInput | string[]
     opponentsGeneratedAt?: Date | string | null
     canRankUpSince?: Date | string | null
     favorite?: boolean
@@ -92542,6 +101279,8 @@ export namespace Prisma {
     logs?: LogUncheckedCreateNestedManyWithoutCurrentBruteInput
     destinyChoices?: DestinyChoiceUncheckedCreateNestedManyWithoutBruteInput
     levelUpOffers?: LevelUpOfferUncheckedCreateNestedManyWithoutBruteInput
+    titanAttempts?: WeeklyTitanAttemptUncheckedCreateNestedManyWithoutBruteInput
+    workSessions?: BruteWorkSessionUncheckedCreateNestedManyWithoutBruteInput
     tournaments?: TournamentUncheckedCreateNestedManyWithoutParticipantsInput
     opponents?: BruteUncheckedCreateNestedManyWithoutOpponentOfInput
     opponentOf?: BruteUncheckedCreateNestedManyWithoutOpponentsInput
@@ -92638,6 +101377,12 @@ export namespace Prisma {
     fightsLeft?: IntFieldUpdateOperationsInput | number
     victories?: IntFieldUpdateOperationsInput | number
     losses?: IntFieldUpdateOperationsInput | number
+    rankedRating?: IntFieldUpdateOperationsInput | number
+    rankedWins?: IntFieldUpdateOperationsInput | number
+    rankedLosses?: IntFieldUpdateOperationsInput | number
+    rankedPeakRating?: IntFieldUpdateOperationsInput | number
+    equippedTitle?: NullableStringFieldUpdateOperationsInput | string | null
+    unlockedTitles?: BruteUpdateunlockedTitlesInput | string[]
     opponentsGeneratedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     canRankUpSince?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     favorite?: BoolFieldUpdateOperationsInput | boolean
@@ -92654,6 +101399,8 @@ export namespace Prisma {
     logs?: LogUpdateManyWithoutCurrentBruteNestedInput
     destinyChoices?: DestinyChoiceUpdateManyWithoutBruteNestedInput
     levelUpOffers?: LevelUpOfferUpdateManyWithoutBruteNestedInput
+    titanAttempts?: WeeklyTitanAttemptUpdateManyWithoutBruteNestedInput
+    workSessions?: BruteWorkSessionUpdateManyWithoutBruteNestedInput
     tournaments?: TournamentUpdateManyWithoutParticipantsNestedInput
     opponents?: BruteUpdateManyWithoutOpponentOfNestedInput
     opponentOf?: BruteUpdateManyWithoutOpponentsNestedInput
@@ -92740,6 +101487,12 @@ export namespace Prisma {
     fightsLeft?: IntFieldUpdateOperationsInput | number
     victories?: IntFieldUpdateOperationsInput | number
     losses?: IntFieldUpdateOperationsInput | number
+    rankedRating?: IntFieldUpdateOperationsInput | number
+    rankedWins?: IntFieldUpdateOperationsInput | number
+    rankedLosses?: IntFieldUpdateOperationsInput | number
+    rankedPeakRating?: IntFieldUpdateOperationsInput | number
+    equippedTitle?: NullableStringFieldUpdateOperationsInput | string | null
+    unlockedTitles?: BruteUpdateunlockedTitlesInput | string[]
     opponentsGeneratedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     canRankUpSince?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     favorite?: BoolFieldUpdateOperationsInput | boolean
@@ -92756,6 +101509,8 @@ export namespace Prisma {
     logs?: LogUncheckedUpdateManyWithoutCurrentBruteNestedInput
     destinyChoices?: DestinyChoiceUncheckedUpdateManyWithoutBruteNestedInput
     levelUpOffers?: LevelUpOfferUncheckedUpdateManyWithoutBruteNestedInput
+    titanAttempts?: WeeklyTitanAttemptUncheckedUpdateManyWithoutBruteNestedInput
+    workSessions?: BruteWorkSessionUncheckedUpdateManyWithoutBruteNestedInput
     tournaments?: TournamentUncheckedUpdateManyWithoutParticipantsNestedInput
     opponents?: BruteUncheckedUpdateManyWithoutOpponentOfNestedInput
     opponentOf?: BruteUncheckedUpdateManyWithoutOpponentsNestedInput
@@ -92836,6 +101591,12 @@ export namespace Prisma {
     fightsLeft?: number
     victories?: number
     losses?: number
+    rankedRating?: number
+    rankedWins?: number
+    rankedLosses?: number
+    rankedPeakRating?: number
+    equippedTitle?: string | null
+    unlockedTitles?: BruteCreateunlockedTitlesInput | string[]
     opponentsGeneratedAt?: Date | string | null
     canRankUpSince?: Date | string | null
     favorite?: boolean
@@ -92852,6 +101613,8 @@ export namespace Prisma {
     logs?: LogCreateNestedManyWithoutCurrentBruteInput
     destinyChoices?: DestinyChoiceCreateNestedManyWithoutBruteInput
     levelUpOffers?: LevelUpOfferCreateNestedManyWithoutBruteInput
+    titanAttempts?: WeeklyTitanAttemptCreateNestedManyWithoutBruteInput
+    workSessions?: BruteWorkSessionCreateNestedManyWithoutBruteInput
     tournaments?: TournamentCreateNestedManyWithoutParticipantsInput
     opponents?: BruteCreateNestedManyWithoutOpponentOfInput
     opponentOf?: BruteCreateNestedManyWithoutOpponentsInput
@@ -92938,6 +101701,12 @@ export namespace Prisma {
     fightsLeft?: number
     victories?: number
     losses?: number
+    rankedRating?: number
+    rankedWins?: number
+    rankedLosses?: number
+    rankedPeakRating?: number
+    equippedTitle?: string | null
+    unlockedTitles?: BruteCreateunlockedTitlesInput | string[]
     opponentsGeneratedAt?: Date | string | null
     canRankUpSince?: Date | string | null
     favorite?: boolean
@@ -92954,6 +101723,8 @@ export namespace Prisma {
     logs?: LogUncheckedCreateNestedManyWithoutCurrentBruteInput
     destinyChoices?: DestinyChoiceUncheckedCreateNestedManyWithoutBruteInput
     levelUpOffers?: LevelUpOfferUncheckedCreateNestedManyWithoutBruteInput
+    titanAttempts?: WeeklyTitanAttemptUncheckedCreateNestedManyWithoutBruteInput
+    workSessions?: BruteWorkSessionUncheckedCreateNestedManyWithoutBruteInput
     tournaments?: TournamentUncheckedCreateNestedManyWithoutParticipantsInput
     opponents?: BruteUncheckedCreateNestedManyWithoutOpponentOfInput
     opponentOf?: BruteUncheckedCreateNestedManyWithoutOpponentsInput
@@ -93050,6 +101821,12 @@ export namespace Prisma {
     fightsLeft?: IntFieldUpdateOperationsInput | number
     victories?: IntFieldUpdateOperationsInput | number
     losses?: IntFieldUpdateOperationsInput | number
+    rankedRating?: IntFieldUpdateOperationsInput | number
+    rankedWins?: IntFieldUpdateOperationsInput | number
+    rankedLosses?: IntFieldUpdateOperationsInput | number
+    rankedPeakRating?: IntFieldUpdateOperationsInput | number
+    equippedTitle?: NullableStringFieldUpdateOperationsInput | string | null
+    unlockedTitles?: BruteUpdateunlockedTitlesInput | string[]
     opponentsGeneratedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     canRankUpSince?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     favorite?: BoolFieldUpdateOperationsInput | boolean
@@ -93066,6 +101843,8 @@ export namespace Prisma {
     logs?: LogUpdateManyWithoutCurrentBruteNestedInput
     destinyChoices?: DestinyChoiceUpdateManyWithoutBruteNestedInput
     levelUpOffers?: LevelUpOfferUpdateManyWithoutBruteNestedInput
+    titanAttempts?: WeeklyTitanAttemptUpdateManyWithoutBruteNestedInput
+    workSessions?: BruteWorkSessionUpdateManyWithoutBruteNestedInput
     tournaments?: TournamentUpdateManyWithoutParticipantsNestedInput
     opponents?: BruteUpdateManyWithoutOpponentOfNestedInput
     opponentOf?: BruteUpdateManyWithoutOpponentsNestedInput
@@ -93152,6 +101931,12 @@ export namespace Prisma {
     fightsLeft?: IntFieldUpdateOperationsInput | number
     victories?: IntFieldUpdateOperationsInput | number
     losses?: IntFieldUpdateOperationsInput | number
+    rankedRating?: IntFieldUpdateOperationsInput | number
+    rankedWins?: IntFieldUpdateOperationsInput | number
+    rankedLosses?: IntFieldUpdateOperationsInput | number
+    rankedPeakRating?: IntFieldUpdateOperationsInput | number
+    equippedTitle?: NullableStringFieldUpdateOperationsInput | string | null
+    unlockedTitles?: BruteUpdateunlockedTitlesInput | string[]
     opponentsGeneratedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     canRankUpSince?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     favorite?: BoolFieldUpdateOperationsInput | boolean
@@ -93168,6 +101953,8 @@ export namespace Prisma {
     logs?: LogUncheckedUpdateManyWithoutCurrentBruteNestedInput
     destinyChoices?: DestinyChoiceUncheckedUpdateManyWithoutBruteNestedInput
     levelUpOffers?: LevelUpOfferUncheckedUpdateManyWithoutBruteNestedInput
+    titanAttempts?: WeeklyTitanAttemptUncheckedUpdateManyWithoutBruteNestedInput
+    workSessions?: BruteWorkSessionUncheckedUpdateManyWithoutBruteNestedInput
     tournaments?: TournamentUncheckedUpdateManyWithoutParticipantsNestedInput
     opponents?: BruteUncheckedUpdateManyWithoutOpponentOfNestedInput
     opponentOf?: BruteUncheckedUpdateManyWithoutOpponentsNestedInput
@@ -93248,6 +102035,12 @@ export namespace Prisma {
     fightsLeft?: number
     victories?: number
     losses?: number
+    rankedRating?: number
+    rankedWins?: number
+    rankedLosses?: number
+    rankedPeakRating?: number
+    equippedTitle?: string | null
+    unlockedTitles?: BruteCreateunlockedTitlesInput | string[]
     opponentsGeneratedAt?: Date | string | null
     canRankUpSince?: Date | string | null
     favorite?: boolean
@@ -93263,6 +102056,8 @@ export namespace Prisma {
     logs?: LogCreateNestedManyWithoutCurrentBruteInput
     destinyChoices?: DestinyChoiceCreateNestedManyWithoutBruteInput
     levelUpOffers?: LevelUpOfferCreateNestedManyWithoutBruteInput
+    titanAttempts?: WeeklyTitanAttemptCreateNestedManyWithoutBruteInput
+    workSessions?: BruteWorkSessionCreateNestedManyWithoutBruteInput
     tournaments?: TournamentCreateNestedManyWithoutParticipantsInput
     opponents?: BruteCreateNestedManyWithoutOpponentOfInput
     opponentOf?: BruteCreateNestedManyWithoutOpponentsInput
@@ -93350,6 +102145,12 @@ export namespace Prisma {
     fightsLeft?: number
     victories?: number
     losses?: number
+    rankedRating?: number
+    rankedWins?: number
+    rankedLosses?: number
+    rankedPeakRating?: number
+    equippedTitle?: string | null
+    unlockedTitles?: BruteCreateunlockedTitlesInput | string[]
     opponentsGeneratedAt?: Date | string | null
     canRankUpSince?: Date | string | null
     favorite?: boolean
@@ -93365,6 +102166,8 @@ export namespace Prisma {
     logs?: LogUncheckedCreateNestedManyWithoutCurrentBruteInput
     destinyChoices?: DestinyChoiceUncheckedCreateNestedManyWithoutBruteInput
     levelUpOffers?: LevelUpOfferUncheckedCreateNestedManyWithoutBruteInput
+    titanAttempts?: WeeklyTitanAttemptUncheckedCreateNestedManyWithoutBruteInput
+    workSessions?: BruteWorkSessionUncheckedCreateNestedManyWithoutBruteInput
     tournaments?: TournamentUncheckedCreateNestedManyWithoutParticipantsInput
     opponents?: BruteUncheckedCreateNestedManyWithoutOpponentOfInput
     opponentOf?: BruteUncheckedCreateNestedManyWithoutOpponentsInput
@@ -93451,6 +102254,12 @@ export namespace Prisma {
     fightsLeft?: number
     victories?: number
     losses?: number
+    rankedRating?: number
+    rankedWins?: number
+    rankedLosses?: number
+    rankedPeakRating?: number
+    equippedTitle?: string | null
+    unlockedTitles?: BruteCreateunlockedTitlesInput | string[]
     opponentsGeneratedAt?: Date | string | null
     canRankUpSince?: Date | string | null
     favorite?: boolean
@@ -93466,6 +102275,8 @@ export namespace Prisma {
     logs?: LogCreateNestedManyWithoutCurrentBruteInput
     destinyChoices?: DestinyChoiceCreateNestedManyWithoutBruteInput
     levelUpOffers?: LevelUpOfferCreateNestedManyWithoutBruteInput
+    titanAttempts?: WeeklyTitanAttemptCreateNestedManyWithoutBruteInput
+    workSessions?: BruteWorkSessionCreateNestedManyWithoutBruteInput
     tournaments?: TournamentCreateNestedManyWithoutParticipantsInput
     opponents?: BruteCreateNestedManyWithoutOpponentOfInput
     opponentOf?: BruteCreateNestedManyWithoutOpponentsInput
@@ -93553,6 +102364,12 @@ export namespace Prisma {
     fightsLeft?: number
     victories?: number
     losses?: number
+    rankedRating?: number
+    rankedWins?: number
+    rankedLosses?: number
+    rankedPeakRating?: number
+    equippedTitle?: string | null
+    unlockedTitles?: BruteCreateunlockedTitlesInput | string[]
     opponentsGeneratedAt?: Date | string | null
     canRankUpSince?: Date | string | null
     favorite?: boolean
@@ -93568,6 +102385,8 @@ export namespace Prisma {
     logs?: LogUncheckedCreateNestedManyWithoutCurrentBruteInput
     destinyChoices?: DestinyChoiceUncheckedCreateNestedManyWithoutBruteInput
     levelUpOffers?: LevelUpOfferUncheckedCreateNestedManyWithoutBruteInput
+    titanAttempts?: WeeklyTitanAttemptUncheckedCreateNestedManyWithoutBruteInput
+    workSessions?: BruteWorkSessionUncheckedCreateNestedManyWithoutBruteInput
     tournaments?: TournamentUncheckedCreateNestedManyWithoutParticipantsInput
     opponents?: BruteUncheckedCreateNestedManyWithoutOpponentOfInput
     opponentOf?: BruteUncheckedCreateNestedManyWithoutOpponentsInput
@@ -93670,6 +102489,10 @@ export namespace Prisma {
     bruteLimit?: number
     gold?: number
     diamonds?: number
+    loginStreak?: number
+    lastStreakClaimDate?: string | null
+    activeCellTheme?: string
+    unlockedCellThemes?: UserCreateunlockedCellThemesInput | string[]
     fightSpeed?: number
     backgroundMusic?: boolean
     dinorpgDone?: Date | string | null
@@ -93703,6 +102526,8 @@ export namespace Prisma {
     stats?: UserStatsCreateNestedManyWithoutUserInput
     levelUpStats?: UserLevelUpStatCreateNestedManyWithoutUserInput
     currencyTransactions?: CurrencyTransactionCreateNestedManyWithoutUserInput
+    dailyMissions?: UserDailyMissionCreateNestedManyWithoutUserInput
+    titanMilestoneClaims?: WeeklyTitanMilestoneClaimCreateNestedManyWithoutUserInput
     sharedBrowser?: SharedBrowserCreateNestedOneWithoutUsersInput
   }
 
@@ -93719,6 +102544,10 @@ export namespace Prisma {
     bruteLimit?: number
     gold?: number
     diamonds?: number
+    loginStreak?: number
+    lastStreakClaimDate?: string | null
+    activeCellTheme?: string
+    unlockedCellThemes?: UserCreateunlockedCellThemesInput | string[]
     fightSpeed?: number
     backgroundMusic?: boolean
     dinorpgDone?: Date | string | null
@@ -93753,6 +102582,8 @@ export namespace Prisma {
     stats?: UserStatsUncheckedCreateNestedManyWithoutUserInput
     levelUpStats?: UserLevelUpStatUncheckedCreateNestedManyWithoutUserInput
     currencyTransactions?: CurrencyTransactionUncheckedCreateNestedManyWithoutUserInput
+    dailyMissions?: UserDailyMissionUncheckedCreateNestedManyWithoutUserInput
+    titanMilestoneClaims?: WeeklyTitanMilestoneClaimUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutFavoriteFightsInput = {
@@ -93864,6 +102695,12 @@ export namespace Prisma {
     fightsLeft?: IntFieldUpdateOperationsInput | number
     victories?: IntFieldUpdateOperationsInput | number
     losses?: IntFieldUpdateOperationsInput | number
+    rankedRating?: IntFieldUpdateOperationsInput | number
+    rankedWins?: IntFieldUpdateOperationsInput | number
+    rankedLosses?: IntFieldUpdateOperationsInput | number
+    rankedPeakRating?: IntFieldUpdateOperationsInput | number
+    equippedTitle?: NullableStringFieldUpdateOperationsInput | string | null
+    unlockedTitles?: BruteUpdateunlockedTitlesInput | string[]
     opponentsGeneratedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     canRankUpSince?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     favorite?: BoolFieldUpdateOperationsInput | boolean
@@ -93879,6 +102716,8 @@ export namespace Prisma {
     logs?: LogUpdateManyWithoutCurrentBruteNestedInput
     destinyChoices?: DestinyChoiceUpdateManyWithoutBruteNestedInput
     levelUpOffers?: LevelUpOfferUpdateManyWithoutBruteNestedInput
+    titanAttempts?: WeeklyTitanAttemptUpdateManyWithoutBruteNestedInput
+    workSessions?: BruteWorkSessionUpdateManyWithoutBruteNestedInput
     tournaments?: TournamentUpdateManyWithoutParticipantsNestedInput
     opponents?: BruteUpdateManyWithoutOpponentOfNestedInput
     opponentOf?: BruteUpdateManyWithoutOpponentsNestedInput
@@ -93966,6 +102805,12 @@ export namespace Prisma {
     fightsLeft?: IntFieldUpdateOperationsInput | number
     victories?: IntFieldUpdateOperationsInput | number
     losses?: IntFieldUpdateOperationsInput | number
+    rankedRating?: IntFieldUpdateOperationsInput | number
+    rankedWins?: IntFieldUpdateOperationsInput | number
+    rankedLosses?: IntFieldUpdateOperationsInput | number
+    rankedPeakRating?: IntFieldUpdateOperationsInput | number
+    equippedTitle?: NullableStringFieldUpdateOperationsInput | string | null
+    unlockedTitles?: BruteUpdateunlockedTitlesInput | string[]
     opponentsGeneratedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     canRankUpSince?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     favorite?: BoolFieldUpdateOperationsInput | boolean
@@ -93981,6 +102826,8 @@ export namespace Prisma {
     logs?: LogUncheckedUpdateManyWithoutCurrentBruteNestedInput
     destinyChoices?: DestinyChoiceUncheckedUpdateManyWithoutBruteNestedInput
     levelUpOffers?: LevelUpOfferUncheckedUpdateManyWithoutBruteNestedInput
+    titanAttempts?: WeeklyTitanAttemptUncheckedUpdateManyWithoutBruteNestedInput
+    workSessions?: BruteWorkSessionUncheckedUpdateManyWithoutBruteNestedInput
     tournaments?: TournamentUncheckedUpdateManyWithoutParticipantsNestedInput
     opponents?: BruteUncheckedUpdateManyWithoutOpponentOfNestedInput
     opponentOf?: BruteUncheckedUpdateManyWithoutOpponentsNestedInput
@@ -94073,6 +102920,12 @@ export namespace Prisma {
     fightsLeft?: IntFieldUpdateOperationsInput | number
     victories?: IntFieldUpdateOperationsInput | number
     losses?: IntFieldUpdateOperationsInput | number
+    rankedRating?: IntFieldUpdateOperationsInput | number
+    rankedWins?: IntFieldUpdateOperationsInput | number
+    rankedLosses?: IntFieldUpdateOperationsInput | number
+    rankedPeakRating?: IntFieldUpdateOperationsInput | number
+    equippedTitle?: NullableStringFieldUpdateOperationsInput | string | null
+    unlockedTitles?: BruteUpdateunlockedTitlesInput | string[]
     opponentsGeneratedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     canRankUpSince?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     favorite?: BoolFieldUpdateOperationsInput | boolean
@@ -94088,6 +102941,8 @@ export namespace Prisma {
     logs?: LogUpdateManyWithoutCurrentBruteNestedInput
     destinyChoices?: DestinyChoiceUpdateManyWithoutBruteNestedInput
     levelUpOffers?: LevelUpOfferUpdateManyWithoutBruteNestedInput
+    titanAttempts?: WeeklyTitanAttemptUpdateManyWithoutBruteNestedInput
+    workSessions?: BruteWorkSessionUpdateManyWithoutBruteNestedInput
     tournaments?: TournamentUpdateManyWithoutParticipantsNestedInput
     opponents?: BruteUpdateManyWithoutOpponentOfNestedInput
     opponentOf?: BruteUpdateManyWithoutOpponentsNestedInput
@@ -94175,6 +103030,12 @@ export namespace Prisma {
     fightsLeft?: IntFieldUpdateOperationsInput | number
     victories?: IntFieldUpdateOperationsInput | number
     losses?: IntFieldUpdateOperationsInput | number
+    rankedRating?: IntFieldUpdateOperationsInput | number
+    rankedWins?: IntFieldUpdateOperationsInput | number
+    rankedLosses?: IntFieldUpdateOperationsInput | number
+    rankedPeakRating?: IntFieldUpdateOperationsInput | number
+    equippedTitle?: NullableStringFieldUpdateOperationsInput | string | null
+    unlockedTitles?: BruteUpdateunlockedTitlesInput | string[]
     opponentsGeneratedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     canRankUpSince?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     favorite?: BoolFieldUpdateOperationsInput | boolean
@@ -94190,6 +103051,8 @@ export namespace Prisma {
     logs?: LogUncheckedUpdateManyWithoutCurrentBruteNestedInput
     destinyChoices?: DestinyChoiceUncheckedUpdateManyWithoutBruteNestedInput
     levelUpOffers?: LevelUpOfferUncheckedUpdateManyWithoutBruteNestedInput
+    titanAttempts?: WeeklyTitanAttemptUncheckedUpdateManyWithoutBruteNestedInput
+    workSessions?: BruteWorkSessionUncheckedUpdateManyWithoutBruteNestedInput
     tournaments?: TournamentUncheckedUpdateManyWithoutParticipantsNestedInput
     opponents?: BruteUncheckedUpdateManyWithoutOpponentOfNestedInput
     opponentOf?: BruteUncheckedUpdateManyWithoutOpponentsNestedInput
@@ -94375,6 +103238,12 @@ export namespace Prisma {
     fightsLeft?: number
     victories?: number
     losses?: number
+    rankedRating?: number
+    rankedWins?: number
+    rankedLosses?: number
+    rankedPeakRating?: number
+    equippedTitle?: string | null
+    unlockedTitles?: BruteCreateunlockedTitlesInput | string[]
     opponentsGeneratedAt?: Date | string | null
     canRankUpSince?: Date | string | null
     favorite?: boolean
@@ -94390,6 +103259,8 @@ export namespace Prisma {
     fightsAsAdversary?: FightCreateNestedManyWithoutBrute2Input
     destinyChoices?: DestinyChoiceCreateNestedManyWithoutBruteInput
     levelUpOffers?: LevelUpOfferCreateNestedManyWithoutBruteInput
+    titanAttempts?: WeeklyTitanAttemptCreateNestedManyWithoutBruteInput
+    workSessions?: BruteWorkSessionCreateNestedManyWithoutBruteInput
     tournaments?: TournamentCreateNestedManyWithoutParticipantsInput
     opponents?: BruteCreateNestedManyWithoutOpponentOfInput
     opponentOf?: BruteCreateNestedManyWithoutOpponentsInput
@@ -94477,6 +103348,12 @@ export namespace Prisma {
     fightsLeft?: number
     victories?: number
     losses?: number
+    rankedRating?: number
+    rankedWins?: number
+    rankedLosses?: number
+    rankedPeakRating?: number
+    equippedTitle?: string | null
+    unlockedTitles?: BruteCreateunlockedTitlesInput | string[]
     opponentsGeneratedAt?: Date | string | null
     canRankUpSince?: Date | string | null
     favorite?: boolean
@@ -94492,6 +103369,8 @@ export namespace Prisma {
     fightsAsAdversary?: FightUncheckedCreateNestedManyWithoutBrute2Input
     destinyChoices?: DestinyChoiceUncheckedCreateNestedManyWithoutBruteInput
     levelUpOffers?: LevelUpOfferUncheckedCreateNestedManyWithoutBruteInput
+    titanAttempts?: WeeklyTitanAttemptUncheckedCreateNestedManyWithoutBruteInput
+    workSessions?: BruteWorkSessionUncheckedCreateNestedManyWithoutBruteInput
     tournaments?: TournamentUncheckedCreateNestedManyWithoutParticipantsInput
     opponents?: BruteUncheckedCreateNestedManyWithoutOpponentOfInput
     opponentOf?: BruteUncheckedCreateNestedManyWithoutOpponentsInput
@@ -94673,6 +103552,12 @@ export namespace Prisma {
     fightsLeft?: IntFieldUpdateOperationsInput | number
     victories?: IntFieldUpdateOperationsInput | number
     losses?: IntFieldUpdateOperationsInput | number
+    rankedRating?: IntFieldUpdateOperationsInput | number
+    rankedWins?: IntFieldUpdateOperationsInput | number
+    rankedLosses?: IntFieldUpdateOperationsInput | number
+    rankedPeakRating?: IntFieldUpdateOperationsInput | number
+    equippedTitle?: NullableStringFieldUpdateOperationsInput | string | null
+    unlockedTitles?: BruteUpdateunlockedTitlesInput | string[]
     opponentsGeneratedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     canRankUpSince?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     favorite?: BoolFieldUpdateOperationsInput | boolean
@@ -94688,6 +103573,8 @@ export namespace Prisma {
     fightsAsAdversary?: FightUpdateManyWithoutBrute2NestedInput
     destinyChoices?: DestinyChoiceUpdateManyWithoutBruteNestedInput
     levelUpOffers?: LevelUpOfferUpdateManyWithoutBruteNestedInput
+    titanAttempts?: WeeklyTitanAttemptUpdateManyWithoutBruteNestedInput
+    workSessions?: BruteWorkSessionUpdateManyWithoutBruteNestedInput
     tournaments?: TournamentUpdateManyWithoutParticipantsNestedInput
     opponents?: BruteUpdateManyWithoutOpponentOfNestedInput
     opponentOf?: BruteUpdateManyWithoutOpponentsNestedInput
@@ -94775,6 +103662,12 @@ export namespace Prisma {
     fightsLeft?: IntFieldUpdateOperationsInput | number
     victories?: IntFieldUpdateOperationsInput | number
     losses?: IntFieldUpdateOperationsInput | number
+    rankedRating?: IntFieldUpdateOperationsInput | number
+    rankedWins?: IntFieldUpdateOperationsInput | number
+    rankedLosses?: IntFieldUpdateOperationsInput | number
+    rankedPeakRating?: IntFieldUpdateOperationsInput | number
+    equippedTitle?: NullableStringFieldUpdateOperationsInput | string | null
+    unlockedTitles?: BruteUpdateunlockedTitlesInput | string[]
     opponentsGeneratedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     canRankUpSince?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     favorite?: BoolFieldUpdateOperationsInput | boolean
@@ -94790,6 +103683,8 @@ export namespace Prisma {
     fightsAsAdversary?: FightUncheckedUpdateManyWithoutBrute2NestedInput
     destinyChoices?: DestinyChoiceUncheckedUpdateManyWithoutBruteNestedInput
     levelUpOffers?: LevelUpOfferUncheckedUpdateManyWithoutBruteNestedInput
+    titanAttempts?: WeeklyTitanAttemptUncheckedUpdateManyWithoutBruteNestedInput
+    workSessions?: BruteWorkSessionUncheckedUpdateManyWithoutBruteNestedInput
     tournaments?: TournamentUncheckedUpdateManyWithoutParticipantsNestedInput
     opponents?: BruteUncheckedUpdateManyWithoutOpponentOfNestedInput
     opponentOf?: BruteUncheckedUpdateManyWithoutOpponentsNestedInput
@@ -94967,6 +103862,12 @@ export namespace Prisma {
     fightsLeft?: number
     victories?: number
     losses?: number
+    rankedRating?: number
+    rankedWins?: number
+    rankedLosses?: number
+    rankedPeakRating?: number
+    equippedTitle?: string | null
+    unlockedTitles?: BruteCreateunlockedTitlesInput | string[]
     opponentsGeneratedAt?: Date | string | null
     canRankUpSince?: Date | string | null
     favorite?: boolean
@@ -94982,6 +103883,8 @@ export namespace Prisma {
     fightsAsAdversary?: FightCreateNestedManyWithoutBrute2Input
     logs?: LogCreateNestedManyWithoutCurrentBruteInput
     levelUpOffers?: LevelUpOfferCreateNestedManyWithoutBruteInput
+    titanAttempts?: WeeklyTitanAttemptCreateNestedManyWithoutBruteInput
+    workSessions?: BruteWorkSessionCreateNestedManyWithoutBruteInput
     tournaments?: TournamentCreateNestedManyWithoutParticipantsInput
     opponents?: BruteCreateNestedManyWithoutOpponentOfInput
     opponentOf?: BruteCreateNestedManyWithoutOpponentsInput
@@ -95069,6 +103972,12 @@ export namespace Prisma {
     fightsLeft?: number
     victories?: number
     losses?: number
+    rankedRating?: number
+    rankedWins?: number
+    rankedLosses?: number
+    rankedPeakRating?: number
+    equippedTitle?: string | null
+    unlockedTitles?: BruteCreateunlockedTitlesInput | string[]
     opponentsGeneratedAt?: Date | string | null
     canRankUpSince?: Date | string | null
     favorite?: boolean
@@ -95084,6 +103993,8 @@ export namespace Prisma {
     fightsAsAdversary?: FightUncheckedCreateNestedManyWithoutBrute2Input
     logs?: LogUncheckedCreateNestedManyWithoutCurrentBruteInput
     levelUpOffers?: LevelUpOfferUncheckedCreateNestedManyWithoutBruteInput
+    titanAttempts?: WeeklyTitanAttemptUncheckedCreateNestedManyWithoutBruteInput
+    workSessions?: BruteWorkSessionUncheckedCreateNestedManyWithoutBruteInput
     tournaments?: TournamentUncheckedCreateNestedManyWithoutParticipantsInput
     opponents?: BruteUncheckedCreateNestedManyWithoutOpponentOfInput
     opponentOf?: BruteUncheckedCreateNestedManyWithoutOpponentsInput
@@ -95217,6 +104128,12 @@ export namespace Prisma {
     fightsLeft?: IntFieldUpdateOperationsInput | number
     victories?: IntFieldUpdateOperationsInput | number
     losses?: IntFieldUpdateOperationsInput | number
+    rankedRating?: IntFieldUpdateOperationsInput | number
+    rankedWins?: IntFieldUpdateOperationsInput | number
+    rankedLosses?: IntFieldUpdateOperationsInput | number
+    rankedPeakRating?: IntFieldUpdateOperationsInput | number
+    equippedTitle?: NullableStringFieldUpdateOperationsInput | string | null
+    unlockedTitles?: BruteUpdateunlockedTitlesInput | string[]
     opponentsGeneratedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     canRankUpSince?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     favorite?: BoolFieldUpdateOperationsInput | boolean
@@ -95232,6 +104149,8 @@ export namespace Prisma {
     fightsAsAdversary?: FightUpdateManyWithoutBrute2NestedInput
     logs?: LogUpdateManyWithoutCurrentBruteNestedInput
     levelUpOffers?: LevelUpOfferUpdateManyWithoutBruteNestedInput
+    titanAttempts?: WeeklyTitanAttemptUpdateManyWithoutBruteNestedInput
+    workSessions?: BruteWorkSessionUpdateManyWithoutBruteNestedInput
     tournaments?: TournamentUpdateManyWithoutParticipantsNestedInput
     opponents?: BruteUpdateManyWithoutOpponentOfNestedInput
     opponentOf?: BruteUpdateManyWithoutOpponentsNestedInput
@@ -95319,6 +104238,12 @@ export namespace Prisma {
     fightsLeft?: IntFieldUpdateOperationsInput | number
     victories?: IntFieldUpdateOperationsInput | number
     losses?: IntFieldUpdateOperationsInput | number
+    rankedRating?: IntFieldUpdateOperationsInput | number
+    rankedWins?: IntFieldUpdateOperationsInput | number
+    rankedLosses?: IntFieldUpdateOperationsInput | number
+    rankedPeakRating?: IntFieldUpdateOperationsInput | number
+    equippedTitle?: NullableStringFieldUpdateOperationsInput | string | null
+    unlockedTitles?: BruteUpdateunlockedTitlesInput | string[]
     opponentsGeneratedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     canRankUpSince?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     favorite?: BoolFieldUpdateOperationsInput | boolean
@@ -95334,6 +104259,8 @@ export namespace Prisma {
     fightsAsAdversary?: FightUncheckedUpdateManyWithoutBrute2NestedInput
     logs?: LogUncheckedUpdateManyWithoutCurrentBruteNestedInput
     levelUpOffers?: LevelUpOfferUncheckedUpdateManyWithoutBruteNestedInput
+    titanAttempts?: WeeklyTitanAttemptUncheckedUpdateManyWithoutBruteNestedInput
+    workSessions?: BruteWorkSessionUncheckedUpdateManyWithoutBruteNestedInput
     tournaments?: TournamentUncheckedUpdateManyWithoutParticipantsNestedInput
     opponents?: BruteUncheckedUpdateManyWithoutOpponentOfNestedInput
     opponentOf?: BruteUncheckedUpdateManyWithoutOpponentsNestedInput
@@ -95431,6 +104358,12 @@ export namespace Prisma {
     fightsLeft?: number
     victories?: number
     losses?: number
+    rankedRating?: number
+    rankedWins?: number
+    rankedLosses?: number
+    rankedPeakRating?: number
+    equippedTitle?: string | null
+    unlockedTitles?: BruteCreateunlockedTitlesInput | string[]
     opponentsGeneratedAt?: Date | string | null
     canRankUpSince?: Date | string | null
     favorite?: boolean
@@ -95447,6 +104380,8 @@ export namespace Prisma {
     logs?: LogCreateNestedManyWithoutCurrentBruteInput
     destinyChoices?: DestinyChoiceCreateNestedManyWithoutBruteInput
     levelUpOffers?: LevelUpOfferCreateNestedManyWithoutBruteInput
+    titanAttempts?: WeeklyTitanAttemptCreateNestedManyWithoutBruteInput
+    workSessions?: BruteWorkSessionCreateNestedManyWithoutBruteInput
     opponents?: BruteCreateNestedManyWithoutOpponentOfInput
     opponentOf?: BruteCreateNestedManyWithoutOpponentsInput
     achievements?: AchievementCreateNestedManyWithoutBruteInput
@@ -95533,6 +104468,12 @@ export namespace Prisma {
     fightsLeft?: number
     victories?: number
     losses?: number
+    rankedRating?: number
+    rankedWins?: number
+    rankedLosses?: number
+    rankedPeakRating?: number
+    equippedTitle?: string | null
+    unlockedTitles?: BruteCreateunlockedTitlesInput | string[]
     opponentsGeneratedAt?: Date | string | null
     canRankUpSince?: Date | string | null
     favorite?: boolean
@@ -95549,6 +104490,8 @@ export namespace Prisma {
     logs?: LogUncheckedCreateNestedManyWithoutCurrentBruteInput
     destinyChoices?: DestinyChoiceUncheckedCreateNestedManyWithoutBruteInput
     levelUpOffers?: LevelUpOfferUncheckedCreateNestedManyWithoutBruteInput
+    titanAttempts?: WeeklyTitanAttemptUncheckedCreateNestedManyWithoutBruteInput
+    workSessions?: BruteWorkSessionUncheckedCreateNestedManyWithoutBruteInput
     opponents?: BruteUncheckedCreateNestedManyWithoutOpponentOfInput
     opponentOf?: BruteUncheckedCreateNestedManyWithoutOpponentsInput
     achievements?: AchievementUncheckedCreateNestedManyWithoutBruteInput
@@ -95784,6 +104727,12 @@ export namespace Prisma {
     fightsLeft?: number
     victories?: number
     losses?: number
+    rankedRating?: number
+    rankedWins?: number
+    rankedLosses?: number
+    rankedPeakRating?: number
+    equippedTitle?: string | null
+    unlockedTitles?: BruteCreateunlockedTitlesInput | string[]
     opponentsGeneratedAt?: Date | string | null
     canRankUpSince?: Date | string | null
     favorite?: boolean
@@ -95800,6 +104749,8 @@ export namespace Prisma {
     logs?: LogCreateNestedManyWithoutCurrentBruteInput
     destinyChoices?: DestinyChoiceCreateNestedManyWithoutBruteInput
     levelUpOffers?: LevelUpOfferCreateNestedManyWithoutBruteInput
+    titanAttempts?: WeeklyTitanAttemptCreateNestedManyWithoutBruteInput
+    workSessions?: BruteWorkSessionCreateNestedManyWithoutBruteInput
     tournaments?: TournamentCreateNestedManyWithoutParticipantsInput
     opponents?: BruteCreateNestedManyWithoutOpponentOfInput
     opponentOf?: BruteCreateNestedManyWithoutOpponentsInput
@@ -95886,6 +104837,12 @@ export namespace Prisma {
     fightsLeft?: number
     victories?: number
     losses?: number
+    rankedRating?: number
+    rankedWins?: number
+    rankedLosses?: number
+    rankedPeakRating?: number
+    equippedTitle?: string | null
+    unlockedTitles?: BruteCreateunlockedTitlesInput | string[]
     opponentsGeneratedAt?: Date | string | null
     canRankUpSince?: Date | string | null
     favorite?: boolean
@@ -95902,6 +104859,8 @@ export namespace Prisma {
     logs?: LogUncheckedCreateNestedManyWithoutCurrentBruteInput
     destinyChoices?: DestinyChoiceUncheckedCreateNestedManyWithoutBruteInput
     levelUpOffers?: LevelUpOfferUncheckedCreateNestedManyWithoutBruteInput
+    titanAttempts?: WeeklyTitanAttemptUncheckedCreateNestedManyWithoutBruteInput
+    workSessions?: BruteWorkSessionUncheckedCreateNestedManyWithoutBruteInput
     tournaments?: TournamentUncheckedCreateNestedManyWithoutParticipantsInput
     opponents?: BruteUncheckedCreateNestedManyWithoutOpponentOfInput
     opponentOf?: BruteUncheckedCreateNestedManyWithoutOpponentsInput
@@ -95944,6 +104903,10 @@ export namespace Prisma {
     bruteLimit?: number
     gold?: number
     diamonds?: number
+    loginStreak?: number
+    lastStreakClaimDate?: string | null
+    activeCellTheme?: string
+    unlockedCellThemes?: UserCreateunlockedCellThemesInput | string[]
     fightSpeed?: number
     backgroundMusic?: boolean
     dinorpgDone?: Date | string | null
@@ -95977,6 +104940,8 @@ export namespace Prisma {
     stats?: UserStatsCreateNestedManyWithoutUserInput
     levelUpStats?: UserLevelUpStatCreateNestedManyWithoutUserInput
     currencyTransactions?: CurrencyTransactionCreateNestedManyWithoutUserInput
+    dailyMissions?: UserDailyMissionCreateNestedManyWithoutUserInput
+    titanMilestoneClaims?: WeeklyTitanMilestoneClaimCreateNestedManyWithoutUserInput
     sharedBrowser?: SharedBrowserCreateNestedOneWithoutUsersInput
   }
 
@@ -95993,6 +104958,10 @@ export namespace Prisma {
     bruteLimit?: number
     gold?: number
     diamonds?: number
+    loginStreak?: number
+    lastStreakClaimDate?: string | null
+    activeCellTheme?: string
+    unlockedCellThemes?: UserCreateunlockedCellThemesInput | string[]
     fightSpeed?: number
     backgroundMusic?: boolean
     dinorpgDone?: Date | string | null
@@ -96027,6 +104996,8 @@ export namespace Prisma {
     stats?: UserStatsUncheckedCreateNestedManyWithoutUserInput
     levelUpStats?: UserLevelUpStatUncheckedCreateNestedManyWithoutUserInput
     currencyTransactions?: CurrencyTransactionUncheckedCreateNestedManyWithoutUserInput
+    dailyMissions?: UserDailyMissionUncheckedCreateNestedManyWithoutUserInput
+    titanMilestoneClaims?: WeeklyTitanMilestoneClaimUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutPendingAchievementsInput = {
@@ -96101,6 +105072,12 @@ export namespace Prisma {
     fightsLeft?: IntFieldUpdateOperationsInput | number
     victories?: IntFieldUpdateOperationsInput | number
     losses?: IntFieldUpdateOperationsInput | number
+    rankedRating?: IntFieldUpdateOperationsInput | number
+    rankedWins?: IntFieldUpdateOperationsInput | number
+    rankedLosses?: IntFieldUpdateOperationsInput | number
+    rankedPeakRating?: IntFieldUpdateOperationsInput | number
+    equippedTitle?: NullableStringFieldUpdateOperationsInput | string | null
+    unlockedTitles?: BruteUpdateunlockedTitlesInput | string[]
     opponentsGeneratedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     canRankUpSince?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     favorite?: BoolFieldUpdateOperationsInput | boolean
@@ -96117,6 +105094,8 @@ export namespace Prisma {
     logs?: LogUpdateManyWithoutCurrentBruteNestedInput
     destinyChoices?: DestinyChoiceUpdateManyWithoutBruteNestedInput
     levelUpOffers?: LevelUpOfferUpdateManyWithoutBruteNestedInput
+    titanAttempts?: WeeklyTitanAttemptUpdateManyWithoutBruteNestedInput
+    workSessions?: BruteWorkSessionUpdateManyWithoutBruteNestedInput
     tournaments?: TournamentUpdateManyWithoutParticipantsNestedInput
     opponents?: BruteUpdateManyWithoutOpponentOfNestedInput
     opponentOf?: BruteUpdateManyWithoutOpponentsNestedInput
@@ -96203,6 +105182,12 @@ export namespace Prisma {
     fightsLeft?: IntFieldUpdateOperationsInput | number
     victories?: IntFieldUpdateOperationsInput | number
     losses?: IntFieldUpdateOperationsInput | number
+    rankedRating?: IntFieldUpdateOperationsInput | number
+    rankedWins?: IntFieldUpdateOperationsInput | number
+    rankedLosses?: IntFieldUpdateOperationsInput | number
+    rankedPeakRating?: IntFieldUpdateOperationsInput | number
+    equippedTitle?: NullableStringFieldUpdateOperationsInput | string | null
+    unlockedTitles?: BruteUpdateunlockedTitlesInput | string[]
     opponentsGeneratedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     canRankUpSince?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     favorite?: BoolFieldUpdateOperationsInput | boolean
@@ -96219,6 +105204,8 @@ export namespace Prisma {
     logs?: LogUncheckedUpdateManyWithoutCurrentBruteNestedInput
     destinyChoices?: DestinyChoiceUncheckedUpdateManyWithoutBruteNestedInput
     levelUpOffers?: LevelUpOfferUncheckedUpdateManyWithoutBruteNestedInput
+    titanAttempts?: WeeklyTitanAttemptUncheckedUpdateManyWithoutBruteNestedInput
+    workSessions?: BruteWorkSessionUncheckedUpdateManyWithoutBruteNestedInput
     tournaments?: TournamentUncheckedUpdateManyWithoutParticipantsNestedInput
     opponents?: BruteUncheckedUpdateManyWithoutOpponentOfNestedInput
     opponentOf?: BruteUncheckedUpdateManyWithoutOpponentsNestedInput
@@ -96267,6 +105254,10 @@ export namespace Prisma {
     bruteLimit?: IntFieldUpdateOperationsInput | number
     gold?: IntFieldUpdateOperationsInput | number
     diamonds?: IntFieldUpdateOperationsInput | number
+    loginStreak?: IntFieldUpdateOperationsInput | number
+    lastStreakClaimDate?: NullableStringFieldUpdateOperationsInput | string | null
+    activeCellTheme?: StringFieldUpdateOperationsInput | string
+    unlockedCellThemes?: UserUpdateunlockedCellThemesInput | string[]
     fightSpeed?: IntFieldUpdateOperationsInput | number
     backgroundMusic?: BoolFieldUpdateOperationsInput | boolean
     dinorpgDone?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -96300,6 +105291,8 @@ export namespace Prisma {
     stats?: UserStatsUpdateManyWithoutUserNestedInput
     levelUpStats?: UserLevelUpStatUpdateManyWithoutUserNestedInput
     currencyTransactions?: CurrencyTransactionUpdateManyWithoutUserNestedInput
+    dailyMissions?: UserDailyMissionUpdateManyWithoutUserNestedInput
+    titanMilestoneClaims?: WeeklyTitanMilestoneClaimUpdateManyWithoutUserNestedInput
     sharedBrowser?: SharedBrowserUpdateOneWithoutUsersNestedInput
   }
 
@@ -96316,6 +105309,10 @@ export namespace Prisma {
     bruteLimit?: IntFieldUpdateOperationsInput | number
     gold?: IntFieldUpdateOperationsInput | number
     diamonds?: IntFieldUpdateOperationsInput | number
+    loginStreak?: IntFieldUpdateOperationsInput | number
+    lastStreakClaimDate?: NullableStringFieldUpdateOperationsInput | string | null
+    activeCellTheme?: StringFieldUpdateOperationsInput | string
+    unlockedCellThemes?: UserUpdateunlockedCellThemesInput | string[]
     fightSpeed?: IntFieldUpdateOperationsInput | number
     backgroundMusic?: BoolFieldUpdateOperationsInput | boolean
     dinorpgDone?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -96350,6 +105347,8 @@ export namespace Prisma {
     stats?: UserStatsUncheckedUpdateManyWithoutUserNestedInput
     levelUpStats?: UserLevelUpStatUncheckedUpdateManyWithoutUserNestedInput
     currencyTransactions?: CurrencyTransactionUncheckedUpdateManyWithoutUserNestedInput
+    dailyMissions?: UserDailyMissionUncheckedUpdateManyWithoutUserNestedInput
+    titanMilestoneClaims?: WeeklyTitanMilestoneClaimUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserCreateWithoutTournamentGoldsInput = {
@@ -96365,6 +105364,10 @@ export namespace Prisma {
     bruteLimit?: number
     gold?: number
     diamonds?: number
+    loginStreak?: number
+    lastStreakClaimDate?: string | null
+    activeCellTheme?: string
+    unlockedCellThemes?: UserCreateunlockedCellThemesInput | string[]
     fightSpeed?: number
     backgroundMusic?: boolean
     dinorpgDone?: Date | string | null
@@ -96398,6 +105401,8 @@ export namespace Prisma {
     stats?: UserStatsCreateNestedManyWithoutUserInput
     levelUpStats?: UserLevelUpStatCreateNestedManyWithoutUserInput
     currencyTransactions?: CurrencyTransactionCreateNestedManyWithoutUserInput
+    dailyMissions?: UserDailyMissionCreateNestedManyWithoutUserInput
+    titanMilestoneClaims?: WeeklyTitanMilestoneClaimCreateNestedManyWithoutUserInput
     sharedBrowser?: SharedBrowserCreateNestedOneWithoutUsersInput
   }
 
@@ -96414,6 +105419,10 @@ export namespace Prisma {
     bruteLimit?: number
     gold?: number
     diamonds?: number
+    loginStreak?: number
+    lastStreakClaimDate?: string | null
+    activeCellTheme?: string
+    unlockedCellThemes?: UserCreateunlockedCellThemesInput | string[]
     fightSpeed?: number
     backgroundMusic?: boolean
     dinorpgDone?: Date | string | null
@@ -96448,6 +105457,8 @@ export namespace Prisma {
     stats?: UserStatsUncheckedCreateNestedManyWithoutUserInput
     levelUpStats?: UserLevelUpStatUncheckedCreateNestedManyWithoutUserInput
     currencyTransactions?: CurrencyTransactionUncheckedCreateNestedManyWithoutUserInput
+    dailyMissions?: UserDailyMissionUncheckedCreateNestedManyWithoutUserInput
+    titanMilestoneClaims?: WeeklyTitanMilestoneClaimUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutTournamentGoldsInput = {
@@ -96479,6 +105490,10 @@ export namespace Prisma {
     bruteLimit?: IntFieldUpdateOperationsInput | number
     gold?: IntFieldUpdateOperationsInput | number
     diamonds?: IntFieldUpdateOperationsInput | number
+    loginStreak?: IntFieldUpdateOperationsInput | number
+    lastStreakClaimDate?: NullableStringFieldUpdateOperationsInput | string | null
+    activeCellTheme?: StringFieldUpdateOperationsInput | string
+    unlockedCellThemes?: UserUpdateunlockedCellThemesInput | string[]
     fightSpeed?: IntFieldUpdateOperationsInput | number
     backgroundMusic?: BoolFieldUpdateOperationsInput | boolean
     dinorpgDone?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -96512,6 +105527,8 @@ export namespace Prisma {
     stats?: UserStatsUpdateManyWithoutUserNestedInput
     levelUpStats?: UserLevelUpStatUpdateManyWithoutUserNestedInput
     currencyTransactions?: CurrencyTransactionUpdateManyWithoutUserNestedInput
+    dailyMissions?: UserDailyMissionUpdateManyWithoutUserNestedInput
+    titanMilestoneClaims?: WeeklyTitanMilestoneClaimUpdateManyWithoutUserNestedInput
     sharedBrowser?: SharedBrowserUpdateOneWithoutUsersNestedInput
   }
 
@@ -96528,6 +105545,10 @@ export namespace Prisma {
     bruteLimit?: IntFieldUpdateOperationsInput | number
     gold?: IntFieldUpdateOperationsInput | number
     diamonds?: IntFieldUpdateOperationsInput | number
+    loginStreak?: IntFieldUpdateOperationsInput | number
+    lastStreakClaimDate?: NullableStringFieldUpdateOperationsInput | string | null
+    activeCellTheme?: StringFieldUpdateOperationsInput | string
+    unlockedCellThemes?: UserUpdateunlockedCellThemesInput | string[]
     fightSpeed?: IntFieldUpdateOperationsInput | number
     backgroundMusic?: BoolFieldUpdateOperationsInput | boolean
     dinorpgDone?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -96562,6 +105583,8 @@ export namespace Prisma {
     stats?: UserStatsUncheckedUpdateManyWithoutUserNestedInput
     levelUpStats?: UserLevelUpStatUncheckedUpdateManyWithoutUserNestedInput
     currencyTransactions?: CurrencyTransactionUncheckedUpdateManyWithoutUserNestedInput
+    dailyMissions?: UserDailyMissionUncheckedUpdateManyWithoutUserNestedInput
+    titanMilestoneClaims?: WeeklyTitanMilestoneClaimUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type BruteCreateWithoutTournamentXpsInput = {
@@ -96620,6 +105643,12 @@ export namespace Prisma {
     fightsLeft?: number
     victories?: number
     losses?: number
+    rankedRating?: number
+    rankedWins?: number
+    rankedLosses?: number
+    rankedPeakRating?: number
+    equippedTitle?: string | null
+    unlockedTitles?: BruteCreateunlockedTitlesInput | string[]
     opponentsGeneratedAt?: Date | string | null
     canRankUpSince?: Date | string | null
     favorite?: boolean
@@ -96636,6 +105665,8 @@ export namespace Prisma {
     logs?: LogCreateNestedManyWithoutCurrentBruteInput
     destinyChoices?: DestinyChoiceCreateNestedManyWithoutBruteInput
     levelUpOffers?: LevelUpOfferCreateNestedManyWithoutBruteInput
+    titanAttempts?: WeeklyTitanAttemptCreateNestedManyWithoutBruteInput
+    workSessions?: BruteWorkSessionCreateNestedManyWithoutBruteInput
     tournaments?: TournamentCreateNestedManyWithoutParticipantsInput
     opponents?: BruteCreateNestedManyWithoutOpponentOfInput
     opponentOf?: BruteCreateNestedManyWithoutOpponentsInput
@@ -96722,6 +105753,12 @@ export namespace Prisma {
     fightsLeft?: number
     victories?: number
     losses?: number
+    rankedRating?: number
+    rankedWins?: number
+    rankedLosses?: number
+    rankedPeakRating?: number
+    equippedTitle?: string | null
+    unlockedTitles?: BruteCreateunlockedTitlesInput | string[]
     opponentsGeneratedAt?: Date | string | null
     canRankUpSince?: Date | string | null
     favorite?: boolean
@@ -96738,6 +105775,8 @@ export namespace Prisma {
     logs?: LogUncheckedCreateNestedManyWithoutCurrentBruteInput
     destinyChoices?: DestinyChoiceUncheckedCreateNestedManyWithoutBruteInput
     levelUpOffers?: LevelUpOfferUncheckedCreateNestedManyWithoutBruteInput
+    titanAttempts?: WeeklyTitanAttemptUncheckedCreateNestedManyWithoutBruteInput
+    workSessions?: BruteWorkSessionUncheckedCreateNestedManyWithoutBruteInput
     tournaments?: TournamentUncheckedCreateNestedManyWithoutParticipantsInput
     opponents?: BruteUncheckedCreateNestedManyWithoutOpponentOfInput
     opponentOf?: BruteUncheckedCreateNestedManyWithoutOpponentsInput
@@ -96834,6 +105873,12 @@ export namespace Prisma {
     fightsLeft?: IntFieldUpdateOperationsInput | number
     victories?: IntFieldUpdateOperationsInput | number
     losses?: IntFieldUpdateOperationsInput | number
+    rankedRating?: IntFieldUpdateOperationsInput | number
+    rankedWins?: IntFieldUpdateOperationsInput | number
+    rankedLosses?: IntFieldUpdateOperationsInput | number
+    rankedPeakRating?: IntFieldUpdateOperationsInput | number
+    equippedTitle?: NullableStringFieldUpdateOperationsInput | string | null
+    unlockedTitles?: BruteUpdateunlockedTitlesInput | string[]
     opponentsGeneratedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     canRankUpSince?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     favorite?: BoolFieldUpdateOperationsInput | boolean
@@ -96850,6 +105895,8 @@ export namespace Prisma {
     logs?: LogUpdateManyWithoutCurrentBruteNestedInput
     destinyChoices?: DestinyChoiceUpdateManyWithoutBruteNestedInput
     levelUpOffers?: LevelUpOfferUpdateManyWithoutBruteNestedInput
+    titanAttempts?: WeeklyTitanAttemptUpdateManyWithoutBruteNestedInput
+    workSessions?: BruteWorkSessionUpdateManyWithoutBruteNestedInput
     tournaments?: TournamentUpdateManyWithoutParticipantsNestedInput
     opponents?: BruteUpdateManyWithoutOpponentOfNestedInput
     opponentOf?: BruteUpdateManyWithoutOpponentsNestedInput
@@ -96936,6 +105983,12 @@ export namespace Prisma {
     fightsLeft?: IntFieldUpdateOperationsInput | number
     victories?: IntFieldUpdateOperationsInput | number
     losses?: IntFieldUpdateOperationsInput | number
+    rankedRating?: IntFieldUpdateOperationsInput | number
+    rankedWins?: IntFieldUpdateOperationsInput | number
+    rankedLosses?: IntFieldUpdateOperationsInput | number
+    rankedPeakRating?: IntFieldUpdateOperationsInput | number
+    equippedTitle?: NullableStringFieldUpdateOperationsInput | string | null
+    unlockedTitles?: BruteUpdateunlockedTitlesInput | string[]
     opponentsGeneratedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     canRankUpSince?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     favorite?: BoolFieldUpdateOperationsInput | boolean
@@ -96952,6 +106005,8 @@ export namespace Prisma {
     logs?: LogUncheckedUpdateManyWithoutCurrentBruteNestedInput
     destinyChoices?: DestinyChoiceUncheckedUpdateManyWithoutBruteNestedInput
     levelUpOffers?: LevelUpOfferUncheckedUpdateManyWithoutBruteNestedInput
+    titanAttempts?: WeeklyTitanAttemptUncheckedUpdateManyWithoutBruteNestedInput
+    workSessions?: BruteWorkSessionUncheckedUpdateManyWithoutBruteNestedInput
     tournaments?: TournamentUncheckedUpdateManyWithoutParticipantsNestedInput
     opponents?: BruteUncheckedUpdateManyWithoutOpponentOfNestedInput
     opponentOf?: BruteUncheckedUpdateManyWithoutOpponentsNestedInput
@@ -97032,6 +106087,12 @@ export namespace Prisma {
     fightsLeft?: number
     victories?: number
     losses?: number
+    rankedRating?: number
+    rankedWins?: number
+    rankedLosses?: number
+    rankedPeakRating?: number
+    equippedTitle?: string | null
+    unlockedTitles?: BruteCreateunlockedTitlesInput | string[]
     opponentsGeneratedAt?: Date | string | null
     canRankUpSince?: Date | string | null
     favorite?: boolean
@@ -97048,6 +106109,8 @@ export namespace Prisma {
     logs?: LogCreateNestedManyWithoutCurrentBruteInput
     destinyChoices?: DestinyChoiceCreateNestedManyWithoutBruteInput
     levelUpOffers?: LevelUpOfferCreateNestedManyWithoutBruteInput
+    titanAttempts?: WeeklyTitanAttemptCreateNestedManyWithoutBruteInput
+    workSessions?: BruteWorkSessionCreateNestedManyWithoutBruteInput
     tournaments?: TournamentCreateNestedManyWithoutParticipantsInput
     opponents?: BruteCreateNestedManyWithoutOpponentOfInput
     opponentOf?: BruteCreateNestedManyWithoutOpponentsInput
@@ -97134,6 +106197,12 @@ export namespace Prisma {
     fightsLeft?: number
     victories?: number
     losses?: number
+    rankedRating?: number
+    rankedWins?: number
+    rankedLosses?: number
+    rankedPeakRating?: number
+    equippedTitle?: string | null
+    unlockedTitles?: BruteCreateunlockedTitlesInput | string[]
     opponentsGeneratedAt?: Date | string | null
     canRankUpSince?: Date | string | null
     favorite?: boolean
@@ -97150,6 +106219,8 @@ export namespace Prisma {
     logs?: LogUncheckedCreateNestedManyWithoutCurrentBruteInput
     destinyChoices?: DestinyChoiceUncheckedCreateNestedManyWithoutBruteInput
     levelUpOffers?: LevelUpOfferUncheckedCreateNestedManyWithoutBruteInput
+    titanAttempts?: WeeklyTitanAttemptUncheckedCreateNestedManyWithoutBruteInput
+    workSessions?: BruteWorkSessionUncheckedCreateNestedManyWithoutBruteInput
     tournaments?: TournamentUncheckedCreateNestedManyWithoutParticipantsInput
     opponents?: BruteUncheckedCreateNestedManyWithoutOpponentOfInput
     opponentOf?: BruteUncheckedCreateNestedManyWithoutOpponentsInput
@@ -97246,6 +106317,12 @@ export namespace Prisma {
     fightsLeft?: IntFieldUpdateOperationsInput | number
     victories?: IntFieldUpdateOperationsInput | number
     losses?: IntFieldUpdateOperationsInput | number
+    rankedRating?: IntFieldUpdateOperationsInput | number
+    rankedWins?: IntFieldUpdateOperationsInput | number
+    rankedLosses?: IntFieldUpdateOperationsInput | number
+    rankedPeakRating?: IntFieldUpdateOperationsInput | number
+    equippedTitle?: NullableStringFieldUpdateOperationsInput | string | null
+    unlockedTitles?: BruteUpdateunlockedTitlesInput | string[]
     opponentsGeneratedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     canRankUpSince?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     favorite?: BoolFieldUpdateOperationsInput | boolean
@@ -97262,6 +106339,8 @@ export namespace Prisma {
     logs?: LogUpdateManyWithoutCurrentBruteNestedInput
     destinyChoices?: DestinyChoiceUpdateManyWithoutBruteNestedInput
     levelUpOffers?: LevelUpOfferUpdateManyWithoutBruteNestedInput
+    titanAttempts?: WeeklyTitanAttemptUpdateManyWithoutBruteNestedInput
+    workSessions?: BruteWorkSessionUpdateManyWithoutBruteNestedInput
     tournaments?: TournamentUpdateManyWithoutParticipantsNestedInput
     opponents?: BruteUpdateManyWithoutOpponentOfNestedInput
     opponentOf?: BruteUpdateManyWithoutOpponentsNestedInput
@@ -97348,6 +106427,12 @@ export namespace Prisma {
     fightsLeft?: IntFieldUpdateOperationsInput | number
     victories?: IntFieldUpdateOperationsInput | number
     losses?: IntFieldUpdateOperationsInput | number
+    rankedRating?: IntFieldUpdateOperationsInput | number
+    rankedWins?: IntFieldUpdateOperationsInput | number
+    rankedLosses?: IntFieldUpdateOperationsInput | number
+    rankedPeakRating?: IntFieldUpdateOperationsInput | number
+    equippedTitle?: NullableStringFieldUpdateOperationsInput | string | null
+    unlockedTitles?: BruteUpdateunlockedTitlesInput | string[]
     opponentsGeneratedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     canRankUpSince?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     favorite?: BoolFieldUpdateOperationsInput | boolean
@@ -97364,6 +106449,8 @@ export namespace Prisma {
     logs?: LogUncheckedUpdateManyWithoutCurrentBruteNestedInput
     destinyChoices?: DestinyChoiceUncheckedUpdateManyWithoutBruteNestedInput
     levelUpOffers?: LevelUpOfferUncheckedUpdateManyWithoutBruteNestedInput
+    titanAttempts?: WeeklyTitanAttemptUncheckedUpdateManyWithoutBruteNestedInput
+    workSessions?: BruteWorkSessionUncheckedUpdateManyWithoutBruteNestedInput
     tournaments?: TournamentUncheckedUpdateManyWithoutParticipantsNestedInput
     opponents?: BruteUncheckedUpdateManyWithoutOpponentOfNestedInput
     opponentOf?: BruteUncheckedUpdateManyWithoutOpponentsNestedInput
@@ -97401,6 +106488,10 @@ export namespace Prisma {
     bruteLimit?: number
     gold?: number
     diamonds?: number
+    loginStreak?: number
+    lastStreakClaimDate?: string | null
+    activeCellTheme?: string
+    unlockedCellThemes?: UserCreateunlockedCellThemesInput | string[]
     fightSpeed?: number
     backgroundMusic?: boolean
     dinorpgDone?: Date | string | null
@@ -97434,6 +106525,8 @@ export namespace Prisma {
     stats?: UserStatsCreateNestedManyWithoutUserInput
     levelUpStats?: UserLevelUpStatCreateNestedManyWithoutUserInput
     currencyTransactions?: CurrencyTransactionCreateNestedManyWithoutUserInput
+    dailyMissions?: UserDailyMissionCreateNestedManyWithoutUserInput
+    titanMilestoneClaims?: WeeklyTitanMilestoneClaimCreateNestedManyWithoutUserInput
     sharedBrowser?: SharedBrowserCreateNestedOneWithoutUsersInput
   }
 
@@ -97450,6 +106543,10 @@ export namespace Prisma {
     bruteLimit?: number
     gold?: number
     diamonds?: number
+    loginStreak?: number
+    lastStreakClaimDate?: string | null
+    activeCellTheme?: string
+    unlockedCellThemes?: UserCreateunlockedCellThemesInput | string[]
     fightSpeed?: number
     backgroundMusic?: boolean
     dinorpgDone?: Date | string | null
@@ -97484,6 +106581,8 @@ export namespace Prisma {
     stats?: UserStatsUncheckedCreateNestedManyWithoutUserInput
     levelUpStats?: UserLevelUpStatUncheckedCreateNestedManyWithoutUserInput
     currencyTransactions?: CurrencyTransactionUncheckedCreateNestedManyWithoutUserInput
+    dailyMissions?: UserDailyMissionUncheckedCreateNestedManyWithoutUserInput
+    titanMilestoneClaims?: WeeklyTitanMilestoneClaimUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutTitlesInput = {
@@ -97547,6 +106646,12 @@ export namespace Prisma {
     fightsLeft?: number
     victories?: number
     losses?: number
+    rankedRating?: number
+    rankedWins?: number
+    rankedLosses?: number
+    rankedPeakRating?: number
+    equippedTitle?: string | null
+    unlockedTitles?: BruteCreateunlockedTitlesInput | string[]
     opponentsGeneratedAt?: Date | string | null
     canRankUpSince?: Date | string | null
     favorite?: boolean
@@ -97563,6 +106668,8 @@ export namespace Prisma {
     logs?: LogCreateNestedManyWithoutCurrentBruteInput
     destinyChoices?: DestinyChoiceCreateNestedManyWithoutBruteInput
     levelUpOffers?: LevelUpOfferCreateNestedManyWithoutBruteInput
+    titanAttempts?: WeeklyTitanAttemptCreateNestedManyWithoutBruteInput
+    workSessions?: BruteWorkSessionCreateNestedManyWithoutBruteInput
     tournaments?: TournamentCreateNestedManyWithoutParticipantsInput
     opponents?: BruteCreateNestedManyWithoutOpponentOfInput
     opponentOf?: BruteCreateNestedManyWithoutOpponentsInput
@@ -97649,6 +106756,12 @@ export namespace Prisma {
     fightsLeft?: number
     victories?: number
     losses?: number
+    rankedRating?: number
+    rankedWins?: number
+    rankedLosses?: number
+    rankedPeakRating?: number
+    equippedTitle?: string | null
+    unlockedTitles?: BruteCreateunlockedTitlesInput | string[]
     opponentsGeneratedAt?: Date | string | null
     canRankUpSince?: Date | string | null
     favorite?: boolean
@@ -97665,6 +106778,8 @@ export namespace Prisma {
     logs?: LogUncheckedCreateNestedManyWithoutCurrentBruteInput
     destinyChoices?: DestinyChoiceUncheckedCreateNestedManyWithoutBruteInput
     levelUpOffers?: LevelUpOfferUncheckedCreateNestedManyWithoutBruteInput
+    titanAttempts?: WeeklyTitanAttemptUncheckedCreateNestedManyWithoutBruteInput
+    workSessions?: BruteWorkSessionUncheckedCreateNestedManyWithoutBruteInput
     tournaments?: TournamentUncheckedCreateNestedManyWithoutParticipantsInput
     opponents?: BruteUncheckedCreateNestedManyWithoutOpponentOfInput
     opponentOf?: BruteUncheckedCreateNestedManyWithoutOpponentsInput
@@ -97718,6 +106833,10 @@ export namespace Prisma {
     bruteLimit?: IntFieldUpdateOperationsInput | number
     gold?: IntFieldUpdateOperationsInput | number
     diamonds?: IntFieldUpdateOperationsInput | number
+    loginStreak?: IntFieldUpdateOperationsInput | number
+    lastStreakClaimDate?: NullableStringFieldUpdateOperationsInput | string | null
+    activeCellTheme?: StringFieldUpdateOperationsInput | string
+    unlockedCellThemes?: UserUpdateunlockedCellThemesInput | string[]
     fightSpeed?: IntFieldUpdateOperationsInput | number
     backgroundMusic?: BoolFieldUpdateOperationsInput | boolean
     dinorpgDone?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -97751,6 +106870,8 @@ export namespace Prisma {
     stats?: UserStatsUpdateManyWithoutUserNestedInput
     levelUpStats?: UserLevelUpStatUpdateManyWithoutUserNestedInput
     currencyTransactions?: CurrencyTransactionUpdateManyWithoutUserNestedInput
+    dailyMissions?: UserDailyMissionUpdateManyWithoutUserNestedInput
+    titanMilestoneClaims?: WeeklyTitanMilestoneClaimUpdateManyWithoutUserNestedInput
     sharedBrowser?: SharedBrowserUpdateOneWithoutUsersNestedInput
   }
 
@@ -97767,6 +106888,10 @@ export namespace Prisma {
     bruteLimit?: IntFieldUpdateOperationsInput | number
     gold?: IntFieldUpdateOperationsInput | number
     diamonds?: IntFieldUpdateOperationsInput | number
+    loginStreak?: IntFieldUpdateOperationsInput | number
+    lastStreakClaimDate?: NullableStringFieldUpdateOperationsInput | string | null
+    activeCellTheme?: StringFieldUpdateOperationsInput | string
+    unlockedCellThemes?: UserUpdateunlockedCellThemesInput | string[]
     fightSpeed?: IntFieldUpdateOperationsInput | number
     backgroundMusic?: BoolFieldUpdateOperationsInput | boolean
     dinorpgDone?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -97801,6 +106926,8 @@ export namespace Prisma {
     stats?: UserStatsUncheckedUpdateManyWithoutUserNestedInput
     levelUpStats?: UserLevelUpStatUncheckedUpdateManyWithoutUserNestedInput
     currencyTransactions?: CurrencyTransactionUncheckedUpdateManyWithoutUserNestedInput
+    dailyMissions?: UserDailyMissionUncheckedUpdateManyWithoutUserNestedInput
+    titanMilestoneClaims?: WeeklyTitanMilestoneClaimUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type BruteUpsertWithoutTitlesInput = {
@@ -97870,6 +106997,12 @@ export namespace Prisma {
     fightsLeft?: IntFieldUpdateOperationsInput | number
     victories?: IntFieldUpdateOperationsInput | number
     losses?: IntFieldUpdateOperationsInput | number
+    rankedRating?: IntFieldUpdateOperationsInput | number
+    rankedWins?: IntFieldUpdateOperationsInput | number
+    rankedLosses?: IntFieldUpdateOperationsInput | number
+    rankedPeakRating?: IntFieldUpdateOperationsInput | number
+    equippedTitle?: NullableStringFieldUpdateOperationsInput | string | null
+    unlockedTitles?: BruteUpdateunlockedTitlesInput | string[]
     opponentsGeneratedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     canRankUpSince?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     favorite?: BoolFieldUpdateOperationsInput | boolean
@@ -97886,6 +107019,8 @@ export namespace Prisma {
     logs?: LogUpdateManyWithoutCurrentBruteNestedInput
     destinyChoices?: DestinyChoiceUpdateManyWithoutBruteNestedInput
     levelUpOffers?: LevelUpOfferUpdateManyWithoutBruteNestedInput
+    titanAttempts?: WeeklyTitanAttemptUpdateManyWithoutBruteNestedInput
+    workSessions?: BruteWorkSessionUpdateManyWithoutBruteNestedInput
     tournaments?: TournamentUpdateManyWithoutParticipantsNestedInput
     opponents?: BruteUpdateManyWithoutOpponentOfNestedInput
     opponentOf?: BruteUpdateManyWithoutOpponentsNestedInput
@@ -97972,6 +107107,12 @@ export namespace Prisma {
     fightsLeft?: IntFieldUpdateOperationsInput | number
     victories?: IntFieldUpdateOperationsInput | number
     losses?: IntFieldUpdateOperationsInput | number
+    rankedRating?: IntFieldUpdateOperationsInput | number
+    rankedWins?: IntFieldUpdateOperationsInput | number
+    rankedLosses?: IntFieldUpdateOperationsInput | number
+    rankedPeakRating?: IntFieldUpdateOperationsInput | number
+    equippedTitle?: NullableStringFieldUpdateOperationsInput | string | null
+    unlockedTitles?: BruteUpdateunlockedTitlesInput | string[]
     opponentsGeneratedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     canRankUpSince?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     favorite?: BoolFieldUpdateOperationsInput | boolean
@@ -97988,6 +107129,8 @@ export namespace Prisma {
     logs?: LogUncheckedUpdateManyWithoutCurrentBruteNestedInput
     destinyChoices?: DestinyChoiceUncheckedUpdateManyWithoutBruteNestedInput
     levelUpOffers?: LevelUpOfferUncheckedUpdateManyWithoutBruteNestedInput
+    titanAttempts?: WeeklyTitanAttemptUncheckedUpdateManyWithoutBruteNestedInput
+    workSessions?: BruteWorkSessionUncheckedUpdateManyWithoutBruteNestedInput
     tournaments?: TournamentUncheckedUpdateManyWithoutParticipantsNestedInput
     opponents?: BruteUncheckedUpdateManyWithoutOpponentOfNestedInput
     opponentOf?: BruteUncheckedUpdateManyWithoutOpponentsNestedInput
@@ -98068,6 +107211,12 @@ export namespace Prisma {
     fightsLeft?: number
     victories?: number
     losses?: number
+    rankedRating?: number
+    rankedWins?: number
+    rankedLosses?: number
+    rankedPeakRating?: number
+    equippedTitle?: string | null
+    unlockedTitles?: BruteCreateunlockedTitlesInput | string[]
     opponentsGeneratedAt?: Date | string | null
     canRankUpSince?: Date | string | null
     favorite?: boolean
@@ -98084,6 +107233,8 @@ export namespace Prisma {
     logs?: LogCreateNestedManyWithoutCurrentBruteInput
     destinyChoices?: DestinyChoiceCreateNestedManyWithoutBruteInput
     levelUpOffers?: LevelUpOfferCreateNestedManyWithoutBruteInput
+    titanAttempts?: WeeklyTitanAttemptCreateNestedManyWithoutBruteInput
+    workSessions?: BruteWorkSessionCreateNestedManyWithoutBruteInput
     tournaments?: TournamentCreateNestedManyWithoutParticipantsInput
     opponents?: BruteCreateNestedManyWithoutOpponentOfInput
     opponentOf?: BruteCreateNestedManyWithoutOpponentsInput
@@ -98170,6 +107321,12 @@ export namespace Prisma {
     fightsLeft?: number
     victories?: number
     losses?: number
+    rankedRating?: number
+    rankedWins?: number
+    rankedLosses?: number
+    rankedPeakRating?: number
+    equippedTitle?: string | null
+    unlockedTitles?: BruteCreateunlockedTitlesInput | string[]
     opponentsGeneratedAt?: Date | string | null
     canRankUpSince?: Date | string | null
     favorite?: boolean
@@ -98186,6 +107343,8 @@ export namespace Prisma {
     logs?: LogUncheckedCreateNestedManyWithoutCurrentBruteInput
     destinyChoices?: DestinyChoiceUncheckedCreateNestedManyWithoutBruteInput
     levelUpOffers?: LevelUpOfferUncheckedCreateNestedManyWithoutBruteInput
+    titanAttempts?: WeeklyTitanAttemptUncheckedCreateNestedManyWithoutBruteInput
+    workSessions?: BruteWorkSessionUncheckedCreateNestedManyWithoutBruteInput
     tournaments?: TournamentUncheckedCreateNestedManyWithoutParticipantsInput
     opponents?: BruteUncheckedCreateNestedManyWithoutOpponentOfInput
     opponentOf?: BruteUncheckedCreateNestedManyWithoutOpponentsInput
@@ -98228,6 +107387,10 @@ export namespace Prisma {
     bruteLimit?: number
     gold?: number
     diamonds?: number
+    loginStreak?: number
+    lastStreakClaimDate?: string | null
+    activeCellTheme?: string
+    unlockedCellThemes?: UserCreateunlockedCellThemesInput | string[]
     fightSpeed?: number
     backgroundMusic?: boolean
     dinorpgDone?: Date | string | null
@@ -98261,6 +107424,8 @@ export namespace Prisma {
     stats?: UserStatsCreateNestedManyWithoutUserInput
     levelUpStats?: UserLevelUpStatCreateNestedManyWithoutUserInput
     currencyTransactions?: CurrencyTransactionCreateNestedManyWithoutUserInput
+    dailyMissions?: UserDailyMissionCreateNestedManyWithoutUserInput
+    titanMilestoneClaims?: WeeklyTitanMilestoneClaimCreateNestedManyWithoutUserInput
     sharedBrowser?: SharedBrowserCreateNestedOneWithoutUsersInput
   }
 
@@ -98277,6 +107442,10 @@ export namespace Prisma {
     bruteLimit?: number
     gold?: number
     diamonds?: number
+    loginStreak?: number
+    lastStreakClaimDate?: string | null
+    activeCellTheme?: string
+    unlockedCellThemes?: UserCreateunlockedCellThemesInput | string[]
     fightSpeed?: number
     backgroundMusic?: boolean
     dinorpgDone?: Date | string | null
@@ -98311,6 +107480,8 @@ export namespace Prisma {
     stats?: UserStatsUncheckedCreateNestedManyWithoutUserInput
     levelUpStats?: UserLevelUpStatUncheckedCreateNestedManyWithoutUserInput
     currencyTransactions?: CurrencyTransactionUncheckedCreateNestedManyWithoutUserInput
+    dailyMissions?: UserDailyMissionUncheckedCreateNestedManyWithoutUserInput
+    titanMilestoneClaims?: WeeklyTitanMilestoneClaimUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutAchievementsInput = {
@@ -98385,6 +107556,12 @@ export namespace Prisma {
     fightsLeft?: IntFieldUpdateOperationsInput | number
     victories?: IntFieldUpdateOperationsInput | number
     losses?: IntFieldUpdateOperationsInput | number
+    rankedRating?: IntFieldUpdateOperationsInput | number
+    rankedWins?: IntFieldUpdateOperationsInput | number
+    rankedLosses?: IntFieldUpdateOperationsInput | number
+    rankedPeakRating?: IntFieldUpdateOperationsInput | number
+    equippedTitle?: NullableStringFieldUpdateOperationsInput | string | null
+    unlockedTitles?: BruteUpdateunlockedTitlesInput | string[]
     opponentsGeneratedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     canRankUpSince?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     favorite?: BoolFieldUpdateOperationsInput | boolean
@@ -98401,6 +107578,8 @@ export namespace Prisma {
     logs?: LogUpdateManyWithoutCurrentBruteNestedInput
     destinyChoices?: DestinyChoiceUpdateManyWithoutBruteNestedInput
     levelUpOffers?: LevelUpOfferUpdateManyWithoutBruteNestedInput
+    titanAttempts?: WeeklyTitanAttemptUpdateManyWithoutBruteNestedInput
+    workSessions?: BruteWorkSessionUpdateManyWithoutBruteNestedInput
     tournaments?: TournamentUpdateManyWithoutParticipantsNestedInput
     opponents?: BruteUpdateManyWithoutOpponentOfNestedInput
     opponentOf?: BruteUpdateManyWithoutOpponentsNestedInput
@@ -98487,6 +107666,12 @@ export namespace Prisma {
     fightsLeft?: IntFieldUpdateOperationsInput | number
     victories?: IntFieldUpdateOperationsInput | number
     losses?: IntFieldUpdateOperationsInput | number
+    rankedRating?: IntFieldUpdateOperationsInput | number
+    rankedWins?: IntFieldUpdateOperationsInput | number
+    rankedLosses?: IntFieldUpdateOperationsInput | number
+    rankedPeakRating?: IntFieldUpdateOperationsInput | number
+    equippedTitle?: NullableStringFieldUpdateOperationsInput | string | null
+    unlockedTitles?: BruteUpdateunlockedTitlesInput | string[]
     opponentsGeneratedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     canRankUpSince?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     favorite?: BoolFieldUpdateOperationsInput | boolean
@@ -98503,6 +107688,8 @@ export namespace Prisma {
     logs?: LogUncheckedUpdateManyWithoutCurrentBruteNestedInput
     destinyChoices?: DestinyChoiceUncheckedUpdateManyWithoutBruteNestedInput
     levelUpOffers?: LevelUpOfferUncheckedUpdateManyWithoutBruteNestedInput
+    titanAttempts?: WeeklyTitanAttemptUncheckedUpdateManyWithoutBruteNestedInput
+    workSessions?: BruteWorkSessionUncheckedUpdateManyWithoutBruteNestedInput
     tournaments?: TournamentUncheckedUpdateManyWithoutParticipantsNestedInput
     opponents?: BruteUncheckedUpdateManyWithoutOpponentOfNestedInput
     opponentOf?: BruteUncheckedUpdateManyWithoutOpponentsNestedInput
@@ -98551,6 +107738,10 @@ export namespace Prisma {
     bruteLimit?: IntFieldUpdateOperationsInput | number
     gold?: IntFieldUpdateOperationsInput | number
     diamonds?: IntFieldUpdateOperationsInput | number
+    loginStreak?: IntFieldUpdateOperationsInput | number
+    lastStreakClaimDate?: NullableStringFieldUpdateOperationsInput | string | null
+    activeCellTheme?: StringFieldUpdateOperationsInput | string
+    unlockedCellThemes?: UserUpdateunlockedCellThemesInput | string[]
     fightSpeed?: IntFieldUpdateOperationsInput | number
     backgroundMusic?: BoolFieldUpdateOperationsInput | boolean
     dinorpgDone?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -98584,6 +107775,8 @@ export namespace Prisma {
     stats?: UserStatsUpdateManyWithoutUserNestedInput
     levelUpStats?: UserLevelUpStatUpdateManyWithoutUserNestedInput
     currencyTransactions?: CurrencyTransactionUpdateManyWithoutUserNestedInput
+    dailyMissions?: UserDailyMissionUpdateManyWithoutUserNestedInput
+    titanMilestoneClaims?: WeeklyTitanMilestoneClaimUpdateManyWithoutUserNestedInput
     sharedBrowser?: SharedBrowserUpdateOneWithoutUsersNestedInput
   }
 
@@ -98600,6 +107793,10 @@ export namespace Prisma {
     bruteLimit?: IntFieldUpdateOperationsInput | number
     gold?: IntFieldUpdateOperationsInput | number
     diamonds?: IntFieldUpdateOperationsInput | number
+    loginStreak?: IntFieldUpdateOperationsInput | number
+    lastStreakClaimDate?: NullableStringFieldUpdateOperationsInput | string | null
+    activeCellTheme?: StringFieldUpdateOperationsInput | string
+    unlockedCellThemes?: UserUpdateunlockedCellThemesInput | string[]
     fightSpeed?: IntFieldUpdateOperationsInput | number
     backgroundMusic?: BoolFieldUpdateOperationsInput | boolean
     dinorpgDone?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -98634,6 +107831,8 @@ export namespace Prisma {
     stats?: UserStatsUncheckedUpdateManyWithoutUserNestedInput
     levelUpStats?: UserLevelUpStatUncheckedUpdateManyWithoutUserNestedInput
     currencyTransactions?: CurrencyTransactionUncheckedUpdateManyWithoutUserNestedInput
+    dailyMissions?: UserDailyMissionUncheckedUpdateManyWithoutUserNestedInput
+    titanMilestoneClaims?: WeeklyTitanMilestoneClaimUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type BruteCreateWithoutReportsInput = {
@@ -98692,6 +107891,12 @@ export namespace Prisma {
     fightsLeft?: number
     victories?: number
     losses?: number
+    rankedRating?: number
+    rankedWins?: number
+    rankedLosses?: number
+    rankedPeakRating?: number
+    equippedTitle?: string | null
+    unlockedTitles?: BruteCreateunlockedTitlesInput | string[]
     opponentsGeneratedAt?: Date | string | null
     canRankUpSince?: Date | string | null
     favorite?: boolean
@@ -98708,6 +107913,8 @@ export namespace Prisma {
     logs?: LogCreateNestedManyWithoutCurrentBruteInput
     destinyChoices?: DestinyChoiceCreateNestedManyWithoutBruteInput
     levelUpOffers?: LevelUpOfferCreateNestedManyWithoutBruteInput
+    titanAttempts?: WeeklyTitanAttemptCreateNestedManyWithoutBruteInput
+    workSessions?: BruteWorkSessionCreateNestedManyWithoutBruteInput
     tournaments?: TournamentCreateNestedManyWithoutParticipantsInput
     opponents?: BruteCreateNestedManyWithoutOpponentOfInput
     opponentOf?: BruteCreateNestedManyWithoutOpponentsInput
@@ -98794,6 +108001,12 @@ export namespace Prisma {
     fightsLeft?: number
     victories?: number
     losses?: number
+    rankedRating?: number
+    rankedWins?: number
+    rankedLosses?: number
+    rankedPeakRating?: number
+    equippedTitle?: string | null
+    unlockedTitles?: BruteCreateunlockedTitlesInput | string[]
     opponentsGeneratedAt?: Date | string | null
     canRankUpSince?: Date | string | null
     favorite?: boolean
@@ -98810,6 +108023,8 @@ export namespace Prisma {
     logs?: LogUncheckedCreateNestedManyWithoutCurrentBruteInput
     destinyChoices?: DestinyChoiceUncheckedCreateNestedManyWithoutBruteInput
     levelUpOffers?: LevelUpOfferUncheckedCreateNestedManyWithoutBruteInput
+    titanAttempts?: WeeklyTitanAttemptUncheckedCreateNestedManyWithoutBruteInput
+    workSessions?: BruteWorkSessionUncheckedCreateNestedManyWithoutBruteInput
     tournaments?: TournamentUncheckedCreateNestedManyWithoutParticipantsInput
     opponents?: BruteUncheckedCreateNestedManyWithoutOpponentOfInput
     opponentOf?: BruteUncheckedCreateNestedManyWithoutOpponentsInput
@@ -98852,6 +108067,10 @@ export namespace Prisma {
     bruteLimit?: number
     gold?: number
     diamonds?: number
+    loginStreak?: number
+    lastStreakClaimDate?: string | null
+    activeCellTheme?: string
+    unlockedCellThemes?: UserCreateunlockedCellThemesInput | string[]
     fightSpeed?: number
     backgroundMusic?: boolean
     dinorpgDone?: Date | string | null
@@ -98885,6 +108104,8 @@ export namespace Prisma {
     stats?: UserStatsCreateNestedManyWithoutUserInput
     levelUpStats?: UserLevelUpStatCreateNestedManyWithoutUserInput
     currencyTransactions?: CurrencyTransactionCreateNestedManyWithoutUserInput
+    dailyMissions?: UserDailyMissionCreateNestedManyWithoutUserInput
+    titanMilestoneClaims?: WeeklyTitanMilestoneClaimCreateNestedManyWithoutUserInput
     sharedBrowser?: SharedBrowserCreateNestedOneWithoutUsersInput
   }
 
@@ -98901,6 +108122,10 @@ export namespace Prisma {
     bruteLimit?: number
     gold?: number
     diamonds?: number
+    loginStreak?: number
+    lastStreakClaimDate?: string | null
+    activeCellTheme?: string
+    unlockedCellThemes?: UserCreateunlockedCellThemesInput | string[]
     fightSpeed?: number
     backgroundMusic?: boolean
     dinorpgDone?: Date | string | null
@@ -98935,6 +108160,8 @@ export namespace Prisma {
     stats?: UserStatsUncheckedCreateNestedManyWithoutUserInput
     levelUpStats?: UserLevelUpStatUncheckedCreateNestedManyWithoutUserInput
     currencyTransactions?: CurrencyTransactionUncheckedCreateNestedManyWithoutUserInput
+    dailyMissions?: UserDailyMissionUncheckedCreateNestedManyWithoutUserInput
+    titanMilestoneClaims?: WeeklyTitanMilestoneClaimUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutReportsInput = {
@@ -98955,6 +108182,10 @@ export namespace Prisma {
     bruteLimit?: number
     gold?: number
     diamonds?: number
+    loginStreak?: number
+    lastStreakClaimDate?: string | null
+    activeCellTheme?: string
+    unlockedCellThemes?: UserCreateunlockedCellThemesInput | string[]
     fightSpeed?: number
     backgroundMusic?: boolean
     dinorpgDone?: Date | string | null
@@ -98988,6 +108219,8 @@ export namespace Prisma {
     stats?: UserStatsCreateNestedManyWithoutUserInput
     levelUpStats?: UserLevelUpStatCreateNestedManyWithoutUserInput
     currencyTransactions?: CurrencyTransactionCreateNestedManyWithoutUserInput
+    dailyMissions?: UserDailyMissionCreateNestedManyWithoutUserInput
+    titanMilestoneClaims?: WeeklyTitanMilestoneClaimCreateNestedManyWithoutUserInput
     sharedBrowser?: SharedBrowserCreateNestedOneWithoutUsersInput
   }
 
@@ -99004,6 +108237,10 @@ export namespace Prisma {
     bruteLimit?: number
     gold?: number
     diamonds?: number
+    loginStreak?: number
+    lastStreakClaimDate?: string | null
+    activeCellTheme?: string
+    unlockedCellThemes?: UserCreateunlockedCellThemesInput | string[]
     fightSpeed?: number
     backgroundMusic?: boolean
     dinorpgDone?: Date | string | null
@@ -99038,6 +108275,8 @@ export namespace Prisma {
     stats?: UserStatsUncheckedCreateNestedManyWithoutUserInput
     levelUpStats?: UserLevelUpStatUncheckedCreateNestedManyWithoutUserInput
     currencyTransactions?: CurrencyTransactionUncheckedCreateNestedManyWithoutUserInput
+    dailyMissions?: UserDailyMissionUncheckedCreateNestedManyWithoutUserInput
+    titanMilestoneClaims?: WeeklyTitanMilestoneClaimUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutReportsHandledInput = {
@@ -99112,6 +108351,12 @@ export namespace Prisma {
     fightsLeft?: IntFieldUpdateOperationsInput | number
     victories?: IntFieldUpdateOperationsInput | number
     losses?: IntFieldUpdateOperationsInput | number
+    rankedRating?: IntFieldUpdateOperationsInput | number
+    rankedWins?: IntFieldUpdateOperationsInput | number
+    rankedLosses?: IntFieldUpdateOperationsInput | number
+    rankedPeakRating?: IntFieldUpdateOperationsInput | number
+    equippedTitle?: NullableStringFieldUpdateOperationsInput | string | null
+    unlockedTitles?: BruteUpdateunlockedTitlesInput | string[]
     opponentsGeneratedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     canRankUpSince?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     favorite?: BoolFieldUpdateOperationsInput | boolean
@@ -99128,6 +108373,8 @@ export namespace Prisma {
     logs?: LogUpdateManyWithoutCurrentBruteNestedInput
     destinyChoices?: DestinyChoiceUpdateManyWithoutBruteNestedInput
     levelUpOffers?: LevelUpOfferUpdateManyWithoutBruteNestedInput
+    titanAttempts?: WeeklyTitanAttemptUpdateManyWithoutBruteNestedInput
+    workSessions?: BruteWorkSessionUpdateManyWithoutBruteNestedInput
     tournaments?: TournamentUpdateManyWithoutParticipantsNestedInput
     opponents?: BruteUpdateManyWithoutOpponentOfNestedInput
     opponentOf?: BruteUpdateManyWithoutOpponentsNestedInput
@@ -99214,6 +108461,12 @@ export namespace Prisma {
     fightsLeft?: IntFieldUpdateOperationsInput | number
     victories?: IntFieldUpdateOperationsInput | number
     losses?: IntFieldUpdateOperationsInput | number
+    rankedRating?: IntFieldUpdateOperationsInput | number
+    rankedWins?: IntFieldUpdateOperationsInput | number
+    rankedLosses?: IntFieldUpdateOperationsInput | number
+    rankedPeakRating?: IntFieldUpdateOperationsInput | number
+    equippedTitle?: NullableStringFieldUpdateOperationsInput | string | null
+    unlockedTitles?: BruteUpdateunlockedTitlesInput | string[]
     opponentsGeneratedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     canRankUpSince?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     favorite?: BoolFieldUpdateOperationsInput | boolean
@@ -99230,6 +108483,8 @@ export namespace Prisma {
     logs?: LogUncheckedUpdateManyWithoutCurrentBruteNestedInput
     destinyChoices?: DestinyChoiceUncheckedUpdateManyWithoutBruteNestedInput
     levelUpOffers?: LevelUpOfferUncheckedUpdateManyWithoutBruteNestedInput
+    titanAttempts?: WeeklyTitanAttemptUncheckedUpdateManyWithoutBruteNestedInput
+    workSessions?: BruteWorkSessionUncheckedUpdateManyWithoutBruteNestedInput
     tournaments?: TournamentUncheckedUpdateManyWithoutParticipantsNestedInput
     opponents?: BruteUncheckedUpdateManyWithoutOpponentOfNestedInput
     opponentOf?: BruteUncheckedUpdateManyWithoutOpponentsNestedInput
@@ -99294,6 +108549,10 @@ export namespace Prisma {
     bruteLimit?: IntFieldUpdateOperationsInput | number
     gold?: IntFieldUpdateOperationsInput | number
     diamonds?: IntFieldUpdateOperationsInput | number
+    loginStreak?: IntFieldUpdateOperationsInput | number
+    lastStreakClaimDate?: NullableStringFieldUpdateOperationsInput | string | null
+    activeCellTheme?: StringFieldUpdateOperationsInput | string
+    unlockedCellThemes?: UserUpdateunlockedCellThemesInput | string[]
     fightSpeed?: IntFieldUpdateOperationsInput | number
     backgroundMusic?: BoolFieldUpdateOperationsInput | boolean
     dinorpgDone?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -99327,6 +108586,8 @@ export namespace Prisma {
     stats?: UserStatsUpdateManyWithoutUserNestedInput
     levelUpStats?: UserLevelUpStatUpdateManyWithoutUserNestedInput
     currencyTransactions?: CurrencyTransactionUpdateManyWithoutUserNestedInput
+    dailyMissions?: UserDailyMissionUpdateManyWithoutUserNestedInput
+    titanMilestoneClaims?: WeeklyTitanMilestoneClaimUpdateManyWithoutUserNestedInput
     sharedBrowser?: SharedBrowserUpdateOneWithoutUsersNestedInput
   }
 
@@ -99343,6 +108604,10 @@ export namespace Prisma {
     bruteLimit?: IntFieldUpdateOperationsInput | number
     gold?: IntFieldUpdateOperationsInput | number
     diamonds?: IntFieldUpdateOperationsInput | number
+    loginStreak?: IntFieldUpdateOperationsInput | number
+    lastStreakClaimDate?: NullableStringFieldUpdateOperationsInput | string | null
+    activeCellTheme?: StringFieldUpdateOperationsInput | string
+    unlockedCellThemes?: UserUpdateunlockedCellThemesInput | string[]
     fightSpeed?: IntFieldUpdateOperationsInput | number
     backgroundMusic?: BoolFieldUpdateOperationsInput | boolean
     dinorpgDone?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -99377,6 +108642,8 @@ export namespace Prisma {
     stats?: UserStatsUncheckedUpdateManyWithoutUserNestedInput
     levelUpStats?: UserLevelUpStatUncheckedUpdateManyWithoutUserNestedInput
     currencyTransactions?: CurrencyTransactionUncheckedUpdateManyWithoutUserNestedInput
+    dailyMissions?: UserDailyMissionUncheckedUpdateManyWithoutUserNestedInput
+    titanMilestoneClaims?: WeeklyTitanMilestoneClaimUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserCreateWithoutSharedBrowserInput = {
@@ -99392,6 +108659,10 @@ export namespace Prisma {
     bruteLimit?: number
     gold?: number
     diamonds?: number
+    loginStreak?: number
+    lastStreakClaimDate?: string | null
+    activeCellTheme?: string
+    unlockedCellThemes?: UserCreateunlockedCellThemesInput | string[]
     fightSpeed?: number
     backgroundMusic?: boolean
     dinorpgDone?: Date | string | null
@@ -99426,6 +108697,8 @@ export namespace Prisma {
     stats?: UserStatsCreateNestedManyWithoutUserInput
     levelUpStats?: UserLevelUpStatCreateNestedManyWithoutUserInput
     currencyTransactions?: CurrencyTransactionCreateNestedManyWithoutUserInput
+    dailyMissions?: UserDailyMissionCreateNestedManyWithoutUserInput
+    titanMilestoneClaims?: WeeklyTitanMilestoneClaimCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutSharedBrowserInput = {
@@ -99441,6 +108714,10 @@ export namespace Prisma {
     bruteLimit?: number
     gold?: number
     diamonds?: number
+    loginStreak?: number
+    lastStreakClaimDate?: string | null
+    activeCellTheme?: string
+    unlockedCellThemes?: UserCreateunlockedCellThemesInput | string[]
     fightSpeed?: number
     backgroundMusic?: boolean
     dinorpgDone?: Date | string | null
@@ -99475,6 +108752,8 @@ export namespace Prisma {
     stats?: UserStatsUncheckedCreateNestedManyWithoutUserInput
     levelUpStats?: UserLevelUpStatUncheckedCreateNestedManyWithoutUserInput
     currencyTransactions?: CurrencyTransactionUncheckedCreateNestedManyWithoutUserInput
+    dailyMissions?: UserDailyMissionUncheckedCreateNestedManyWithoutUserInput
+    titanMilestoneClaims?: WeeklyTitanMilestoneClaimUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutSharedBrowserInput = {
@@ -99575,6 +108854,10 @@ export namespace Prisma {
     bruteLimit?: number
     gold?: number
     diamonds?: number
+    loginStreak?: number
+    lastStreakClaimDate?: string | null
+    activeCellTheme?: string
+    unlockedCellThemes?: UserCreateunlockedCellThemesInput | string[]
     fightSpeed?: number
     backgroundMusic?: boolean
     dinorpgDone?: Date | string | null
@@ -99608,6 +108891,8 @@ export namespace Prisma {
     stats?: UserStatsCreateNestedManyWithoutUserInput
     levelUpStats?: UserLevelUpStatCreateNestedManyWithoutUserInput
     currencyTransactions?: CurrencyTransactionCreateNestedManyWithoutUserInput
+    dailyMissions?: UserDailyMissionCreateNestedManyWithoutUserInput
+    titanMilestoneClaims?: WeeklyTitanMilestoneClaimCreateNestedManyWithoutUserInput
     sharedBrowser?: SharedBrowserCreateNestedOneWithoutUsersInput
   }
 
@@ -99624,6 +108909,10 @@ export namespace Prisma {
     bruteLimit?: number
     gold?: number
     diamonds?: number
+    loginStreak?: number
+    lastStreakClaimDate?: string | null
+    activeCellTheme?: string
+    unlockedCellThemes?: UserCreateunlockedCellThemesInput | string[]
     fightSpeed?: number
     backgroundMusic?: boolean
     dinorpgDone?: Date | string | null
@@ -99658,6 +108947,8 @@ export namespace Prisma {
     stats?: UserStatsUncheckedCreateNestedManyWithoutUserInput
     levelUpStats?: UserLevelUpStatUncheckedCreateNestedManyWithoutUserInput
     currencyTransactions?: CurrencyTransactionUncheckedCreateNestedManyWithoutUserInput
+    dailyMissions?: UserDailyMissionUncheckedCreateNestedManyWithoutUserInput
+    titanMilestoneClaims?: WeeklyTitanMilestoneClaimUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutSharedBrowserExemptionsInput = {
@@ -99714,6 +109005,10 @@ export namespace Prisma {
     bruteLimit?: IntFieldUpdateOperationsInput | number
     gold?: IntFieldUpdateOperationsInput | number
     diamonds?: IntFieldUpdateOperationsInput | number
+    loginStreak?: IntFieldUpdateOperationsInput | number
+    lastStreakClaimDate?: NullableStringFieldUpdateOperationsInput | string | null
+    activeCellTheme?: StringFieldUpdateOperationsInput | string
+    unlockedCellThemes?: UserUpdateunlockedCellThemesInput | string[]
     fightSpeed?: IntFieldUpdateOperationsInput | number
     backgroundMusic?: BoolFieldUpdateOperationsInput | boolean
     dinorpgDone?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -99747,6 +109042,8 @@ export namespace Prisma {
     stats?: UserStatsUpdateManyWithoutUserNestedInput
     levelUpStats?: UserLevelUpStatUpdateManyWithoutUserNestedInput
     currencyTransactions?: CurrencyTransactionUpdateManyWithoutUserNestedInput
+    dailyMissions?: UserDailyMissionUpdateManyWithoutUserNestedInput
+    titanMilestoneClaims?: WeeklyTitanMilestoneClaimUpdateManyWithoutUserNestedInput
     sharedBrowser?: SharedBrowserUpdateOneWithoutUsersNestedInput
   }
 
@@ -99763,6 +109060,10 @@ export namespace Prisma {
     bruteLimit?: IntFieldUpdateOperationsInput | number
     gold?: IntFieldUpdateOperationsInput | number
     diamonds?: IntFieldUpdateOperationsInput | number
+    loginStreak?: IntFieldUpdateOperationsInput | number
+    lastStreakClaimDate?: NullableStringFieldUpdateOperationsInput | string | null
+    activeCellTheme?: StringFieldUpdateOperationsInput | string
+    unlockedCellThemes?: UserUpdateunlockedCellThemesInput | string[]
     fightSpeed?: IntFieldUpdateOperationsInput | number
     backgroundMusic?: BoolFieldUpdateOperationsInput | boolean
     dinorpgDone?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -99797,6 +109098,8 @@ export namespace Prisma {
     stats?: UserStatsUncheckedUpdateManyWithoutUserNestedInput
     levelUpStats?: UserLevelUpStatUncheckedUpdateManyWithoutUserNestedInput
     currencyTransactions?: CurrencyTransactionUncheckedUpdateManyWithoutUserNestedInput
+    dailyMissions?: UserDailyMissionUncheckedUpdateManyWithoutUserNestedInput
+    titanMilestoneClaims?: WeeklyTitanMilestoneClaimUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type MultipleAccountCaseReviewCreateWithoutCaseInput = {
@@ -100220,6 +109523,12 @@ export namespace Prisma {
     fightsLeft?: number
     victories?: number
     losses?: number
+    rankedRating?: number
+    rankedWins?: number
+    rankedLosses?: number
+    rankedPeakRating?: number
+    equippedTitle?: string | null
+    unlockedTitles?: BruteCreateunlockedTitlesInput | string[]
     opponentsGeneratedAt?: Date | string | null
     canRankUpSince?: Date | string | null
     favorite?: boolean
@@ -100236,6 +109545,8 @@ export namespace Prisma {
     logs?: LogCreateNestedManyWithoutCurrentBruteInput
     destinyChoices?: DestinyChoiceCreateNestedManyWithoutBruteInput
     levelUpOffers?: LevelUpOfferCreateNestedManyWithoutBruteInput
+    titanAttempts?: WeeklyTitanAttemptCreateNestedManyWithoutBruteInput
+    workSessions?: BruteWorkSessionCreateNestedManyWithoutBruteInput
     tournaments?: TournamentCreateNestedManyWithoutParticipantsInput
     opponents?: BruteCreateNestedManyWithoutOpponentOfInput
     opponentOf?: BruteCreateNestedManyWithoutOpponentsInput
@@ -100322,6 +109633,12 @@ export namespace Prisma {
     fightsLeft?: number
     victories?: number
     losses?: number
+    rankedRating?: number
+    rankedWins?: number
+    rankedLosses?: number
+    rankedPeakRating?: number
+    equippedTitle?: string | null
+    unlockedTitles?: BruteCreateunlockedTitlesInput | string[]
     opponentsGeneratedAt?: Date | string | null
     canRankUpSince?: Date | string | null
     favorite?: boolean
@@ -100338,6 +109655,8 @@ export namespace Prisma {
     logs?: LogUncheckedCreateNestedManyWithoutCurrentBruteInput
     destinyChoices?: DestinyChoiceUncheckedCreateNestedManyWithoutBruteInput
     levelUpOffers?: LevelUpOfferUncheckedCreateNestedManyWithoutBruteInput
+    titanAttempts?: WeeklyTitanAttemptUncheckedCreateNestedManyWithoutBruteInput
+    workSessions?: BruteWorkSessionUncheckedCreateNestedManyWithoutBruteInput
     tournaments?: TournamentUncheckedCreateNestedManyWithoutParticipantsInput
     opponents?: BruteUncheckedCreateNestedManyWithoutOpponentOfInput
     opponentOf?: BruteUncheckedCreateNestedManyWithoutOpponentsInput
@@ -100423,6 +109742,12 @@ export namespace Prisma {
     fightsLeft?: number
     victories?: number
     losses?: number
+    rankedRating?: number
+    rankedWins?: number
+    rankedLosses?: number
+    rankedPeakRating?: number
+    equippedTitle?: string | null
+    unlockedTitles?: BruteCreateunlockedTitlesInput | string[]
     opponentsGeneratedAt?: Date | string | null
     canRankUpSince?: Date | string | null
     favorite?: boolean
@@ -100438,6 +109763,8 @@ export namespace Prisma {
     logs?: LogCreateNestedManyWithoutCurrentBruteInput
     destinyChoices?: DestinyChoiceCreateNestedManyWithoutBruteInput
     levelUpOffers?: LevelUpOfferCreateNestedManyWithoutBruteInput
+    titanAttempts?: WeeklyTitanAttemptCreateNestedManyWithoutBruteInput
+    workSessions?: BruteWorkSessionCreateNestedManyWithoutBruteInput
     tournaments?: TournamentCreateNestedManyWithoutParticipantsInput
     opponents?: BruteCreateNestedManyWithoutOpponentOfInput
     opponentOf?: BruteCreateNestedManyWithoutOpponentsInput
@@ -100524,6 +109851,12 @@ export namespace Prisma {
     fightsLeft?: number
     victories?: number
     losses?: number
+    rankedRating?: number
+    rankedWins?: number
+    rankedLosses?: number
+    rankedPeakRating?: number
+    equippedTitle?: string | null
+    unlockedTitles?: BruteCreateunlockedTitlesInput | string[]
     opponentsGeneratedAt?: Date | string | null
     canRankUpSince?: Date | string | null
     favorite?: boolean
@@ -100540,6 +109873,8 @@ export namespace Prisma {
     logs?: LogUncheckedCreateNestedManyWithoutCurrentBruteInput
     destinyChoices?: DestinyChoiceUncheckedCreateNestedManyWithoutBruteInput
     levelUpOffers?: LevelUpOfferUncheckedCreateNestedManyWithoutBruteInput
+    titanAttempts?: WeeklyTitanAttemptUncheckedCreateNestedManyWithoutBruteInput
+    workSessions?: BruteWorkSessionUncheckedCreateNestedManyWithoutBruteInput
     tournaments?: TournamentUncheckedCreateNestedManyWithoutParticipantsInput
     opponents?: BruteUncheckedCreateNestedManyWithoutOpponentOfInput
     opponentOf?: BruteUncheckedCreateNestedManyWithoutOpponentsInput
@@ -100631,6 +109966,12 @@ export namespace Prisma {
     fightsLeft?: number
     victories?: number
     losses?: number
+    rankedRating?: number
+    rankedWins?: number
+    rankedLosses?: number
+    rankedPeakRating?: number
+    equippedTitle?: string | null
+    unlockedTitles?: BruteCreateunlockedTitlesInput | string[]
     opponentsGeneratedAt?: Date | string | null
     canRankUpSince?: Date | string | null
     favorite?: boolean
@@ -100647,6 +109988,8 @@ export namespace Prisma {
     logs?: LogCreateNestedManyWithoutCurrentBruteInput
     destinyChoices?: DestinyChoiceCreateNestedManyWithoutBruteInput
     levelUpOffers?: LevelUpOfferCreateNestedManyWithoutBruteInput
+    titanAttempts?: WeeklyTitanAttemptCreateNestedManyWithoutBruteInput
+    workSessions?: BruteWorkSessionCreateNestedManyWithoutBruteInput
     tournaments?: TournamentCreateNestedManyWithoutParticipantsInput
     opponents?: BruteCreateNestedManyWithoutOpponentOfInput
     opponentOf?: BruteCreateNestedManyWithoutOpponentsInput
@@ -100733,6 +110076,12 @@ export namespace Prisma {
     fightsLeft?: number
     victories?: number
     losses?: number
+    rankedRating?: number
+    rankedWins?: number
+    rankedLosses?: number
+    rankedPeakRating?: number
+    equippedTitle?: string | null
+    unlockedTitles?: BruteCreateunlockedTitlesInput | string[]
     opponentsGeneratedAt?: Date | string | null
     canRankUpSince?: Date | string | null
     favorite?: boolean
@@ -100748,6 +110097,8 @@ export namespace Prisma {
     logs?: LogUncheckedCreateNestedManyWithoutCurrentBruteInput
     destinyChoices?: DestinyChoiceUncheckedCreateNestedManyWithoutBruteInput
     levelUpOffers?: LevelUpOfferUncheckedCreateNestedManyWithoutBruteInput
+    titanAttempts?: WeeklyTitanAttemptUncheckedCreateNestedManyWithoutBruteInput
+    workSessions?: BruteWorkSessionUncheckedCreateNestedManyWithoutBruteInput
     tournaments?: TournamentUncheckedCreateNestedManyWithoutParticipantsInput
     opponents?: BruteUncheckedCreateNestedManyWithoutOpponentOfInput
     opponentOf?: BruteUncheckedCreateNestedManyWithoutOpponentsInput
@@ -101058,6 +110409,12 @@ export namespace Prisma {
     fightsLeft?: IntFieldUpdateOperationsInput | number
     victories?: IntFieldUpdateOperationsInput | number
     losses?: IntFieldUpdateOperationsInput | number
+    rankedRating?: IntFieldUpdateOperationsInput | number
+    rankedWins?: IntFieldUpdateOperationsInput | number
+    rankedLosses?: IntFieldUpdateOperationsInput | number
+    rankedPeakRating?: IntFieldUpdateOperationsInput | number
+    equippedTitle?: NullableStringFieldUpdateOperationsInput | string | null
+    unlockedTitles?: BruteUpdateunlockedTitlesInput | string[]
     opponentsGeneratedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     canRankUpSince?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     favorite?: BoolFieldUpdateOperationsInput | boolean
@@ -101074,6 +110431,8 @@ export namespace Prisma {
     logs?: LogUpdateManyWithoutCurrentBruteNestedInput
     destinyChoices?: DestinyChoiceUpdateManyWithoutBruteNestedInput
     levelUpOffers?: LevelUpOfferUpdateManyWithoutBruteNestedInput
+    titanAttempts?: WeeklyTitanAttemptUpdateManyWithoutBruteNestedInput
+    workSessions?: BruteWorkSessionUpdateManyWithoutBruteNestedInput
     tournaments?: TournamentUpdateManyWithoutParticipantsNestedInput
     opponents?: BruteUpdateManyWithoutOpponentOfNestedInput
     opponentOf?: BruteUpdateManyWithoutOpponentsNestedInput
@@ -101160,6 +110519,12 @@ export namespace Prisma {
     fightsLeft?: IntFieldUpdateOperationsInput | number
     victories?: IntFieldUpdateOperationsInput | number
     losses?: IntFieldUpdateOperationsInput | number
+    rankedRating?: IntFieldUpdateOperationsInput | number
+    rankedWins?: IntFieldUpdateOperationsInput | number
+    rankedLosses?: IntFieldUpdateOperationsInput | number
+    rankedPeakRating?: IntFieldUpdateOperationsInput | number
+    equippedTitle?: NullableStringFieldUpdateOperationsInput | string | null
+    unlockedTitles?: BruteUpdateunlockedTitlesInput | string[]
     opponentsGeneratedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     canRankUpSince?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     favorite?: BoolFieldUpdateOperationsInput | boolean
@@ -101176,6 +110541,8 @@ export namespace Prisma {
     logs?: LogUncheckedUpdateManyWithoutCurrentBruteNestedInput
     destinyChoices?: DestinyChoiceUncheckedUpdateManyWithoutBruteNestedInput
     levelUpOffers?: LevelUpOfferUncheckedUpdateManyWithoutBruteNestedInput
+    titanAttempts?: WeeklyTitanAttemptUncheckedUpdateManyWithoutBruteNestedInput
+    workSessions?: BruteWorkSessionUncheckedUpdateManyWithoutBruteNestedInput
     tournaments?: TournamentUncheckedUpdateManyWithoutParticipantsNestedInput
     opponents?: BruteUncheckedUpdateManyWithoutOpponentOfNestedInput
     opponentOf?: BruteUncheckedUpdateManyWithoutOpponentsNestedInput
@@ -101458,6 +110825,12 @@ export namespace Prisma {
     fightsLeft?: number
     victories?: number
     losses?: number
+    rankedRating?: number
+    rankedWins?: number
+    rankedLosses?: number
+    rankedPeakRating?: number
+    equippedTitle?: string | null
+    unlockedTitles?: BruteCreateunlockedTitlesInput | string[]
     opponentsGeneratedAt?: Date | string | null
     canRankUpSince?: Date | string | null
     favorite?: boolean
@@ -101474,6 +110847,8 @@ export namespace Prisma {
     logs?: LogCreateNestedManyWithoutCurrentBruteInput
     destinyChoices?: DestinyChoiceCreateNestedManyWithoutBruteInput
     levelUpOffers?: LevelUpOfferCreateNestedManyWithoutBruteInput
+    titanAttempts?: WeeklyTitanAttemptCreateNestedManyWithoutBruteInput
+    workSessions?: BruteWorkSessionCreateNestedManyWithoutBruteInput
     tournaments?: TournamentCreateNestedManyWithoutParticipantsInput
     opponents?: BruteCreateNestedManyWithoutOpponentOfInput
     opponentOf?: BruteCreateNestedManyWithoutOpponentsInput
@@ -101560,6 +110935,12 @@ export namespace Prisma {
     fightsLeft?: number
     victories?: number
     losses?: number
+    rankedRating?: number
+    rankedWins?: number
+    rankedLosses?: number
+    rankedPeakRating?: number
+    equippedTitle?: string | null
+    unlockedTitles?: BruteCreateunlockedTitlesInput | string[]
     opponentsGeneratedAt?: Date | string | null
     canRankUpSince?: Date | string | null
     favorite?: boolean
@@ -101576,6 +110957,8 @@ export namespace Prisma {
     logs?: LogUncheckedCreateNestedManyWithoutCurrentBruteInput
     destinyChoices?: DestinyChoiceUncheckedCreateNestedManyWithoutBruteInput
     levelUpOffers?: LevelUpOfferUncheckedCreateNestedManyWithoutBruteInput
+    titanAttempts?: WeeklyTitanAttemptUncheckedCreateNestedManyWithoutBruteInput
+    workSessions?: BruteWorkSessionUncheckedCreateNestedManyWithoutBruteInput
     tournaments?: TournamentUncheckedCreateNestedManyWithoutParticipantsInput
     opponents?: BruteUncheckedCreateNestedManyWithoutOpponentOfInput
     opponentOf?: BruteUncheckedCreateNestedManyWithoutOpponentsInput
@@ -101747,6 +111130,12 @@ export namespace Prisma {
     fightsLeft?: IntFieldUpdateOperationsInput | number
     victories?: IntFieldUpdateOperationsInput | number
     losses?: IntFieldUpdateOperationsInput | number
+    rankedRating?: IntFieldUpdateOperationsInput | number
+    rankedWins?: IntFieldUpdateOperationsInput | number
+    rankedLosses?: IntFieldUpdateOperationsInput | number
+    rankedPeakRating?: IntFieldUpdateOperationsInput | number
+    equippedTitle?: NullableStringFieldUpdateOperationsInput | string | null
+    unlockedTitles?: BruteUpdateunlockedTitlesInput | string[]
     opponentsGeneratedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     canRankUpSince?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     favorite?: BoolFieldUpdateOperationsInput | boolean
@@ -101763,6 +111152,8 @@ export namespace Prisma {
     logs?: LogUpdateManyWithoutCurrentBruteNestedInput
     destinyChoices?: DestinyChoiceUpdateManyWithoutBruteNestedInput
     levelUpOffers?: LevelUpOfferUpdateManyWithoutBruteNestedInput
+    titanAttempts?: WeeklyTitanAttemptUpdateManyWithoutBruteNestedInput
+    workSessions?: BruteWorkSessionUpdateManyWithoutBruteNestedInput
     tournaments?: TournamentUpdateManyWithoutParticipantsNestedInput
     opponents?: BruteUpdateManyWithoutOpponentOfNestedInput
     opponentOf?: BruteUpdateManyWithoutOpponentsNestedInput
@@ -101849,6 +111240,12 @@ export namespace Prisma {
     fightsLeft?: IntFieldUpdateOperationsInput | number
     victories?: IntFieldUpdateOperationsInput | number
     losses?: IntFieldUpdateOperationsInput | number
+    rankedRating?: IntFieldUpdateOperationsInput | number
+    rankedWins?: IntFieldUpdateOperationsInput | number
+    rankedLosses?: IntFieldUpdateOperationsInput | number
+    rankedPeakRating?: IntFieldUpdateOperationsInput | number
+    equippedTitle?: NullableStringFieldUpdateOperationsInput | string | null
+    unlockedTitles?: BruteUpdateunlockedTitlesInput | string[]
     opponentsGeneratedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     canRankUpSince?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     favorite?: BoolFieldUpdateOperationsInput | boolean
@@ -101865,6 +111262,8 @@ export namespace Prisma {
     logs?: LogUncheckedUpdateManyWithoutCurrentBruteNestedInput
     destinyChoices?: DestinyChoiceUncheckedUpdateManyWithoutBruteNestedInput
     levelUpOffers?: LevelUpOfferUncheckedUpdateManyWithoutBruteNestedInput
+    titanAttempts?: WeeklyTitanAttemptUncheckedUpdateManyWithoutBruteNestedInput
+    workSessions?: BruteWorkSessionUncheckedUpdateManyWithoutBruteNestedInput
     tournaments?: TournamentUncheckedUpdateManyWithoutParticipantsNestedInput
     opponents?: BruteUncheckedUpdateManyWithoutOpponentOfNestedInput
     opponentOf?: BruteUncheckedUpdateManyWithoutOpponentsNestedInput
@@ -101990,6 +111389,12 @@ export namespace Prisma {
     fightsLeft?: number
     victories?: number
     losses?: number
+    rankedRating?: number
+    rankedWins?: number
+    rankedLosses?: number
+    rankedPeakRating?: number
+    equippedTitle?: string | null
+    unlockedTitles?: BruteCreateunlockedTitlesInput | string[]
     opponentsGeneratedAt?: Date | string | null
     canRankUpSince?: Date | string | null
     favorite?: boolean
@@ -102006,6 +111411,8 @@ export namespace Prisma {
     logs?: LogCreateNestedManyWithoutCurrentBruteInput
     destinyChoices?: DestinyChoiceCreateNestedManyWithoutBruteInput
     levelUpOffers?: LevelUpOfferCreateNestedManyWithoutBruteInput
+    titanAttempts?: WeeklyTitanAttemptCreateNestedManyWithoutBruteInput
+    workSessions?: BruteWorkSessionCreateNestedManyWithoutBruteInput
     tournaments?: TournamentCreateNestedManyWithoutParticipantsInput
     opponents?: BruteCreateNestedManyWithoutOpponentOfInput
     opponentOf?: BruteCreateNestedManyWithoutOpponentsInput
@@ -102092,6 +111499,12 @@ export namespace Prisma {
     fightsLeft?: number
     victories?: number
     losses?: number
+    rankedRating?: number
+    rankedWins?: number
+    rankedLosses?: number
+    rankedPeakRating?: number
+    equippedTitle?: string | null
+    unlockedTitles?: BruteCreateunlockedTitlesInput | string[]
     opponentsGeneratedAt?: Date | string | null
     canRankUpSince?: Date | string | null
     favorite?: boolean
@@ -102108,6 +111521,8 @@ export namespace Prisma {
     logs?: LogUncheckedCreateNestedManyWithoutCurrentBruteInput
     destinyChoices?: DestinyChoiceUncheckedCreateNestedManyWithoutBruteInput
     levelUpOffers?: LevelUpOfferUncheckedCreateNestedManyWithoutBruteInput
+    titanAttempts?: WeeklyTitanAttemptUncheckedCreateNestedManyWithoutBruteInput
+    workSessions?: BruteWorkSessionUncheckedCreateNestedManyWithoutBruteInput
     tournaments?: TournamentUncheckedCreateNestedManyWithoutParticipantsInput
     opponents?: BruteUncheckedCreateNestedManyWithoutOpponentOfInput
     opponentOf?: BruteUncheckedCreateNestedManyWithoutOpponentsInput
@@ -102239,6 +111654,12 @@ export namespace Prisma {
     fightsLeft?: IntFieldUpdateOperationsInput | number
     victories?: IntFieldUpdateOperationsInput | number
     losses?: IntFieldUpdateOperationsInput | number
+    rankedRating?: IntFieldUpdateOperationsInput | number
+    rankedWins?: IntFieldUpdateOperationsInput | number
+    rankedLosses?: IntFieldUpdateOperationsInput | number
+    rankedPeakRating?: IntFieldUpdateOperationsInput | number
+    equippedTitle?: NullableStringFieldUpdateOperationsInput | string | null
+    unlockedTitles?: BruteUpdateunlockedTitlesInput | string[]
     opponentsGeneratedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     canRankUpSince?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     favorite?: BoolFieldUpdateOperationsInput | boolean
@@ -102255,6 +111676,8 @@ export namespace Prisma {
     logs?: LogUpdateManyWithoutCurrentBruteNestedInput
     destinyChoices?: DestinyChoiceUpdateManyWithoutBruteNestedInput
     levelUpOffers?: LevelUpOfferUpdateManyWithoutBruteNestedInput
+    titanAttempts?: WeeklyTitanAttemptUpdateManyWithoutBruteNestedInput
+    workSessions?: BruteWorkSessionUpdateManyWithoutBruteNestedInput
     tournaments?: TournamentUpdateManyWithoutParticipantsNestedInput
     opponents?: BruteUpdateManyWithoutOpponentOfNestedInput
     opponentOf?: BruteUpdateManyWithoutOpponentsNestedInput
@@ -102341,6 +111764,12 @@ export namespace Prisma {
     fightsLeft?: IntFieldUpdateOperationsInput | number
     victories?: IntFieldUpdateOperationsInput | number
     losses?: IntFieldUpdateOperationsInput | number
+    rankedRating?: IntFieldUpdateOperationsInput | number
+    rankedWins?: IntFieldUpdateOperationsInput | number
+    rankedLosses?: IntFieldUpdateOperationsInput | number
+    rankedPeakRating?: IntFieldUpdateOperationsInput | number
+    equippedTitle?: NullableStringFieldUpdateOperationsInput | string | null
+    unlockedTitles?: BruteUpdateunlockedTitlesInput | string[]
     opponentsGeneratedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     canRankUpSince?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     favorite?: BoolFieldUpdateOperationsInput | boolean
@@ -102357,6 +111786,8 @@ export namespace Prisma {
     logs?: LogUncheckedUpdateManyWithoutCurrentBruteNestedInput
     destinyChoices?: DestinyChoiceUncheckedUpdateManyWithoutBruteNestedInput
     levelUpOffers?: LevelUpOfferUncheckedUpdateManyWithoutBruteNestedInput
+    titanAttempts?: WeeklyTitanAttemptUncheckedUpdateManyWithoutBruteNestedInput
+    workSessions?: BruteWorkSessionUncheckedUpdateManyWithoutBruteNestedInput
     tournaments?: TournamentUncheckedUpdateManyWithoutParticipantsNestedInput
     opponents?: BruteUncheckedUpdateManyWithoutOpponentOfNestedInput
     opponentOf?: BruteUncheckedUpdateManyWithoutOpponentsNestedInput
@@ -102437,6 +111868,12 @@ export namespace Prisma {
     fightsLeft?: number
     victories?: number
     losses?: number
+    rankedRating?: number
+    rankedWins?: number
+    rankedLosses?: number
+    rankedPeakRating?: number
+    equippedTitle?: string | null
+    unlockedTitles?: BruteCreateunlockedTitlesInput | string[]
     opponentsGeneratedAt?: Date | string | null
     canRankUpSince?: Date | string | null
     favorite?: boolean
@@ -102453,6 +111890,8 @@ export namespace Prisma {
     logs?: LogCreateNestedManyWithoutCurrentBruteInput
     destinyChoices?: DestinyChoiceCreateNestedManyWithoutBruteInput
     levelUpOffers?: LevelUpOfferCreateNestedManyWithoutBruteInput
+    titanAttempts?: WeeklyTitanAttemptCreateNestedManyWithoutBruteInput
+    workSessions?: BruteWorkSessionCreateNestedManyWithoutBruteInput
     tournaments?: TournamentCreateNestedManyWithoutParticipantsInput
     opponents?: BruteCreateNestedManyWithoutOpponentOfInput
     opponentOf?: BruteCreateNestedManyWithoutOpponentsInput
@@ -102539,6 +111978,12 @@ export namespace Prisma {
     fightsLeft?: number
     victories?: number
     losses?: number
+    rankedRating?: number
+    rankedWins?: number
+    rankedLosses?: number
+    rankedPeakRating?: number
+    equippedTitle?: string | null
+    unlockedTitles?: BruteCreateunlockedTitlesInput | string[]
     opponentsGeneratedAt?: Date | string | null
     canRankUpSince?: Date | string | null
     favorite?: boolean
@@ -102555,6 +112000,8 @@ export namespace Prisma {
     logs?: LogUncheckedCreateNestedManyWithoutCurrentBruteInput
     destinyChoices?: DestinyChoiceUncheckedCreateNestedManyWithoutBruteInput
     levelUpOffers?: LevelUpOfferUncheckedCreateNestedManyWithoutBruteInput
+    titanAttempts?: WeeklyTitanAttemptUncheckedCreateNestedManyWithoutBruteInput
+    workSessions?: BruteWorkSessionUncheckedCreateNestedManyWithoutBruteInput
     tournaments?: TournamentUncheckedCreateNestedManyWithoutParticipantsInput
     opponents?: BruteUncheckedCreateNestedManyWithoutOpponentOfInput
     opponentOf?: BruteUncheckedCreateNestedManyWithoutOpponentsInput
@@ -102696,6 +112143,12 @@ export namespace Prisma {
     fightsLeft?: IntFieldUpdateOperationsInput | number
     victories?: IntFieldUpdateOperationsInput | number
     losses?: IntFieldUpdateOperationsInput | number
+    rankedRating?: IntFieldUpdateOperationsInput | number
+    rankedWins?: IntFieldUpdateOperationsInput | number
+    rankedLosses?: IntFieldUpdateOperationsInput | number
+    rankedPeakRating?: IntFieldUpdateOperationsInput | number
+    equippedTitle?: NullableStringFieldUpdateOperationsInput | string | null
+    unlockedTitles?: BruteUpdateunlockedTitlesInput | string[]
     opponentsGeneratedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     canRankUpSince?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     favorite?: BoolFieldUpdateOperationsInput | boolean
@@ -102712,6 +112165,8 @@ export namespace Prisma {
     logs?: LogUpdateManyWithoutCurrentBruteNestedInput
     destinyChoices?: DestinyChoiceUpdateManyWithoutBruteNestedInput
     levelUpOffers?: LevelUpOfferUpdateManyWithoutBruteNestedInput
+    titanAttempts?: WeeklyTitanAttemptUpdateManyWithoutBruteNestedInput
+    workSessions?: BruteWorkSessionUpdateManyWithoutBruteNestedInput
     tournaments?: TournamentUpdateManyWithoutParticipantsNestedInput
     opponents?: BruteUpdateManyWithoutOpponentOfNestedInput
     opponentOf?: BruteUpdateManyWithoutOpponentsNestedInput
@@ -102798,6 +112253,12 @@ export namespace Prisma {
     fightsLeft?: IntFieldUpdateOperationsInput | number
     victories?: IntFieldUpdateOperationsInput | number
     losses?: IntFieldUpdateOperationsInput | number
+    rankedRating?: IntFieldUpdateOperationsInput | number
+    rankedWins?: IntFieldUpdateOperationsInput | number
+    rankedLosses?: IntFieldUpdateOperationsInput | number
+    rankedPeakRating?: IntFieldUpdateOperationsInput | number
+    equippedTitle?: NullableStringFieldUpdateOperationsInput | string | null
+    unlockedTitles?: BruteUpdateunlockedTitlesInput | string[]
     opponentsGeneratedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     canRankUpSince?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     favorite?: BoolFieldUpdateOperationsInput | boolean
@@ -102814,6 +112275,8 @@ export namespace Prisma {
     logs?: LogUncheckedUpdateManyWithoutCurrentBruteNestedInput
     destinyChoices?: DestinyChoiceUncheckedUpdateManyWithoutBruteNestedInput
     levelUpOffers?: LevelUpOfferUncheckedUpdateManyWithoutBruteNestedInput
+    titanAttempts?: WeeklyTitanAttemptUncheckedUpdateManyWithoutBruteNestedInput
+    workSessions?: BruteWorkSessionUncheckedUpdateManyWithoutBruteNestedInput
     tournaments?: TournamentUncheckedUpdateManyWithoutParticipantsNestedInput
     opponents?: BruteUncheckedUpdateManyWithoutOpponentOfNestedInput
     opponentOf?: BruteUncheckedUpdateManyWithoutOpponentsNestedInput
@@ -103376,6 +112839,12 @@ export namespace Prisma {
     fightsLeft?: number
     victories?: number
     losses?: number
+    rankedRating?: number
+    rankedWins?: number
+    rankedLosses?: number
+    rankedPeakRating?: number
+    equippedTitle?: string | null
+    unlockedTitles?: BruteCreateunlockedTitlesInput | string[]
     opponentsGeneratedAt?: Date | string | null
     canRankUpSince?: Date | string | null
     favorite?: boolean
@@ -103392,6 +112861,8 @@ export namespace Prisma {
     logs?: LogCreateNestedManyWithoutCurrentBruteInput
     destinyChoices?: DestinyChoiceCreateNestedManyWithoutBruteInput
     levelUpOffers?: LevelUpOfferCreateNestedManyWithoutBruteInput
+    titanAttempts?: WeeklyTitanAttemptCreateNestedManyWithoutBruteInput
+    workSessions?: BruteWorkSessionCreateNestedManyWithoutBruteInput
     tournaments?: TournamentCreateNestedManyWithoutParticipantsInput
     opponents?: BruteCreateNestedManyWithoutOpponentOfInput
     opponentOf?: BruteCreateNestedManyWithoutOpponentsInput
@@ -103478,6 +112949,12 @@ export namespace Prisma {
     fightsLeft?: number
     victories?: number
     losses?: number
+    rankedRating?: number
+    rankedWins?: number
+    rankedLosses?: number
+    rankedPeakRating?: number
+    equippedTitle?: string | null
+    unlockedTitles?: BruteCreateunlockedTitlesInput | string[]
     opponentsGeneratedAt?: Date | string | null
     canRankUpSince?: Date | string | null
     favorite?: boolean
@@ -103494,6 +112971,8 @@ export namespace Prisma {
     logs?: LogUncheckedCreateNestedManyWithoutCurrentBruteInput
     destinyChoices?: DestinyChoiceUncheckedCreateNestedManyWithoutBruteInput
     levelUpOffers?: LevelUpOfferUncheckedCreateNestedManyWithoutBruteInput
+    titanAttempts?: WeeklyTitanAttemptUncheckedCreateNestedManyWithoutBruteInput
+    workSessions?: BruteWorkSessionUncheckedCreateNestedManyWithoutBruteInput
     tournaments?: TournamentUncheckedCreateNestedManyWithoutParticipantsInput
     opponents?: BruteUncheckedCreateNestedManyWithoutOpponentOfInput
     opponentOf?: BruteUncheckedCreateNestedManyWithoutOpponentsInput
@@ -103579,6 +113058,12 @@ export namespace Prisma {
     fightsLeft?: number
     victories?: number
     losses?: number
+    rankedRating?: number
+    rankedWins?: number
+    rankedLosses?: number
+    rankedPeakRating?: number
+    equippedTitle?: string | null
+    unlockedTitles?: BruteCreateunlockedTitlesInput | string[]
     opponentsGeneratedAt?: Date | string | null
     canRankUpSince?: Date | string | null
     favorite?: boolean
@@ -103595,6 +113080,8 @@ export namespace Prisma {
     logs?: LogCreateNestedManyWithoutCurrentBruteInput
     destinyChoices?: DestinyChoiceCreateNestedManyWithoutBruteInput
     levelUpOffers?: LevelUpOfferCreateNestedManyWithoutBruteInput
+    titanAttempts?: WeeklyTitanAttemptCreateNestedManyWithoutBruteInput
+    workSessions?: BruteWorkSessionCreateNestedManyWithoutBruteInput
     tournaments?: TournamentCreateNestedManyWithoutParticipantsInput
     opponents?: BruteCreateNestedManyWithoutOpponentOfInput
     opponentOf?: BruteCreateNestedManyWithoutOpponentsInput
@@ -103681,6 +113168,12 @@ export namespace Prisma {
     fightsLeft?: number
     victories?: number
     losses?: number
+    rankedRating?: number
+    rankedWins?: number
+    rankedLosses?: number
+    rankedPeakRating?: number
+    equippedTitle?: string | null
+    unlockedTitles?: BruteCreateunlockedTitlesInput | string[]
     opponentsGeneratedAt?: Date | string | null
     canRankUpSince?: Date | string | null
     favorite?: boolean
@@ -103697,6 +113190,8 @@ export namespace Prisma {
     logs?: LogUncheckedCreateNestedManyWithoutCurrentBruteInput
     destinyChoices?: DestinyChoiceUncheckedCreateNestedManyWithoutBruteInput
     levelUpOffers?: LevelUpOfferUncheckedCreateNestedManyWithoutBruteInput
+    titanAttempts?: WeeklyTitanAttemptUncheckedCreateNestedManyWithoutBruteInput
+    workSessions?: BruteWorkSessionUncheckedCreateNestedManyWithoutBruteInput
     tournaments?: TournamentUncheckedCreateNestedManyWithoutParticipantsInput
     opponents?: BruteUncheckedCreateNestedManyWithoutOpponentOfInput
     opponentOf?: BruteUncheckedCreateNestedManyWithoutOpponentsInput
@@ -103857,6 +113352,12 @@ export namespace Prisma {
     fightsLeft?: number
     victories?: number
     losses?: number
+    rankedRating?: number
+    rankedWins?: number
+    rankedLosses?: number
+    rankedPeakRating?: number
+    equippedTitle?: string | null
+    unlockedTitles?: BruteCreateunlockedTitlesInput | string[]
     opponentsGeneratedAt?: Date | string | null
     canRankUpSince?: Date | string | null
     favorite?: boolean
@@ -103873,6 +113374,8 @@ export namespace Prisma {
     logs?: LogCreateNestedManyWithoutCurrentBruteInput
     destinyChoices?: DestinyChoiceCreateNestedManyWithoutBruteInput
     levelUpOffers?: LevelUpOfferCreateNestedManyWithoutBruteInput
+    titanAttempts?: WeeklyTitanAttemptCreateNestedManyWithoutBruteInput
+    workSessions?: BruteWorkSessionCreateNestedManyWithoutBruteInput
     tournaments?: TournamentCreateNestedManyWithoutParticipantsInput
     opponents?: BruteCreateNestedManyWithoutOpponentOfInput
     opponentOf?: BruteCreateNestedManyWithoutOpponentsInput
@@ -103959,6 +113462,12 @@ export namespace Prisma {
     fightsLeft?: number
     victories?: number
     losses?: number
+    rankedRating?: number
+    rankedWins?: number
+    rankedLosses?: number
+    rankedPeakRating?: number
+    equippedTitle?: string | null
+    unlockedTitles?: BruteCreateunlockedTitlesInput | string[]
     opponentsGeneratedAt?: Date | string | null
     canRankUpSince?: Date | string | null
     favorite?: boolean
@@ -103975,6 +113484,8 @@ export namespace Prisma {
     logs?: LogUncheckedCreateNestedManyWithoutCurrentBruteInput
     destinyChoices?: DestinyChoiceUncheckedCreateNestedManyWithoutBruteInput
     levelUpOffers?: LevelUpOfferUncheckedCreateNestedManyWithoutBruteInput
+    titanAttempts?: WeeklyTitanAttemptUncheckedCreateNestedManyWithoutBruteInput
+    workSessions?: BruteWorkSessionUncheckedCreateNestedManyWithoutBruteInput
     tournaments?: TournamentUncheckedCreateNestedManyWithoutParticipantsInput
     opponents?: BruteUncheckedCreateNestedManyWithoutOpponentOfInput
     opponentOf?: BruteUncheckedCreateNestedManyWithoutOpponentsInput
@@ -104017,6 +113528,10 @@ export namespace Prisma {
     bruteLimit?: number
     gold?: number
     diamonds?: number
+    loginStreak?: number
+    lastStreakClaimDate?: string | null
+    activeCellTheme?: string
+    unlockedCellThemes?: UserCreateunlockedCellThemesInput | string[]
     fightSpeed?: number
     backgroundMusic?: boolean
     dinorpgDone?: Date | string | null
@@ -104050,6 +113565,8 @@ export namespace Prisma {
     stats?: UserStatsCreateNestedManyWithoutUserInput
     levelUpStats?: UserLevelUpStatCreateNestedManyWithoutUserInput
     currencyTransactions?: CurrencyTransactionCreateNestedManyWithoutUserInput
+    dailyMissions?: UserDailyMissionCreateNestedManyWithoutUserInput
+    titanMilestoneClaims?: WeeklyTitanMilestoneClaimCreateNestedManyWithoutUserInput
     sharedBrowser?: SharedBrowserCreateNestedOneWithoutUsersInput
   }
 
@@ -104066,6 +113583,10 @@ export namespace Prisma {
     bruteLimit?: number
     gold?: number
     diamonds?: number
+    loginStreak?: number
+    lastStreakClaimDate?: string | null
+    activeCellTheme?: string
+    unlockedCellThemes?: UserCreateunlockedCellThemesInput | string[]
     fightSpeed?: number
     backgroundMusic?: boolean
     dinorpgDone?: Date | string | null
@@ -104100,6 +113621,8 @@ export namespace Prisma {
     stats?: UserStatsUncheckedCreateNestedManyWithoutUserInput
     levelUpStats?: UserLevelUpStatUncheckedCreateNestedManyWithoutUserInput
     currencyTransactions?: CurrencyTransactionUncheckedCreateNestedManyWithoutUserInput
+    dailyMissions?: UserDailyMissionUncheckedCreateNestedManyWithoutUserInput
+    titanMilestoneClaims?: WeeklyTitanMilestoneClaimUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutInventoryInput = {
@@ -104174,6 +113697,12 @@ export namespace Prisma {
     fightsLeft?: IntFieldUpdateOperationsInput | number
     victories?: IntFieldUpdateOperationsInput | number
     losses?: IntFieldUpdateOperationsInput | number
+    rankedRating?: IntFieldUpdateOperationsInput | number
+    rankedWins?: IntFieldUpdateOperationsInput | number
+    rankedLosses?: IntFieldUpdateOperationsInput | number
+    rankedPeakRating?: IntFieldUpdateOperationsInput | number
+    equippedTitle?: NullableStringFieldUpdateOperationsInput | string | null
+    unlockedTitles?: BruteUpdateunlockedTitlesInput | string[]
     opponentsGeneratedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     canRankUpSince?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     favorite?: BoolFieldUpdateOperationsInput | boolean
@@ -104190,6 +113719,8 @@ export namespace Prisma {
     logs?: LogUpdateManyWithoutCurrentBruteNestedInput
     destinyChoices?: DestinyChoiceUpdateManyWithoutBruteNestedInput
     levelUpOffers?: LevelUpOfferUpdateManyWithoutBruteNestedInput
+    titanAttempts?: WeeklyTitanAttemptUpdateManyWithoutBruteNestedInput
+    workSessions?: BruteWorkSessionUpdateManyWithoutBruteNestedInput
     tournaments?: TournamentUpdateManyWithoutParticipantsNestedInput
     opponents?: BruteUpdateManyWithoutOpponentOfNestedInput
     opponentOf?: BruteUpdateManyWithoutOpponentsNestedInput
@@ -104276,6 +113807,12 @@ export namespace Prisma {
     fightsLeft?: IntFieldUpdateOperationsInput | number
     victories?: IntFieldUpdateOperationsInput | number
     losses?: IntFieldUpdateOperationsInput | number
+    rankedRating?: IntFieldUpdateOperationsInput | number
+    rankedWins?: IntFieldUpdateOperationsInput | number
+    rankedLosses?: IntFieldUpdateOperationsInput | number
+    rankedPeakRating?: IntFieldUpdateOperationsInput | number
+    equippedTitle?: NullableStringFieldUpdateOperationsInput | string | null
+    unlockedTitles?: BruteUpdateunlockedTitlesInput | string[]
     opponentsGeneratedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     canRankUpSince?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     favorite?: BoolFieldUpdateOperationsInput | boolean
@@ -104292,6 +113829,8 @@ export namespace Prisma {
     logs?: LogUncheckedUpdateManyWithoutCurrentBruteNestedInput
     destinyChoices?: DestinyChoiceUncheckedUpdateManyWithoutBruteNestedInput
     levelUpOffers?: LevelUpOfferUncheckedUpdateManyWithoutBruteNestedInput
+    titanAttempts?: WeeklyTitanAttemptUncheckedUpdateManyWithoutBruteNestedInput
+    workSessions?: BruteWorkSessionUncheckedUpdateManyWithoutBruteNestedInput
     tournaments?: TournamentUncheckedUpdateManyWithoutParticipantsNestedInput
     opponents?: BruteUncheckedUpdateManyWithoutOpponentOfNestedInput
     opponentOf?: BruteUncheckedUpdateManyWithoutOpponentsNestedInput
@@ -104340,6 +113879,10 @@ export namespace Prisma {
     bruteLimit?: IntFieldUpdateOperationsInput | number
     gold?: IntFieldUpdateOperationsInput | number
     diamonds?: IntFieldUpdateOperationsInput | number
+    loginStreak?: IntFieldUpdateOperationsInput | number
+    lastStreakClaimDate?: NullableStringFieldUpdateOperationsInput | string | null
+    activeCellTheme?: StringFieldUpdateOperationsInput | string
+    unlockedCellThemes?: UserUpdateunlockedCellThemesInput | string[]
     fightSpeed?: IntFieldUpdateOperationsInput | number
     backgroundMusic?: BoolFieldUpdateOperationsInput | boolean
     dinorpgDone?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -104373,6 +113916,8 @@ export namespace Prisma {
     stats?: UserStatsUpdateManyWithoutUserNestedInput
     levelUpStats?: UserLevelUpStatUpdateManyWithoutUserNestedInput
     currencyTransactions?: CurrencyTransactionUpdateManyWithoutUserNestedInput
+    dailyMissions?: UserDailyMissionUpdateManyWithoutUserNestedInput
+    titanMilestoneClaims?: WeeklyTitanMilestoneClaimUpdateManyWithoutUserNestedInput
     sharedBrowser?: SharedBrowserUpdateOneWithoutUsersNestedInput
   }
 
@@ -104389,6 +113934,10 @@ export namespace Prisma {
     bruteLimit?: IntFieldUpdateOperationsInput | number
     gold?: IntFieldUpdateOperationsInput | number
     diamonds?: IntFieldUpdateOperationsInput | number
+    loginStreak?: IntFieldUpdateOperationsInput | number
+    lastStreakClaimDate?: NullableStringFieldUpdateOperationsInput | string | null
+    activeCellTheme?: StringFieldUpdateOperationsInput | string
+    unlockedCellThemes?: UserUpdateunlockedCellThemesInput | string[]
     fightSpeed?: IntFieldUpdateOperationsInput | number
     backgroundMusic?: BoolFieldUpdateOperationsInput | boolean
     dinorpgDone?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -104423,6 +113972,8 @@ export namespace Prisma {
     stats?: UserStatsUncheckedUpdateManyWithoutUserNestedInput
     levelUpStats?: UserLevelUpStatUncheckedUpdateManyWithoutUserNestedInput
     currencyTransactions?: CurrencyTransactionUncheckedUpdateManyWithoutUserNestedInput
+    dailyMissions?: UserDailyMissionUncheckedUpdateManyWithoutUserNestedInput
+    titanMilestoneClaims?: WeeklyTitanMilestoneClaimUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type BruteCreateWithoutEventInput = {
@@ -104481,6 +114032,12 @@ export namespace Prisma {
     fightsLeft?: number
     victories?: number
     losses?: number
+    rankedRating?: number
+    rankedWins?: number
+    rankedLosses?: number
+    rankedPeakRating?: number
+    equippedTitle?: string | null
+    unlockedTitles?: BruteCreateunlockedTitlesInput | string[]
     opponentsGeneratedAt?: Date | string | null
     canRankUpSince?: Date | string | null
     favorite?: boolean
@@ -104497,6 +114054,8 @@ export namespace Prisma {
     logs?: LogCreateNestedManyWithoutCurrentBruteInput
     destinyChoices?: DestinyChoiceCreateNestedManyWithoutBruteInput
     levelUpOffers?: LevelUpOfferCreateNestedManyWithoutBruteInput
+    titanAttempts?: WeeklyTitanAttemptCreateNestedManyWithoutBruteInput
+    workSessions?: BruteWorkSessionCreateNestedManyWithoutBruteInput
     tournaments?: TournamentCreateNestedManyWithoutParticipantsInput
     opponents?: BruteCreateNestedManyWithoutOpponentOfInput
     opponentOf?: BruteCreateNestedManyWithoutOpponentsInput
@@ -104583,6 +114142,12 @@ export namespace Prisma {
     fightsLeft?: number
     victories?: number
     losses?: number
+    rankedRating?: number
+    rankedWins?: number
+    rankedLosses?: number
+    rankedPeakRating?: number
+    equippedTitle?: string | null
+    unlockedTitles?: BruteCreateunlockedTitlesInput | string[]
     opponentsGeneratedAt?: Date | string | null
     canRankUpSince?: Date | string | null
     favorite?: boolean
@@ -104598,6 +114163,8 @@ export namespace Prisma {
     logs?: LogUncheckedCreateNestedManyWithoutCurrentBruteInput
     destinyChoices?: DestinyChoiceUncheckedCreateNestedManyWithoutBruteInput
     levelUpOffers?: LevelUpOfferUncheckedCreateNestedManyWithoutBruteInput
+    titanAttempts?: WeeklyTitanAttemptUncheckedCreateNestedManyWithoutBruteInput
+    workSessions?: BruteWorkSessionUncheckedCreateNestedManyWithoutBruteInput
     tournaments?: TournamentUncheckedCreateNestedManyWithoutParticipantsInput
     opponents?: BruteUncheckedCreateNestedManyWithoutOpponentOfInput
     opponentOf?: BruteUncheckedCreateNestedManyWithoutOpponentsInput
@@ -104712,6 +114279,12 @@ export namespace Prisma {
     fightsLeft?: number
     victories?: number
     losses?: number
+    rankedRating?: number
+    rankedWins?: number
+    rankedLosses?: number
+    rankedPeakRating?: number
+    equippedTitle?: string | null
+    unlockedTitles?: BruteCreateunlockedTitlesInput | string[]
     opponentsGeneratedAt?: Date | string | null
     canRankUpSince?: Date | string | null
     favorite?: boolean
@@ -104728,6 +114301,8 @@ export namespace Prisma {
     logs?: LogCreateNestedManyWithoutCurrentBruteInput
     destinyChoices?: DestinyChoiceCreateNestedManyWithoutBruteInput
     levelUpOffers?: LevelUpOfferCreateNestedManyWithoutBruteInput
+    titanAttempts?: WeeklyTitanAttemptCreateNestedManyWithoutBruteInput
+    workSessions?: BruteWorkSessionCreateNestedManyWithoutBruteInput
     tournaments?: TournamentCreateNestedManyWithoutParticipantsInput
     opponents?: BruteCreateNestedManyWithoutOpponentOfInput
     opponentOf?: BruteCreateNestedManyWithoutOpponentsInput
@@ -104814,6 +114389,12 @@ export namespace Prisma {
     fightsLeft?: number
     victories?: number
     losses?: number
+    rankedRating?: number
+    rankedWins?: number
+    rankedLosses?: number
+    rankedPeakRating?: number
+    equippedTitle?: string | null
+    unlockedTitles?: BruteCreateunlockedTitlesInput | string[]
     opponentsGeneratedAt?: Date | string | null
     canRankUpSince?: Date | string | null
     favorite?: boolean
@@ -104830,6 +114411,8 @@ export namespace Prisma {
     logs?: LogUncheckedCreateNestedManyWithoutCurrentBruteInput
     destinyChoices?: DestinyChoiceUncheckedCreateNestedManyWithoutBruteInput
     levelUpOffers?: LevelUpOfferUncheckedCreateNestedManyWithoutBruteInput
+    titanAttempts?: WeeklyTitanAttemptUncheckedCreateNestedManyWithoutBruteInput
+    workSessions?: BruteWorkSessionUncheckedCreateNestedManyWithoutBruteInput
     tournaments?: TournamentUncheckedCreateNestedManyWithoutParticipantsInput
     opponents?: BruteUncheckedCreateNestedManyWithoutOpponentOfInput
     opponentOf?: BruteUncheckedCreateNestedManyWithoutOpponentsInput
@@ -104971,6 +114554,12 @@ export namespace Prisma {
     fightsLeft?: IntFieldUpdateOperationsInput | number
     victories?: IntFieldUpdateOperationsInput | number
     losses?: IntFieldUpdateOperationsInput | number
+    rankedRating?: IntFieldUpdateOperationsInput | number
+    rankedWins?: IntFieldUpdateOperationsInput | number
+    rankedLosses?: IntFieldUpdateOperationsInput | number
+    rankedPeakRating?: IntFieldUpdateOperationsInput | number
+    equippedTitle?: NullableStringFieldUpdateOperationsInput | string | null
+    unlockedTitles?: BruteUpdateunlockedTitlesInput | string[]
     opponentsGeneratedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     canRankUpSince?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     favorite?: BoolFieldUpdateOperationsInput | boolean
@@ -104987,6 +114576,8 @@ export namespace Prisma {
     logs?: LogUpdateManyWithoutCurrentBruteNestedInput
     destinyChoices?: DestinyChoiceUpdateManyWithoutBruteNestedInput
     levelUpOffers?: LevelUpOfferUpdateManyWithoutBruteNestedInput
+    titanAttempts?: WeeklyTitanAttemptUpdateManyWithoutBruteNestedInput
+    workSessions?: BruteWorkSessionUpdateManyWithoutBruteNestedInput
     tournaments?: TournamentUpdateManyWithoutParticipantsNestedInput
     opponents?: BruteUpdateManyWithoutOpponentOfNestedInput
     opponentOf?: BruteUpdateManyWithoutOpponentsNestedInput
@@ -105073,6 +114664,12 @@ export namespace Prisma {
     fightsLeft?: IntFieldUpdateOperationsInput | number
     victories?: IntFieldUpdateOperationsInput | number
     losses?: IntFieldUpdateOperationsInput | number
+    rankedRating?: IntFieldUpdateOperationsInput | number
+    rankedWins?: IntFieldUpdateOperationsInput | number
+    rankedLosses?: IntFieldUpdateOperationsInput | number
+    rankedPeakRating?: IntFieldUpdateOperationsInput | number
+    equippedTitle?: NullableStringFieldUpdateOperationsInput | string | null
+    unlockedTitles?: BruteUpdateunlockedTitlesInput | string[]
     opponentsGeneratedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     canRankUpSince?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     favorite?: BoolFieldUpdateOperationsInput | boolean
@@ -105089,6 +114686,8 @@ export namespace Prisma {
     logs?: LogUncheckedUpdateManyWithoutCurrentBruteNestedInput
     destinyChoices?: DestinyChoiceUncheckedUpdateManyWithoutBruteNestedInput
     levelUpOffers?: LevelUpOfferUncheckedUpdateManyWithoutBruteNestedInput
+    titanAttempts?: WeeklyTitanAttemptUncheckedUpdateManyWithoutBruteNestedInput
+    workSessions?: BruteWorkSessionUncheckedUpdateManyWithoutBruteNestedInput
     tournaments?: TournamentUncheckedUpdateManyWithoutParticipantsNestedInput
     opponents?: BruteUncheckedUpdateManyWithoutOpponentOfNestedInput
     opponentOf?: BruteUncheckedUpdateManyWithoutOpponentsNestedInput
@@ -105126,6 +114725,10 @@ export namespace Prisma {
     bruteLimit?: number
     gold?: number
     diamonds?: number
+    loginStreak?: number
+    lastStreakClaimDate?: string | null
+    activeCellTheme?: string
+    unlockedCellThemes?: UserCreateunlockedCellThemesInput | string[]
     fightSpeed?: number
     backgroundMusic?: boolean
     dinorpgDone?: Date | string | null
@@ -105159,6 +114762,8 @@ export namespace Prisma {
     stats?: UserStatsCreateNestedManyWithoutUserInput
     levelUpStats?: UserLevelUpStatCreateNestedManyWithoutUserInput
     currencyTransactions?: CurrencyTransactionCreateNestedManyWithoutUserInput
+    dailyMissions?: UserDailyMissionCreateNestedManyWithoutUserInput
+    titanMilestoneClaims?: WeeklyTitanMilestoneClaimCreateNestedManyWithoutUserInput
     sharedBrowser?: SharedBrowserCreateNestedOneWithoutUsersInput
   }
 
@@ -105175,6 +114780,10 @@ export namespace Prisma {
     bruteLimit?: number
     gold?: number
     diamonds?: number
+    loginStreak?: number
+    lastStreakClaimDate?: string | null
+    activeCellTheme?: string
+    unlockedCellThemes?: UserCreateunlockedCellThemesInput | string[]
     fightSpeed?: number
     backgroundMusic?: boolean
     dinorpgDone?: Date | string | null
@@ -105209,6 +114818,8 @@ export namespace Prisma {
     stats?: UserStatsUncheckedCreateNestedManyWithoutUserInput
     levelUpStats?: UserLevelUpStatUncheckedCreateNestedManyWithoutUserInput
     currencyTransactions?: CurrencyTransactionUncheckedCreateNestedManyWithoutUserInput
+    dailyMissions?: UserDailyMissionUncheckedCreateNestedManyWithoutUserInput
+    titanMilestoneClaims?: WeeklyTitanMilestoneClaimUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutNotificationsInput = {
@@ -105240,6 +114851,10 @@ export namespace Prisma {
     bruteLimit?: IntFieldUpdateOperationsInput | number
     gold?: IntFieldUpdateOperationsInput | number
     diamonds?: IntFieldUpdateOperationsInput | number
+    loginStreak?: IntFieldUpdateOperationsInput | number
+    lastStreakClaimDate?: NullableStringFieldUpdateOperationsInput | string | null
+    activeCellTheme?: StringFieldUpdateOperationsInput | string
+    unlockedCellThemes?: UserUpdateunlockedCellThemesInput | string[]
     fightSpeed?: IntFieldUpdateOperationsInput | number
     backgroundMusic?: BoolFieldUpdateOperationsInput | boolean
     dinorpgDone?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -105273,6 +114888,8 @@ export namespace Prisma {
     stats?: UserStatsUpdateManyWithoutUserNestedInput
     levelUpStats?: UserLevelUpStatUpdateManyWithoutUserNestedInput
     currencyTransactions?: CurrencyTransactionUpdateManyWithoutUserNestedInput
+    dailyMissions?: UserDailyMissionUpdateManyWithoutUserNestedInput
+    titanMilestoneClaims?: WeeklyTitanMilestoneClaimUpdateManyWithoutUserNestedInput
     sharedBrowser?: SharedBrowserUpdateOneWithoutUsersNestedInput
   }
 
@@ -105289,6 +114906,10 @@ export namespace Prisma {
     bruteLimit?: IntFieldUpdateOperationsInput | number
     gold?: IntFieldUpdateOperationsInput | number
     diamonds?: IntFieldUpdateOperationsInput | number
+    loginStreak?: IntFieldUpdateOperationsInput | number
+    lastStreakClaimDate?: NullableStringFieldUpdateOperationsInput | string | null
+    activeCellTheme?: StringFieldUpdateOperationsInput | string
+    unlockedCellThemes?: UserUpdateunlockedCellThemesInput | string[]
     fightSpeed?: IntFieldUpdateOperationsInput | number
     backgroundMusic?: BoolFieldUpdateOperationsInput | boolean
     dinorpgDone?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -105323,6 +114944,8 @@ export namespace Prisma {
     stats?: UserStatsUncheckedUpdateManyWithoutUserNestedInput
     levelUpStats?: UserLevelUpStatUncheckedUpdateManyWithoutUserNestedInput
     currencyTransactions?: CurrencyTransactionUncheckedUpdateManyWithoutUserNestedInput
+    dailyMissions?: UserDailyMissionUncheckedUpdateManyWithoutUserNestedInput
+    titanMilestoneClaims?: WeeklyTitanMilestoneClaimUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type ClanCreateWithoutRolesInput = {
@@ -105426,6 +115049,12 @@ export namespace Prisma {
     fightsLeft?: number
     victories?: number
     losses?: number
+    rankedRating?: number
+    rankedWins?: number
+    rankedLosses?: number
+    rankedPeakRating?: number
+    equippedTitle?: string | null
+    unlockedTitles?: BruteCreateunlockedTitlesInput | string[]
     opponentsGeneratedAt?: Date | string | null
     canRankUpSince?: Date | string | null
     favorite?: boolean
@@ -105442,6 +115071,8 @@ export namespace Prisma {
     logs?: LogCreateNestedManyWithoutCurrentBruteInput
     destinyChoices?: DestinyChoiceCreateNestedManyWithoutBruteInput
     levelUpOffers?: LevelUpOfferCreateNestedManyWithoutBruteInput
+    titanAttempts?: WeeklyTitanAttemptCreateNestedManyWithoutBruteInput
+    workSessions?: BruteWorkSessionCreateNestedManyWithoutBruteInput
     tournaments?: TournamentCreateNestedManyWithoutParticipantsInput
     opponents?: BruteCreateNestedManyWithoutOpponentOfInput
     opponentOf?: BruteCreateNestedManyWithoutOpponentsInput
@@ -105528,6 +115159,12 @@ export namespace Prisma {
     fightsLeft?: number
     victories?: number
     losses?: number
+    rankedRating?: number
+    rankedWins?: number
+    rankedLosses?: number
+    rankedPeakRating?: number
+    equippedTitle?: string | null
+    unlockedTitles?: BruteCreateunlockedTitlesInput | string[]
     opponentsGeneratedAt?: Date | string | null
     canRankUpSince?: Date | string | null
     favorite?: boolean
@@ -105543,6 +115180,8 @@ export namespace Prisma {
     logs?: LogUncheckedCreateNestedManyWithoutCurrentBruteInput
     destinyChoices?: DestinyChoiceUncheckedCreateNestedManyWithoutBruteInput
     levelUpOffers?: LevelUpOfferUncheckedCreateNestedManyWithoutBruteInput
+    titanAttempts?: WeeklyTitanAttemptUncheckedCreateNestedManyWithoutBruteInput
+    workSessions?: BruteWorkSessionUncheckedCreateNestedManyWithoutBruteInput
     tournaments?: TournamentUncheckedCreateNestedManyWithoutParticipantsInput
     opponents?: BruteUncheckedCreateNestedManyWithoutOpponentOfInput
     opponentOf?: BruteUncheckedCreateNestedManyWithoutOpponentsInput
@@ -105658,6 +115297,10 @@ export namespace Prisma {
     bruteLimit?: number
     gold?: number
     diamonds?: number
+    loginStreak?: number
+    lastStreakClaimDate?: string | null
+    activeCellTheme?: string
+    unlockedCellThemes?: UserCreateunlockedCellThemesInput | string[]
     fightSpeed?: number
     backgroundMusic?: boolean
     dinorpgDone?: Date | string | null
@@ -105691,6 +115334,8 @@ export namespace Prisma {
     logs?: UserLogCreateNestedManyWithoutUserInput
     levelUpStats?: UserLevelUpStatCreateNestedManyWithoutUserInput
     currencyTransactions?: CurrencyTransactionCreateNestedManyWithoutUserInput
+    dailyMissions?: UserDailyMissionCreateNestedManyWithoutUserInput
+    titanMilestoneClaims?: WeeklyTitanMilestoneClaimCreateNestedManyWithoutUserInput
     sharedBrowser?: SharedBrowserCreateNestedOneWithoutUsersInput
   }
 
@@ -105707,6 +115352,10 @@ export namespace Prisma {
     bruteLimit?: number
     gold?: number
     diamonds?: number
+    loginStreak?: number
+    lastStreakClaimDate?: string | null
+    activeCellTheme?: string
+    unlockedCellThemes?: UserCreateunlockedCellThemesInput | string[]
     fightSpeed?: number
     backgroundMusic?: boolean
     dinorpgDone?: Date | string | null
@@ -105741,6 +115390,8 @@ export namespace Prisma {
     logs?: UserLogUncheckedCreateNestedManyWithoutUserInput
     levelUpStats?: UserLevelUpStatUncheckedCreateNestedManyWithoutUserInput
     currencyTransactions?: CurrencyTransactionUncheckedCreateNestedManyWithoutUserInput
+    dailyMissions?: UserDailyMissionUncheckedCreateNestedManyWithoutUserInput
+    titanMilestoneClaims?: WeeklyTitanMilestoneClaimUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutStatsInput = {
@@ -105772,6 +115423,10 @@ export namespace Prisma {
     bruteLimit?: IntFieldUpdateOperationsInput | number
     gold?: IntFieldUpdateOperationsInput | number
     diamonds?: IntFieldUpdateOperationsInput | number
+    loginStreak?: IntFieldUpdateOperationsInput | number
+    lastStreakClaimDate?: NullableStringFieldUpdateOperationsInput | string | null
+    activeCellTheme?: StringFieldUpdateOperationsInput | string
+    unlockedCellThemes?: UserUpdateunlockedCellThemesInput | string[]
     fightSpeed?: IntFieldUpdateOperationsInput | number
     backgroundMusic?: BoolFieldUpdateOperationsInput | boolean
     dinorpgDone?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -105805,6 +115460,8 @@ export namespace Prisma {
     logs?: UserLogUpdateManyWithoutUserNestedInput
     levelUpStats?: UserLevelUpStatUpdateManyWithoutUserNestedInput
     currencyTransactions?: CurrencyTransactionUpdateManyWithoutUserNestedInput
+    dailyMissions?: UserDailyMissionUpdateManyWithoutUserNestedInput
+    titanMilestoneClaims?: WeeklyTitanMilestoneClaimUpdateManyWithoutUserNestedInput
     sharedBrowser?: SharedBrowserUpdateOneWithoutUsersNestedInput
   }
 
@@ -105821,6 +115478,10 @@ export namespace Prisma {
     bruteLimit?: IntFieldUpdateOperationsInput | number
     gold?: IntFieldUpdateOperationsInput | number
     diamonds?: IntFieldUpdateOperationsInput | number
+    loginStreak?: IntFieldUpdateOperationsInput | number
+    lastStreakClaimDate?: NullableStringFieldUpdateOperationsInput | string | null
+    activeCellTheme?: StringFieldUpdateOperationsInput | string
+    unlockedCellThemes?: UserUpdateunlockedCellThemesInput | string[]
     fightSpeed?: IntFieldUpdateOperationsInput | number
     backgroundMusic?: BoolFieldUpdateOperationsInput | boolean
     dinorpgDone?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -105855,6 +115516,8 @@ export namespace Prisma {
     logs?: UserLogUncheckedUpdateManyWithoutUserNestedInput
     levelUpStats?: UserLevelUpStatUncheckedUpdateManyWithoutUserNestedInput
     currencyTransactions?: CurrencyTransactionUncheckedUpdateManyWithoutUserNestedInput
+    dailyMissions?: UserDailyMissionUncheckedUpdateManyWithoutUserNestedInput
+    titanMilestoneClaims?: WeeklyTitanMilestoneClaimUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type BruteCreateWithoutStatsInput = {
@@ -105913,6 +115576,12 @@ export namespace Prisma {
     fightsLeft?: number
     victories?: number
     losses?: number
+    rankedRating?: number
+    rankedWins?: number
+    rankedLosses?: number
+    rankedPeakRating?: number
+    equippedTitle?: string | null
+    unlockedTitles?: BruteCreateunlockedTitlesInput | string[]
     opponentsGeneratedAt?: Date | string | null
     canRankUpSince?: Date | string | null
     favorite?: boolean
@@ -105929,6 +115598,8 @@ export namespace Prisma {
     logs?: LogCreateNestedManyWithoutCurrentBruteInput
     destinyChoices?: DestinyChoiceCreateNestedManyWithoutBruteInput
     levelUpOffers?: LevelUpOfferCreateNestedManyWithoutBruteInput
+    titanAttempts?: WeeklyTitanAttemptCreateNestedManyWithoutBruteInput
+    workSessions?: BruteWorkSessionCreateNestedManyWithoutBruteInput
     tournaments?: TournamentCreateNestedManyWithoutParticipantsInput
     opponents?: BruteCreateNestedManyWithoutOpponentOfInput
     opponentOf?: BruteCreateNestedManyWithoutOpponentsInput
@@ -106015,6 +115686,12 @@ export namespace Prisma {
     fightsLeft?: number
     victories?: number
     losses?: number
+    rankedRating?: number
+    rankedWins?: number
+    rankedLosses?: number
+    rankedPeakRating?: number
+    equippedTitle?: string | null
+    unlockedTitles?: BruteCreateunlockedTitlesInput | string[]
     opponentsGeneratedAt?: Date | string | null
     canRankUpSince?: Date | string | null
     favorite?: boolean
@@ -106031,6 +115708,8 @@ export namespace Prisma {
     logs?: LogUncheckedCreateNestedManyWithoutCurrentBruteInput
     destinyChoices?: DestinyChoiceUncheckedCreateNestedManyWithoutBruteInput
     levelUpOffers?: LevelUpOfferUncheckedCreateNestedManyWithoutBruteInput
+    titanAttempts?: WeeklyTitanAttemptUncheckedCreateNestedManyWithoutBruteInput
+    workSessions?: BruteWorkSessionUncheckedCreateNestedManyWithoutBruteInput
     tournaments?: TournamentUncheckedCreateNestedManyWithoutParticipantsInput
     opponents?: BruteUncheckedCreateNestedManyWithoutOpponentOfInput
     opponentOf?: BruteUncheckedCreateNestedManyWithoutOpponentsInput
@@ -106127,6 +115806,12 @@ export namespace Prisma {
     fightsLeft?: IntFieldUpdateOperationsInput | number
     victories?: IntFieldUpdateOperationsInput | number
     losses?: IntFieldUpdateOperationsInput | number
+    rankedRating?: IntFieldUpdateOperationsInput | number
+    rankedWins?: IntFieldUpdateOperationsInput | number
+    rankedLosses?: IntFieldUpdateOperationsInput | number
+    rankedPeakRating?: IntFieldUpdateOperationsInput | number
+    equippedTitle?: NullableStringFieldUpdateOperationsInput | string | null
+    unlockedTitles?: BruteUpdateunlockedTitlesInput | string[]
     opponentsGeneratedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     canRankUpSince?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     favorite?: BoolFieldUpdateOperationsInput | boolean
@@ -106143,6 +115828,8 @@ export namespace Prisma {
     logs?: LogUpdateManyWithoutCurrentBruteNestedInput
     destinyChoices?: DestinyChoiceUpdateManyWithoutBruteNestedInput
     levelUpOffers?: LevelUpOfferUpdateManyWithoutBruteNestedInput
+    titanAttempts?: WeeklyTitanAttemptUpdateManyWithoutBruteNestedInput
+    workSessions?: BruteWorkSessionUpdateManyWithoutBruteNestedInput
     tournaments?: TournamentUpdateManyWithoutParticipantsNestedInput
     opponents?: BruteUpdateManyWithoutOpponentOfNestedInput
     opponentOf?: BruteUpdateManyWithoutOpponentsNestedInput
@@ -106229,6 +115916,12 @@ export namespace Prisma {
     fightsLeft?: IntFieldUpdateOperationsInput | number
     victories?: IntFieldUpdateOperationsInput | number
     losses?: IntFieldUpdateOperationsInput | number
+    rankedRating?: IntFieldUpdateOperationsInput | number
+    rankedWins?: IntFieldUpdateOperationsInput | number
+    rankedLosses?: IntFieldUpdateOperationsInput | number
+    rankedPeakRating?: IntFieldUpdateOperationsInput | number
+    equippedTitle?: NullableStringFieldUpdateOperationsInput | string | null
+    unlockedTitles?: BruteUpdateunlockedTitlesInput | string[]
     opponentsGeneratedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     canRankUpSince?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     favorite?: BoolFieldUpdateOperationsInput | boolean
@@ -106245,6 +115938,8 @@ export namespace Prisma {
     logs?: LogUncheckedUpdateManyWithoutCurrentBruteNestedInput
     destinyChoices?: DestinyChoiceUncheckedUpdateManyWithoutBruteNestedInput
     levelUpOffers?: LevelUpOfferUncheckedUpdateManyWithoutBruteNestedInput
+    titanAttempts?: WeeklyTitanAttemptUncheckedUpdateManyWithoutBruteNestedInput
+    workSessions?: BruteWorkSessionUncheckedUpdateManyWithoutBruteNestedInput
     tournaments?: TournamentUncheckedUpdateManyWithoutParticipantsNestedInput
     opponents?: BruteUncheckedUpdateManyWithoutOpponentOfNestedInput
     opponentOf?: BruteUncheckedUpdateManyWithoutOpponentsNestedInput
@@ -106282,6 +115977,10 @@ export namespace Prisma {
     bruteLimit?: number
     gold?: number
     diamonds?: number
+    loginStreak?: number
+    lastStreakClaimDate?: string | null
+    activeCellTheme?: string
+    unlockedCellThemes?: UserCreateunlockedCellThemesInput | string[]
     fightSpeed?: number
     backgroundMusic?: boolean
     dinorpgDone?: Date | string | null
@@ -106315,6 +116014,8 @@ export namespace Prisma {
     logs?: UserLogCreateNestedManyWithoutUserInput
     stats?: UserStatsCreateNestedManyWithoutUserInput
     currencyTransactions?: CurrencyTransactionCreateNestedManyWithoutUserInput
+    dailyMissions?: UserDailyMissionCreateNestedManyWithoutUserInput
+    titanMilestoneClaims?: WeeklyTitanMilestoneClaimCreateNestedManyWithoutUserInput
     sharedBrowser?: SharedBrowserCreateNestedOneWithoutUsersInput
   }
 
@@ -106331,6 +116032,10 @@ export namespace Prisma {
     bruteLimit?: number
     gold?: number
     diamonds?: number
+    loginStreak?: number
+    lastStreakClaimDate?: string | null
+    activeCellTheme?: string
+    unlockedCellThemes?: UserCreateunlockedCellThemesInput | string[]
     fightSpeed?: number
     backgroundMusic?: boolean
     dinorpgDone?: Date | string | null
@@ -106365,6 +116070,8 @@ export namespace Prisma {
     logs?: UserLogUncheckedCreateNestedManyWithoutUserInput
     stats?: UserStatsUncheckedCreateNestedManyWithoutUserInput
     currencyTransactions?: CurrencyTransactionUncheckedCreateNestedManyWithoutUserInput
+    dailyMissions?: UserDailyMissionUncheckedCreateNestedManyWithoutUserInput
+    titanMilestoneClaims?: WeeklyTitanMilestoneClaimUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutLevelUpStatsInput = {
@@ -106396,6 +116103,10 @@ export namespace Prisma {
     bruteLimit?: IntFieldUpdateOperationsInput | number
     gold?: IntFieldUpdateOperationsInput | number
     diamonds?: IntFieldUpdateOperationsInput | number
+    loginStreak?: IntFieldUpdateOperationsInput | number
+    lastStreakClaimDate?: NullableStringFieldUpdateOperationsInput | string | null
+    activeCellTheme?: StringFieldUpdateOperationsInput | string
+    unlockedCellThemes?: UserUpdateunlockedCellThemesInput | string[]
     fightSpeed?: IntFieldUpdateOperationsInput | number
     backgroundMusic?: BoolFieldUpdateOperationsInput | boolean
     dinorpgDone?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -106429,6 +116140,8 @@ export namespace Prisma {
     logs?: UserLogUpdateManyWithoutUserNestedInput
     stats?: UserStatsUpdateManyWithoutUserNestedInput
     currencyTransactions?: CurrencyTransactionUpdateManyWithoutUserNestedInput
+    dailyMissions?: UserDailyMissionUpdateManyWithoutUserNestedInput
+    titanMilestoneClaims?: WeeklyTitanMilestoneClaimUpdateManyWithoutUserNestedInput
     sharedBrowser?: SharedBrowserUpdateOneWithoutUsersNestedInput
   }
 
@@ -106445,6 +116158,10 @@ export namespace Prisma {
     bruteLimit?: IntFieldUpdateOperationsInput | number
     gold?: IntFieldUpdateOperationsInput | number
     diamonds?: IntFieldUpdateOperationsInput | number
+    loginStreak?: IntFieldUpdateOperationsInput | number
+    lastStreakClaimDate?: NullableStringFieldUpdateOperationsInput | string | null
+    activeCellTheme?: StringFieldUpdateOperationsInput | string
+    unlockedCellThemes?: UserUpdateunlockedCellThemesInput | string[]
     fightSpeed?: IntFieldUpdateOperationsInput | number
     backgroundMusic?: BoolFieldUpdateOperationsInput | boolean
     dinorpgDone?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -106479,6 +116196,8 @@ export namespace Prisma {
     logs?: UserLogUncheckedUpdateManyWithoutUserNestedInput
     stats?: UserStatsUncheckedUpdateManyWithoutUserNestedInput
     currencyTransactions?: CurrencyTransactionUncheckedUpdateManyWithoutUserNestedInput
+    dailyMissions?: UserDailyMissionUncheckedUpdateManyWithoutUserNestedInput
+    titanMilestoneClaims?: WeeklyTitanMilestoneClaimUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type BruteCreateWithoutLevelUpStatsInput = {
@@ -106537,6 +116256,12 @@ export namespace Prisma {
     fightsLeft?: number
     victories?: number
     losses?: number
+    rankedRating?: number
+    rankedWins?: number
+    rankedLosses?: number
+    rankedPeakRating?: number
+    equippedTitle?: string | null
+    unlockedTitles?: BruteCreateunlockedTitlesInput | string[]
     opponentsGeneratedAt?: Date | string | null
     canRankUpSince?: Date | string | null
     favorite?: boolean
@@ -106553,6 +116278,8 @@ export namespace Prisma {
     logs?: LogCreateNestedManyWithoutCurrentBruteInput
     destinyChoices?: DestinyChoiceCreateNestedManyWithoutBruteInput
     levelUpOffers?: LevelUpOfferCreateNestedManyWithoutBruteInput
+    titanAttempts?: WeeklyTitanAttemptCreateNestedManyWithoutBruteInput
+    workSessions?: BruteWorkSessionCreateNestedManyWithoutBruteInput
     tournaments?: TournamentCreateNestedManyWithoutParticipantsInput
     opponents?: BruteCreateNestedManyWithoutOpponentOfInput
     opponentOf?: BruteCreateNestedManyWithoutOpponentsInput
@@ -106639,6 +116366,12 @@ export namespace Prisma {
     fightsLeft?: number
     victories?: number
     losses?: number
+    rankedRating?: number
+    rankedWins?: number
+    rankedLosses?: number
+    rankedPeakRating?: number
+    equippedTitle?: string | null
+    unlockedTitles?: BruteCreateunlockedTitlesInput | string[]
     opponentsGeneratedAt?: Date | string | null
     canRankUpSince?: Date | string | null
     favorite?: boolean
@@ -106655,6 +116388,8 @@ export namespace Prisma {
     logs?: LogUncheckedCreateNestedManyWithoutCurrentBruteInput
     destinyChoices?: DestinyChoiceUncheckedCreateNestedManyWithoutBruteInput
     levelUpOffers?: LevelUpOfferUncheckedCreateNestedManyWithoutBruteInput
+    titanAttempts?: WeeklyTitanAttemptUncheckedCreateNestedManyWithoutBruteInput
+    workSessions?: BruteWorkSessionUncheckedCreateNestedManyWithoutBruteInput
     tournaments?: TournamentUncheckedCreateNestedManyWithoutParticipantsInput
     opponents?: BruteUncheckedCreateNestedManyWithoutOpponentOfInput
     opponentOf?: BruteUncheckedCreateNestedManyWithoutOpponentsInput
@@ -106751,6 +116486,12 @@ export namespace Prisma {
     fightsLeft?: IntFieldUpdateOperationsInput | number
     victories?: IntFieldUpdateOperationsInput | number
     losses?: IntFieldUpdateOperationsInput | number
+    rankedRating?: IntFieldUpdateOperationsInput | number
+    rankedWins?: IntFieldUpdateOperationsInput | number
+    rankedLosses?: IntFieldUpdateOperationsInput | number
+    rankedPeakRating?: IntFieldUpdateOperationsInput | number
+    equippedTitle?: NullableStringFieldUpdateOperationsInput | string | null
+    unlockedTitles?: BruteUpdateunlockedTitlesInput | string[]
     opponentsGeneratedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     canRankUpSince?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     favorite?: BoolFieldUpdateOperationsInput | boolean
@@ -106767,6 +116508,8 @@ export namespace Prisma {
     logs?: LogUpdateManyWithoutCurrentBruteNestedInput
     destinyChoices?: DestinyChoiceUpdateManyWithoutBruteNestedInput
     levelUpOffers?: LevelUpOfferUpdateManyWithoutBruteNestedInput
+    titanAttempts?: WeeklyTitanAttemptUpdateManyWithoutBruteNestedInput
+    workSessions?: BruteWorkSessionUpdateManyWithoutBruteNestedInput
     tournaments?: TournamentUpdateManyWithoutParticipantsNestedInput
     opponents?: BruteUpdateManyWithoutOpponentOfNestedInput
     opponentOf?: BruteUpdateManyWithoutOpponentsNestedInput
@@ -106853,6 +116596,12 @@ export namespace Prisma {
     fightsLeft?: IntFieldUpdateOperationsInput | number
     victories?: IntFieldUpdateOperationsInput | number
     losses?: IntFieldUpdateOperationsInput | number
+    rankedRating?: IntFieldUpdateOperationsInput | number
+    rankedWins?: IntFieldUpdateOperationsInput | number
+    rankedLosses?: IntFieldUpdateOperationsInput | number
+    rankedPeakRating?: IntFieldUpdateOperationsInput | number
+    equippedTitle?: NullableStringFieldUpdateOperationsInput | string | null
+    unlockedTitles?: BruteUpdateunlockedTitlesInput | string[]
     opponentsGeneratedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     canRankUpSince?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     favorite?: BoolFieldUpdateOperationsInput | boolean
@@ -106869,6 +116618,8 @@ export namespace Prisma {
     logs?: LogUncheckedUpdateManyWithoutCurrentBruteNestedInput
     destinyChoices?: DestinyChoiceUncheckedUpdateManyWithoutBruteNestedInput
     levelUpOffers?: LevelUpOfferUncheckedUpdateManyWithoutBruteNestedInput
+    titanAttempts?: WeeklyTitanAttemptUncheckedUpdateManyWithoutBruteNestedInput
+    workSessions?: BruteWorkSessionUncheckedUpdateManyWithoutBruteNestedInput
     tournaments?: TournamentUncheckedUpdateManyWithoutParticipantsNestedInput
     opponents?: BruteUncheckedUpdateManyWithoutOpponentOfNestedInput
     opponentOf?: BruteUncheckedUpdateManyWithoutOpponentsNestedInput
@@ -106906,6 +116657,10 @@ export namespace Prisma {
     bruteLimit?: number
     gold?: number
     diamonds?: number
+    loginStreak?: number
+    lastStreakClaimDate?: string | null
+    activeCellTheme?: string
+    unlockedCellThemes?: UserCreateunlockedCellThemesInput | string[]
     fightSpeed?: number
     backgroundMusic?: boolean
     dinorpgDone?: Date | string | null
@@ -106939,6 +116694,8 @@ export namespace Prisma {
     logs?: UserLogCreateNestedManyWithoutUserInput
     stats?: UserStatsCreateNestedManyWithoutUserInput
     levelUpStats?: UserLevelUpStatCreateNestedManyWithoutUserInput
+    dailyMissions?: UserDailyMissionCreateNestedManyWithoutUserInput
+    titanMilestoneClaims?: WeeklyTitanMilestoneClaimCreateNestedManyWithoutUserInput
     sharedBrowser?: SharedBrowserCreateNestedOneWithoutUsersInput
   }
 
@@ -106955,6 +116712,10 @@ export namespace Prisma {
     bruteLimit?: number
     gold?: number
     diamonds?: number
+    loginStreak?: number
+    lastStreakClaimDate?: string | null
+    activeCellTheme?: string
+    unlockedCellThemes?: UserCreateunlockedCellThemesInput | string[]
     fightSpeed?: number
     backgroundMusic?: boolean
     dinorpgDone?: Date | string | null
@@ -106989,6 +116750,8 @@ export namespace Prisma {
     logs?: UserLogUncheckedCreateNestedManyWithoutUserInput
     stats?: UserStatsUncheckedCreateNestedManyWithoutUserInput
     levelUpStats?: UserLevelUpStatUncheckedCreateNestedManyWithoutUserInput
+    dailyMissions?: UserDailyMissionUncheckedCreateNestedManyWithoutUserInput
+    titanMilestoneClaims?: WeeklyTitanMilestoneClaimUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutCurrencyTransactionsInput = {
@@ -107020,6 +116783,10 @@ export namespace Prisma {
     bruteLimit?: IntFieldUpdateOperationsInput | number
     gold?: IntFieldUpdateOperationsInput | number
     diamonds?: IntFieldUpdateOperationsInput | number
+    loginStreak?: IntFieldUpdateOperationsInput | number
+    lastStreakClaimDate?: NullableStringFieldUpdateOperationsInput | string | null
+    activeCellTheme?: StringFieldUpdateOperationsInput | string
+    unlockedCellThemes?: UserUpdateunlockedCellThemesInput | string[]
     fightSpeed?: IntFieldUpdateOperationsInput | number
     backgroundMusic?: BoolFieldUpdateOperationsInput | boolean
     dinorpgDone?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -107053,6 +116820,8 @@ export namespace Prisma {
     logs?: UserLogUpdateManyWithoutUserNestedInput
     stats?: UserStatsUpdateManyWithoutUserNestedInput
     levelUpStats?: UserLevelUpStatUpdateManyWithoutUserNestedInput
+    dailyMissions?: UserDailyMissionUpdateManyWithoutUserNestedInput
+    titanMilestoneClaims?: WeeklyTitanMilestoneClaimUpdateManyWithoutUserNestedInput
     sharedBrowser?: SharedBrowserUpdateOneWithoutUsersNestedInput
   }
 
@@ -107069,6 +116838,10 @@ export namespace Prisma {
     bruteLimit?: IntFieldUpdateOperationsInput | number
     gold?: IntFieldUpdateOperationsInput | number
     diamonds?: IntFieldUpdateOperationsInput | number
+    loginStreak?: IntFieldUpdateOperationsInput | number
+    lastStreakClaimDate?: NullableStringFieldUpdateOperationsInput | string | null
+    activeCellTheme?: StringFieldUpdateOperationsInput | string
+    unlockedCellThemes?: UserUpdateunlockedCellThemesInput | string[]
     fightSpeed?: IntFieldUpdateOperationsInput | number
     backgroundMusic?: BoolFieldUpdateOperationsInput | boolean
     dinorpgDone?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -107103,6 +116876,8 @@ export namespace Prisma {
     logs?: UserLogUncheckedUpdateManyWithoutUserNestedInput
     stats?: UserStatsUncheckedUpdateManyWithoutUserNestedInput
     levelUpStats?: UserLevelUpStatUncheckedUpdateManyWithoutUserNestedInput
+    dailyMissions?: UserDailyMissionUncheckedUpdateManyWithoutUserNestedInput
+    titanMilestoneClaims?: WeeklyTitanMilestoneClaimUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type BruteCreateWithoutLevelUpOffersInput = {
@@ -107161,6 +116936,12 @@ export namespace Prisma {
     fightsLeft?: number
     victories?: number
     losses?: number
+    rankedRating?: number
+    rankedWins?: number
+    rankedLosses?: number
+    rankedPeakRating?: number
+    equippedTitle?: string | null
+    unlockedTitles?: BruteCreateunlockedTitlesInput | string[]
     opponentsGeneratedAt?: Date | string | null
     canRankUpSince?: Date | string | null
     favorite?: boolean
@@ -107176,6 +116957,8 @@ export namespace Prisma {
     fightsAsAdversary?: FightCreateNestedManyWithoutBrute2Input
     logs?: LogCreateNestedManyWithoutCurrentBruteInput
     destinyChoices?: DestinyChoiceCreateNestedManyWithoutBruteInput
+    titanAttempts?: WeeklyTitanAttemptCreateNestedManyWithoutBruteInput
+    workSessions?: BruteWorkSessionCreateNestedManyWithoutBruteInput
     tournaments?: TournamentCreateNestedManyWithoutParticipantsInput
     opponents?: BruteCreateNestedManyWithoutOpponentOfInput
     opponentOf?: BruteCreateNestedManyWithoutOpponentsInput
@@ -107263,6 +117046,12 @@ export namespace Prisma {
     fightsLeft?: number
     victories?: number
     losses?: number
+    rankedRating?: number
+    rankedWins?: number
+    rankedLosses?: number
+    rankedPeakRating?: number
+    equippedTitle?: string | null
+    unlockedTitles?: BruteCreateunlockedTitlesInput | string[]
     opponentsGeneratedAt?: Date | string | null
     canRankUpSince?: Date | string | null
     favorite?: boolean
@@ -107278,6 +117067,8 @@ export namespace Prisma {
     fightsAsAdversary?: FightUncheckedCreateNestedManyWithoutBrute2Input
     logs?: LogUncheckedCreateNestedManyWithoutCurrentBruteInput
     destinyChoices?: DestinyChoiceUncheckedCreateNestedManyWithoutBruteInput
+    titanAttempts?: WeeklyTitanAttemptUncheckedCreateNestedManyWithoutBruteInput
+    workSessions?: BruteWorkSessionUncheckedCreateNestedManyWithoutBruteInput
     tournaments?: TournamentUncheckedCreateNestedManyWithoutParticipantsInput
     opponents?: BruteUncheckedCreateNestedManyWithoutOpponentOfInput
     opponentOf?: BruteUncheckedCreateNestedManyWithoutOpponentsInput
@@ -107375,6 +117166,12 @@ export namespace Prisma {
     fightsLeft?: IntFieldUpdateOperationsInput | number
     victories?: IntFieldUpdateOperationsInput | number
     losses?: IntFieldUpdateOperationsInput | number
+    rankedRating?: IntFieldUpdateOperationsInput | number
+    rankedWins?: IntFieldUpdateOperationsInput | number
+    rankedLosses?: IntFieldUpdateOperationsInput | number
+    rankedPeakRating?: IntFieldUpdateOperationsInput | number
+    equippedTitle?: NullableStringFieldUpdateOperationsInput | string | null
+    unlockedTitles?: BruteUpdateunlockedTitlesInput | string[]
     opponentsGeneratedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     canRankUpSince?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     favorite?: BoolFieldUpdateOperationsInput | boolean
@@ -107390,6 +117187,8 @@ export namespace Prisma {
     fightsAsAdversary?: FightUpdateManyWithoutBrute2NestedInput
     logs?: LogUpdateManyWithoutCurrentBruteNestedInput
     destinyChoices?: DestinyChoiceUpdateManyWithoutBruteNestedInput
+    titanAttempts?: WeeklyTitanAttemptUpdateManyWithoutBruteNestedInput
+    workSessions?: BruteWorkSessionUpdateManyWithoutBruteNestedInput
     tournaments?: TournamentUpdateManyWithoutParticipantsNestedInput
     opponents?: BruteUpdateManyWithoutOpponentOfNestedInput
     opponentOf?: BruteUpdateManyWithoutOpponentsNestedInput
@@ -107477,6 +117276,12 @@ export namespace Prisma {
     fightsLeft?: IntFieldUpdateOperationsInput | number
     victories?: IntFieldUpdateOperationsInput | number
     losses?: IntFieldUpdateOperationsInput | number
+    rankedRating?: IntFieldUpdateOperationsInput | number
+    rankedWins?: IntFieldUpdateOperationsInput | number
+    rankedLosses?: IntFieldUpdateOperationsInput | number
+    rankedPeakRating?: IntFieldUpdateOperationsInput | number
+    equippedTitle?: NullableStringFieldUpdateOperationsInput | string | null
+    unlockedTitles?: BruteUpdateunlockedTitlesInput | string[]
     opponentsGeneratedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     canRankUpSince?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     favorite?: BoolFieldUpdateOperationsInput | boolean
@@ -107492,6 +117297,8 @@ export namespace Prisma {
     fightsAsAdversary?: FightUncheckedUpdateManyWithoutBrute2NestedInput
     logs?: LogUncheckedUpdateManyWithoutCurrentBruteNestedInput
     destinyChoices?: DestinyChoiceUncheckedUpdateManyWithoutBruteNestedInput
+    titanAttempts?: WeeklyTitanAttemptUncheckedUpdateManyWithoutBruteNestedInput
+    workSessions?: BruteWorkSessionUncheckedUpdateManyWithoutBruteNestedInput
     tournaments?: TournamentUncheckedUpdateManyWithoutParticipantsNestedInput
     opponents?: BruteUncheckedUpdateManyWithoutOpponentOfNestedInput
     opponentOf?: BruteUncheckedUpdateManyWithoutOpponentsNestedInput
@@ -107573,6 +117380,12 @@ export namespace Prisma {
     fightsLeft?: number
     victories?: number
     losses?: number
+    rankedRating?: number
+    rankedWins?: number
+    rankedLosses?: number
+    rankedPeakRating?: number
+    equippedTitle?: string | null
+    unlockedTitles?: BruteCreateunlockedTitlesInput | string[]
     opponentsGeneratedAt?: Date | string | null
     canRankUpSince?: Date | string | null
     favorite?: boolean
@@ -107588,6 +117401,8 @@ export namespace Prisma {
     logs?: LogCreateNestedManyWithoutCurrentBruteInput
     destinyChoices?: DestinyChoiceCreateNestedManyWithoutBruteInput
     levelUpOffers?: LevelUpOfferCreateNestedManyWithoutBruteInput
+    titanAttempts?: WeeklyTitanAttemptCreateNestedManyWithoutBruteInput
+    workSessions?: BruteWorkSessionCreateNestedManyWithoutBruteInput
     tournaments?: TournamentCreateNestedManyWithoutParticipantsInput
     opponents?: BruteCreateNestedManyWithoutOpponentOfInput
     opponentOf?: BruteCreateNestedManyWithoutOpponentsInput
@@ -107675,6 +117490,12 @@ export namespace Prisma {
     fightsLeft?: number
     victories?: number
     losses?: number
+    rankedRating?: number
+    rankedWins?: number
+    rankedLosses?: number
+    rankedPeakRating?: number
+    equippedTitle?: string | null
+    unlockedTitles?: BruteCreateunlockedTitlesInput | string[]
     opponentsGeneratedAt?: Date | string | null
     canRankUpSince?: Date | string | null
     favorite?: boolean
@@ -107690,6 +117511,8 @@ export namespace Prisma {
     logs?: LogUncheckedCreateNestedManyWithoutCurrentBruteInput
     destinyChoices?: DestinyChoiceUncheckedCreateNestedManyWithoutBruteInput
     levelUpOffers?: LevelUpOfferUncheckedCreateNestedManyWithoutBruteInput
+    titanAttempts?: WeeklyTitanAttemptUncheckedCreateNestedManyWithoutBruteInput
+    workSessions?: BruteWorkSessionUncheckedCreateNestedManyWithoutBruteInput
     tournaments?: TournamentUncheckedCreateNestedManyWithoutParticipantsInput
     opponents?: BruteUncheckedCreateNestedManyWithoutOpponentOfInput
     opponentOf?: BruteUncheckedCreateNestedManyWithoutOpponentsInput
@@ -107787,6 +117610,12 @@ export namespace Prisma {
     fightsLeft?: IntFieldUpdateOperationsInput | number
     victories?: IntFieldUpdateOperationsInput | number
     losses?: IntFieldUpdateOperationsInput | number
+    rankedRating?: IntFieldUpdateOperationsInput | number
+    rankedWins?: IntFieldUpdateOperationsInput | number
+    rankedLosses?: IntFieldUpdateOperationsInput | number
+    rankedPeakRating?: IntFieldUpdateOperationsInput | number
+    equippedTitle?: NullableStringFieldUpdateOperationsInput | string | null
+    unlockedTitles?: BruteUpdateunlockedTitlesInput | string[]
     opponentsGeneratedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     canRankUpSince?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     favorite?: BoolFieldUpdateOperationsInput | boolean
@@ -107802,6 +117631,8 @@ export namespace Prisma {
     logs?: LogUpdateManyWithoutCurrentBruteNestedInput
     destinyChoices?: DestinyChoiceUpdateManyWithoutBruteNestedInput
     levelUpOffers?: LevelUpOfferUpdateManyWithoutBruteNestedInput
+    titanAttempts?: WeeklyTitanAttemptUpdateManyWithoutBruteNestedInput
+    workSessions?: BruteWorkSessionUpdateManyWithoutBruteNestedInput
     tournaments?: TournamentUpdateManyWithoutParticipantsNestedInput
     opponents?: BruteUpdateManyWithoutOpponentOfNestedInput
     opponentOf?: BruteUpdateManyWithoutOpponentsNestedInput
@@ -107889,6 +117720,12 @@ export namespace Prisma {
     fightsLeft?: IntFieldUpdateOperationsInput | number
     victories?: IntFieldUpdateOperationsInput | number
     losses?: IntFieldUpdateOperationsInput | number
+    rankedRating?: IntFieldUpdateOperationsInput | number
+    rankedWins?: IntFieldUpdateOperationsInput | number
+    rankedLosses?: IntFieldUpdateOperationsInput | number
+    rankedPeakRating?: IntFieldUpdateOperationsInput | number
+    equippedTitle?: NullableStringFieldUpdateOperationsInput | string | null
+    unlockedTitles?: BruteUpdateunlockedTitlesInput | string[]
     opponentsGeneratedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     canRankUpSince?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     favorite?: BoolFieldUpdateOperationsInput | boolean
@@ -107904,6 +117741,1576 @@ export namespace Prisma {
     logs?: LogUncheckedUpdateManyWithoutCurrentBruteNestedInput
     destinyChoices?: DestinyChoiceUncheckedUpdateManyWithoutBruteNestedInput
     levelUpOffers?: LevelUpOfferUncheckedUpdateManyWithoutBruteNestedInput
+    titanAttempts?: WeeklyTitanAttemptUncheckedUpdateManyWithoutBruteNestedInput
+    workSessions?: BruteWorkSessionUncheckedUpdateManyWithoutBruteNestedInput
+    tournaments?: TournamentUncheckedUpdateManyWithoutParticipantsNestedInput
+    opponents?: BruteUncheckedUpdateManyWithoutOpponentOfNestedInput
+    opponentOf?: BruteUncheckedUpdateManyWithoutOpponentsNestedInput
+    achievements?: AchievementUncheckedUpdateManyWithoutBruteNestedInput
+    titles?: TitleProgressUncheckedUpdateManyWithoutBruteNestedInput
+    reports?: BruteReportUncheckedUpdateManyWithoutBruteNestedInput
+    masterOfClan?: ClanUncheckedUpdateOneWithoutMasterNestedInput
+    clanPosts?: ClanPostUncheckedUpdateManyWithoutAuthorNestedInput
+    threads?: ClanThreadUncheckedUpdateManyWithoutCreatorNestedInput
+    inventory?: InventoryItemUncheckedUpdateManyWithoutBruteNestedInput
+    tournamentAchievements?: TournamentAchievementUncheckedUpdateManyWithoutBruteNestedInput
+    tournamentXps?: TournamentXpUncheckedUpdateManyWithoutBruteNestedInput
+    startingStats?: BruteStartingStatsUncheckedUpdateOneWithoutBruteNestedInput
+    damageOnBosses?: BossDamageUncheckedUpdateManyWithoutBruteNestedInput
+    followers?: UserUncheckedUpdateManyWithoutFollowingNestedInput
+    inClanWarAttackerFighters?: ClanWarFightersUncheckedUpdateManyWithoutAttackersNestedInput
+    inClanWarDefenderFighters?: ClanWarFightersUncheckedUpdateManyWithoutDefendersNestedInput
+    wonEvents?: EventUncheckedUpdateManyWithoutWinnerNestedInput
+    userlogs?: UserLogUncheckedUpdateManyWithoutBruteNestedInput
+    unlockedColors?: UnlockedColorsUncheckedUpdateManyWithoutBruteNestedInput
+    bruteRanking?: BruteRankingUncheckedUpdateOneWithoutBruteNestedInput
+    stats?: BruteStatsUncheckedUpdateManyWithoutBruteNestedInput
+    levelUpStats?: BruteLevelUpStatUncheckedUpdateManyWithoutBruteNestedInput
+  }
+
+  export type UserCreateWithoutDailyMissionsInput = {
+    id: string
+    appealReference?: string
+    lang?: $Enums.Lang
+    name: string
+    username?: string | null
+    email?: string | null
+    passwordHash?: string | null
+    admin?: boolean
+    moderator?: boolean
+    bruteLimit?: number
+    gold?: number
+    diamonds?: number
+    loginStreak?: number
+    lastStreakClaimDate?: string | null
+    activeCellTheme?: string
+    unlockedCellThemes?: UserCreateunlockedCellThemesInput | string[]
+    fightSpeed?: number
+    backgroundMusic?: boolean
+    dinorpgDone?: Date | string | null
+    ips?: UserCreateipsInput | string[]
+    fingerprints?: UserCreatefingerprintsInput | string[]
+    browserIds?: UserCreatebrowserIdsInput | string[]
+    createdAt?: Date | string
+    bannedAt?: Date | string | null
+    banReason?: string | null
+    banAppealCode?: string | null
+    displayVersusPage?: boolean
+    alwaysDisplayScrubber?: boolean
+    displayOpponentDetails?: boolean
+    transferedBrutesCount?: number
+    termsAccepted?: boolean
+    lastSeen?: Date | string
+    accountObservations?: AccountObservationCreateNestedManyWithoutUserInput
+    accountActivitySamples?: AccountActivitySampleCreateNestedManyWithoutUserInput
+    sharedBrowserExemptions?: SharedBrowserExemptionCreateNestedManyWithoutUserInput
+    brutes?: BruteCreateNestedManyWithoutUserInput
+    achievements?: AchievementCreateNestedManyWithoutUserInput
+    pendingAchievements?: TournamentAchievementCreateNestedManyWithoutUserInput
+    titles?: TitleProgressCreateNestedManyWithoutUserInput
+    reports?: BruteReportCreateNestedManyWithoutUsersInput
+    tournamentGolds?: TournamentGoldCreateNestedManyWithoutUserInput
+    inventory?: InventoryItemCreateNestedManyWithoutUserInput
+    favoriteFights?: FightCreateNestedManyWithoutFavoritedByInput
+    following?: BruteCreateNestedManyWithoutFollowersInput
+    notifications?: NotificationCreateNestedManyWithoutUserInput
+    reportsHandled?: BruteReportCreateNestedManyWithoutHandlerInput
+    logs?: UserLogCreateNestedManyWithoutUserInput
+    stats?: UserStatsCreateNestedManyWithoutUserInput
+    levelUpStats?: UserLevelUpStatCreateNestedManyWithoutUserInput
+    currencyTransactions?: CurrencyTransactionCreateNestedManyWithoutUserInput
+    titanMilestoneClaims?: WeeklyTitanMilestoneClaimCreateNestedManyWithoutUserInput
+    sharedBrowser?: SharedBrowserCreateNestedOneWithoutUsersInput
+  }
+
+  export type UserUncheckedCreateWithoutDailyMissionsInput = {
+    id: string
+    appealReference?: string
+    lang?: $Enums.Lang
+    name: string
+    username?: string | null
+    email?: string | null
+    passwordHash?: string | null
+    admin?: boolean
+    moderator?: boolean
+    bruteLimit?: number
+    gold?: number
+    diamonds?: number
+    loginStreak?: number
+    lastStreakClaimDate?: string | null
+    activeCellTheme?: string
+    unlockedCellThemes?: UserCreateunlockedCellThemesInput | string[]
+    fightSpeed?: number
+    backgroundMusic?: boolean
+    dinorpgDone?: Date | string | null
+    ips?: UserCreateipsInput | string[]
+    fingerprints?: UserCreatefingerprintsInput | string[]
+    browserIds?: UserCreatebrowserIdsInput | string[]
+    createdAt?: Date | string
+    bannedAt?: Date | string | null
+    banReason?: string | null
+    banAppealCode?: string | null
+    displayVersusPage?: boolean
+    alwaysDisplayScrubber?: boolean
+    displayOpponentDetails?: boolean
+    transferedBrutesCount?: number
+    termsAccepted?: boolean
+    lastSeen?: Date | string
+    sharedBrowserId?: string | null
+    accountObservations?: AccountObservationUncheckedCreateNestedManyWithoutUserInput
+    accountActivitySamples?: AccountActivitySampleUncheckedCreateNestedManyWithoutUserInput
+    sharedBrowserExemptions?: SharedBrowserExemptionUncheckedCreateNestedManyWithoutUserInput
+    brutes?: BruteUncheckedCreateNestedManyWithoutUserInput
+    achievements?: AchievementUncheckedCreateNestedManyWithoutUserInput
+    pendingAchievements?: TournamentAchievementUncheckedCreateNestedManyWithoutUserInput
+    titles?: TitleProgressUncheckedCreateNestedManyWithoutUserInput
+    reports?: BruteReportUncheckedCreateNestedManyWithoutUsersInput
+    tournamentGolds?: TournamentGoldUncheckedCreateNestedManyWithoutUserInput
+    inventory?: InventoryItemUncheckedCreateNestedManyWithoutUserInput
+    favoriteFights?: FightUncheckedCreateNestedManyWithoutFavoritedByInput
+    following?: BruteUncheckedCreateNestedManyWithoutFollowersInput
+    notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
+    reportsHandled?: BruteReportUncheckedCreateNestedManyWithoutHandlerInput
+    logs?: UserLogUncheckedCreateNestedManyWithoutUserInput
+    stats?: UserStatsUncheckedCreateNestedManyWithoutUserInput
+    levelUpStats?: UserLevelUpStatUncheckedCreateNestedManyWithoutUserInput
+    currencyTransactions?: CurrencyTransactionUncheckedCreateNestedManyWithoutUserInput
+    titanMilestoneClaims?: WeeklyTitanMilestoneClaimUncheckedCreateNestedManyWithoutUserInput
+  }
+
+  export type UserCreateOrConnectWithoutDailyMissionsInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutDailyMissionsInput, UserUncheckedCreateWithoutDailyMissionsInput>
+  }
+
+  export type UserUpsertWithoutDailyMissionsInput = {
+    update: XOR<UserUpdateWithoutDailyMissionsInput, UserUncheckedUpdateWithoutDailyMissionsInput>
+    create: XOR<UserCreateWithoutDailyMissionsInput, UserUncheckedCreateWithoutDailyMissionsInput>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutDailyMissionsInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutDailyMissionsInput, UserUncheckedUpdateWithoutDailyMissionsInput>
+  }
+
+  export type UserUpdateWithoutDailyMissionsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    appealReference?: StringFieldUpdateOperationsInput | string
+    lang?: EnumLangFieldUpdateOperationsInput | $Enums.Lang
+    name?: StringFieldUpdateOperationsInput | string
+    username?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    passwordHash?: NullableStringFieldUpdateOperationsInput | string | null
+    admin?: BoolFieldUpdateOperationsInput | boolean
+    moderator?: BoolFieldUpdateOperationsInput | boolean
+    bruteLimit?: IntFieldUpdateOperationsInput | number
+    gold?: IntFieldUpdateOperationsInput | number
+    diamonds?: IntFieldUpdateOperationsInput | number
+    loginStreak?: IntFieldUpdateOperationsInput | number
+    lastStreakClaimDate?: NullableStringFieldUpdateOperationsInput | string | null
+    activeCellTheme?: StringFieldUpdateOperationsInput | string
+    unlockedCellThemes?: UserUpdateunlockedCellThemesInput | string[]
+    fightSpeed?: IntFieldUpdateOperationsInput | number
+    backgroundMusic?: BoolFieldUpdateOperationsInput | boolean
+    dinorpgDone?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    ips?: UserUpdateipsInput | string[]
+    fingerprints?: UserUpdatefingerprintsInput | string[]
+    browserIds?: UserUpdatebrowserIdsInput | string[]
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    bannedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    banReason?: NullableStringFieldUpdateOperationsInput | string | null
+    banAppealCode?: NullableStringFieldUpdateOperationsInput | string | null
+    displayVersusPage?: BoolFieldUpdateOperationsInput | boolean
+    alwaysDisplayScrubber?: BoolFieldUpdateOperationsInput | boolean
+    displayOpponentDetails?: BoolFieldUpdateOperationsInput | boolean
+    transferedBrutesCount?: IntFieldUpdateOperationsInput | number
+    termsAccepted?: BoolFieldUpdateOperationsInput | boolean
+    lastSeen?: DateTimeFieldUpdateOperationsInput | Date | string
+    accountObservations?: AccountObservationUpdateManyWithoutUserNestedInput
+    accountActivitySamples?: AccountActivitySampleUpdateManyWithoutUserNestedInput
+    sharedBrowserExemptions?: SharedBrowserExemptionUpdateManyWithoutUserNestedInput
+    brutes?: BruteUpdateManyWithoutUserNestedInput
+    achievements?: AchievementUpdateManyWithoutUserNestedInput
+    pendingAchievements?: TournamentAchievementUpdateManyWithoutUserNestedInput
+    titles?: TitleProgressUpdateManyWithoutUserNestedInput
+    reports?: BruteReportUpdateManyWithoutUsersNestedInput
+    tournamentGolds?: TournamentGoldUpdateManyWithoutUserNestedInput
+    inventory?: InventoryItemUpdateManyWithoutUserNestedInput
+    favoriteFights?: FightUpdateManyWithoutFavoritedByNestedInput
+    following?: BruteUpdateManyWithoutFollowersNestedInput
+    notifications?: NotificationUpdateManyWithoutUserNestedInput
+    reportsHandled?: BruteReportUpdateManyWithoutHandlerNestedInput
+    logs?: UserLogUpdateManyWithoutUserNestedInput
+    stats?: UserStatsUpdateManyWithoutUserNestedInput
+    levelUpStats?: UserLevelUpStatUpdateManyWithoutUserNestedInput
+    currencyTransactions?: CurrencyTransactionUpdateManyWithoutUserNestedInput
+    titanMilestoneClaims?: WeeklyTitanMilestoneClaimUpdateManyWithoutUserNestedInput
+    sharedBrowser?: SharedBrowserUpdateOneWithoutUsersNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutDailyMissionsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    appealReference?: StringFieldUpdateOperationsInput | string
+    lang?: EnumLangFieldUpdateOperationsInput | $Enums.Lang
+    name?: StringFieldUpdateOperationsInput | string
+    username?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    passwordHash?: NullableStringFieldUpdateOperationsInput | string | null
+    admin?: BoolFieldUpdateOperationsInput | boolean
+    moderator?: BoolFieldUpdateOperationsInput | boolean
+    bruteLimit?: IntFieldUpdateOperationsInput | number
+    gold?: IntFieldUpdateOperationsInput | number
+    diamonds?: IntFieldUpdateOperationsInput | number
+    loginStreak?: IntFieldUpdateOperationsInput | number
+    lastStreakClaimDate?: NullableStringFieldUpdateOperationsInput | string | null
+    activeCellTheme?: StringFieldUpdateOperationsInput | string
+    unlockedCellThemes?: UserUpdateunlockedCellThemesInput | string[]
+    fightSpeed?: IntFieldUpdateOperationsInput | number
+    backgroundMusic?: BoolFieldUpdateOperationsInput | boolean
+    dinorpgDone?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    ips?: UserUpdateipsInput | string[]
+    fingerprints?: UserUpdatefingerprintsInput | string[]
+    browserIds?: UserUpdatebrowserIdsInput | string[]
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    bannedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    banReason?: NullableStringFieldUpdateOperationsInput | string | null
+    banAppealCode?: NullableStringFieldUpdateOperationsInput | string | null
+    displayVersusPage?: BoolFieldUpdateOperationsInput | boolean
+    alwaysDisplayScrubber?: BoolFieldUpdateOperationsInput | boolean
+    displayOpponentDetails?: BoolFieldUpdateOperationsInput | boolean
+    transferedBrutesCount?: IntFieldUpdateOperationsInput | number
+    termsAccepted?: BoolFieldUpdateOperationsInput | boolean
+    lastSeen?: DateTimeFieldUpdateOperationsInput | Date | string
+    sharedBrowserId?: NullableStringFieldUpdateOperationsInput | string | null
+    accountObservations?: AccountObservationUncheckedUpdateManyWithoutUserNestedInput
+    accountActivitySamples?: AccountActivitySampleUncheckedUpdateManyWithoutUserNestedInput
+    sharedBrowserExemptions?: SharedBrowserExemptionUncheckedUpdateManyWithoutUserNestedInput
+    brutes?: BruteUncheckedUpdateManyWithoutUserNestedInput
+    achievements?: AchievementUncheckedUpdateManyWithoutUserNestedInput
+    pendingAchievements?: TournamentAchievementUncheckedUpdateManyWithoutUserNestedInput
+    titles?: TitleProgressUncheckedUpdateManyWithoutUserNestedInput
+    reports?: BruteReportUncheckedUpdateManyWithoutUsersNestedInput
+    tournamentGolds?: TournamentGoldUncheckedUpdateManyWithoutUserNestedInput
+    inventory?: InventoryItemUncheckedUpdateManyWithoutUserNestedInput
+    favoriteFights?: FightUncheckedUpdateManyWithoutFavoritedByNestedInput
+    following?: BruteUncheckedUpdateManyWithoutFollowersNestedInput
+    notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
+    reportsHandled?: BruteReportUncheckedUpdateManyWithoutHandlerNestedInput
+    logs?: UserLogUncheckedUpdateManyWithoutUserNestedInput
+    stats?: UserStatsUncheckedUpdateManyWithoutUserNestedInput
+    levelUpStats?: UserLevelUpStatUncheckedUpdateManyWithoutUserNestedInput
+    currencyTransactions?: CurrencyTransactionUncheckedUpdateManyWithoutUserNestedInput
+    titanMilestoneClaims?: WeeklyTitanMilestoneClaimUncheckedUpdateManyWithoutUserNestedInput
+  }
+
+  export type WeeklyTitanAttemptCreateWithoutTitanInput = {
+    id?: string
+    damage: number
+    fightId?: string | null
+    createdAt?: Date | string
+    brute: BruteCreateNestedOneWithoutTitanAttemptsInput
+  }
+
+  export type WeeklyTitanAttemptUncheckedCreateWithoutTitanInput = {
+    id?: string
+    bruteId: string
+    damage: number
+    fightId?: string | null
+    createdAt?: Date | string
+  }
+
+  export type WeeklyTitanAttemptCreateOrConnectWithoutTitanInput = {
+    where: WeeklyTitanAttemptWhereUniqueInput
+    create: XOR<WeeklyTitanAttemptCreateWithoutTitanInput, WeeklyTitanAttemptUncheckedCreateWithoutTitanInput>
+  }
+
+  export type WeeklyTitanAttemptCreateManyTitanInputEnvelope = {
+    data: WeeklyTitanAttemptCreateManyTitanInput | WeeklyTitanAttemptCreateManyTitanInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type WeeklyTitanMilestoneClaimCreateWithoutTitanInput = {
+    milestone: number
+    claimedAt?: Date | string
+    user: UserCreateNestedOneWithoutTitanMilestoneClaimsInput
+  }
+
+  export type WeeklyTitanMilestoneClaimUncheckedCreateWithoutTitanInput = {
+    userId: string
+    milestone: number
+    claimedAt?: Date | string
+  }
+
+  export type WeeklyTitanMilestoneClaimCreateOrConnectWithoutTitanInput = {
+    where: WeeklyTitanMilestoneClaimWhereUniqueInput
+    create: XOR<WeeklyTitanMilestoneClaimCreateWithoutTitanInput, WeeklyTitanMilestoneClaimUncheckedCreateWithoutTitanInput>
+  }
+
+  export type WeeklyTitanMilestoneClaimCreateManyTitanInputEnvelope = {
+    data: WeeklyTitanMilestoneClaimCreateManyTitanInput | WeeklyTitanMilestoneClaimCreateManyTitanInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type WeeklyTitanAttemptUpsertWithWhereUniqueWithoutTitanInput = {
+    where: WeeklyTitanAttemptWhereUniqueInput
+    update: XOR<WeeklyTitanAttemptUpdateWithoutTitanInput, WeeklyTitanAttemptUncheckedUpdateWithoutTitanInput>
+    create: XOR<WeeklyTitanAttemptCreateWithoutTitanInput, WeeklyTitanAttemptUncheckedCreateWithoutTitanInput>
+  }
+
+  export type WeeklyTitanAttemptUpdateWithWhereUniqueWithoutTitanInput = {
+    where: WeeklyTitanAttemptWhereUniqueInput
+    data: XOR<WeeklyTitanAttemptUpdateWithoutTitanInput, WeeklyTitanAttemptUncheckedUpdateWithoutTitanInput>
+  }
+
+  export type WeeklyTitanAttemptUpdateManyWithWhereWithoutTitanInput = {
+    where: WeeklyTitanAttemptScalarWhereInput
+    data: XOR<WeeklyTitanAttemptUpdateManyMutationInput, WeeklyTitanAttemptUncheckedUpdateManyWithoutTitanInput>
+  }
+
+  export type WeeklyTitanMilestoneClaimUpsertWithWhereUniqueWithoutTitanInput = {
+    where: WeeklyTitanMilestoneClaimWhereUniqueInput
+    update: XOR<WeeklyTitanMilestoneClaimUpdateWithoutTitanInput, WeeklyTitanMilestoneClaimUncheckedUpdateWithoutTitanInput>
+    create: XOR<WeeklyTitanMilestoneClaimCreateWithoutTitanInput, WeeklyTitanMilestoneClaimUncheckedCreateWithoutTitanInput>
+  }
+
+  export type WeeklyTitanMilestoneClaimUpdateWithWhereUniqueWithoutTitanInput = {
+    where: WeeklyTitanMilestoneClaimWhereUniqueInput
+    data: XOR<WeeklyTitanMilestoneClaimUpdateWithoutTitanInput, WeeklyTitanMilestoneClaimUncheckedUpdateWithoutTitanInput>
+  }
+
+  export type WeeklyTitanMilestoneClaimUpdateManyWithWhereWithoutTitanInput = {
+    where: WeeklyTitanMilestoneClaimScalarWhereInput
+    data: XOR<WeeklyTitanMilestoneClaimUpdateManyMutationInput, WeeklyTitanMilestoneClaimUncheckedUpdateManyWithoutTitanInput>
+  }
+
+  export type WeeklyTitanCreateWithoutAttemptsInput = {
+    id?: string
+    weekKey: string
+    name: string
+    themeGod: $Enums.GodName
+    maxHp: bigint | number
+    currentHp: bigint | number
+    defeatedAt?: Date | string | null
+    createdAt?: Date | string
+    milestoneClaims?: WeeklyTitanMilestoneClaimCreateNestedManyWithoutTitanInput
+  }
+
+  export type WeeklyTitanUncheckedCreateWithoutAttemptsInput = {
+    id?: string
+    weekKey: string
+    name: string
+    themeGod: $Enums.GodName
+    maxHp: bigint | number
+    currentHp: bigint | number
+    defeatedAt?: Date | string | null
+    createdAt?: Date | string
+    milestoneClaims?: WeeklyTitanMilestoneClaimUncheckedCreateNestedManyWithoutTitanInput
+  }
+
+  export type WeeklyTitanCreateOrConnectWithoutAttemptsInput = {
+    where: WeeklyTitanWhereUniqueInput
+    create: XOR<WeeklyTitanCreateWithoutAttemptsInput, WeeklyTitanUncheckedCreateWithoutAttemptsInput>
+  }
+
+  export type BruteCreateWithoutTitanAttemptsInput = {
+    id?: string
+    name: string
+    nameLower?: string
+    deletedAt?: Date | string | null
+    createdAt?: Date | string
+    willBeDeletedAt?: Date | string | null
+    deletionReason?: string | null
+    destinyPath?: BruteCreatedestinyPathInput | $Enums.DestinyChoiceSide[]
+    previousDestinyPath?: BruteCreatepreviousDestinyPathInput | $Enums.DestinyChoiceSide[]
+    level?: number
+    xp?: number
+    hpStat?: number
+    hpModifier?: number
+    hpValue?: number
+    strengthStat?: number
+    strengthModifier?: number
+    strengthValue?: number
+    agilityStat?: number
+    agilityModifier?: number
+    agilityValue?: number
+    speedStat?: number
+    speedModifier?: number
+    speedValue?: number
+    ranking?: number
+    gender: $Enums.Gender
+    body?: string
+    colors?: string
+    weapons?: BruteCreateweaponsInput | $Enums.WeaponName[]
+    weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
+    skills?: BruteCreateskillsInput | $Enums.SkillName[]
+    pets?: BruteCreatepetsInput | $Enums.PetName[]
+    activeGod?: $Enums.GodName | null
+    supremeSkill?: string | null
+    isGodState?: boolean
+    isFallenGod?: boolean
+    fallenGodRitualWins?: number
+    lastActiveAt?: Date | string
+    ascensions?: number
+    ascendedWeapons?: BruteCreateascendedWeaponsInput | $Enums.WeaponName[]
+    ascendedSkills?: BruteCreateascendedSkillsInput | $Enums.SkillName[]
+    ascendedPets?: BruteCreateascendedPetsInput | $Enums.PetName[]
+    pupilsCount?: number
+    registeredForTournament?: boolean
+    nextTournamentDate?: Date | string | null
+    currentTournamentDate?: Date | string | null
+    currentTournamentStepWatched?: number | null
+    globalTournamentWatchedDate?: Date | string | null
+    globalTournamentRoundWatched?: number | null
+    eventTournamentWatchedDate?: Date | string | null
+    eventTournamentRoundWatched?: number | null
+    lastFight?: Date | string | null
+    lastFightAt?: Date | string | null
+    fightsLeft?: number
+    victories?: number
+    losses?: number
+    rankedRating?: number
+    rankedWins?: number
+    rankedLosses?: number
+    rankedPeakRating?: number
+    equippedTitle?: string | null
+    unlockedTitles?: BruteCreateunlockedTitlesInput | string[]
+    opponentsGeneratedAt?: Date | string | null
+    canRankUpSince?: Date | string | null
+    favorite?: boolean
+    tournamentWins?: number
+    resets?: number
+    user?: UserCreateNestedOneWithoutBrutesInput
+    brutePets?: BrutePetCreateNestedManyWithoutBruteInput
+    godProgress?: BruteGodProgressCreateNestedManyWithoutBruteInput
+    master?: BruteCreateNestedOneWithoutPupilsInput
+    pupils?: BruteCreateNestedManyWithoutMasterInput
+    clan?: ClanCreateNestedOneWithoutBrutesInput
+    fights?: FightCreateNestedManyWithoutBrute1Input
+    fightsAsAdversary?: FightCreateNestedManyWithoutBrute2Input
+    logs?: LogCreateNestedManyWithoutCurrentBruteInput
+    destinyChoices?: DestinyChoiceCreateNestedManyWithoutBruteInput
+    levelUpOffers?: LevelUpOfferCreateNestedManyWithoutBruteInput
+    workSessions?: BruteWorkSessionCreateNestedManyWithoutBruteInput
+    tournaments?: TournamentCreateNestedManyWithoutParticipantsInput
+    opponents?: BruteCreateNestedManyWithoutOpponentOfInput
+    opponentOf?: BruteCreateNestedManyWithoutOpponentsInput
+    achievements?: AchievementCreateNestedManyWithoutBruteInput
+    titles?: TitleProgressCreateNestedManyWithoutBruteInput
+    reports?: BruteReportCreateNestedManyWithoutBruteInput
+    masterOfClan?: ClanCreateNestedOneWithoutMasterInput
+    clanPosts?: ClanPostCreateNestedManyWithoutAuthorInput
+    wantToJoinClan?: ClanCreateNestedOneWithoutJoinRequestsInput
+    threads?: ClanThreadCreateNestedManyWithoutCreatorInput
+    inventory?: InventoryItemCreateNestedManyWithoutBruteInput
+    tournamentAchievements?: TournamentAchievementCreateNestedManyWithoutBruteInput
+    tournamentXps?: TournamentXpCreateNestedManyWithoutBruteInput
+    startingStats?: BruteStartingStatsCreateNestedOneWithoutBruteInput
+    damageOnBosses?: BossDamageCreateNestedManyWithoutBruteInput
+    followers?: UserCreateNestedManyWithoutFollowingInput
+    inClanWarAttackerFighters?: ClanWarFightersCreateNestedManyWithoutAttackersInput
+    inClanWarDefenderFighters?: ClanWarFightersCreateNestedManyWithoutDefendersInput
+    event?: EventCreateNestedOneWithoutBrutesInput
+    wonEvents?: EventCreateNestedManyWithoutWinnerInput
+    userlogs?: UserLogCreateNestedManyWithoutBruteInput
+    clanRole?: ClanRoleCreateNestedOneWithoutBrutesInput
+    unlockedColors?: UnlockedColorsCreateNestedManyWithoutBruteInput
+    bruteRanking?: BruteRankingCreateNestedOneWithoutBruteInput
+    stats?: BruteStatsCreateNestedManyWithoutBruteInput
+    levelUpStats?: BruteLevelUpStatCreateNestedManyWithoutBruteInput
+  }
+
+  export type BruteUncheckedCreateWithoutTitanAttemptsInput = {
+    id?: string
+    name: string
+    nameLower?: string
+    deletedAt?: Date | string | null
+    createdAt?: Date | string
+    willBeDeletedAt?: Date | string | null
+    deletionReason?: string | null
+    destinyPath?: BruteCreatedestinyPathInput | $Enums.DestinyChoiceSide[]
+    previousDestinyPath?: BruteCreatepreviousDestinyPathInput | $Enums.DestinyChoiceSide[]
+    level?: number
+    xp?: number
+    hpStat?: number
+    hpModifier?: number
+    hpValue?: number
+    strengthStat?: number
+    strengthModifier?: number
+    strengthValue?: number
+    agilityStat?: number
+    agilityModifier?: number
+    agilityValue?: number
+    speedStat?: number
+    speedModifier?: number
+    speedValue?: number
+    ranking?: number
+    gender: $Enums.Gender
+    userId?: string | null
+    body?: string
+    colors?: string
+    weapons?: BruteCreateweaponsInput | $Enums.WeaponName[]
+    weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
+    skills?: BruteCreateskillsInput | $Enums.SkillName[]
+    pets?: BruteCreatepetsInput | $Enums.PetName[]
+    activeGod?: $Enums.GodName | null
+    supremeSkill?: string | null
+    isGodState?: boolean
+    isFallenGod?: boolean
+    fallenGodRitualWins?: number
+    lastActiveAt?: Date | string
+    ascensions?: number
+    ascendedWeapons?: BruteCreateascendedWeaponsInput | $Enums.WeaponName[]
+    ascendedSkills?: BruteCreateascendedSkillsInput | $Enums.SkillName[]
+    ascendedPets?: BruteCreateascendedPetsInput | $Enums.PetName[]
+    masterId?: string | null
+    pupilsCount?: number
+    clanId?: string | null
+    registeredForTournament?: boolean
+    nextTournamentDate?: Date | string | null
+    currentTournamentDate?: Date | string | null
+    currentTournamentStepWatched?: number | null
+    globalTournamentWatchedDate?: Date | string | null
+    globalTournamentRoundWatched?: number | null
+    eventTournamentWatchedDate?: Date | string | null
+    eventTournamentRoundWatched?: number | null
+    lastFight?: Date | string | null
+    lastFightAt?: Date | string | null
+    fightsLeft?: number
+    victories?: number
+    losses?: number
+    rankedRating?: number
+    rankedWins?: number
+    rankedLosses?: number
+    rankedPeakRating?: number
+    equippedTitle?: string | null
+    unlockedTitles?: BruteCreateunlockedTitlesInput | string[]
+    opponentsGeneratedAt?: Date | string | null
+    canRankUpSince?: Date | string | null
+    favorite?: boolean
+    wantToJoinClanId?: string | null
+    tournamentWins?: number
+    eventId?: string | null
+    resets?: number
+    clanRoleId?: string | null
+    brutePets?: BrutePetUncheckedCreateNestedManyWithoutBruteInput
+    godProgress?: BruteGodProgressUncheckedCreateNestedManyWithoutBruteInput
+    pupils?: BruteUncheckedCreateNestedManyWithoutMasterInput
+    fights?: FightUncheckedCreateNestedManyWithoutBrute1Input
+    fightsAsAdversary?: FightUncheckedCreateNestedManyWithoutBrute2Input
+    logs?: LogUncheckedCreateNestedManyWithoutCurrentBruteInput
+    destinyChoices?: DestinyChoiceUncheckedCreateNestedManyWithoutBruteInput
+    levelUpOffers?: LevelUpOfferUncheckedCreateNestedManyWithoutBruteInput
+    workSessions?: BruteWorkSessionUncheckedCreateNestedManyWithoutBruteInput
+    tournaments?: TournamentUncheckedCreateNestedManyWithoutParticipantsInput
+    opponents?: BruteUncheckedCreateNestedManyWithoutOpponentOfInput
+    opponentOf?: BruteUncheckedCreateNestedManyWithoutOpponentsInput
+    achievements?: AchievementUncheckedCreateNestedManyWithoutBruteInput
+    titles?: TitleProgressUncheckedCreateNestedManyWithoutBruteInput
+    reports?: BruteReportUncheckedCreateNestedManyWithoutBruteInput
+    masterOfClan?: ClanUncheckedCreateNestedOneWithoutMasterInput
+    clanPosts?: ClanPostUncheckedCreateNestedManyWithoutAuthorInput
+    threads?: ClanThreadUncheckedCreateNestedManyWithoutCreatorInput
+    inventory?: InventoryItemUncheckedCreateNestedManyWithoutBruteInput
+    tournamentAchievements?: TournamentAchievementUncheckedCreateNestedManyWithoutBruteInput
+    tournamentXps?: TournamentXpUncheckedCreateNestedManyWithoutBruteInput
+    startingStats?: BruteStartingStatsUncheckedCreateNestedOneWithoutBruteInput
+    damageOnBosses?: BossDamageUncheckedCreateNestedManyWithoutBruteInput
+    followers?: UserUncheckedCreateNestedManyWithoutFollowingInput
+    inClanWarAttackerFighters?: ClanWarFightersUncheckedCreateNestedManyWithoutAttackersInput
+    inClanWarDefenderFighters?: ClanWarFightersUncheckedCreateNestedManyWithoutDefendersInput
+    wonEvents?: EventUncheckedCreateNestedManyWithoutWinnerInput
+    userlogs?: UserLogUncheckedCreateNestedManyWithoutBruteInput
+    unlockedColors?: UnlockedColorsUncheckedCreateNestedManyWithoutBruteInput
+    bruteRanking?: BruteRankingUncheckedCreateNestedOneWithoutBruteInput
+    stats?: BruteStatsUncheckedCreateNestedManyWithoutBruteInput
+    levelUpStats?: BruteLevelUpStatUncheckedCreateNestedManyWithoutBruteInput
+  }
+
+  export type BruteCreateOrConnectWithoutTitanAttemptsInput = {
+    where: BruteWhereUniqueInput
+    create: XOR<BruteCreateWithoutTitanAttemptsInput, BruteUncheckedCreateWithoutTitanAttemptsInput>
+  }
+
+  export type WeeklyTitanUpsertWithoutAttemptsInput = {
+    update: XOR<WeeklyTitanUpdateWithoutAttemptsInput, WeeklyTitanUncheckedUpdateWithoutAttemptsInput>
+    create: XOR<WeeklyTitanCreateWithoutAttemptsInput, WeeklyTitanUncheckedCreateWithoutAttemptsInput>
+    where?: WeeklyTitanWhereInput
+  }
+
+  export type WeeklyTitanUpdateToOneWithWhereWithoutAttemptsInput = {
+    where?: WeeklyTitanWhereInput
+    data: XOR<WeeklyTitanUpdateWithoutAttemptsInput, WeeklyTitanUncheckedUpdateWithoutAttemptsInput>
+  }
+
+  export type WeeklyTitanUpdateWithoutAttemptsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    weekKey?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    themeGod?: EnumGodNameFieldUpdateOperationsInput | $Enums.GodName
+    maxHp?: BigIntFieldUpdateOperationsInput | bigint | number
+    currentHp?: BigIntFieldUpdateOperationsInput | bigint | number
+    defeatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    milestoneClaims?: WeeklyTitanMilestoneClaimUpdateManyWithoutTitanNestedInput
+  }
+
+  export type WeeklyTitanUncheckedUpdateWithoutAttemptsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    weekKey?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    themeGod?: EnumGodNameFieldUpdateOperationsInput | $Enums.GodName
+    maxHp?: BigIntFieldUpdateOperationsInput | bigint | number
+    currentHp?: BigIntFieldUpdateOperationsInput | bigint | number
+    defeatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    milestoneClaims?: WeeklyTitanMilestoneClaimUncheckedUpdateManyWithoutTitanNestedInput
+  }
+
+  export type BruteUpsertWithoutTitanAttemptsInput = {
+    update: XOR<BruteUpdateWithoutTitanAttemptsInput, BruteUncheckedUpdateWithoutTitanAttemptsInput>
+    create: XOR<BruteCreateWithoutTitanAttemptsInput, BruteUncheckedCreateWithoutTitanAttemptsInput>
+    where?: BruteWhereInput
+  }
+
+  export type BruteUpdateToOneWithWhereWithoutTitanAttemptsInput = {
+    where?: BruteWhereInput
+    data: XOR<BruteUpdateWithoutTitanAttemptsInput, BruteUncheckedUpdateWithoutTitanAttemptsInput>
+  }
+
+  export type BruteUpdateWithoutTitanAttemptsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    nameLower?: StringFieldUpdateOperationsInput | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    willBeDeletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    deletionReason?: NullableStringFieldUpdateOperationsInput | string | null
+    destinyPath?: BruteUpdatedestinyPathInput | $Enums.DestinyChoiceSide[]
+    previousDestinyPath?: BruteUpdatepreviousDestinyPathInput | $Enums.DestinyChoiceSide[]
+    level?: IntFieldUpdateOperationsInput | number
+    xp?: IntFieldUpdateOperationsInput | number
+    hpStat?: IntFieldUpdateOperationsInput | number
+    hpModifier?: FloatFieldUpdateOperationsInput | number
+    hpValue?: IntFieldUpdateOperationsInput | number
+    strengthStat?: IntFieldUpdateOperationsInput | number
+    strengthModifier?: FloatFieldUpdateOperationsInput | number
+    strengthValue?: IntFieldUpdateOperationsInput | number
+    agilityStat?: IntFieldUpdateOperationsInput | number
+    agilityModifier?: FloatFieldUpdateOperationsInput | number
+    agilityValue?: IntFieldUpdateOperationsInput | number
+    speedStat?: IntFieldUpdateOperationsInput | number
+    speedModifier?: FloatFieldUpdateOperationsInput | number
+    speedValue?: IntFieldUpdateOperationsInput | number
+    ranking?: IntFieldUpdateOperationsInput | number
+    gender?: EnumGenderFieldUpdateOperationsInput | $Enums.Gender
+    body?: StringFieldUpdateOperationsInput | string
+    colors?: StringFieldUpdateOperationsInput | string
+    weapons?: BruteUpdateweaponsInput | $Enums.WeaponName[]
+    weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
+    skills?: BruteUpdateskillsInput | $Enums.SkillName[]
+    pets?: BruteUpdatepetsInput | $Enums.PetName[]
+    activeGod?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
+    supremeSkill?: NullableStringFieldUpdateOperationsInput | string | null
+    isGodState?: BoolFieldUpdateOperationsInput | boolean
+    isFallenGod?: BoolFieldUpdateOperationsInput | boolean
+    fallenGodRitualWins?: IntFieldUpdateOperationsInput | number
+    lastActiveAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    ascensions?: IntFieldUpdateOperationsInput | number
+    ascendedWeapons?: BruteUpdateascendedWeaponsInput | $Enums.WeaponName[]
+    ascendedSkills?: BruteUpdateascendedSkillsInput | $Enums.SkillName[]
+    ascendedPets?: BruteUpdateascendedPetsInput | $Enums.PetName[]
+    pupilsCount?: IntFieldUpdateOperationsInput | number
+    registeredForTournament?: BoolFieldUpdateOperationsInput | boolean
+    nextTournamentDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    currentTournamentDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    currentTournamentStepWatched?: NullableIntFieldUpdateOperationsInput | number | null
+    globalTournamentWatchedDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    globalTournamentRoundWatched?: NullableIntFieldUpdateOperationsInput | number | null
+    eventTournamentWatchedDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    eventTournamentRoundWatched?: NullableIntFieldUpdateOperationsInput | number | null
+    lastFight?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastFightAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    fightsLeft?: IntFieldUpdateOperationsInput | number
+    victories?: IntFieldUpdateOperationsInput | number
+    losses?: IntFieldUpdateOperationsInput | number
+    rankedRating?: IntFieldUpdateOperationsInput | number
+    rankedWins?: IntFieldUpdateOperationsInput | number
+    rankedLosses?: IntFieldUpdateOperationsInput | number
+    rankedPeakRating?: IntFieldUpdateOperationsInput | number
+    equippedTitle?: NullableStringFieldUpdateOperationsInput | string | null
+    unlockedTitles?: BruteUpdateunlockedTitlesInput | string[]
+    opponentsGeneratedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    canRankUpSince?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    favorite?: BoolFieldUpdateOperationsInput | boolean
+    tournamentWins?: IntFieldUpdateOperationsInput | number
+    resets?: IntFieldUpdateOperationsInput | number
+    user?: UserUpdateOneWithoutBrutesNestedInput
+    brutePets?: BrutePetUpdateManyWithoutBruteNestedInput
+    godProgress?: BruteGodProgressUpdateManyWithoutBruteNestedInput
+    master?: BruteUpdateOneWithoutPupilsNestedInput
+    pupils?: BruteUpdateManyWithoutMasterNestedInput
+    clan?: ClanUpdateOneWithoutBrutesNestedInput
+    fights?: FightUpdateManyWithoutBrute1NestedInput
+    fightsAsAdversary?: FightUpdateManyWithoutBrute2NestedInput
+    logs?: LogUpdateManyWithoutCurrentBruteNestedInput
+    destinyChoices?: DestinyChoiceUpdateManyWithoutBruteNestedInput
+    levelUpOffers?: LevelUpOfferUpdateManyWithoutBruteNestedInput
+    workSessions?: BruteWorkSessionUpdateManyWithoutBruteNestedInput
+    tournaments?: TournamentUpdateManyWithoutParticipantsNestedInput
+    opponents?: BruteUpdateManyWithoutOpponentOfNestedInput
+    opponentOf?: BruteUpdateManyWithoutOpponentsNestedInput
+    achievements?: AchievementUpdateManyWithoutBruteNestedInput
+    titles?: TitleProgressUpdateManyWithoutBruteNestedInput
+    reports?: BruteReportUpdateManyWithoutBruteNestedInput
+    masterOfClan?: ClanUpdateOneWithoutMasterNestedInput
+    clanPosts?: ClanPostUpdateManyWithoutAuthorNestedInput
+    wantToJoinClan?: ClanUpdateOneWithoutJoinRequestsNestedInput
+    threads?: ClanThreadUpdateManyWithoutCreatorNestedInput
+    inventory?: InventoryItemUpdateManyWithoutBruteNestedInput
+    tournamentAchievements?: TournamentAchievementUpdateManyWithoutBruteNestedInput
+    tournamentXps?: TournamentXpUpdateManyWithoutBruteNestedInput
+    startingStats?: BruteStartingStatsUpdateOneWithoutBruteNestedInput
+    damageOnBosses?: BossDamageUpdateManyWithoutBruteNestedInput
+    followers?: UserUpdateManyWithoutFollowingNestedInput
+    inClanWarAttackerFighters?: ClanWarFightersUpdateManyWithoutAttackersNestedInput
+    inClanWarDefenderFighters?: ClanWarFightersUpdateManyWithoutDefendersNestedInput
+    event?: EventUpdateOneWithoutBrutesNestedInput
+    wonEvents?: EventUpdateManyWithoutWinnerNestedInput
+    userlogs?: UserLogUpdateManyWithoutBruteNestedInput
+    clanRole?: ClanRoleUpdateOneWithoutBrutesNestedInput
+    unlockedColors?: UnlockedColorsUpdateManyWithoutBruteNestedInput
+    bruteRanking?: BruteRankingUpdateOneWithoutBruteNestedInput
+    stats?: BruteStatsUpdateManyWithoutBruteNestedInput
+    levelUpStats?: BruteLevelUpStatUpdateManyWithoutBruteNestedInput
+  }
+
+  export type BruteUncheckedUpdateWithoutTitanAttemptsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    nameLower?: StringFieldUpdateOperationsInput | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    willBeDeletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    deletionReason?: NullableStringFieldUpdateOperationsInput | string | null
+    destinyPath?: BruteUpdatedestinyPathInput | $Enums.DestinyChoiceSide[]
+    previousDestinyPath?: BruteUpdatepreviousDestinyPathInput | $Enums.DestinyChoiceSide[]
+    level?: IntFieldUpdateOperationsInput | number
+    xp?: IntFieldUpdateOperationsInput | number
+    hpStat?: IntFieldUpdateOperationsInput | number
+    hpModifier?: FloatFieldUpdateOperationsInput | number
+    hpValue?: IntFieldUpdateOperationsInput | number
+    strengthStat?: IntFieldUpdateOperationsInput | number
+    strengthModifier?: FloatFieldUpdateOperationsInput | number
+    strengthValue?: IntFieldUpdateOperationsInput | number
+    agilityStat?: IntFieldUpdateOperationsInput | number
+    agilityModifier?: FloatFieldUpdateOperationsInput | number
+    agilityValue?: IntFieldUpdateOperationsInput | number
+    speedStat?: IntFieldUpdateOperationsInput | number
+    speedModifier?: FloatFieldUpdateOperationsInput | number
+    speedValue?: IntFieldUpdateOperationsInput | number
+    ranking?: IntFieldUpdateOperationsInput | number
+    gender?: EnumGenderFieldUpdateOperationsInput | $Enums.Gender
+    userId?: NullableStringFieldUpdateOperationsInput | string | null
+    body?: StringFieldUpdateOperationsInput | string
+    colors?: StringFieldUpdateOperationsInput | string
+    weapons?: BruteUpdateweaponsInput | $Enums.WeaponName[]
+    weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
+    skills?: BruteUpdateskillsInput | $Enums.SkillName[]
+    pets?: BruteUpdatepetsInput | $Enums.PetName[]
+    activeGod?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
+    supremeSkill?: NullableStringFieldUpdateOperationsInput | string | null
+    isGodState?: BoolFieldUpdateOperationsInput | boolean
+    isFallenGod?: BoolFieldUpdateOperationsInput | boolean
+    fallenGodRitualWins?: IntFieldUpdateOperationsInput | number
+    lastActiveAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    ascensions?: IntFieldUpdateOperationsInput | number
+    ascendedWeapons?: BruteUpdateascendedWeaponsInput | $Enums.WeaponName[]
+    ascendedSkills?: BruteUpdateascendedSkillsInput | $Enums.SkillName[]
+    ascendedPets?: BruteUpdateascendedPetsInput | $Enums.PetName[]
+    masterId?: NullableStringFieldUpdateOperationsInput | string | null
+    pupilsCount?: IntFieldUpdateOperationsInput | number
+    clanId?: NullableStringFieldUpdateOperationsInput | string | null
+    registeredForTournament?: BoolFieldUpdateOperationsInput | boolean
+    nextTournamentDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    currentTournamentDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    currentTournamentStepWatched?: NullableIntFieldUpdateOperationsInput | number | null
+    globalTournamentWatchedDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    globalTournamentRoundWatched?: NullableIntFieldUpdateOperationsInput | number | null
+    eventTournamentWatchedDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    eventTournamentRoundWatched?: NullableIntFieldUpdateOperationsInput | number | null
+    lastFight?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastFightAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    fightsLeft?: IntFieldUpdateOperationsInput | number
+    victories?: IntFieldUpdateOperationsInput | number
+    losses?: IntFieldUpdateOperationsInput | number
+    rankedRating?: IntFieldUpdateOperationsInput | number
+    rankedWins?: IntFieldUpdateOperationsInput | number
+    rankedLosses?: IntFieldUpdateOperationsInput | number
+    rankedPeakRating?: IntFieldUpdateOperationsInput | number
+    equippedTitle?: NullableStringFieldUpdateOperationsInput | string | null
+    unlockedTitles?: BruteUpdateunlockedTitlesInput | string[]
+    opponentsGeneratedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    canRankUpSince?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    favorite?: BoolFieldUpdateOperationsInput | boolean
+    wantToJoinClanId?: NullableStringFieldUpdateOperationsInput | string | null
+    tournamentWins?: IntFieldUpdateOperationsInput | number
+    eventId?: NullableStringFieldUpdateOperationsInput | string | null
+    resets?: IntFieldUpdateOperationsInput | number
+    clanRoleId?: NullableStringFieldUpdateOperationsInput | string | null
+    brutePets?: BrutePetUncheckedUpdateManyWithoutBruteNestedInput
+    godProgress?: BruteGodProgressUncheckedUpdateManyWithoutBruteNestedInput
+    pupils?: BruteUncheckedUpdateManyWithoutMasterNestedInput
+    fights?: FightUncheckedUpdateManyWithoutBrute1NestedInput
+    fightsAsAdversary?: FightUncheckedUpdateManyWithoutBrute2NestedInput
+    logs?: LogUncheckedUpdateManyWithoutCurrentBruteNestedInput
+    destinyChoices?: DestinyChoiceUncheckedUpdateManyWithoutBruteNestedInput
+    levelUpOffers?: LevelUpOfferUncheckedUpdateManyWithoutBruteNestedInput
+    workSessions?: BruteWorkSessionUncheckedUpdateManyWithoutBruteNestedInput
+    tournaments?: TournamentUncheckedUpdateManyWithoutParticipantsNestedInput
+    opponents?: BruteUncheckedUpdateManyWithoutOpponentOfNestedInput
+    opponentOf?: BruteUncheckedUpdateManyWithoutOpponentsNestedInput
+    achievements?: AchievementUncheckedUpdateManyWithoutBruteNestedInput
+    titles?: TitleProgressUncheckedUpdateManyWithoutBruteNestedInput
+    reports?: BruteReportUncheckedUpdateManyWithoutBruteNestedInput
+    masterOfClan?: ClanUncheckedUpdateOneWithoutMasterNestedInput
+    clanPosts?: ClanPostUncheckedUpdateManyWithoutAuthorNestedInput
+    threads?: ClanThreadUncheckedUpdateManyWithoutCreatorNestedInput
+    inventory?: InventoryItemUncheckedUpdateManyWithoutBruteNestedInput
+    tournamentAchievements?: TournamentAchievementUncheckedUpdateManyWithoutBruteNestedInput
+    tournamentXps?: TournamentXpUncheckedUpdateManyWithoutBruteNestedInput
+    startingStats?: BruteStartingStatsUncheckedUpdateOneWithoutBruteNestedInput
+    damageOnBosses?: BossDamageUncheckedUpdateManyWithoutBruteNestedInput
+    followers?: UserUncheckedUpdateManyWithoutFollowingNestedInput
+    inClanWarAttackerFighters?: ClanWarFightersUncheckedUpdateManyWithoutAttackersNestedInput
+    inClanWarDefenderFighters?: ClanWarFightersUncheckedUpdateManyWithoutDefendersNestedInput
+    wonEvents?: EventUncheckedUpdateManyWithoutWinnerNestedInput
+    userlogs?: UserLogUncheckedUpdateManyWithoutBruteNestedInput
+    unlockedColors?: UnlockedColorsUncheckedUpdateManyWithoutBruteNestedInput
+    bruteRanking?: BruteRankingUncheckedUpdateOneWithoutBruteNestedInput
+    stats?: BruteStatsUncheckedUpdateManyWithoutBruteNestedInput
+    levelUpStats?: BruteLevelUpStatUncheckedUpdateManyWithoutBruteNestedInput
+  }
+
+  export type WeeklyTitanCreateWithoutMilestoneClaimsInput = {
+    id?: string
+    weekKey: string
+    name: string
+    themeGod: $Enums.GodName
+    maxHp: bigint | number
+    currentHp: bigint | number
+    defeatedAt?: Date | string | null
+    createdAt?: Date | string
+    attempts?: WeeklyTitanAttemptCreateNestedManyWithoutTitanInput
+  }
+
+  export type WeeklyTitanUncheckedCreateWithoutMilestoneClaimsInput = {
+    id?: string
+    weekKey: string
+    name: string
+    themeGod: $Enums.GodName
+    maxHp: bigint | number
+    currentHp: bigint | number
+    defeatedAt?: Date | string | null
+    createdAt?: Date | string
+    attempts?: WeeklyTitanAttemptUncheckedCreateNestedManyWithoutTitanInput
+  }
+
+  export type WeeklyTitanCreateOrConnectWithoutMilestoneClaimsInput = {
+    where: WeeklyTitanWhereUniqueInput
+    create: XOR<WeeklyTitanCreateWithoutMilestoneClaimsInput, WeeklyTitanUncheckedCreateWithoutMilestoneClaimsInput>
+  }
+
+  export type UserCreateWithoutTitanMilestoneClaimsInput = {
+    id: string
+    appealReference?: string
+    lang?: $Enums.Lang
+    name: string
+    username?: string | null
+    email?: string | null
+    passwordHash?: string | null
+    admin?: boolean
+    moderator?: boolean
+    bruteLimit?: number
+    gold?: number
+    diamonds?: number
+    loginStreak?: number
+    lastStreakClaimDate?: string | null
+    activeCellTheme?: string
+    unlockedCellThemes?: UserCreateunlockedCellThemesInput | string[]
+    fightSpeed?: number
+    backgroundMusic?: boolean
+    dinorpgDone?: Date | string | null
+    ips?: UserCreateipsInput | string[]
+    fingerprints?: UserCreatefingerprintsInput | string[]
+    browserIds?: UserCreatebrowserIdsInput | string[]
+    createdAt?: Date | string
+    bannedAt?: Date | string | null
+    banReason?: string | null
+    banAppealCode?: string | null
+    displayVersusPage?: boolean
+    alwaysDisplayScrubber?: boolean
+    displayOpponentDetails?: boolean
+    transferedBrutesCount?: number
+    termsAccepted?: boolean
+    lastSeen?: Date | string
+    accountObservations?: AccountObservationCreateNestedManyWithoutUserInput
+    accountActivitySamples?: AccountActivitySampleCreateNestedManyWithoutUserInput
+    sharedBrowserExemptions?: SharedBrowserExemptionCreateNestedManyWithoutUserInput
+    brutes?: BruteCreateNestedManyWithoutUserInput
+    achievements?: AchievementCreateNestedManyWithoutUserInput
+    pendingAchievements?: TournamentAchievementCreateNestedManyWithoutUserInput
+    titles?: TitleProgressCreateNestedManyWithoutUserInput
+    reports?: BruteReportCreateNestedManyWithoutUsersInput
+    tournamentGolds?: TournamentGoldCreateNestedManyWithoutUserInput
+    inventory?: InventoryItemCreateNestedManyWithoutUserInput
+    favoriteFights?: FightCreateNestedManyWithoutFavoritedByInput
+    following?: BruteCreateNestedManyWithoutFollowersInput
+    notifications?: NotificationCreateNestedManyWithoutUserInput
+    reportsHandled?: BruteReportCreateNestedManyWithoutHandlerInput
+    logs?: UserLogCreateNestedManyWithoutUserInput
+    stats?: UserStatsCreateNestedManyWithoutUserInput
+    levelUpStats?: UserLevelUpStatCreateNestedManyWithoutUserInput
+    currencyTransactions?: CurrencyTransactionCreateNestedManyWithoutUserInput
+    dailyMissions?: UserDailyMissionCreateNestedManyWithoutUserInput
+    sharedBrowser?: SharedBrowserCreateNestedOneWithoutUsersInput
+  }
+
+  export type UserUncheckedCreateWithoutTitanMilestoneClaimsInput = {
+    id: string
+    appealReference?: string
+    lang?: $Enums.Lang
+    name: string
+    username?: string | null
+    email?: string | null
+    passwordHash?: string | null
+    admin?: boolean
+    moderator?: boolean
+    bruteLimit?: number
+    gold?: number
+    diamonds?: number
+    loginStreak?: number
+    lastStreakClaimDate?: string | null
+    activeCellTheme?: string
+    unlockedCellThemes?: UserCreateunlockedCellThemesInput | string[]
+    fightSpeed?: number
+    backgroundMusic?: boolean
+    dinorpgDone?: Date | string | null
+    ips?: UserCreateipsInput | string[]
+    fingerprints?: UserCreatefingerprintsInput | string[]
+    browserIds?: UserCreatebrowserIdsInput | string[]
+    createdAt?: Date | string
+    bannedAt?: Date | string | null
+    banReason?: string | null
+    banAppealCode?: string | null
+    displayVersusPage?: boolean
+    alwaysDisplayScrubber?: boolean
+    displayOpponentDetails?: boolean
+    transferedBrutesCount?: number
+    termsAccepted?: boolean
+    lastSeen?: Date | string
+    sharedBrowserId?: string | null
+    accountObservations?: AccountObservationUncheckedCreateNestedManyWithoutUserInput
+    accountActivitySamples?: AccountActivitySampleUncheckedCreateNestedManyWithoutUserInput
+    sharedBrowserExemptions?: SharedBrowserExemptionUncheckedCreateNestedManyWithoutUserInput
+    brutes?: BruteUncheckedCreateNestedManyWithoutUserInput
+    achievements?: AchievementUncheckedCreateNestedManyWithoutUserInput
+    pendingAchievements?: TournamentAchievementUncheckedCreateNestedManyWithoutUserInput
+    titles?: TitleProgressUncheckedCreateNestedManyWithoutUserInput
+    reports?: BruteReportUncheckedCreateNestedManyWithoutUsersInput
+    tournamentGolds?: TournamentGoldUncheckedCreateNestedManyWithoutUserInput
+    inventory?: InventoryItemUncheckedCreateNestedManyWithoutUserInput
+    favoriteFights?: FightUncheckedCreateNestedManyWithoutFavoritedByInput
+    following?: BruteUncheckedCreateNestedManyWithoutFollowersInput
+    notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
+    reportsHandled?: BruteReportUncheckedCreateNestedManyWithoutHandlerInput
+    logs?: UserLogUncheckedCreateNestedManyWithoutUserInput
+    stats?: UserStatsUncheckedCreateNestedManyWithoutUserInput
+    levelUpStats?: UserLevelUpStatUncheckedCreateNestedManyWithoutUserInput
+    currencyTransactions?: CurrencyTransactionUncheckedCreateNestedManyWithoutUserInput
+    dailyMissions?: UserDailyMissionUncheckedCreateNestedManyWithoutUserInput
+  }
+
+  export type UserCreateOrConnectWithoutTitanMilestoneClaimsInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutTitanMilestoneClaimsInput, UserUncheckedCreateWithoutTitanMilestoneClaimsInput>
+  }
+
+  export type WeeklyTitanUpsertWithoutMilestoneClaimsInput = {
+    update: XOR<WeeklyTitanUpdateWithoutMilestoneClaimsInput, WeeklyTitanUncheckedUpdateWithoutMilestoneClaimsInput>
+    create: XOR<WeeklyTitanCreateWithoutMilestoneClaimsInput, WeeklyTitanUncheckedCreateWithoutMilestoneClaimsInput>
+    where?: WeeklyTitanWhereInput
+  }
+
+  export type WeeklyTitanUpdateToOneWithWhereWithoutMilestoneClaimsInput = {
+    where?: WeeklyTitanWhereInput
+    data: XOR<WeeklyTitanUpdateWithoutMilestoneClaimsInput, WeeklyTitanUncheckedUpdateWithoutMilestoneClaimsInput>
+  }
+
+  export type WeeklyTitanUpdateWithoutMilestoneClaimsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    weekKey?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    themeGod?: EnumGodNameFieldUpdateOperationsInput | $Enums.GodName
+    maxHp?: BigIntFieldUpdateOperationsInput | bigint | number
+    currentHp?: BigIntFieldUpdateOperationsInput | bigint | number
+    defeatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    attempts?: WeeklyTitanAttemptUpdateManyWithoutTitanNestedInput
+  }
+
+  export type WeeklyTitanUncheckedUpdateWithoutMilestoneClaimsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    weekKey?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    themeGod?: EnumGodNameFieldUpdateOperationsInput | $Enums.GodName
+    maxHp?: BigIntFieldUpdateOperationsInput | bigint | number
+    currentHp?: BigIntFieldUpdateOperationsInput | bigint | number
+    defeatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    attempts?: WeeklyTitanAttemptUncheckedUpdateManyWithoutTitanNestedInput
+  }
+
+  export type UserUpsertWithoutTitanMilestoneClaimsInput = {
+    update: XOR<UserUpdateWithoutTitanMilestoneClaimsInput, UserUncheckedUpdateWithoutTitanMilestoneClaimsInput>
+    create: XOR<UserCreateWithoutTitanMilestoneClaimsInput, UserUncheckedCreateWithoutTitanMilestoneClaimsInput>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutTitanMilestoneClaimsInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutTitanMilestoneClaimsInput, UserUncheckedUpdateWithoutTitanMilestoneClaimsInput>
+  }
+
+  export type UserUpdateWithoutTitanMilestoneClaimsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    appealReference?: StringFieldUpdateOperationsInput | string
+    lang?: EnumLangFieldUpdateOperationsInput | $Enums.Lang
+    name?: StringFieldUpdateOperationsInput | string
+    username?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    passwordHash?: NullableStringFieldUpdateOperationsInput | string | null
+    admin?: BoolFieldUpdateOperationsInput | boolean
+    moderator?: BoolFieldUpdateOperationsInput | boolean
+    bruteLimit?: IntFieldUpdateOperationsInput | number
+    gold?: IntFieldUpdateOperationsInput | number
+    diamonds?: IntFieldUpdateOperationsInput | number
+    loginStreak?: IntFieldUpdateOperationsInput | number
+    lastStreakClaimDate?: NullableStringFieldUpdateOperationsInput | string | null
+    activeCellTheme?: StringFieldUpdateOperationsInput | string
+    unlockedCellThemes?: UserUpdateunlockedCellThemesInput | string[]
+    fightSpeed?: IntFieldUpdateOperationsInput | number
+    backgroundMusic?: BoolFieldUpdateOperationsInput | boolean
+    dinorpgDone?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    ips?: UserUpdateipsInput | string[]
+    fingerprints?: UserUpdatefingerprintsInput | string[]
+    browserIds?: UserUpdatebrowserIdsInput | string[]
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    bannedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    banReason?: NullableStringFieldUpdateOperationsInput | string | null
+    banAppealCode?: NullableStringFieldUpdateOperationsInput | string | null
+    displayVersusPage?: BoolFieldUpdateOperationsInput | boolean
+    alwaysDisplayScrubber?: BoolFieldUpdateOperationsInput | boolean
+    displayOpponentDetails?: BoolFieldUpdateOperationsInput | boolean
+    transferedBrutesCount?: IntFieldUpdateOperationsInput | number
+    termsAccepted?: BoolFieldUpdateOperationsInput | boolean
+    lastSeen?: DateTimeFieldUpdateOperationsInput | Date | string
+    accountObservations?: AccountObservationUpdateManyWithoutUserNestedInput
+    accountActivitySamples?: AccountActivitySampleUpdateManyWithoutUserNestedInput
+    sharedBrowserExemptions?: SharedBrowserExemptionUpdateManyWithoutUserNestedInput
+    brutes?: BruteUpdateManyWithoutUserNestedInput
+    achievements?: AchievementUpdateManyWithoutUserNestedInput
+    pendingAchievements?: TournamentAchievementUpdateManyWithoutUserNestedInput
+    titles?: TitleProgressUpdateManyWithoutUserNestedInput
+    reports?: BruteReportUpdateManyWithoutUsersNestedInput
+    tournamentGolds?: TournamentGoldUpdateManyWithoutUserNestedInput
+    inventory?: InventoryItemUpdateManyWithoutUserNestedInput
+    favoriteFights?: FightUpdateManyWithoutFavoritedByNestedInput
+    following?: BruteUpdateManyWithoutFollowersNestedInput
+    notifications?: NotificationUpdateManyWithoutUserNestedInput
+    reportsHandled?: BruteReportUpdateManyWithoutHandlerNestedInput
+    logs?: UserLogUpdateManyWithoutUserNestedInput
+    stats?: UserStatsUpdateManyWithoutUserNestedInput
+    levelUpStats?: UserLevelUpStatUpdateManyWithoutUserNestedInput
+    currencyTransactions?: CurrencyTransactionUpdateManyWithoutUserNestedInput
+    dailyMissions?: UserDailyMissionUpdateManyWithoutUserNestedInput
+    sharedBrowser?: SharedBrowserUpdateOneWithoutUsersNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutTitanMilestoneClaimsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    appealReference?: StringFieldUpdateOperationsInput | string
+    lang?: EnumLangFieldUpdateOperationsInput | $Enums.Lang
+    name?: StringFieldUpdateOperationsInput | string
+    username?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    passwordHash?: NullableStringFieldUpdateOperationsInput | string | null
+    admin?: BoolFieldUpdateOperationsInput | boolean
+    moderator?: BoolFieldUpdateOperationsInput | boolean
+    bruteLimit?: IntFieldUpdateOperationsInput | number
+    gold?: IntFieldUpdateOperationsInput | number
+    diamonds?: IntFieldUpdateOperationsInput | number
+    loginStreak?: IntFieldUpdateOperationsInput | number
+    lastStreakClaimDate?: NullableStringFieldUpdateOperationsInput | string | null
+    activeCellTheme?: StringFieldUpdateOperationsInput | string
+    unlockedCellThemes?: UserUpdateunlockedCellThemesInput | string[]
+    fightSpeed?: IntFieldUpdateOperationsInput | number
+    backgroundMusic?: BoolFieldUpdateOperationsInput | boolean
+    dinorpgDone?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    ips?: UserUpdateipsInput | string[]
+    fingerprints?: UserUpdatefingerprintsInput | string[]
+    browserIds?: UserUpdatebrowserIdsInput | string[]
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    bannedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    banReason?: NullableStringFieldUpdateOperationsInput | string | null
+    banAppealCode?: NullableStringFieldUpdateOperationsInput | string | null
+    displayVersusPage?: BoolFieldUpdateOperationsInput | boolean
+    alwaysDisplayScrubber?: BoolFieldUpdateOperationsInput | boolean
+    displayOpponentDetails?: BoolFieldUpdateOperationsInput | boolean
+    transferedBrutesCount?: IntFieldUpdateOperationsInput | number
+    termsAccepted?: BoolFieldUpdateOperationsInput | boolean
+    lastSeen?: DateTimeFieldUpdateOperationsInput | Date | string
+    sharedBrowserId?: NullableStringFieldUpdateOperationsInput | string | null
+    accountObservations?: AccountObservationUncheckedUpdateManyWithoutUserNestedInput
+    accountActivitySamples?: AccountActivitySampleUncheckedUpdateManyWithoutUserNestedInput
+    sharedBrowserExemptions?: SharedBrowserExemptionUncheckedUpdateManyWithoutUserNestedInput
+    brutes?: BruteUncheckedUpdateManyWithoutUserNestedInput
+    achievements?: AchievementUncheckedUpdateManyWithoutUserNestedInput
+    pendingAchievements?: TournamentAchievementUncheckedUpdateManyWithoutUserNestedInput
+    titles?: TitleProgressUncheckedUpdateManyWithoutUserNestedInput
+    reports?: BruteReportUncheckedUpdateManyWithoutUsersNestedInput
+    tournamentGolds?: TournamentGoldUncheckedUpdateManyWithoutUserNestedInput
+    inventory?: InventoryItemUncheckedUpdateManyWithoutUserNestedInput
+    favoriteFights?: FightUncheckedUpdateManyWithoutFavoritedByNestedInput
+    following?: BruteUncheckedUpdateManyWithoutFollowersNestedInput
+    notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
+    reportsHandled?: BruteReportUncheckedUpdateManyWithoutHandlerNestedInput
+    logs?: UserLogUncheckedUpdateManyWithoutUserNestedInput
+    stats?: UserStatsUncheckedUpdateManyWithoutUserNestedInput
+    levelUpStats?: UserLevelUpStatUncheckedUpdateManyWithoutUserNestedInput
+    currencyTransactions?: CurrencyTransactionUncheckedUpdateManyWithoutUserNestedInput
+    dailyMissions?: UserDailyMissionUncheckedUpdateManyWithoutUserNestedInput
+  }
+
+  export type BruteCreateWithoutWorkSessionsInput = {
+    id?: string
+    name: string
+    nameLower?: string
+    deletedAt?: Date | string | null
+    createdAt?: Date | string
+    willBeDeletedAt?: Date | string | null
+    deletionReason?: string | null
+    destinyPath?: BruteCreatedestinyPathInput | $Enums.DestinyChoiceSide[]
+    previousDestinyPath?: BruteCreatepreviousDestinyPathInput | $Enums.DestinyChoiceSide[]
+    level?: number
+    xp?: number
+    hpStat?: number
+    hpModifier?: number
+    hpValue?: number
+    strengthStat?: number
+    strengthModifier?: number
+    strengthValue?: number
+    agilityStat?: number
+    agilityModifier?: number
+    agilityValue?: number
+    speedStat?: number
+    speedModifier?: number
+    speedValue?: number
+    ranking?: number
+    gender: $Enums.Gender
+    body?: string
+    colors?: string
+    weapons?: BruteCreateweaponsInput | $Enums.WeaponName[]
+    weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
+    skills?: BruteCreateskillsInput | $Enums.SkillName[]
+    pets?: BruteCreatepetsInput | $Enums.PetName[]
+    activeGod?: $Enums.GodName | null
+    supremeSkill?: string | null
+    isGodState?: boolean
+    isFallenGod?: boolean
+    fallenGodRitualWins?: number
+    lastActiveAt?: Date | string
+    ascensions?: number
+    ascendedWeapons?: BruteCreateascendedWeaponsInput | $Enums.WeaponName[]
+    ascendedSkills?: BruteCreateascendedSkillsInput | $Enums.SkillName[]
+    ascendedPets?: BruteCreateascendedPetsInput | $Enums.PetName[]
+    pupilsCount?: number
+    registeredForTournament?: boolean
+    nextTournamentDate?: Date | string | null
+    currentTournamentDate?: Date | string | null
+    currentTournamentStepWatched?: number | null
+    globalTournamentWatchedDate?: Date | string | null
+    globalTournamentRoundWatched?: number | null
+    eventTournamentWatchedDate?: Date | string | null
+    eventTournamentRoundWatched?: number | null
+    lastFight?: Date | string | null
+    lastFightAt?: Date | string | null
+    fightsLeft?: number
+    victories?: number
+    losses?: number
+    rankedRating?: number
+    rankedWins?: number
+    rankedLosses?: number
+    rankedPeakRating?: number
+    equippedTitle?: string | null
+    unlockedTitles?: BruteCreateunlockedTitlesInput | string[]
+    opponentsGeneratedAt?: Date | string | null
+    canRankUpSince?: Date | string | null
+    favorite?: boolean
+    tournamentWins?: number
+    resets?: number
+    user?: UserCreateNestedOneWithoutBrutesInput
+    brutePets?: BrutePetCreateNestedManyWithoutBruteInput
+    godProgress?: BruteGodProgressCreateNestedManyWithoutBruteInput
+    master?: BruteCreateNestedOneWithoutPupilsInput
+    pupils?: BruteCreateNestedManyWithoutMasterInput
+    clan?: ClanCreateNestedOneWithoutBrutesInput
+    fights?: FightCreateNestedManyWithoutBrute1Input
+    fightsAsAdversary?: FightCreateNestedManyWithoutBrute2Input
+    logs?: LogCreateNestedManyWithoutCurrentBruteInput
+    destinyChoices?: DestinyChoiceCreateNestedManyWithoutBruteInput
+    levelUpOffers?: LevelUpOfferCreateNestedManyWithoutBruteInput
+    titanAttempts?: WeeklyTitanAttemptCreateNestedManyWithoutBruteInput
+    tournaments?: TournamentCreateNestedManyWithoutParticipantsInput
+    opponents?: BruteCreateNestedManyWithoutOpponentOfInput
+    opponentOf?: BruteCreateNestedManyWithoutOpponentsInput
+    achievements?: AchievementCreateNestedManyWithoutBruteInput
+    titles?: TitleProgressCreateNestedManyWithoutBruteInput
+    reports?: BruteReportCreateNestedManyWithoutBruteInput
+    masterOfClan?: ClanCreateNestedOneWithoutMasterInput
+    clanPosts?: ClanPostCreateNestedManyWithoutAuthorInput
+    wantToJoinClan?: ClanCreateNestedOneWithoutJoinRequestsInput
+    threads?: ClanThreadCreateNestedManyWithoutCreatorInput
+    inventory?: InventoryItemCreateNestedManyWithoutBruteInput
+    tournamentAchievements?: TournamentAchievementCreateNestedManyWithoutBruteInput
+    tournamentXps?: TournamentXpCreateNestedManyWithoutBruteInput
+    startingStats?: BruteStartingStatsCreateNestedOneWithoutBruteInput
+    damageOnBosses?: BossDamageCreateNestedManyWithoutBruteInput
+    followers?: UserCreateNestedManyWithoutFollowingInput
+    inClanWarAttackerFighters?: ClanWarFightersCreateNestedManyWithoutAttackersInput
+    inClanWarDefenderFighters?: ClanWarFightersCreateNestedManyWithoutDefendersInput
+    event?: EventCreateNestedOneWithoutBrutesInput
+    wonEvents?: EventCreateNestedManyWithoutWinnerInput
+    userlogs?: UserLogCreateNestedManyWithoutBruteInput
+    clanRole?: ClanRoleCreateNestedOneWithoutBrutesInput
+    unlockedColors?: UnlockedColorsCreateNestedManyWithoutBruteInput
+    bruteRanking?: BruteRankingCreateNestedOneWithoutBruteInput
+    stats?: BruteStatsCreateNestedManyWithoutBruteInput
+    levelUpStats?: BruteLevelUpStatCreateNestedManyWithoutBruteInput
+  }
+
+  export type BruteUncheckedCreateWithoutWorkSessionsInput = {
+    id?: string
+    name: string
+    nameLower?: string
+    deletedAt?: Date | string | null
+    createdAt?: Date | string
+    willBeDeletedAt?: Date | string | null
+    deletionReason?: string | null
+    destinyPath?: BruteCreatedestinyPathInput | $Enums.DestinyChoiceSide[]
+    previousDestinyPath?: BruteCreatepreviousDestinyPathInput | $Enums.DestinyChoiceSide[]
+    level?: number
+    xp?: number
+    hpStat?: number
+    hpModifier?: number
+    hpValue?: number
+    strengthStat?: number
+    strengthModifier?: number
+    strengthValue?: number
+    agilityStat?: number
+    agilityModifier?: number
+    agilityValue?: number
+    speedStat?: number
+    speedModifier?: number
+    speedValue?: number
+    ranking?: number
+    gender: $Enums.Gender
+    userId?: string | null
+    body?: string
+    colors?: string
+    weapons?: BruteCreateweaponsInput | $Enums.WeaponName[]
+    weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
+    skills?: BruteCreateskillsInput | $Enums.SkillName[]
+    pets?: BruteCreatepetsInput | $Enums.PetName[]
+    activeGod?: $Enums.GodName | null
+    supremeSkill?: string | null
+    isGodState?: boolean
+    isFallenGod?: boolean
+    fallenGodRitualWins?: number
+    lastActiveAt?: Date | string
+    ascensions?: number
+    ascendedWeapons?: BruteCreateascendedWeaponsInput | $Enums.WeaponName[]
+    ascendedSkills?: BruteCreateascendedSkillsInput | $Enums.SkillName[]
+    ascendedPets?: BruteCreateascendedPetsInput | $Enums.PetName[]
+    masterId?: string | null
+    pupilsCount?: number
+    clanId?: string | null
+    registeredForTournament?: boolean
+    nextTournamentDate?: Date | string | null
+    currentTournamentDate?: Date | string | null
+    currentTournamentStepWatched?: number | null
+    globalTournamentWatchedDate?: Date | string | null
+    globalTournamentRoundWatched?: number | null
+    eventTournamentWatchedDate?: Date | string | null
+    eventTournamentRoundWatched?: number | null
+    lastFight?: Date | string | null
+    lastFightAt?: Date | string | null
+    fightsLeft?: number
+    victories?: number
+    losses?: number
+    rankedRating?: number
+    rankedWins?: number
+    rankedLosses?: number
+    rankedPeakRating?: number
+    equippedTitle?: string | null
+    unlockedTitles?: BruteCreateunlockedTitlesInput | string[]
+    opponentsGeneratedAt?: Date | string | null
+    canRankUpSince?: Date | string | null
+    favorite?: boolean
+    wantToJoinClanId?: string | null
+    tournamentWins?: number
+    eventId?: string | null
+    resets?: number
+    clanRoleId?: string | null
+    brutePets?: BrutePetUncheckedCreateNestedManyWithoutBruteInput
+    godProgress?: BruteGodProgressUncheckedCreateNestedManyWithoutBruteInput
+    pupils?: BruteUncheckedCreateNestedManyWithoutMasterInput
+    fights?: FightUncheckedCreateNestedManyWithoutBrute1Input
+    fightsAsAdversary?: FightUncheckedCreateNestedManyWithoutBrute2Input
+    logs?: LogUncheckedCreateNestedManyWithoutCurrentBruteInput
+    destinyChoices?: DestinyChoiceUncheckedCreateNestedManyWithoutBruteInput
+    levelUpOffers?: LevelUpOfferUncheckedCreateNestedManyWithoutBruteInput
+    titanAttempts?: WeeklyTitanAttemptUncheckedCreateNestedManyWithoutBruteInput
+    tournaments?: TournamentUncheckedCreateNestedManyWithoutParticipantsInput
+    opponents?: BruteUncheckedCreateNestedManyWithoutOpponentOfInput
+    opponentOf?: BruteUncheckedCreateNestedManyWithoutOpponentsInput
+    achievements?: AchievementUncheckedCreateNestedManyWithoutBruteInput
+    titles?: TitleProgressUncheckedCreateNestedManyWithoutBruteInput
+    reports?: BruteReportUncheckedCreateNestedManyWithoutBruteInput
+    masterOfClan?: ClanUncheckedCreateNestedOneWithoutMasterInput
+    clanPosts?: ClanPostUncheckedCreateNestedManyWithoutAuthorInput
+    threads?: ClanThreadUncheckedCreateNestedManyWithoutCreatorInput
+    inventory?: InventoryItemUncheckedCreateNestedManyWithoutBruteInput
+    tournamentAchievements?: TournamentAchievementUncheckedCreateNestedManyWithoutBruteInput
+    tournamentXps?: TournamentXpUncheckedCreateNestedManyWithoutBruteInput
+    startingStats?: BruteStartingStatsUncheckedCreateNestedOneWithoutBruteInput
+    damageOnBosses?: BossDamageUncheckedCreateNestedManyWithoutBruteInput
+    followers?: UserUncheckedCreateNestedManyWithoutFollowingInput
+    inClanWarAttackerFighters?: ClanWarFightersUncheckedCreateNestedManyWithoutAttackersInput
+    inClanWarDefenderFighters?: ClanWarFightersUncheckedCreateNestedManyWithoutDefendersInput
+    wonEvents?: EventUncheckedCreateNestedManyWithoutWinnerInput
+    userlogs?: UserLogUncheckedCreateNestedManyWithoutBruteInput
+    unlockedColors?: UnlockedColorsUncheckedCreateNestedManyWithoutBruteInput
+    bruteRanking?: BruteRankingUncheckedCreateNestedOneWithoutBruteInput
+    stats?: BruteStatsUncheckedCreateNestedManyWithoutBruteInput
+    levelUpStats?: BruteLevelUpStatUncheckedCreateNestedManyWithoutBruteInput
+  }
+
+  export type BruteCreateOrConnectWithoutWorkSessionsInput = {
+    where: BruteWhereUniqueInput
+    create: XOR<BruteCreateWithoutWorkSessionsInput, BruteUncheckedCreateWithoutWorkSessionsInput>
+  }
+
+  export type BruteUpsertWithoutWorkSessionsInput = {
+    update: XOR<BruteUpdateWithoutWorkSessionsInput, BruteUncheckedUpdateWithoutWorkSessionsInput>
+    create: XOR<BruteCreateWithoutWorkSessionsInput, BruteUncheckedCreateWithoutWorkSessionsInput>
+    where?: BruteWhereInput
+  }
+
+  export type BruteUpdateToOneWithWhereWithoutWorkSessionsInput = {
+    where?: BruteWhereInput
+    data: XOR<BruteUpdateWithoutWorkSessionsInput, BruteUncheckedUpdateWithoutWorkSessionsInput>
+  }
+
+  export type BruteUpdateWithoutWorkSessionsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    nameLower?: StringFieldUpdateOperationsInput | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    willBeDeletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    deletionReason?: NullableStringFieldUpdateOperationsInput | string | null
+    destinyPath?: BruteUpdatedestinyPathInput | $Enums.DestinyChoiceSide[]
+    previousDestinyPath?: BruteUpdatepreviousDestinyPathInput | $Enums.DestinyChoiceSide[]
+    level?: IntFieldUpdateOperationsInput | number
+    xp?: IntFieldUpdateOperationsInput | number
+    hpStat?: IntFieldUpdateOperationsInput | number
+    hpModifier?: FloatFieldUpdateOperationsInput | number
+    hpValue?: IntFieldUpdateOperationsInput | number
+    strengthStat?: IntFieldUpdateOperationsInput | number
+    strengthModifier?: FloatFieldUpdateOperationsInput | number
+    strengthValue?: IntFieldUpdateOperationsInput | number
+    agilityStat?: IntFieldUpdateOperationsInput | number
+    agilityModifier?: FloatFieldUpdateOperationsInput | number
+    agilityValue?: IntFieldUpdateOperationsInput | number
+    speedStat?: IntFieldUpdateOperationsInput | number
+    speedModifier?: FloatFieldUpdateOperationsInput | number
+    speedValue?: IntFieldUpdateOperationsInput | number
+    ranking?: IntFieldUpdateOperationsInput | number
+    gender?: EnumGenderFieldUpdateOperationsInput | $Enums.Gender
+    body?: StringFieldUpdateOperationsInput | string
+    colors?: StringFieldUpdateOperationsInput | string
+    weapons?: BruteUpdateweaponsInput | $Enums.WeaponName[]
+    weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
+    skills?: BruteUpdateskillsInput | $Enums.SkillName[]
+    pets?: BruteUpdatepetsInput | $Enums.PetName[]
+    activeGod?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
+    supremeSkill?: NullableStringFieldUpdateOperationsInput | string | null
+    isGodState?: BoolFieldUpdateOperationsInput | boolean
+    isFallenGod?: BoolFieldUpdateOperationsInput | boolean
+    fallenGodRitualWins?: IntFieldUpdateOperationsInput | number
+    lastActiveAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    ascensions?: IntFieldUpdateOperationsInput | number
+    ascendedWeapons?: BruteUpdateascendedWeaponsInput | $Enums.WeaponName[]
+    ascendedSkills?: BruteUpdateascendedSkillsInput | $Enums.SkillName[]
+    ascendedPets?: BruteUpdateascendedPetsInput | $Enums.PetName[]
+    pupilsCount?: IntFieldUpdateOperationsInput | number
+    registeredForTournament?: BoolFieldUpdateOperationsInput | boolean
+    nextTournamentDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    currentTournamentDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    currentTournamentStepWatched?: NullableIntFieldUpdateOperationsInput | number | null
+    globalTournamentWatchedDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    globalTournamentRoundWatched?: NullableIntFieldUpdateOperationsInput | number | null
+    eventTournamentWatchedDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    eventTournamentRoundWatched?: NullableIntFieldUpdateOperationsInput | number | null
+    lastFight?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastFightAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    fightsLeft?: IntFieldUpdateOperationsInput | number
+    victories?: IntFieldUpdateOperationsInput | number
+    losses?: IntFieldUpdateOperationsInput | number
+    rankedRating?: IntFieldUpdateOperationsInput | number
+    rankedWins?: IntFieldUpdateOperationsInput | number
+    rankedLosses?: IntFieldUpdateOperationsInput | number
+    rankedPeakRating?: IntFieldUpdateOperationsInput | number
+    equippedTitle?: NullableStringFieldUpdateOperationsInput | string | null
+    unlockedTitles?: BruteUpdateunlockedTitlesInput | string[]
+    opponentsGeneratedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    canRankUpSince?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    favorite?: BoolFieldUpdateOperationsInput | boolean
+    tournamentWins?: IntFieldUpdateOperationsInput | number
+    resets?: IntFieldUpdateOperationsInput | number
+    user?: UserUpdateOneWithoutBrutesNestedInput
+    brutePets?: BrutePetUpdateManyWithoutBruteNestedInput
+    godProgress?: BruteGodProgressUpdateManyWithoutBruteNestedInput
+    master?: BruteUpdateOneWithoutPupilsNestedInput
+    pupils?: BruteUpdateManyWithoutMasterNestedInput
+    clan?: ClanUpdateOneWithoutBrutesNestedInput
+    fights?: FightUpdateManyWithoutBrute1NestedInput
+    fightsAsAdversary?: FightUpdateManyWithoutBrute2NestedInput
+    logs?: LogUpdateManyWithoutCurrentBruteNestedInput
+    destinyChoices?: DestinyChoiceUpdateManyWithoutBruteNestedInput
+    levelUpOffers?: LevelUpOfferUpdateManyWithoutBruteNestedInput
+    titanAttempts?: WeeklyTitanAttemptUpdateManyWithoutBruteNestedInput
+    tournaments?: TournamentUpdateManyWithoutParticipantsNestedInput
+    opponents?: BruteUpdateManyWithoutOpponentOfNestedInput
+    opponentOf?: BruteUpdateManyWithoutOpponentsNestedInput
+    achievements?: AchievementUpdateManyWithoutBruteNestedInput
+    titles?: TitleProgressUpdateManyWithoutBruteNestedInput
+    reports?: BruteReportUpdateManyWithoutBruteNestedInput
+    masterOfClan?: ClanUpdateOneWithoutMasterNestedInput
+    clanPosts?: ClanPostUpdateManyWithoutAuthorNestedInput
+    wantToJoinClan?: ClanUpdateOneWithoutJoinRequestsNestedInput
+    threads?: ClanThreadUpdateManyWithoutCreatorNestedInput
+    inventory?: InventoryItemUpdateManyWithoutBruteNestedInput
+    tournamentAchievements?: TournamentAchievementUpdateManyWithoutBruteNestedInput
+    tournamentXps?: TournamentXpUpdateManyWithoutBruteNestedInput
+    startingStats?: BruteStartingStatsUpdateOneWithoutBruteNestedInput
+    damageOnBosses?: BossDamageUpdateManyWithoutBruteNestedInput
+    followers?: UserUpdateManyWithoutFollowingNestedInput
+    inClanWarAttackerFighters?: ClanWarFightersUpdateManyWithoutAttackersNestedInput
+    inClanWarDefenderFighters?: ClanWarFightersUpdateManyWithoutDefendersNestedInput
+    event?: EventUpdateOneWithoutBrutesNestedInput
+    wonEvents?: EventUpdateManyWithoutWinnerNestedInput
+    userlogs?: UserLogUpdateManyWithoutBruteNestedInput
+    clanRole?: ClanRoleUpdateOneWithoutBrutesNestedInput
+    unlockedColors?: UnlockedColorsUpdateManyWithoutBruteNestedInput
+    bruteRanking?: BruteRankingUpdateOneWithoutBruteNestedInput
+    stats?: BruteStatsUpdateManyWithoutBruteNestedInput
+    levelUpStats?: BruteLevelUpStatUpdateManyWithoutBruteNestedInput
+  }
+
+  export type BruteUncheckedUpdateWithoutWorkSessionsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    nameLower?: StringFieldUpdateOperationsInput | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    willBeDeletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    deletionReason?: NullableStringFieldUpdateOperationsInput | string | null
+    destinyPath?: BruteUpdatedestinyPathInput | $Enums.DestinyChoiceSide[]
+    previousDestinyPath?: BruteUpdatepreviousDestinyPathInput | $Enums.DestinyChoiceSide[]
+    level?: IntFieldUpdateOperationsInput | number
+    xp?: IntFieldUpdateOperationsInput | number
+    hpStat?: IntFieldUpdateOperationsInput | number
+    hpModifier?: FloatFieldUpdateOperationsInput | number
+    hpValue?: IntFieldUpdateOperationsInput | number
+    strengthStat?: IntFieldUpdateOperationsInput | number
+    strengthModifier?: FloatFieldUpdateOperationsInput | number
+    strengthValue?: IntFieldUpdateOperationsInput | number
+    agilityStat?: IntFieldUpdateOperationsInput | number
+    agilityModifier?: FloatFieldUpdateOperationsInput | number
+    agilityValue?: IntFieldUpdateOperationsInput | number
+    speedStat?: IntFieldUpdateOperationsInput | number
+    speedModifier?: FloatFieldUpdateOperationsInput | number
+    speedValue?: IntFieldUpdateOperationsInput | number
+    ranking?: IntFieldUpdateOperationsInput | number
+    gender?: EnumGenderFieldUpdateOperationsInput | $Enums.Gender
+    userId?: NullableStringFieldUpdateOperationsInput | string | null
+    body?: StringFieldUpdateOperationsInput | string
+    colors?: StringFieldUpdateOperationsInput | string
+    weapons?: BruteUpdateweaponsInput | $Enums.WeaponName[]
+    weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
+    skills?: BruteUpdateskillsInput | $Enums.SkillName[]
+    pets?: BruteUpdatepetsInput | $Enums.PetName[]
+    activeGod?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
+    supremeSkill?: NullableStringFieldUpdateOperationsInput | string | null
+    isGodState?: BoolFieldUpdateOperationsInput | boolean
+    isFallenGod?: BoolFieldUpdateOperationsInput | boolean
+    fallenGodRitualWins?: IntFieldUpdateOperationsInput | number
+    lastActiveAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    ascensions?: IntFieldUpdateOperationsInput | number
+    ascendedWeapons?: BruteUpdateascendedWeaponsInput | $Enums.WeaponName[]
+    ascendedSkills?: BruteUpdateascendedSkillsInput | $Enums.SkillName[]
+    ascendedPets?: BruteUpdateascendedPetsInput | $Enums.PetName[]
+    masterId?: NullableStringFieldUpdateOperationsInput | string | null
+    pupilsCount?: IntFieldUpdateOperationsInput | number
+    clanId?: NullableStringFieldUpdateOperationsInput | string | null
+    registeredForTournament?: BoolFieldUpdateOperationsInput | boolean
+    nextTournamentDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    currentTournamentDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    currentTournamentStepWatched?: NullableIntFieldUpdateOperationsInput | number | null
+    globalTournamentWatchedDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    globalTournamentRoundWatched?: NullableIntFieldUpdateOperationsInput | number | null
+    eventTournamentWatchedDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    eventTournamentRoundWatched?: NullableIntFieldUpdateOperationsInput | number | null
+    lastFight?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastFightAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    fightsLeft?: IntFieldUpdateOperationsInput | number
+    victories?: IntFieldUpdateOperationsInput | number
+    losses?: IntFieldUpdateOperationsInput | number
+    rankedRating?: IntFieldUpdateOperationsInput | number
+    rankedWins?: IntFieldUpdateOperationsInput | number
+    rankedLosses?: IntFieldUpdateOperationsInput | number
+    rankedPeakRating?: IntFieldUpdateOperationsInput | number
+    equippedTitle?: NullableStringFieldUpdateOperationsInput | string | null
+    unlockedTitles?: BruteUpdateunlockedTitlesInput | string[]
+    opponentsGeneratedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    canRankUpSince?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    favorite?: BoolFieldUpdateOperationsInput | boolean
+    wantToJoinClanId?: NullableStringFieldUpdateOperationsInput | string | null
+    tournamentWins?: IntFieldUpdateOperationsInput | number
+    eventId?: NullableStringFieldUpdateOperationsInput | string | null
+    resets?: IntFieldUpdateOperationsInput | number
+    clanRoleId?: NullableStringFieldUpdateOperationsInput | string | null
+    brutePets?: BrutePetUncheckedUpdateManyWithoutBruteNestedInput
+    godProgress?: BruteGodProgressUncheckedUpdateManyWithoutBruteNestedInput
+    pupils?: BruteUncheckedUpdateManyWithoutMasterNestedInput
+    fights?: FightUncheckedUpdateManyWithoutBrute1NestedInput
+    fightsAsAdversary?: FightUncheckedUpdateManyWithoutBrute2NestedInput
+    logs?: LogUncheckedUpdateManyWithoutCurrentBruteNestedInput
+    destinyChoices?: DestinyChoiceUncheckedUpdateManyWithoutBruteNestedInput
+    levelUpOffers?: LevelUpOfferUncheckedUpdateManyWithoutBruteNestedInput
+    titanAttempts?: WeeklyTitanAttemptUncheckedUpdateManyWithoutBruteNestedInput
     tournaments?: TournamentUncheckedUpdateManyWithoutParticipantsNestedInput
     opponents?: BruteUncheckedUpdateManyWithoutOpponentOfNestedInput
     opponentOf?: BruteUncheckedUpdateManyWithoutOpponentsNestedInput
@@ -108016,6 +119423,12 @@ export namespace Prisma {
     fightsLeft?: number
     victories?: number
     losses?: number
+    rankedRating?: number
+    rankedWins?: number
+    rankedLosses?: number
+    rankedPeakRating?: number
+    equippedTitle?: string | null
+    unlockedTitles?: BruteCreateunlockedTitlesInput | string[]
     opponentsGeneratedAt?: Date | string | null
     canRankUpSince?: Date | string | null
     favorite?: boolean
@@ -108136,6 +119549,24 @@ export namespace Prisma {
     reason: string
     metadata?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
+  }
+
+  export type UserDailyMissionCreateManyUserInput = {
+    id?: string
+    dateKey: string
+    missionKey: string
+    target: number
+    progress?: number
+    rewardGold: number
+    rewardDiamonds?: number
+    claimedAt?: Date | string | null
+    createdAt?: Date | string
+  }
+
+  export type WeeklyTitanMilestoneClaimCreateManyUserInput = {
+    titanId: string
+    milestone: number
+    claimedAt?: Date | string
   }
 
   export type AccountObservationUpdateWithoutUserInput = {
@@ -108281,6 +119712,12 @@ export namespace Prisma {
     fightsLeft?: IntFieldUpdateOperationsInput | number
     victories?: IntFieldUpdateOperationsInput | number
     losses?: IntFieldUpdateOperationsInput | number
+    rankedRating?: IntFieldUpdateOperationsInput | number
+    rankedWins?: IntFieldUpdateOperationsInput | number
+    rankedLosses?: IntFieldUpdateOperationsInput | number
+    rankedPeakRating?: IntFieldUpdateOperationsInput | number
+    equippedTitle?: NullableStringFieldUpdateOperationsInput | string | null
+    unlockedTitles?: BruteUpdateunlockedTitlesInput | string[]
     opponentsGeneratedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     canRankUpSince?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     favorite?: BoolFieldUpdateOperationsInput | boolean
@@ -108296,6 +119733,8 @@ export namespace Prisma {
     logs?: LogUpdateManyWithoutCurrentBruteNestedInput
     destinyChoices?: DestinyChoiceUpdateManyWithoutBruteNestedInput
     levelUpOffers?: LevelUpOfferUpdateManyWithoutBruteNestedInput
+    titanAttempts?: WeeklyTitanAttemptUpdateManyWithoutBruteNestedInput
+    workSessions?: BruteWorkSessionUpdateManyWithoutBruteNestedInput
     tournaments?: TournamentUpdateManyWithoutParticipantsNestedInput
     opponents?: BruteUpdateManyWithoutOpponentOfNestedInput
     opponentOf?: BruteUpdateManyWithoutOpponentsNestedInput
@@ -108382,6 +119821,12 @@ export namespace Prisma {
     fightsLeft?: IntFieldUpdateOperationsInput | number
     victories?: IntFieldUpdateOperationsInput | number
     losses?: IntFieldUpdateOperationsInput | number
+    rankedRating?: IntFieldUpdateOperationsInput | number
+    rankedWins?: IntFieldUpdateOperationsInput | number
+    rankedLosses?: IntFieldUpdateOperationsInput | number
+    rankedPeakRating?: IntFieldUpdateOperationsInput | number
+    equippedTitle?: NullableStringFieldUpdateOperationsInput | string | null
+    unlockedTitles?: BruteUpdateunlockedTitlesInput | string[]
     opponentsGeneratedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     canRankUpSince?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     favorite?: BoolFieldUpdateOperationsInput | boolean
@@ -108398,6 +119843,8 @@ export namespace Prisma {
     logs?: LogUncheckedUpdateManyWithoutCurrentBruteNestedInput
     destinyChoices?: DestinyChoiceUncheckedUpdateManyWithoutBruteNestedInput
     levelUpOffers?: LevelUpOfferUncheckedUpdateManyWithoutBruteNestedInput
+    titanAttempts?: WeeklyTitanAttemptUncheckedUpdateManyWithoutBruteNestedInput
+    workSessions?: BruteWorkSessionUncheckedUpdateManyWithoutBruteNestedInput
     tournaments?: TournamentUncheckedUpdateManyWithoutParticipantsNestedInput
     opponents?: BruteUncheckedUpdateManyWithoutOpponentOfNestedInput
     opponentOf?: BruteUncheckedUpdateManyWithoutOpponentsNestedInput
@@ -108481,6 +119928,12 @@ export namespace Prisma {
     fightsLeft?: IntFieldUpdateOperationsInput | number
     victories?: IntFieldUpdateOperationsInput | number
     losses?: IntFieldUpdateOperationsInput | number
+    rankedRating?: IntFieldUpdateOperationsInput | number
+    rankedWins?: IntFieldUpdateOperationsInput | number
+    rankedLosses?: IntFieldUpdateOperationsInput | number
+    rankedPeakRating?: IntFieldUpdateOperationsInput | number
+    equippedTitle?: NullableStringFieldUpdateOperationsInput | string | null
+    unlockedTitles?: BruteUpdateunlockedTitlesInput | string[]
     opponentsGeneratedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     canRankUpSince?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     favorite?: BoolFieldUpdateOperationsInput | boolean
@@ -108762,6 +120215,12 @@ export namespace Prisma {
     fightsLeft?: IntFieldUpdateOperationsInput | number
     victories?: IntFieldUpdateOperationsInput | number
     losses?: IntFieldUpdateOperationsInput | number
+    rankedRating?: IntFieldUpdateOperationsInput | number
+    rankedWins?: IntFieldUpdateOperationsInput | number
+    rankedLosses?: IntFieldUpdateOperationsInput | number
+    rankedPeakRating?: IntFieldUpdateOperationsInput | number
+    equippedTitle?: NullableStringFieldUpdateOperationsInput | string | null
+    unlockedTitles?: BruteUpdateunlockedTitlesInput | string[]
     opponentsGeneratedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     canRankUpSince?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     favorite?: BoolFieldUpdateOperationsInput | boolean
@@ -108778,6 +120237,8 @@ export namespace Prisma {
     logs?: LogUpdateManyWithoutCurrentBruteNestedInput
     destinyChoices?: DestinyChoiceUpdateManyWithoutBruteNestedInput
     levelUpOffers?: LevelUpOfferUpdateManyWithoutBruteNestedInput
+    titanAttempts?: WeeklyTitanAttemptUpdateManyWithoutBruteNestedInput
+    workSessions?: BruteWorkSessionUpdateManyWithoutBruteNestedInput
     tournaments?: TournamentUpdateManyWithoutParticipantsNestedInput
     opponents?: BruteUpdateManyWithoutOpponentOfNestedInput
     opponentOf?: BruteUpdateManyWithoutOpponentsNestedInput
@@ -108864,6 +120325,12 @@ export namespace Prisma {
     fightsLeft?: IntFieldUpdateOperationsInput | number
     victories?: IntFieldUpdateOperationsInput | number
     losses?: IntFieldUpdateOperationsInput | number
+    rankedRating?: IntFieldUpdateOperationsInput | number
+    rankedWins?: IntFieldUpdateOperationsInput | number
+    rankedLosses?: IntFieldUpdateOperationsInput | number
+    rankedPeakRating?: IntFieldUpdateOperationsInput | number
+    equippedTitle?: NullableStringFieldUpdateOperationsInput | string | null
+    unlockedTitles?: BruteUpdateunlockedTitlesInput | string[]
     opponentsGeneratedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     canRankUpSince?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     favorite?: BoolFieldUpdateOperationsInput | boolean
@@ -108880,6 +120347,8 @@ export namespace Prisma {
     logs?: LogUncheckedUpdateManyWithoutCurrentBruteNestedInput
     destinyChoices?: DestinyChoiceUncheckedUpdateManyWithoutBruteNestedInput
     levelUpOffers?: LevelUpOfferUncheckedUpdateManyWithoutBruteNestedInput
+    titanAttempts?: WeeklyTitanAttemptUncheckedUpdateManyWithoutBruteNestedInput
+    workSessions?: BruteWorkSessionUncheckedUpdateManyWithoutBruteNestedInput
     tournaments?: TournamentUncheckedUpdateManyWithoutParticipantsNestedInput
     opponents?: BruteUncheckedUpdateManyWithoutOpponentOfNestedInput
     opponentOf?: BruteUncheckedUpdateManyWithoutOpponentsNestedInput
@@ -108963,6 +120432,12 @@ export namespace Prisma {
     fightsLeft?: IntFieldUpdateOperationsInput | number
     victories?: IntFieldUpdateOperationsInput | number
     losses?: IntFieldUpdateOperationsInput | number
+    rankedRating?: IntFieldUpdateOperationsInput | number
+    rankedWins?: IntFieldUpdateOperationsInput | number
+    rankedLosses?: IntFieldUpdateOperationsInput | number
+    rankedPeakRating?: IntFieldUpdateOperationsInput | number
+    equippedTitle?: NullableStringFieldUpdateOperationsInput | string | null
+    unlockedTitles?: BruteUpdateunlockedTitlesInput | string[]
     opponentsGeneratedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     canRankUpSince?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     favorite?: BoolFieldUpdateOperationsInput | boolean
@@ -109191,6 +120666,60 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type UserDailyMissionUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    dateKey?: StringFieldUpdateOperationsInput | string
+    missionKey?: StringFieldUpdateOperationsInput | string
+    target?: IntFieldUpdateOperationsInput | number
+    progress?: IntFieldUpdateOperationsInput | number
+    rewardGold?: IntFieldUpdateOperationsInput | number
+    rewardDiamonds?: IntFieldUpdateOperationsInput | number
+    claimedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type UserDailyMissionUncheckedUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    dateKey?: StringFieldUpdateOperationsInput | string
+    missionKey?: StringFieldUpdateOperationsInput | string
+    target?: IntFieldUpdateOperationsInput | number
+    progress?: IntFieldUpdateOperationsInput | number
+    rewardGold?: IntFieldUpdateOperationsInput | number
+    rewardDiamonds?: IntFieldUpdateOperationsInput | number
+    claimedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type UserDailyMissionUncheckedUpdateManyWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    dateKey?: StringFieldUpdateOperationsInput | string
+    missionKey?: StringFieldUpdateOperationsInput | string
+    target?: IntFieldUpdateOperationsInput | number
+    progress?: IntFieldUpdateOperationsInput | number
+    rewardGold?: IntFieldUpdateOperationsInput | number
+    rewardDiamonds?: IntFieldUpdateOperationsInput | number
+    claimedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type WeeklyTitanMilestoneClaimUpdateWithoutUserInput = {
+    milestone?: IntFieldUpdateOperationsInput | number
+    claimedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    titan?: WeeklyTitanUpdateOneRequiredWithoutMilestoneClaimsNestedInput
+  }
+
+  export type WeeklyTitanMilestoneClaimUncheckedUpdateWithoutUserInput = {
+    titanId?: StringFieldUpdateOperationsInput | string
+    milestone?: IntFieldUpdateOperationsInput | number
+    claimedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type WeeklyTitanMilestoneClaimUncheckedUpdateManyWithoutUserInput = {
+    titanId?: StringFieldUpdateOperationsInput | string
+    milestone?: IntFieldUpdateOperationsInput | number
+    claimedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type BrutePetCreateManyBruteInput = {
     id?: string
     pet: $Enums.PetName
@@ -109267,6 +120796,12 @@ export namespace Prisma {
     fightsLeft?: number
     victories?: number
     losses?: number
+    rankedRating?: number
+    rankedWins?: number
+    rankedLosses?: number
+    rankedPeakRating?: number
+    equippedTitle?: string | null
+    unlockedTitles?: BruteCreateunlockedTitlesInput | string[]
     opponentsGeneratedAt?: Date | string | null
     canRankUpSince?: Date | string | null
     favorite?: boolean
@@ -109353,6 +120888,25 @@ export namespace Prisma {
     chosenOptionIndex?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
+  }
+
+  export type WeeklyTitanAttemptCreateManyBruteInput = {
+    id?: string
+    titanId: string
+    damage: number
+    fightId?: string | null
+    createdAt?: Date | string
+  }
+
+  export type BruteWorkSessionCreateManyBruteInput = {
+    id?: string
+    jobKey: string
+    durationMinutes: number
+    startedAt: Date | string
+    endsAt: Date | string
+    rewardGold: number
+    claimedAt?: Date | string | null
+    createdAt?: Date | string
   }
 
   export type AchievementCreateManyBruteInput = {
@@ -109594,6 +121148,12 @@ export namespace Prisma {
     fightsLeft?: IntFieldUpdateOperationsInput | number
     victories?: IntFieldUpdateOperationsInput | number
     losses?: IntFieldUpdateOperationsInput | number
+    rankedRating?: IntFieldUpdateOperationsInput | number
+    rankedWins?: IntFieldUpdateOperationsInput | number
+    rankedLosses?: IntFieldUpdateOperationsInput | number
+    rankedPeakRating?: IntFieldUpdateOperationsInput | number
+    equippedTitle?: NullableStringFieldUpdateOperationsInput | string | null
+    unlockedTitles?: BruteUpdateunlockedTitlesInput | string[]
     opponentsGeneratedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     canRankUpSince?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     favorite?: BoolFieldUpdateOperationsInput | boolean
@@ -109609,6 +121169,8 @@ export namespace Prisma {
     logs?: LogUpdateManyWithoutCurrentBruteNestedInput
     destinyChoices?: DestinyChoiceUpdateManyWithoutBruteNestedInput
     levelUpOffers?: LevelUpOfferUpdateManyWithoutBruteNestedInput
+    titanAttempts?: WeeklyTitanAttemptUpdateManyWithoutBruteNestedInput
+    workSessions?: BruteWorkSessionUpdateManyWithoutBruteNestedInput
     tournaments?: TournamentUpdateManyWithoutParticipantsNestedInput
     opponents?: BruteUpdateManyWithoutOpponentOfNestedInput
     opponentOf?: BruteUpdateManyWithoutOpponentsNestedInput
@@ -109695,6 +121257,12 @@ export namespace Prisma {
     fightsLeft?: IntFieldUpdateOperationsInput | number
     victories?: IntFieldUpdateOperationsInput | number
     losses?: IntFieldUpdateOperationsInput | number
+    rankedRating?: IntFieldUpdateOperationsInput | number
+    rankedWins?: IntFieldUpdateOperationsInput | number
+    rankedLosses?: IntFieldUpdateOperationsInput | number
+    rankedPeakRating?: IntFieldUpdateOperationsInput | number
+    equippedTitle?: NullableStringFieldUpdateOperationsInput | string | null
+    unlockedTitles?: BruteUpdateunlockedTitlesInput | string[]
     opponentsGeneratedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     canRankUpSince?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     favorite?: BoolFieldUpdateOperationsInput | boolean
@@ -109711,6 +121279,8 @@ export namespace Prisma {
     logs?: LogUncheckedUpdateManyWithoutCurrentBruteNestedInput
     destinyChoices?: DestinyChoiceUncheckedUpdateManyWithoutBruteNestedInput
     levelUpOffers?: LevelUpOfferUncheckedUpdateManyWithoutBruteNestedInput
+    titanAttempts?: WeeklyTitanAttemptUncheckedUpdateManyWithoutBruteNestedInput
+    workSessions?: BruteWorkSessionUncheckedUpdateManyWithoutBruteNestedInput
     tournaments?: TournamentUncheckedUpdateManyWithoutParticipantsNestedInput
     opponents?: BruteUncheckedUpdateManyWithoutOpponentOfNestedInput
     opponentOf?: BruteUncheckedUpdateManyWithoutOpponentsNestedInput
@@ -109794,6 +121364,12 @@ export namespace Prisma {
     fightsLeft?: IntFieldUpdateOperationsInput | number
     victories?: IntFieldUpdateOperationsInput | number
     losses?: IntFieldUpdateOperationsInput | number
+    rankedRating?: IntFieldUpdateOperationsInput | number
+    rankedWins?: IntFieldUpdateOperationsInput | number
+    rankedLosses?: IntFieldUpdateOperationsInput | number
+    rankedPeakRating?: IntFieldUpdateOperationsInput | number
+    equippedTitle?: NullableStringFieldUpdateOperationsInput | string | null
+    unlockedTitles?: BruteUpdateunlockedTitlesInput | string[]
     opponentsGeneratedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     canRankUpSince?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     favorite?: BoolFieldUpdateOperationsInput | boolean
@@ -110048,6 +121624,63 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type WeeklyTitanAttemptUpdateWithoutBruteInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    damage?: IntFieldUpdateOperationsInput | number
+    fightId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    titan?: WeeklyTitanUpdateOneRequiredWithoutAttemptsNestedInput
+  }
+
+  export type WeeklyTitanAttemptUncheckedUpdateWithoutBruteInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    titanId?: StringFieldUpdateOperationsInput | string
+    damage?: IntFieldUpdateOperationsInput | number
+    fightId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type WeeklyTitanAttemptUncheckedUpdateManyWithoutBruteInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    titanId?: StringFieldUpdateOperationsInput | string
+    damage?: IntFieldUpdateOperationsInput | number
+    fightId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type BruteWorkSessionUpdateWithoutBruteInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    jobKey?: StringFieldUpdateOperationsInput | string
+    durationMinutes?: IntFieldUpdateOperationsInput | number
+    startedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    endsAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    rewardGold?: IntFieldUpdateOperationsInput | number
+    claimedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type BruteWorkSessionUncheckedUpdateWithoutBruteInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    jobKey?: StringFieldUpdateOperationsInput | string
+    durationMinutes?: IntFieldUpdateOperationsInput | number
+    startedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    endsAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    rewardGold?: IntFieldUpdateOperationsInput | number
+    claimedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type BruteWorkSessionUncheckedUpdateManyWithoutBruteInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    jobKey?: StringFieldUpdateOperationsInput | string
+    durationMinutes?: IntFieldUpdateOperationsInput | number
+    startedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    endsAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    rewardGold?: IntFieldUpdateOperationsInput | number
+    claimedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type TournamentUpdateWithoutParticipantsInput = {
     id?: StringFieldUpdateOperationsInput | string
     date?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -110130,6 +121763,12 @@ export namespace Prisma {
     fightsLeft?: IntFieldUpdateOperationsInput | number
     victories?: IntFieldUpdateOperationsInput | number
     losses?: IntFieldUpdateOperationsInput | number
+    rankedRating?: IntFieldUpdateOperationsInput | number
+    rankedWins?: IntFieldUpdateOperationsInput | number
+    rankedLosses?: IntFieldUpdateOperationsInput | number
+    rankedPeakRating?: IntFieldUpdateOperationsInput | number
+    equippedTitle?: NullableStringFieldUpdateOperationsInput | string | null
+    unlockedTitles?: BruteUpdateunlockedTitlesInput | string[]
     opponentsGeneratedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     canRankUpSince?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     favorite?: BoolFieldUpdateOperationsInput | boolean
@@ -110146,6 +121785,8 @@ export namespace Prisma {
     logs?: LogUpdateManyWithoutCurrentBruteNestedInput
     destinyChoices?: DestinyChoiceUpdateManyWithoutBruteNestedInput
     levelUpOffers?: LevelUpOfferUpdateManyWithoutBruteNestedInput
+    titanAttempts?: WeeklyTitanAttemptUpdateManyWithoutBruteNestedInput
+    workSessions?: BruteWorkSessionUpdateManyWithoutBruteNestedInput
     tournaments?: TournamentUpdateManyWithoutParticipantsNestedInput
     opponents?: BruteUpdateManyWithoutOpponentOfNestedInput
     achievements?: AchievementUpdateManyWithoutBruteNestedInput
@@ -110232,6 +121873,12 @@ export namespace Prisma {
     fightsLeft?: IntFieldUpdateOperationsInput | number
     victories?: IntFieldUpdateOperationsInput | number
     losses?: IntFieldUpdateOperationsInput | number
+    rankedRating?: IntFieldUpdateOperationsInput | number
+    rankedWins?: IntFieldUpdateOperationsInput | number
+    rankedLosses?: IntFieldUpdateOperationsInput | number
+    rankedPeakRating?: IntFieldUpdateOperationsInput | number
+    equippedTitle?: NullableStringFieldUpdateOperationsInput | string | null
+    unlockedTitles?: BruteUpdateunlockedTitlesInput | string[]
     opponentsGeneratedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     canRankUpSince?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     favorite?: BoolFieldUpdateOperationsInput | boolean
@@ -110248,6 +121895,8 @@ export namespace Prisma {
     logs?: LogUncheckedUpdateManyWithoutCurrentBruteNestedInput
     destinyChoices?: DestinyChoiceUncheckedUpdateManyWithoutBruteNestedInput
     levelUpOffers?: LevelUpOfferUncheckedUpdateManyWithoutBruteNestedInput
+    titanAttempts?: WeeklyTitanAttemptUncheckedUpdateManyWithoutBruteNestedInput
+    workSessions?: BruteWorkSessionUncheckedUpdateManyWithoutBruteNestedInput
     tournaments?: TournamentUncheckedUpdateManyWithoutParticipantsNestedInput
     opponents?: BruteUncheckedUpdateManyWithoutOpponentOfNestedInput
     achievements?: AchievementUncheckedUpdateManyWithoutBruteNestedInput
@@ -110331,6 +121980,12 @@ export namespace Prisma {
     fightsLeft?: IntFieldUpdateOperationsInput | number
     victories?: IntFieldUpdateOperationsInput | number
     losses?: IntFieldUpdateOperationsInput | number
+    rankedRating?: IntFieldUpdateOperationsInput | number
+    rankedWins?: IntFieldUpdateOperationsInput | number
+    rankedLosses?: IntFieldUpdateOperationsInput | number
+    rankedPeakRating?: IntFieldUpdateOperationsInput | number
+    equippedTitle?: NullableStringFieldUpdateOperationsInput | string | null
+    unlockedTitles?: BruteUpdateunlockedTitlesInput | string[]
     opponentsGeneratedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     canRankUpSince?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     favorite?: BoolFieldUpdateOperationsInput | boolean
@@ -110397,6 +122052,12 @@ export namespace Prisma {
     fightsLeft?: IntFieldUpdateOperationsInput | number
     victories?: IntFieldUpdateOperationsInput | number
     losses?: IntFieldUpdateOperationsInput | number
+    rankedRating?: IntFieldUpdateOperationsInput | number
+    rankedWins?: IntFieldUpdateOperationsInput | number
+    rankedLosses?: IntFieldUpdateOperationsInput | number
+    rankedPeakRating?: IntFieldUpdateOperationsInput | number
+    equippedTitle?: NullableStringFieldUpdateOperationsInput | string | null
+    unlockedTitles?: BruteUpdateunlockedTitlesInput | string[]
     opponentsGeneratedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     canRankUpSince?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     favorite?: BoolFieldUpdateOperationsInput | boolean
@@ -110413,6 +122074,8 @@ export namespace Prisma {
     logs?: LogUpdateManyWithoutCurrentBruteNestedInput
     destinyChoices?: DestinyChoiceUpdateManyWithoutBruteNestedInput
     levelUpOffers?: LevelUpOfferUpdateManyWithoutBruteNestedInput
+    titanAttempts?: WeeklyTitanAttemptUpdateManyWithoutBruteNestedInput
+    workSessions?: BruteWorkSessionUpdateManyWithoutBruteNestedInput
     tournaments?: TournamentUpdateManyWithoutParticipantsNestedInput
     opponentOf?: BruteUpdateManyWithoutOpponentsNestedInput
     achievements?: AchievementUpdateManyWithoutBruteNestedInput
@@ -110499,6 +122162,12 @@ export namespace Prisma {
     fightsLeft?: IntFieldUpdateOperationsInput | number
     victories?: IntFieldUpdateOperationsInput | number
     losses?: IntFieldUpdateOperationsInput | number
+    rankedRating?: IntFieldUpdateOperationsInput | number
+    rankedWins?: IntFieldUpdateOperationsInput | number
+    rankedLosses?: IntFieldUpdateOperationsInput | number
+    rankedPeakRating?: IntFieldUpdateOperationsInput | number
+    equippedTitle?: NullableStringFieldUpdateOperationsInput | string | null
+    unlockedTitles?: BruteUpdateunlockedTitlesInput | string[]
     opponentsGeneratedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     canRankUpSince?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     favorite?: BoolFieldUpdateOperationsInput | boolean
@@ -110515,6 +122184,8 @@ export namespace Prisma {
     logs?: LogUncheckedUpdateManyWithoutCurrentBruteNestedInput
     destinyChoices?: DestinyChoiceUncheckedUpdateManyWithoutBruteNestedInput
     levelUpOffers?: LevelUpOfferUncheckedUpdateManyWithoutBruteNestedInput
+    titanAttempts?: WeeklyTitanAttemptUncheckedUpdateManyWithoutBruteNestedInput
+    workSessions?: BruteWorkSessionUncheckedUpdateManyWithoutBruteNestedInput
     tournaments?: TournamentUncheckedUpdateManyWithoutParticipantsNestedInput
     opponentOf?: BruteUncheckedUpdateManyWithoutOpponentsNestedInput
     achievements?: AchievementUncheckedUpdateManyWithoutBruteNestedInput
@@ -110598,6 +122269,12 @@ export namespace Prisma {
     fightsLeft?: IntFieldUpdateOperationsInput | number
     victories?: IntFieldUpdateOperationsInput | number
     losses?: IntFieldUpdateOperationsInput | number
+    rankedRating?: IntFieldUpdateOperationsInput | number
+    rankedWins?: IntFieldUpdateOperationsInput | number
+    rankedLosses?: IntFieldUpdateOperationsInput | number
+    rankedPeakRating?: IntFieldUpdateOperationsInput | number
+    equippedTitle?: NullableStringFieldUpdateOperationsInput | string | null
+    unlockedTitles?: BruteUpdateunlockedTitlesInput | string[]
     opponentsGeneratedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     canRankUpSince?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     favorite?: BoolFieldUpdateOperationsInput | boolean
@@ -110850,6 +122527,10 @@ export namespace Prisma {
     bruteLimit?: IntFieldUpdateOperationsInput | number
     gold?: IntFieldUpdateOperationsInput | number
     diamonds?: IntFieldUpdateOperationsInput | number
+    loginStreak?: IntFieldUpdateOperationsInput | number
+    lastStreakClaimDate?: NullableStringFieldUpdateOperationsInput | string | null
+    activeCellTheme?: StringFieldUpdateOperationsInput | string
+    unlockedCellThemes?: UserUpdateunlockedCellThemesInput | string[]
     fightSpeed?: IntFieldUpdateOperationsInput | number
     backgroundMusic?: BoolFieldUpdateOperationsInput | boolean
     dinorpgDone?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -110883,6 +122564,8 @@ export namespace Prisma {
     stats?: UserStatsUpdateManyWithoutUserNestedInput
     levelUpStats?: UserLevelUpStatUpdateManyWithoutUserNestedInput
     currencyTransactions?: CurrencyTransactionUpdateManyWithoutUserNestedInput
+    dailyMissions?: UserDailyMissionUpdateManyWithoutUserNestedInput
+    titanMilestoneClaims?: WeeklyTitanMilestoneClaimUpdateManyWithoutUserNestedInput
     sharedBrowser?: SharedBrowserUpdateOneWithoutUsersNestedInput
   }
 
@@ -110899,6 +122582,10 @@ export namespace Prisma {
     bruteLimit?: IntFieldUpdateOperationsInput | number
     gold?: IntFieldUpdateOperationsInput | number
     diamonds?: IntFieldUpdateOperationsInput | number
+    loginStreak?: IntFieldUpdateOperationsInput | number
+    lastStreakClaimDate?: NullableStringFieldUpdateOperationsInput | string | null
+    activeCellTheme?: StringFieldUpdateOperationsInput | string
+    unlockedCellThemes?: UserUpdateunlockedCellThemesInput | string[]
     fightSpeed?: IntFieldUpdateOperationsInput | number
     backgroundMusic?: BoolFieldUpdateOperationsInput | boolean
     dinorpgDone?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -110933,6 +122620,8 @@ export namespace Prisma {
     stats?: UserStatsUncheckedUpdateManyWithoutUserNestedInput
     levelUpStats?: UserLevelUpStatUncheckedUpdateManyWithoutUserNestedInput
     currencyTransactions?: CurrencyTransactionUncheckedUpdateManyWithoutUserNestedInput
+    dailyMissions?: UserDailyMissionUncheckedUpdateManyWithoutUserNestedInput
+    titanMilestoneClaims?: WeeklyTitanMilestoneClaimUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateManyWithoutFollowingInput = {
@@ -110948,6 +122637,10 @@ export namespace Prisma {
     bruteLimit?: IntFieldUpdateOperationsInput | number
     gold?: IntFieldUpdateOperationsInput | number
     diamonds?: IntFieldUpdateOperationsInput | number
+    loginStreak?: IntFieldUpdateOperationsInput | number
+    lastStreakClaimDate?: NullableStringFieldUpdateOperationsInput | string | null
+    activeCellTheme?: StringFieldUpdateOperationsInput | string
+    unlockedCellThemes?: UserUpdateunlockedCellThemesInput | string[]
     fightSpeed?: IntFieldUpdateOperationsInput | number
     backgroundMusic?: BoolFieldUpdateOperationsInput | boolean
     dinorpgDone?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -111238,6 +122931,10 @@ export namespace Prisma {
     bruteLimit?: IntFieldUpdateOperationsInput | number
     gold?: IntFieldUpdateOperationsInput | number
     diamonds?: IntFieldUpdateOperationsInput | number
+    loginStreak?: IntFieldUpdateOperationsInput | number
+    lastStreakClaimDate?: NullableStringFieldUpdateOperationsInput | string | null
+    activeCellTheme?: StringFieldUpdateOperationsInput | string
+    unlockedCellThemes?: UserUpdateunlockedCellThemesInput | string[]
     fightSpeed?: IntFieldUpdateOperationsInput | number
     backgroundMusic?: BoolFieldUpdateOperationsInput | boolean
     dinorpgDone?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -111271,6 +122968,8 @@ export namespace Prisma {
     stats?: UserStatsUpdateManyWithoutUserNestedInput
     levelUpStats?: UserLevelUpStatUpdateManyWithoutUserNestedInput
     currencyTransactions?: CurrencyTransactionUpdateManyWithoutUserNestedInput
+    dailyMissions?: UserDailyMissionUpdateManyWithoutUserNestedInput
+    titanMilestoneClaims?: WeeklyTitanMilestoneClaimUpdateManyWithoutUserNestedInput
     sharedBrowser?: SharedBrowserUpdateOneWithoutUsersNestedInput
   }
 
@@ -111287,6 +122986,10 @@ export namespace Prisma {
     bruteLimit?: IntFieldUpdateOperationsInput | number
     gold?: IntFieldUpdateOperationsInput | number
     diamonds?: IntFieldUpdateOperationsInput | number
+    loginStreak?: IntFieldUpdateOperationsInput | number
+    lastStreakClaimDate?: NullableStringFieldUpdateOperationsInput | string | null
+    activeCellTheme?: StringFieldUpdateOperationsInput | string
+    unlockedCellThemes?: UserUpdateunlockedCellThemesInput | string[]
     fightSpeed?: IntFieldUpdateOperationsInput | number
     backgroundMusic?: BoolFieldUpdateOperationsInput | boolean
     dinorpgDone?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -111321,6 +123024,8 @@ export namespace Prisma {
     stats?: UserStatsUncheckedUpdateManyWithoutUserNestedInput
     levelUpStats?: UserLevelUpStatUncheckedUpdateManyWithoutUserNestedInput
     currencyTransactions?: CurrencyTransactionUncheckedUpdateManyWithoutUserNestedInput
+    dailyMissions?: UserDailyMissionUncheckedUpdateManyWithoutUserNestedInput
+    titanMilestoneClaims?: WeeklyTitanMilestoneClaimUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateManyWithoutFavoriteFightsInput = {
@@ -111336,6 +123041,10 @@ export namespace Prisma {
     bruteLimit?: IntFieldUpdateOperationsInput | number
     gold?: IntFieldUpdateOperationsInput | number
     diamonds?: IntFieldUpdateOperationsInput | number
+    loginStreak?: IntFieldUpdateOperationsInput | number
+    lastStreakClaimDate?: NullableStringFieldUpdateOperationsInput | string | null
+    activeCellTheme?: StringFieldUpdateOperationsInput | string
+    unlockedCellThemes?: UserUpdateunlockedCellThemesInput | string[]
     fightSpeed?: IntFieldUpdateOperationsInput | number
     backgroundMusic?: BoolFieldUpdateOperationsInput | boolean
     dinorpgDone?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -111481,6 +123190,12 @@ export namespace Prisma {
     fightsLeft?: IntFieldUpdateOperationsInput | number
     victories?: IntFieldUpdateOperationsInput | number
     losses?: IntFieldUpdateOperationsInput | number
+    rankedRating?: IntFieldUpdateOperationsInput | number
+    rankedWins?: IntFieldUpdateOperationsInput | number
+    rankedLosses?: IntFieldUpdateOperationsInput | number
+    rankedPeakRating?: IntFieldUpdateOperationsInput | number
+    equippedTitle?: NullableStringFieldUpdateOperationsInput | string | null
+    unlockedTitles?: BruteUpdateunlockedTitlesInput | string[]
     opponentsGeneratedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     canRankUpSince?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     favorite?: BoolFieldUpdateOperationsInput | boolean
@@ -111497,6 +123212,8 @@ export namespace Prisma {
     logs?: LogUpdateManyWithoutCurrentBruteNestedInput
     destinyChoices?: DestinyChoiceUpdateManyWithoutBruteNestedInput
     levelUpOffers?: LevelUpOfferUpdateManyWithoutBruteNestedInput
+    titanAttempts?: WeeklyTitanAttemptUpdateManyWithoutBruteNestedInput
+    workSessions?: BruteWorkSessionUpdateManyWithoutBruteNestedInput
     opponents?: BruteUpdateManyWithoutOpponentOfNestedInput
     opponentOf?: BruteUpdateManyWithoutOpponentsNestedInput
     achievements?: AchievementUpdateManyWithoutBruteNestedInput
@@ -111583,6 +123300,12 @@ export namespace Prisma {
     fightsLeft?: IntFieldUpdateOperationsInput | number
     victories?: IntFieldUpdateOperationsInput | number
     losses?: IntFieldUpdateOperationsInput | number
+    rankedRating?: IntFieldUpdateOperationsInput | number
+    rankedWins?: IntFieldUpdateOperationsInput | number
+    rankedLosses?: IntFieldUpdateOperationsInput | number
+    rankedPeakRating?: IntFieldUpdateOperationsInput | number
+    equippedTitle?: NullableStringFieldUpdateOperationsInput | string | null
+    unlockedTitles?: BruteUpdateunlockedTitlesInput | string[]
     opponentsGeneratedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     canRankUpSince?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     favorite?: BoolFieldUpdateOperationsInput | boolean
@@ -111599,6 +123322,8 @@ export namespace Prisma {
     logs?: LogUncheckedUpdateManyWithoutCurrentBruteNestedInput
     destinyChoices?: DestinyChoiceUncheckedUpdateManyWithoutBruteNestedInput
     levelUpOffers?: LevelUpOfferUncheckedUpdateManyWithoutBruteNestedInput
+    titanAttempts?: WeeklyTitanAttemptUncheckedUpdateManyWithoutBruteNestedInput
+    workSessions?: BruteWorkSessionUncheckedUpdateManyWithoutBruteNestedInput
     opponents?: BruteUncheckedUpdateManyWithoutOpponentOfNestedInput
     opponentOf?: BruteUncheckedUpdateManyWithoutOpponentsNestedInput
     achievements?: AchievementUncheckedUpdateManyWithoutBruteNestedInput
@@ -111682,6 +123407,12 @@ export namespace Prisma {
     fightsLeft?: IntFieldUpdateOperationsInput | number
     victories?: IntFieldUpdateOperationsInput | number
     losses?: IntFieldUpdateOperationsInput | number
+    rankedRating?: IntFieldUpdateOperationsInput | number
+    rankedWins?: IntFieldUpdateOperationsInput | number
+    rankedLosses?: IntFieldUpdateOperationsInput | number
+    rankedPeakRating?: IntFieldUpdateOperationsInput | number
+    equippedTitle?: NullableStringFieldUpdateOperationsInput | string | null
+    unlockedTitles?: BruteUpdateunlockedTitlesInput | string[]
     opponentsGeneratedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     canRankUpSince?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     favorite?: BoolFieldUpdateOperationsInput | boolean
@@ -111763,6 +123494,10 @@ export namespace Prisma {
     bruteLimit?: IntFieldUpdateOperationsInput | number
     gold?: IntFieldUpdateOperationsInput | number
     diamonds?: IntFieldUpdateOperationsInput | number
+    loginStreak?: IntFieldUpdateOperationsInput | number
+    lastStreakClaimDate?: NullableStringFieldUpdateOperationsInput | string | null
+    activeCellTheme?: StringFieldUpdateOperationsInput | string
+    unlockedCellThemes?: UserUpdateunlockedCellThemesInput | string[]
     fightSpeed?: IntFieldUpdateOperationsInput | number
     backgroundMusic?: BoolFieldUpdateOperationsInput | boolean
     dinorpgDone?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -111796,6 +123531,8 @@ export namespace Prisma {
     stats?: UserStatsUpdateManyWithoutUserNestedInput
     levelUpStats?: UserLevelUpStatUpdateManyWithoutUserNestedInput
     currencyTransactions?: CurrencyTransactionUpdateManyWithoutUserNestedInput
+    dailyMissions?: UserDailyMissionUpdateManyWithoutUserNestedInput
+    titanMilestoneClaims?: WeeklyTitanMilestoneClaimUpdateManyWithoutUserNestedInput
     sharedBrowser?: SharedBrowserUpdateOneWithoutUsersNestedInput
   }
 
@@ -111812,6 +123549,10 @@ export namespace Prisma {
     bruteLimit?: IntFieldUpdateOperationsInput | number
     gold?: IntFieldUpdateOperationsInput | number
     diamonds?: IntFieldUpdateOperationsInput | number
+    loginStreak?: IntFieldUpdateOperationsInput | number
+    lastStreakClaimDate?: NullableStringFieldUpdateOperationsInput | string | null
+    activeCellTheme?: StringFieldUpdateOperationsInput | string
+    unlockedCellThemes?: UserUpdateunlockedCellThemesInput | string[]
     fightSpeed?: IntFieldUpdateOperationsInput | number
     backgroundMusic?: BoolFieldUpdateOperationsInput | boolean
     dinorpgDone?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -111846,6 +123587,8 @@ export namespace Prisma {
     stats?: UserStatsUncheckedUpdateManyWithoutUserNestedInput
     levelUpStats?: UserLevelUpStatUncheckedUpdateManyWithoutUserNestedInput
     currencyTransactions?: CurrencyTransactionUncheckedUpdateManyWithoutUserNestedInput
+    dailyMissions?: UserDailyMissionUncheckedUpdateManyWithoutUserNestedInput
+    titanMilestoneClaims?: WeeklyTitanMilestoneClaimUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateManyWithoutReportsInput = {
@@ -111861,6 +123604,10 @@ export namespace Prisma {
     bruteLimit?: IntFieldUpdateOperationsInput | number
     gold?: IntFieldUpdateOperationsInput | number
     diamonds?: IntFieldUpdateOperationsInput | number
+    loginStreak?: IntFieldUpdateOperationsInput | number
+    lastStreakClaimDate?: NullableStringFieldUpdateOperationsInput | string | null
+    activeCellTheme?: StringFieldUpdateOperationsInput | string
+    unlockedCellThemes?: UserUpdateunlockedCellThemesInput | string[]
     fightSpeed?: IntFieldUpdateOperationsInput | number
     backgroundMusic?: BoolFieldUpdateOperationsInput | boolean
     dinorpgDone?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -111893,6 +123640,10 @@ export namespace Prisma {
     bruteLimit?: number
     gold?: number
     diamonds?: number
+    loginStreak?: number
+    lastStreakClaimDate?: string | null
+    activeCellTheme?: string
+    unlockedCellThemes?: UserCreateunlockedCellThemesInput | string[]
     fightSpeed?: number
     backgroundMusic?: boolean
     dinorpgDone?: Date | string | null
@@ -111931,6 +123682,10 @@ export namespace Prisma {
     bruteLimit?: IntFieldUpdateOperationsInput | number
     gold?: IntFieldUpdateOperationsInput | number
     diamonds?: IntFieldUpdateOperationsInput | number
+    loginStreak?: IntFieldUpdateOperationsInput | number
+    lastStreakClaimDate?: NullableStringFieldUpdateOperationsInput | string | null
+    activeCellTheme?: StringFieldUpdateOperationsInput | string
+    unlockedCellThemes?: UserUpdateunlockedCellThemesInput | string[]
     fightSpeed?: IntFieldUpdateOperationsInput | number
     backgroundMusic?: BoolFieldUpdateOperationsInput | boolean
     dinorpgDone?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -111965,6 +123720,8 @@ export namespace Prisma {
     stats?: UserStatsUpdateManyWithoutUserNestedInput
     levelUpStats?: UserLevelUpStatUpdateManyWithoutUserNestedInput
     currencyTransactions?: CurrencyTransactionUpdateManyWithoutUserNestedInput
+    dailyMissions?: UserDailyMissionUpdateManyWithoutUserNestedInput
+    titanMilestoneClaims?: WeeklyTitanMilestoneClaimUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutSharedBrowserInput = {
@@ -111980,6 +123737,10 @@ export namespace Prisma {
     bruteLimit?: IntFieldUpdateOperationsInput | number
     gold?: IntFieldUpdateOperationsInput | number
     diamonds?: IntFieldUpdateOperationsInput | number
+    loginStreak?: IntFieldUpdateOperationsInput | number
+    lastStreakClaimDate?: NullableStringFieldUpdateOperationsInput | string | null
+    activeCellTheme?: StringFieldUpdateOperationsInput | string
+    unlockedCellThemes?: UserUpdateunlockedCellThemesInput | string[]
     fightSpeed?: IntFieldUpdateOperationsInput | number
     backgroundMusic?: BoolFieldUpdateOperationsInput | boolean
     dinorpgDone?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -112014,6 +123775,8 @@ export namespace Prisma {
     stats?: UserStatsUncheckedUpdateManyWithoutUserNestedInput
     levelUpStats?: UserLevelUpStatUncheckedUpdateManyWithoutUserNestedInput
     currencyTransactions?: CurrencyTransactionUncheckedUpdateManyWithoutUserNestedInput
+    dailyMissions?: UserDailyMissionUncheckedUpdateManyWithoutUserNestedInput
+    titanMilestoneClaims?: WeeklyTitanMilestoneClaimUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateManyWithoutSharedBrowserInput = {
@@ -112029,6 +123792,10 @@ export namespace Prisma {
     bruteLimit?: IntFieldUpdateOperationsInput | number
     gold?: IntFieldUpdateOperationsInput | number
     diamonds?: IntFieldUpdateOperationsInput | number
+    loginStreak?: IntFieldUpdateOperationsInput | number
+    lastStreakClaimDate?: NullableStringFieldUpdateOperationsInput | string | null
+    activeCellTheme?: StringFieldUpdateOperationsInput | string
+    unlockedCellThemes?: UserUpdateunlockedCellThemesInput | string[]
     fightSpeed?: IntFieldUpdateOperationsInput | number
     backgroundMusic?: BoolFieldUpdateOperationsInput | boolean
     dinorpgDone?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -112202,6 +123969,12 @@ export namespace Prisma {
     fightsLeft?: number
     victories?: number
     losses?: number
+    rankedRating?: number
+    rankedWins?: number
+    rankedLosses?: number
+    rankedPeakRating?: number
+    equippedTitle?: string | null
+    unlockedTitles?: BruteCreateunlockedTitlesInput | string[]
     opponentsGeneratedAt?: Date | string | null
     canRankUpSince?: Date | string | null
     favorite?: boolean
@@ -112271,6 +124044,12 @@ export namespace Prisma {
     fightsLeft?: number
     victories?: number
     losses?: number
+    rankedRating?: number
+    rankedWins?: number
+    rankedLosses?: number
+    rankedPeakRating?: number
+    equippedTitle?: string | null
+    unlockedTitles?: BruteCreateunlockedTitlesInput | string[]
     opponentsGeneratedAt?: Date | string | null
     canRankUpSince?: Date | string | null
     favorite?: boolean
@@ -112402,6 +124181,12 @@ export namespace Prisma {
     fightsLeft?: IntFieldUpdateOperationsInput | number
     victories?: IntFieldUpdateOperationsInput | number
     losses?: IntFieldUpdateOperationsInput | number
+    rankedRating?: IntFieldUpdateOperationsInput | number
+    rankedWins?: IntFieldUpdateOperationsInput | number
+    rankedLosses?: IntFieldUpdateOperationsInput | number
+    rankedPeakRating?: IntFieldUpdateOperationsInput | number
+    equippedTitle?: NullableStringFieldUpdateOperationsInput | string | null
+    unlockedTitles?: BruteUpdateunlockedTitlesInput | string[]
     opponentsGeneratedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     canRankUpSince?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     favorite?: BoolFieldUpdateOperationsInput | boolean
@@ -112417,6 +124202,8 @@ export namespace Prisma {
     logs?: LogUpdateManyWithoutCurrentBruteNestedInput
     destinyChoices?: DestinyChoiceUpdateManyWithoutBruteNestedInput
     levelUpOffers?: LevelUpOfferUpdateManyWithoutBruteNestedInput
+    titanAttempts?: WeeklyTitanAttemptUpdateManyWithoutBruteNestedInput
+    workSessions?: BruteWorkSessionUpdateManyWithoutBruteNestedInput
     tournaments?: TournamentUpdateManyWithoutParticipantsNestedInput
     opponents?: BruteUpdateManyWithoutOpponentOfNestedInput
     opponentOf?: BruteUpdateManyWithoutOpponentsNestedInput
@@ -112503,6 +124290,12 @@ export namespace Prisma {
     fightsLeft?: IntFieldUpdateOperationsInput | number
     victories?: IntFieldUpdateOperationsInput | number
     losses?: IntFieldUpdateOperationsInput | number
+    rankedRating?: IntFieldUpdateOperationsInput | number
+    rankedWins?: IntFieldUpdateOperationsInput | number
+    rankedLosses?: IntFieldUpdateOperationsInput | number
+    rankedPeakRating?: IntFieldUpdateOperationsInput | number
+    equippedTitle?: NullableStringFieldUpdateOperationsInput | string | null
+    unlockedTitles?: BruteUpdateunlockedTitlesInput | string[]
     opponentsGeneratedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     canRankUpSince?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     favorite?: BoolFieldUpdateOperationsInput | boolean
@@ -112519,6 +124312,8 @@ export namespace Prisma {
     logs?: LogUncheckedUpdateManyWithoutCurrentBruteNestedInput
     destinyChoices?: DestinyChoiceUncheckedUpdateManyWithoutBruteNestedInput
     levelUpOffers?: LevelUpOfferUncheckedUpdateManyWithoutBruteNestedInput
+    titanAttempts?: WeeklyTitanAttemptUncheckedUpdateManyWithoutBruteNestedInput
+    workSessions?: BruteWorkSessionUncheckedUpdateManyWithoutBruteNestedInput
     tournaments?: TournamentUncheckedUpdateManyWithoutParticipantsNestedInput
     opponents?: BruteUncheckedUpdateManyWithoutOpponentOfNestedInput
     opponentOf?: BruteUncheckedUpdateManyWithoutOpponentsNestedInput
@@ -112602,6 +124397,12 @@ export namespace Prisma {
     fightsLeft?: IntFieldUpdateOperationsInput | number
     victories?: IntFieldUpdateOperationsInput | number
     losses?: IntFieldUpdateOperationsInput | number
+    rankedRating?: IntFieldUpdateOperationsInput | number
+    rankedWins?: IntFieldUpdateOperationsInput | number
+    rankedLosses?: IntFieldUpdateOperationsInput | number
+    rankedPeakRating?: IntFieldUpdateOperationsInput | number
+    equippedTitle?: NullableStringFieldUpdateOperationsInput | string | null
+    unlockedTitles?: BruteUpdateunlockedTitlesInput | string[]
     opponentsGeneratedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     canRankUpSince?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     favorite?: BoolFieldUpdateOperationsInput | boolean
@@ -112668,6 +124469,12 @@ export namespace Prisma {
     fightsLeft?: IntFieldUpdateOperationsInput | number
     victories?: IntFieldUpdateOperationsInput | number
     losses?: IntFieldUpdateOperationsInput | number
+    rankedRating?: IntFieldUpdateOperationsInput | number
+    rankedWins?: IntFieldUpdateOperationsInput | number
+    rankedLosses?: IntFieldUpdateOperationsInput | number
+    rankedPeakRating?: IntFieldUpdateOperationsInput | number
+    equippedTitle?: NullableStringFieldUpdateOperationsInput | string | null
+    unlockedTitles?: BruteUpdateunlockedTitlesInput | string[]
     opponentsGeneratedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     canRankUpSince?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     favorite?: BoolFieldUpdateOperationsInput | boolean
@@ -112684,6 +124491,8 @@ export namespace Prisma {
     logs?: LogUpdateManyWithoutCurrentBruteNestedInput
     destinyChoices?: DestinyChoiceUpdateManyWithoutBruteNestedInput
     levelUpOffers?: LevelUpOfferUpdateManyWithoutBruteNestedInput
+    titanAttempts?: WeeklyTitanAttemptUpdateManyWithoutBruteNestedInput
+    workSessions?: BruteWorkSessionUpdateManyWithoutBruteNestedInput
     tournaments?: TournamentUpdateManyWithoutParticipantsNestedInput
     opponents?: BruteUpdateManyWithoutOpponentOfNestedInput
     opponentOf?: BruteUpdateManyWithoutOpponentsNestedInput
@@ -112770,6 +124579,12 @@ export namespace Prisma {
     fightsLeft?: IntFieldUpdateOperationsInput | number
     victories?: IntFieldUpdateOperationsInput | number
     losses?: IntFieldUpdateOperationsInput | number
+    rankedRating?: IntFieldUpdateOperationsInput | number
+    rankedWins?: IntFieldUpdateOperationsInput | number
+    rankedLosses?: IntFieldUpdateOperationsInput | number
+    rankedPeakRating?: IntFieldUpdateOperationsInput | number
+    equippedTitle?: NullableStringFieldUpdateOperationsInput | string | null
+    unlockedTitles?: BruteUpdateunlockedTitlesInput | string[]
     opponentsGeneratedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     canRankUpSince?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     favorite?: BoolFieldUpdateOperationsInput | boolean
@@ -112785,6 +124600,8 @@ export namespace Prisma {
     logs?: LogUncheckedUpdateManyWithoutCurrentBruteNestedInput
     destinyChoices?: DestinyChoiceUncheckedUpdateManyWithoutBruteNestedInput
     levelUpOffers?: LevelUpOfferUncheckedUpdateManyWithoutBruteNestedInput
+    titanAttempts?: WeeklyTitanAttemptUncheckedUpdateManyWithoutBruteNestedInput
+    workSessions?: BruteWorkSessionUncheckedUpdateManyWithoutBruteNestedInput
     tournaments?: TournamentUncheckedUpdateManyWithoutParticipantsNestedInput
     opponents?: BruteUncheckedUpdateManyWithoutOpponentOfNestedInput
     opponentOf?: BruteUncheckedUpdateManyWithoutOpponentsNestedInput
@@ -112869,6 +124686,12 @@ export namespace Prisma {
     fightsLeft?: IntFieldUpdateOperationsInput | number
     victories?: IntFieldUpdateOperationsInput | number
     losses?: IntFieldUpdateOperationsInput | number
+    rankedRating?: IntFieldUpdateOperationsInput | number
+    rankedWins?: IntFieldUpdateOperationsInput | number
+    rankedLosses?: IntFieldUpdateOperationsInput | number
+    rankedPeakRating?: IntFieldUpdateOperationsInput | number
+    equippedTitle?: NullableStringFieldUpdateOperationsInput | string | null
+    unlockedTitles?: BruteUpdateunlockedTitlesInput | string[]
     opponentsGeneratedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     canRankUpSince?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     favorite?: BoolFieldUpdateOperationsInput | boolean
@@ -113276,6 +125099,12 @@ export namespace Prisma {
     fightsLeft?: IntFieldUpdateOperationsInput | number
     victories?: IntFieldUpdateOperationsInput | number
     losses?: IntFieldUpdateOperationsInput | number
+    rankedRating?: IntFieldUpdateOperationsInput | number
+    rankedWins?: IntFieldUpdateOperationsInput | number
+    rankedLosses?: IntFieldUpdateOperationsInput | number
+    rankedPeakRating?: IntFieldUpdateOperationsInput | number
+    equippedTitle?: NullableStringFieldUpdateOperationsInput | string | null
+    unlockedTitles?: BruteUpdateunlockedTitlesInput | string[]
     opponentsGeneratedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     canRankUpSince?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     favorite?: BoolFieldUpdateOperationsInput | boolean
@@ -113292,6 +125121,8 @@ export namespace Prisma {
     logs?: LogUpdateManyWithoutCurrentBruteNestedInput
     destinyChoices?: DestinyChoiceUpdateManyWithoutBruteNestedInput
     levelUpOffers?: LevelUpOfferUpdateManyWithoutBruteNestedInput
+    titanAttempts?: WeeklyTitanAttemptUpdateManyWithoutBruteNestedInput
+    workSessions?: BruteWorkSessionUpdateManyWithoutBruteNestedInput
     tournaments?: TournamentUpdateManyWithoutParticipantsNestedInput
     opponents?: BruteUpdateManyWithoutOpponentOfNestedInput
     opponentOf?: BruteUpdateManyWithoutOpponentsNestedInput
@@ -113378,6 +125209,12 @@ export namespace Prisma {
     fightsLeft?: IntFieldUpdateOperationsInput | number
     victories?: IntFieldUpdateOperationsInput | number
     losses?: IntFieldUpdateOperationsInput | number
+    rankedRating?: IntFieldUpdateOperationsInput | number
+    rankedWins?: IntFieldUpdateOperationsInput | number
+    rankedLosses?: IntFieldUpdateOperationsInput | number
+    rankedPeakRating?: IntFieldUpdateOperationsInput | number
+    equippedTitle?: NullableStringFieldUpdateOperationsInput | string | null
+    unlockedTitles?: BruteUpdateunlockedTitlesInput | string[]
     opponentsGeneratedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     canRankUpSince?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     favorite?: BoolFieldUpdateOperationsInput | boolean
@@ -113394,6 +125231,8 @@ export namespace Prisma {
     logs?: LogUncheckedUpdateManyWithoutCurrentBruteNestedInput
     destinyChoices?: DestinyChoiceUncheckedUpdateManyWithoutBruteNestedInput
     levelUpOffers?: LevelUpOfferUncheckedUpdateManyWithoutBruteNestedInput
+    titanAttempts?: WeeklyTitanAttemptUncheckedUpdateManyWithoutBruteNestedInput
+    workSessions?: BruteWorkSessionUncheckedUpdateManyWithoutBruteNestedInput
     tournaments?: TournamentUncheckedUpdateManyWithoutParticipantsNestedInput
     opponents?: BruteUncheckedUpdateManyWithoutOpponentOfNestedInput
     opponentOf?: BruteUncheckedUpdateManyWithoutOpponentsNestedInput
@@ -113477,6 +125316,12 @@ export namespace Prisma {
     fightsLeft?: IntFieldUpdateOperationsInput | number
     victories?: IntFieldUpdateOperationsInput | number
     losses?: IntFieldUpdateOperationsInput | number
+    rankedRating?: IntFieldUpdateOperationsInput | number
+    rankedWins?: IntFieldUpdateOperationsInput | number
+    rankedLosses?: IntFieldUpdateOperationsInput | number
+    rankedPeakRating?: IntFieldUpdateOperationsInput | number
+    equippedTitle?: NullableStringFieldUpdateOperationsInput | string | null
+    unlockedTitles?: BruteUpdateunlockedTitlesInput | string[]
     opponentsGeneratedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     canRankUpSince?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     favorite?: BoolFieldUpdateOperationsInput | boolean
@@ -113543,6 +125388,12 @@ export namespace Prisma {
     fightsLeft?: IntFieldUpdateOperationsInput | number
     victories?: IntFieldUpdateOperationsInput | number
     losses?: IntFieldUpdateOperationsInput | number
+    rankedRating?: IntFieldUpdateOperationsInput | number
+    rankedWins?: IntFieldUpdateOperationsInput | number
+    rankedLosses?: IntFieldUpdateOperationsInput | number
+    rankedPeakRating?: IntFieldUpdateOperationsInput | number
+    equippedTitle?: NullableStringFieldUpdateOperationsInput | string | null
+    unlockedTitles?: BruteUpdateunlockedTitlesInput | string[]
     opponentsGeneratedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     canRankUpSince?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     favorite?: BoolFieldUpdateOperationsInput | boolean
@@ -113559,6 +125410,8 @@ export namespace Prisma {
     logs?: LogUpdateManyWithoutCurrentBruteNestedInput
     destinyChoices?: DestinyChoiceUpdateManyWithoutBruteNestedInput
     levelUpOffers?: LevelUpOfferUpdateManyWithoutBruteNestedInput
+    titanAttempts?: WeeklyTitanAttemptUpdateManyWithoutBruteNestedInput
+    workSessions?: BruteWorkSessionUpdateManyWithoutBruteNestedInput
     tournaments?: TournamentUpdateManyWithoutParticipantsNestedInput
     opponents?: BruteUpdateManyWithoutOpponentOfNestedInput
     opponentOf?: BruteUpdateManyWithoutOpponentsNestedInput
@@ -113645,6 +125498,12 @@ export namespace Prisma {
     fightsLeft?: IntFieldUpdateOperationsInput | number
     victories?: IntFieldUpdateOperationsInput | number
     losses?: IntFieldUpdateOperationsInput | number
+    rankedRating?: IntFieldUpdateOperationsInput | number
+    rankedWins?: IntFieldUpdateOperationsInput | number
+    rankedLosses?: IntFieldUpdateOperationsInput | number
+    rankedPeakRating?: IntFieldUpdateOperationsInput | number
+    equippedTitle?: NullableStringFieldUpdateOperationsInput | string | null
+    unlockedTitles?: BruteUpdateunlockedTitlesInput | string[]
     opponentsGeneratedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     canRankUpSince?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     favorite?: BoolFieldUpdateOperationsInput | boolean
@@ -113661,6 +125520,8 @@ export namespace Prisma {
     logs?: LogUncheckedUpdateManyWithoutCurrentBruteNestedInput
     destinyChoices?: DestinyChoiceUncheckedUpdateManyWithoutBruteNestedInput
     levelUpOffers?: LevelUpOfferUncheckedUpdateManyWithoutBruteNestedInput
+    titanAttempts?: WeeklyTitanAttemptUncheckedUpdateManyWithoutBruteNestedInput
+    workSessions?: BruteWorkSessionUncheckedUpdateManyWithoutBruteNestedInput
     tournaments?: TournamentUncheckedUpdateManyWithoutParticipantsNestedInput
     opponents?: BruteUncheckedUpdateManyWithoutOpponentOfNestedInput
     opponentOf?: BruteUncheckedUpdateManyWithoutOpponentsNestedInput
@@ -113744,6 +125605,12 @@ export namespace Prisma {
     fightsLeft?: IntFieldUpdateOperationsInput | number
     victories?: IntFieldUpdateOperationsInput | number
     losses?: IntFieldUpdateOperationsInput | number
+    rankedRating?: IntFieldUpdateOperationsInput | number
+    rankedWins?: IntFieldUpdateOperationsInput | number
+    rankedLosses?: IntFieldUpdateOperationsInput | number
+    rankedPeakRating?: IntFieldUpdateOperationsInput | number
+    equippedTitle?: NullableStringFieldUpdateOperationsInput | string | null
+    unlockedTitles?: BruteUpdateunlockedTitlesInput | string[]
     opponentsGeneratedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     canRankUpSince?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     favorite?: BoolFieldUpdateOperationsInput | boolean
@@ -113813,6 +125680,12 @@ export namespace Prisma {
     fightsLeft?: number
     victories?: number
     losses?: number
+    rankedRating?: number
+    rankedWins?: number
+    rankedLosses?: number
+    rankedPeakRating?: number
+    equippedTitle?: string | null
+    unlockedTitles?: BruteCreateunlockedTitlesInput | string[]
     opponentsGeneratedAt?: Date | string | null
     canRankUpSince?: Date | string | null
     favorite?: boolean
@@ -113878,6 +125751,12 @@ export namespace Prisma {
     fightsLeft?: IntFieldUpdateOperationsInput | number
     victories?: IntFieldUpdateOperationsInput | number
     losses?: IntFieldUpdateOperationsInput | number
+    rankedRating?: IntFieldUpdateOperationsInput | number
+    rankedWins?: IntFieldUpdateOperationsInput | number
+    rankedLosses?: IntFieldUpdateOperationsInput | number
+    rankedPeakRating?: IntFieldUpdateOperationsInput | number
+    equippedTitle?: NullableStringFieldUpdateOperationsInput | string | null
+    unlockedTitles?: BruteUpdateunlockedTitlesInput | string[]
     opponentsGeneratedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     canRankUpSince?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     favorite?: BoolFieldUpdateOperationsInput | boolean
@@ -113894,6 +125773,8 @@ export namespace Prisma {
     logs?: LogUpdateManyWithoutCurrentBruteNestedInput
     destinyChoices?: DestinyChoiceUpdateManyWithoutBruteNestedInput
     levelUpOffers?: LevelUpOfferUpdateManyWithoutBruteNestedInput
+    titanAttempts?: WeeklyTitanAttemptUpdateManyWithoutBruteNestedInput
+    workSessions?: BruteWorkSessionUpdateManyWithoutBruteNestedInput
     tournaments?: TournamentUpdateManyWithoutParticipantsNestedInput
     opponents?: BruteUpdateManyWithoutOpponentOfNestedInput
     opponentOf?: BruteUpdateManyWithoutOpponentsNestedInput
@@ -113980,6 +125861,12 @@ export namespace Prisma {
     fightsLeft?: IntFieldUpdateOperationsInput | number
     victories?: IntFieldUpdateOperationsInput | number
     losses?: IntFieldUpdateOperationsInput | number
+    rankedRating?: IntFieldUpdateOperationsInput | number
+    rankedWins?: IntFieldUpdateOperationsInput | number
+    rankedLosses?: IntFieldUpdateOperationsInput | number
+    rankedPeakRating?: IntFieldUpdateOperationsInput | number
+    equippedTitle?: NullableStringFieldUpdateOperationsInput | string | null
+    unlockedTitles?: BruteUpdateunlockedTitlesInput | string[]
     opponentsGeneratedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     canRankUpSince?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     favorite?: BoolFieldUpdateOperationsInput | boolean
@@ -113995,6 +125882,8 @@ export namespace Prisma {
     logs?: LogUncheckedUpdateManyWithoutCurrentBruteNestedInput
     destinyChoices?: DestinyChoiceUncheckedUpdateManyWithoutBruteNestedInput
     levelUpOffers?: LevelUpOfferUncheckedUpdateManyWithoutBruteNestedInput
+    titanAttempts?: WeeklyTitanAttemptUncheckedUpdateManyWithoutBruteNestedInput
+    workSessions?: BruteWorkSessionUncheckedUpdateManyWithoutBruteNestedInput
     tournaments?: TournamentUncheckedUpdateManyWithoutParticipantsNestedInput
     opponents?: BruteUncheckedUpdateManyWithoutOpponentOfNestedInput
     opponentOf?: BruteUncheckedUpdateManyWithoutOpponentsNestedInput
@@ -114079,6 +125968,12 @@ export namespace Prisma {
     fightsLeft?: IntFieldUpdateOperationsInput | number
     victories?: IntFieldUpdateOperationsInput | number
     losses?: IntFieldUpdateOperationsInput | number
+    rankedRating?: IntFieldUpdateOperationsInput | number
+    rankedWins?: IntFieldUpdateOperationsInput | number
+    rankedLosses?: IntFieldUpdateOperationsInput | number
+    rankedPeakRating?: IntFieldUpdateOperationsInput | number
+    equippedTitle?: NullableStringFieldUpdateOperationsInput | string | null
+    unlockedTitles?: BruteUpdateunlockedTitlesInput | string[]
     opponentsGeneratedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     canRankUpSince?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     favorite?: BoolFieldUpdateOperationsInput | boolean
@@ -114147,6 +126042,12 @@ export namespace Prisma {
     fightsLeft?: number
     victories?: number
     losses?: number
+    rankedRating?: number
+    rankedWins?: number
+    rankedLosses?: number
+    rankedPeakRating?: number
+    equippedTitle?: string | null
+    unlockedTitles?: BruteCreateunlockedTitlesInput | string[]
     opponentsGeneratedAt?: Date | string | null
     canRankUpSince?: Date | string | null
     favorite?: boolean
@@ -114212,6 +126113,12 @@ export namespace Prisma {
     fightsLeft?: IntFieldUpdateOperationsInput | number
     victories?: IntFieldUpdateOperationsInput | number
     losses?: IntFieldUpdateOperationsInput | number
+    rankedRating?: IntFieldUpdateOperationsInput | number
+    rankedWins?: IntFieldUpdateOperationsInput | number
+    rankedLosses?: IntFieldUpdateOperationsInput | number
+    rankedPeakRating?: IntFieldUpdateOperationsInput | number
+    equippedTitle?: NullableStringFieldUpdateOperationsInput | string | null
+    unlockedTitles?: BruteUpdateunlockedTitlesInput | string[]
     opponentsGeneratedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     canRankUpSince?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     favorite?: BoolFieldUpdateOperationsInput | boolean
@@ -114228,6 +126135,8 @@ export namespace Prisma {
     logs?: LogUpdateManyWithoutCurrentBruteNestedInput
     destinyChoices?: DestinyChoiceUpdateManyWithoutBruteNestedInput
     levelUpOffers?: LevelUpOfferUpdateManyWithoutBruteNestedInput
+    titanAttempts?: WeeklyTitanAttemptUpdateManyWithoutBruteNestedInput
+    workSessions?: BruteWorkSessionUpdateManyWithoutBruteNestedInput
     tournaments?: TournamentUpdateManyWithoutParticipantsNestedInput
     opponents?: BruteUpdateManyWithoutOpponentOfNestedInput
     opponentOf?: BruteUpdateManyWithoutOpponentsNestedInput
@@ -114314,6 +126223,12 @@ export namespace Prisma {
     fightsLeft?: IntFieldUpdateOperationsInput | number
     victories?: IntFieldUpdateOperationsInput | number
     losses?: IntFieldUpdateOperationsInput | number
+    rankedRating?: IntFieldUpdateOperationsInput | number
+    rankedWins?: IntFieldUpdateOperationsInput | number
+    rankedLosses?: IntFieldUpdateOperationsInput | number
+    rankedPeakRating?: IntFieldUpdateOperationsInput | number
+    equippedTitle?: NullableStringFieldUpdateOperationsInput | string | null
+    unlockedTitles?: BruteUpdateunlockedTitlesInput | string[]
     opponentsGeneratedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     canRankUpSince?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     favorite?: BoolFieldUpdateOperationsInput | boolean
@@ -114329,6 +126244,8 @@ export namespace Prisma {
     logs?: LogUncheckedUpdateManyWithoutCurrentBruteNestedInput
     destinyChoices?: DestinyChoiceUncheckedUpdateManyWithoutBruteNestedInput
     levelUpOffers?: LevelUpOfferUncheckedUpdateManyWithoutBruteNestedInput
+    titanAttempts?: WeeklyTitanAttemptUncheckedUpdateManyWithoutBruteNestedInput
+    workSessions?: BruteWorkSessionUncheckedUpdateManyWithoutBruteNestedInput
     tournaments?: TournamentUncheckedUpdateManyWithoutParticipantsNestedInput
     opponents?: BruteUncheckedUpdateManyWithoutOpponentOfNestedInput
     opponentOf?: BruteUncheckedUpdateManyWithoutOpponentsNestedInput
@@ -114413,6 +126330,12 @@ export namespace Prisma {
     fightsLeft?: IntFieldUpdateOperationsInput | number
     victories?: IntFieldUpdateOperationsInput | number
     losses?: IntFieldUpdateOperationsInput | number
+    rankedRating?: IntFieldUpdateOperationsInput | number
+    rankedWins?: IntFieldUpdateOperationsInput | number
+    rankedLosses?: IntFieldUpdateOperationsInput | number
+    rankedPeakRating?: IntFieldUpdateOperationsInput | number
+    equippedTitle?: NullableStringFieldUpdateOperationsInput | string | null
+    unlockedTitles?: BruteUpdateunlockedTitlesInput | string[]
     opponentsGeneratedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     canRankUpSince?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     favorite?: BoolFieldUpdateOperationsInput | boolean
@@ -114420,6 +126343,62 @@ export namespace Prisma {
     tournamentWins?: IntFieldUpdateOperationsInput | number
     eventId?: NullableStringFieldUpdateOperationsInput | string | null
     resets?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type WeeklyTitanAttemptCreateManyTitanInput = {
+    id?: string
+    bruteId: string
+    damage: number
+    fightId?: string | null
+    createdAt?: Date | string
+  }
+
+  export type WeeklyTitanMilestoneClaimCreateManyTitanInput = {
+    userId: string
+    milestone: number
+    claimedAt?: Date | string
+  }
+
+  export type WeeklyTitanAttemptUpdateWithoutTitanInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    damage?: IntFieldUpdateOperationsInput | number
+    fightId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    brute?: BruteUpdateOneRequiredWithoutTitanAttemptsNestedInput
+  }
+
+  export type WeeklyTitanAttemptUncheckedUpdateWithoutTitanInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    bruteId?: StringFieldUpdateOperationsInput | string
+    damage?: IntFieldUpdateOperationsInput | number
+    fightId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type WeeklyTitanAttemptUncheckedUpdateManyWithoutTitanInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    bruteId?: StringFieldUpdateOperationsInput | string
+    damage?: IntFieldUpdateOperationsInput | number
+    fightId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type WeeklyTitanMilestoneClaimUpdateWithoutTitanInput = {
+    milestone?: IntFieldUpdateOperationsInput | number
+    claimedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    user?: UserUpdateOneRequiredWithoutTitanMilestoneClaimsNestedInput
+  }
+
+  export type WeeklyTitanMilestoneClaimUncheckedUpdateWithoutTitanInput = {
+    userId?: StringFieldUpdateOperationsInput | string
+    milestone?: IntFieldUpdateOperationsInput | number
+    claimedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type WeeklyTitanMilestoneClaimUncheckedUpdateManyWithoutTitanInput = {
+    userId?: StringFieldUpdateOperationsInput | string
+    milestone?: IntFieldUpdateOperationsInput | number
+    claimedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
 

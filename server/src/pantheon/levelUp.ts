@@ -78,6 +78,17 @@ const parseStoredOptions = (
   return [parsed[0], parsed[1], parsed[2]];
 };
 
+const getEffectiveGoldRerollCost = (now = new Date()): number => {
+  const weekendState = resolvePantheonWeekendEvent(
+    now,
+    process.env.PANTHEON_FORCE_WEEKEND_EVENT,
+  );
+
+  const discount = weekendState.active ? weekendState.event.goldRerollDiscountPct : 0;
+
+  return Math.max(1, Math.round(PANTHEON_GOLD_REROLL_COST * (1 - (discount / 100))));
+};
+
 const toOfferResponse = (
   offer: Pick<OfferRow, 'targetLevel' | 'options' | 'goldRerollsUsed' | 'diamondRerollsUsed'>,
   userBalances: { gold: number; diamonds: number },
@@ -88,7 +99,7 @@ const toOfferResponse = (
   diamondRerollsUsed: offer.diamondRerollsUsed,
   maxGoldRerolls: PANTHEON_MAX_GOLD_REROLLS,
   maxDiamondRerolls: PANTHEON_MAX_DIAMOND_REROLLS,
-  goldRerollCost: PANTHEON_GOLD_REROLL_COST,
+  goldRerollCost: getEffectiveGoldRerollCost(),
   diamondRerollCost: PANTHEON_DIAMOND_REROLL_COST,
   userGold: userBalances.gold,
   userDiamonds: userBalances.diamonds,
@@ -292,18 +303,9 @@ export const PantheonLevelUp = {
           throw new LimitError('Maximum diamond rerolls reached for this level');
         }
 
-        const weekendState = resolvePantheonWeekendEvent(
-          new Date(),
-          process.env.PANTHEON_FORCE_WEEKEND_EVENT,
-        );
-
-        let cost = PANTHEON_DIAMOND_REROLL_COST;
-
-        if (currency === 'GOLD') {
-          const discount = weekendState.active ? weekendState.event.goldRerollDiscountPct : 0;
-
-          cost = Math.max(1, Math.round(PANTHEON_GOLD_REROLL_COST * (1 - (discount / 100))));
-        }
+        const cost = currency === 'GOLD'
+          ? getEffectiveGoldRerollCost()
+          : PANTHEON_DIAMOND_REROLL_COST;
 
         const nextRerollIndex = currency === 'GOLD'
           ? offer.goldRerollsUsed + 1
