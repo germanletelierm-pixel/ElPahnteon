@@ -94,8 +94,10 @@ export const CellView = () => {
     ? normalizePantheonWeaponBelt(ownedWeapons, brute.weaponBelt).length
     : 0), [brute, ownedWeapons]);
 
+  const bruteId = brute?.id;
+
   const handleBeltSaved = useCallback((savedBelt: WeaponName[]) => {
-    if (!brute) {
+    if (!bruteId) {
       return;
     }
 
@@ -106,15 +108,15 @@ export const CellView = () => {
 
     updateData((data) => (data ? {
       ...data,
-      brutes: data.brutes.map((b) => (b.id === brute.id ? {
+      brutes: data.brutes.map((b) => (b.id === bruteId ? {
         ...b,
         weaponBelt: savedBelt,
       } : b)),
     } : null));
-  }, [brute, updateBrute, updateData]);
+  }, [bruteId, updateBrute, updateData]);
 
   const handleGodsUpdated = useCallback((godState: PantheonGodsStateResponse) => {
-    if (!brute) {
+    if (!bruteId) {
       return;
     }
 
@@ -135,12 +137,12 @@ export const CellView = () => {
 
     updateData((data) => (data ? {
       ...data,
-      brutes: data.brutes.map((b) => (b.id === brute.id ? {
+      brutes: data.brutes.map((b) => (b.id === bruteId ? {
         ...b,
         ...patch,
       } : b)),
     } : null));
-  }, [brute, updateBrute, updateData]);
+  }, [bruteId, updateBrute, updateData]);
 
   // Sacrifice brute
   const confirmSacrifice = useCallback(() => {

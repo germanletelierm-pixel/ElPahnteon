@@ -671,11 +671,15 @@ export const PantheonRadialTreeTab = ({
                 <Box
                   key={node.id}
                   data-radial-interactive="true"
-                  onMouseEnter={() => setHoverCard({
-                    kind: 'node',
-                    god,
-                    nodeId: node.id,
-                  })}
+                  onMouseEnter={() => setHoverCard((prev) => (
+                    prev?.kind === 'node' && prev.god === god && prev.nodeId === node.id
+                      ? prev
+                      : {
+                        kind: 'node',
+                        god,
+                        nodeId: node.id,
+                      }
+                  ))}
                   onMouseLeave={() => setHoverCard(null)}
                   onClick={() => {
                     setSelectedGod(god);
@@ -764,10 +768,14 @@ export const PantheonRadialTreeTab = ({
               <Box
                 key={`portrait-${god}`}
                 data-radial-interactive="true"
-                onMouseEnter={() => setHoverCard({
-                  kind: 'god',
-                  god,
-                })}
+                onMouseEnter={() => setHoverCard((prev) => (
+                  prev?.kind === 'god' && prev.god === god
+                    ? prev
+                    : {
+                      kind: 'god',
+                      god,
+                    }
+                ))}
                 onMouseLeave={() => setHoverCard(null)}
                 onClick={() => focusGod(god)}
                 sx={{

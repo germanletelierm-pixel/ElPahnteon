@@ -24,7 +24,7 @@ import {
   Box, Button, CircularProgress, Dialog, IconButton, Stack, Typography,
 } from '@mui/material';
 import React, {
-  useCallback, useEffect, useMemo, useState,
+  useCallback, useEffect, useMemo, useRef, useState,
 } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useAlert } from '../hooks/useAlert';
@@ -80,6 +80,9 @@ export const PantheonAltarDialog = ({
   const [state, setState] = useState<PantheonGodsStateResponse | null>(null);
   const [loading, setLoading] = useState(false);
   const [busy, setBusy] = useState(false);
+  const onUpdatedRef = useRef(onUpdated);
+
+  onUpdatedRef.current = onUpdated;
 
   useEffect(() => {
     if (open) {
@@ -94,13 +97,13 @@ export const PantheonAltarDialog = ({
       const response = await Server.Pantheon.getGods(bruteName);
 
       setState(response);
-      onUpdated(response);
+      onUpdatedRef.current(response);
     } catch (error) {
       catchError(Alert, error);
     } finally {
       setLoading(false);
     }
-  }, [Alert, Server.Pantheon, bruteName, onUpdated]);
+  }, [Alert, Server.Pantheon, bruteName]);
 
   useEffect(() => {
     if (open && bruteName && isOwner) {
@@ -115,14 +118,14 @@ export const PantheonAltarDialog = ({
       const updated = await Server.Pantheon.selectGod(bruteName, god);
 
       setState(updated);
-      onUpdated(updated);
+      onUpdatedRef.current(updated);
       Alert.open('success', t('pantheon.gods.selectedSuccess', { god: god.toUpperCase() }));
     } catch (error) {
       catchError(Alert, error);
     } finally {
       setBusy(false);
     }
-  }, [Alert, Server.Pantheon, bruteName, onUpdated, t]);
+  }, [Alert, Server.Pantheon, bruteName, t]);
 
   const handleUpgradeNode = useCallback(async (nodeId: string) => {
     setBusy(true);
@@ -131,14 +134,14 @@ export const PantheonAltarDialog = ({
       const updated = await Server.Pantheon.upgradeGod(bruteName, nodeId);
 
       setState(updated);
-      onUpdated(updated);
+      onUpdatedRef.current(updated);
       Alert.open('success', t('pantheon.gods.upgradedSuccess'));
     } catch (error) {
       catchError(Alert, error);
     } finally {
       setBusy(false);
     }
-  }, [Alert, Server.Pantheon, bruteName, onUpdated, t]);
+  }, [Alert, Server.Pantheon, bruteName, t]);
 
   const handleChooseSupreme = useCallback(async (supremeSkillId: string) => {
     setBusy(true);
@@ -147,14 +150,14 @@ export const PantheonAltarDialog = ({
       const updated = await Server.Pantheon.chooseSupreme(bruteName, supremeSkillId);
 
       setState(updated);
-      onUpdated(updated);
+      onUpdatedRef.current(updated);
       Alert.open('success', t('pantheon.gods.supremeSuccess'));
     } catch (error) {
       catchError(Alert, error);
     } finally {
       setBusy(false);
     }
-  }, [Alert, Server.Pantheon, bruteName, onUpdated, t]);
+  }, [Alert, Server.Pantheon, bruteName, t]);
 
   const handleSetAura = useCallback(async (aura: GodName | null) => {
     setBusy(true);
@@ -163,7 +166,7 @@ export const PantheonAltarDialog = ({
       const updated = await Server.Pantheon.setAura(bruteName, aura);
 
       setState(updated);
-      onUpdated(updated);
+      onUpdatedRef.current(updated);
       Alert.open(
         'success',
         aura ? t('pantheon.auras.equippedSuccess') : t('pantheon.auras.unequippedSuccess'),
@@ -173,7 +176,7 @@ export const PantheonAltarDialog = ({
     } finally {
       setBusy(false);
     }
-  }, [Alert, Server.Pantheon, bruteName, onUpdated, t]);
+  }, [Alert, Server.Pantheon, bruteName, t]);
 
   const fallbackState = useMemo<PantheonGodsStateResponse | null>(() => {
     if (!brute) {
