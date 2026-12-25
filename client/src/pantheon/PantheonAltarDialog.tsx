@@ -8,7 +8,7 @@ import {
   PANTHEON_FALLEN_GOD_RITUAL_WINS,
   PANTHEON_GOD_MAX_TREE_LEVEL,
   PANTHEON_GOD_UNLOCK_LEVEL,
-  PANTHEON_GODS_COUNT,
+  PANTHEON_MAX_GODS_PER_BRUTE,
   PANTHEON_SUPREME_LEVEL,
   PANTHEON_TOTAL_GOD_NODES,
   PantheonGodsStateResponse,
@@ -213,7 +213,7 @@ export const PantheonAltarDialog = ({
       lastActiveAt: new Date().toISOString(),
       supremeSkill: brute.supremeSkill ?? null,
       canChooseSupreme: brute.level >= PANTHEON_SUPREME_LEVEL
-        && completedGodsCount >= PANTHEON_GODS_COUNT,
+        && completedGodsCount >= PANTHEON_MAX_GODS_PER_BRUTE,
       bonuses,
     };
   }, [brute]);

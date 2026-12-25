@@ -6,7 +6,6 @@ import {
   getRandomBody,
   getRandomColors,
   getXPNeeded,
-  PANTHEON_GOD_ORDER,
 } from '@labrute/core';
 import {
   AchievementName, BossName, Brute, BruteReportStatus, ClanPermission, ClanWarStatus, ClanWarType,
@@ -273,7 +272,9 @@ export const seedWorld = async (
     speedValue: 780,
   });
 
-  for (const [orderIdx, god] of PANTHEON_GOD_ORDER.entries()) {
+  const showcaseGods: GodName[] = [GodName.zeus, GodName.athena];
+
+  for (const [orderIdx, god] of showcaseGods.entries()) {
     await db.bruteGodProgress.create({
       data: {
         bruteId: god1000.id,

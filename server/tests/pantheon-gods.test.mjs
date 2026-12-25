@@ -549,30 +549,44 @@ test('Gods API enforces Lv 50 unlock, sequential 20/20 lock, Lv 1000 Supreme, an
   assert.equal(switchAres.statusCode, 200);
   assert.equal(switchAres.body.activeGod, GodName.ares);
 
-  // Complete all 7 Gods at 20/20 directly and ascend to God State.
-  for (let i = 1; i < PANTHEON_GOD_ORDER.length; i++) {
-    const god = PANTHEON_GOD_ORDER[i];
-
-    await db.bruteGodProgress.upsert({
-      where: {
-        bruteId_god: {
-          bruteId: hero.id,
-          god,
-        },
-      },
-      create: {
+  // Complete Ares 20/20 to reach the strict 2-God cap (Zeus + Ares).
+  await db.bruteGodProgress.upsert({
+    where: {
+      bruteId_god: {
         bruteId: hero.id,
-        god,
-        level: 20,
-        completedAt: new Date(),
-        order: i + 1,
+        god: GodName.ares,
       },
-      update: {
-        level: 20,
-        completedAt: new Date(),
-      },
-    });
-  }
+    },
+    create: {
+      bruteId: hero.id,
+      god: GodName.ares,
+      level: 20,
+      completedAt: new Date(),
+      order: 2,
+    },
+    update: {
+      level: 20,
+      completedAt: new Date(),
+    },
+  });
+
+  // Attempting to select a 3rd God must be rejected with HTTP 400.
+  const thirdGodRes = await callHandler(PantheonGods.select(db), makeReq({
+    params: { name: hero.name },
+    body: { god: GodName.gaia },
+    session,
+  }));
+
+  assert.equal(thirdGodRes.statusCode, 400);
+
+  // Attempting to pick a Supreme skill from a non-completed God must return HTTP 400.
+  const invalidSupremeRes = await callHandler(PantheonGods.chooseSupreme(db), makeReq({
+    params: { name: hero.name },
+    body: { supremeSkill: 'supreme_gaia_worldtree' },
+    session,
+  }));
+
+  assert.equal(invalidSupremeRes.statusCode, 400);
 
   const supremeRes = await callHandler(PantheonGods.chooseSupreme(db), makeReq({
     params: { name: hero.name },

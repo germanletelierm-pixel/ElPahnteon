@@ -15,7 +15,7 @@ import {
   PANTHEON_FALLEN_GOD_RITUAL_WINS,
   PANTHEON_GOD_MAX_TREE_LEVEL,
   PANTHEON_GOD_UNLOCK_LEVEL,
-  PANTHEON_GODS_COUNT,
+  PANTHEON_MAX_GODS_PER_BRUTE,
   PANTHEON_SUPREME_LEVEL,
   PANTHEON_TOTAL_GOD_NODES,
   PantheonGodsStateResponse,
@@ -217,7 +217,7 @@ const buildGodsStateResponse = (
   });
 
   const canChooseSupreme = brute.level >= PANTHEON_SUPREME_LEVEL
-    && completedGodsCount >= PANTHEON_GODS_COUNT;
+    && completedGodsCount >= PANTHEON_MAX_GODS_PER_BRUTE;
 
   return {
     bruteName: brute.name,
@@ -381,13 +381,20 @@ export const PantheonGods = {
         const inactivity = await evaluateGodInactivity(tx, brute, now);
         const progressRows = await loadProgressRows(tx, brute.id);
 
+        // Strict 2-God cap: a Brute can unlock at most 2 Gods out of 7.
+        const otherStartedGods = progressRows.filter(
+          (row) => row.god !== requestedGod && row.level > 0,
+        );
+
+        if (otherStartedGods.length >= PANTHEON_MAX_GODS_PER_BRUTE) {
+          throw new BadRequestError(
+            `A Brute can unlock at most ${PANTHEON_MAX_GODS_PER_BRUTE} Gods`,
+          );
+        }
+
         // Strict sequential lock: any started God must reach 20/20 before switching to another.
-        const incompleteOther = progressRows.find(
-          (row) => (
-            row.god !== requestedGod
-            && row.level > 0
-            && row.level < PANTHEON_GOD_MAX_TREE_LEVEL
-          ),
+        const incompleteOther = otherStartedGods.find(
+          (row) => row.level < PANTHEON_GOD_MAX_TREE_LEVEL,
         );
 
         if (incompleteOther) {
@@ -399,12 +406,23 @@ export const PantheonGods = {
         if (brute.activeGod && brute.activeGod !== requestedGod) {
           const activeRow = progressRows.find((row) => row.god === brute.activeGod);
 
-          if ((activeRow?.level ?? 0) < PANTHEON_GOD_MAX_TREE_LEVEL) {
+          const activeLevel = activeRow?.level ?? 0;
+
+          if (activeLevel > 0 && activeLevel < PANTHEON_GOD_MAX_TREE_LEVEL) {
             throw new LimitError(
-              `Must complete ${brute.activeGod} (${activeRow?.level ?? 0}/${PANTHEON_GOD_MAX_TREE_LEVEL}) before switching Gods`,
+              `Must complete ${brute.activeGod} (${activeLevel}/${PANTHEON_GOD_MAX_TREE_LEVEL}) before switching Gods`,
             );
           }
         }
+
+        // Remove unspent level-0 rows so changing mind before spending works cleanly.
+        await traced('pantheon.gods.pruneZeroRows', () => tx.bruteGodProgress.deleteMany({
+          where: {
+            bruteId: brute.id,
+            god: { not: requestedGod },
+            level: 0,
+          },
+        }));
 
         const existingTarget = progressRows.find((row) => row.god === requestedGod);
 
@@ -414,7 +432,7 @@ export const PantheonGods = {
               bruteId: brute.id,
               god: requestedGod,
               level: 0,
-              order: progressRows.length + 1,
+              order: otherStartedGods.length + 1,
             },
             select: { id: true },
           }));
@@ -506,6 +524,18 @@ export const PantheonGods = {
         const activeGod = brute.activeGod;
         const currentRow = progressRows.find((row) => row.god === activeGod);
         const currentLevel = currentRow?.level ?? 0;
+
+        if (currentLevel === 0) {
+          const otherStartedCount = progressRows.filter(
+            (row) => row.god !== activeGod && row.level > 0,
+          ).length;
+
+          if (otherStartedCount >= PANTHEON_MAX_GODS_PER_BRUTE) {
+            throw new BadRequestError(
+              `A Brute can unlock at most ${PANTHEON_MAX_GODS_PER_BRUTE} Gods`,
+            );
+          }
+        }
 
         if (currentLevel >= PANTHEON_GOD_MAX_TREE_LEVEL) {
           throw new LimitError(`${activeGod} is already completed (20/20)`);
@@ -635,13 +665,19 @@ export const PantheonGods = {
 
         const progressRows = await loadProgressRows(tx, brute.id);
 
-        const completedCount = progressRows.filter(
+        const completedRows = progressRows.filter(
           (row) => row.level >= PANTHEON_GOD_MAX_TREE_LEVEL,
-        ).length;
+        );
 
-        if (completedCount < PANTHEON_GODS_COUNT) {
+        if (completedRows.length < PANTHEON_MAX_GODS_PER_BRUTE) {
           throw new LimitError(
-            `Must complete all ${PANTHEON_GODS_COUNT} Gods at 20/20 before ascending`,
+            `Must complete ${PANTHEON_MAX_GODS_PER_BRUTE} Gods at 20/20 before ascending`,
+          );
+        }
+
+        if (!completedRows.some((row) => row.god === supreme.god)) {
+          throw new BadRequestError(
+            'Supreme skill must belong to one of your completed Gods',
           );
         }
 

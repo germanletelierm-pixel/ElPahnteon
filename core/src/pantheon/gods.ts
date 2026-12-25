@@ -6,7 +6,13 @@ export const PANTHEON_GOD_MAX_TREE_LEVEL = 20;
 
 export const PANTHEON_GODS_COUNT = 7;
 
-export const PANTHEON_TOTAL_GOD_NODES = PANTHEON_GODS_COUNT * PANTHEON_GOD_MAX_TREE_LEVEL;
+export const PANTHEON_MAX_GODS_PER_BRUTE = 2;
+
+export const PANTHEON_MAX_DIVINE_POINTS = (
+  PANTHEON_MAX_GODS_PER_BRUTE * PANTHEON_GOD_MAX_TREE_LEVEL
+);
+
+export const PANTHEON_TOTAL_GOD_NODES = PANTHEON_MAX_DIVINE_POINTS;
 
 export const PANTHEON_SUPREME_LEVEL = 1000;
 
@@ -574,15 +580,25 @@ const buildGodNodes = (blueprint: GodBlueprint): PantheonGodNodeDefinition[] => 
     if (divineSkill) {
       name = divineSkill.name;
     } else if (spec.branch === 'A') {
-      name = {
-        es: `${blueprint.branchALabel.es} (${spec.suffix.toUpperCase()})`,
-        en: `${blueprint.branchALabel.en} (${spec.suffix.toUpperCase()})`,
-      };
+      name = isNotable
+        ? {
+          es: `Maestría: ${blueprint.branchALabel.es}`,
+          en: `${blueprint.branchALabel.en} Mastery`,
+        }
+        : {
+          es: blueprint.branchALabel.es,
+          en: blueprint.branchALabel.en,
+        };
     } else if (spec.branch === 'B') {
-      name = {
-        es: `${blueprint.branchBLabel.es} (${spec.suffix.toUpperCase()})`,
-        en: `${blueprint.branchBLabel.en} (${spec.suffix.toUpperCase()})`,
-      };
+      name = isNotable
+        ? {
+          es: `Maestría: ${blueprint.branchBLabel.es}`,
+          en: `${blueprint.branchBLabel.en} Mastery`,
+        }
+        : {
+          es: blueprint.branchBLabel.es,
+          en: blueprint.branchBLabel.en,
+        };
     } else {
       name = {
         es: `Sello de ${blueprint.name.es}`,
@@ -1402,7 +1418,8 @@ export const findSupremeSkillById = (
  * Total divine points granted by character level:
  * - Level < 50: 0
  * - Level 50: 1 point (immediate unlock)
- * - Level 1000: exactly 140 points (completes all 7 Gods x 20 nodes)
+ * - Level 50..999: ~1 point every 6.8 levels, capped at 40
+ * - Level 1000: 40 points (completes at most 2 Gods x 20 nodes)
  */
 export const getTotalDivinePointsForLevel = (level: number): number => {
   if (!Number.isFinite(level) || level < PANTHEON_GOD_UNLOCK_LEVEL) {
@@ -1412,14 +1429,12 @@ export const getTotalDivinePointsForLevel = (level: number): number => {
   const floored = Math.floor(level);
 
   if (floored >= PANTHEON_SUPREME_LEVEL) {
-    return PANTHEON_TOTAL_GOD_NODES;
+    return PANTHEON_MAX_DIVINE_POINTS;
   }
 
   return Math.min(
-    PANTHEON_TOTAL_GOD_NODES,
-    1 + Math.floor(((floored - PANTHEON_GOD_UNLOCK_LEVEL) * (PANTHEON_TOTAL_GOD_NODES - 1)) / (
-      PANTHEON_SUPREME_LEVEL - PANTHEON_GOD_UNLOCK_LEVEL
-    )),
+    PANTHEON_MAX_DIVINE_POINTS,
+    1 + Math.floor((floored - PANTHEON_GOD_UNLOCK_LEVEL) / 6.8),
   );
 };
 
@@ -1579,6 +1594,8 @@ export const aggregatePantheonGodBonuses = (
   const unlockedSkills: PantheonDivineSkillDefinition[] = [];
   const unlockedSkillIds: string[] = [];
 
+  let countedGods = 0;
+
   for (const god of PANTHEON_GOD_ORDER) {
     const level = Math.max(
       0,
@@ -1594,6 +1611,12 @@ export const aggregatePantheonGodBonuses = (
     if (unlockedIds.length === 0) {
       continue;
     }
+
+    if (countedGods >= PANTHEON_MAX_GODS_PER_BRUTE) {
+      break;
+    }
+
+    countedGods += 1;
 
     const unlockedSet = new Set(unlockedIds);
     const definition = PANTHEON_GODS_CATALOG[god];
