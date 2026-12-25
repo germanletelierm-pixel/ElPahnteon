@@ -112,6 +112,7 @@ export const createTrainingDummyBrute = (referenceLevel: number): CalculatedBrut
     resets: 0,
     clanRoleId: null,
     activeGod: null,
+    equippedAura: null,
     supremeSkill: null,
     isGodState: false,
     isFallenGod: false,

@@ -240,6 +240,7 @@ export const seedWorld = async (
     colors: getRandomColors('male'),
     favorite: true,
     activeGod: GodName.zeus,
+    equippedAura: GodName.zeus,
     supremeSkill: 'supreme_zeus_wrath',
     isGodState: true,
     isFallenGod: false,

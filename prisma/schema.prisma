@@ -348,6 +348,7 @@ model Brute {
   pets                         PetName[]               @default([])
   brutePets                    BrutePet[]
   activeGod                    GodName?
+  equippedAura                 GodName?
   supremeSkill                 String?
   isGodState                   Boolean                 @default(false)
   isFallenGod                  Boolean                 @default(false)

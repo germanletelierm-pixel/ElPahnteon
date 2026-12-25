@@ -231,6 +231,7 @@ exports.Prisma.BruteScalarFieldEnum = {
   skills: 'skills',
   pets: 'pets',
   activeGod: 'activeGod',
+  equippedAura: 'equippedAura',
   supremeSkill: 'supremeSkill',
   isGodState: 'isGodState',
   isFallenGod: 'isFallenGod',

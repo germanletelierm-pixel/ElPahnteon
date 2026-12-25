@@ -1,7 +1,11 @@
 import {
   aggregatePantheonGodBonuses,
   BrutePantheonCombatProfile,
+  getValidatedEquippedAura,
+  PANTHEON_DIVINE_AURAS,
   PANTHEON_MAX_ARMOR_CAP,
+  PANTHEON_MAX_BLOCK_CAP,
+  PANTHEON_MAX_EVASION_CAP,
   PANTHEON_PARALYSIS_IMMUNITY_TURNS,
   SkillId,
   StepType,
@@ -13,32 +17,52 @@ const getTempo = (speed: number) => 0.10 + (20 / Math.max(1, 10 + (speed * 1.5))
 
 const pctMultiplier = (pct: number) => 1 + (pct / 100);
 
+const applyHealingBonus = (amount: number, target: DetailedFighter): number => {
+  if (amount <= 0) {
+    return 0;
+  }
+
+  const healingBonusPct = target.pantheonHealingBonusPct ?? 0;
+
+  if (healingBonusPct <= 0) {
+    return amount;
+  }
+
+  return Math.max(1, Math.round(amount * pctMultiplier(healingBonusPct)));
+};
+
 export const serializeFighterDivineMeta = (fighter: DetailedFighter): {
   activeGod?: GodName;
+  equippedAura?: GodName;
+  hasAthenaAegis?: boolean;
   shiningArmor?: boolean;
   supremeSkill?: string;
 } | undefined => {
   const activeGod = fighter.divineProfile?.activeGod ?? undefined;
+  const equippedAura = fighter.equippedAura ?? undefined;
+  const hasAthenaAegis = fighter.athenaAegisUnlocked ? true : undefined;
   const shiningArmor = fighter.shiningArmorActive ? true : undefined;
 
   const supremeSkill = fighter.shiningArmorActive
     ? (fighter.activeSupremeId ?? undefined)
     : undefined;
 
-  if (!activeGod && !shiningArmor && !supremeSkill) {
+  if (!activeGod && !equippedAura && !hasAthenaAegis && !shiningArmor && !supremeSkill) {
     return undefined;
   }
 
   return {
     ...(activeGod ? { activeGod } : {}),
+    ...(equippedAura ? { equippedAura } : {}),
+    ...(hasAthenaAegis ? { hasAthenaAegis } : {}),
     ...(shiningArmor ? { shiningArmor } : {}),
     ...(supremeSkill ? { supremeSkill } : {}),
   };
 };
 
 /**
- * Applies cumulative percentage God bonuses to a main brute fighter and initializes
- * its unlocked divine skill flags, Athena shield charges, and Shining Armor state.
+ * Applies cumulative percentage God bonuses, validated Divine Aura bonuses,
+ * and Athena Aegis state to a main brute fighter.
  */
 export const applyDivinePreCombatToBrute = (
   fighter: DetailedFighter,
@@ -56,39 +80,65 @@ export const applyDivinePreCombatToBrute = (
   });
 
   const bonus = aggregated.bruteBonusesPct;
+  const auraGod = getValidatedEquippedAura(profile.equippedAura, profile.godLevels);
+  const auraBonus = auraGod ? PANTHEON_DIVINE_AURAS[auraGod].bonusesPct : {};
 
   fighter.divineProfile = profile;
   fighter.unlockedDivineSkillIds = new Set(aggregated.unlockedSkillIds);
   fighter.shiningArmorActive = aggregated.shiningArmorActive;
   fighter.activeSupremeId = aggregated.activeSupreme?.id ?? null;
+  fighter.equippedAura = auraGod;
 
-  fighter.maxHp = Math.max(1, Math.round(fighter.maxHp * pctMultiplier(bonus.hpPct)));
+  const totalHpPct = bonus.hpPct + (auraBonus.hpPct ?? 0);
+  const totalAgilityPct = bonus.agilityPct + (auraBonus.agilityPct ?? 0);
+  const totalArmorPct = bonus.armorPct + (auraBonus.armorPct ?? 0);
+  const totalEvasionPct = bonus.evasionPct + (auraBonus.evasionPct ?? 0);
+
+  fighter.maxHp = Math.max(1, Math.round(fighter.maxHp * pctMultiplier(totalHpPct)));
   fighter.hp = fighter.maxHp;
   fighter.strength = Math.max(1, Math.round(fighter.strength * pctMultiplier(bonus.strengthPct)));
-  fighter.agility = Math.max(1, Math.round(fighter.agility * pctMultiplier(bonus.agilityPct)));
+  fighter.agility = Math.max(1, Math.round(fighter.agility * pctMultiplier(totalAgilityPct)));
   fighter.speed = Math.max(1, Math.round(fighter.speed * pctMultiplier(bonus.speedPct)));
   fighter.tempo = getTempo(fighter.speed);
 
-  fighter.armor = Math.min(PANTHEON_MAX_ARMOR_CAP, fighter.armor + (bonus.armorPct / 100));
+  fighter.armor = Math.min(PANTHEON_MAX_ARMOR_CAP, fighter.armor + (totalArmorPct / 100));
   fighter.criticalChance = Math.min(0.95, fighter.criticalChance + (bonus.critChancePct / 100));
   fighter.criticalDamage += bonus.critDamagePct / 100;
-  fighter.evasion += bonus.evasionPct / 100;
-  fighter.block += bonus.blockPct / 100;
+  fighter.evasion = Math.min(PANTHEON_MAX_EVASION_CAP, fighter.evasion + (totalEvasionPct / 100));
+  fighter.block = Math.min(PANTHEON_MAX_BLOCK_CAP, fighter.block + (bonus.blockPct / 100));
   fighter.counter += bonus.counterPct / 100;
   fighter.combo += bonus.comboPct / 100;
   fighter.accuracy += bonus.accuracyPct / 100;
 
+  fighter.pantheonDamageBonusPct = (fighter.pantheonDamageBonusPct ?? 0)
+    + (auraBonus.damagePct ?? 0);
+  fighter.pantheonDamageResistPct = (fighter.pantheonDamageResistPct ?? 0)
+    + (auraBonus.damageResistPct ?? 0);
+  fighter.pantheonHealingBonusPct = (fighter.pantheonHealingBonusPct ?? 0)
+    + (auraBonus.healingPct ?? 0);
+
+  // Athena Aegis is an independent divine shield (never drops or replaces SkillName.shield).
   if (
     fighter.unlockedDivineSkillIds.has('athena_aegis_barrier')
     || fighter.activeSupremeId === 'supreme_athena_invictus'
   ) {
+    fighter.athenaAegisUnlocked = true;
     fighter.athenaShieldCharges = 1;
     fighter.athenaShieldCooldown = 0;
+
+    const aegisBlockBonus = (
+      fighter.unlockedDivineSkillIds.has('athena_tactical_riposte')
+      || fighter.activeSupremeId === 'supreme_athena_invictus'
+    )
+      ? 0.12
+      : 0.08;
+
+    fighter.block = Math.min(PANTHEON_MAX_BLOCK_CAP, fighter.block + aegisBlockBonus);
   }
 };
 
 /**
- * Applies cumulative percentage God pet-synergy bonuses to an active pet.
+ * Applies cumulative percentage God pet-synergy and owner Aura healing bonus to an active pet.
  */
 export const applyDivinePreCombatToPet = (
   pet: DetailedFighter,
@@ -107,10 +157,13 @@ export const applyDivinePreCombatToPet = (
   });
 
   const bonus = aggregated.petBonusesPct;
+  const auraGod = getValidatedEquippedAura(profile.equippedAura, profile.godLevels);
+  const auraBonus = auraGod ? PANTHEON_DIVINE_AURAS[auraGod].bonusesPct : {};
 
   pet.unlockedDivineSkillIds = new Set(aggregated.unlockedSkillIds);
   pet.shiningArmorActive = false;
   pet.activeSupremeId = owner.activeSupremeId ?? null;
+  pet.pantheonHealingBonusPct = (pet.pantheonHealingBonusPct ?? 0) + (auraBonus.healingPct ?? 0);
 
   pet.maxHp = Math.max(1, Math.round(pet.maxHp * pctMultiplier(bonus.hpPct)));
   pet.hp = pet.maxHp;
@@ -167,7 +220,7 @@ export const handleDivineTurnStart = ({
     return false;
   }
 
-  // Athena Divine Shield recharge timer.
+  // Athena Aegis shield recharge timer.
   if (
     fighter.athenaShieldCooldown
     && fighter.athenaShieldCooldown > 0
@@ -183,43 +236,27 @@ export const handleDivineTurnStart = ({
     }
   }
 
-  // Apollo Solar Regeneration at start of turn (only for brutes).
-  if (fighter.type === 'brute' && fighter.hp < fighter.maxHp) {
-    if (
-      skills.has('apollo_phoenix_radiance')
-      && !fighter.apolloPhoenixUsed
-      && fighter.hp < fighter.maxHp * 0.5
-    ) {
-      fighter.apolloPhoenixUsed = true;
-      const rawHeal = Math.max(1, Math.ceil(fighter.maxHp * 0.12));
-      const heal = Math.min(rawHeal, fighter.maxHp - fighter.hp);
-
-      if (heal > 0) {
-        healFighter(fighter, heal);
-        fightData.steps.push({
-          a: StepType.Regeneration,
-          f: fighter.index,
-          h: heal,
-          dv: 'apolloSun',
-        });
-      }
-    } else if (
+  // Apollo Solar Grace regen at start of turn (brutes only; emergency <50% heal removed).
+  if (
+    fighter.type === 'brute'
+    && fighter.hp < fighter.maxHp
+    && (
       skills.has('apollo_sun_grace')
       || fighter.activeSupremeId === 'supreme_apollo_supernova'
-    ) {
-      const pct = fighter.activeSupremeId === 'supreme_apollo_supernova' ? 0.04 : 0.025;
-      const rawHeal = Math.max(1, Math.ceil(fighter.maxHp * pct));
-      const heal = Math.min(rawHeal, fighter.maxHp - fighter.hp);
+    )
+  ) {
+    const pct = fighter.activeSupremeId === 'supreme_apollo_supernova' ? 0.04 : 0.025;
+    const rawHeal = applyHealingBonus(Math.max(1, Math.ceil(fighter.maxHp * pct)), fighter);
+    const heal = Math.min(rawHeal, fighter.maxHp - fighter.hp);
 
-      if (heal > 0) {
-        healFighter(fighter, heal);
-        fightData.steps.push({
-          a: StepType.Regeneration,
-          f: fighter.index,
-          h: heal,
-          dv: 'apolloSun',
-        });
-      }
+    if (heal > 0) {
+      healFighter(fighter, heal);
+      fightData.steps.push({
+        a: StepType.Regeneration,
+        f: fighter.index,
+        h: heal,
+        dv: 'apolloSun',
+      });
     }
   }
 
@@ -227,8 +264,8 @@ export const handleDivineTurnStart = ({
 };
 
 /**
- * Adjusts outgoing/incoming damage for Ares Fury, Gaia Bark Ward, Hades Underworld Lord,
- * and Shining Divine Armor mitigation.
+ * Adjusts outgoing/incoming damage for Aura Damage/Resist %, Hades weakening,
+ * Ares Fury, Hades Underworld Lord vs poisoned targets, and Shining Divine Armor.
  */
 export const applyDivineDamageModifiers = ({
   damage,
@@ -242,7 +279,16 @@ export const applyDivineDamageModifiers = ({
   let result = damage;
 
   const attackerSkills = fighter.unlockedDivineSkillIds;
-  const defenderSkills = opponent.unlockedDivineSkillIds;
+
+  // Aura additional damage %.
+  if (fighter.pantheonDamageBonusPct && fighter.pantheonDamageBonusPct > 0) {
+    result = Math.floor(result * pctMultiplier(fighter.pantheonDamageBonusPct));
+  }
+
+  // Hades Hellfire weakening: -12% outgoing damage.
+  if (fighter.hadesWeakenedTurns && fighter.hadesWeakenedTurns > 0) {
+    result = Math.floor(result * 0.88);
+  }
 
   // Ares Spartan Fury: increases damage proportionally to missing HP (brute & pets).
   if (
@@ -255,7 +301,7 @@ export const applyDivineDamageModifiers = ({
     result = Math.floor(result * (1 + (missingRatio * maxFury)));
   }
 
-  // Hades Lord of Shadows: +20% damage vs poisoned targets.
+  // Hades Underworld Lord: +20% damage vs poisoned targets.
   if (
     attackerSkills?.has('hades_underworld_lord')
     && ((opponent.pantheonPoisonTurns ?? 0) > 0 || opponent.poisonedBy !== null)
@@ -263,11 +309,11 @@ export const applyDivineDamageModifiers = ({
     result = Math.floor(result * 1.2);
   }
 
-  // Gaia Living Bark / Titan Heart: % damage reduction for brute and pets.
-  if (defenderSkills?.has('gaia_titan_heart')) {
-    result = Math.floor(result * 0.82);
-  } else if (defenderSkills?.has('gaia_bark_ward')) {
-    result = Math.floor(result * 0.9);
+  // Aura damage resistance % (Poseidon +5%, Hades +4%).
+  if (opponent.pantheonDamageResistPct && opponent.pantheonDamageResistPct > 0) {
+    const resistFactor = Math.max(0.25, 1 - (opponent.pantheonDamageResistPct / 100));
+
+    result = Math.floor(result * resistFactor);
   }
 
   // Shining Divine Armor (Lv 1000, active only when not Fallen God).
@@ -279,7 +325,8 @@ export const applyDivineDamageModifiers = ({
 };
 
 /**
- * Adjusts incoming hit for Athena's Divine Shield barrier before HP reduction.
+ * Adjusts incoming hit for Athena's independent Aegis shield before HP reduction.
+ * Absorbs exactly 60% of damage at node 20 (`athena_divine_bastion`).
  */
 export const applyAthenaDivineShield = ({
   fightData,
@@ -297,6 +344,7 @@ export const applyAthenaDivineShield = ({
     || source === 'poison'
     || source === 'divine'
     || damage < Math.ceil(opponent.maxHp * 0.08)
+    || !opponent.athenaAegisUnlocked
     || !opponent.athenaShieldCharges
     || opponent.athenaShieldCharges <= 0
   ) {
@@ -326,15 +374,20 @@ export const applyAthenaDivineShield = ({
   fightData.steps.push({
     a: StepType.Block,
     f: opponent.index,
-    dv: 'athenaShield',
+    dv: 'athena_aegis_block',
   });
 
-  return Math.max(1, Math.floor(damage * (1 - absorbRatio)));
+  return Math.max(1, Math.round(damage * (1 - absorbRatio)));
 };
 
 /**
- * Triggers Zeus Lightning (+ 1-turn paralysis), Hades Poison, Ares Bleed, Gaia Roots heal,
- * Zeus counter-lightning, and Poseidon tidal counter after a real hit lands.
+ * Triggers all active divine combat powers after a real hit lands:
+ * - Zeus: per-attack lightning strike + counter-lightning (with 1-turn paralysis)
+ * - Ares: stacking bleed
+ * - Poseidon: multi-target Abyssal Tsunami (rival Brute + all living pets) + tidal counter
+ * - Hades: Styx poison + Hellfire eruption (damage + weakening)
+ * - Apollo: per-attack Solar Light Beam + 5% damage heal
+ * - Gaia: +15% damage-dealt / +10% damage-taken healing + Primordial Roots (slow/anti-evade)
  */
 export const applyDivineOnHitEffects = ({
   fightData,
@@ -364,6 +417,54 @@ export const applyDivineOnHitEffects = ({
   const attackerSkills = fighter.unlockedDivineSkillIds;
   const defenderSkills = opponent.unlockedDivineSkillIds;
 
+  // Gaia healing on damage dealt (+15%, shared/boosted with pets & Gaia aura +5% healing).
+  if (
+    fighter.hp > 0
+    && fighter.hp < fighter.maxHp
+    && (
+      attackerSkills?.has('gaia_bark_ward')
+      || attackerSkills?.has('gaia_titan_heart')
+      || fighter.activeSupremeId === 'supreme_gaia_worldtree'
+    )
+  ) {
+    const rawHeal = applyHealingBonus(Math.max(1, Math.round(dealt * 0.15)), fighter);
+    const heal = Math.min(rawHeal, fighter.maxHp - fighter.hp);
+
+    if (heal > 0) {
+      healFighter(fighter, heal);
+      fightData.steps.push({
+        a: StepType.Regeneration,
+        f: fighter.index,
+        h: heal,
+        dv: 'gaia_heal',
+      });
+    }
+  }
+
+  // Gaia healing on damage taken (+10%, amplified by Gaia aura +5% healing).
+  if (
+    opponent.hp > 0
+    && opponent.hp < opponent.maxHp
+    && (
+      defenderSkills?.has('gaia_bark_ward')
+      || defenderSkills?.has('gaia_titan_heart')
+      || opponent.activeSupremeId === 'supreme_gaia_worldtree'
+    )
+  ) {
+    const rawHeal = applyHealingBonus(Math.max(1, Math.round(dealt * 0.10)), opponent);
+    const heal = Math.min(rawHeal, opponent.maxHp - opponent.hp);
+
+    if (heal > 0) {
+      healFighter(opponent, heal);
+      fightData.steps.push({
+        a: StepType.Regeneration,
+        f: opponent.index,
+        h: heal,
+        dv: 'gaia_heal',
+      });
+    }
+  }
+
   // Hades Styx Toxin / Supreme Reaper: poison for 2-3 turns.
   if (
     opponent.hp > 0
@@ -377,6 +478,35 @@ export const applyDivineOnHitEffects = ({
     opponent.pantheonPoisonPct = Math.max(opponent.pantheonPoisonPct ?? 0, pct);
   }
 
+  // Hades Hellfire eruption on attack: shadow/fire damage + weakening debuff.
+  if (
+    opponent.hp > 0
+    && fighter.type === 'brute'
+    && (
+      attackerSkills?.has('hades_underworld_lord')
+      || fighter.activeSupremeId === 'supreme_hades_reaper'
+    )
+  ) {
+    const hellfireChance = fighter.activeSupremeId === 'supreme_hades_reaper' ? 0.32 : 0.24;
+
+    if (Math.random() < hellfireChance) {
+      const scaled = (fighter.strength * 0.38) + (fighter.agility * 0.3);
+      const fireDamage = Math.max(4, Math.round(scaled));
+      const appliedDamage = Math.min(opponent.hp, fireDamage);
+
+      opponent.hp -= appliedDamage;
+      opponent.hadesWeakenedTurns = 2;
+
+      fightData.steps.push({
+        a: StepType.Hit,
+        f: fighter.index,
+        t: opponent.index,
+        d: appliedDamage,
+        dv: 'hades_hellfire',
+      });
+    }
+  }
+
   // Ares Blood Edge / Supreme Carnage: stacking bleed up to 4 charges.
   if (
     opponent.hp > 0
@@ -386,7 +516,7 @@ export const applyDivineOnHitEffects = ({
     opponent.aresBleedSource = fighter.index;
   }
 
-  // Zeus Lightning strike (+ 1-turn paralysis from node 14+ / Supreme).
+  // Zeus Lightning strike on every attack (no turn cap) + 1-turn paralysis.
   if (
     opponent.hp > 0
     && fighter.type === 'brute'
@@ -426,31 +556,133 @@ export const applyDivineOnHitEffects = ({
         f: fighter.index,
         t: opponent.index,
         d: appliedDamage,
-        dv: 'zeusLightning',
+        dv: 'zeus_lightning_strike',
         ...(canParalyze ? { p: 1 } : {}),
       });
     }
   }
 
-  // Gaia Primordial Roots / Worldtree Aegis: heal on heavy hit taken.
+  // Apollo Solar Light Beam on every attack (no turn limit): solar damage + 5% total damage heal.
   if (
     opponent.hp > 0
-    && opponent.hp < opponent.maxHp
-    && dealt >= Math.ceil(opponent.maxHp * 0.08)
-    && (defenderSkills?.has('gaia_earth_roots') || opponent.activeSupremeId === 'supreme_gaia_worldtree')
+    && fighter.type === 'brute'
+    && (
+      attackerSkills?.has('apollo_phoenix_radiance')
+      || fighter.activeSupremeId === 'supreme_apollo_supernova'
+    )
   ) {
-    const pct = opponent.activeSupremeId === 'supreme_gaia_worldtree' ? 0.05 : 0.03;
-    const rawHeal = Math.max(1, Math.ceil(opponent.maxHp * pct));
-    const heal = Math.min(rawHeal, opponent.maxHp - opponent.hp);
+    const beamChance = fighter.activeSupremeId === 'supreme_apollo_supernova' ? 0.34 : 0.26;
 
-    if (heal > 0) {
-      healFighter(opponent, heal);
+    if (Math.random() < beamChance) {
+      const scaled = (fighter.strength * 0.36) + (fighter.speed * 0.34);
+      const beamDamage = Math.max(4, Math.round(scaled));
+      const appliedDamage = Math.min(opponent.hp, beamDamage);
+
+      opponent.hp -= appliedDamage;
+
       fightData.steps.push({
-        a: StepType.Regeneration,
-        f: opponent.index,
-        h: heal,
-        dv: 'gaiaRoots',
+        a: StepType.Hit,
+        f: fighter.index,
+        t: opponent.index,
+        d: appliedDamage,
+        dv: 'apollo_solar_beam',
       });
+
+      if (fighter.hp > 0 && fighter.hp < fighter.maxHp) {
+        const rawHeal = applyHealingBonus(
+          Math.max(1, Math.round((dealt + appliedDamage) * 0.05)),
+          fighter,
+        );
+
+        const heal = Math.min(rawHeal, fighter.maxHp - fighter.hp);
+
+        if (heal > 0) {
+          healFighter(fighter, heal);
+          fightData.steps.push({
+            a: StepType.Regeneration,
+            f: fighter.index,
+            h: heal,
+            dv: 'apollo_solar_beam',
+          });
+        }
+      }
+    }
+  }
+
+  // Gaia Primordial Roots eruption on attack: nature damage + evasion/speed debuff.
+  if (
+    opponent.hp > 0
+    && fighter.type === 'brute'
+    && (
+      attackerSkills?.has('gaia_earth_roots')
+      || fighter.activeSupremeId === 'supreme_gaia_worldtree'
+    )
+  ) {
+    const rootsChance = fighter.activeSupremeId === 'supreme_gaia_worldtree' ? 0.3 : 0.24;
+
+    if (Math.random() < rootsChance) {
+      const scaled = (fighter.strength * 0.3) + (fighter.maxHp * 0.035);
+      const rootsDamage = Math.max(4, Math.round(scaled));
+      const appliedDamage = Math.min(opponent.hp, rootsDamage);
+
+      opponent.hp -= appliedDamage;
+      opponent.gaiaRootedTurns = 2;
+
+      fightData.steps.push({
+        a: StepType.Hit,
+        f: fighter.index,
+        t: opponent.index,
+        d: appliedDamage,
+        dv: 'gaia_roots',
+      });
+    }
+  }
+
+  // Poseidon Abyssal Tsunami on attack: hits ALL living enemies simultaneously.
+  if (
+    fighter.hp > 0
+    && fighter.type === 'brute'
+    && (
+      attackerSkills?.has('poseidon_maelstrom_king')
+      || fighter.activeSupremeId === 'supreme_poseidon_leviathan'
+    )
+  ) {
+    const waveChance = fighter.activeSupremeId === 'supreme_poseidon_leviathan' ? 0.3 : 0.22;
+
+    if (Math.random() < waveChance) {
+      const livingEnemies = fightData.fighters.filter(
+        (f) => f.team !== fighter.team && f.hp > 0 && !f.arrivesAtInitiative,
+      );
+
+      if (livingEnemies.length > 0) {
+        const scaled = (fighter.agility * 0.42) + (fighter.speed * 0.28);
+        const waveDamage = Math.max(4, Math.round(scaled));
+
+        for (const enemy of livingEnemies) {
+          const appliedDamage = Math.min(enemy.hp, waveDamage);
+
+          if (appliedDamage <= 0) {
+            continue;
+          }
+
+          enemy.hp -= appliedDamage;
+
+          if (
+            attackerSkills?.has('poseidon_crushing_wave')
+            || fighter.activeSupremeId === 'supreme_poseidon_leviathan'
+          ) {
+            enemy.initiative += 0.18;
+          }
+
+          fightData.steps.push({
+            a: StepType.Hit,
+            f: fighter.index,
+            t: enemy.index,
+            d: appliedDamage,
+            dv: 'poseidon_tidal_wave',
+          });
+        }
+      }
     }
   }
 
@@ -485,13 +717,13 @@ export const applyDivineOnHitEffects = ({
         f: opponent.index,
         t: fighter.index,
         d: appliedDamage,
-        dv: 'zeusLightning',
+        dv: 'zeus_lightning_counter',
         ...(canParalyze ? { p: 1 } : {}),
       });
     }
   }
 
-  // Poseidon Riptide / Leviathan tidal counterattack when struck.
+  // Poseidon Riptide tidal counterattack when struck.
   if (
     opponent.hp > 0
     && fighter.hp > 0
@@ -501,32 +733,43 @@ export const applyDivineOnHitEffects = ({
     const waveChance = opponent.activeSupremeId === 'supreme_poseidon_leviathan' ? 0.35 : 0.22;
 
     if (Math.random() < waveChance) {
+      const livingEnemies = fightData.fighters.filter(
+        (f) => f.team !== opponent.team && f.hp > 0 && !f.arrivesAtInitiative,
+      );
+
       const scaled = (opponent.agility * 0.45) + (opponent.speed * 0.25);
       const waveDamage = Math.max(3, Math.round(scaled));
-      const appliedDamage = Math.min(fighter.hp, waveDamage);
 
-      fighter.hp -= appliedDamage;
+      for (const enemy of livingEnemies) {
+        const appliedDamage = Math.min(enemy.hp, waveDamage);
 
-      if (
-        defenderSkills?.has('poseidon_crushing_wave')
-        || opponent.activeSupremeId === 'supreme_poseidon_leviathan'
-      ) {
-        fighter.initiative += 0.18;
+        if (appliedDamage <= 0) {
+          continue;
+        }
+
+        enemy.hp -= appliedDamage;
+
+        if (
+          defenderSkills?.has('poseidon_crushing_wave')
+          || opponent.activeSupremeId === 'supreme_poseidon_leviathan'
+        ) {
+          enemy.initiative += 0.18;
+        }
+
+        fightData.steps.push({
+          a: StepType.Hit,
+          f: opponent.index,
+          t: enemy.index,
+          d: appliedDamage,
+          dv: 'poseidon_tidal_wave',
+        });
       }
-
-      fightData.steps.push({
-        a: StepType.Hit,
-        f: opponent.index,
-        t: fighter.index,
-        d: appliedDamage,
-        dv: 'poseidonWave',
-      });
     }
   }
 };
 
 /**
- * Resolves Ares stacking bleed ticks and Hades Soul Siphon healing at the end of a fighter's turn.
+ * Resolves Ares stacking bleed ticks and decrements timed divine debuffs at end of turn.
  */
 export const tickDivineEndOfTurnEffects = ({
   fightData,
@@ -537,6 +780,14 @@ export const tickDivineEndOfTurnEffects = ({
 }): void => {
   if (!fightData.pantheon?.enabled || fightData.loser || fighter.hp <= 0) {
     return;
+  }
+
+  if (fighter.hadesWeakenedTurns && fighter.hadesWeakenedTurns > 0) {
+    fighter.hadesWeakenedTurns -= 1;
+  }
+
+  if (fighter.gaiaRootedTurns && fighter.gaiaRootedTurns > 0) {
+    fighter.gaiaRootedTurns -= 1;
   }
 
   if (fighter.aresBleedStacks && fighter.aresBleedStacks > 0) {
@@ -602,7 +853,8 @@ export const applyHadesSoulSiphon = ({
   }
 
   const ratio = source.activeSupremeId === 'supreme_hades_reaper' ? 0.65 : 0.5;
-  const heal = Math.min(Math.max(1, Math.floor(poisonDamage * ratio)), source.maxHp - source.hp);
+  const rawHeal = applyHealingBonus(Math.max(1, Math.floor(poisonDamage * ratio)), source);
+  const heal = Math.min(rawHeal, source.maxHp - source.hp);
 
   if (heal > 0) {
     healFighter(source, heal);

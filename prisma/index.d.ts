@@ -13108,6 +13108,7 @@ export namespace Prisma {
     body: string | null
     colors: string | null
     activeGod: $Enums.GodName | null
+    equippedAura: $Enums.GodName | null
     supremeSkill: string | null
     isGodState: boolean | null
     isFallenGod: boolean | null
@@ -13173,6 +13174,7 @@ export namespace Prisma {
     body: string | null
     colors: string | null
     activeGod: $Enums.GodName | null
+    equippedAura: $Enums.GodName | null
     supremeSkill: string | null
     isGodState: boolean | null
     isFallenGod: boolean | null
@@ -13244,6 +13246,7 @@ export namespace Prisma {
     skills: number
     pets: number
     activeGod: number
+    equippedAura: number
     supremeSkill: number
     isGodState: number
     isFallenGod: number
@@ -13381,6 +13384,7 @@ export namespace Prisma {
     body?: true
     colors?: true
     activeGod?: true
+    equippedAura?: true
     supremeSkill?: true
     isGodState?: true
     isFallenGod?: true
@@ -13446,6 +13450,7 @@ export namespace Prisma {
     body?: true
     colors?: true
     activeGod?: true
+    equippedAura?: true
     supremeSkill?: true
     isGodState?: true
     isFallenGod?: true
@@ -13517,6 +13522,7 @@ export namespace Prisma {
     skills?: true
     pets?: true
     activeGod?: true
+    equippedAura?: true
     supremeSkill?: true
     isGodState?: true
     isFallenGod?: true
@@ -13679,6 +13685,7 @@ export namespace Prisma {
     skills: $Enums.SkillName[]
     pets: $Enums.PetName[]
     activeGod: $Enums.GodName | null
+    equippedAura: $Enums.GodName | null
     supremeSkill: string | null
     isGodState: boolean
     isFallenGod: boolean
@@ -13773,6 +13780,7 @@ export namespace Prisma {
     skills?: boolean
     pets?: boolean
     activeGod?: boolean
+    equippedAura?: boolean
     supremeSkill?: boolean
     isGodState?: boolean
     isFallenGod?: boolean
@@ -13888,6 +13896,7 @@ export namespace Prisma {
     skills?: boolean
     pets?: boolean
     activeGod?: boolean
+    equippedAura?: boolean
     supremeSkill?: boolean
     isGodState?: boolean
     isFallenGod?: boolean
@@ -13969,6 +13978,7 @@ export namespace Prisma {
     skills?: boolean
     pets?: boolean
     activeGod?: boolean
+    equippedAura?: boolean
     supremeSkill?: boolean
     isGodState?: boolean
     isFallenGod?: boolean
@@ -14050,6 +14060,7 @@ export namespace Prisma {
     skills?: boolean
     pets?: boolean
     activeGod?: boolean
+    equippedAura?: boolean
     supremeSkill?: boolean
     isGodState?: boolean
     isFallenGod?: boolean
@@ -14091,7 +14102,7 @@ export namespace Prisma {
     clanRoleId?: boolean
   }
 
-  export type BruteOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "nameLower" | "deletedAt" | "createdAt" | "willBeDeletedAt" | "deletionReason" | "destinyPath" | "previousDestinyPath" | "level" | "xp" | "hpStat" | "hpModifier" | "hpValue" | "strengthStat" | "strengthModifier" | "strengthValue" | "agilityStat" | "agilityModifier" | "agilityValue" | "speedStat" | "speedModifier" | "speedValue" | "ranking" | "gender" | "userId" | "body" | "colors" | "weapons" | "weaponBelt" | "skills" | "pets" | "activeGod" | "supremeSkill" | "isGodState" | "isFallenGod" | "fallenGodRitualWins" | "lastActiveAt" | "ascensions" | "ascendedWeapons" | "ascendedSkills" | "ascendedPets" | "masterId" | "pupilsCount" | "clanId" | "registeredForTournament" | "nextTournamentDate" | "currentTournamentDate" | "currentTournamentStepWatched" | "globalTournamentWatchedDate" | "globalTournamentRoundWatched" | "eventTournamentWatchedDate" | "eventTournamentRoundWatched" | "lastFight" | "lastFightAt" | "fightsLeft" | "victories" | "losses" | "rankedRating" | "rankedWins" | "rankedLosses" | "rankedPeakRating" | "equippedTitle" | "unlockedTitles" | "opponentsGeneratedAt" | "canRankUpSince" | "favorite" | "wantToJoinClanId" | "tournamentWins" | "eventId" | "resets" | "clanRoleId", ExtArgs["result"]["brute"]>
+  export type BruteOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "nameLower" | "deletedAt" | "createdAt" | "willBeDeletedAt" | "deletionReason" | "destinyPath" | "previousDestinyPath" | "level" | "xp" | "hpStat" | "hpModifier" | "hpValue" | "strengthStat" | "strengthModifier" | "strengthValue" | "agilityStat" | "agilityModifier" | "agilityValue" | "speedStat" | "speedModifier" | "speedValue" | "ranking" | "gender" | "userId" | "body" | "colors" | "weapons" | "weaponBelt" | "skills" | "pets" | "activeGod" | "equippedAura" | "supremeSkill" | "isGodState" | "isFallenGod" | "fallenGodRitualWins" | "lastActiveAt" | "ascensions" | "ascendedWeapons" | "ascendedSkills" | "ascendedPets" | "masterId" | "pupilsCount" | "clanId" | "registeredForTournament" | "nextTournamentDate" | "currentTournamentDate" | "currentTournamentStepWatched" | "globalTournamentWatchedDate" | "globalTournamentRoundWatched" | "eventTournamentWatchedDate" | "eventTournamentRoundWatched" | "lastFight" | "lastFightAt" | "fightsLeft" | "victories" | "losses" | "rankedRating" | "rankedWins" | "rankedLosses" | "rankedPeakRating" | "equippedTitle" | "unlockedTitles" | "opponentsGeneratedAt" | "canRankUpSince" | "favorite" | "wantToJoinClanId" | "tournamentWins" | "eventId" | "resets" | "clanRoleId", ExtArgs["result"]["brute"]>
   export type BruteInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     user?: boolean | Brute$userArgs<ExtArgs>
     brutePets?: boolean | Brute$brutePetsArgs<ExtArgs>
@@ -14228,6 +14239,7 @@ export namespace Prisma {
       skills: $Enums.SkillName[]
       pets: $Enums.PetName[]
       activeGod: $Enums.GodName | null
+      equippedAura: $Enums.GodName | null
       supremeSkill: string | null
       isGodState: boolean
       isFallenGod: boolean
@@ -14762,6 +14774,7 @@ export namespace Prisma {
     readonly skills: FieldRef<"Brute", 'SkillName[]'>
     readonly pets: FieldRef<"Brute", 'PetName[]'>
     readonly activeGod: FieldRef<"Brute", 'GodName'>
+    readonly equippedAura: FieldRef<"Brute", 'GodName'>
     readonly supremeSkill: FieldRef<"Brute", 'String'>
     readonly isGodState: FieldRef<"Brute", 'Boolean'>
     readonly isFallenGod: FieldRef<"Brute", 'Boolean'>
@@ -74227,6 +74240,7 @@ export namespace Prisma {
     skills: 'skills',
     pets: 'pets',
     activeGod: 'activeGod',
+    equippedAura: 'equippedAura',
     supremeSkill: 'supremeSkill',
     isGodState: 'isGodState',
     isFallenGod: 'isFallenGod',
@@ -75986,6 +76000,7 @@ export namespace Prisma {
     skills?: EnumSkillNameNullableListFilter<"Brute">
     pets?: EnumPetNameNullableListFilter<"Brute">
     activeGod?: EnumGodNameNullableFilter<"Brute"> | $Enums.GodName | null
+    equippedAura?: EnumGodNameNullableFilter<"Brute"> | $Enums.GodName | null
     supremeSkill?: StringNullableFilter<"Brute"> | string | null
     isGodState?: BoolFilter<"Brute"> | boolean
     isFallenGod?: BoolFilter<"Brute"> | boolean
@@ -76100,6 +76115,7 @@ export namespace Prisma {
     skills?: SortOrder
     pets?: SortOrder
     activeGod?: SortOrderInput | SortOrder
+    equippedAura?: SortOrderInput | SortOrder
     supremeSkill?: SortOrderInput | SortOrder
     isGodState?: SortOrder
     isFallenGod?: SortOrder
@@ -76217,6 +76233,7 @@ export namespace Prisma {
     skills?: EnumSkillNameNullableListFilter<"Brute">
     pets?: EnumPetNameNullableListFilter<"Brute">
     activeGod?: EnumGodNameNullableFilter<"Brute"> | $Enums.GodName | null
+    equippedAura?: EnumGodNameNullableFilter<"Brute"> | $Enums.GodName | null
     supremeSkill?: StringNullableFilter<"Brute"> | string | null
     isGodState?: BoolFilter<"Brute"> | boolean
     isFallenGod?: BoolFilter<"Brute"> | boolean
@@ -76331,6 +76348,7 @@ export namespace Prisma {
     skills?: SortOrder
     pets?: SortOrder
     activeGod?: SortOrderInput | SortOrder
+    equippedAura?: SortOrderInput | SortOrder
     supremeSkill?: SortOrderInput | SortOrder
     isGodState?: SortOrder
     isFallenGod?: SortOrder
@@ -76414,6 +76432,7 @@ export namespace Prisma {
     skills?: EnumSkillNameNullableListFilter<"Brute">
     pets?: EnumPetNameNullableListFilter<"Brute">
     activeGod?: EnumGodNameNullableWithAggregatesFilter<"Brute"> | $Enums.GodName | null
+    equippedAura?: EnumGodNameNullableWithAggregatesFilter<"Brute"> | $Enums.GodName | null
     supremeSkill?: StringNullableWithAggregatesFilter<"Brute"> | string | null
     isGodState?: BoolWithAggregatesFilter<"Brute"> | boolean
     isFallenGod?: BoolWithAggregatesFilter<"Brute"> | boolean
@@ -80599,6 +80618,7 @@ export namespace Prisma {
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
     activeGod?: $Enums.GodName | null
+    equippedAura?: $Enums.GodName | null
     supremeSkill?: string | null
     isGodState?: boolean
     isFallenGod?: boolean
@@ -80708,6 +80728,7 @@ export namespace Prisma {
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
     activeGod?: $Enums.GodName | null
+    equippedAura?: $Enums.GodName | null
     supremeSkill?: string | null
     isGodState?: boolean
     isFallenGod?: boolean
@@ -80815,6 +80836,7 @@ export namespace Prisma {
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
     activeGod?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
+    equippedAura?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
     supremeSkill?: NullableStringFieldUpdateOperationsInput | string | null
     isGodState?: BoolFieldUpdateOperationsInput | boolean
     isFallenGod?: BoolFieldUpdateOperationsInput | boolean
@@ -80924,6 +80946,7 @@ export namespace Prisma {
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
     activeGod?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
+    equippedAura?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
     supremeSkill?: NullableStringFieldUpdateOperationsInput | string | null
     isGodState?: BoolFieldUpdateOperationsInput | boolean
     isFallenGod?: BoolFieldUpdateOperationsInput | boolean
@@ -81032,6 +81055,7 @@ export namespace Prisma {
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
     activeGod?: $Enums.GodName | null
+    equippedAura?: $Enums.GodName | null
     supremeSkill?: string | null
     isGodState?: boolean
     isFallenGod?: boolean
@@ -81106,6 +81130,7 @@ export namespace Prisma {
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
     activeGod?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
+    equippedAura?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
     supremeSkill?: NullableStringFieldUpdateOperationsInput | string | null
     isGodState?: BoolFieldUpdateOperationsInput | boolean
     isFallenGod?: BoolFieldUpdateOperationsInput | boolean
@@ -81176,6 +81201,7 @@ export namespace Prisma {
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
     activeGod?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
+    equippedAura?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
     supremeSkill?: NullableStringFieldUpdateOperationsInput | string | null
     isGodState?: BoolFieldUpdateOperationsInput | boolean
     isFallenGod?: BoolFieldUpdateOperationsInput | boolean
@@ -85904,6 +85930,7 @@ export namespace Prisma {
     skills?: SortOrder
     pets?: SortOrder
     activeGod?: SortOrder
+    equippedAura?: SortOrder
     supremeSkill?: SortOrder
     isGodState?: SortOrder
     isFallenGod?: SortOrder
@@ -86006,6 +86033,7 @@ export namespace Prisma {
     body?: SortOrder
     colors?: SortOrder
     activeGod?: SortOrder
+    equippedAura?: SortOrder
     supremeSkill?: SortOrder
     isGodState?: SortOrder
     isFallenGod?: SortOrder
@@ -86071,6 +86099,7 @@ export namespace Prisma {
     body?: SortOrder
     colors?: SortOrder
     activeGod?: SortOrder
+    equippedAura?: SortOrder
     supremeSkill?: SortOrder
     isGodState?: SortOrder
     isFallenGod?: SortOrder
@@ -94438,6 +94467,7 @@ export namespace Prisma {
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
     activeGod?: $Enums.GodName | null
+    equippedAura?: $Enums.GodName | null
     supremeSkill?: string | null
     isGodState?: boolean
     isFallenGod?: boolean
@@ -94545,6 +94575,7 @@ export namespace Prisma {
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
     activeGod?: $Enums.GodName | null
+    equippedAura?: $Enums.GodName | null
     supremeSkill?: string | null
     isGodState?: boolean
     isFallenGod?: boolean
@@ -94866,6 +94897,7 @@ export namespace Prisma {
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
     activeGod?: $Enums.GodName | null
+    equippedAura?: $Enums.GodName | null
     supremeSkill?: string | null
     isGodState?: boolean
     isFallenGod?: boolean
@@ -94974,6 +95006,7 @@ export namespace Prisma {
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
     activeGod?: $Enums.GodName | null
+    equippedAura?: $Enums.GodName | null
     supremeSkill?: string | null
     isGodState?: boolean
     isFallenGod?: boolean
@@ -95475,6 +95508,7 @@ export namespace Prisma {
     skills?: EnumSkillNameNullableListFilter<"Brute">
     pets?: EnumPetNameNullableListFilter<"Brute">
     activeGod?: EnumGodNameNullableFilter<"Brute"> | $Enums.GodName | null
+    equippedAura?: EnumGodNameNullableFilter<"Brute"> | $Enums.GodName | null
     supremeSkill?: StringNullableFilter<"Brute"> | string | null
     isGodState?: BoolFilter<"Brute"> | boolean
     isFallenGod?: BoolFilter<"Brute"> | boolean
@@ -96621,6 +96655,7 @@ export namespace Prisma {
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
     activeGod?: $Enums.GodName | null
+    equippedAura?: $Enums.GodName | null
     supremeSkill?: string | null
     isGodState?: boolean
     isFallenGod?: boolean
@@ -96729,6 +96764,7 @@ export namespace Prisma {
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
     activeGod?: $Enums.GodName | null
+    equippedAura?: $Enums.GodName | null
     supremeSkill?: string | null
     isGodState?: boolean
     isFallenGod?: boolean
@@ -96972,6 +97008,7 @@ export namespace Prisma {
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
     activeGod?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
+    equippedAura?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
     supremeSkill?: NullableStringFieldUpdateOperationsInput | string | null
     isGodState?: BoolFieldUpdateOperationsInput | boolean
     isFallenGod?: BoolFieldUpdateOperationsInput | boolean
@@ -97080,6 +97117,7 @@ export namespace Prisma {
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
     activeGod?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
+    equippedAura?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
     supremeSkill?: NullableStringFieldUpdateOperationsInput | string | null
     isGodState?: BoolFieldUpdateOperationsInput | boolean
     isFallenGod?: BoolFieldUpdateOperationsInput | boolean
@@ -97357,6 +97395,7 @@ export namespace Prisma {
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
     activeGod?: $Enums.GodName | null
+    equippedAura?: $Enums.GodName | null
     supremeSkill?: string | null
     isGodState?: boolean
     isFallenGod?: boolean
@@ -97465,6 +97504,7 @@ export namespace Prisma {
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
     activeGod?: $Enums.GodName | null
+    equippedAura?: $Enums.GodName | null
     supremeSkill?: string | null
     isGodState?: boolean
     isFallenGod?: boolean
@@ -97576,6 +97616,7 @@ export namespace Prisma {
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
     activeGod?: $Enums.GodName | null
+    equippedAura?: $Enums.GodName | null
     supremeSkill?: string | null
     isGodState?: boolean
     isFallenGod?: boolean
@@ -97684,6 +97725,7 @@ export namespace Prisma {
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
     activeGod?: $Enums.GodName | null
+    equippedAura?: $Enums.GodName | null
     supremeSkill?: string | null
     isGodState?: boolean
     isFallenGod?: boolean
@@ -98142,6 +98184,7 @@ export namespace Prisma {
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
     activeGod?: $Enums.GodName | null
+    equippedAura?: $Enums.GodName | null
     supremeSkill?: string | null
     isGodState?: boolean
     isFallenGod?: boolean
@@ -98250,6 +98293,7 @@ export namespace Prisma {
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
     activeGod?: $Enums.GodName | null
+    equippedAura?: $Enums.GodName | null
     supremeSkill?: string | null
     isGodState?: boolean
     isFallenGod?: boolean
@@ -98361,6 +98405,7 @@ export namespace Prisma {
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
     activeGod?: $Enums.GodName | null
+    equippedAura?: $Enums.GodName | null
     supremeSkill?: string | null
     isGodState?: boolean
     isFallenGod?: boolean
@@ -98469,6 +98514,7 @@ export namespace Prisma {
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
     activeGod?: $Enums.GodName | null
+    equippedAura?: $Enums.GodName | null
     supremeSkill?: string | null
     isGodState?: boolean
     isFallenGod?: boolean
@@ -99507,6 +99553,7 @@ export namespace Prisma {
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
     activeGod?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
+    equippedAura?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
     supremeSkill?: NullableStringFieldUpdateOperationsInput | string | null
     isGodState?: BoolFieldUpdateOperationsInput | boolean
     isFallenGod?: BoolFieldUpdateOperationsInput | boolean
@@ -99615,6 +99662,7 @@ export namespace Prisma {
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
     activeGod?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
+    equippedAura?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
     supremeSkill?: NullableStringFieldUpdateOperationsInput | string | null
     isGodState?: BoolFieldUpdateOperationsInput | boolean
     isFallenGod?: BoolFieldUpdateOperationsInput | boolean
@@ -100680,6 +100728,7 @@ export namespace Prisma {
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
     activeGod?: $Enums.GodName | null
+    equippedAura?: $Enums.GodName | null
     supremeSkill?: string | null
     isGodState?: boolean
     isFallenGod?: boolean
@@ -100788,6 +100837,7 @@ export namespace Prisma {
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
     activeGod?: $Enums.GodName | null
+    equippedAura?: $Enums.GodName | null
     supremeSkill?: string | null
     isGodState?: boolean
     isFallenGod?: boolean
@@ -100910,6 +100960,7 @@ export namespace Prisma {
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
     activeGod?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
+    equippedAura?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
     supremeSkill?: NullableStringFieldUpdateOperationsInput | string | null
     isGodState?: BoolFieldUpdateOperationsInput | boolean
     isFallenGod?: BoolFieldUpdateOperationsInput | boolean
@@ -101018,6 +101069,7 @@ export namespace Prisma {
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
     activeGod?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
+    equippedAura?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
     supremeSkill?: NullableStringFieldUpdateOperationsInput | string | null
     isGodState?: BoolFieldUpdateOperationsInput | boolean
     isFallenGod?: BoolFieldUpdateOperationsInput | boolean
@@ -101124,6 +101176,7 @@ export namespace Prisma {
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
     activeGod?: $Enums.GodName | null
+    equippedAura?: $Enums.GodName | null
     supremeSkill?: string | null
     isGodState?: boolean
     isFallenGod?: boolean
@@ -101232,6 +101285,7 @@ export namespace Prisma {
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
     activeGod?: $Enums.GodName | null
+    equippedAura?: $Enums.GodName | null
     supremeSkill?: string | null
     isGodState?: boolean
     isFallenGod?: boolean
@@ -101354,6 +101408,7 @@ export namespace Prisma {
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
     activeGod?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
+    equippedAura?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
     supremeSkill?: NullableStringFieldUpdateOperationsInput | string | null
     isGodState?: BoolFieldUpdateOperationsInput | boolean
     isFallenGod?: BoolFieldUpdateOperationsInput | boolean
@@ -101462,6 +101517,7 @@ export namespace Prisma {
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
     activeGod?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
+    equippedAura?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
     supremeSkill?: NullableStringFieldUpdateOperationsInput | string | null
     isGodState?: BoolFieldUpdateOperationsInput | boolean
     isFallenGod?: BoolFieldUpdateOperationsInput | boolean
@@ -101568,6 +101624,7 @@ export namespace Prisma {
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
     activeGod?: $Enums.GodName | null
+    equippedAura?: $Enums.GodName | null
     supremeSkill?: string | null
     isGodState?: boolean
     isFallenGod?: boolean
@@ -101676,6 +101733,7 @@ export namespace Prisma {
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
     activeGod?: $Enums.GodName | null
+    equippedAura?: $Enums.GodName | null
     supremeSkill?: string | null
     isGodState?: boolean
     isFallenGod?: boolean
@@ -101798,6 +101856,7 @@ export namespace Prisma {
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
     activeGod?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
+    equippedAura?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
     supremeSkill?: NullableStringFieldUpdateOperationsInput | string | null
     isGodState?: BoolFieldUpdateOperationsInput | boolean
     isFallenGod?: BoolFieldUpdateOperationsInput | boolean
@@ -101906,6 +101965,7 @@ export namespace Prisma {
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
     activeGod?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
+    equippedAura?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
     supremeSkill?: NullableStringFieldUpdateOperationsInput | string | null
     isGodState?: BoolFieldUpdateOperationsInput | boolean
     isFallenGod?: BoolFieldUpdateOperationsInput | boolean
@@ -102012,6 +102072,7 @@ export namespace Prisma {
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
     activeGod?: $Enums.GodName | null
+    equippedAura?: $Enums.GodName | null
     supremeSkill?: string | null
     isGodState?: boolean
     isFallenGod?: boolean
@@ -102120,6 +102181,7 @@ export namespace Prisma {
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
     activeGod?: $Enums.GodName | null
+    equippedAura?: $Enums.GodName | null
     supremeSkill?: string | null
     isGodState?: boolean
     isFallenGod?: boolean
@@ -102231,6 +102293,7 @@ export namespace Prisma {
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
     activeGod?: $Enums.GodName | null
+    equippedAura?: $Enums.GodName | null
     supremeSkill?: string | null
     isGodState?: boolean
     isFallenGod?: boolean
@@ -102339,6 +102402,7 @@ export namespace Prisma {
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
     activeGod?: $Enums.GodName | null
+    equippedAura?: $Enums.GodName | null
     supremeSkill?: string | null
     isGodState?: boolean
     isFallenGod?: boolean
@@ -102672,6 +102736,7 @@ export namespace Prisma {
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
     activeGod?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
+    equippedAura?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
     supremeSkill?: NullableStringFieldUpdateOperationsInput | string | null
     isGodState?: BoolFieldUpdateOperationsInput | boolean
     isFallenGod?: BoolFieldUpdateOperationsInput | boolean
@@ -102780,6 +102845,7 @@ export namespace Prisma {
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
     activeGod?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
+    equippedAura?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
     supremeSkill?: NullableStringFieldUpdateOperationsInput | string | null
     isGodState?: BoolFieldUpdateOperationsInput | boolean
     isFallenGod?: BoolFieldUpdateOperationsInput | boolean
@@ -102897,6 +102963,7 @@ export namespace Prisma {
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
     activeGod?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
+    equippedAura?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
     supremeSkill?: NullableStringFieldUpdateOperationsInput | string | null
     isGodState?: BoolFieldUpdateOperationsInput | boolean
     isFallenGod?: BoolFieldUpdateOperationsInput | boolean
@@ -103005,6 +103072,7 @@ export namespace Prisma {
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
     activeGod?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
+    equippedAura?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
     supremeSkill?: NullableStringFieldUpdateOperationsInput | string | null
     isGodState?: BoolFieldUpdateOperationsInput | boolean
     isFallenGod?: BoolFieldUpdateOperationsInput | boolean
@@ -103215,6 +103283,7 @@ export namespace Prisma {
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
     activeGod?: $Enums.GodName | null
+    equippedAura?: $Enums.GodName | null
     supremeSkill?: string | null
     isGodState?: boolean
     isFallenGod?: boolean
@@ -103323,6 +103392,7 @@ export namespace Prisma {
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
     activeGod?: $Enums.GodName | null
+    equippedAura?: $Enums.GodName | null
     supremeSkill?: string | null
     isGodState?: boolean
     isFallenGod?: boolean
@@ -103529,6 +103599,7 @@ export namespace Prisma {
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
     activeGod?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
+    equippedAura?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
     supremeSkill?: NullableStringFieldUpdateOperationsInput | string | null
     isGodState?: BoolFieldUpdateOperationsInput | boolean
     isFallenGod?: BoolFieldUpdateOperationsInput | boolean
@@ -103637,6 +103708,7 @@ export namespace Prisma {
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
     activeGod?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
+    equippedAura?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
     supremeSkill?: NullableStringFieldUpdateOperationsInput | string | null
     isGodState?: BoolFieldUpdateOperationsInput | boolean
     isFallenGod?: BoolFieldUpdateOperationsInput | boolean
@@ -103839,6 +103911,7 @@ export namespace Prisma {
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
     activeGod?: $Enums.GodName | null
+    equippedAura?: $Enums.GodName | null
     supremeSkill?: string | null
     isGodState?: boolean
     isFallenGod?: boolean
@@ -103947,6 +104020,7 @@ export namespace Prisma {
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
     activeGod?: $Enums.GodName | null
+    equippedAura?: $Enums.GodName | null
     supremeSkill?: string | null
     isGodState?: boolean
     isFallenGod?: boolean
@@ -104105,6 +104179,7 @@ export namespace Prisma {
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
     activeGod?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
+    equippedAura?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
     supremeSkill?: NullableStringFieldUpdateOperationsInput | string | null
     isGodState?: BoolFieldUpdateOperationsInput | boolean
     isFallenGod?: BoolFieldUpdateOperationsInput | boolean
@@ -104213,6 +104288,7 @@ export namespace Prisma {
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
     activeGod?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
+    equippedAura?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
     supremeSkill?: NullableStringFieldUpdateOperationsInput | string | null
     isGodState?: BoolFieldUpdateOperationsInput | boolean
     isFallenGod?: BoolFieldUpdateOperationsInput | boolean
@@ -104335,6 +104411,7 @@ export namespace Prisma {
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
     activeGod?: $Enums.GodName | null
+    equippedAura?: $Enums.GodName | null
     supremeSkill?: string | null
     isGodState?: boolean
     isFallenGod?: boolean
@@ -104443,6 +104520,7 @@ export namespace Prisma {
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
     activeGod?: $Enums.GodName | null
+    equippedAura?: $Enums.GodName | null
     supremeSkill?: string | null
     isGodState?: boolean
     isFallenGod?: boolean
@@ -104704,6 +104782,7 @@ export namespace Prisma {
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
     activeGod?: $Enums.GodName | null
+    equippedAura?: $Enums.GodName | null
     supremeSkill?: string | null
     isGodState?: boolean
     isFallenGod?: boolean
@@ -104812,6 +104891,7 @@ export namespace Prisma {
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
     activeGod?: $Enums.GodName | null
+    equippedAura?: $Enums.GodName | null
     supremeSkill?: string | null
     isGodState?: boolean
     isFallenGod?: boolean
@@ -105049,6 +105129,7 @@ export namespace Prisma {
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
     activeGod?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
+    equippedAura?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
     supremeSkill?: NullableStringFieldUpdateOperationsInput | string | null
     isGodState?: BoolFieldUpdateOperationsInput | boolean
     isFallenGod?: BoolFieldUpdateOperationsInput | boolean
@@ -105157,6 +105238,7 @@ export namespace Prisma {
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
     activeGod?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
+    equippedAura?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
     supremeSkill?: NullableStringFieldUpdateOperationsInput | string | null
     isGodState?: BoolFieldUpdateOperationsInput | boolean
     isFallenGod?: BoolFieldUpdateOperationsInput | boolean
@@ -105620,6 +105702,7 @@ export namespace Prisma {
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
     activeGod?: $Enums.GodName | null
+    equippedAura?: $Enums.GodName | null
     supremeSkill?: string | null
     isGodState?: boolean
     isFallenGod?: boolean
@@ -105728,6 +105811,7 @@ export namespace Prisma {
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
     activeGod?: $Enums.GodName | null
+    equippedAura?: $Enums.GodName | null
     supremeSkill?: string | null
     isGodState?: boolean
     isFallenGod?: boolean
@@ -105850,6 +105934,7 @@ export namespace Prisma {
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
     activeGod?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
+    equippedAura?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
     supremeSkill?: NullableStringFieldUpdateOperationsInput | string | null
     isGodState?: BoolFieldUpdateOperationsInput | boolean
     isFallenGod?: BoolFieldUpdateOperationsInput | boolean
@@ -105958,6 +106043,7 @@ export namespace Prisma {
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
     activeGod?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
+    equippedAura?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
     supremeSkill?: NullableStringFieldUpdateOperationsInput | string | null
     isGodState?: BoolFieldUpdateOperationsInput | boolean
     isFallenGod?: BoolFieldUpdateOperationsInput | boolean
@@ -106064,6 +106150,7 @@ export namespace Prisma {
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
     activeGod?: $Enums.GodName | null
+    equippedAura?: $Enums.GodName | null
     supremeSkill?: string | null
     isGodState?: boolean
     isFallenGod?: boolean
@@ -106172,6 +106259,7 @@ export namespace Prisma {
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
     activeGod?: $Enums.GodName | null
+    equippedAura?: $Enums.GodName | null
     supremeSkill?: string | null
     isGodState?: boolean
     isFallenGod?: boolean
@@ -106294,6 +106382,7 @@ export namespace Prisma {
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
     activeGod?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
+    equippedAura?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
     supremeSkill?: NullableStringFieldUpdateOperationsInput | string | null
     isGodState?: BoolFieldUpdateOperationsInput | boolean
     isFallenGod?: BoolFieldUpdateOperationsInput | boolean
@@ -106402,6 +106491,7 @@ export namespace Prisma {
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
     activeGod?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
+    equippedAura?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
     supremeSkill?: NullableStringFieldUpdateOperationsInput | string | null
     isGodState?: BoolFieldUpdateOperationsInput | boolean
     isFallenGod?: BoolFieldUpdateOperationsInput | boolean
@@ -106623,6 +106713,7 @@ export namespace Prisma {
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
     activeGod?: $Enums.GodName | null
+    equippedAura?: $Enums.GodName | null
     supremeSkill?: string | null
     isGodState?: boolean
     isFallenGod?: boolean
@@ -106731,6 +106822,7 @@ export namespace Prisma {
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
     activeGod?: $Enums.GodName | null
+    equippedAura?: $Enums.GodName | null
     supremeSkill?: string | null
     isGodState?: boolean
     isFallenGod?: boolean
@@ -106974,6 +107066,7 @@ export namespace Prisma {
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
     activeGod?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
+    equippedAura?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
     supremeSkill?: NullableStringFieldUpdateOperationsInput | string | null
     isGodState?: BoolFieldUpdateOperationsInput | boolean
     isFallenGod?: BoolFieldUpdateOperationsInput | boolean
@@ -107082,6 +107175,7 @@ export namespace Prisma {
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
     activeGod?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
+    equippedAura?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
     supremeSkill?: NullableStringFieldUpdateOperationsInput | string | null
     isGodState?: BoolFieldUpdateOperationsInput | boolean
     isFallenGod?: BoolFieldUpdateOperationsInput | boolean
@@ -107188,6 +107282,7 @@ export namespace Prisma {
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
     activeGod?: $Enums.GodName | null
+    equippedAura?: $Enums.GodName | null
     supremeSkill?: string | null
     isGodState?: boolean
     isFallenGod?: boolean
@@ -107296,6 +107391,7 @@ export namespace Prisma {
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
     activeGod?: $Enums.GodName | null
+    equippedAura?: $Enums.GodName | null
     supremeSkill?: string | null
     isGodState?: boolean
     isFallenGod?: boolean
@@ -107533,6 +107629,7 @@ export namespace Prisma {
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
     activeGod?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
+    equippedAura?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
     supremeSkill?: NullableStringFieldUpdateOperationsInput | string | null
     isGodState?: BoolFieldUpdateOperationsInput | boolean
     isFallenGod?: BoolFieldUpdateOperationsInput | boolean
@@ -107641,6 +107738,7 @@ export namespace Prisma {
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
     activeGod?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
+    equippedAura?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
     supremeSkill?: NullableStringFieldUpdateOperationsInput | string | null
     isGodState?: BoolFieldUpdateOperationsInput | boolean
     isFallenGod?: BoolFieldUpdateOperationsInput | boolean
@@ -107868,6 +107966,7 @@ export namespace Prisma {
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
     activeGod?: $Enums.GodName | null
+    equippedAura?: $Enums.GodName | null
     supremeSkill?: string | null
     isGodState?: boolean
     isFallenGod?: boolean
@@ -107976,6 +108075,7 @@ export namespace Prisma {
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
     activeGod?: $Enums.GodName | null
+    equippedAura?: $Enums.GodName | null
     supremeSkill?: string | null
     isGodState?: boolean
     isFallenGod?: boolean
@@ -108328,6 +108428,7 @@ export namespace Prisma {
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
     activeGod?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
+    equippedAura?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
     supremeSkill?: NullableStringFieldUpdateOperationsInput | string | null
     isGodState?: BoolFieldUpdateOperationsInput | boolean
     isFallenGod?: BoolFieldUpdateOperationsInput | boolean
@@ -108436,6 +108537,7 @@ export namespace Prisma {
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
     activeGod?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
+    equippedAura?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
     supremeSkill?: NullableStringFieldUpdateOperationsInput | string | null
     isGodState?: BoolFieldUpdateOperationsInput | boolean
     isFallenGod?: BoolFieldUpdateOperationsInput | boolean
@@ -109500,6 +109602,7 @@ export namespace Prisma {
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
     activeGod?: $Enums.GodName | null
+    equippedAura?: $Enums.GodName | null
     supremeSkill?: string | null
     isGodState?: boolean
     isFallenGod?: boolean
@@ -109608,6 +109711,7 @@ export namespace Prisma {
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
     activeGod?: $Enums.GodName | null
+    equippedAura?: $Enums.GodName | null
     supremeSkill?: string | null
     isGodState?: boolean
     isFallenGod?: boolean
@@ -109719,6 +109823,7 @@ export namespace Prisma {
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
     activeGod?: $Enums.GodName | null
+    equippedAura?: $Enums.GodName | null
     supremeSkill?: string | null
     isGodState?: boolean
     isFallenGod?: boolean
@@ -109827,6 +109932,7 @@ export namespace Prisma {
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
     activeGod?: $Enums.GodName | null
+    equippedAura?: $Enums.GodName | null
     supremeSkill?: string | null
     isGodState?: boolean
     isFallenGod?: boolean
@@ -109943,6 +110049,7 @@ export namespace Prisma {
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
     activeGod?: $Enums.GodName | null
+    equippedAura?: $Enums.GodName | null
     supremeSkill?: string | null
     isGodState?: boolean
     isFallenGod?: boolean
@@ -110051,6 +110158,7 @@ export namespace Prisma {
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
     activeGod?: $Enums.GodName | null
+    equippedAura?: $Enums.GodName | null
     supremeSkill?: string | null
     isGodState?: boolean
     isFallenGod?: boolean
@@ -110386,6 +110494,7 @@ export namespace Prisma {
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
     activeGod?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
+    equippedAura?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
     supremeSkill?: NullableStringFieldUpdateOperationsInput | string | null
     isGodState?: BoolFieldUpdateOperationsInput | boolean
     isFallenGod?: BoolFieldUpdateOperationsInput | boolean
@@ -110494,6 +110603,7 @@ export namespace Prisma {
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
     activeGod?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
+    equippedAura?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
     supremeSkill?: NullableStringFieldUpdateOperationsInput | string | null
     isGodState?: BoolFieldUpdateOperationsInput | boolean
     isFallenGod?: BoolFieldUpdateOperationsInput | boolean
@@ -110802,6 +110912,7 @@ export namespace Prisma {
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
     activeGod?: $Enums.GodName | null
+    equippedAura?: $Enums.GodName | null
     supremeSkill?: string | null
     isGodState?: boolean
     isFallenGod?: boolean
@@ -110910,6 +111021,7 @@ export namespace Prisma {
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
     activeGod?: $Enums.GodName | null
+    equippedAura?: $Enums.GodName | null
     supremeSkill?: string | null
     isGodState?: boolean
     isFallenGod?: boolean
@@ -111107,6 +111219,7 @@ export namespace Prisma {
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
     activeGod?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
+    equippedAura?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
     supremeSkill?: NullableStringFieldUpdateOperationsInput | string | null
     isGodState?: BoolFieldUpdateOperationsInput | boolean
     isFallenGod?: BoolFieldUpdateOperationsInput | boolean
@@ -111215,6 +111328,7 @@ export namespace Prisma {
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
     activeGod?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
+    equippedAura?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
     supremeSkill?: NullableStringFieldUpdateOperationsInput | string | null
     isGodState?: BoolFieldUpdateOperationsInput | boolean
     isFallenGod?: BoolFieldUpdateOperationsInput | boolean
@@ -111366,6 +111480,7 @@ export namespace Prisma {
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
     activeGod?: $Enums.GodName | null
+    equippedAura?: $Enums.GodName | null
     supremeSkill?: string | null
     isGodState?: boolean
     isFallenGod?: boolean
@@ -111474,6 +111589,7 @@ export namespace Prisma {
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
     activeGod?: $Enums.GodName | null
+    equippedAura?: $Enums.GodName | null
     supremeSkill?: string | null
     isGodState?: boolean
     isFallenGod?: boolean
@@ -111631,6 +111747,7 @@ export namespace Prisma {
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
     activeGod?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
+    equippedAura?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
     supremeSkill?: NullableStringFieldUpdateOperationsInput | string | null
     isGodState?: BoolFieldUpdateOperationsInput | boolean
     isFallenGod?: BoolFieldUpdateOperationsInput | boolean
@@ -111739,6 +111856,7 @@ export namespace Prisma {
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
     activeGod?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
+    equippedAura?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
     supremeSkill?: NullableStringFieldUpdateOperationsInput | string | null
     isGodState?: BoolFieldUpdateOperationsInput | boolean
     isFallenGod?: BoolFieldUpdateOperationsInput | boolean
@@ -111845,6 +111963,7 @@ export namespace Prisma {
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
     activeGod?: $Enums.GodName | null
+    equippedAura?: $Enums.GodName | null
     supremeSkill?: string | null
     isGodState?: boolean
     isFallenGod?: boolean
@@ -111953,6 +112072,7 @@ export namespace Prisma {
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
     activeGod?: $Enums.GodName | null
+    equippedAura?: $Enums.GodName | null
     supremeSkill?: string | null
     isGodState?: boolean
     isFallenGod?: boolean
@@ -112120,6 +112240,7 @@ export namespace Prisma {
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
     activeGod?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
+    equippedAura?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
     supremeSkill?: NullableStringFieldUpdateOperationsInput | string | null
     isGodState?: BoolFieldUpdateOperationsInput | boolean
     isFallenGod?: BoolFieldUpdateOperationsInput | boolean
@@ -112228,6 +112349,7 @@ export namespace Prisma {
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
     activeGod?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
+    equippedAura?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
     supremeSkill?: NullableStringFieldUpdateOperationsInput | string | null
     isGodState?: BoolFieldUpdateOperationsInput | boolean
     isFallenGod?: BoolFieldUpdateOperationsInput | boolean
@@ -112816,6 +112938,7 @@ export namespace Prisma {
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
     activeGod?: $Enums.GodName | null
+    equippedAura?: $Enums.GodName | null
     supremeSkill?: string | null
     isGodState?: boolean
     isFallenGod?: boolean
@@ -112924,6 +113047,7 @@ export namespace Prisma {
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
     activeGod?: $Enums.GodName | null
+    equippedAura?: $Enums.GodName | null
     supremeSkill?: string | null
     isGodState?: boolean
     isFallenGod?: boolean
@@ -113035,6 +113159,7 @@ export namespace Prisma {
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
     activeGod?: $Enums.GodName | null
+    equippedAura?: $Enums.GodName | null
     supremeSkill?: string | null
     isGodState?: boolean
     isFallenGod?: boolean
@@ -113143,6 +113268,7 @@ export namespace Prisma {
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
     activeGod?: $Enums.GodName | null
+    equippedAura?: $Enums.GodName | null
     supremeSkill?: string | null
     isGodState?: boolean
     isFallenGod?: boolean
@@ -113329,6 +113455,7 @@ export namespace Prisma {
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
     activeGod?: $Enums.GodName | null
+    equippedAura?: $Enums.GodName | null
     supremeSkill?: string | null
     isGodState?: boolean
     isFallenGod?: boolean
@@ -113437,6 +113564,7 @@ export namespace Prisma {
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
     activeGod?: $Enums.GodName | null
+    equippedAura?: $Enums.GodName | null
     supremeSkill?: string | null
     isGodState?: boolean
     isFallenGod?: boolean
@@ -113674,6 +113802,7 @@ export namespace Prisma {
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
     activeGod?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
+    equippedAura?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
     supremeSkill?: NullableStringFieldUpdateOperationsInput | string | null
     isGodState?: BoolFieldUpdateOperationsInput | boolean
     isFallenGod?: BoolFieldUpdateOperationsInput | boolean
@@ -113782,6 +113911,7 @@ export namespace Prisma {
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
     activeGod?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
+    equippedAura?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
     supremeSkill?: NullableStringFieldUpdateOperationsInput | string | null
     isGodState?: BoolFieldUpdateOperationsInput | boolean
     isFallenGod?: BoolFieldUpdateOperationsInput | boolean
@@ -114009,6 +114139,7 @@ export namespace Prisma {
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
     activeGod?: $Enums.GodName | null
+    equippedAura?: $Enums.GodName | null
     supremeSkill?: string | null
     isGodState?: boolean
     isFallenGod?: boolean
@@ -114117,6 +114248,7 @@ export namespace Prisma {
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
     activeGod?: $Enums.GodName | null
+    equippedAura?: $Enums.GodName | null
     supremeSkill?: string | null
     isGodState?: boolean
     isFallenGod?: boolean
@@ -114256,6 +114388,7 @@ export namespace Prisma {
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
     activeGod?: $Enums.GodName | null
+    equippedAura?: $Enums.GodName | null
     supremeSkill?: string | null
     isGodState?: boolean
     isFallenGod?: boolean
@@ -114364,6 +114497,7 @@ export namespace Prisma {
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
     activeGod?: $Enums.GodName | null
+    equippedAura?: $Enums.GodName | null
     supremeSkill?: string | null
     isGodState?: boolean
     isFallenGod?: boolean
@@ -114531,6 +114665,7 @@ export namespace Prisma {
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
     activeGod?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
+    equippedAura?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
     supremeSkill?: NullableStringFieldUpdateOperationsInput | string | null
     isGodState?: BoolFieldUpdateOperationsInput | boolean
     isFallenGod?: BoolFieldUpdateOperationsInput | boolean
@@ -114639,6 +114774,7 @@ export namespace Prisma {
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
     activeGod?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
+    equippedAura?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
     supremeSkill?: NullableStringFieldUpdateOperationsInput | string | null
     isGodState?: BoolFieldUpdateOperationsInput | boolean
     isFallenGod?: BoolFieldUpdateOperationsInput | boolean
@@ -115026,6 +115162,7 @@ export namespace Prisma {
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
     activeGod?: $Enums.GodName | null
+    equippedAura?: $Enums.GodName | null
     supremeSkill?: string | null
     isGodState?: boolean
     isFallenGod?: boolean
@@ -115134,6 +115271,7 @@ export namespace Prisma {
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
     activeGod?: $Enums.GodName | null
+    equippedAura?: $Enums.GodName | null
     supremeSkill?: string | null
     isGodState?: boolean
     isFallenGod?: boolean
@@ -115553,6 +115691,7 @@ export namespace Prisma {
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
     activeGod?: $Enums.GodName | null
+    equippedAura?: $Enums.GodName | null
     supremeSkill?: string | null
     isGodState?: boolean
     isFallenGod?: boolean
@@ -115661,6 +115800,7 @@ export namespace Prisma {
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
     activeGod?: $Enums.GodName | null
+    equippedAura?: $Enums.GodName | null
     supremeSkill?: string | null
     isGodState?: boolean
     isFallenGod?: boolean
@@ -115783,6 +115923,7 @@ export namespace Prisma {
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
     activeGod?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
+    equippedAura?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
     supremeSkill?: NullableStringFieldUpdateOperationsInput | string | null
     isGodState?: BoolFieldUpdateOperationsInput | boolean
     isFallenGod?: BoolFieldUpdateOperationsInput | boolean
@@ -115891,6 +116032,7 @@ export namespace Prisma {
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
     activeGod?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
+    equippedAura?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
     supremeSkill?: NullableStringFieldUpdateOperationsInput | string | null
     isGodState?: BoolFieldUpdateOperationsInput | boolean
     isFallenGod?: BoolFieldUpdateOperationsInput | boolean
@@ -116233,6 +116375,7 @@ export namespace Prisma {
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
     activeGod?: $Enums.GodName | null
+    equippedAura?: $Enums.GodName | null
     supremeSkill?: string | null
     isGodState?: boolean
     isFallenGod?: boolean
@@ -116341,6 +116484,7 @@ export namespace Prisma {
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
     activeGod?: $Enums.GodName | null
+    equippedAura?: $Enums.GodName | null
     supremeSkill?: string | null
     isGodState?: boolean
     isFallenGod?: boolean
@@ -116463,6 +116607,7 @@ export namespace Prisma {
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
     activeGod?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
+    equippedAura?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
     supremeSkill?: NullableStringFieldUpdateOperationsInput | string | null
     isGodState?: BoolFieldUpdateOperationsInput | boolean
     isFallenGod?: BoolFieldUpdateOperationsInput | boolean
@@ -116571,6 +116716,7 @@ export namespace Prisma {
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
     activeGod?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
+    equippedAura?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
     supremeSkill?: NullableStringFieldUpdateOperationsInput | string | null
     isGodState?: BoolFieldUpdateOperationsInput | boolean
     isFallenGod?: BoolFieldUpdateOperationsInput | boolean
@@ -116913,6 +117059,7 @@ export namespace Prisma {
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
     activeGod?: $Enums.GodName | null
+    equippedAura?: $Enums.GodName | null
     supremeSkill?: string | null
     isGodState?: boolean
     isFallenGod?: boolean
@@ -117021,6 +117168,7 @@ export namespace Prisma {
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
     activeGod?: $Enums.GodName | null
+    equippedAura?: $Enums.GodName | null
     supremeSkill?: string | null
     isGodState?: boolean
     isFallenGod?: boolean
@@ -117143,6 +117291,7 @@ export namespace Prisma {
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
     activeGod?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
+    equippedAura?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
     supremeSkill?: NullableStringFieldUpdateOperationsInput | string | null
     isGodState?: BoolFieldUpdateOperationsInput | boolean
     isFallenGod?: BoolFieldUpdateOperationsInput | boolean
@@ -117251,6 +117400,7 @@ export namespace Prisma {
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
     activeGod?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
+    equippedAura?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
     supremeSkill?: NullableStringFieldUpdateOperationsInput | string | null
     isGodState?: BoolFieldUpdateOperationsInput | boolean
     isFallenGod?: BoolFieldUpdateOperationsInput | boolean
@@ -117357,6 +117507,7 @@ export namespace Prisma {
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
     activeGod?: $Enums.GodName | null
+    equippedAura?: $Enums.GodName | null
     supremeSkill?: string | null
     isGodState?: boolean
     isFallenGod?: boolean
@@ -117465,6 +117616,7 @@ export namespace Prisma {
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
     activeGod?: $Enums.GodName | null
+    equippedAura?: $Enums.GodName | null
     supremeSkill?: string | null
     isGodState?: boolean
     isFallenGod?: boolean
@@ -117587,6 +117739,7 @@ export namespace Prisma {
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
     activeGod?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
+    equippedAura?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
     supremeSkill?: NullableStringFieldUpdateOperationsInput | string | null
     isGodState?: BoolFieldUpdateOperationsInput | boolean
     isFallenGod?: BoolFieldUpdateOperationsInput | boolean
@@ -117695,6 +117848,7 @@ export namespace Prisma {
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
     activeGod?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
+    equippedAura?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
     supremeSkill?: NullableStringFieldUpdateOperationsInput | string | null
     isGodState?: BoolFieldUpdateOperationsInput | boolean
     isFallenGod?: BoolFieldUpdateOperationsInput | boolean
@@ -118146,6 +118300,7 @@ export namespace Prisma {
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
     activeGod?: $Enums.GodName | null
+    equippedAura?: $Enums.GodName | null
     supremeSkill?: string | null
     isGodState?: boolean
     isFallenGod?: boolean
@@ -118254,6 +118409,7 @@ export namespace Prisma {
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
     activeGod?: $Enums.GodName | null
+    equippedAura?: $Enums.GodName | null
     supremeSkill?: string | null
     isGodState?: boolean
     isFallenGod?: boolean
@@ -118411,6 +118567,7 @@ export namespace Prisma {
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
     activeGod?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
+    equippedAura?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
     supremeSkill?: NullableStringFieldUpdateOperationsInput | string | null
     isGodState?: BoolFieldUpdateOperationsInput | boolean
     isFallenGod?: BoolFieldUpdateOperationsInput | boolean
@@ -118519,6 +118676,7 @@ export namespace Prisma {
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
     activeGod?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
+    equippedAura?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
     supremeSkill?: NullableStringFieldUpdateOperationsInput | string | null
     isGodState?: BoolFieldUpdateOperationsInput | boolean
     isFallenGod?: BoolFieldUpdateOperationsInput | boolean
@@ -118925,6 +119083,7 @@ export namespace Prisma {
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
     activeGod?: $Enums.GodName | null
+    equippedAura?: $Enums.GodName | null
     supremeSkill?: string | null
     isGodState?: boolean
     isFallenGod?: boolean
@@ -119033,6 +119192,7 @@ export namespace Prisma {
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
     activeGod?: $Enums.GodName | null
+    equippedAura?: $Enums.GodName | null
     supremeSkill?: string | null
     isGodState?: boolean
     isFallenGod?: boolean
@@ -119155,6 +119315,7 @@ export namespace Prisma {
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
     activeGod?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
+    equippedAura?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
     supremeSkill?: NullableStringFieldUpdateOperationsInput | string | null
     isGodState?: BoolFieldUpdateOperationsInput | boolean
     isFallenGod?: BoolFieldUpdateOperationsInput | boolean
@@ -119263,6 +119424,7 @@ export namespace Prisma {
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
     activeGod?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
+    equippedAura?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
     supremeSkill?: NullableStringFieldUpdateOperationsInput | string | null
     isGodState?: BoolFieldUpdateOperationsInput | boolean
     isFallenGod?: BoolFieldUpdateOperationsInput | boolean
@@ -119398,6 +119560,7 @@ export namespace Prisma {
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
     activeGod?: $Enums.GodName | null
+    equippedAura?: $Enums.GodName | null
     supremeSkill?: string | null
     isGodState?: boolean
     isFallenGod?: boolean
@@ -119689,6 +119852,7 @@ export namespace Prisma {
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
     activeGod?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
+    equippedAura?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
     supremeSkill?: NullableStringFieldUpdateOperationsInput | string | null
     isGodState?: BoolFieldUpdateOperationsInput | boolean
     isFallenGod?: BoolFieldUpdateOperationsInput | boolean
@@ -119796,6 +119960,7 @@ export namespace Prisma {
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
     activeGod?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
+    equippedAura?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
     supremeSkill?: NullableStringFieldUpdateOperationsInput | string | null
     isGodState?: BoolFieldUpdateOperationsInput | boolean
     isFallenGod?: BoolFieldUpdateOperationsInput | boolean
@@ -119903,6 +120068,7 @@ export namespace Prisma {
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
     activeGod?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
+    equippedAura?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
     supremeSkill?: NullableStringFieldUpdateOperationsInput | string | null
     isGodState?: BoolFieldUpdateOperationsInput | boolean
     isFallenGod?: BoolFieldUpdateOperationsInput | boolean
@@ -120192,6 +120358,7 @@ export namespace Prisma {
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
     activeGod?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
+    equippedAura?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
     supremeSkill?: NullableStringFieldUpdateOperationsInput | string | null
     isGodState?: BoolFieldUpdateOperationsInput | boolean
     isFallenGod?: BoolFieldUpdateOperationsInput | boolean
@@ -120300,6 +120467,7 @@ export namespace Prisma {
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
     activeGod?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
+    equippedAura?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
     supremeSkill?: NullableStringFieldUpdateOperationsInput | string | null
     isGodState?: BoolFieldUpdateOperationsInput | boolean
     isFallenGod?: BoolFieldUpdateOperationsInput | boolean
@@ -120407,6 +120575,7 @@ export namespace Prisma {
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
     activeGod?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
+    equippedAura?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
     supremeSkill?: NullableStringFieldUpdateOperationsInput | string | null
     isGodState?: BoolFieldUpdateOperationsInput | boolean
     isFallenGod?: BoolFieldUpdateOperationsInput | boolean
@@ -120772,6 +120941,7 @@ export namespace Prisma {
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
     activeGod?: $Enums.GodName | null
+    equippedAura?: $Enums.GodName | null
     supremeSkill?: string | null
     isGodState?: boolean
     isFallenGod?: boolean
@@ -121125,6 +121295,7 @@ export namespace Prisma {
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
     activeGod?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
+    equippedAura?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
     supremeSkill?: NullableStringFieldUpdateOperationsInput | string | null
     isGodState?: BoolFieldUpdateOperationsInput | boolean
     isFallenGod?: BoolFieldUpdateOperationsInput | boolean
@@ -121233,6 +121404,7 @@ export namespace Prisma {
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
     activeGod?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
+    equippedAura?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
     supremeSkill?: NullableStringFieldUpdateOperationsInput | string | null
     isGodState?: BoolFieldUpdateOperationsInput | boolean
     isFallenGod?: BoolFieldUpdateOperationsInput | boolean
@@ -121340,6 +121512,7 @@ export namespace Prisma {
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
     activeGod?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
+    equippedAura?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
     supremeSkill?: NullableStringFieldUpdateOperationsInput | string | null
     isGodState?: BoolFieldUpdateOperationsInput | boolean
     isFallenGod?: BoolFieldUpdateOperationsInput | boolean
@@ -121740,6 +121913,7 @@ export namespace Prisma {
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
     activeGod?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
+    equippedAura?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
     supremeSkill?: NullableStringFieldUpdateOperationsInput | string | null
     isGodState?: BoolFieldUpdateOperationsInput | boolean
     isFallenGod?: BoolFieldUpdateOperationsInput | boolean
@@ -121848,6 +122022,7 @@ export namespace Prisma {
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
     activeGod?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
+    equippedAura?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
     supremeSkill?: NullableStringFieldUpdateOperationsInput | string | null
     isGodState?: BoolFieldUpdateOperationsInput | boolean
     isFallenGod?: BoolFieldUpdateOperationsInput | boolean
@@ -121955,6 +122130,7 @@ export namespace Prisma {
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
     activeGod?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
+    equippedAura?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
     supremeSkill?: NullableStringFieldUpdateOperationsInput | string | null
     isGodState?: BoolFieldUpdateOperationsInput | boolean
     isFallenGod?: BoolFieldUpdateOperationsInput | boolean
@@ -122029,6 +122205,7 @@ export namespace Prisma {
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
     activeGod?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
+    equippedAura?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
     supremeSkill?: NullableStringFieldUpdateOperationsInput | string | null
     isGodState?: BoolFieldUpdateOperationsInput | boolean
     isFallenGod?: BoolFieldUpdateOperationsInput | boolean
@@ -122137,6 +122314,7 @@ export namespace Prisma {
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
     activeGod?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
+    equippedAura?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
     supremeSkill?: NullableStringFieldUpdateOperationsInput | string | null
     isGodState?: BoolFieldUpdateOperationsInput | boolean
     isFallenGod?: BoolFieldUpdateOperationsInput | boolean
@@ -122244,6 +122422,7 @@ export namespace Prisma {
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
     activeGod?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
+    equippedAura?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
     supremeSkill?: NullableStringFieldUpdateOperationsInput | string | null
     isGodState?: BoolFieldUpdateOperationsInput | boolean
     isFallenGod?: BoolFieldUpdateOperationsInput | boolean
@@ -123167,6 +123346,7 @@ export namespace Prisma {
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
     activeGod?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
+    equippedAura?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
     supremeSkill?: NullableStringFieldUpdateOperationsInput | string | null
     isGodState?: BoolFieldUpdateOperationsInput | boolean
     isFallenGod?: BoolFieldUpdateOperationsInput | boolean
@@ -123275,6 +123455,7 @@ export namespace Prisma {
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
     activeGod?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
+    equippedAura?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
     supremeSkill?: NullableStringFieldUpdateOperationsInput | string | null
     isGodState?: BoolFieldUpdateOperationsInput | boolean
     isFallenGod?: BoolFieldUpdateOperationsInput | boolean
@@ -123382,6 +123563,7 @@ export namespace Prisma {
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
     activeGod?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
+    equippedAura?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
     supremeSkill?: NullableStringFieldUpdateOperationsInput | string | null
     isGodState?: BoolFieldUpdateOperationsInput | boolean
     isFallenGod?: BoolFieldUpdateOperationsInput | boolean
@@ -123945,6 +124127,7 @@ export namespace Prisma {
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
     activeGod?: $Enums.GodName | null
+    equippedAura?: $Enums.GodName | null
     supremeSkill?: string | null
     isGodState?: boolean
     isFallenGod?: boolean
@@ -124019,6 +124202,7 @@ export namespace Prisma {
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
     activeGod?: $Enums.GodName | null
+    equippedAura?: $Enums.GodName | null
     supremeSkill?: string | null
     isGodState?: boolean
     isFallenGod?: boolean
@@ -124158,6 +124342,7 @@ export namespace Prisma {
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
     activeGod?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
+    equippedAura?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
     supremeSkill?: NullableStringFieldUpdateOperationsInput | string | null
     isGodState?: BoolFieldUpdateOperationsInput | boolean
     isFallenGod?: BoolFieldUpdateOperationsInput | boolean
@@ -124266,6 +124451,7 @@ export namespace Prisma {
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
     activeGod?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
+    equippedAura?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
     supremeSkill?: NullableStringFieldUpdateOperationsInput | string | null
     isGodState?: BoolFieldUpdateOperationsInput | boolean
     isFallenGod?: BoolFieldUpdateOperationsInput | boolean
@@ -124373,6 +124559,7 @@ export namespace Prisma {
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
     activeGod?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
+    equippedAura?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
     supremeSkill?: NullableStringFieldUpdateOperationsInput | string | null
     isGodState?: BoolFieldUpdateOperationsInput | boolean
     isFallenGod?: BoolFieldUpdateOperationsInput | boolean
@@ -124446,6 +124633,7 @@ export namespace Prisma {
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
     activeGod?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
+    equippedAura?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
     supremeSkill?: NullableStringFieldUpdateOperationsInput | string | null
     isGodState?: BoolFieldUpdateOperationsInput | boolean
     isFallenGod?: BoolFieldUpdateOperationsInput | boolean
@@ -124554,6 +124742,7 @@ export namespace Prisma {
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
     activeGod?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
+    equippedAura?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
     supremeSkill?: NullableStringFieldUpdateOperationsInput | string | null
     isGodState?: BoolFieldUpdateOperationsInput | boolean
     isFallenGod?: BoolFieldUpdateOperationsInput | boolean
@@ -124661,6 +124850,7 @@ export namespace Prisma {
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
     activeGod?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
+    equippedAura?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
     supremeSkill?: NullableStringFieldUpdateOperationsInput | string | null
     isGodState?: BoolFieldUpdateOperationsInput | boolean
     isFallenGod?: BoolFieldUpdateOperationsInput | boolean
@@ -125076,6 +125266,7 @@ export namespace Prisma {
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
     activeGod?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
+    equippedAura?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
     supremeSkill?: NullableStringFieldUpdateOperationsInput | string | null
     isGodState?: BoolFieldUpdateOperationsInput | boolean
     isFallenGod?: BoolFieldUpdateOperationsInput | boolean
@@ -125184,6 +125375,7 @@ export namespace Prisma {
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
     activeGod?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
+    equippedAura?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
     supremeSkill?: NullableStringFieldUpdateOperationsInput | string | null
     isGodState?: BoolFieldUpdateOperationsInput | boolean
     isFallenGod?: BoolFieldUpdateOperationsInput | boolean
@@ -125291,6 +125483,7 @@ export namespace Prisma {
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
     activeGod?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
+    equippedAura?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
     supremeSkill?: NullableStringFieldUpdateOperationsInput | string | null
     isGodState?: BoolFieldUpdateOperationsInput | boolean
     isFallenGod?: BoolFieldUpdateOperationsInput | boolean
@@ -125365,6 +125558,7 @@ export namespace Prisma {
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
     activeGod?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
+    equippedAura?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
     supremeSkill?: NullableStringFieldUpdateOperationsInput | string | null
     isGodState?: BoolFieldUpdateOperationsInput | boolean
     isFallenGod?: BoolFieldUpdateOperationsInput | boolean
@@ -125473,6 +125667,7 @@ export namespace Prisma {
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
     activeGod?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
+    equippedAura?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
     supremeSkill?: NullableStringFieldUpdateOperationsInput | string | null
     isGodState?: BoolFieldUpdateOperationsInput | boolean
     isFallenGod?: BoolFieldUpdateOperationsInput | boolean
@@ -125580,6 +125775,7 @@ export namespace Prisma {
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
     activeGod?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
+    equippedAura?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
     supremeSkill?: NullableStringFieldUpdateOperationsInput | string | null
     isGodState?: BoolFieldUpdateOperationsInput | boolean
     isFallenGod?: BoolFieldUpdateOperationsInput | boolean
@@ -125655,6 +125851,7 @@ export namespace Prisma {
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
     activeGod?: $Enums.GodName | null
+    equippedAura?: $Enums.GodName | null
     supremeSkill?: string | null
     isGodState?: boolean
     isFallenGod?: boolean
@@ -125728,6 +125925,7 @@ export namespace Prisma {
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
     activeGod?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
+    equippedAura?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
     supremeSkill?: NullableStringFieldUpdateOperationsInput | string | null
     isGodState?: BoolFieldUpdateOperationsInput | boolean
     isFallenGod?: BoolFieldUpdateOperationsInput | boolean
@@ -125836,6 +126034,7 @@ export namespace Prisma {
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
     activeGod?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
+    equippedAura?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
     supremeSkill?: NullableStringFieldUpdateOperationsInput | string | null
     isGodState?: BoolFieldUpdateOperationsInput | boolean
     isFallenGod?: BoolFieldUpdateOperationsInput | boolean
@@ -125943,6 +126142,7 @@ export namespace Prisma {
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
     activeGod?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
+    equippedAura?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
     supremeSkill?: NullableStringFieldUpdateOperationsInput | string | null
     isGodState?: BoolFieldUpdateOperationsInput | boolean
     isFallenGod?: BoolFieldUpdateOperationsInput | boolean
@@ -126017,6 +126217,7 @@ export namespace Prisma {
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
     pets?: BruteCreatepetsInput | $Enums.PetName[]
     activeGod?: $Enums.GodName | null
+    equippedAura?: $Enums.GodName | null
     supremeSkill?: string | null
     isGodState?: boolean
     isFallenGod?: boolean
@@ -126090,6 +126291,7 @@ export namespace Prisma {
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
     activeGod?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
+    equippedAura?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
     supremeSkill?: NullableStringFieldUpdateOperationsInput | string | null
     isGodState?: BoolFieldUpdateOperationsInput | boolean
     isFallenGod?: BoolFieldUpdateOperationsInput | boolean
@@ -126198,6 +126400,7 @@ export namespace Prisma {
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
     activeGod?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
+    equippedAura?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
     supremeSkill?: NullableStringFieldUpdateOperationsInput | string | null
     isGodState?: BoolFieldUpdateOperationsInput | boolean
     isFallenGod?: BoolFieldUpdateOperationsInput | boolean
@@ -126305,6 +126508,7 @@ export namespace Prisma {
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
     pets?: BruteUpdatepetsInput | $Enums.PetName[]
     activeGod?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
+    equippedAura?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
     supremeSkill?: NullableStringFieldUpdateOperationsInput | string | null
     isGodState?: BoolFieldUpdateOperationsInput | boolean
     isFallenGod?: BoolFieldUpdateOperationsInput | boolean

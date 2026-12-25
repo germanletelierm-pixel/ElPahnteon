@@ -8,6 +8,8 @@ import {
   getGodUnlockedNodesMap,
   getNextAutoUnlockableGodNode,
   getTotalDivinePointsForLevel,
+  getUnlockedPantheonAuras,
+  getValidatedEquippedAura,
   InvalidAPIUseError,
   LimitError,
   NotFoundError,
@@ -63,12 +65,14 @@ export const getBruteInactivityDays = (lastActiveAt: Date, now = new Date()): nu
 
 export const toCombatGodProfile = (brute: {
   activeGod: GodName | null;
+  equippedAura?: GodName | null;
   supremeSkill: string | null;
   isGodState: boolean;
   isFallenGod: boolean;
   godProgress?: readonly Pick<BruteGodProgressDTO, 'god' | 'level' | 'unlockedNodeIds'>[];
 }): BrutePantheonCombatProfile => ({
   activeGod: brute.activeGod,
+  equippedAura: brute.equippedAura ?? null,
   godLevels: getGodProgressLevelsMap(brute.godProgress),
   godUnlockedNodes: getGodUnlockedNodesMap(brute.godProgress),
   supremeSkill: brute.supremeSkill,
@@ -181,6 +185,7 @@ const buildGodsStateResponse = (
     name: string;
     level: number;
     activeGod: GodName | null;
+    equippedAura?: GodName | null;
     supremeSkill: string | null;
     isGodState: boolean;
     isFallenGod: boolean;
@@ -208,6 +213,8 @@ const buildGodsStateResponse = (
 
   const godLevels = getGodProgressLevelsMap(progressRows);
   const godUnlockedNodes = getGodUnlockedNodesMap(progressRows);
+  const unlockedAuras = getUnlockedPantheonAuras(godLevels);
+  const equippedAura = getValidatedEquippedAura(brute.equippedAura, godLevels);
 
   const bonuses = aggregatePantheonGodBonuses(godLevels, {
     isGodState: brute.isGodState,
@@ -228,6 +235,8 @@ const buildGodsStateResponse = (
     spentDivinePoints,
     availableDivinePoints,
     activeGod: brute.activeGod,
+    equippedAura,
+    unlockedAuras,
     hasIncompleteActiveGod,
     progress: progressRows.map((row) => ({
       god: row.god,
@@ -303,6 +312,7 @@ export const PantheonGods = {
           name: true,
           level: true,
           activeGod: true,
+          equippedAura: true,
           supremeSkill: true,
           isGodState: true,
           isFallenGod: true,
@@ -363,6 +373,7 @@ export const PantheonGods = {
           'name',
           'level',
           'activeGod',
+          'equippedAura',
           'supremeSkill',
           'isGodState',
           'isFallenGod',
@@ -492,6 +503,7 @@ export const PantheonGods = {
           'name',
           'level',
           'activeGod',
+          'equippedAura',
           'supremeSkill',
           'isGodState',
           'isFallenGod',
@@ -594,9 +606,14 @@ export const PantheonGods = {
           select: { id: true },
         }));
 
+        const autoEquipAura = completedAt && !brute.equippedAura ? activeGod : undefined;
+
         await traced('pantheon.gods.touchActivity', () => tx.brute.update({
           where: { id: brute.id },
-          data: { lastActiveAt: now },
+          data: {
+            lastActiveAt: now,
+            ...(autoEquipAura ? { equippedAura: autoEquipAura } : {}),
+          },
           select: { id: true },
         }));
 
@@ -607,6 +624,7 @@ export const PantheonGods = {
         return buildGodsStateResponse(
           {
             ...brute,
+            equippedAura: autoEquipAura ?? brute.equippedAura,
             isFallenGod: inactivity.isFallenGod,
             fallenGodRitualWins: inactivity.fallenGodRitualWins,
             lastActiveAt: now,
@@ -648,6 +666,7 @@ export const PantheonGods = {
           'name',
           'level',
           'activeGod',
+          'equippedAura',
           'supremeSkill',
           'isGodState',
           'isFallenGod',

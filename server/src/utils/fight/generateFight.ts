@@ -140,18 +140,24 @@ export type DetailedFighter = {
   pantheonPoisonTurns?: number;
   pantheonPoisonSource?: number;
   pantheonPoisonPct?: number;
-  // Pantheon Phase 2: 7 Gods combat profile & status state
+  // Pantheon Phase 2 / 3.5: 7 Gods combat profile & status state
   divineProfile?: BrutePantheonCombatProfile;
   unlockedDivineSkillIds?: Set<string>;
   shiningArmorActive?: boolean;
   activeSupremeId?: string | null;
+  equippedAura?: GodName | null;
+  athenaAegisUnlocked?: boolean;
+  pantheonDamageBonusPct?: number;
+  pantheonDamageResistPct?: number;
+  pantheonHealingBonusPct?: number;
   paralyzedTurns?: number;
   paralysisImmunityTurns?: number;
   aresBleedStacks?: number;
   aresBleedSource?: number;
   athenaShieldCharges?: number;
   athenaShieldCooldown?: number;
-  apolloPhoenixUsed?: boolean;
+  hadesWeakenedTurns?: number;
+  gaiaRootedTurns?: number;
 }
 
 export type DetailedFight = {
@@ -254,6 +260,7 @@ export const generateFight = async ({
     weaponBelt: WeaponName[];
     brutePets?: BrutePetProgress[];
     activeGod: GodName | null;
+    equippedAura?: GodName | null;
     supremeSkill: string | null;
     isGodState: boolean;
     isFallenGod: boolean;

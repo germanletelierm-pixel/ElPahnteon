@@ -70,6 +70,8 @@ export type Fighter = {
   eventId?: string;
   divine?: {
     activeGod?: GodName;
+    equippedAura?: GodName;
+    hasAthenaAegis?: boolean;
     shiningArmor?: boolean;
     supremeSkill?: string;
   };

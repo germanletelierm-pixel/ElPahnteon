@@ -350,6 +350,7 @@ const createTitanCombatBrute = (
     resets: 0,
     clanRoleId: null,
     activeGod: titan.themeGod,
+    equippedAura: null,
     supremeSkill: null,
     isGodState: true,
     isFallenGod: false,

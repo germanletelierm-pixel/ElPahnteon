@@ -1,3 +1,4 @@
+export * from './auras.js';
 export * from './auth.js';
 export * from './colosseum.js';
 export * from './combat.js';

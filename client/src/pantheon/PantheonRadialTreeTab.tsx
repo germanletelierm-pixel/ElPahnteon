@@ -6,6 +6,7 @@ import {
   PANTHEON_GOD_PORTRAIT_PATHS,
   PANTHEON_GOD_SECTOR_ANGLES_DEG,
   PANTHEON_GODS_CATALOG,
+  PANTHEON_DIVINE_AURAS,
   PANTHEON_MAX_GODS_PER_BRUTE,
   PANTHEON_SUPREME_SKILLS,
   PantheonGodNodeDefinition,
@@ -801,6 +802,17 @@ export const PantheonRadialTreeTab = ({
                 }}>
                   {`${def.supremeSkill.name[localeKey]}: `}
                   <span style={{ fontWeight: 500 }}>{def.supremeSkill.description[localeKey]}</span>
+                </Typography>
+                <Typography sx={{
+                  fontSize: 11.5,
+                  fontWeight: 700,
+                  color: '#1B5E20',
+                  mt: 0.4,
+                }}>
+                  {`${PANTHEON_DIVINE_AURAS[god].name[localeKey]}: `}
+                  <span style={{ fontWeight: 500 }}>
+                    {PANTHEON_DIVINE_AURAS[god].description[localeKey]}
+                  </span>
                 </Typography>
                 {blockedByCap && (
                   <Typography sx={{

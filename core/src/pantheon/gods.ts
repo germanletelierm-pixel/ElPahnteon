@@ -175,6 +175,8 @@ export type PantheonGodsStateResponse = {
   spentDivinePoints: number;
   availableDivinePoints: number;
   activeGod: GodName | null;
+  equippedAura: GodName | null;
+  unlockedAuras: GodName[];
   hasIncompleteActiveGod: boolean;
   progress: BruteGodProgressDTO[];
   completedGodsCount: number;
@@ -193,20 +195,29 @@ export type PantheonGodsStateResponse = {
 
 export type PantheonDivineVfx =
   | 'zeusLightning'
+  | 'zeus_lightning_strike'
+  | 'zeus_lightning_counter'
   | 'poison'
   | 'aresBleed'
   | 'aresFury'
   | 'poseidonWave'
+  | 'poseidon_tidal_wave'
   | 'apolloFlare'
+  | 'apollo_solar_beam'
   | 'athenaShield'
+  | 'athena_aegis_block'
   | 'apolloSun'
   | 'bloodlust'
   | 'gaiaRoots'
+  | 'gaia_roots'
+  | 'gaia_heal'
   | 'hadesSiphon'
+  | 'hades_hellfire'
   | 'paralysisEnd';
 
 export type BrutePantheonCombatProfile = {
   activeGod: GodName | null;
+  equippedAura?: GodName | null;
   godLevels: Partial<Record<GodName, number>>;
   godUnlockedNodes?: Partial<Record<GodName, string[]>>;
   supremeSkill: string | null;
@@ -699,8 +710,8 @@ export const PANTHEON_GODS_CATALOG: Record<GodName, PantheonGodDefinition> = {
           en: 'Storm Spark',
         },
         description: {
-          es: 'Al atacar puedes descargar un rayo eléctrico adicional.',
-          en: 'Attacks have a chance to call down a bonus lightning bolt.',
+          es: 'En cada ataque puedes descargar un rayo eléctrico adicional.',
+          en: 'Every attack has a chance to call down a bonus lightning bolt.',
         },
       },
       {
@@ -912,8 +923,8 @@ export const PANTHEON_GODS_CATALOG: Record<GodName, PantheonGodDefinition> = {
           en: 'Living Bark',
         },
         description: {
-          es: 'Reduce un 10% el daño recibido de todo impacto.',
-          en: 'Reduces incoming damage by 10%.',
+          es: 'En cada intercambio curas +10% del daño recibido y +15% del daño infligido.',
+          en: 'Every exchange heals 10% of damage taken and 15% of damage dealt.',
         },
       },
       {
@@ -926,8 +937,8 @@ export const PANTHEON_GODS_CATALOG: Record<GodName, PantheonGodDefinition> = {
           en: 'Primordial Roots',
         },
         description: {
-          es: 'Recuperas un 3% de PV al recibir golpes fuertes.',
-          en: 'Heal 3% max HP whenever taking a heavy hit.',
+          es: 'Raíces espinosas brotan bajo el rival, dañan y reducen su evasión y velocidad.',
+          en: 'Thorny roots erupt beneath the foe, dealing damage and slowing them.',
         },
       },
       {
@@ -1043,12 +1054,12 @@ export const PANTHEON_GODS_CATALOG: Record<GodName, PantheonGodDefinition> = {
         tier: 'gold',
         unlockLevel: 20,
         name: {
-          es: 'Resplandor del Fénix',
-          en: 'Phoenix Radiance',
+          es: 'Rayo de Luz Solar',
+          en: 'Solar Light Beam',
         },
         description: {
-          es: 'Estallido curativo de emergencia al caer bajo el 50% de vida.',
-          en: 'Emergency solar heal once you drop below 50% HP.',
+          es: 'Cada ataque puede invocar un rayo solar que daña y cura un +5% del daño causado.',
+          en: 'Every attack can call a solar beam that deals damage and heals 5% of damage dealt.',
         },
       },
     ],
@@ -1151,12 +1162,12 @@ export const PANTHEON_GODS_CATALOG: Record<GodName, PantheonGodDefinition> = {
         tier: 'gold',
         unlockLevel: 20,
         name: {
-          es: 'Señor de las Sombras',
-          en: 'Lord of Shadows',
+          es: 'Llamas del Inframundo',
+          en: 'Flames of the Underworld',
         },
         description: {
-          es: '+20% de daño contra objetivos envenenados y mascotas sombrías.',
-          en: '+20% damage against poisoned targets and empowered shadow pets.',
+          es: 'Fuego infernal al atacar que daña y debilita al rival (+20% vs envenenados).',
+          en: 'Hellfire on attack damages and weakens the foe (+20% vs poisoned).',
         },
       },
     ],
@@ -1263,8 +1274,8 @@ export const PANTHEON_GODS_CATALOG: Record<GodName, PantheonGodDefinition> = {
           en: 'Unbreakable Bastion',
         },
         description: {
-          es: 'El Escudo absorbe un 60% de daño y protege tu estrategia.',
-          en: 'Shield absorbs 60% of heavy hits and fortifies your stance.',
+          es: 'El escudo absorbe el 60% de daño.',
+          en: 'The shield absorbs 60% of damage.',
         },
       },
     ],
@@ -1367,12 +1378,12 @@ export const PANTHEON_GODS_CATALOG: Record<GodName, PantheonGodDefinition> = {
         tier: 'gold',
         unlockLevel: 20,
         name: {
-          es: 'Rey del Maelstrom',
-          en: 'Maelstrom King',
+          es: 'Ola Abisal',
+          en: 'Abyssal Tsunami',
         },
         description: {
-          es: 'Oleadas encadenadas y mascotas ágiles como depredadores marinos.',
-          en: 'Chained waves and swift pets like sea predators.',
+          es: 'Desata un tsunami que golpea simultáneamente a todos los enemigos vivos.',
+          en: 'Unleashes a tsunami hitting all living enemies simultaneously.',
         },
       },
     ],

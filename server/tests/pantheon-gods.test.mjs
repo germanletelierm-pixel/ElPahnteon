@@ -313,6 +313,7 @@ test('Zeus lightning paralyzes for 1 turn, Athena shield absorbs, and Hades pois
     speed: 25,
     agility: 25,
     unlockedDivineSkillIds: new Set(['athena_aegis_barrier']),
+    athenaAegisUnlocked: true,
     athenaShieldCharges: 1,
     athenaShieldCooldown: 0,
   };
@@ -332,7 +333,7 @@ test('Zeus lightning paralyzes for 1 turn, Athena shield absorbs, and Hades pois
 
   assert.ok(reduced < 100);
   assert.equal(fightData.steps.at(-1).a, StepType.Block);
-  assert.equal(fightData.steps.at(-1).dv, 'athenaShield');
+  assert.equal(fightData.steps.at(-1).dv, 'athena_aegis_block');
 
   const previousRandom = Math.random;
 
@@ -350,7 +351,7 @@ test('Zeus lightning paralyzes for 1 turn, Athena shield absorbs, and Hades pois
     Math.random = previousRandom;
   }
 
-  const boltStep = fightData.steps.find((s) => s.dv === 'zeusLightning');
+  const boltStep = fightData.steps.find((s) => s.dv === 'zeus_lightning_strike');
 
   assert.ok(boltStep);
   assert.equal(boltStep.p, 1);

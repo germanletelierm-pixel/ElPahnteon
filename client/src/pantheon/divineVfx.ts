@@ -130,6 +130,8 @@ export const getDivineVfxPalette = (kind: PantheonDivineVfx): {
 } => {
   switch (kind) {
     case 'zeusLightning':
+    case 'zeus_lightning_strike':
+    case 'zeus_lightning_counter':
       return {
         primary: 0x29b6f6,
         secondary: 0xffffff,
@@ -140,6 +142,11 @@ export const getDivineVfxPalette = (kind: PantheonDivineVfx): {
         primary: 0x9c27b0,
         secondary: 0x76ff03,
       };
+    case 'hades_hellfire':
+      return {
+        primary: 0xab47bc,
+        secondary: 0xff7043,
+      };
     case 'aresBleed':
     case 'aresFury':
       return {
@@ -147,17 +154,21 @@ export const getDivineVfxPalette = (kind: PantheonDivineVfx): {
         secondary: 0xff1744,
       };
     case 'athenaShield':
+    case 'athena_aegis_block':
       return {
-        primary: 0x42a5f5,
+        primary: 0x26c6da,
         secondary: 0xffd54f,
       };
     case 'apolloSun':
     case 'apolloFlare':
+    case 'apollo_solar_beam':
       return {
         primary: 0xffd54f,
         secondary: 0xffa726,
       };
     case 'gaiaRoots':
+    case 'gaia_roots':
+    case 'gaia_heal':
       return {
         primary: 0x66bb6a,
         secondary: 0x2e7d32,
@@ -169,6 +180,7 @@ export const getDivineVfxPalette = (kind: PantheonDivineVfx): {
         secondary: 0xff8a80,
       };
     case 'poseidonWave':
+    case 'poseidon_tidal_wave':
       return {
         primary: 0x00e5ff,
         secondary: 0x0288d1,
