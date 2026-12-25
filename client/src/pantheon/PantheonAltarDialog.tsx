@@ -31,12 +31,13 @@ import { useAlert } from '../hooks/useAlert';
 import { useLanguage } from '../hooks/useLanguage';
 import { useServer } from '../hooks/useServer';
 import { catchError } from '../utils/catchError';
+import { PantheonAurasTab } from './PantheonAurasTab';
 import { PantheonPetsTab } from './PantheonPetsTab';
 import { PantheonRadialTreeTab } from './PantheonRadialTreeTab';
 import { PantheonWeaponsTab } from './PantheonWeaponsTab';
 import { PANTHEON_COLORS } from './pantheonUiTheme';
 
-export type PantheonHubTab = 'pantheon' | 'weapons' | 'pets';
+export type PantheonHubTab = 'pantheon' | 'auras' | 'weapons' | 'pets';
 
 type PantheonAltarDialogProps = {
   open: boolean;
@@ -148,6 +149,25 @@ export const PantheonAltarDialog = ({
       setState(updated);
       onUpdated(updated);
       Alert.open('success', t('pantheon.gods.supremeSuccess'));
+    } catch (error) {
+      catchError(Alert, error);
+    } finally {
+      setBusy(false);
+    }
+  }, [Alert, Server.Pantheon, bruteName, onUpdated, t]);
+
+  const handleSetAura = useCallback(async (aura: GodName | null) => {
+    setBusy(true);
+
+    try {
+      const updated = await Server.Pantheon.setAura(bruteName, aura);
+
+      setState(updated);
+      onUpdated(updated);
+      Alert.open(
+        'success',
+        aura ? t('pantheon.auras.equippedSuccess') : t('pantheon.auras.unequippedSuccess'),
+      );
     } catch (error) {
       catchError(Alert, error);
     } finally {
@@ -355,6 +375,12 @@ export const PantheonAltarDialog = ({
             {t('pantheon.hub.tabPantheon')}
           </Button>
           <Button
+            onClick={() => setActiveTab('auras')}
+            sx={tabButtonSx(activeTab === 'auras')}
+          >
+            {t('pantheon.hub.tabAuras')}
+          </Button>
+          <Button
             onClick={() => setActiveTab('weapons')}
             sx={tabButtonSx(activeTab === 'weapons')}
           >
@@ -449,6 +475,19 @@ export const PantheonAltarDialog = ({
             }}
           />
         )
+      )}
+
+      {activeTab === 'auras' && effectiveState && (
+        <PantheonAurasTab
+          state={effectiveState}
+          brute={brute}
+          localeKey={localeKey}
+          isOwner={isOwner}
+          busy={busy}
+          onSetAura={(aura) => {
+            void handleSetAura(aura);
+          }}
+        />
       )}
 
       {activeTab === 'weapons' && (

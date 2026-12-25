@@ -135,6 +135,7 @@ export const initPantheonRoutes = (
   app.post('/api/pantheon/brute/:name/gods/select', PantheonGods.select(prisma));
   app.post('/api/pantheon/brute/:name/gods/upgrade', PantheonGods.upgrade(prisma));
   app.post('/api/pantheon/brute/:name/gods/supreme', PantheonGods.chooseSupreme(prisma));
+  app.put('/api/pantheon/brute/:name/aura', PantheonGods.setAura(prisma));
 
   // Interchangeable Cell backdrop themes (free & Diamond unlocks).
   app.put('/api/pantheon/user/theme', PantheonThemes.setActive(prisma));

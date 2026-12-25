@@ -120,6 +120,7 @@ export const CellView = () => {
 
     const patch = {
       activeGod: godState.activeGod as GodName | null,
+      equippedAura: godState.equippedAura as GodName | null,
       supremeSkill: godState.supremeSkill,
       isGodState: godState.isGodState,
       isFallenGod: godState.isFallenGod,

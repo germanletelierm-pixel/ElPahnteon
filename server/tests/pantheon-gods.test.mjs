@@ -589,6 +589,42 @@ test('Gods API enforces Lv 50 unlock, sequential 20/20 lock, Lv 1000 Supreme, an
 
   assert.equal(invalidSupremeRes.statusCode, 400);
 
+  // Aura endpoint: reject uncompleted God (HTTP 400), accept completed God & unequip (HTTP 200).
+  const invalidAuraRes = await callHandler(PantheonGods.setAura(db), makeReq({
+    params: { name: hero.name },
+    body: { aura: GodName.gaia },
+    session,
+  }));
+
+  assert.equal(invalidAuraRes.statusCode, 400);
+
+  const equipAresAuraRes = await callHandler(PantheonGods.setAura(db), makeReq({
+    params: { name: hero.name },
+    body: { aura: GodName.ares },
+    session,
+  }));
+
+  assert.equal(equipAresAuraRes.statusCode, 200);
+  assert.equal(equipAresAuraRes.body.equippedAura, GodName.ares);
+
+  const unequipAuraRes = await callHandler(PantheonGods.setAura(db), makeReq({
+    params: { name: hero.name },
+    body: { aura: null },
+    session,
+  }));
+
+  assert.equal(unequipAuraRes.statusCode, 200);
+  assert.equal(unequipAuraRes.body.equippedAura, null);
+
+  const equipZeusAuraRes = await callHandler(PantheonGods.setAura(db), makeReq({
+    params: { name: hero.name },
+    body: { aura: GodName.zeus },
+    session,
+  }));
+
+  assert.equal(equipZeusAuraRes.statusCode, 200);
+  assert.equal(equipZeusAuraRes.body.equippedAura, GodName.zeus);
+
   const supremeRes = await callHandler(PantheonGods.chooseSupreme(db), makeReq({
     params: { name: hero.name },
     body: { supremeSkill: 'supreme_zeus_wrath' },

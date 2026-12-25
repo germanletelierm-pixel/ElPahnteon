@@ -496,6 +496,11 @@ export const Server = {
       { supremeSkill },
       'POST',
     ),
+    setAura: (name: string, aura: GodName | null) => Fetch<PantheonGodsStateResponse>(
+      `/api/pantheon/brute/${encodeURIComponent(name)}/aura`,
+      { aura },
+      'PUT',
+    ),
     setTheme: (themeId: string) => Fetch<PantheonUpdateThemeResponse>(
       '/api/pantheon/user/theme',
       { themeId },

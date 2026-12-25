@@ -272,6 +272,10 @@ type UpgradeGodBody = {
   nodeId?: unknown;
 };
 
+type SetAuraBody = {
+  aura?: unknown;
+};
+
 const loadProgressRows = (
   tx: Prisma.TransactionClient,
   bruteId: string,
@@ -719,6 +723,79 @@ export const PantheonGods = {
             isGodState: true,
             isFallenGod: false,
             fallenGodRitualWins: 0,
+            lastActiveAt: now,
+          },
+          progressRows,
+          now,
+        );
+      });
+
+      res.status(200).send(response);
+    } catch (error) {
+      sendError(res, error);
+    }
+  },
+
+  setAura: (prisma: PrismaClient) => async (
+    req: Request<{ name: string }, unknown, SetAuraBody>,
+    res: Response<PantheonGodsStateResponse>,
+  ) => {
+    try {
+      const authed = await auth(prisma, req);
+      const bruteName = req.params.name?.trim();
+      const rawAura = req.body?.aura;
+
+      if (!bruteName || (rawAura !== null && !isGodName(rawAura))) {
+        throw new BadRequestError(translate('invalidParameters', authed));
+      }
+
+      const now = new Date();
+
+      const response = await prisma.$transaction(async (tx) => {
+        const brute = await lock.OwnedBrute(tx, authed.id, bruteName, [
+          'name',
+          'level',
+          'activeGod',
+          'equippedAura',
+          'supremeSkill',
+          'isGodState',
+          'isFallenGod',
+          'fallenGodRitualWins',
+          'lastActiveAt',
+        ]);
+
+        if (!brute) {
+          throw new NotFoundError(translate('bruteNotFound', authed));
+        }
+
+        const inactivity = await evaluateGodInactivity(tx, brute, now);
+        const progressRows = await loadProgressRows(tx, brute.id);
+
+        if (rawAura !== null) {
+          const targetRow = progressRows.find((row) => row.god === rawAura);
+
+          if (!targetRow || targetRow.level < PANTHEON_GOD_MAX_TREE_LEVEL) {
+            throw new BadRequestError(
+              `Must complete ${rawAura} (${PANTHEON_GOD_MAX_TREE_LEVEL}/${PANTHEON_GOD_MAX_TREE_LEVEL}) before equipping its Aura`,
+            );
+          }
+        }
+
+        await traced('pantheon.gods.setAura', () => tx.brute.update({
+          where: { id: brute.id },
+          data: {
+            equippedAura: rawAura,
+            lastActiveAt: now,
+          },
+          select: { id: true },
+        }));
+
+        return buildGodsStateResponse(
+          {
+            ...brute,
+            equippedAura: rawAura,
+            isFallenGod: inactivity.isFallenGod,
+            fallenGodRitualWins: inactivity.fallenGodRitualWins,
             lastActiveAt: now,
           },
           progressRows,

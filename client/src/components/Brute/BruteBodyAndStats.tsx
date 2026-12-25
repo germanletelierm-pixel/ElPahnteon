@@ -7,6 +7,7 @@ import { useTranslation } from 'react-i18next';
 import { StatColor } from '../../utils/StatColor';
 import { CellStats } from '../Cell/CellStats';
 import { Text } from '../Text';
+import { CellAuraPreview } from '../../pantheon/CellAuraPreview';
 import { BruteRender } from './Body/BruteRender';
 import { BruteHP } from './BruteHP';
 
@@ -29,38 +30,70 @@ export const BruteBodyAndStats = ({
       position="relative"
       display="flex"
       flexDirection="row"
+      alignItems="center"
+      gap={1.5}
       justifyContent={isMd ? 'center' : 'space-between'}
       {...rest}
     >
-      {/* BRUTE */}
-      <Box flexGrow={centered ? 0 : 1} sx={{
-        width: centered ? 115 : 'fit-content',
-        mt: 2,
-      }}>
+      {/* BRUTE INSIDE FRAMED ARENA/TEMPLE PEDESTAL */}
+      <Box
+        flexGrow={centered ? 0 : 1}
+        display="flex"
+        justifyContent="center"
+        sx={{
+          minWidth: 118,
+          mt: 1,
+        }}
+      >
         <Box
-          width={80}
-          mx="auto"
-          sx={brute.isGodState && !brute.isFallenGod ? {
+          sx={{
             position: 'relative',
-            borderRadius: '50%',
-            p: 0.75,
-            background: 'radial-gradient(circle, rgba(255,215,0,0.45) 0%, rgba(255,248,225,0.18) 55%, rgba(255,215,0,0) 75%)',
-            boxShadow: '0 0 18px rgba(255, 215, 0, 0.75)',
-            animation: 'pantheonDivineAura 2.4s ease-in-out infinite',
-            '@keyframes pantheonDivineAura': {
-              '0%': {
-                boxShadow: '0 0 12px rgba(255, 215, 0, 0.55)',
-              },
-              '50%': {
-                boxShadow: '0 0 26px rgba(255, 238, 88, 0.95)',
-              },
-              '100%': {
-                boxShadow: '0 0 12px rgba(255, 215, 0, 0.55)',
-              },
-            },
-          } : undefined}
+            width: 118,
+            minHeight: 138,
+            px: 1,
+            pt: 1,
+            pb: 1.25,
+            display: 'flex',
+            alignItems: 'flex-end',
+            justifyContent: 'center',
+            borderRadius: '10px',
+            border: '3px solid #5C3A21',
+            outline: '1px solid #C49A45',
+            overflow: 'hidden',
+            background: 'radial-gradient(circle at 50% 58%, #463222 0%, #271B12 68%, #150E09 100%)',
+            boxShadow: 'inset 0 0 18px rgba(0, 0, 0, 0.72), 0 4px 10px rgba(43, 24, 14, 0.30)',
+          }}
         >
-          <BruteRender brute={brute} />
+          {/* Arena stone/sand floor ellipse */}
+          <Box
+            aria-hidden="true"
+            sx={{
+              position: 'absolute',
+              bottom: 8,
+              left: '50%',
+              transform: 'translateX(-50%)',
+              width: 94,
+              height: 24,
+              borderRadius: '50%',
+              background: 'radial-gradient(ellipse, #6B4D30 0%, #3E2A19 65%, rgba(21,14,9,0) 100%)',
+              border: '1px solid rgba(196, 154, 69, 0.25)',
+              zIndex: 0,
+            }}
+          />
+          <CellAuraPreview
+            aura={brute.equippedAura ?? null}
+            shiningArmor={Boolean(brute.isGodState && !brute.isFallenGod)}
+          />
+          <Box
+            sx={{
+              position: 'relative',
+              zIndex: 2,
+              width: 84,
+              mx: 'auto',
+            }}
+          >
+            <BruteRender brute={brute} />
+          </Box>
         </Box>
       </Box>
       <Stack spacing={1} sx={{ minWidth: 153 }}>
