@@ -689,13 +689,13 @@ export const PantheonRadialTreeTab = ({
             const completed = lvl >= PANTHEON_GOD_MAX_TREE_LEVEL;
             const active = state.activeGod === god;
             const isSelected = selectedGod === god;
-            const portraitSize = 96;
-            let portraitBorderColor = '#8C6239';
+            const portraitSize = 114;
+            let portraitGlow = 'drop-shadow(0 6px 14px rgba(0,0,0,0.7))';
 
             if (completed) {
-              portraitBorderColor = '#FFD700';
+              portraitGlow = 'drop-shadow(0 0 14px rgba(255,215,0,0.85)) drop-shadow(0 6px 12px rgba(0,0,0,0.7))';
             } else if (active || isSelected) {
-              portraitBorderColor = def.accentColor;
+              portraitGlow = `drop-shadow(0 0 12px ${def.accentColor}) drop-shadow(0 6px 12px rgba(0,0,0,0.7))`;
             }
 
             return (
@@ -711,40 +711,29 @@ export const PantheonRadialTreeTab = ({
                   display: 'flex',
                   flexDirection: 'column',
                   alignItems: 'center',
+                  overflow: 'visible',
                   cursor: 'pointer',
                   zIndex: isSelected ? 8 : 4,
                   transition: 'transform 140ms ease',
-                  '&:hover': { transform: 'scale(1.06)' },
+                  '&:hover': { transform: 'scale(1.07)' },
                 }}
               >
                 <Box
+                  component="img"
+                  src={PANTHEON_GOD_PORTRAIT_PATHS[god]}
+                  alt={def.name[localeKey]}
+                  draggable={false}
                   sx={{
                     width: portraitSize,
                     height: portraitSize,
-                    borderRadius: '50%',
-                    border: `4px solid ${portraitBorderColor}`,
-                    boxShadow: active || completed || isSelected
-                      ? `0 0 22px ${completed ? 'rgba(255,215,0,0.65)' : def.accentColor}`
-                      : '0 6px 16px rgba(0,0,0,0.6)',
-                    overflow: 'hidden',
-                    bgcolor: '#1E1813',
+                    objectFit: 'contain',
+                    overflow: 'visible',
+                    filter: portraitGlow,
                   }}
-                >
-                  <Box
-                    component="img"
-                    src={PANTHEON_GOD_PORTRAIT_PATHS[god]}
-                    alt={def.name[localeKey]}
-                    draggable={false}
-                    sx={{
-                      width: '100%',
-                      height: '100%',
-                      objectFit: 'cover',
-                    }}
-                  />
-                </Box>
+                />
                 <Box
                   sx={{
-                    mt: -1.5,
+                    mt: -1.75,
                     px: 1.5,
                     py: 0.25,
                     bgcolor: PANTHEON_COLORS.parchment,
@@ -922,10 +911,10 @@ export const PantheonRadialTreeTab = ({
                           src={PANTHEON_GOD_PORTRAIT_PATHS[supreme.god]}
                           alt={def.name[localeKey]}
                           sx={{
-                            width: 34,
-                            height: 34,
-                            borderRadius: '50%',
-                            border: `2px solid ${def.color}`,
+                            width: 40,
+                            height: 40,
+                            objectFit: 'contain',
+                            flexShrink: 0,
                           }}
                         />
                         <Typography sx={{
@@ -987,10 +976,10 @@ export const PantheonRadialTreeTab = ({
             src={PANTHEON_GOD_PORTRAIT_PATHS[selectedGod]}
             alt={selectedGodDef.name[localeKey]}
             sx={{
-              width: 52,
-              height: 52,
-              borderRadius: '10px',
-              border: `3px solid ${selectedGodDef.color}`,
+              width: 56,
+              height: 56,
+              objectFit: 'contain',
+              filter: `drop-shadow(0 0 6px ${selectedGodDef.accentColor})`,
               flexShrink: 0,
             }}
           />
