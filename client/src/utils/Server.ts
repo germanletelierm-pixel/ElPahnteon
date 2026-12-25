@@ -40,8 +40,12 @@ import {
   PantheonLevelUpChooseResponse,
   PantheonLevelUpOfferResponse,
   PantheonLevelUpRerollRequest,
+  PantheonRankedFightResponse,
+  PantheonRankedLeaderboardResponse,
+  PantheonRankedOpponentsResponse,
   PantheonTrainingDummyResponse,
   PantheonUpdateThemeResponse,
+  PantheonUpdateTitleResponse,
   PantheonUpdateWeaponBeltResponse,
   ServerHookBrute,
   ServerReadyResponse,
@@ -490,6 +494,24 @@ export const Server = {
       '/api/pantheon/user/theme/unlock',
       { themeId },
       'POST',
+    ),
+    getRankedLeaderboard: (division?: string) => Fetch<PantheonRankedLeaderboardResponse>(
+      division
+        ? `/api/pantheon/ranked/leaderboard?division=${encodeURIComponent(division)}`
+        : '/api/pantheon/ranked/leaderboard',
+    ),
+    getRankedOpponents: (name: string) => Fetch<PantheonRankedOpponentsResponse>(
+      `/api/pantheon/brute/${encodeURIComponent(name)}/ranked/opponents`,
+    ),
+    startRankedFight: (name: string, opponentName: string) => Fetch<PantheonRankedFightResponse>(
+      `/api/pantheon/brute/${encodeURIComponent(name)}/ranked/fight`,
+      { opponentName },
+      'POST',
+    ),
+    setTitle: (name: string, titleId: string | null) => Fetch<PantheonUpdateTitleResponse>(
+      `/api/pantheon/brute/${encodeURIComponent(name)}/title`,
+      { titleId },
+      'PUT',
     ),
   },
 };

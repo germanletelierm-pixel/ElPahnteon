@@ -1,9 +1,13 @@
 import {
-  AccountTree, BookmarkAdd, BookmarkRemove, CopyAll, MilitaryTech, Palette,
+  getPantheonRankedDivision,
+  getPantheonTitleById,
+} from '@labrute/core';
+import {
+  AccountTree, BookmarkAdd, BookmarkRemove, CopyAll, EmojiEvents, MilitaryTech, Palette,
   Person, SmartToy, Today,
 } from '@mui/icons-material';
 import {
-  Box, Button, Grid, IconButton, Paper, PaperProps, Tooltip,
+  Box, Button, Chip, Grid, IconButton, Paper, PaperProps, Stack, Tooltip,
 } from '@mui/material';
 import dayjs from 'dayjs';
 import React, { useEffect, useState } from 'react';
@@ -12,6 +16,7 @@ import { Link as RouterLink } from 'react-router';
 import { useAlert } from '../../hooks/useAlert';
 import { useAuth } from '../../hooks/useAuth';
 import { useBrute } from '../../hooks/useBrute';
+import { useLanguage } from '../../hooks/useLanguage';
 import { getBruteWinrate } from '../../utils/getBruteWinrate';
 import { ActivityStatus } from '../ActivityStatus';
 import { Link } from '../Link';
@@ -32,6 +37,8 @@ export const CellSocials = ({
 }: CellSocialsProps) => {
   const { brute, owner } = useBrute();
   const { user, updateData } = useAuth();
+  const { language } = useLanguage();
+  const localeKey = language === 'es' ? 'es' : 'en';
   const { t } = useTranslation();
   const Alert = useAlert();
   const Server = useServer();
@@ -128,6 +135,53 @@ export const CellSocials = ({
             </Tooltip>
           )}
           <Text h2 smallCaps sx={{ display: 'inline-block' }}>{brute.name}</Text>
+          {!brute.eventId && (() => {
+            const division = getPantheonRankedDivision(brute.rankedRating ?? 1000);
+            const activeTitle = getPantheonTitleById(brute.equippedTitle);
+
+            return (
+              <Stack
+                direction="row"
+                spacing={0.5}
+                flexWrap="wrap"
+                useFlexGap
+                sx={{ mt: 0.4 }}
+              >
+                <Chip
+                  size="small"
+                  icon={<EmojiEvents sx={{
+                    fontSize: '13px !important',
+                    color: `${division.color} !important`,
+                  }} />}
+                  label={`${division.name[localeKey]} · ${brute.rankedRating ?? 1000}`}
+                  sx={{
+                    height: 20,
+                    fontSize: 10.5,
+                    fontWeight: 800,
+                    bgcolor: division.bgColor,
+                    color: division.color,
+                    border: `1.5px solid ${division.borderColor}`,
+                  }}
+                />
+                {activeTitle && (
+                  <Tooltip title={activeTitle.bonusSummary[localeKey]}>
+                    <Chip
+                      size="small"
+                      label={activeTitle.name[localeKey]}
+                      sx={{
+                        height: 20,
+                        fontSize: 10.5,
+                        fontWeight: 800,
+                        bgcolor: activeTitle.badgeColor,
+                        color: '#FFF8E7',
+                        border: '1px solid #3D220E',
+                      }}
+                    />
+                  </Tooltip>
+                )}
+              </Stack>
+            );
+          })()}
           <Box>
             {brute.user && (
               <>

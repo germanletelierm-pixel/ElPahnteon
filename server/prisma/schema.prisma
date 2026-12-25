@@ -376,6 +376,12 @@ model Brute {
   friendlyFightsLeft           Int                     @default(100) @ignore
   victories                    Int                     @default(0)
   losses                       Int                     @default(0)
+  rankedRating                 Int                     @default(1000)
+  rankedWins                   Int                     @default(0)
+  rankedLosses                 Int                     @default(0)
+  rankedPeakRating             Int                     @default(1000)
+  equippedTitle                String?                 @db.VarChar(64)
+  unlockedTitles               String[]                @default([])
   fights                       Fight[]
   fightsAsAdversary            Fight[]                 @relation("Adversary")
   logs                         Log[]
@@ -424,6 +430,7 @@ model Brute {
   // - 20261204180000_index_arena_opponents
 
   @@index([deletedAt, eventId, ranking])
+  @@index([deletedAt, rankedRating(sort: Desc)])
   @@index([ascensions, level, xp])
   @@index([deletedAt])
   // The SQL migration also enforces uniqueness of nameLower for live brutes.

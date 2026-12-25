@@ -66,6 +66,7 @@ export type PantheonFightOptions = {
   beltByBruteId?: Record<string, WeaponName[]>;
   petLevelsByBruteId?: Record<string, Partial<Record<PetName, number>>>;
   godsByBruteId?: Record<string, BrutePantheonCombatProfile>;
+  titlesByBruteId?: Record<string, string | null | undefined>;
   trainingDummy?: boolean;
 };
 

@@ -721,5 +721,16 @@
   "pantheon.themes.activate": "Activar",
   "pantheon.themes.unlock": "Desbloquear ({{price}})",
   "pantheon.themes.activated": "¡Tema de Celda actualizado!",
-  "pantheon.themes.unlocked": "¡Tema desbloqueado y activado!"
+  "pantheon.themes.unlocked": "¡Tema desbloqueado y activado!",
+  "pantheon.ranked.title": "Liga Ranked 1v1 y Títulos",
+  "pantheon.ranked.tabOpponents": "Rivales",
+  "pantheon.ranked.tabLeaderboard": "Clasificación",
+  "pantheon.ranked.tabTitles": "Títulos",
+  "pantheon.ranked.winReward": "+{{gold}} Oro al ganar",
+  "pantheon.ranked.fightBtn": "Pelear",
+  "pantheon.ranked.allDivisions": "Todas",
+  "pantheon.ranked.emptyLeaderboard": "Aún no hay gladiadores en esta división.",
+  "pantheon.ranked.equipTitle": "Equipar título",
+  "pantheon.ranked.unequipTitle": "Quitar título",
+  "pantheon.ranked.titleUpdated": "Título actualizado."
 }

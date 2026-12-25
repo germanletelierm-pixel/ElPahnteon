@@ -24,6 +24,7 @@ const arrayFields: Partial<Record<keyof LockedModels, ReadonlySet<string>>> = {
     'ascendedPets',
     'ascendedSkills',
     'ascendedWeapons',
+    'unlockedTitles',
   ]),
   Fight: new Set<keyof Fight>(['modifiers']),
   User: new Set<keyof User>(['ips', 'fingerprints', 'browserIds', 'unlockedCellThemes']),

@@ -57,7 +57,7 @@ Checklist atómico. Tras cada tarea: `pnpm compile`, check de `client`, ESLint e
 
 - [x] **F3-0**: Botón artesanal `BrutePlaqueButton.tsx` estilo `ARENA`, limpieza de elementos redundantes (`Tier 45 (x1.45)`, encabezado de tablón de armas, grilla de 21 cuadrados divinos) y corrección de barras de estadísticas vacías en nivel alto.
 - [x] **F3-1**: Capa de fondos intercambiables `CellBackdropLayer.tsx`, persistencia Prisma (`activeCellTheme`, `unlockedCellThemes`), catálogo de 5 temas y desbloqueo atómico con Diamantes.
-- [ ] **F3-2**: Competitivo Ranked 1v1 (Bronce a Dios), ELO autoritativo, 12 títulos con stats reales en simulador, endpoints y `RankedDialog.tsx`.
+- [x] **F3-2**: Competitivo Ranked 1v1 (Bronce a Dios), ELO autoritativo, 12 títulos con stats reales en simulador, endpoints y `RankedDialog.tsx`.
 - [ ] **F3-3**: Misiones diarias (3/día UTC) + racha de 7 días con cobro atómico (`CurrencyTransaction`), hooks en controladores reales y `MissionsStreakDialog.tsx`.
 - [ ] **F3-4**: Titán Semanal (jefe de comunidad, `BigInt` HP, máx. 3 intentos/día, hitos con cobro atómico) + eventos rotativos de fin de semana (`WeekendEventBanner.tsx`).
 - [ ] **F3-5**: Trabajo AFK estilo Gladiatus (1h / 4h / 8h), unicidad activa por índice parcial en PostgreSQL, cobro/cancelación autoritativos y `AfkWorkDialog.tsx`.

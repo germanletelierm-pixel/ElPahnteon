@@ -31,6 +31,10 @@ import {
   applyDivinePreCombatToBrute,
   applyDivinePreCombatToPet,
 } from '../../pantheon/divineCombat.js';
+import {
+  applyTitlePreCombatToBrute,
+  applyTitlePreCombatToPet,
+} from '../../pantheon/titleCombat.js';
 
 type Team = {
   brutes: CalculatedBrute[];
@@ -310,6 +314,7 @@ export const getFighters = ({
 
       if (pantheon?.enabled) {
         applyDivinePreCombatToBrute(fighter, pantheon.godsByBruteId?.[brute.id]);
+        applyTitlePreCombatToBrute(fighter, pantheon.titlesByBruteId?.[brute.id]);
       }
 
       fighters.push(fighter);
@@ -393,6 +398,7 @@ export const getFighters = ({
           applyPetLevelScaling(petFighter, petLevel, fighter);
           applyPackLeaderToPet(fighter, petFighter);
           applyDivinePreCombatToPet(petFighter, fighter, pantheon.godsByBruteId?.[brute.id]);
+          applyTitlePreCombatToPet(petFighter, pantheon.titlesByBruteId?.[brute.id]);
         }
 
         fighters.push(petFighter);

@@ -44,6 +44,7 @@ import {
   getFallenGodVictoryUpdate,
   toCombatGodProfile,
 } from '../pantheon/gods.js';
+import { getValidatedEquippedTitle } from '../pantheon/titleCombat.js';
 import { increaseStats } from '../utils/stats/updateStats.js';
 
 const toPetLevelsMap = (
@@ -247,6 +248,10 @@ export const Fights = {
         godsByBruteId: {
           [brute1.id]: toCombatGodProfile(baseBrute1),
           [brute2.id]: toCombatGodProfile(baseBrute2),
+        },
+        titlesByBruteId: {
+          [brute1.id]: getValidatedEquippedTitle(baseBrute1),
+          [brute2.id]: getValidatedEquippedTitle(baseBrute2),
         },
       };
 
