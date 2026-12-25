@@ -3,9 +3,7 @@ import {
   BrutePetProgress,
   Pet,
   TieredNumberKeysOf,
-  getPetLevelStatMultiplier,
   getPetScaledStat,
-  getPetVisualScale,
   getPetXpForNextLevel,
   PANTHEON_PET_MAX_LEVEL,
 } from '@labrute/core';
@@ -90,12 +88,6 @@ export const PetTooltip = ({
   const petXpPercent = !petProgress || petProgress.level >= PANTHEON_PET_MAX_LEVEL || petXpNext <= 0
     ? 100
     : Math.min(100, Math.round((petProgress.xp / petXpNext) * 100));
-
-  const petStatBonusPercent = petProgress
-    ? Math.round((getPetLevelStatMultiplier(petProgress.level) - 1) * 100)
-    : 0;
-
-  const petVisualScale = petProgress ? getPetVisualScale(petProgress.level) : 1;
 
   const statLine = (
     stat: TieredNumberKeysOf<Pet>,
@@ -207,12 +199,6 @@ export const PetTooltip = ({
                   my: 0.25,
                 }}
               />
-              <Text {...textProps} sx={{ opacity: 0.85 }}>
-                {t('pantheon.petBonusAndScale', {
-                  bonus: petStatBonusPercent,
-                  scale: petVisualScale.toFixed(2),
-                })}
-              </Text>
             </Box>
           )}
           {statLine('hpMalus', true, undefined, true)}

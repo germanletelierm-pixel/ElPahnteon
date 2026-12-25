@@ -1,13 +1,13 @@
 import {
-  getPetVisualScale,
   getPetXpForNextLevel,
   keys,
   PANTHEON_PET_MAX_LEVEL,
   pets,
 } from '@labrute/core';
 import { PetName } from '@labrute/prisma';
+import { Star } from '@mui/icons-material';
 import {
-  Box, BoxProps, Chip, LinearProgress, Stack,
+  Box, BoxProps, LinearProgress, Stack,
 } from '@mui/material';
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -16,20 +16,20 @@ import { PetTooltip } from '../Brute/PetTooltip';
 import { Text } from '../Text';
 import { PerkColor, TieredPerkColor } from '../../utils/StatColor';
 
-const getPetMilestoneTier = (level: number): number | null => {
+const getPetMilestoneStars = (level: number): number => {
   if (level >= 45) {
-    return 45;
+    return 3;
   }
 
   if (level >= 30) {
-    return 30;
+    return 2;
   }
 
   if (level >= 15) {
-    return 15;
+    return 1;
   }
 
-  return null;
+  return 0;
 };
 
 const dogColors: Partial<Record<PetName, [string, string]>> = {
@@ -443,8 +443,7 @@ export const CellPets = ({
               ? 100
               : Math.min(100, Math.round((progress.xp / needed) * 100));
 
-            const milestone = getPetMilestoneTier(progress.level);
-            const scale = getPetVisualScale(progress.level);
+            const milestoneStars = getPetMilestoneStars(progress.level);
 
             return (
               <Box
@@ -465,34 +464,35 @@ export const CellPets = ({
                   justifyContent: 'space-between',
                   gap: 0.5,
                 }}>
-                  <Text bold sx={{ fontSize: 11 }}>{t(petName)}</Text>
                   <Box sx={{
                     display: 'flex',
                     alignItems: 'center',
-                    gap: 0.5,
+                    gap: 0.35,
                   }}>
-                    <Text bold sx={{ fontSize: 10 }}>
-                      {t('pantheon.petLevelShort', {
-                        level: progress.level,
-                        max: PANTHEON_PET_MAX_LEVEL,
-                      })}
-                    </Text>
-                    {milestone !== null && (
-                      <Chip
-                        size="small"
-                        color="warning"
-                        label={t('pantheon.petTierBadge', {
-                          tier: milestone,
-                          scale: scale.toFixed(2),
-                        })}
-                        sx={{
-                          height: 16,
-                          fontSize: 9,
-                          fontWeight: 700,
-                        }}
-                      />
+                    <Text bold sx={{ fontSize: 11 }}>{t(petName)}</Text>
+                    {milestoneStars > 0 && (
+                      <Box sx={{
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                      }}>
+                        {Array.from({ length: milestoneStars }).map((_, idx) => (
+                          <Star
+                            key={idx}
+                            sx={{
+                              fontSize: 12,
+                              color: '#D4A017',
+                            }}
+                          />
+                        ))}
+                      </Box>
                     )}
                   </Box>
+                  <Text bold sx={{ fontSize: 10 }}>
+                    {t('pantheon.petLevelShort', {
+                      level: progress.level,
+                      max: PANTHEON_PET_MAX_LEVEL,
+                    })}
+                  </Text>
                 </Box>
                 <LinearProgress
                   variant="determinate"

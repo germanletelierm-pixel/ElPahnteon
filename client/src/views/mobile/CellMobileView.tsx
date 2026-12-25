@@ -3,7 +3,7 @@ import {
   GpsFixed, History, Policy, Shield,
 } from '@mui/icons-material';
 import {
-  Box, Button, Grid, IconButton, Paper, Tooltip, useMediaQuery, useTheme,
+  Box, Grid, IconButton, Paper, Tooltip, useMediaQuery, useTheme,
 } from '@mui/material';
 import dayjs from 'dayjs';
 import React from 'react';
@@ -19,14 +19,13 @@ import { CellSocials } from '../../components/Cell/CellSocials';
 import { CellTournament } from '../../components/Cell/CellTournament';
 import { CellWeapons } from '../../components/Cell/CellWeapons';
 import { FantasyButton } from '../../components/FantasyButton';
-import { Link } from '../../components/Link';
 import { Page } from '../../components/Page';
 import { Text } from '../../components/Text';
 import { useAuth } from '../../hooks/useAuth';
 import { useBrute } from '../../hooks/useBrute';
 import { AdSlot } from '../../pantheon/AdSlot';
+import { BrutePlaqueButton } from '../../pantheon/BrutePlaqueButton';
 import { CellDivineSkillsTray } from '../../pantheon/CellDivineSkillsTray';
-import { PANTHEON_UI } from '../../pantheon/pantheonUiTheme';
 import { keys, PANTHEON_MAX_BELT_WEAPONS } from '@labrute/core';
 
 export type CellMobileViewProps = {
@@ -96,50 +95,42 @@ export const CellMobileView = ({
         }}>
           <Box sx={{ mx: 1 }}>
             {/* WEAPONS */}
-            <Text bold center color={theme.palette.mode === 'dark' ? 'text.primary' : undefined} sx={{ mb: 0.5 }}>
-              <Tooltip title={t('inventory')}>
-                <Link to={`/${brute.name}/inventory`}>
-                  <Box
-                    component="img"
-                    src="/images/inventory.png"
-                    sx={{
-                      width: 22,
-                      verticalAlign: 'middle',
-                      mr: 0.5,
-                    }}
-                  />
-                </Link>
-              </Tooltip>
-              {t('weaponsBonuses')}
-            </Text>
             <CellWeapons sx={{ width: 1 }} />
             {owner && (
               <Box sx={{
                 display: 'flex',
                 justifyContent: 'center',
-                flexWrap: 'wrap',
+                flexWrap: 'nowrap',
                 gap: 1,
                 my: 1,
               }}>
-                <Button
-                  size="small"
-                  startIcon={<Shield sx={{ fontSize: 16 }} />}
+                <BrutePlaqueButton
+                  variant="leather"
+                  size="sm"
+                  icon={<Shield sx={{ fontSize: 14 }} />}
                   onClick={onOpenWeaponBelt}
-                  sx={PANTHEON_UI.cellWoodBtn}
+                  sx={{
+                    flex: 1,
+                    minWidth: 0,
+                  }}
                 >
                   {t('pantheon.hub.openWeaponsBtn', {
                     count: weaponBeltCount,
                     max: PANTHEON_MAX_BELT_WEAPONS,
                   })}
-                </Button>
-                <Button
-                  size="small"
-                  startIcon={<GpsFixed sx={{ fontSize: 16 }} />}
+                </BrutePlaqueButton>
+                <BrutePlaqueButton
+                  variant="forge"
+                  size="sm"
+                  icon={<GpsFixed sx={{ fontSize: 14 }} />}
                   onClick={onOpenTrainingDummy}
-                  sx={PANTHEON_UI.cellForgeBtn}
+                  sx={{
+                    flex: 1,
+                    minWidth: 0,
+                  }}
                 >
                   {t('pantheon.trainingDummyButton')}
-                </Button>
+                </BrutePlaqueButton>
               </Box>
             )}
             {/* SKILLS */}

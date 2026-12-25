@@ -14,7 +14,7 @@ import {
   GpsFixed, History, NavigateBefore, NavigateNext, Policy, Shield,
 } from '@mui/icons-material';
 import {
-  Box, Button, Fab, IconButton, Paper, Tooltip, useMediaQuery,
+  Box, Fab, IconButton, Paper, Tooltip, useMediaQuery,
 } from '@mui/material';
 import React, {
   useCallback, useEffect, useMemo, useState,
@@ -31,7 +31,6 @@ import { CellSkills } from '../components/Cell/CellSkills';
 import { CellSocials } from '../components/Cell/CellSocials';
 import { CellWeapons } from '../components/Cell/CellWeapons';
 import { FantasyButton } from '../components/FantasyButton';
-import { Link } from '../components/Link';
 import { Page } from '../components/Page';
 import { Text } from '../components/Text';
 import { useAlert } from '../hooks/useAlert';
@@ -48,7 +47,7 @@ import { WeaponBeltDialog } from '../pantheon/WeaponBeltDialog';
 import { TrainingDummyDialog } from '../pantheon/TrainingDummyDialog';
 import { CellDivineSkillsTray } from '../pantheon/CellDivineSkillsTray';
 import { PantheonAltarDialog, PantheonHubTab } from '../pantheon/PantheonAltarDialog';
-import { PANTHEON_UI } from '../pantheon/pantheonUiTheme';
+import { BrutePlaqueButton } from '../pantheon/BrutePlaqueButton';
 
 /**
  * CellView component
@@ -442,55 +441,44 @@ export const CellView = () => {
               flexGrow: 1,
             }}>
               <Box sx={{ width: 315 }}>
-                <Text bold center sx={{ mb: 0.5 }}>
-                  {/* INVENTORY */}
-                  {owner && (
-                    <Tooltip title={t('inventory')}>
-                      <Link to={`/${brute.name}/inventory`}>
-                        <Box
-                          component="img"
-                          src="/images/inventory.png"
-                          sx={{
-                            width: 22,
-                            verticalAlign: 'middle',
-                            mr: 0.5,
-                          }}
-                        />
-                      </Link>
-                    </Tooltip>
-                  )}
-                  {t('weaponsBonuses')}
-                </Text>
                 {/* WEAPONS */}
                 <CellWeapons />
                 {owner && (
                   <Box sx={{
                     display: 'flex',
                     justifyContent: 'center',
-                    flexWrap: 'wrap',
+                    flexWrap: 'nowrap',
                     gap: 1,
                     my: 1,
-                    px: 0.5,
+                    px: 0.25,
                   }}>
-                    <Button
-                      size="small"
-                      startIcon={<Shield sx={{ fontSize: 16 }} />}
+                    <BrutePlaqueButton
+                      variant="leather"
+                      size="sm"
+                      icon={<Shield sx={{ fontSize: 14 }} />}
                       onClick={() => openHubTab('weapons')}
-                      sx={PANTHEON_UI.cellWoodBtn}
+                      sx={{
+                        flex: 1,
+                        minWidth: 0,
+                      }}
                     >
                       {t('pantheon.hub.openWeaponsBtn', {
                         count: effectiveBeltCount,
                         max: PANTHEON_MAX_BELT_WEAPONS,
                       })}
-                    </Button>
-                    <Button
-                      size="small"
-                      startIcon={<GpsFixed sx={{ fontSize: 16 }} />}
+                    </BrutePlaqueButton>
+                    <BrutePlaqueButton
+                      variant="forge"
+                      size="sm"
+                      icon={<GpsFixed sx={{ fontSize: 14 }} />}
                       onClick={() => setDummyDialogOpen(true)}
-                      sx={PANTHEON_UI.cellForgeBtn}
+                      sx={{
+                        flex: 1,
+                        minWidth: 0,
+                      }}
                     >
                       {t('pantheon.trainingDummyButton')}
-                    </Button>
+                    </BrutePlaqueButton>
                   </Box>
                 )}
                 {/* SKILLS */}

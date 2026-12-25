@@ -52,3 +52,13 @@ Checklist atómico. Tras cada tarea: `pnpm compile`, check de `client`, ESLint e
 - [x] **F2-13**: Implementar grafo radial con bifurcaciones (Rama A vs Rama B, 20 nodos por Dios, hitos `7/14/20`, 7 Supremas) en `core/src/pantheon/gods.ts`, migración Prisma `unlockedNodeIds`, `POST .../gods/upgrade { nodeId }`, topes duros `55%/55%/65%` e inmunidad de 2 turnos a parálisis.
 - [x] **F2-14**: Construir Hub unificado de 4 pestañas (`Celda | Panteón | Armas | Mascotas`), mapa radial interactivo con Zoom/Pan, pestaña `Armas` con 5 rarezas y Cinturón Táctico, limpieza de `CellWeapons.tsx`, `WeaponTooltip.tsx` minimalista y `CellDivineSkillsTray.tsx` con medallas compactas.
 - [x] **F2-15**: Suite final de tests, compilación, ESLint, `i18n:check`, limpieza de caché Vite, reinicio limpio de `pnpm dev` en puerto `3001` y verificación en navegador.
+
+## Fase 3 — Estética Clásica, Fondos, Competitivo Ranked, Misiones, Titán Semanal y Trabajo AFK
+
+- [x] **F3-0**: Botón artesanal `BrutePlaqueButton.tsx` estilo `ARENA`, limpieza de elementos redundantes (`Tier 45 (x1.45)`, encabezado de tablón de armas, grilla de 21 cuadrados divinos) y corrección de barras de estadísticas vacías en nivel alto.
+- [ ] **F3-1**: Capa de fondos intercambiables `CellBackdropLayer.tsx`, persistencia Prisma (`activeCellTheme`, `unlockedCellThemes`), catálogo de 5 temas y desbloqueo atómico con Diamantes.
+- [ ] **F3-2**: Competitivo Ranked 1v1 (Bronce a Dios), ELO autoritativo, 12 títulos con stats reales en simulador, endpoints y `RankedDialog.tsx`.
+- [ ] **F3-3**: Misiones diarias (3/día UTC) + racha de 7 días con cobro atómico (`CurrencyTransaction`), hooks en controladores reales y `MissionsStreakDialog.tsx`.
+- [ ] **F3-4**: Titán Semanal (jefe de comunidad, `BigInt` HP, máx. 3 intentos/día, hitos con cobro atómico) + eventos rotativos de fin de semana (`WeekendEventBanner.tsx`).
+- [ ] **F3-5**: Trabajo AFK estilo Gladiatus (1h / 4h / 8h), unicidad activa por índice parcial en PostgreSQL, cobro/cancelación autoritativos y `AfkWorkDialog.tsx`.
+- [ ] **F3-6**: Integración ordenada en columna derecha (`CellColosseumActivities.tsx`), endpoint resumen `colosseum-summary`, 3 suites de integración PostgreSQL y verificación final en navegador.

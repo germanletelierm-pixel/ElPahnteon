@@ -5,6 +5,9 @@ import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { Text } from '../Text';
 import { StatColor } from '../../utils/StatColor';
+import { resolveStatBarBlockColor } from '../../pantheon/plaqueAndStatHelpers';
+
+export { resolveStatBarBlockColor };
 
 const excesses = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
 
@@ -40,22 +43,7 @@ export const CellStats = ({
                 display: 'inline-block',
                 border: '2px solid',
                 borderColor: 'divider',
-                bgcolor: (theme) => {
-                  const statDividedByTen = Math.floor(value / 10);
-
-                  const {
-                    palette: {
-                      heat: {
-                        [statDividedByTen]: baseColor,
-                        [statDividedByTen + 1]: excessColor,
-                      },
-                    },
-                  } = theme;
-
-                  return value % 10 >= excess
-                    ? excessColor ?? null
-                    : baseColor ?? null;
-                },
+                bgcolor: (theme) => resolveStatBarBlockColor(theme.palette.heat, value, excess),
               }}
             />
           ))}
