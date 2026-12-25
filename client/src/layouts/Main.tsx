@@ -335,11 +335,24 @@ export const Main = () => {
           <Button
             onClick={toggleDrawer(true)}
             endIcon={<Person />}
-            variant="outlined"
-            size="small"
-            color="info"
+            variant="contained"
+            size="medium"
+            sx={{
+              height: 38,
+              px: 1.75,
+              fontSize: 14,
+              fontWeight: 800,
+              bgcolor: '#1E3A5F',
+              color: '#FFFFFF',
+              border: '1.5px solid #4A90E2',
+              textTransform: 'uppercase',
+              '&:hover': {
+                bgcolor: '#274C7A',
+                borderColor: '#6EB0F5',
+              },
+            }}
           >
-            {user.name.length > 10 ? `${user.name.slice(0, 10)}…` : user.name}
+            {user.name.length > 12 ? `${user.name.slice(0, 12)}…` : user.name}
           </Button>
         </Badge>
       );
@@ -354,10 +367,12 @@ export const Main = () => {
         onClick={openLogin}
         color="success"
         variant="contained"
-        size="small"
+        size="medium"
         sx={{
-          px: 1,
-          py: 0.25,
+          height: 38,
+          px: 1.75,
+          fontSize: 14,
+          fontWeight: 800,
           minWidth: 'auto',
         }}
       >
@@ -381,16 +396,17 @@ export const Main = () => {
           left: 0,
           right: 0,
           zIndex: 100,
-          height: 32,
+          height: 60,
           bgcolor: theme.palette.topbar.background,
-          boxShadow: 1,
+          borderBottom: '2px solid #7A4924',
+          boxShadow: '0 3px 12px rgba(0, 0, 0, 0.45)',
           color: theme.palette.topbar.color,
-          px: 1,
-          py: 0.5,
+          px: 2,
+          py: 0.75,
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'space-between',
-          gap: 1,
+          gap: 1.5,
           overflow: 'hidden',
         }}
       >
@@ -398,6 +414,7 @@ export const Main = () => {
           display: 'flex',
           alignItems: 'center',
           minWidth: 0,
+          gap: 1,
           overflowX: 'auto',
           overflowY: 'hidden',
           scrollbarWidth: 'none', // Firefox
@@ -411,30 +428,28 @@ export const Main = () => {
               <IconButton
                 component={RouterLink}
                 to="/"
-                size="small"
                 sx={{
+                  width: 38,
+                  height: 38,
                   color: theme.palette.topbar.contrast,
-                  mr: 0.5,
                 }}
               >
-                <Home fontSize="small" />
+                <Home />
               </IconButton>
             </Tooltip>
           ) : (
             <Button
               component={RouterLink}
               to="/"
-              size="small"
               variant="contained"
               color="warning"
-              startIcon={<Home fontSize="small" />}
+              startIcon={<Home />}
               sx={{
-                mr: 1,
-                px: 1,
-                py: 0.125,
+                height: 38,
+                px: 1.75,
                 minWidth: 'auto',
-                fontSize: 11,
-                fontWeight: 700,
+                fontSize: 14,
+                fontWeight: 800,
                 flexShrink: 0,
               }}
             >
@@ -444,21 +459,32 @@ export const Main = () => {
           {user?.brutes.slice(0, favoriteCount || 3).map((b) => (
             <Box
               key={b.id}
-              mr={1}
+              mr={0.5}
             >
               <Badge
                 badgeContent={b.eventId ? getFightsLeft(b) : '∞'}
                 color={b.eventId ? 'info' : 'success'}
                 componentsProps={{
-                  badge: { style: { marginTop: 4 } },
+                  badge: {
+                    style: {
+                      marginTop: 4,
+                      fontWeight: 800,
+                      fontSize: 11,
+                    },
+                  },
                 }}
               >
                 <Link
                   sx={{
-                    width: 25,
-                    height: 25,
+                    width: 40,
+                    height: 40,
                     borderRadius: '50%',
+                    border: '1.5px solid #7A4924',
+                    overflow: 'hidden',
                     cursor: 'pointer',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
                   }}
                   to={`/${b.name}/cell`}
                 >
@@ -484,26 +510,36 @@ export const Main = () => {
         <Box sx={{
           display: 'flex',
           alignItems: 'center',
-          gap: 1,
+          gap: 1.25,
         }}>
           {!smallScreen && (
             <BruteSearch />
           )}
           {user && (
-            <Stack direction="row" spacing={0.5} alignItems="center">
+            <Stack direction="row" spacing={1} alignItems="center">
               <Tooltip title={t('goldNeededForNewBrute', { gold: getGoldNeededForNewBrute(user) })}>
                 <Button
                   onClick={goTo('/')}
-                  endIcon={<Box component="img" src="/images/gold.png" />}
+                  endIcon={(
+                    <Box
+                      component="img"
+                      src="/images/gold.png"
+                      sx={{
+                        width: 18,
+                        height: 18,
+                      }}
+                    />
+                  )}
                   variant="outlined"
-                  size="small"
                   color="primary"
                   sx={{
-                    px: 0.5,
-                    py: 0.125,
+                    height: 38,
+                    px: 1.25,
                     minWidth: 'auto',
+                    fontSize: 15,
+                    fontWeight: 800,
                     '& .MuiButton-endIcon': {
-                      ml: 0.5,
+                      ml: 0.75,
                     },
                   }}
                 >
@@ -512,15 +548,15 @@ export const Main = () => {
               </Tooltip>
               <Tooltip title={t('pantheon.levelUp.diamondsBalance')}>
                 <Chip
-                  size="small"
-                  icon={<Diamond sx={{ fontSize: '14px !important' }} />}
+                  icon={<Diamond sx={{ fontSize: '18px !important' }} />}
                   label={user.diamonds}
                   color="info"
                   variant="outlined"
                   sx={{
-                    height: 24,
-                    fontWeight: 700,
-                    fontSize: 12,
+                    height: 38,
+                    px: 0.5,
+                    fontWeight: 800,
+                    fontSize: 15,
                   }}
                 />
               </Tooltip>
@@ -544,10 +580,10 @@ export const Main = () => {
                     void selectLanguage(langOption);
                   }}
                   sx={{
-                    minWidth: 28,
-                    px: 0.75,
-                    py: 0.125,
-                    fontSize: 11,
+                    height: 36,
+                    minWidth: 36,
+                    px: 1,
+                    fontSize: 13,
                     fontWeight: 800,
                     lineHeight: 1.4,
                     color: active ? '#FFF8E7' : theme.palette.topbar.color,
@@ -562,11 +598,14 @@ export const Main = () => {
           <Tooltip title={t('settings')}>
             <IconButton
               onClick={toggleDrawer(true)}
-              size="small"
               aria-label={t('settings')}
-              sx={{ color: theme.palette.topbar.color }}
+              sx={{
+                width: 38,
+                height: 38,
+                color: theme.palette.topbar.color,
+              }}
             >
-              <Settings fontSize="small" />
+              <Settings sx={{ fontSize: 24 }} />
             </IconButton>
           </Tooltip>
           {renderAccountButton()}
@@ -579,7 +618,10 @@ export const Main = () => {
         PaperProps={{
           variant: 'elevation',
           sx: {
-            width: 310,
+            width: {
+              xs: '100vw',
+              sm: 370,
+            },
             bgcolor: theme.palette.topbar.background,
             color: theme.palette.topbar.color,
             backgroundImage: 'none',
@@ -843,10 +885,23 @@ export const Main = () => {
         )}
         <ThemeProvider theme={dark}>
           <List
-            dense
+            sx={{
+              '& .MuiListItemText-primary': {
+                fontSize: 15,
+                fontWeight: 600,
+              },
+              '& .MuiListItemIcon-root': {
+                minWidth: 40,
+                '& svg': {
+                  fontSize: 23,
+                },
+              },
+            }}
             subheader={<ListSubheader sx={{
               lineHeight: 'inherit',
-              py: 1,
+              py: 1.25,
+              fontSize: 14,
+              fontWeight: 800,
             }}>{t('settings')}</ListSubheader>}
           >
             <ListItem>

@@ -1,7 +1,7 @@
 import { isNameValid } from '@labrute/core';
 import { Search } from '@mui/icons-material';
 import {
-  IconButton, InputAdornment, OutlinedInput, Tooltip, useTheme,
+  IconButton, InputAdornment, OutlinedInput, Tooltip,
 } from '@mui/material';
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -9,7 +9,6 @@ import { useNavigate } from 'react-router';
 import { useAlert } from '../hooks/useAlert';
 
 export const BruteSearch = () => {
-  const theme = useTheme();
   const Alert = useAlert();
   const { t } = useTranslation();
   const navigate = useNavigate();
@@ -42,14 +41,31 @@ export const BruteSearch = () => {
       onKeyUp={(e) => e.key === 'Enter' && searchBrute()}
       sx={{
         pr: 0.5,
-        width: 150,
-        color: theme.palette.topbar.colorDark,
+        width: 210,
+        height: 38,
+        bgcolor: '#1F2630',
+        color: '#F2F5F9',
+        borderRadius: 1.5,
+        fontSize: 13.5,
+        fontWeight: 600,
         '.MuiInputBase-input': {
-          px: 0.5,
-          py: 0.25,
+          px: 1.25,
+          py: 0.5,
+          color: '#F2F5F9',
+          '&::placeholder': {
+            color: '#A9B6C6',
+            opacity: 1,
+          },
         },
         '.MuiOutlinedInput-notchedOutline': {
-          borderColor: theme.palette.topbar.divider,
+          borderColor: '#556275',
+          borderWidth: '1.5px',
+        },
+        '&:hover .MuiOutlinedInput-notchedOutline': {
+          borderColor: '#8CA0BA',
+        },
+        '&.Mui-focused .MuiOutlinedInput-notchedOutline': {
+          borderColor: '#D4AF37',
         },
       }}
       endAdornment={(
@@ -59,9 +75,9 @@ export const BruteSearch = () => {
               aria-label={t('searchBrute')}
               onClick={searchBrute}
               sx={{
-                color: theme.palette.topbar.contrast,
+                color: '#F2F5F9',
                 '&:hover': {
-                  color: theme.palette.topbar.contrastLight,
+                  color: '#FFD54F',
                 },
               }}
               edge="end"
