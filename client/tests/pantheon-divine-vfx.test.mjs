@@ -46,17 +46,24 @@ test('generateLightningPoints produces deterministic zigzag spanning top to targ
   assert.ok(pts.slice(1, -1).some((p) => p.x !== 100));
 });
 
-test('getDivineVfxPalette returns distinct colors for Zeus, Hades poison, Ares, Athena, Apollo', () => {
-  const zeus = divineVfx.getDivineVfxPalette('zeusLightning');
+test('getDivineVfxPalette returns distinct colors for all Phase 3.5 divine events', () => {
+  const zeusStrike = divineVfx.getDivineVfxPalette('zeus_lightning_strike');
+  const zeusCounter = divineVfx.getDivineVfxPalette('zeus_lightning_counter');
   const poison = divineVfx.getDivineVfxPalette('poison');
+  const hellfire = divineVfx.getDivineVfxPalette('hades_hellfire');
   const ares = divineVfx.getDivineVfxPalette('aresBleed');
-  const athena = divineVfx.getDivineVfxPalette('athenaShield');
-  const apollo = divineVfx.getDivineVfxPalette('apolloSun');
+  const athena = divineVfx.getDivineVfxPalette('athena_aegis_block');
+  const apollo = divineVfx.getDivineVfxPalette('apollo_solar_beam');
+  const poseidon = divineVfx.getDivineVfxPalette('poseidon_tidal_wave');
+  const gaia = divineVfx.getDivineVfxPalette('gaia_roots');
 
-  assert.equal(zeus.label, '⚡');
-  assert.notEqual(zeus.primary, poison.primary);
+  assert.equal(zeusStrike.label, '⚡');
+  assert.equal(zeusCounter.label, '⚡');
+  assert.notEqual(zeusStrike.primary, poison.primary);
   assert.notEqual(ares.primary, athena.primary);
   assert.notEqual(apollo.primary, poison.primary);
+  assert.notEqual(poseidon.primary, hellfire.primary);
+  assert.notEqual(gaia.primary, hellfire.primary);
 });
 
 test('syncDivineStatusVisuals is a strict no-op during seeking mode', () => {

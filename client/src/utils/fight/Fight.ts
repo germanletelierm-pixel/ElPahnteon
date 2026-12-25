@@ -2454,7 +2454,7 @@ export class Fight {
     }
 
     if (!this.seeking && step.dv) {
-      playDivineStatusVfx(this.app, target, step.dv, this.speed);
+      playDivineStatusVfx(this.app, target, step.dv, this.speed, fighter);
     }
 
     if (step.p === 1) {

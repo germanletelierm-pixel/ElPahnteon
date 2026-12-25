@@ -26,7 +26,10 @@ import { bindFightTooltip, ToggleFightTooltip } from './utils/fightTooltip';
 import { fightSprite } from './utils/FightClock';
 import { Fight as FightPlaybackController } from './Fight';
 import { attachPetHpBar, resolvePetDisplayScale } from '../../pantheon/petVisuals';
-import { attachShiningDivineAura } from '../../pantheon/divineVfx';
+import {
+  attachAthenaAegisVisual,
+  attachShiningDivineAura,
+} from '../../pantheon/divineVfx';
 
 type FightPlayback = {
   startStep: number;
@@ -759,8 +762,14 @@ export const setupFight: (
 
       if (fighter.type === 'pet') {
         attachPetHpBar(animationFighter);
-      } else if (fighter.divine?.shiningArmor) {
-        attachShiningDivineAura(app, animationFighter, speed);
+      } else {
+        if (fighter.divine?.equippedAura || fighter.divine?.shiningArmor) {
+          attachShiningDivineAura(app, animationFighter, speed);
+        }
+
+        if (fighter.divine?.hasAthenaAegis || fighter.divine?.equippedAura === 'athena') {
+          attachAthenaAegisVisual(app, animationFighter, speed);
+        }
       }
 
       // Set position
