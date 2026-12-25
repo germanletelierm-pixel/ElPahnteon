@@ -1,6 +1,11 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { StepType, getPetVisualScale } from '@labrute/core';
+import {
+  aggregatePantheonGodBonuses,
+  calculatePantheonPetStats,
+  getPetVisualScale,
+  StepType,
+} from '@labrute/core';
 import { getFighters } from '../lib/utils/fight/getFighters.js';
 import {
   checkDeaths,
@@ -324,4 +329,57 @@ test('level 1000 fight: active pets take turns and execute real attacks', () => 
     petAttacks.length > 0,
     'active pets must execute real attacks during a level 1000 fight',
   );
+});
+
+test('calculatePantheonPetStats scales with level 1->50, packLeader, and divine synergy', () => {
+  const baseBrute = makeBrute('tamer', {
+    hpValue: 500,
+    strengthValue: 60,
+    agilityValue: 40,
+    speedValue: 50,
+    skills: {},
+    equippedTitle: null,
+  });
+
+  const lv1 = calculatePantheonPetStats({
+    brute: baseBrute,
+    petName: 'dog1',
+    tier: 1,
+    petLevel: 1,
+  });
+
+  const lv50 = calculatePantheonPetStats({
+    brute: baseBrute,
+    petName: 'dog1',
+    tier: 1,
+    petLevel: 50,
+  });
+
+  assert.ok(lv50.hp > lv1.hp);
+  assert.ok(lv50.attack > lv1.attack);
+  assert.ok(lv50.agility > lv1.agility);
+  assert.ok(lv50.speed > lv1.speed);
+  assert.ok(lv50.initiative >= lv1.initiative);
+
+  const boostedBrute = {
+    ...baseBrute,
+    skills: { packLeader: 1 },
+    equippedTitle: 'alpha_tamer',
+  };
+
+  const boosted = calculatePantheonPetStats({
+    brute: boostedBrute,
+    petName: 'dog1',
+    tier: 1,
+    petLevel: 50,
+    bonuses: aggregatePantheonGodBonuses({
+      zeus: 20,
+      gaia: 20,
+    }),
+  });
+
+  assert.ok(boosted.hp > lv50.hp);
+  assert.ok(boosted.attack > lv50.attack);
+  assert.ok(boosted.agility > lv50.agility);
+  assert.ok(boosted.speed > lv50.speed);
 });

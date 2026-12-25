@@ -1,42 +1,48 @@
 import {
   BrutePetProgress,
-  getPetVisualScale,
+  CalculatedBrute,
+  calculatePantheonPetStats,
   getPetXpForNextLevel,
   PANTHEON_PET_MAX_LEVEL,
   PantheonAggregatedBonuses,
 } from '@labrute/core';
 import type { PetName } from '@labrute/prisma';
-import { Pets } from '@mui/icons-material';
+import {
+  AutoAwesome, Pets, Star,
+} from '@mui/icons-material';
 import {
   Box, Chip, LinearProgress, Stack, Typography,
 } from '@mui/material';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
+import { PetIllustrationSvg } from './PetIllustrationSvg';
 import { PANTHEON_COLORS } from './pantheonUiTheme';
 
-const getPetMilestone = (level: number): number | null => {
+const getPetMilestoneStars = (level: number): number => {
   if (level >= 45) {
-    return 45;
+    return 3;
   }
 
   if (level >= 30) {
-    return 30;
+    return 2;
   }
 
   if (level >= 15) {
-    return 15;
+    return 1;
   }
 
-  return null;
+  return 0;
 };
 
 type PantheonPetsTabProps = {
+  brute?: CalculatedBrute;
   ownedPets: PetName[];
   petProgress: readonly BrutePetProgress[];
   bonuses: PantheonAggregatedBonuses;
 };
 
 export const PantheonPetsTab = ({
+  brute,
   ownedPets,
   petProgress,
   bonuses,
@@ -44,6 +50,27 @@ export const PantheonPetsTab = ({
   const { t } = useTranslation();
 
   const petBonus = bonuses.petBonusesPct;
+
+  const upcomingBestiary = [
+    {
+      id: 'alpha_wolf',
+      name: t('pantheon.hub.bestiaryWolf'),
+      role: t('pantheon.hub.bestiaryWolfRole'),
+      accent: '#546E7A',
+    },
+    {
+      id: 'war_boar',
+      name: t('pantheon.hub.bestiaryBoar'),
+      role: t('pantheon.hub.bestiaryBoarRole'),
+      accent: '#8D6E63',
+    },
+    {
+      id: 'solar_griffin',
+      name: t('pantheon.hub.bestiaryGriffin'),
+      role: t('pantheon.hub.bestiaryGriffinRole'),
+      accent: '#D4A017',
+    },
+  ];
 
   return (
     <Box
@@ -141,9 +168,9 @@ export const PantheonPetsTab = ({
             gridTemplateColumns: {
               xs: '1fr',
               sm: 'repeat(2, 1fr)',
-              md: 'repeat(3, 1fr)',
+              lg: 'repeat(3, 1fr)',
             },
-            gap: 1.5,
+            gap: 1.75,
           }}
         >
           {ownedPets.map((petName) => {
@@ -159,8 +186,49 @@ export const PantheonPetsTab = ({
               ? 100
               : Math.min(100, Math.round((entry.xp / needed) * 100));
 
-            const milestone = getPetMilestone(entry.level);
-            const scale = getPetVisualScale(entry.level);
+            const milestoneStars = getPetMilestoneStars(entry.level);
+            const tier = brute?.pets[petName] ?? 1;
+
+            const stats = calculatePantheonPetStats({
+              brute,
+              petName,
+              tier,
+              petLevel: entry.level,
+              bonuses,
+            });
+
+            const statItems = [
+              {
+                key: 'hp',
+                label: t('pantheon.hub.petStats.hp'),
+                value: stats.hp,
+                color: '#1E6B27',
+              },
+              {
+                key: 'attack',
+                label: t('pantheon.hub.petStats.attack'),
+                value: stats.attack,
+                color: '#9B1C1C',
+              },
+              {
+                key: 'agility',
+                label: t('pantheon.hub.petStats.agility'),
+                value: stats.agility,
+                color: '#8B5A00',
+              },
+              {
+                key: 'speed',
+                label: t('pantheon.hub.petStats.speed'),
+                value: stats.speed,
+                color: '#0D47A1',
+              },
+              {
+                key: 'initiative',
+                label: t('pantheon.hub.petStats.initiative'),
+                value: stats.initiative,
+                color: '#4A148C',
+              },
+            ];
 
             return (
               <Box
@@ -169,20 +237,36 @@ export const PantheonPetsTab = ({
                   p: 1.5,
                   borderRadius: 2,
                   bgcolor: PANTHEON_COLORS.slotBg,
-                  border: `2px solid ${milestone !== null ? '#B8860B' : PANTHEON_COLORS.slotBorder}`,
-                  boxShadow: '0 3px 10px rgba(43, 24, 14, 0.14)',
+                  border: `2.5px solid ${milestoneStars >= 3 ? '#B8860B' : PANTHEON_COLORS.slotBorder}`,
+                  boxShadow: '0 4px 12px rgba(43, 24, 14, 0.16)',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: 1.25,
                 }}
               >
-                <Stack direction="row" justifyContent="space-between" alignItems="center" mb={0.75}>
-                  <Stack direction="row" spacing={0.75} alignItems="center">
-                    <Pets sx={{ color: PANTHEON_COLORS.wood }} />
+                {/* Header: Generic name + discreet stars + Lv X/50 */}
+                <Stack direction="row" justifyContent="space-between" alignItems="center" spacing={1}>
+                  <Stack direction="row" spacing={0.5} alignItems="center">
                     <Typography sx={{
                       fontWeight: 900,
-                      fontSize: 16,
+                      fontSize: 16.5,
                       color: PANTHEON_COLORS.textPrimary,
                     }}>
                       {t(petName)}
                     </Typography>
+                    {milestoneStars > 0 && (
+                      <Stack direction="row" spacing={0.15} alignItems="center">
+                        {Array.from({ length: milestoneStars }).map((_, idx) => (
+                          <Star
+                            key={idx}
+                            sx={{
+                              fontSize: 15,
+                              color: '#D4A017',
+                            }}
+                          />
+                        ))}
+                      </Stack>
+                    )}
                   </Stack>
                   <Chip
                     size="small"
@@ -198,48 +282,216 @@ export const PantheonPetsTab = ({
                   />
                 </Stack>
 
-                <Typography sx={{
-                  fontSize: 12,
-                  fontWeight: 700,
-                  color: PANTHEON_COLORS.textSecondary,
-                  mb: 0.75,
-                }}>
-                  {milestone !== null
-                    ? t('pantheon.hub.petsTierLabel', {
-                      tier: milestone,
-                      scale: scale.toFixed(2),
-                    })
-                    : t('pantheon.hub.petsBaseTier')}
-                </Typography>
-
-                <LinearProgress
-                  variant="determinate"
-                  value={pct}
+                {/* Dark arena pedestal with authentic full vector sprite */}
+                <Box
                   sx={{
-                    height: 9,
-                    borderRadius: 4,
-                    bgcolor: '#D6BF8A',
-                    '& .MuiLinearProgress-bar': {
-                      bgcolor: entry.level >= PANTHEON_PET_MAX_LEVEL ? '#B8860B' : '#2E7D32',
-                    },
+                    position: 'relative',
+                    height: 152,
+                    borderRadius: '10px',
+                    border: `2.5px solid ${PANTHEON_COLORS.wood}`,
+                    overflow: 'hidden',
+                    display: 'flex',
+                    alignItems: 'flex-end',
+                    justifyContent: 'center',
+                    pb: 1.5,
+                    background: 'radial-gradient(circle at 50% 62%, #433020 0%, #241810 70%, #140D08 100%)',
+                    boxShadow: 'inset 0 0 18px rgba(0, 0, 0, 0.72)',
                   }}
-                />
-                <Typography sx={{
-                  mt: 0.5,
-                  fontSize: 11,
-                  fontWeight: 700,
-                  color: PANTHEON_COLORS.textSecondary,
-                  textAlign: 'right',
-                }}>
-                  {entry.level >= PANTHEON_PET_MAX_LEVEL
-                    ? 'MAX'
-                    : `${entry.xp} / ${needed} XP`}
-                </Typography>
+                >
+                  <Box
+                    aria-hidden="true"
+                    sx={{
+                      position: 'absolute',
+                      bottom: 10,
+                      left: '50%',
+                      transform: 'translateX(-50%)',
+                      width: 146,
+                      height: 26,
+                      borderRadius: '50%',
+                      background: 'radial-gradient(ellipse, #6B4D30 0%, #3E2A19 65%, rgba(20,13,8,0) 100%)',
+                      border: '1px solid rgba(196, 154, 69, 0.25)',
+                      zIndex: 0,
+                    }}
+                  />
+                  <Box sx={{
+                    position: 'relative',
+                    zIndex: 2,
+                    display: 'flex',
+                    alignItems: 'flex-end',
+                    justifyContent: 'center',
+                  }}>
+                    <PetIllustrationSvg pet={petName} size={110} />
+                  </Box>
+                </Box>
+
+                {/* Clean XP progress bar */}
+                <Box>
+                  <LinearProgress
+                    variant="determinate"
+                    value={pct}
+                    sx={{
+                      height: 9,
+                      borderRadius: 4,
+                      bgcolor: '#D6BF8A',
+                      border: '1px solid #8C6239',
+                      '& .MuiLinearProgress-bar': {
+                        bgcolor: entry.level >= PANTHEON_PET_MAX_LEVEL ? '#B8860B' : '#2E7D32',
+                      },
+                    }}
+                  />
+                  <Typography sx={{
+                    mt: 0.35,
+                    fontSize: 11.5,
+                    fontWeight: 700,
+                    color: PANTHEON_COLORS.textSecondary,
+                    textAlign: 'right',
+                  }}>
+                    {entry.level >= PANTHEON_PET_MAX_LEVEL
+                      ? 'MAX'
+                      : `${entry.xp} / ${needed} XP`}
+                  </Typography>
+                </Box>
+
+                {/* Real calculated combat stats panel (5 stats) */}
+                <Box
+                  sx={{
+                    p: 1,
+                    borderRadius: 1.5,
+                    bgcolor: '#FBF1D6',
+                    border: `1.5px solid ${PANTHEON_COLORS.slotBorder}`,
+                    display: 'grid',
+                    gridTemplateColumns: 'repeat(5, minmax(0, 1fr))',
+                    gap: 0.5,
+                    textAlign: 'center',
+                  }}
+                >
+                  {statItems.map((item) => (
+                    <Box key={item.key}>
+                      <Typography sx={{
+                        fontSize: 10.5,
+                        fontWeight: 700,
+                        color: PANTHEON_COLORS.textSecondary,
+                        lineHeight: 1.15,
+                      }}>
+                        {item.label}
+                      </Typography>
+                      <Typography sx={{
+                        fontSize: 14,
+                        fontWeight: 900,
+                        color: item.color,
+                        mt: 0.25,
+                      }}>
+                        {item.value}
+                      </Typography>
+                    </Box>
+                  ))}
+                </Box>
               </Box>
             );
           })}
         </Box>
       )}
+
+      {/* Upcoming Bestiary section ready for future pets/unlocks */}
+      <Box
+        sx={{
+          mt: 2.5,
+          p: 1.75,
+          borderRadius: 2,
+          bgcolor: '#EFE0B9',
+          border: `2px solid ${PANTHEON_COLORS.slotBorder}`,
+        }}
+      >
+        <Stack direction="row" spacing={1} alignItems="center" mb={1.25}>
+          <AutoAwesome sx={{ color: PANTHEON_COLORS.wood }} />
+          <Typography sx={{
+            fontWeight: 900,
+            fontSize: 15,
+            color: PANTHEON_COLORS.textPrimary,
+          }}>
+            {t('pantheon.hub.upcomingPetsTitle')}
+          </Typography>
+        </Stack>
+        <Typography sx={{
+          fontSize: 12.5,
+          fontWeight: 700,
+          color: PANTHEON_COLORS.textSecondary,
+          mb: 1.5,
+        }}>
+          {t('pantheon.hub.upcomingPetsSubtitle')}
+        </Typography>
+        <Box
+          sx={{
+            display: 'grid',
+            gridTemplateColumns: {
+              xs: '1fr',
+              sm: 'repeat(3, 1fr)',
+            },
+            gap: 1.5,
+          }}
+        >
+          {upcomingBestiary.map((entry) => (
+            <Box
+              key={entry.id}
+              sx={{
+                p: 1.5,
+                borderRadius: 2,
+                bgcolor: PANTHEON_COLORS.slotEmpty,
+                border: `1.5px dashed ${PANTHEON_COLORS.slotEmptyBorder}`,
+                display: 'flex',
+                flexDirection: 'column',
+                alignItems: 'center',
+                textAlign: 'center',
+                gap: 0.75,
+              }}
+            >
+              <Box
+                sx={{
+                  width: 58,
+                  height: 58,
+                  borderRadius: '50%',
+                  bgcolor: '#2A1E14',
+                  border: `2px solid ${entry.accent}`,
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  boxShadow: 'inset 0 0 10px rgba(0, 0, 0, 0.7)',
+                }}
+              >
+                <Pets sx={{
+                  fontSize: 30,
+                  color: entry.accent,
+                  opacity: 0.9,
+                }} />
+              </Box>
+              <Typography sx={{
+                fontWeight: 900,
+                fontSize: 14,
+                color: PANTHEON_COLORS.textPrimary,
+              }}>
+                {entry.name}
+              </Typography>
+              <Typography sx={{
+                fontSize: 12,
+                fontWeight: 700,
+                color: PANTHEON_COLORS.textSecondary,
+              }}>
+                {entry.role}
+              </Typography>
+              <Chip
+                size="small"
+                label={t('pantheon.hub.upcomingBadge')}
+                sx={{
+                  bgcolor: PANTHEON_COLORS.wood,
+                  color: '#FFF8E7',
+                  fontWeight: 800,
+                  fontSize: 10.5,
+                }}
+              />
+            </Box>
+          ))}
+        </Box>
+      </Box>
     </Box>
   );
 };

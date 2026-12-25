@@ -507,6 +507,7 @@ export const PantheonAltarDialog = ({
 
       {activeTab === 'pets' && (
         <PantheonPetsTab
+          brute={brute}
           ownedPets={ownedPets}
           petProgress={brute?.brutePets ?? []}
           bonuses={fallbackBonuses}

@@ -1,7 +1,15 @@
 import type {
   GodName, PetName, WeaponName,
 } from '@labrute/prisma';
-import type { BrutePantheonCombatProfile } from './gods.js';
+import { ExtraTieredSkillData } from '../brute/skills.js';
+import { pets } from '../brute/pets.js';
+import { getPetScaledStat } from '../brute/scaledStat.js';
+import type { CalculatedBrute } from '../types.js';
+import type {
+  BrutePantheonCombatProfile,
+  PantheonAggregatedBonuses,
+} from './gods.js';
+import { getPantheonTitleById } from './titles.js';
 
 export const PANTHEON_FIGHT_COOLDOWN_MS = 5000;
 
@@ -218,4 +226,131 @@ export const normalizePantheonWeaponBelt = (
   }
 
   return normalized;
+};
+
+export type PantheonPetCalculatedStats = {
+  hp: number;
+  attack: number;
+  agility: number;
+  speed: number;
+  initiative: number;
+};
+
+const getPetTempoForStats = (speed: number): number => (
+  0.10 + ((20 / Math.max(1, 10 + (speed * 1.5))) * 0.90)
+);
+
+/**
+ * Mirrors server combat scaling (petReform + packLeader + divine synergies + equipped title)
+ * so the Hub Mascotas tab displays accurate real combat stats.
+ */
+export const calculatePantheonPetStats = ({
+  brute,
+  petName,
+  tier = 1,
+  petLevel = 1,
+  bonuses,
+}: {
+  brute?: Pick<
+    CalculatedBrute,
+    'hpValue' | 'strengthValue' | 'agilityValue' | 'speedValue' | 'skills' | 'equippedTitle'
+  >;
+  petName: PetName;
+  tier?: number;
+  petLevel?: number;
+  bonuses?: PantheonAggregatedBonuses;
+}): PantheonPetCalculatedStats => {
+  const safeTier = Math.max(1, Math.min(3, Math.floor(tier))) as 1 | 2 | 3;
+  const clampedLevel = clampPetLevel(petLevel);
+  const multiplier = getPetLevelStatMultiplier(clampedLevel);
+
+  const petDef = {
+    ...pets[petName],
+    tier: safeTier,
+  };
+
+  const ownerStats = brute ?? {
+    hpValue: 100,
+    strengthValue: 10,
+    agilityValue: 10,
+    speedValue: 10,
+  };
+
+  const ownerSpeed = brute
+    ? Math.max(
+      1,
+      Math.round(brute.speedValue * (1 + ((bonuses?.bruteBonusesPct.speedPct ?? 0) / 100))),
+    )
+    : 10;
+
+  let hp = Math.max(1, Math.round(getPetScaledStat(false, ownerStats, petDef, 'hp') * multiplier));
+
+  let attack = Math.max(
+    1,
+    Math.round(getPetScaledStat(false, ownerStats, petDef, 'damage') * multiplier),
+  );
+
+  let agility = Math.max(
+    1,
+    Math.round(getPetScaledStat(false, ownerStats, petDef, 'agility') * multiplier),
+  );
+
+  const levelProgress = (clampedLevel - 1) / 49;
+
+  const ownerSpeedSynergy = brute
+    ? Math.floor(ownerSpeed * (0.20 + (0.35 * levelProgress)))
+    : 0;
+
+  let speed = Math.max(
+    brute ? 8 : 1,
+    Math.round(getPetScaledStat(false, ownerStats, petDef, 'speed') * multiplier)
+      + ownerSpeedSynergy,
+  );
+
+  // Pack Leader skill (+20% / tier bonus to HP and attack).
+  const packLeaderTier = brute?.skills?.packLeader ?? 0;
+
+  if (packLeaderTier > 0) {
+    const packBonus = ExtraTieredSkillData.packLeader?.[packLeaderTier - 1] ?? 0;
+
+    if (packBonus > 0) {
+      const packMult = 1 + packBonus;
+
+      hp = Math.max(1, Math.round(hp * packMult));
+      attack = Math.max(1, Math.round(attack * packMult));
+    }
+  }
+
+  // Divine pet synergies from completed tree nodes.
+  const petBonus = bonuses?.petBonusesPct;
+
+  if (petBonus) {
+    hp = Math.max(1, Math.round(hp * (1 + (petBonus.hpPct / 100))));
+    attack = Math.max(1, Math.round(attack * (1 + (petBonus.damagePct / 100))));
+    agility = Math.max(1, Math.round(agility * (1 + (petBonus.agilityPct / 100))));
+    speed = Math.max(1, Math.round(speed * (1 + (petBonus.speedPct / 100))));
+  }
+
+  // Equipped Pantheon Title pet stats synergy.
+  const titlePetPct = getPantheonTitleById(brute?.equippedTitle)?.bonuses.petStatsPct ?? 0;
+
+  if (titlePetPct > 0) {
+    const titleMult = 1 + (titlePetPct / 100);
+
+    hp = Math.max(1, Math.round(hp * titleMult));
+    attack = Math.max(1, Math.round(attack * titleMult));
+    agility = Math.max(1, Math.round(agility * titleMult));
+    speed = Math.max(1, Math.round(speed * titleMult));
+  }
+
+  const tempo = getPetTempoForStats(speed);
+  const initiative = Math.max(10, Math.round(100 / tempo));
+
+  return {
+    hp,
+    attack,
+    agility,
+    speed,
+    initiative,
+  };
 };
