@@ -53,6 +53,10 @@ import {
   PantheonUpdateThemeResponse,
   PantheonUpdateTitleResponse,
   PantheonUpdateWeaponBeltResponse,
+  PantheonWorkClaimResponse,
+  PantheonWorkJobKey,
+  PantheonWorkSessionDTO,
+  PantheonWorkStateResponse,
   ServerHookBrute,
   ServerReadyResponse,
   TournamentHistoryResponse,
@@ -543,6 +547,24 @@ export const Server = {
     claimTitanMilestone: (milestone: number) => Fetch<PantheonTitanClaimMilestoneResponse>(
       '/api/pantheon/titan/claim-milestone',
       { milestone },
+      'POST',
+    ),
+    getWork: (name: string) => Fetch<PantheonWorkStateResponse>(
+      `/api/pantheon/brute/${encodeURIComponent(name)}/work`,
+    ),
+    startWork: (name: string, jobKey: PantheonWorkJobKey) => Fetch<PantheonWorkSessionDTO>(
+      `/api/pantheon/brute/${encodeURIComponent(name)}/work/start`,
+      { jobKey },
+      'POST',
+    ),
+    claimWork: (name: string) => Fetch<PantheonWorkClaimResponse>(
+      `/api/pantheon/brute/${encodeURIComponent(name)}/work/claim`,
+      {},
+      'POST',
+    ),
+    cancelWork: (name: string) => Fetch<{ cancelled: boolean }>(
+      `/api/pantheon/brute/${encodeURIComponent(name)}/work/cancel`,
+      {},
       'POST',
     ),
   },

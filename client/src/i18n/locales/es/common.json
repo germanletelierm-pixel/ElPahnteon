@@ -756,5 +756,14 @@
   "pantheon.titan.milestonesHeading": "Hitos de Recompensa",
   "pantheon.titan.leaderboardHeading": "Mayores Verdugos",
   "pantheon.titan.noAttemptsYet": "Sé el primero en golpear al Titán esta semana.",
-  "pantheon.titan.milestoneClaimed": "¡Hito del Titán acreditado!"
+  "pantheon.titan.milestoneClaimed": "¡Hito del Titán acreditado!",
+  "pantheon.work.title": "Trabajo AFK del Coliseo",
+  "pantheon.work.subtitle": "Asigna un turno de trabajo a tu Bruto para ganar Oro automáticamente. Puedes seguir viendo tu Celda y Panteón mientras trabaja.",
+  "pantheon.work.readyBadge": "¡Listo para cobrar!",
+  "pantheon.work.startBtn": "Iniciar turno",
+  "pantheon.work.claimBtn": "Cobrar Oro",
+  "pantheon.work.cancelBtn": "Cancelar turno",
+  "pantheon.work.startedSuccess": "¡Turno de trabajo iniciado!",
+  "pantheon.work.claimedSuccess": "¡Cobraste +{{gold}} de Oro!",
+  "pantheon.work.cancelledSuccess": "Turno cancelado sin recompensa."
 }

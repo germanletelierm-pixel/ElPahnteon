@@ -10,3 +10,4 @@ export * from './titan.js';
 export * from './titles.js';
 export * from './weaponRarity.js';
 export * from './weekendEvents.js';
+export * from './work.js';

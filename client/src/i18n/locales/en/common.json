@@ -756,5 +756,14 @@
   "pantheon.titan.milestonesHeading": "Reward Milestones",
   "pantheon.titan.leaderboardHeading": "Top Damage Dealers",
   "pantheon.titan.noAttemptsYet": "Be the first to strike the Titan this week.",
-  "pantheon.titan.milestoneClaimed": "Titan milestone reward credited!"
+  "pantheon.titan.milestoneClaimed": "Titan milestone reward credited!",
+  "pantheon.work.title": "Colosseum AFK Work",
+  "pantheon.work.subtitle": "Send your Brute on a shift to earn Gold automatically. You can still inspect your Cell and Pantheon while working.",
+  "pantheon.work.readyBadge": "Ready to claim!",
+  "pantheon.work.startBtn": "Start shift",
+  "pantheon.work.claimBtn": "Claim Gold",
+  "pantheon.work.cancelBtn": "Cancel shift",
+  "pantheon.work.startedSuccess": "Work shift started!",
+  "pantheon.work.claimedSuccess": "Claimed +{{gold}} Gold!",
+  "pantheon.work.cancelledSuccess": "Shift cancelled with no reward."
 }

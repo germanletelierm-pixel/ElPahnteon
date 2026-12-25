@@ -392,6 +392,7 @@ model Brute {
   destinyChoices               DestinyChoice[]
   levelUpOffers                LevelUpOffer[]
   titanAttempts                WeeklyTitanAttempt[]
+  workSessions                 BruteWorkSession[]
   tournaments                  Tournament[]
   opponents                    Brute[]                 @relation("Opponents")
   opponentOf                   Brute[]                 @relation("Opponents")
@@ -1483,4 +1484,19 @@ model WeeklyTitanMilestoneClaim {
 
   @@id([titanId, userId, milestone])
   @@index([userId])
+}
+
+model BruteWorkSession {
+  id              String    @id @unique @default(dbgenerated("uuid_generate_v4()")) @db.Uuid
+  brute           Brute     @relation(fields: [bruteId], references: [id], onDelete: Cascade)
+  bruteId         String    @db.Uuid
+  jobKey          String    @db.VarChar(64)
+  durationMinutes Int
+  startedAt       DateTime  @db.Timestamptz(3)
+  endsAt          DateTime  @db.Timestamptz(3)
+  rewardGold      Int
+  claimedAt       DateTime? @db.Timestamptz(3)
+  createdAt       DateTime  @default(now()) @db.Timestamptz(3)
+
+  @@index([bruteId, claimedAt])
 }

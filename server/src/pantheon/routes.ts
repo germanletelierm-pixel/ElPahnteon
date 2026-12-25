@@ -31,6 +31,7 @@ import {
 import { PantheonRanked } from './ranked.js';
 import { PantheonThemes } from './themes.js';
 import { PantheonTitan } from './titan.js';
+import { PantheonWork } from './work.js';
 import { getValidatedEquippedTitle } from './titleCombat.js';
 import { simulateTrainingDummyFight, TrainingDummyResult } from './trainingDummy.js';
 import { normalizeWeaponBelt } from './weaponBelt.js';
@@ -149,6 +150,12 @@ export const initPantheonRoutes = (
   app.get('/api/pantheon/titan', PantheonTitan.get(prisma));
   app.post('/api/pantheon/brute/:name/titan/fight', PantheonTitan.fight(prisma));
   app.post('/api/pantheon/titan/claim-milestone', PantheonTitan.claimMilestone(prisma));
+
+  // Gladiatus-style AFK work shifts (1h / 4h / 8h).
+  app.get('/api/pantheon/brute/:name/work', PantheonWork.get(prisma));
+  app.post('/api/pantheon/brute/:name/work/start', PantheonWork.start(prisma));
+  app.post('/api/pantheon/brute/:name/work/claim', PantheonWork.claim(prisma));
+  app.post('/api/pantheon/brute/:name/work/cancel', PantheonWork.cancel(prisma));
 
   // Persists the owner's tactical weapon belt (strict order, max 12 owned weapons).
   app.put(
