@@ -24,6 +24,10 @@ import { PantheonAuth } from './auth.js';
 import { pantheonArenaCooldown } from './fightCooldown.js';
 import { PantheonGods, toCombatGodProfile } from './gods.js';
 import { PantheonLevelUp } from './levelUp.js';
+import {
+  incrementUserDailyMissionProgress,
+  PantheonMissions,
+} from './missions.js';
 import { PantheonRanked } from './ranked.js';
 import { PantheonThemes } from './themes.js';
 import { getValidatedEquippedTitle } from './titleCombat.js';
@@ -134,6 +138,11 @@ export const initPantheonRoutes = (
   app.get('/api/pantheon/brute/:name/ranked/opponents', PantheonRanked.opponents(prisma));
   app.post('/api/pantheon/brute/:name/ranked/fight', PantheonRanked.fight(prisma));
   app.put('/api/pantheon/brute/:name/title', PantheonRanked.setTitle(prisma));
+
+  // Daily missions & 7-day login streak (atomic claims).
+  app.get('/api/pantheon/missions', PantheonMissions.get(prisma));
+  app.post('/api/pantheon/missions/:id/claim', PantheonMissions.claimMission(prisma));
+  app.post('/api/pantheon/streak/claim', PantheonMissions.claimStreak(prisma));
 
   // Persists the owner's tactical weapon belt (strict order, max 12 owned weapons).
   app.put(
@@ -288,6 +297,14 @@ export const initPantheonRoutes = (
             },
           },
         });
+
+        await incrementUserDailyMissionProgress(
+          prisma,
+          user.id,
+          ['training_dummy_1'],
+          1,
+          new Date(nowMs),
+        );
 
         res.send({
           ...result,

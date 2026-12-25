@@ -732,5 +732,15 @@
   "pantheon.ranked.emptyLeaderboard": "No gladiators in this division yet.",
   "pantheon.ranked.equipTitle": "Equip title",
   "pantheon.ranked.unequipTitle": "Remove title",
-  "pantheon.ranked.titleUpdated": "Title updated."
+  "pantheon.ranked.titleUpdated": "Title updated.",
+  "pantheon.missions.title": "Daily Missions & Streak",
+  "pantheon.missions.streakTitle": "7-Day Login Streak (Day {{day}})",
+  "pantheon.missions.claimDay": "Claim Day {{day}}",
+  "pantheon.missions.streakAlreadyClaimed": "Claimed today",
+  "pantheon.missions.dayLabel": "Day {{day}}",
+  "pantheon.missions.dailyHeading": "Today's Missions ({{date}} UTC)",
+  "pantheon.missions.claimBtn": "Claim",
+  "pantheon.missions.claimedBadge": "Claimed",
+  "pantheon.missions.claimedSuccess": "Mission reward credited!",
+  "pantheon.missions.streakClaimed": "Daily streak reward credited!"
 }

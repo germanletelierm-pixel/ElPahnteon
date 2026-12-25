@@ -536,6 +536,7 @@ export type UserWithBrutes = User & {
 };
 export type AuthenticatedUser = Pick<User,
   'id' | 'name' | 'lang' | 'admin' | 'moderator' | 'bruteLimit' | 'gold' | 'diamonds'
+  | 'loginStreak' | 'lastStreakClaimDate'
   | 'activeCellTheme' | 'unlockedCellThemes' | 'fightSpeed'
   | 'backgroundMusic' | 'dinorpgDone' | 'displayVersusPage' | 'alwaysDisplayScrubber'
   | 'displayOpponentDetails' | 'transferedBrutesCount' | 'termsAccepted'

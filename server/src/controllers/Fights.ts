@@ -44,6 +44,7 @@ import {
   getFallenGodVictoryUpdate,
   toCombatGodProfile,
 } from '../pantheon/gods.js';
+import { incrementUserDailyMissionProgress } from '../pantheon/missions.js';
 import { getValidatedEquippedTitle } from '../pantheon/titleCombat.js';
 import { increaseStats } from '../utils/stats/updateStats.js';
 
@@ -393,6 +394,14 @@ export const Fights = {
               }));
             }
           }
+
+          await incrementUserDailyMissionProgress(
+            tx,
+            user.id,
+            brute1Won ? ['arena_fights_3', 'win_fights_2'] : ['arena_fights_3'],
+            1,
+            fightNow,
+          );
         }
 
         await traced('fights.create.createLogs', () => tx.log.createMany({

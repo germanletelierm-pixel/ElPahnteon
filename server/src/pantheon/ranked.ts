@@ -48,6 +48,7 @@ import {
   getFallenGodVictoryUpdate,
   toCombatGodProfile,
 } from './gods.js';
+import { incrementUserDailyMissionProgress } from './missions.js';
 import { selectPetsForMode } from './petReform.js';
 import { getValidatedEquippedTitle } from './titleCombat.js';
 
@@ -623,6 +624,14 @@ export const PantheonRanked = {
           brutePets: baseBrute1.brutePets,
           godProgress: baseBrute1.godProgress,
         });
+
+        await incrementUserDailyMissionProgress(
+          tx,
+          user.id,
+          won ? ['ranked_fight_1', 'win_fights_2'] : ['ranked_fight_1'],
+          1,
+          now,
+        );
 
         return {
           fightId,

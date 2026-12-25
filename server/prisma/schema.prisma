@@ -39,6 +39,8 @@ model User {
   bruteLimit              Int                      @default(3)
   gold                    Int                      @default(0)
   diamonds                Int                      @default(0)
+  loginStreak             Int                      @default(0)
+  lastStreakClaimDate     String?                  @db.VarChar(16)
   activeCellTheme         String                   @default("classic_colosseum") @db.VarChar(64)
   unlockedCellThemes      String[]                 @default(["classic_colosseum", "sunset_arena"])
   fightSpeed              Int                      @default(2)
@@ -75,6 +77,7 @@ model User {
   stats                   UserStats[]
   levelUpStats            UserLevelUpStat[]
   currencyTransactions    CurrencyTransaction[]
+  dailyMissions           UserDailyMission[]
   // Users sharing the same browser (big families) (manually updated)
   sharedBrowser           SharedBrowser?           @relation(fields: [sharedBrowserId], references: [id])
   sharedBrowserId         String?                  @db.VarChar(255)
@@ -1422,4 +1425,21 @@ model BruteGodProgress {
 
   @@unique([bruteId, god])
   @@index([bruteId, order])
+}
+
+model UserDailyMission {
+  id             String    @id @unique @default(dbgenerated("uuid_generate_v4()")) @db.Uuid
+  user           User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId         String    @db.Uuid
+  dateKey        String    @db.VarChar(16)
+  missionKey     String    @db.VarChar(64)
+  target         Int
+  progress       Int       @default(0)
+  rewardGold     Int
+  rewardDiamonds Int       @default(0)
+  claimedAt      DateTime? @db.Timestamptz(3)
+  createdAt      DateTime  @default(now()) @db.Timestamptz(3)
+
+  @@unique([userId, dateKey, missionKey])
+  @@index([userId, dateKey])
 }

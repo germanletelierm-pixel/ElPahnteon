@@ -31,6 +31,7 @@ import { sendError } from '../utils/sendError.js';
 import { BadRequestError } from '../utils/requestValidation.js';
 import { traced } from '../utils/trace.js';
 import { translate } from '../utils/translate.js';
+import { incrementUserDailyMissionProgress } from './missions.js';
 
 const validGodNames = new Set<string>(Object.values(GodName));
 
@@ -568,6 +569,8 @@ export const PantheonGods = {
           data: { lastActiveAt: now },
           select: { id: true },
         }));
+
+        await incrementUserDailyMissionProgress(tx, authed.id, ['progress_step_1'], 1, now);
 
         const updatedRows = await loadProgressRows(tx, brute.id);
 

@@ -39,6 +39,7 @@ import { increaseLevelUpStats } from '../utils/stats/updateStats.js';
 import { traced } from '../utils/trace.js';
 import { translate } from '../utils/translate.js';
 import { recordCurrencyDelta } from './currencyLedger.js';
+import { incrementUserDailyMissionProgress } from './missions.js';
 
 type LevelUpRerollBody = {
   currency?: unknown;
@@ -565,6 +566,8 @@ export const PantheonLevelUp = {
         if (brute.clanId) {
           await updateClanPoints(tx, brute.clanId, 'add', updatedBrute, oldBrute);
         }
+
+        await incrementUserDailyMissionProgress(tx, authed.id, ['progress_step_1'], 1);
 
         return {
           updatedBrute,

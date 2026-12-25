@@ -732,5 +732,15 @@
   "pantheon.ranked.emptyLeaderboard": "Aún no hay gladiadores en esta división.",
   "pantheon.ranked.equipTitle": "Equipar título",
   "pantheon.ranked.unequipTitle": "Quitar título",
-  "pantheon.ranked.titleUpdated": "Título actualizado."
+  "pantheon.ranked.titleUpdated": "Título actualizado.",
+  "pantheon.missions.title": "Misiones Diarias y Racha",
+  "pantheon.missions.streakTitle": "Racha de 7 Días (Día {{day}})",
+  "pantheon.missions.claimDay": "Cobrar Día {{day}}",
+  "pantheon.missions.streakAlreadyClaimed": "Cobrado hoy",
+  "pantheon.missions.dayLabel": "Día {{day}}",
+  "pantheon.missions.dailyHeading": "Misiones de hoy ({{date}} UTC)",
+  "pantheon.missions.claimBtn": "Cobrar",
+  "pantheon.missions.claimedBadge": "Cobrado",
+  "pantheon.missions.claimedSuccess": "¡Recompensa de misión acreditada!",
+  "pantheon.missions.streakClaimed": "¡Recompensa diaria de racha acreditada!"
 }

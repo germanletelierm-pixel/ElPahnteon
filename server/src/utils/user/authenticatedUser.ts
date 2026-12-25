@@ -10,6 +10,8 @@ export const authenticatedUserSelect = {
   bruteLimit: true,
   gold: true,
   diamonds: true,
+  loginStreak: true,
+  lastStreakClaimDate: true,
   activeCellTheme: true,
   unlockedCellThemes: true,
   fightSpeed: true,
