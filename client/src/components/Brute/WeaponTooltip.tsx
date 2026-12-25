@@ -1,34 +1,20 @@
 import {
   BARE_HANDS_DAMAGE,
   BASE_FIGHTER_STATS,
+  getPantheonWeaponRarity,
   getWeaponScaledStat,
-  TieredNumberKeysOf,
   Weapon,
 } from '@labrute/core';
 import {
-  Box, Chip, Divider, Stack, Tooltip, TooltipProps,
+  Box, Chip, Tooltip, TooltipProps,
 } from '@mui/material';
 import React, { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { FightModifier } from '@labrute/prisma';
 import { useAuth } from '../../hooks/useAuth';
+import { useLanguage } from '../../hooks/useLanguage';
 import { Text } from '../Text';
 import { TierStar } from './TierStar';
-
-type BonusStatKey = Exclude<TieredNumberKeysOf<Weapon>, 'damage' | 'toss' | 'tempo'>;
-
-const BONUS_STATS: BonusStatKey[] = [
-  'criticalChance',
-  'criticalDamage',
-  'combo',
-  'evasion',
-  'block',
-  'accuracy',
-  'disarm',
-  'reversal',
-  'dexterity',
-  'deflect',
-];
 
 export type WeaponTooltipProps = Omit<TooltipProps, 'title'> & {
   weapon?: Weapon | null;
@@ -38,6 +24,9 @@ export type WeaponTooltipProps = Omit<TooltipProps, 'title'> & {
   random?: boolean;
 }
 
+/**
+ * Minimalist high-contrast weapon card: Name, Sprite, Rarity, Damage, Evasion, and Block only.
+ */
 export const WeaponTooltip = ({
   weapon,
   tier = 1,
@@ -48,7 +37,9 @@ export const WeaponTooltip = ({
   ...rest
 }: WeaponTooltipProps) => {
   const { t } = useTranslation();
+  const { language } = useLanguage();
   const { modifiers } = useAuth();
+  const localeKey = language === 'es' ? 'es' : 'en';
 
   const chaos = useMemo(() => !!modifiers[FightModifier.chaos], [modifiers]);
 
@@ -57,32 +48,29 @@ export const WeaponTooltip = ({
     tier,
   }) : undefined), [weapon, tier]);
 
-  // Single clean damage & speed values for the displayed tier (no [a/b/c] brackets).
   const damageValue = useMemo(() => (tieredWeapon
     ? getWeaponScaledStat(chaos, tieredWeapon, 'damage')
     : BARE_HANDS_DAMAGE), [chaos, tieredWeapon]);
 
-  const speedPercent = useMemo(() => Math.round(
-    (BASE_FIGHTER_STATS.tempo
-      / (tieredWeapon ? getWeaponScaledStat(chaos, tieredWeapon, 'tempo', 2) : BASE_FIGHTER_STATS.tempo)) * 100,
-  ), [chaos, tieredWeapon]);
+  const evasionPct = useMemo(() => {
+    const raw = tieredWeapon
+      ? getWeaponScaledStat(chaos, tieredWeapon, 'evasion', 2)
+      : BASE_FIGHTER_STATS.evasion;
 
-  const bonusEntries = useMemo(() => BONUS_STATS.flatMap((stat) => {
-    const rawValue = tieredWeapon
-      ? getWeaponScaledStat(chaos, tieredWeapon, stat, 2)
-      : BASE_FIGHTER_STATS[stat];
+    return Math.round(raw * 100);
+  }, [chaos, tieredWeapon]);
 
-    const percentValue = Math.round(rawValue * 100);
+  const blockPct = useMemo(() => {
+    const raw = tieredWeapon
+      ? getWeaponScaledStat(chaos, tieredWeapon, 'block', 2)
+      : BASE_FIGHTER_STATS.block;
 
-    if (percentValue === 0) {
-      return [];
-    }
+    return Math.round(raw * 100);
+  }, [chaos, tieredWeapon]);
 
-    return [{
-      stat,
-      percentValue,
-    }];
-  }), [chaos, tieredWeapon]);
+  const rarity = useMemo(() => (weapon
+    ? getPantheonWeaponRarity(weapon.name)
+    : null), [weapon]);
 
   return (
     <Tooltip
@@ -128,14 +116,33 @@ export const WeaponTooltip = ({
                 />
               )}
             </Box>
+            {rarity && (
+              <Chip
+                size="small"
+                label={rarity.label[localeKey]}
+                sx={{
+                  mt: 0.4,
+                  height: 20,
+                  bgcolor: rarity.bg,
+                  border: `1.5px solid ${rarity.border}`,
+                  color: rarity.text,
+                  fontSize: 11,
+                  fontWeight: 800,
+                  '& .MuiChip-label': {
+                    px: 0.75,
+                  },
+                }}
+              />
+            )}
             {weapon && (
               <Box
                 component="img"
                 src={`/images/weapons/${weapon.name}.png`}
                 alt={weapon.name}
                 sx={{
-                  display: 'inline-block',
-                  mt: 0.5,
+                  display: 'block',
+                  mx: 'auto',
+                  mt: 0.75,
                   maxHeight: 54,
                   maxWidth: 110,
                   objectFit: 'contain',
@@ -145,53 +152,21 @@ export const WeaponTooltip = ({
             )}
           </Box>
 
-          {/* Simple style tags */}
-          {weapon && weapon.types.length > 0 && (
-            <Stack
-              direction="row"
-              justifyContent="center"
-              flexWrap="wrap"
-              gap={0.5}
-              sx={{ mb: 1 }}
-            >
-              {weapon.types.map((type) => (
-                <Chip
-                  key={type}
-                  size="small"
-                  label={t(`pantheon.weaponStyle.${type}`)}
-                  sx={{
-                    height: 20,
-                    bgcolor: '#EAD39C',
-                    border: '1px solid #8C6239',
-                    color: '#2B180E',
-                    fontSize: 11,
-                    fontWeight: 700,
-                    '& .MuiChip-label': {
-                      px: 0.75,
-                    },
-                  }}
-                />
-              ))}
-            </Stack>
-          )}
-
-          {/* Clean Damage & Speed summary */}
           <Box sx={{
             display: 'grid',
-            gridTemplateColumns: '1fr 1fr',
-            gap: 0.75,
-            mb: bonusEntries.length > 0 ? 1 : 0,
+            gridTemplateColumns: 'repeat(3, 1fr)',
+            gap: 0.5,
           }}>
             <Box sx={{
               bgcolor: '#EAD39C',
               border: '1px solid #8C6239',
               borderRadius: 1,
               py: 0.5,
-              px: 0.75,
+              px: 0.5,
               textAlign: 'center',
             }}>
               <Text sx={{
-                fontSize: 10,
+                fontSize: 9.5,
                 fontWeight: 700,
                 color: '#5A3E28',
                 textTransform: 'uppercase',
@@ -199,10 +174,10 @@ export const WeaponTooltip = ({
                 {t('pantheon.weaponStat.damage')}
               </Text>
               <Text sx={{
-                fontSize: 16,
+                fontSize: 15,
                 fontWeight: 800,
                 color: '#2B180E',
-                lineHeight: 1.1,
+                lineHeight: 1.15,
               }}>
                 {damageValue}
               </Text>
@@ -212,78 +187,62 @@ export const WeaponTooltip = ({
               border: '1px solid #8C6239',
               borderRadius: 1,
               py: 0.5,
-              px: 0.75,
+              px: 0.5,
               textAlign: 'center',
             }}>
               <Text sx={{
-                fontSize: 10,
+                fontSize: 9.5,
                 fontWeight: 700,
                 color: '#5A3E28',
                 textTransform: 'uppercase',
               }}>
-                {t('pantheon.weaponStat.hitSpeed')}
+                {t('pantheon.weaponStat.evasion')}
               </Text>
               <Text sx={{
-                fontSize: 16,
+                fontSize: 15,
                 fontWeight: 800,
-                color: '#2B180E',
-                lineHeight: 1.1,
+                color: evasionPct < 0 ? '#8B1E1E' : '#2B180E',
+                lineHeight: 1.15,
               }}>
-                {speedPercent}%
+                {evasionPct > 0 ? `+${evasionPct}%` : `${evasionPct}%`}
+              </Text>
+            </Box>
+            <Box sx={{
+              bgcolor: '#EAD39C',
+              border: '1px solid #8C6239',
+              borderRadius: 1,
+              py: 0.5,
+              px: 0.5,
+              textAlign: 'center',
+            }}>
+              <Text sx={{
+                fontSize: 9.5,
+                fontWeight: 700,
+                color: '#5A3E28',
+                textTransform: 'uppercase',
+              }}>
+                {t('pantheon.weaponStat.block')}
+              </Text>
+              <Text sx={{
+                fontSize: 15,
+                fontWeight: 800,
+                color: blockPct < 0 ? '#8B1E1E' : '#2B180E',
+                lineHeight: 1.15,
+              }}>
+                {blockPct > 0 ? `+${blockPct}%` : `${blockPct}%`}
               </Text>
             </Box>
           </Box>
 
-          {/* Clean real combat bonuses */}
-          {bonusEntries.length > 0 && (
-            <>
-              <Divider sx={{
-                borderColor: '#8C6239',
-                opacity: 0.5,
-                mb: 0.75,
-              }} />
-              <Stack spacing={0.25}>
-                {bonusEntries.map(({ stat, percentValue }) => {
-                  const positive = percentValue > 0;
-
-                  return (
-                    <Text
-                      key={stat}
-                      sx={{
-                        fontSize: 12,
-                        fontWeight: 700,
-                        lineHeight: 1.25,
-                        color: positive ? '#1B5E20' : '#8B1E1E',
-                      }}
-                    >
-                      {positive ? `+${percentValue}%` : `${percentValue}%`} {t(`pantheon.weaponStat.${stat}`)}
-                    </Text>
-                  );
-                })}
-              </Stack>
-            </>
-          )}
-
-          {ascended && (
-            <Text sx={{
-              display: 'block',
-              color: '#5A3E28',
-              fontSize: 11,
-              pt: 0.75,
-              lineHeight: 1.2,
-            }}>
-              {t('perk.ascended.weapon')} {t('perk.ascended.desc')}
-            </Text>
-          )}
           {random && (
             <Text sx={{
               display: 'block',
               color: '#5A3E28',
-              fontSize: 11,
-              pt: 0.75,
-              lineHeight: 1.2,
+              fontSize: 10.5,
+              pt: 0.5,
+              textAlign: 'center',
             }}>
-              {t('perk.random.weapon')} {t('perk.random.desc')}
+              {t('perk.random.weapon')}
             </Text>
           )}
         </Box>
@@ -297,10 +256,10 @@ export const WeaponTooltip = ({
             border: '2px solid #5C3A21',
             borderRadius: 1.5,
             boxShadow: '0 8px 20px rgba(30, 15, 5, 0.45)',
-            p: 1.25,
+            p: 1.1,
           },
         },
-        popper: { sx: { width: 250 } },
+        popper: { sx: { width: 240 } },
       }}
     >
       {children}

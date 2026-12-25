@@ -127,7 +127,7 @@ export const CellMobileView = ({
                   onClick={onOpenWeaponBelt}
                   sx={PANTHEON_UI.cellWoodBtn}
                 >
-                  {t('pantheon.weaponBeltButton', {
+                  {t('pantheon.hub.openWeaponsBtn', {
                     count: weaponBeltCount,
                     max: PANTHEON_MAX_BELT_WEAPONS,
                   })}

@@ -2,16 +2,19 @@ import {
   aggregatePantheonGodBonuses,
   CalculatedBrute,
   getGodProgressLevelsMap,
+  getGodUnlockedNodesMap,
   getTotalDivinePointsForLevel,
   PANTHEON_FALLEN_GOD_RITUAL_WINS,
   PANTHEON_GOD_UNLOCK_LEVEL,
   PantheonDivineSkillTier,
 } from '@labrute/core';
+import type { GodName } from '@labrute/prisma';
 import {
-  AutoAwesome, Bolt, WarningAmber,
+  AutoAwesome, Bolt, LocalFireDepartment, Shield, Spa,
+  WarningAmber, WaterDrop, WbSunny, Whatshot,
 } from '@mui/icons-material';
 import {
-  Box, Button, Chip, LinearProgress, Stack, Tooltip, Typography,
+  Box, Button, LinearProgress, Stack, Tooltip, Typography,
 } from '@mui/material';
 import React, { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -22,30 +25,45 @@ const TIER_STYLES: Record<PantheonDivineSkillTier, {
   border: string;
   bg: string;
   glow: string;
-  badgeBg: string;
-  badgeText: string;
+  color: string;
 }> = {
   blue: {
     border: '#1E88E5',
-    bg: '#E3F2FD',
-    glow: '0 0 8px rgba(30, 136, 229, 0.35)',
-    badgeBg: '#1565C0',
-    badgeText: '#FFFFFF',
+    bg: '#1565C0',
+    glow: '0 0 8px rgba(30, 136, 229, 0.5)',
+    color: '#E3F2FD',
   },
   red: {
-    border: '#D32F2F',
-    bg: '#FFEBEE',
-    glow: '0 0 8px rgba(211, 47, 47, 0.35)',
-    badgeBg: '#C62828',
-    badgeText: '#FFFFFF',
+    border: '#EF5350',
+    bg: '#C62828',
+    glow: '0 0 8px rgba(211, 47, 47, 0.5)',
+    color: '#FFEBEE',
   },
   gold: {
-    border: '#D4AF37',
-    bg: '#FFF8E1',
-    glow: '0 0 10px rgba(212, 175, 55, 0.5)',
-    badgeBg: '#B8860B',
-    badgeText: '#FFFFFF',
+    border: '#FFD700',
+    bg: '#B8860B',
+    glow: '0 0 10px rgba(255, 215, 0, 0.65)',
+    color: '#FFF8E1',
   },
+};
+
+const GodMedalGlyph = ({ god }: { god: GodName }) => {
+  switch (god) {
+    case 'zeus':
+      return <Bolt sx={{ fontSize: 20 }} />;
+    case 'ares':
+      return <Whatshot sx={{ fontSize: 20 }} />;
+    case 'gaia':
+      return <Spa sx={{ fontSize: 20 }} />;
+    case 'apollo':
+      return <WbSunny sx={{ fontSize: 20 }} />;
+    case 'hades':
+      return <LocalFireDepartment sx={{ fontSize: 20 }} />;
+    case 'athena':
+      return <Shield sx={{ fontSize: 20 }} />;
+    case 'poseidon':
+      return <WaterDrop sx={{ fontSize: 20 }} />;
+  }
 };
 
 type CellDivineSkillsTrayProps = {
@@ -66,13 +84,19 @@ export const CellDivineSkillsTray = ({
     [brute.godProgress],
   );
 
+  const godUnlockedNodes = useMemo(
+    () => getGodUnlockedNodesMap(brute.godProgress),
+    [brute.godProgress],
+  );
+
   const aggregated = useMemo(
     () => aggregatePantheonGodBonuses(godLevels, {
       isGodState: brute.isGodState,
       isFallenGod: brute.isFallenGod,
       supremeSkill: brute.supremeSkill,
+      godUnlockedNodes,
     }),
-    [brute.isFallenGod, brute.isGodState, brute.supremeSkill, godLevels],
+    [brute.isFallenGod, brute.isGodState, brute.supremeSkill, godLevels, godUnlockedNodes],
   );
 
   const spentPoints = useMemo(
@@ -84,7 +108,7 @@ export const CellDivineSkillsTray = ({
   const availablePoints = Math.max(0, totalPoints - spentPoints);
   const unlocked = brute.level >= PANTHEON_GOD_UNLOCK_LEVEL;
 
-  let buttonLabel = t('pantheon.gods.buttonOpen');
+  let buttonLabel = t('pantheon.hub.openPantheonBtn');
 
   if (!unlocked) {
     buttonLabel = t('pantheon.gods.buttonLocked', { level: PANTHEON_GOD_UNLOCK_LEVEL });
@@ -96,6 +120,12 @@ export const CellDivineSkillsTray = ({
     100,
     Math.round(((brute.fallenGodRitualWins ?? 0) / PANTHEON_FALLEN_GOD_RITUAL_WINS) * 100),
   );
+
+  const groupedByTier = useMemo(() => ({
+    blue: aggregated.unlockedSkills.filter((skill) => skill.tier === 'blue'),
+    red: aggregated.unlockedSkills.filter((skill) => skill.tier === 'red'),
+    gold: aggregated.unlockedSkills.filter((skill) => skill.tier === 'gold'),
+  }), [aggregated.unlockedSkills]);
 
   return (
     <Box
@@ -196,7 +226,7 @@ export const CellDivineSkillsTray = ({
           <Box
             sx={{
               mb: 1,
-              p: 0.85,
+              p: 0.75,
               borderRadius: 1.5,
               background: 'linear-gradient(135deg, #FFF8E1 0%, #FFE082 100%)',
               border: '2px solid #B8860B',
@@ -207,15 +237,15 @@ export const CellDivineSkillsTray = ({
             <Typography sx={{
               color: '#5C3A0E',
               fontWeight: 800,
-              fontSize: 11,
+              fontSize: 10.5,
               textTransform: 'uppercase',
             }}>
               {t('pantheon.gods.divineArmorActive')}
             </Typography>
             <Typography sx={{
               color: '#2B180E',
-              fontWeight: 800,
-              fontSize: 12.5,
+              fontWeight: 900,
+              fontSize: 12,
             }}>
               {aggregated.activeSupreme.name[localeKey]}
             </Typography>
@@ -223,44 +253,66 @@ export const CellDivineSkillsTray = ({
         </Tooltip>
       )}
 
-      {/* Unlocked divine skills differentiated by Blue / Red / Gold */}
+      {/* Compact Square Medals grouped by Blue / Red / Gold */}
       {aggregated.unlockedSkills.length > 0 ? (
-        <Stack direction="row" flexWrap="wrap" gap={0.6} justifyContent="center">
-          {aggregated.unlockedSkills.map((skill) => {
-            const style = TIER_STYLES[skill.tier];
+        <Stack spacing={0.75}>
+          {(['blue', 'red', 'gold'] as const).map((tier) => {
+            const list = groupedByTier[tier];
+
+            if (list.length === 0) {
+              return null;
+            }
+
+            const style = TIER_STYLES[tier];
 
             return (
-              <Tooltip
-                key={skill.id}
-                title={(
-                  <Box sx={{ p: 0.25 }}>
-                    <Typography sx={{
-                      fontWeight: 800,
-                      fontSize: 12,
-                    }}>
-                      {skill.name[localeKey]}
-                    </Typography>
-                    <Typography sx={{ fontSize: 11 }}>
-                      {skill.description[localeKey]}
-                    </Typography>
-                  </Box>
-                )}
+              <Stack
+                key={tier}
+                direction="row"
+                flexWrap="wrap"
+                gap={0.6}
+                justifyContent="center"
               >
-                <Chip
-                  size="small"
-                  label={skill.name[localeKey]}
-                  sx={{
-                    height: 22,
-                    fontSize: 10.5,
-                    fontWeight: 800,
-                    bgcolor: style.bg,
-                    color: PANTHEON_COLORS.textPrimary,
-                    border: `1.5px solid ${style.border}`,
-                    boxShadow: style.glow,
-                    '& .MuiChip-label': { px: 0.75 },
-                  }}
-                />
-              </Tooltip>
+                {list.map((skill) => (
+                  <Tooltip
+                    key={skill.id}
+                    title={(
+                      <Box sx={{ p: 0.25 }}>
+                        <Typography sx={{
+                          fontWeight: 800,
+                          fontSize: 12,
+                        }}>
+                          {skill.name[localeKey]}
+                        </Typography>
+                        <Typography sx={{ fontSize: 11 }}>
+                          {skill.description[localeKey]}
+                        </Typography>
+                      </Box>
+                    )}
+                  >
+                    <Box
+                      onClick={onOpenAltar}
+                      sx={{
+                        width: 36,
+                        height: 36,
+                        borderRadius: '8px',
+                        bgcolor: style.bg,
+                        border: `2px solid ${style.border}`,
+                        boxShadow: style.glow,
+                        color: style.color,
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        cursor: 'pointer',
+                        transition: 'transform 120ms ease',
+                        '&:hover': { transform: 'scale(1.12)' },
+                      }}
+                    >
+                      <GodMedalGlyph god={skill.god} />
+                    </Box>
+                  </Tooltip>
+                ))}
+              </Stack>
             );
           })}
         </Stack>

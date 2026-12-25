@@ -2,7 +2,6 @@ import {
   entries,
   keys,
   normalizePantheonWeaponBelt,
-  weaponList,
   weapons,
 } from '@labrute/core';
 import { WeaponName } from '@labrute/prisma';
@@ -311,10 +310,6 @@ export const CellWeapons = (
     setHoveredWeapon(null);
   }, []);
 
-  const unownedWeapons = useMemo(() => weaponList
-    .filter((w) => !brute?.weapons[w.name])
-    .map((w) => w.name), [brute]);
-
   const beltIndexByWeapon = useMemo(() => {
     const map = new Map<WeaponName, number>();
 
@@ -512,29 +507,7 @@ export const CellWeapons = (
               </g>
             );
           })}
-          {unownedWeapons.map((weapon) => {
-            if (weapon === randomWeapon) {
-              return null;
-            }
-
-            return (
-              <g
-                key={weapon}
-                transform={weaponSvgProps[weapon].transform}
-                style={{ filter: getFilter(weapon, 0) }}
-              >
-                <use
-                  id={weaponSvgProps[weapon].id}
-                  height={weaponSvgProps[weapon].height}
-                  width={weaponSvgProps[weapon].width}
-                  xlinkHref={weaponSvgProps[weapon].xlinkHref}
-                  onMouseEnter={hoverWeapon(weapon)}
-                  onMouseLeave={leaveWeapon}
-                  opacity="0.1"
-                />
-              </g>
-            );
-          })}
+          {/* Only owned weapons (plus bare-hands and random weapon when active) are displayed */}
           {/* Tactical belt order badges (#1..#12) */}
           {entries(brute.weapons).map(([weapon]) => {
             const order = beltIndexByWeapon.get(weapon);

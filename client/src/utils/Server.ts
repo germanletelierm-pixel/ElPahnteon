@@ -470,9 +470,9 @@ export const Server = {
       { god },
       'POST',
     ),
-    upgradeGod: (name: string) => Fetch<PantheonGodsStateResponse>(
+    upgradeGod: (name: string, nodeId?: string) => Fetch<PantheonGodsStateResponse>(
       `/api/pantheon/brute/${encodeURIComponent(name)}/gods/upgrade`,
-      {},
+      nodeId ? { nodeId } : {},
       'POST',
     ),
     chooseSupreme: (name: string, supremeSkill: string) => Fetch<PantheonGodsStateResponse>(

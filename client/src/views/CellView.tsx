@@ -47,7 +47,7 @@ import { catchError } from '../utils/catchError';
 import { WeaponBeltDialog } from '../pantheon/WeaponBeltDialog';
 import { TrainingDummyDialog } from '../pantheon/TrainingDummyDialog';
 import { CellDivineSkillsTray } from '../pantheon/CellDivineSkillsTray';
-import { PantheonAltarDialog } from '../pantheon/PantheonAltarDialog';
+import { PantheonAltarDialog, PantheonHubTab } from '../pantheon/PantheonAltarDialog';
 import { PANTHEON_UI } from '../pantheon/pantheonUiTheme';
 
 /**
@@ -76,6 +76,12 @@ export const CellView = () => {
   const [beltDialogOpen, setBeltDialogOpen] = useState(false);
   const [dummyDialogOpen, setDummyDialogOpen] = useState(false);
   const [altarDialogOpen, setAltarDialogOpen] = useState(false);
+  const [hubInitialTab, setHubInitialTab] = useState<PantheonHubTab>('pantheon');
+
+  const openHubTab = useCallback((tab: PantheonHubTab) => {
+    setHubInitialTab(tab);
+    setAltarDialogOpen(true);
+  }, []);
 
   const ownedWeapons = useMemo(() => (brute ? keys(brute.weapons) : []), [brute]);
 
@@ -346,17 +352,20 @@ export const CellView = () => {
           confirmReport={confirmReport}
           confirmSacrifice={confirmSacrifice}
           confirmReset={confirmReset}
-          onOpenWeaponBelt={() => setBeltDialogOpen(true)}
+          onOpenWeaponBelt={() => openHubTab('weapons')}
           onOpenTrainingDummy={() => setDummyDialogOpen(true)}
-          onOpenAltar={() => setAltarDialogOpen(true)}
+          onOpenAltar={() => openHubTab('pantheon')}
           weaponBeltCount={effectiveBeltCount}
         />
         <PantheonAltarDialog
           open={altarDialogOpen}
           onClose={() => setAltarDialogOpen(false)}
           bruteName={brute.name}
+          brute={brute}
           isOwner={Boolean(owner)}
+          initialTab={hubInitialTab}
           onUpdated={handleGodsUpdated}
+          onBeltSaved={handleBeltSaved}
         />
         {owner && (
           <>
@@ -466,10 +475,10 @@ export const CellView = () => {
                     <Button
                       size="small"
                       startIcon={<Shield sx={{ fontSize: 16 }} />}
-                      onClick={() => setBeltDialogOpen(true)}
+                      onClick={() => openHubTab('weapons')}
                       sx={PANTHEON_UI.cellWoodBtn}
                     >
-                      {t('pantheon.weaponBeltButton', {
+                      {t('pantheon.hub.openWeaponsBtn', {
                         count: effectiveBeltCount,
                         max: PANTHEON_MAX_BELT_WEAPONS,
                       })}
@@ -489,7 +498,7 @@ export const CellView = () => {
                 {/* DIVINE SKILLS (PANTHEON) */}
                 <CellDivineSkillsTray
                   brute={brute}
-                  onOpenAltar={() => setAltarDialogOpen(true)}
+                  onOpenAltar={() => openHubTab('pantheon')}
                 />
                 {/* PETS */}
                 <CellPets sx={{ mt: 2 }} />
@@ -628,8 +637,11 @@ export const CellView = () => {
           open={altarDialogOpen}
           onClose={() => setAltarDialogOpen(false)}
           bruteName={brute.name}
+          brute={brute}
           isOwner={Boolean(owner)}
+          initialTab={hubInitialTab}
           onUpdated={handleGodsUpdated}
+          onBeltSaved={handleBeltSaved}
         />
       </Page>
     ));

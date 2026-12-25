@@ -1,109 +1,89 @@
 import {
-  PANTHEON_GOD_MAX_TREE_LEVEL,
-  PANTHEON_GOD_ORDER,
-  PANTHEON_GOD_UNLOCK_LEVEL,
-  PANTHEON_GODS_CATALOG,
-  PANTHEON_SUPREME_SKILLS,
+  aggregatePantheonGodBonuses,
+  CalculatedBrute,
+  getGodProgressLevelsMap,
+  getGodUnlockedNodesMap,
+  keys,
   PantheonGodsStateResponse,
-  PantheonPetBonusPct,
-  PantheonStatBonusPct,
 } from '@labrute/core';
-import type { GodName } from '@labrute/prisma';
+import type { GodName, WeaponName } from '@labrute/prisma';
 import {
-  AutoAwesome, Bolt, CheckCircle, Close, Lock, WarningAmber,
+  AutoAwesome, Close, Star,
 } from '@mui/icons-material';
 import {
-  Box, Button, Chip, Dialog, DialogContent, IconButton,
-  LinearProgress, Stack, Tab, Tabs, Tooltip, Typography,
+  Box, Button, CircularProgress, Dialog, IconButton, Stack, Typography,
 } from '@mui/material';
 import React, {
   useCallback, useEffect, useMemo, useState,
 } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Loader } from '../components/Loader';
 import { useAlert } from '../hooks/useAlert';
 import { useLanguage } from '../hooks/useLanguage';
 import { useServer } from '../hooks/useServer';
 import { catchError } from '../utils/catchError';
-import { PANTHEON_COLORS, PANTHEON_UI } from './pantheonUiTheme';
+import { PantheonPetsTab } from './PantheonPetsTab';
+import { PantheonRadialTreeTab } from './PantheonRadialTreeTab';
+import { PantheonWeaponsTab } from './PantheonWeaponsTab';
+import { PANTHEON_COLORS } from './pantheonUiTheme';
+
+export type PantheonHubTab = 'pantheon' | 'weapons' | 'pets';
 
 type PantheonAltarDialogProps = {
   open: boolean;
   onClose: () => void;
   bruteName: string;
+  brute?: CalculatedBrute;
   isOwner: boolean;
-  onUpdated?: (state: PantheonGodsStateResponse) => void;
+  initialTab?: PantheonHubTab;
+  onUpdated: (state: PantheonGodsStateResponse) => void;
+  onBeltSaved?: (savedBelt: WeaponName[]) => void;
 };
 
-const formatBruteBonuses = (
-  bonuses: Required<PantheonStatBonusPct>,
-  es: boolean,
-): string[] => {
-  const rows: [number, string, string][] = [
-    [bonuses.hpPct, 'PV', 'HP'],
-    [bonuses.strengthPct, 'Fuerza', 'Strength'],
-    [bonuses.agilityPct, 'Agilidad', 'Agility'],
-    [bonuses.speedPct, 'Velocidad', 'Speed'],
-    [bonuses.armorPct, 'Armadura', 'Armor'],
-    [bonuses.critChancePct, 'Crítico', 'Crit'],
-    [bonuses.critDamagePct, 'Daño crít.', 'Crit DMG'],
-    [bonuses.evasionPct, 'Evasión', 'Evasion'],
-    [bonuses.blockPct, 'Bloqueo', 'Block'],
-    [bonuses.counterPct, 'Contraataque', 'Counter'],
-    [bonuses.comboPct, 'Combo', 'Combo'],
-    [bonuses.accuracyPct, 'Precisión', 'Accuracy'],
-  ];
-
-  return rows
-    .filter(([val]) => val > 0)
-    .map(([val, esLabel, enLabel]) => `+${val}% ${es ? esLabel : enLabel}`);
-};
-
-const formatPetBonuses = (
-  bonuses: Required<PantheonPetBonusPct>,
-  es: boolean,
-): string[] => {
-  const rows: [number, string, string][] = [
-    [bonuses.hpPct, 'PV', 'HP'],
-    [bonuses.damagePct, 'Daño', 'DMG'],
-    [bonuses.speedPct, 'Velocidad', 'Speed'],
-    [bonuses.agilityPct, 'Agilidad', 'Agility'],
-  ];
-
-  return rows
-    .filter(([val]) => val > 0)
-    .map(([val, esLabel, enLabel]) => `+${val}% ${es ? esLabel : enLabel}`);
+const RIVET_SX = {
+  width: 8,
+  height: 8,
+  borderRadius: '50%',
+  bgcolor: '#C49A45',
+  border: '1px solid #4A3214',
+  boxShadow: 'inset 0 1px 1px rgba(255,255,255,0.4)',
+  flexShrink: 0,
 };
 
 export const PantheonAltarDialog = ({
   open,
   onClose,
   bruteName,
+  brute,
   isOwner,
+  initialTab = 'pantheon',
   onUpdated,
+  onBeltSaved,
 }: PantheonAltarDialogProps) => {
   const { t } = useTranslation();
   const { language } = useLanguage();
   const localeKey = language === 'es' ? 'es' : 'en';
-  const isEs = language === 'es';
   const Server = useServer();
   const Alert = useAlert();
 
+  const [activeTab, setActiveTab] = useState<PantheonHubTab>(initialTab);
   const [state, setState] = useState<PantheonGodsStateResponse | null>(null);
-  const [selectedGod, setSelectedGod] = useState<GodName>('zeus');
-  const [tab, setTab] = useState<'trees' | 'supreme'>('trees');
   const [loading, setLoading] = useState(false);
-  const [submitting, setSubmitting] = useState(false);
+  const [busy, setBusy] = useState(false);
+
+  useEffect(() => {
+    if (open) {
+      setActiveTab(initialTab);
+    }
+  }, [initialTab, open]);
 
   const loadState = useCallback(async () => {
     setLoading(true);
 
     try {
-      const data = await Server.Pantheon.getGods(bruteName);
+      const response = await Server.Pantheon.getGods(bruteName);
 
-      setState(data);
-      setSelectedGod(data.activeGod ?? 'zeus');
-      onUpdated?.(data);
+      setState(response);
+      onUpdated(response);
     } catch (error) {
       catchError(Alert, error);
     } finally {
@@ -112,678 +92,283 @@ export const PantheonAltarDialog = ({
   }, [Alert, Server.Pantheon, bruteName, onUpdated]);
 
   useEffect(() => {
-    if (open) {
+    if (open && bruteName) {
       void loadState();
     }
-  }, [open, loadState]);
+  }, [bruteName, loadState, open]);
 
-  const progressMap = useMemo(() => {
-    const map = new Map<GodName, number>();
-
-    state?.progress.forEach((row) => {
-      map.set(row.god, row.level);
-    });
-
-    return map;
-  }, [state?.progress]);
-
-  const activeGodDef = PANTHEON_GODS_CATALOG[selectedGod];
-  const selectedLevel = progressMap.get(selectedGod) ?? 0;
-
-  const canSelectSelectedGod = Boolean(
-    isOwner
-    && state?.unlocked
-    && state.activeGod !== selectedGod
-    && !state.hasIncompleteActiveGod,
-  );
-
-  const canUpgradeSelectedGod = Boolean(
-    isOwner
-    && state?.unlocked
-    && state.activeGod === selectedGod
-    && selectedLevel < PANTHEON_GOD_MAX_TREE_LEVEL
-    && state.availableDivinePoints > 0,
-  );
-
-  const handleSelectGod = async () => {
-    if (!canSelectSelectedGod || submitting) {
-      return;
-    }
-
-    setSubmitting(true);
+  const handleSelectGod = useCallback(async (god: GodName) => {
+    setBusy(true);
 
     try {
-      const updated = await Server.Pantheon.selectGod(bruteName, selectedGod);
+      const updated = await Server.Pantheon.selectGod(bruteName, god);
 
       setState(updated);
-      onUpdated?.(updated);
-      Alert.open('success', t('pantheon.gods.selectedSuccess', {
-        god: PANTHEON_GODS_CATALOG[selectedGod].name[localeKey],
-      }));
+      onUpdated(updated);
+      Alert.open('success', t('pantheon.gods.selectedSuccess', { god: god.toUpperCase() }));
     } catch (error) {
       catchError(Alert, error);
     } finally {
-      setSubmitting(false);
+      setBusy(false);
     }
-  };
+  }, [Alert, Server.Pantheon, bruteName, onUpdated, t]);
 
-  const handleUpgradeGod = async () => {
-    if (!canUpgradeSelectedGod || submitting) {
-      return;
-    }
-
-    setSubmitting(true);
+  const handleUpgradeNode = useCallback(async (nodeId: string) => {
+    setBusy(true);
 
     try {
-      const updated = await Server.Pantheon.upgradeGod(bruteName);
+      const updated = await Server.Pantheon.upgradeGod(bruteName, nodeId);
 
       setState(updated);
-      onUpdated?.(updated);
+      onUpdated(updated);
       Alert.open('success', t('pantheon.gods.upgradedSuccess'));
     } catch (error) {
       catchError(Alert, error);
     } finally {
-      setSubmitting(false);
+      setBusy(false);
     }
-  };
+  }, [Alert, Server.Pantheon, bruteName, onUpdated, t]);
 
-  const handleChooseSupreme = async (supremeId: string) => {
-    if (!isOwner || !state?.canChooseSupreme || submitting) {
-      return;
-    }
-
-    setSubmitting(true);
+  const handleChooseSupreme = useCallback(async (supremeSkillId: string) => {
+    setBusy(true);
 
     try {
-      const updated = await Server.Pantheon.chooseSupreme(bruteName, supremeId);
+      const updated = await Server.Pantheon.chooseSupreme(bruteName, supremeSkillId);
 
       setState(updated);
-      onUpdated?.(updated);
+      onUpdated(updated);
       Alert.open('success', t('pantheon.gods.supremeSuccess'));
     } catch (error) {
       catchError(Alert, error);
     } finally {
-      setSubmitting(false);
+      setBusy(false);
     }
-  };
+  }, [Alert, Server.Pantheon, bruteName, onUpdated, t]);
 
-  const bruteBonusTags = state
-    ? formatBruteBonuses(state.bonuses.bruteBonusesPct, isEs)
-    : [];
+  const fallbackBonuses = useMemo(() => {
+    if (state) {
+      return state.bonuses;
+    }
 
-  const petBonusTags = state
-    ? formatPetBonuses(state.bonuses.petBonusesPct, isEs)
-    : [];
+    const godLevels = getGodProgressLevelsMap(brute?.godProgress);
+    const godUnlockedNodes = getGodUnlockedNodesMap(brute?.godProgress);
+
+    return aggregatePantheonGodBonuses(godLevels, {
+      isGodState: brute?.isGodState,
+      isFallenGod: brute?.isFallenGod,
+      supremeSkill: brute?.supremeSkill,
+      godUnlockedNodes,
+    });
+  }, [brute, state]);
+
+  const ownedWeapons = useMemo(() => (brute ? keys(brute.weapons) : []), [brute]);
+  const ownedPets = useMemo(() => (brute ? keys(brute.pets) : []), [brute]);
+
+  const tabButtonSx = (active: boolean) => ({
+    px: 2.25,
+    py: 0.7,
+    fontSize: 14,
+    fontWeight: 900,
+    borderRadius: 1.25,
+    textTransform: 'none',
+    color: active ? '#2B180E' : '#FFF8E7',
+    bgcolor: active ? PANTHEON_COLORS.parchment : '#7A4924',
+    border: `2px solid ${active ? '#FFD54F' : '#3D220E'}`,
+    borderBottom: `4px solid ${active ? '#B8860B' : '#2A1608'}`,
+    boxShadow: active ? '0 0 10px rgba(255, 213, 79, 0.35)' : 'none',
+    '&:hover': {
+      bgcolor: active ? PANTHEON_COLORS.slotEmpty : '#8C552B',
+    },
+  });
 
   return (
     <Dialog
       open={open}
       onClose={onClose}
-      maxWidth="md"
-      fullWidth
-      PaperProps={{ sx: PANTHEON_UI.modalPaper }}
+      maxWidth={false}
+      PaperProps={{
+        sx: {
+          width: '95vw',
+          height: '90vh',
+          maxWidth: '95vw',
+          maxHeight: '90vh',
+          m: 1,
+          display: 'flex',
+          flexDirection: 'column',
+          overflow: 'hidden',
+          borderRadius: 2.5,
+          bgcolor: '#231C16',
+          border: `4px solid ${PANTHEON_COLORS.wood}`,
+          boxShadow: '0 16px 48px rgba(10, 5, 0, 0.75)',
+        },
+      }}
     >
-      {/* Header */}
-      <Box sx={PANTHEON_UI.modalHeader}>
-        <Typography sx={PANTHEON_UI.modalHeaderTitle}>
-          <AutoAwesome fontSize="small" />
-          {t('pantheon.gods.modalTitle')}
-        </Typography>
-        <IconButton
-          onClick={onClose}
-          size="small"
-          aria-label={String(t('pantheon.close'))}
-          sx={PANTHEON_UI.modalCloseIcon}
-        >
-          <Close fontSize="small" />
-        </IconButton>
+      {/* Top Nailed Wood Bar */}
+      <Box
+        sx={{
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          flexWrap: 'wrap',
+          gap: 1.5,
+          px: 2,
+          py: 1,
+          bgcolor: PANTHEON_COLORS.wood,
+          borderBottom: `3px solid ${PANTHEON_COLORS.woodDark}`,
+          boxShadow: 'inset 0 2px 0 rgba(255,220,160,0.18)',
+          flexShrink: 0,
+        }}
+      >
+        {/* Left Brand Emblem */}
+        <Stack direction="row" spacing={1} alignItems="center">
+          <Box sx={RIVET_SX} />
+          <AutoAwesome sx={{
+            color: '#FFD54F',
+            fontSize: 22,
+          }} />
+          <Typography
+            sx={{
+              color: PANTHEON_COLORS.headerText,
+              fontWeight: 900,
+              fontSize: {
+                xs: 15,
+                sm: 19,
+              },
+              letterSpacing: 0.7,
+              textShadow: '0 2px 4px rgba(0,0,0,0.65)',
+            }}
+          >
+            {t('pantheon.hub.logo')}
+          </Typography>
+        </Stack>
+
+        {/* Center 4 Nailed-Wood-Plaque Tabs */}
+        <Stack direction="row" spacing={1} alignItems="center" flexWrap="wrap">
+          <Button
+            onClick={onClose}
+            sx={tabButtonSx(false)}
+          >
+            {t('pantheon.hub.tabCell')}
+          </Button>
+          <Button
+            onClick={() => setActiveTab('pantheon')}
+            sx={tabButtonSx(activeTab === 'pantheon')}
+          >
+            {t('pantheon.hub.tabPantheon')}
+          </Button>
+          <Button
+            onClick={() => setActiveTab('weapons')}
+            sx={tabButtonSx(activeTab === 'weapons')}
+          >
+            {t('pantheon.hub.tabWeapons')}
+          </Button>
+          <Button
+            onClick={() => setActiveTab('pets')}
+            sx={tabButtonSx(activeTab === 'pets')}
+          >
+            {t('pantheon.hub.tabPets')}
+          </Button>
+        </Stack>
+
+        {/* Right Divine Points Parchment Badge + Red Close Button */}
+        <Stack direction="row" spacing={1} alignItems="center">
+          <Box
+            sx={{
+              display: 'flex',
+              alignItems: 'center',
+              gap: 0.6,
+              px: 1.5,
+              py: 0.45,
+              borderRadius: 1.5,
+              bgcolor: PANTHEON_COLORS.parchment,
+              border: `2px solid ${PANTHEON_COLORS.woodDark}`,
+              color: PANTHEON_COLORS.textPrimary,
+              fontWeight: 900,
+              fontSize: 13.5,
+            }}
+          >
+            <Star sx={{
+              color: '#D4A017',
+              fontSize: 18,
+            }} />
+            <span>
+              {t('pantheon.hub.divinePointsBadge', {
+                points: state?.availableDivinePoints ?? 0,
+              })}
+            </span>
+          </Box>
+          <IconButton
+            onClick={onClose}
+            aria-label={t('pantheon.close')}
+            sx={{
+              width: 36,
+              height: 36,
+              borderRadius: 1.25,
+              bgcolor: '#C62828',
+              color: '#FFFFFF',
+              border: '2px solid #781515',
+              borderBottom: '3px solid #5C0F0F',
+              '&:hover': { bgcolor: '#E53935' },
+            }}
+          >
+            <Close fontSize="small" />
+          </IconButton>
+          <Box sx={RIVET_SX} />
+        </Stack>
       </Box>
 
-      <DialogContent sx={{
-        p: 2.5,
-        bgcolor: PANTHEON_COLORS.parchment,
-      }}>
-        {loading && !state ? (
+      {/* Hub Content */}
+      {activeTab === 'pantheon' && (
+        loading && !state ? (
           <Box sx={{
+            flex: 1,
             display: 'flex',
+            alignItems: 'center',
             justifyContent: 'center',
-            py: 5,
           }}>
-            <Loader size="36px" />
+            <CircularProgress sx={{ color: '#FFD54F' }} />
           </Box>
         ) : state && (
-          <>
-            {/* Top Summary Banner */}
-            <Box sx={{
-              ...PANTHEON_UI.cardEquipped,
-              p: 1.5,
-              mb: 2,
-              display: 'flex',
-              flexWrap: 'wrap',
-              alignItems: 'center',
-              justifyContent: 'space-between',
-              gap: 1,
-            }}>
-              <Box>
-                <Typography sx={{
-                  color: PANTHEON_COLORS.textPrimary,
-                  fontWeight: 800,
-                  fontSize: 14,
-                }}>
-                  {!state.unlocked
-                    ? t('pantheon.gods.unlockedAt', { level: PANTHEON_GOD_UNLOCK_LEVEL })
-                    : t('pantheon.gods.pointsSummary', {
-                      available: state.availableDivinePoints,
-                      spent: state.spentDivinePoints,
-                      max: state.maxTotalNodes,
-                    })}
-                </Typography>
-                <Typography sx={{
-                  color: PANTHEON_COLORS.textSecondary,
-                  fontWeight: 600,
-                  fontSize: 12,
-                }}>
-                  {t('pantheon.gods.sequentialHint')}
-                </Typography>
-              </Box>
-              {state.isGodState && (
-                <Chip
-                  icon={state.isFallenGod ? <WarningAmber /> : <Bolt />}
-                  label={state.isFallenGod
-                    ? t('pantheon.gods.fallenGodRitual', {
-                      wins: state.fallenGodRitualWins,
-                      required: state.fallenGodRitualRequired,
-                    })
-                    : t('pantheon.gods.divineArmorActive')}
-                  color={state.isFallenGod ? 'error' : 'warning'}
-                  sx={{ fontWeight: 800 }}
-                />
-              )}
-            </Box>
+          <PantheonRadialTreeTab
+            state={state}
+            localeKey={localeKey}
+            isOwner={isOwner}
+            busy={busy}
+            onSelectGod={(god) => {
+              void handleSelectGod(god);
+            }}
+            onUpgradeNode={(nodeId) => {
+              void handleUpgradeNode(nodeId);
+            }}
+            onChooseSupreme={(supremeSkillId) => {
+              void handleChooseSupreme(supremeSkillId);
+            }}
+          />
+        )
+      )}
 
-            <Tabs
-              value={tab}
-              onChange={(_, value: 'trees' | 'supreme') => setTab(value)}
-              sx={{
-                mb: 2,
-                borderBottom: `1.5px solid ${PANTHEON_COLORS.woodBorder}`,
-                '& .MuiTab-root': {
-                  fontWeight: 800,
-                  color: PANTHEON_COLORS.textSecondary,
-                  '&.Mui-selected': {
-                    color: PANTHEON_COLORS.textPrimary,
-                  },
-                },
-              }}
-            >
-              <Tab value="trees" label={t('pantheon.gods.tabTrees')} />
-              <Tab value="supreme" label={t('pantheon.gods.tabSupreme')} />
-            </Tabs>
+      {activeTab === 'weapons' && (
+        <PantheonWeaponsTab
+          bruteName={bruteName}
+          isOwner={isOwner}
+          ownedWeapons={ownedWeapons}
+          currentBelt={brute?.weaponBelt ?? []}
+          localeKey={localeKey}
+          onBeltSaved={(saved) => {
+            if (onBeltSaved) {
+              onBeltSaved(saved);
+            }
+          }}
+        />
+      )}
 
-            {tab === 'trees' && (
-              <>
-                {/* 7 Gods Selector */}
-                <Box sx={{
-                  display: 'grid',
-                  gridTemplateColumns: 'repeat(auto-fit, minmax(112px, 1fr))',
-                  gap: 1,
-                  mb: 2,
-                }}>
-                  {PANTHEON_GOD_ORDER.map((godId) => {
-                    const def = PANTHEON_GODS_CATALOG[godId];
-                    const lvl = progressMap.get(godId) ?? 0;
-                    const isSelected = selectedGod === godId;
-                    const isActive = state.activeGod === godId;
-                    const isCompleted = lvl >= PANTHEON_GOD_MAX_TREE_LEVEL;
-
-                    let statusText = t('pantheon.gods.statusAvailable');
-
-                    if (!state.unlocked) {
-                      statusText = t('pantheon.gods.statusLocked');
-                    } else if (isCompleted) {
-                      statusText = t('pantheon.gods.statusCompleted');
-                    } else if (isActive) {
-                      statusText = t('pantheon.gods.statusActive', { level: lvl });
-                    } else if (lvl > 0) {
-                      statusText = `${lvl}/20`;
-                    }
-
-                    return (
-                      <Box
-                        key={godId}
-                        onClick={() => setSelectedGod(godId)}
-                        sx={{
-                          p: 1,
-                          borderRadius: 1.5,
-                          cursor: 'pointer',
-                          textAlign: 'center',
-                          bgcolor: isSelected ? '#FFF8E7' : PANTHEON_COLORS.parchmentDark,
-                          border: `2px solid ${isSelected ? def.accentColor : PANTHEON_COLORS.woodBorder}`,
-                          boxShadow: isSelected
-                            ? `0 0 10px ${def.color}66`
-                            : 'none',
-                          transition: 'all 0.15s ease',
-                        }}
-                      >
-                        <Stack
-                          direction="row"
-                          spacing={0.5}
-                          alignItems="center"
-                          justifyContent="center"
-                        >
-                          <Box
-                            sx={{
-                              width: 10,
-                              height: 10,
-                              borderRadius: '50%',
-                              bgcolor: def.accentColor,
-                            }}
-                          />
-                          <Typography sx={{
-                            color: PANTHEON_COLORS.textPrimary,
-                            fontWeight: 800,
-                            fontSize: 12.5,
-                          }}>
-                            {def.name[localeKey]}
-                          </Typography>
-                          {isCompleted && (
-                            <CheckCircle sx={{
-                              fontSize: 13,
-                              color: '#2E7D32',
-                            }} />
-                          )}
-                          {!state.unlocked && (
-                            <Lock sx={{
-                              fontSize: 13,
-                              color: PANTHEON_COLORS.textSecondary,
-                            }} />
-                          )}
-                        </Stack>
-                        <Typography sx={{
-                          color: PANTHEON_COLORS.textSecondary,
-                          fontWeight: 700,
-                          fontSize: 10.5,
-                          mt: 0.25,
-                        }}>
-                          {statusText}
-                        </Typography>
-                      </Box>
-                    );
-                  })}
-                </Box>
-
-                {/* Active God Tree Detail */}
-                <Box sx={{
-                  ...PANTHEON_UI.cardEquipped,
-                  p: 2,
-                  mb: 2,
-                  borderColor: activeGodDef.accentColor,
-                  borderWidth: 2,
-                }}>
-                  <Stack
-                    direction={{
-                      xs: 'column',
-                      sm: 'row',
-                    }}
-                    justifyContent="space-between"
-                    alignItems={{
-                      xs: 'flex-start',
-                      sm: 'center',
-                    }}
-                    spacing={1}
-                    mb={1.5}
-                  >
-                    <Box>
-                      <Typography sx={{
-                        color: PANTHEON_COLORS.textPrimary,
-                        fontWeight: 800,
-                        fontSize: 17,
-                      }}>
-                        {activeGodDef.name[localeKey]} — {activeGodDef.title[localeKey]}
-                      </Typography>
-                      <Typography sx={{
-                        color: PANTHEON_COLORS.textSecondary,
-                        fontWeight: 600,
-                        fontSize: 12.5,
-                      }}>
-                        {activeGodDef.lore[localeKey]}
-                      </Typography>
-                    </Box>
-
-                    <Stack direction="row" spacing={1}>
-                      {canSelectSelectedGod && (
-                        <Button
-                          disabled={submitting}
-                          onClick={() => {
-                            void handleSelectGod();
-                          }}
-                          sx={PANTHEON_UI.cellGoldBtn}
-                        >
-                          {t('pantheon.gods.selectGod')}
-                        </Button>
-                      )}
-                      {state.activeGod === selectedGod
-                        && selectedLevel < PANTHEON_GOD_MAX_TREE_LEVEL && (
-                        <Button
-                          disabled={!canUpgradeSelectedGod || submitting}
-                          onClick={() => {
-                            void handleUpgradeGod();
-                          }}
-                          sx={PANTHEON_UI.primaryGreenBtn}
-                        >
-                          {t('pantheon.gods.upgradeNode')}
-                        </Button>
-                      )}
-                      {selectedLevel >= PANTHEON_GOD_MAX_TREE_LEVEL && (
-                        <Chip
-                          icon={<CheckCircle />}
-                          label={t('pantheon.gods.treeCompleted')}
-                          color="success"
-                          sx={{ fontWeight: 800 }}
-                        />
-                      )}
-                    </Stack>
-                  </Stack>
-
-                  <LinearProgress
-                    variant="determinate"
-                    value={(selectedLevel / PANTHEON_GOD_MAX_TREE_LEVEL) * 100}
-                    sx={{
-                      height: 10,
-                      borderRadius: 5,
-                      mb: 1.5,
-                      bgcolor: '#D8C292',
-                      '& .MuiLinearProgress-bar': {
-                        bgcolor: activeGodDef.accentColor,
-                      },
-                    }}
-                  />
-
-                  {/* 20 Nodes Grid highlighting Blue (7), Red (14), Gold (20) */}
-                  <Box sx={{
-                    display: 'grid',
-                    gridTemplateColumns: 'repeat(auto-fill, minmax(74px, 1fr))',
-                    gap: 0.75,
-                  }}>
-                    {activeGodDef.nodes.map((node) => {
-                      const unlockedNode = node.level <= selectedLevel;
-                      const isNext = node.level === selectedLevel + 1;
-
-                      let borderColor: string = PANTHEON_COLORS.woodBorderSoft;
-                      let bgColor: string = PANTHEON_COLORS.slotEmpty;
-
-                      if (node.divineSkill?.tier === 'blue') {
-                        borderColor = '#1E88E5';
-                        bgColor = unlockedNode ? '#BBDEFB' : '#E3F2FD';
-                      } else if (node.divineSkill?.tier === 'red') {
-                        borderColor = '#D32F2F';
-                        bgColor = unlockedNode ? '#FFCDD2' : '#FFEBEE';
-                      } else if (node.divineSkill?.tier === 'gold') {
-                        borderColor = '#B8860B';
-                        bgColor = unlockedNode ? '#FFE082' : '#FFF8E1';
-                      } else if (unlockedNode) {
-                        borderColor = activeGodDef.accentColor;
-                        bgColor = '#FFF8E7';
-                      }
-
-                      return (
-                        <Tooltip
-                          key={node.level}
-                          title={(
-                            <Box sx={{ p: 0.25 }}>
-                              <Typography sx={{
-                                fontWeight: 800,
-                                fontSize: 12,
-                              }}>
-                                {node.name[localeKey]}
-                              </Typography>
-                              <Typography sx={{ fontSize: 11 }}>
-                                {node.description[localeKey]}
-                              </Typography>
-                            </Box>
-                          )}
-                        >
-                          <Box
-                            sx={{
-                              p: 0.65,
-                              borderRadius: 1,
-                              textAlign: 'center',
-                              bgcolor: bgColor,
-                              border: `${node.divineSkill || isNext ? 2 : 1.5}px solid ${borderColor}`,
-                              opacity: unlockedNode || isNext || node.divineSkill ? 1 : 0.75,
-                            }}
-                          >
-                            <Typography sx={{
-                              color: PANTHEON_COLORS.textPrimary,
-                              fontWeight: 800,
-                              fontSize: 12,
-                            }}>
-                              Nv. {node.level}
-                            </Typography>
-                            {node.divineSkill && (
-                              <Typography sx={{
-                                color: PANTHEON_COLORS.textPrimary,
-                                fontWeight: 800,
-                                fontSize: 9.5,
-                              }}>
-                                {({
-                                  blue: t('pantheon.gods.tierBlue'),
-                                  red: t('pantheon.gods.tierRed'),
-                                  gold: t('pantheon.gods.tierGold'),
-                                })[node.divineSkill.tier]}
-                              </Typography>
-                            )}
-                          </Box>
-                        </Tooltip>
-                      );
-                    })}
-                  </Box>
-                </Box>
-
-                {/* Cumulative Bonuses Summary (%) */}
-                <Box sx={{
-                  display: 'grid',
-                  gridTemplateColumns: {
-                    xs: '1fr',
-                    sm: '1fr 1fr',
-                  },
-                  gap: 1.5,
-                }}>
-                  <Box sx={{
-                    ...PANTHEON_UI.cardEquipped,
-                    p: 1.5,
-                  }}>
-                    <Typography sx={{
-                      color: PANTHEON_COLORS.textPrimary,
-                      fontWeight: 800,
-                      fontSize: 13,
-                      mb: 0.75,
-                    }}>
-                      {t('pantheon.gods.bruteBonuses')}
-                    </Typography>
-                    {bruteBonusTags.length > 0 ? (
-                      <Stack direction="row" flexWrap="wrap" gap={0.5}>
-                        {bruteBonusTags.map((tag) => (
-                          <Chip
-                            key={tag}
-                            size="small"
-                            label={tag}
-                            sx={{
-                              bgcolor: '#FFF8E7',
-                              color: PANTHEON_COLORS.textPrimary,
-                              fontWeight: 700,
-                              border: `1px solid ${PANTHEON_COLORS.woodBorder}`,
-                            }}
-                          />
-                        ))}
-                      </Stack>
-                    ) : (
-                      <Typography sx={{
-                        color: PANTHEON_COLORS.textSecondary,
-                        fontSize: 12,
-                      }}>
-                        {t('pantheon.gods.noBonuses')}
-                      </Typography>
-                    )}
-                  </Box>
-
-                  <Box sx={{
-                    ...PANTHEON_UI.cardEquipped,
-                    p: 1.5,
-                  }}>
-                    <Typography sx={{
-                      color: PANTHEON_COLORS.textPrimary,
-                      fontWeight: 800,
-                      fontSize: 13,
-                      mb: 0.75,
-                    }}>
-                      {t('pantheon.gods.petBonuses')}
-                    </Typography>
-                    {petBonusTags.length > 0 ? (
-                      <Stack direction="row" flexWrap="wrap" gap={0.5}>
-                        {petBonusTags.map((tag) => (
-                          <Chip
-                            key={tag}
-                            size="small"
-                            label={tag}
-                            sx={{
-                              bgcolor: '#FFF8E7',
-                              color: PANTHEON_COLORS.textPrimary,
-                              fontWeight: 700,
-                              border: `1px solid ${PANTHEON_COLORS.woodBorder}`,
-                            }}
-                          />
-                        ))}
-                      </Stack>
-                    ) : (
-                      <Typography sx={{
-                        color: PANTHEON_COLORS.textSecondary,
-                        fontSize: 12,
-                      }}>
-                        {t('pantheon.gods.noBonuses')}
-                      </Typography>
-                    )}
-                  </Box>
-                </Box>
-              </>
-            )}
-
-            {tab === 'supreme' && (
-              <Box>
-                <Box sx={{
-                  ...PANTHEON_UI.cardEquipped,
-                  p: 1.5,
-                  mb: 2,
-                }}>
-                  <Typography sx={{
-                    color: PANTHEON_COLORS.textPrimary,
-                    fontWeight: 700,
-                    fontSize: 13,
-                    mb: 0.5,
-                  }}>
-                    {t('pantheon.gods.supremeIntro')}
-                  </Typography>
-                  <Typography sx={{
-                    color: PANTHEON_COLORS.errorText,
-                    fontWeight: 700,
-                    fontSize: 12,
-                  }}>
-                    {t('pantheon.gods.supremeInactivityRule')}
-                  </Typography>
-                  {!state.canChooseSupreme && (
-                    <Typography sx={{
-                      color: PANTHEON_COLORS.textSecondary,
-                      fontWeight: 800,
-                      fontSize: 12,
-                      mt: 0.75,
-                    }}>
-                      {t('pantheon.gods.supremeLocked', { nodes: state.totalNodesCompleted })}
-                    </Typography>
-                  )}
-                </Box>
-
-                <Box sx={{
-                  display: 'grid',
-                  gridTemplateColumns: {
-                    xs: '1fr',
-                    sm: '1fr 1fr',
-                  },
-                  gap: 1.25,
-                }}>
-                  {PANTHEON_SUPREME_SKILLS.map((supreme) => {
-                    const godDef = PANTHEON_GODS_CATALOG[supreme.god];
-                    const equipped = state.supremeSkill === supreme.id;
-
-                    return (
-                      <Box
-                        key={supreme.id}
-                        sx={{
-                          p: 1.5,
-                          borderRadius: 1.5,
-                          bgcolor: equipped ? '#FFF8E1' : PANTHEON_COLORS.parchmentDark,
-                          border: `2px solid ${equipped ? '#B8860B' : godDef.accentColor}`,
-                          display: 'flex',
-                          flexDirection: 'column',
-                          justifyContent: 'space-between',
-                          gap: 1,
-                        }}
-                      >
-                        <Box>
-                          <Typography sx={{
-                            color: godDef.accentColor,
-                            fontWeight: 800,
-                            fontSize: 11,
-                            textTransform: 'uppercase',
-                          }}>
-                            {godDef.name[localeKey]}
-                          </Typography>
-                          <Typography sx={{
-                            color: PANTHEON_COLORS.textPrimary,
-                            fontWeight: 800,
-                            fontSize: 14,
-                          }}>
-                            {supreme.name[localeKey]}
-                          </Typography>
-                          <Typography sx={{
-                            color: PANTHEON_COLORS.textSecondary,
-                            fontSize: 12,
-                            mt: 0.25,
-                          }}>
-                            {supreme.description[localeKey]}
-                          </Typography>
-                        </Box>
-
-                        <Button
-                          fullWidth
-                          disabled={!isOwner || !state.canChooseSupreme || submitting || equipped}
-                          onClick={() => {
-                            void handleChooseSupreme(supreme.id);
-                          }}
-                          sx={equipped ? PANTHEON_UI.secondaryBtn : PANTHEON_UI.cellGoldBtn}
-                        >
-                          {equipped
-                            ? t('pantheon.gods.supremeEquipped')
-                            : t('pantheon.gods.supremeEquip')}
-                        </Button>
-                      </Box>
-                    );
-                  })}
-                </Box>
-              </Box>
-            )}
-          </>
-        )}
-
-        <Box sx={{
-          display: 'flex',
-          justifyContent: 'flex-end',
-          mt: 2.5,
-        }}>
-          <Button onClick={onClose} sx={PANTHEON_UI.secondaryBtn}>
-            {t('pantheon.close')}
-          </Button>
-        </Box>
-      </DialogContent>
+      {activeTab === 'pets' && (
+        <PantheonPetsTab
+          ownedPets={ownedPets}
+          petProgress={brute?.brutePets ?? []}
+          bonuses={fallbackBonuses}
+        />
+      )}
     </Dialog>
   );
 };
