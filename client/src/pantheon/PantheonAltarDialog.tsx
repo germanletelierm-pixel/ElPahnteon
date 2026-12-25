@@ -257,16 +257,17 @@ export const PantheonAltarDialog = ({
 
   const tabButtonSx = (active: boolean) => ({
     px: {
-      xs: 1.25,
-      md: 1.75,
+      xs: 0.9,
+      md: 1.35,
     },
-    py: 0.55,
+    py: 0.45,
     fontSize: {
-      xs: 12.5,
-      md: 13.5,
+      xs: 11.5,
+      md: 13,
     },
     fontWeight: 900,
     whiteSpace: 'nowrap',
+    minWidth: 'auto',
     borderRadius: 1.25,
     textTransform: 'none',
     color: active ? '#2B180E' : '#FFF8E7',
@@ -311,8 +312,11 @@ export const PantheonAltarDialog = ({
             xs: 'wrap',
             md: 'nowrap',
           },
-          gap: 1,
-          px: 1.75,
+          gap: 0.75,
+          px: {
+            xs: 1,
+            md: 1.5,
+          },
           py: 0.85,
           bgcolor: PANTHEON_COLORS.wood,
           borderBottom: `3px solid ${PANTHEON_COLORS.woodDark}`,
@@ -323,22 +327,22 @@ export const PantheonAltarDialog = ({
         {/* Left Brand Emblem */}
         <Stack
           direction="row"
-          spacing={0.75}
+          spacing={0.6}
           alignItems="center"
           sx={{ flexShrink: 0 }}
         >
           <Box sx={RIVET_SX} />
           <AutoAwesome sx={{
             color: '#FFD54F',
-            fontSize: 20,
+            fontSize: 18,
           }} />
           <Typography
             sx={{
               color: PANTHEON_COLORS.headerText,
               fontWeight: 900,
               fontSize: {
-                xs: 14,
-                md: 17,
+                xs: 13,
+                md: 15.5,
               },
               letterSpacing: 0.5,
               whiteSpace: 'nowrap',
@@ -349,17 +353,18 @@ export const PantheonAltarDialog = ({
           </Typography>
         </Stack>
 
-        {/* Center 4 Nailed-Wood-Plaque Tabs */}
+        {/* Center 5 Nailed-Wood-Plaque Tabs */}
         <Stack
           direction="row"
-          spacing={0.75}
+          spacing={0.5}
           alignItems="center"
           sx={{
             flexWrap: {
               xs: 'wrap',
               md: 'nowrap',
             },
-            flexShrink: 0,
+            flexShrink: 1,
+            minWidth: 0,
           }}
         >
           <Button
@@ -405,15 +410,15 @@ export const PantheonAltarDialog = ({
             sx={{
               display: 'flex',
               alignItems: 'center',
-              gap: 0.5,
-              px: 1.25,
-              py: 0.4,
+              gap: 0.4,
+              px: 1,
+              py: 0.35,
               borderRadius: 1.5,
               bgcolor: PANTHEON_COLORS.parchment,
               border: `2px solid ${PANTHEON_COLORS.woodDark}`,
               color: PANTHEON_COLORS.textPrimary,
               fontWeight: 900,
-              fontSize: 13,
+              fontSize: 12,
               whiteSpace: 'nowrap',
             }}
           >

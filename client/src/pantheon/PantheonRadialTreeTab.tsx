@@ -18,7 +18,7 @@ import {
   Add, AutoAwesome, CheckCircle, Lock, PanTool, Remove,
 } from '@mui/icons-material';
 import {
-  Box, Button, Chip, LinearProgress, Stack, Tooltip, Typography,
+  Box, Button, Chip, LinearProgress, Stack, Typography,
 } from '@mui/material';
 import React, {
   useCallback, useMemo, useRef, useState,
@@ -79,6 +79,18 @@ const PARCHMENT_TOOLTIP_PROPS = {
   },
 };
 
+type HoverCardState =
+  | {
+    kind: 'node';
+    god: GodName;
+    nodeId: string;
+  }
+  | {
+    kind: 'god';
+    god: GodName;
+  }
+  | null;
+
 type PantheonRadialTreeTabProps = {
   state: PantheonGodsStateResponse;
   localeKey: 'es' | 'en';
@@ -123,6 +135,7 @@ export const PantheonRadialTreeTab = ({
   });
 
   const [showSupremePanel, setShowSupremePanel] = useState(false);
+  const [hoverCard, setHoverCard] = useState<HoverCardState>(null);
 
   const [selectedGod, setSelectedGod] = useState<GodName>(
     () => (state.activeGod ?? 'zeus'),
@@ -555,42 +568,43 @@ export const PantheonRadialTreeTab = ({
           </svg>
 
           {/* Center Warrior Medallion (opens Supreme / God State panel) */}
-          <Tooltip title={t('pantheon.gods.tabSupreme')}>
+          <Box
+            data-radial-interactive="true"
+            role="button"
+            aria-label={String(t('pantheon.gods.tabSupreme'))}
+            title={String(t('pantheon.gods.tabSupreme'))}
+            onClick={() => setShowSupremePanel((prev) => !prev)}
+            sx={{
+              position: 'absolute',
+              left: CENTER - CENTER_RING_RADIUS,
+              top: CENTER - CENTER_RING_RADIUS,
+              width: CENTER_RING_RADIUS * 2,
+              height: CENTER_RING_RADIUS * 2,
+              borderRadius: '50%',
+              border: state.isGodState && !state.isFallenGod
+                ? '5px solid #FFD700'
+                : '4px solid #A47C48',
+              boxShadow: state.isGodState && !state.isFallenGod
+                ? '0 0 36px rgba(255, 215, 0, 0.7)'
+                : '0 8px 24px rgba(0, 0, 0, 0.65)',
+              cursor: 'pointer',
+              overflow: 'hidden',
+              transition: 'transform 160ms ease',
+              '&:hover': { transform: 'scale(1.04)' },
+            }}
+          >
             <Box
-              data-radial-interactive="true"
-              onClick={() => setShowSupremePanel((prev) => !prev)}
+              component="img"
+              src="/images/pantheon/center_warrior.png"
+              alt={String(t('pantheon.hub.centerTitle'))}
+              draggable={false}
               sx={{
-                position: 'absolute',
-                left: CENTER - CENTER_RING_RADIUS,
-                top: CENTER - CENTER_RING_RADIUS,
-                width: CENTER_RING_RADIUS * 2,
-                height: CENTER_RING_RADIUS * 2,
-                borderRadius: '50%',
-                border: state.isGodState && !state.isFallenGod
-                  ? '5px solid #FFD700'
-                  : '4px solid #A47C48',
-                boxShadow: state.isGodState && !state.isFallenGod
-                  ? '0 0 36px rgba(255, 215, 0, 0.7)'
-                  : '0 8px 24px rgba(0, 0, 0, 0.65)',
-                cursor: 'pointer',
-                overflow: 'hidden',
-                transition: 'transform 160ms ease',
-                '&:hover': { transform: 'scale(1.04)' },
+                width: '100%',
+                height: '100%',
+                objectFit: 'cover',
               }}
-            >
-              <Box
-                component="img"
-                src="/images/pantheon/center_warrior.png"
-                alt={String(t('pantheon.hub.centerTitle'))}
-                draggable={false}
-                sx={{
-                  width: '100%',
-                  height: '100%',
-                  objectFit: 'cover',
-                }}
-              />
-            </Box>
-          </Tooltip>
+            />
+          </Box>
 
           {/* Interactive Tree Nodes across all 7 Gods */}
           {PANTHEON_GOD_ORDER.map((god) => {
@@ -643,34 +657,6 @@ export const PantheonRadialTreeTab = ({
                 socketBorder = '#FFD54F';
               }
 
-              const nodeTooltipContent = (
-                <Box>
-                  <Typography sx={{
-                    fontWeight: 900,
-                    fontSize: 13,
-                    color: PANTHEON_COLORS.textPrimary,
-                  }}>
-                    {node.name[localeKey]}
-                  </Typography>
-                  <Typography sx={{
-                    fontSize: 11,
-                    fontWeight: 800,
-                    color: def.color,
-                    mb: 0.4,
-                  }}>
-                    {`${def.name[localeKey]} · ${node.branchLabel[localeKey]}`}
-                  </Typography>
-                  <Typography sx={{
-                    fontSize: 11.5,
-                    fontWeight: 600,
-                    color: PANTHEON_COLORS.textSecondary,
-                    lineHeight: 1.35,
-                  }}>
-                    {node.description[localeKey]}
-                  </Typography>
-                </Box>
-              );
-
               let nodeBoxShadow = 'inset 0 2px 5px rgba(0,0,0,0.85), 0 2px 4px rgba(0,0,0,0.5)';
 
               if (isMilestone) {
@@ -682,75 +668,74 @@ export const PantheonRadialTreeTab = ({
               }
 
               return (
-                <Tooltip
+                <Box
                   key={node.id}
-                  enterDelay={60}
-                  arrow
-                  componentsProps={PARCHMENT_TOOLTIP_PROPS}
-                  title={nodeTooltipContent}
-                >
-                  <Box
-                    data-radial-interactive="true"
-                    onClick={() => {
-                      setSelectedGod(god);
-                      setSelectedNodeId(node.id);
-                      setShowSupremePanel(false);
-                    }}
-                    sx={{
-                      position: 'absolute',
-                      left: pos.x - (size / 2),
-                      top: pos.y - (size / 2),
-                      width: size,
-                      height: size,
-                      borderRadius: isMilestone ? '10px' : '50%',
-                      background: isMilestone ? 'transparent' : socketBg,
-                      border: isMilestone ? 'none' : `${node.kind === 'notable' ? 3 : 2.5}px solid ${socketBorder}`,
-                      boxShadow: nodeBoxShadow,
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      cursor: 'pointer',
-                      transition: 'transform 120ms ease, box-shadow 120ms ease',
-                      ...(unlockCheck.ok && !isUnlocked ? {
-                        animation: 'pantheonSocketPulse 1.6s ease-in-out infinite',
-                        '@keyframes pantheonSocketPulse': {
-                          '0%': { transform: 'scale(1)' },
-                          '50%': { transform: 'scale(1.1)' },
-                          '100%': { transform: 'scale(1)' },
-                        },
-                      } : {}),
-                      '&:hover': {
-                        transform: 'scale(1.14)',
-                        zIndex: 7,
+                  data-radial-interactive="true"
+                  onMouseEnter={() => setHoverCard({
+                    kind: 'node',
+                    god,
+                    nodeId: node.id,
+                  })}
+                  onMouseLeave={() => setHoverCard(null)}
+                  onClick={() => {
+                    setSelectedGod(god);
+                    setSelectedNodeId(node.id);
+                    setShowSupremePanel(false);
+                  }}
+                  sx={{
+                    position: 'absolute',
+                    left: pos.x - (size / 2),
+                    top: pos.y - (size / 2),
+                    width: size,
+                    height: size,
+                    borderRadius: isMilestone ? '10px' : '50%',
+                    background: isMilestone ? 'transparent' : socketBg,
+                    border: isMilestone ? 'none' : `${node.kind === 'notable' ? 3 : 2.5}px solid ${socketBorder}`,
+                    boxShadow: nodeBoxShadow,
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    cursor: 'pointer',
+                    transition: 'transform 120ms ease, box-shadow 120ms ease',
+                    ...(unlockCheck.ok && !isUnlocked ? {
+                      animation: 'pantheonSocketPulse 1.6s ease-in-out infinite',
+                      '@keyframes pantheonSocketPulse': {
+                        '0%': { transform: 'scale(1)' },
+                        '50%': { transform: 'scale(1.1)' },
+                        '100%': { transform: 'scale(1)' },
                       },
-                      zIndex: isSelected ? 6 : 3,
-                    }}
-                  >
-                    {isMilestone && (
-                      <PantheonGodSeal
-                        god={god}
-                        tier={sealTier}
-                        unlocked={isUnlocked}
-                        size={size}
-                      />
-                    )}
-                    {!isUnlocked && !unlockCheck.ok && isMilestone && (
-                      <Lock
-                        sx={{
-                          position: 'absolute',
-                          right: -5,
-                          bottom: -5,
-                          fontSize: 15,
-                          bgcolor: '#231C16',
-                          color: '#C7B8A1',
-                          borderRadius: '50%',
-                          p: '1px',
-                          border: '1px solid #7A5C38',
-                        }}
-                      />
-                    )}
-                  </Box>
-                </Tooltip>
+                    } : {}),
+                    '&:hover': {
+                      transform: 'scale(1.14)',
+                      zIndex: 7,
+                    },
+                    zIndex: isSelected ? 6 : 3,
+                  }}
+                >
+                  {isMilestone && (
+                    <PantheonGodSeal
+                      god={god}
+                      tier={sealTier}
+                      unlocked={isUnlocked}
+                      size={size}
+                    />
+                  )}
+                  {!isUnlocked && !unlockCheck.ok && isMilestone && (
+                    <Lock
+                      sx={{
+                        position: 'absolute',
+                        right: -5,
+                        bottom: -5,
+                        fontSize: 15,
+                        bgcolor: '#231C16',
+                        color: '#C7B8A1',
+                        borderRadius: '50%',
+                        p: '1px',
+                        border: '1px solid #7A5C38',
+                      }}
+                    />
+                  )}
+                </Box>
               );
             });
           })}
@@ -765,7 +750,6 @@ export const PantheonRadialTreeTab = ({
             const isSelected = selectedGod === god;
             const portraitSize = 114;
             const blockedByCap = isGodBlockedByCap(god);
-            const goldMilestone = def.divineSkills[2];
             let portraitGlow = 'drop-shadow(0 6px 14px rgba(0,0,0,0.7))';
 
             if (completed) {
@@ -776,129 +760,76 @@ export const PantheonRadialTreeTab = ({
               portraitGlow = 'grayscale(0.65) brightness(0.75) drop-shadow(0 6px 12px rgba(0,0,0,0.7))';
             }
 
-            const godTooltipContent = (
-              <Box>
-                <Typography sx={{
-                  fontWeight: 900,
-                  fontSize: 14,
-                  color: def.color,
-                }}>
-                  {`${def.name[localeKey]} — ${def.title[localeKey]}`}
-                </Typography>
-                <Typography sx={{
-                  fontSize: 11.5,
-                  fontWeight: 700,
-                  color: PANTHEON_COLORS.textPrimary,
-                  mt: 0.4,
-                }}>
-                  {`${goldMilestone.name[localeKey]}: `}
-                  <span style={{ fontWeight: 500 }}>{goldMilestone.description[localeKey]}</span>
-                </Typography>
-                <Typography sx={{
-                  fontSize: 11.5,
-                  fontWeight: 700,
-                  color: '#7A4924',
-                  mt: 0.4,
-                }}>
-                  {`${def.supremeSkill.name[localeKey]}: `}
-                  <span style={{ fontWeight: 500 }}>{def.supremeSkill.description[localeKey]}</span>
-                </Typography>
-                <Typography sx={{
-                  fontSize: 11.5,
-                  fontWeight: 700,
-                  color: '#1B5E20',
-                  mt: 0.4,
-                }}>
-                  {`${PANTHEON_DIVINE_AURAS[god].name[localeKey]}: `}
-                  <span style={{ fontWeight: 500 }}>
-                    {PANTHEON_DIVINE_AURAS[god].description[localeKey]}
-                  </span>
-                </Typography>
-                {blockedByCap && (
-                  <Typography sx={{
-                    fontSize: 11,
-                    fontWeight: 800,
-                    color: '#B71C1C',
-                    mt: 0.5,
-                  }}>
-                    {t('pantheon.gods.twoGodCapNotice', { max: PANTHEON_MAX_GODS_PER_BRUTE })}
-                  </Typography>
-                )}
-              </Box>
-            );
-
             return (
-              <Tooltip
+              <Box
                 key={`portrait-${god}`}
-                enterDelay={60}
-                arrow
-                componentsProps={PARCHMENT_TOOLTIP_PROPS}
-                title={godTooltipContent}
+                data-radial-interactive="true"
+                onMouseEnter={() => setHoverCard({
+                  kind: 'god',
+                  god,
+                })}
+                onMouseLeave={() => setHoverCard(null)}
+                onClick={() => focusGod(god)}
+                sx={{
+                  position: 'absolute',
+                  left: pos.x - (portraitSize / 2),
+                  top: pos.y - (portraitSize / 2),
+                  width: portraitSize,
+                  display: 'flex',
+                  flexDirection: 'column',
+                  alignItems: 'center',
+                  overflow: 'visible',
+                  cursor: 'pointer',
+                  zIndex: isSelected ? 8 : 4,
+                  transition: 'transform 140ms ease',
+                  '&:hover': { transform: 'scale(1.07)' },
+                }}
               >
                 <Box
-                  data-radial-interactive="true"
-                  onClick={() => focusGod(god)}
+                  component="img"
+                  src={PANTHEON_GOD_PORTRAIT_PATHS[god]}
+                  alt={def.name[localeKey]}
+                  draggable={false}
                   sx={{
-                    position: 'absolute',
-                    left: pos.x - (portraitSize / 2),
-                    top: pos.y - (portraitSize / 2),
                     width: portraitSize,
-                    display: 'flex',
-                    flexDirection: 'column',
-                    alignItems: 'center',
+                    height: portraitSize,
+                    objectFit: 'contain',
                     overflow: 'visible',
-                    cursor: 'pointer',
-                    zIndex: isSelected ? 8 : 4,
-                    transition: 'transform 140ms ease',
-                    '&:hover': { transform: 'scale(1.07)' },
+                    filter: portraitGlow,
+                  }}
+                />
+                <Box
+                  sx={{
+                    mt: -1.75,
+                    px: 1.5,
+                    py: 0.25,
+                    bgcolor: PANTHEON_COLORS.parchment,
+                    border: `2px solid ${PANTHEON_COLORS.wood}`,
+                    borderRadius: 1,
+                    boxShadow: '0 3px 8px rgba(0,0,0,0.5)',
+                    textAlign: 'center',
                   }}
                 >
-                  <Box
-                    component="img"
-                    src={PANTHEON_GOD_PORTRAIT_PATHS[god]}
-                    alt={def.name[localeKey]}
-                    draggable={false}
-                    sx={{
-                      width: portraitSize,
-                      height: portraitSize,
-                      objectFit: 'contain',
-                      overflow: 'visible',
-                      filter: portraitGlow,
-                    }}
-                  />
-                  <Box
-                    sx={{
-                      mt: -1.75,
-                      px: 1.5,
-                      py: 0.25,
-                      bgcolor: PANTHEON_COLORS.parchment,
-                      border: `2px solid ${PANTHEON_COLORS.wood}`,
-                      borderRadius: 1,
-                      boxShadow: '0 3px 8px rgba(0,0,0,0.5)',
-                      textAlign: 'center',
-                    }}
-                  >
-                    <Typography sx={{
-                      color: PANTHEON_COLORS.textPrimary,
-                      fontWeight: 900,
-                      fontSize: 12,
-                      letterSpacing: 0.5,
-                      textTransform: 'uppercase',
-                      lineHeight: 1.15,
-                    }}>
-                      {def.name[localeKey]}
-                    </Typography>
-                    <Typography sx={{
-                      color: blockedByCap ? '#8B1E1E' : PANTHEON_COLORS.textSecondary,
-                      fontWeight: 800,
-                      fontSize: 10,
-                      lineHeight: 1.1,
-                    }}>
-                      {`${lvl}/${PANTHEON_GOD_MAX_TREE_LEVEL}`}
-                    </Typography>
-                  </Box>
+                  <Typography sx={{
+                    color: PANTHEON_COLORS.textPrimary,
+                    fontWeight: 900,
+                    fontSize: 12,
+                    letterSpacing: 0.5,
+                    textTransform: 'uppercase',
+                    lineHeight: 1.15,
+                  }}>
+                    {def.name[localeKey]}
+                  </Typography>
+                  <Typography sx={{
+                    color: blockedByCap ? '#8B1E1E' : PANTHEON_COLORS.textSecondary,
+                    fontWeight: 800,
+                    fontSize: 10,
+                    lineHeight: 1.1,
+                  }}>
+                    {`${lvl}/${PANTHEON_GOD_MAX_TREE_LEVEL}`}
+                  </Typography>
                 </Box>
-              </Tooltip>
+              </Box>
             );
           })}
         </Box>
@@ -946,25 +877,141 @@ export const PantheonRadialTreeTab = ({
           >
             <Remove />
           </Button>
-          <Tooltip title={t('pantheon.hub.centerTitle')}>
-            <Button
-              size="small"
-              onClick={resetView}
+          <Button
+            size="small"
+            aria-label={String(t('pantheon.hub.centerTitle'))}
+            title={String(t('pantheon.hub.centerTitle'))}
+            onClick={resetView}
+            sx={{
+              minWidth: 38,
+              height: 38,
+              p: 0,
+              bgcolor: PANTHEON_COLORS.slotBg,
+              color: PANTHEON_COLORS.textPrimary,
+              border: `2px solid ${PANTHEON_COLORS.wood}`,
+              borderBottom: `3px solid ${PANTHEON_COLORS.woodDark}`,
+              '&:hover': { bgcolor: PANTHEON_COLORS.parchment },
+            }}
+          >
+            <PanTool sx={{ fontSize: 18 }} />
+          </Button>
+        </Stack>
+
+        {/* Single Lightweight Parchment Hover Card (avoids 147 Popper instances inside zoom) */}
+        {hoverCard && (() => {
+          const hoveredDef = PANTHEON_GODS_CATALOG[hoverCard.god];
+
+          if (hoverCard.kind === 'node') {
+            const hoveredNode = hoveredDef.nodes.find((entry) => entry.id === hoverCard.nodeId);
+
+            if (!hoveredNode) {
+              return null;
+            }
+
+            return (
+              <Box
+                sx={{
+                  ...PARCHMENT_TOOLTIP_PROPS.tooltip.sx,
+                  position: 'absolute',
+                  top: 14,
+                  left: 14,
+                  zIndex: 15,
+                  pointerEvents: 'none',
+                }}
+              >
+                <Typography sx={{
+                  fontWeight: 900,
+                  fontSize: 13,
+                  color: PANTHEON_COLORS.textPrimary,
+                }}>
+                  {hoveredNode.name[localeKey]}
+                </Typography>
+                <Typography sx={{
+                  fontSize: 11,
+                  fontWeight: 800,
+                  color: hoveredDef.color,
+                  mb: 0.4,
+                }}>
+                  {`${hoveredDef.name[localeKey]} · ${hoveredNode.branchLabel[localeKey]}`}
+                </Typography>
+                <Typography sx={{
+                  fontSize: 11.5,
+                  fontWeight: 600,
+                  color: PANTHEON_COLORS.textSecondary,
+                  lineHeight: 1.35,
+                }}>
+                  {hoveredNode.description[localeKey]}
+                </Typography>
+              </Box>
+            );
+          }
+
+          const goldMilestone = hoveredDef.divineSkills[2];
+          const blocked = isGodBlockedByCap(hoverCard.god);
+
+          return (
+            <Box
               sx={{
-                minWidth: 38,
-                height: 38,
-                p: 0,
-                bgcolor: PANTHEON_COLORS.slotBg,
-                color: PANTHEON_COLORS.textPrimary,
-                border: `2px solid ${PANTHEON_COLORS.wood}`,
-                borderBottom: `3px solid ${PANTHEON_COLORS.woodDark}`,
-                '&:hover': { bgcolor: PANTHEON_COLORS.parchment },
+                ...PARCHMENT_TOOLTIP_PROPS.tooltip.sx,
+                position: 'absolute',
+                top: 14,
+                left: 14,
+                zIndex: 15,
+                pointerEvents: 'none',
+                maxWidth: 320,
               }}
             >
-              <PanTool sx={{ fontSize: 18 }} />
-            </Button>
-          </Tooltip>
-        </Stack>
+              <Typography sx={{
+                fontWeight: 900,
+                fontSize: 14,
+                color: hoveredDef.color,
+              }}>
+                {`${hoveredDef.name[localeKey]} — ${hoveredDef.title[localeKey]}`}
+              </Typography>
+              <Typography sx={{
+                fontSize: 11.5,
+                fontWeight: 700,
+                color: PANTHEON_COLORS.textPrimary,
+                mt: 0.4,
+              }}>
+                {`${goldMilestone.name[localeKey]}: `}
+                <span style={{ fontWeight: 500 }}>{goldMilestone.description[localeKey]}</span>
+              </Typography>
+              <Typography sx={{
+                fontSize: 11.5,
+                fontWeight: 700,
+                color: '#7A4924',
+                mt: 0.4,
+              }}>
+                {`${hoveredDef.supremeSkill.name[localeKey]}: `}
+                <span style={{ fontWeight: 500 }}>
+                  {hoveredDef.supremeSkill.description[localeKey]}
+                </span>
+              </Typography>
+              <Typography sx={{
+                fontSize: 11.5,
+                fontWeight: 700,
+                color: '#1B5E20',
+                mt: 0.4,
+              }}>
+                {`${PANTHEON_DIVINE_AURAS[hoverCard.god].name[localeKey]}: `}
+                <span style={{ fontWeight: 500 }}>
+                  {PANTHEON_DIVINE_AURAS[hoverCard.god].description[localeKey]}
+                </span>
+              </Typography>
+              {blocked && (
+                <Typography sx={{
+                  fontSize: 11,
+                  fontWeight: 800,
+                  color: '#B71C1C',
+                  mt: 0.5,
+                }}>
+                  {t('pantheon.gods.twoGodCapNotice', { max: PANTHEON_MAX_GODS_PER_BRUTE })}
+                </Typography>
+              )}
+            </Box>
+          );
+        })()}
 
         {/* Supreme Skill Ascension Overlay (Lv 1000 / 140/140) */}
         {showSupremePanel && (

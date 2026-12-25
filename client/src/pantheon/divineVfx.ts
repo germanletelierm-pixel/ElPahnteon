@@ -566,7 +566,7 @@ export const attachShiningDivineAura = (
 
   const update = (ticker: Ticker) => {
     if (aura.destroyed || fighter.animation.container.destroyed) {
-      app.ticker.remove(update);
+      app.ticker?.remove(update);
 
       return;
     }
@@ -586,7 +586,7 @@ export const attachShiningDivineAura = (
   };
 
   aura.once('destroyed', () => {
-    app.ticker.remove(update);
+    app.ticker?.remove(update);
   });
 
   fighter.animation.container.addChildAt(aura, 0);
@@ -642,7 +642,7 @@ export const attachAthenaAegisVisual = (
 
   const update = (ticker: Ticker) => {
     if (container.destroyed || fighter.animation.container.destroyed) {
-      app.ticker.remove(update);
+      app.ticker?.remove(update);
 
       return;
     }
@@ -662,7 +662,7 @@ export const attachAthenaAegisVisual = (
   };
 
   container.once('destroyed', () => {
-    app.ticker.remove(update);
+    app.ticker?.remove(update);
   });
 
   fighter.animation.container.addChild(container);

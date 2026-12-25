@@ -285,7 +285,12 @@ export const calculatePantheonPetStats = ({
 
   let hp = Math.max(1, Math.round(getPetScaledStat(false, ownerStats, petDef, 'hp') * multiplier));
 
-  let attack = Math.max(
+  let strength = Math.max(
+    1,
+    Math.round(getPetScaledStat(false, ownerStats, petDef, 'strength') * multiplier),
+  );
+
+  let baseDamage = Math.max(
     1,
     Math.round(getPetScaledStat(false, ownerStats, petDef, 'damage') * multiplier),
   );
@@ -317,7 +322,8 @@ export const calculatePantheonPetStats = ({
       const packMult = 1 + packBonus;
 
       hp = Math.max(1, Math.round(hp * packMult));
-      attack = Math.max(1, Math.round(attack * packMult));
+      strength = Math.max(1, Math.round(strength * packMult));
+      baseDamage = Math.max(1, Math.round(baseDamage * packMult));
     }
   }
 
@@ -326,7 +332,8 @@ export const calculatePantheonPetStats = ({
 
   if (petBonus) {
     hp = Math.max(1, Math.round(hp * (1 + (petBonus.hpPct / 100))));
-    attack = Math.max(1, Math.round(attack * (1 + (petBonus.damagePct / 100))));
+    strength = Math.max(1, Math.round(strength * (1 + (petBonus.damagePct / 100))));
+    baseDamage = Math.max(1, Math.round(baseDamage * (1 + (petBonus.damagePct / 100))));
     agility = Math.max(1, Math.round(agility * (1 + (petBonus.agilityPct / 100))));
     speed = Math.max(1, Math.round(speed * (1 + (petBonus.speedPct / 100))));
   }
@@ -338,10 +345,14 @@ export const calculatePantheonPetStats = ({
     const titleMult = 1 + (titlePetPct / 100);
 
     hp = Math.max(1, Math.round(hp * titleMult));
-    attack = Math.max(1, Math.round(attack * titleMult));
+    strength = Math.max(1, Math.round(strength * titleMult));
+    baseDamage = Math.max(1, Math.round(baseDamage * titleMult));
     agility = Math.max(1, Math.round(agility * titleMult));
     speed = Math.max(1, Math.round(speed * titleMult));
   }
+
+  // Matches getDamage.ts melee formula: baseDamage + strength * (0.2 + baseDamage * 0.05).
+  const attack = Math.max(1, Math.round(baseDamage + (strength * (0.2 + (baseDamage * 0.05)))));
 
   const tempo = getPetTempoForStats(speed);
   const initiative = Math.max(10, Math.round(100 / tempo));

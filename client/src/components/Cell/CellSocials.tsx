@@ -209,7 +209,11 @@ export const CellSocials = ({
             )}
           </Box>
         </Grid>
-        <Grid item xs={smallScreen ? 12 : 6}>
+        <Grid
+          item
+          xs={smallScreen ? 12 : 6}
+          sx={{ pr: owner && !smallScreen ? 10 : 0 }}
+        >
           <Grid container>
             {!!brute.master && (
               <Grid item xs={6}>
