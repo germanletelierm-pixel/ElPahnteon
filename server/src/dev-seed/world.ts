@@ -1,6 +1,9 @@
 import {
   ARENA_OPPONENTS_COUNT,
+  getBruteHP,
   getCalculatedBrute,
+  getRandomBody,
+  getRandomColors,
   getXPNeeded,
   PANTHEON_GOD_ORDER,
 } from '@labrute/core';
@@ -196,8 +199,13 @@ export const seedWorld = async (
   });
 
   // Pantheon Phase 2 showcase brutes: Lv 60 Altar tester & Lv 1000 God-State Zeus tester.
+  const lv60HpStat = 420;
+  const lv60HpModifier = 1;
+
   await playable('PanteonLv60', 60, {
     gender: 'male',
+    body: getRandomBody('male'),
+    colors: getRandomColors('male'),
     favorite: true,
     skills: [
       SkillName.lightningReflexes,
@@ -208,18 +216,28 @@ export const seedWorld = async (
     pets: [PetName.dog1, PetName.panther],
     weapons: [WeaponName.sword, WeaponName.scimitar, WeaponName.halbard],
     weaponBelt: [WeaponName.sword, WeaponName.scimitar, WeaponName.halbard],
-    hpStat: 450,
-    hpValue: 450,
-    strengthStat: 45,
-    strengthValue: 45,
-    agilityStat: 35,
-    agilityValue: 35,
-    speedStat: 38,
-    speedValue: 38,
+    hpStat: lv60HpStat,
+    hpModifier: lv60HpModifier,
+    hpValue: getBruteHP({
+      level: 60,
+      hpStat: lv60HpStat,
+      hpModifier: lv60HpModifier,
+    }),
+    strengthStat: 74,
+    strengthValue: 74,
+    agilityStat: 62,
+    agilityValue: 62,
+    speedStat: 68,
+    speedValue: 68,
   });
+
+  const lv1000HpStat = 11800;
+  const lv1000HpModifier = 1;
 
   const god1000 = await playable('ZeusDios1000', 1000, {
     gender: 'male',
+    body: getRandomBody('male'),
+    colors: getRandomColors('male'),
     favorite: true,
     activeGod: GodName.zeus,
     supremeSkill: 'supreme_zeus_wrath',
@@ -239,14 +257,19 @@ export const seedWorld = async (
     pets: [PetName.dog1, PetName.panther, PetName.bear],
     weapons: [WeaponName.sword, WeaponName.scimitar, WeaponName.trident, WeaponName.whip],
     weaponBelt: [WeaponName.sword, WeaponName.scimitar, WeaponName.trident, WeaponName.whip],
-    hpStat: 2400,
-    hpValue: 2400,
-    strengthStat: 180,
-    strengthValue: 180,
-    agilityStat: 140,
-    agilityValue: 140,
-    speedStat: 165,
-    speedValue: 165,
+    hpStat: lv1000HpStat,
+    hpModifier: lv1000HpModifier,
+    hpValue: getBruteHP({
+      level: 1000,
+      hpStat: lv1000HpStat,
+      hpModifier: lv1000HpModifier,
+    }),
+    strengthStat: 820,
+    strengthValue: 820,
+    agilityStat: 740,
+    agilityValue: 740,
+    speedStat: 780,
+    speedValue: 780,
   });
 
   for (const [orderIdx, god] of PANTHEON_GOD_ORDER.entries()) {
