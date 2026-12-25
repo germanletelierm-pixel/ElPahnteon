@@ -3,8 +3,16 @@ import {
   CalculatedBrute,
   getGodProgressLevelsMap,
   getGodUnlockedNodesMap,
+  getTotalDivinePointsForLevel,
   keys,
+  PANTHEON_FALLEN_GOD_RITUAL_WINS,
+  PANTHEON_GOD_MAX_TREE_LEVEL,
+  PANTHEON_GOD_UNLOCK_LEVEL,
+  PANTHEON_GODS_COUNT,
+  PANTHEON_SUPREME_LEVEL,
+  PANTHEON_TOTAL_GOD_NODES,
   PantheonGodsStateResponse,
+  resolveUnlockedGodNodeIds,
 } from '@labrute/core';
 import type { GodName, WeaponName } from '@labrute/prisma';
 import {
@@ -92,10 +100,10 @@ export const PantheonAltarDialog = ({
   }, [Alert, Server.Pantheon, bruteName, onUpdated]);
 
   useEffect(() => {
-    if (open && bruteName) {
+    if (open && bruteName && isOwner) {
       void loadState();
     }
-  }, [bruteName, loadState, open]);
+  }, [bruteName, isOwner, loadState, open]);
 
   const handleSelectGod = useCallback(async (god: GodName) => {
     setBusy(true);
@@ -145,30 +153,96 @@ export const PantheonAltarDialog = ({
     }
   }, [Alert, Server.Pantheon, bruteName, onUpdated, t]);
 
-  const fallbackBonuses = useMemo(() => {
-    if (state) {
-      return state.bonuses;
+  const fallbackState = useMemo<PantheonGodsStateResponse | null>(() => {
+    if (!brute) {
+      return null;
     }
 
-    const godLevels = getGodProgressLevelsMap(brute?.godProgress);
-    const godUnlockedNodes = getGodUnlockedNodesMap(brute?.godProgress);
+    const progressRows = (brute.godProgress ?? []).map((row) => ({
+      god: row.god,
+      level: row.level,
+      unlockedNodeIds: resolveUnlockedGodNodeIds(row.god, row.level, row.unlockedNodeIds),
+      completedAt: row.completedAt ? String(row.completedAt) : null,
+      order: row.order,
+    }));
 
-    return aggregatePantheonGodBonuses(godLevels, {
-      isGodState: brute?.isGodState,
-      isFallenGod: brute?.isFallenGod,
-      supremeSkill: brute?.supremeSkill,
+    const godLevels = getGodProgressLevelsMap(progressRows);
+    const godUnlockedNodes = getGodUnlockedNodesMap(progressRows);
+
+    const bonuses = aggregatePantheonGodBonuses(godLevels, {
+      isGodState: brute.isGodState,
+      isFallenGod: brute.isFallenGod,
+      supremeSkill: brute.supremeSkill,
       godUnlockedNodes,
     });
-  }, [brute, state]);
+
+    const totalDivinePoints = getTotalDivinePointsForLevel(brute.level);
+    const spentDivinePoints = progressRows.reduce((sum, row) => sum + row.level, 0);
+
+    const completedGodsCount = progressRows.filter(
+      (row) => row.level >= PANTHEON_GOD_MAX_TREE_LEVEL,
+    ).length;
+
+    const activeGodLevel = brute.activeGod
+      ? (progressRows.find((r) => r.god === brute.activeGod)?.level ?? 0)
+      : PANTHEON_GOD_MAX_TREE_LEVEL;
+
+    const hasIncompleteActiveGod = progressRows.some(
+      (row) => row.level > 0 && row.level < PANTHEON_GOD_MAX_TREE_LEVEL,
+    ) || Boolean(brute.activeGod && activeGodLevel < PANTHEON_GOD_MAX_TREE_LEVEL);
+
+    return {
+      bruteName: brute.name,
+      bruteLevel: brute.level,
+      unlocked: brute.level >= PANTHEON_GOD_UNLOCK_LEVEL,
+      unlockLevel: PANTHEON_GOD_UNLOCK_LEVEL,
+      totalDivinePoints,
+      spentDivinePoints,
+      availableDivinePoints: Math.max(0, totalDivinePoints - spentDivinePoints),
+      activeGod: brute.activeGod ?? null,
+      hasIncompleteActiveGod,
+      progress: progressRows,
+      completedGodsCount,
+      totalNodesCompleted: spentDivinePoints,
+      maxTotalNodes: PANTHEON_TOTAL_GOD_NODES,
+      isGodState: Boolean(brute.isGodState),
+      isFallenGod: Boolean(brute.isFallenGod),
+      fallenGodRitualWins: brute.fallenGodRitualWins ?? 0,
+      fallenGodRitualRequired: PANTHEON_FALLEN_GOD_RITUAL_WINS,
+      inactivityDays: 0,
+      lastActiveAt: new Date().toISOString(),
+      supremeSkill: brute.supremeSkill ?? null,
+      canChooseSupreme: brute.level >= PANTHEON_SUPREME_LEVEL
+        && completedGodsCount >= PANTHEON_GODS_COUNT,
+      bonuses,
+    };
+  }, [brute]);
+
+  const effectiveState = state ?? fallbackState;
+
+  const fallbackBonuses = useMemo(() => {
+    if (effectiveState) {
+      return effectiveState.bonuses;
+    }
+
+    return aggregatePantheonGodBonuses({});
+  }, [effectiveState]);
 
   const ownedWeapons = useMemo(() => (brute ? keys(brute.weapons) : []), [brute]);
   const ownedPets = useMemo(() => (brute ? keys(brute.pets) : []), [brute]);
 
   const tabButtonSx = (active: boolean) => ({
-    px: 2.25,
-    py: 0.7,
-    fontSize: 14,
+    px: {
+      xs: 1.25,
+      md: 1.75,
+    },
+    py: 0.55,
+    fontSize: {
+      xs: 12.5,
+      md: 13.5,
+    },
     fontWeight: 900,
+    whiteSpace: 'nowrap',
     borderRadius: 1.25,
     textTransform: 'none',
     color: active ? '#2B180E' : '#FFF8E7',
@@ -209,10 +283,13 @@ export const PantheonAltarDialog = ({
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'space-between',
-          flexWrap: 'wrap',
-          gap: 1.5,
-          px: 2,
-          py: 1,
+          flexWrap: {
+            xs: 'wrap',
+            md: 'nowrap',
+          },
+          gap: 1,
+          px: 1.75,
+          py: 0.85,
           bgcolor: PANTHEON_COLORS.wood,
           borderBottom: `3px solid ${PANTHEON_COLORS.woodDark}`,
           boxShadow: 'inset 0 2px 0 rgba(255,220,160,0.18)',
@@ -220,21 +297,27 @@ export const PantheonAltarDialog = ({
         }}
       >
         {/* Left Brand Emblem */}
-        <Stack direction="row" spacing={1} alignItems="center">
+        <Stack
+          direction="row"
+          spacing={0.75}
+          alignItems="center"
+          sx={{ flexShrink: 0 }}
+        >
           <Box sx={RIVET_SX} />
           <AutoAwesome sx={{
             color: '#FFD54F',
-            fontSize: 22,
+            fontSize: 20,
           }} />
           <Typography
             sx={{
               color: PANTHEON_COLORS.headerText,
               fontWeight: 900,
               fontSize: {
-                xs: 15,
-                sm: 19,
+                xs: 14,
+                md: 17,
               },
-              letterSpacing: 0.7,
+              letterSpacing: 0.5,
+              whiteSpace: 'nowrap',
               textShadow: '0 2px 4px rgba(0,0,0,0.65)',
             }}
           >
@@ -243,7 +326,18 @@ export const PantheonAltarDialog = ({
         </Stack>
 
         {/* Center 4 Nailed-Wood-Plaque Tabs */}
-        <Stack direction="row" spacing={1} alignItems="center" flexWrap="wrap">
+        <Stack
+          direction="row"
+          spacing={0.75}
+          alignItems="center"
+          sx={{
+            flexWrap: {
+              xs: 'wrap',
+              md: 'nowrap',
+            },
+            flexShrink: 0,
+          }}
+        >
           <Button
             onClick={onClose}
             sx={tabButtonSx(false)}
@@ -271,29 +365,35 @@ export const PantheonAltarDialog = ({
         </Stack>
 
         {/* Right Divine Points Parchment Badge + Red Close Button */}
-        <Stack direction="row" spacing={1} alignItems="center">
+        <Stack
+          direction="row"
+          spacing={0.75}
+          alignItems="center"
+          sx={{ flexShrink: 0 }}
+        >
           <Box
             sx={{
               display: 'flex',
               alignItems: 'center',
-              gap: 0.6,
-              px: 1.5,
-              py: 0.45,
+              gap: 0.5,
+              px: 1.25,
+              py: 0.4,
               borderRadius: 1.5,
               bgcolor: PANTHEON_COLORS.parchment,
               border: `2px solid ${PANTHEON_COLORS.woodDark}`,
               color: PANTHEON_COLORS.textPrimary,
               fontWeight: 900,
-              fontSize: 13.5,
+              fontSize: 13,
+              whiteSpace: 'nowrap',
             }}
           >
             <Star sx={{
               color: '#D4A017',
-              fontSize: 18,
+              fontSize: 17,
             }} />
             <span>
               {t('pantheon.hub.divinePointsBadge', {
-                points: state?.availableDivinePoints ?? 0,
+                points: effectiveState?.availableDivinePoints ?? 0,
               })}
             </span>
           </Box>
@@ -301,8 +401,8 @@ export const PantheonAltarDialog = ({
             onClick={onClose}
             aria-label={t('pantheon.close')}
             sx={{
-              width: 36,
-              height: 36,
+              width: 34,
+              height: 34,
               borderRadius: 1.25,
               bgcolor: '#C62828',
               color: '#FFFFFF',
@@ -319,7 +419,7 @@ export const PantheonAltarDialog = ({
 
       {/* Hub Content */}
       {activeTab === 'pantheon' && (
-        loading && !state ? (
+        loading && !effectiveState ? (
           <Box sx={{
             flex: 1,
             display: 'flex',
@@ -328,9 +428,9 @@ export const PantheonAltarDialog = ({
           }}>
             <CircularProgress sx={{ color: '#FFD54F' }} />
           </Box>
-        ) : state && (
+        ) : effectiveState && (
           <PantheonRadialTreeTab
-            state={state}
+            state={effectiveState}
             localeKey={localeKey}
             isOwner={isOwner}
             busy={busy}
