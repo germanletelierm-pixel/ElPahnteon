@@ -64,14 +64,14 @@ const LANGUAGE_LABELS: Record<Lang, string> = {
 };
 
 const ThemeSettingsLink = ({ onClick }: { onClick: () => void }) => {
-  const { t } = useTranslation('gameTheme');
+  const { t } = useTranslation();
 
   return (
     <ActionButton
       to="/settings/theme"
       onClick={onClick}
       Icon={Palette}
-      title={t('title')}
+      title={t('gameTheme:title')}
     />
   );
 };

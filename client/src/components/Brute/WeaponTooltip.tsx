@@ -234,6 +234,17 @@ export const WeaponTooltip = ({
             </Box>
           </Box>
 
+          {ascended && (
+            <Text sx={{
+              display: 'block',
+              color: '#5A3E28',
+              fontSize: 10.5,
+              pt: 0.5,
+              textAlign: 'center',
+            }}>
+              {t('perk.ascended.weapon')}
+            </Text>
+          )}
           {random && (
             <Text sx={{
               display: 'block',

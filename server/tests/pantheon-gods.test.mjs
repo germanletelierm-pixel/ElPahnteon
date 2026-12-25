@@ -7,6 +7,7 @@ import {
 } from 'node:test';
 import {
   canLevelUp,
+  canUnlockGodNode,
   getCalculatedBrute,
   getTotalDivinePointsForLevel,
   getTotalXP,
@@ -14,7 +15,12 @@ import {
   PANTHEON_FALLEN_GOD_INACTIVITY_DAYS,
   PANTHEON_FALLEN_GOD_RITUAL_WINS,
   PANTHEON_GOD_ORDER,
+  PANTHEON_GODS_CATALOG,
+  PANTHEON_MAX_ARMOR_CAP,
+  PANTHEON_MAX_BLOCK_CAP,
   PANTHEON_MAX_BRUTE_LEVEL,
+  PANTHEON_MAX_EVASION_CAP,
+  PANTHEON_PARALYSIS_IMMUNITY_TURNS,
   PANTHEON_TOTAL_GOD_NODES,
   StepType,
 } from '@labrute/core';
@@ -365,7 +371,94 @@ test('Zeus lightning paralyzes for 1 turn, Athena shield absorbs, and Hades pois
   assert.equal(skipped, true);
   assert.equal(initiativeAdvanced, 1);
   assert.equal(target.paralyzedTurns, 0);
+  assert.equal(target.paralysisImmunityTurns, PANTHEON_PARALYSIS_IMMUNITY_TURNS);
+  assert.equal(PANTHEON_PARALYSIS_IMMUNITY_TURNS, 2);
   assert.equal(fightData.steps.at(-1).dv, 'paralysisEnd');
+
+  // Verify hard armor cap (65%) under pantheonEnabled vs legacy (90%).
+  const prevRng = Math.random;
+
+  Math.random = () => 0.99;
+
+  try {
+    const heavyTank = {
+      ...target,
+      armor: 0.95,
+      hp: 500,
+      maxHp: 500,
+      criticalChance: 0,
+      skills: {},
+      activeSkills: [],
+      activeWeapon: null,
+    };
+
+    const striker = {
+      ...zeus,
+      baseDamage: 100,
+      strength: 0,
+      criticalChance: 0,
+      skills: {},
+      activeSkills: [],
+      activeWeapon: null,
+    };
+
+    const pantheonDmg = getDamage(false, striker, heavyTank, undefined, true).damage;
+    const legacyDmg = getDamage(false, striker, heavyTank, undefined, false).damage;
+
+    assert.equal(PANTHEON_MAX_EVASION_CAP, 0.55);
+    assert.equal(PANTHEON_MAX_BLOCK_CAP, 0.55);
+    assert.equal(PANTHEON_MAX_ARMOR_CAP, 0.65);
+    assert.ok(pantheonDmg > legacyDmg, 'Pantheon 65% armor cap must allow more damage than legacy 90%');
+  } finally {
+    Math.random = prevRng;
+  }
+});
+
+test('Radial 7-god graph enforces Branch A/B connectivity and milestone gates 7/14/20', () => {
+  for (const god of PANTHEON_GOD_ORDER) {
+    const def = PANTHEON_GODS_CATALOG[god];
+
+    assert.equal(def.nodes.length, 20, `${god} must have exactly 20 nodes`);
+    assert.equal(canUnlockGodNode(god, [], `${god}_a1`).ok, true);
+    assert.equal(canUnlockGodNode(god, [], `${god}_b1`).ok, true);
+    assert.equal(canUnlockGodNode(god, [], `${god}_a3`).ok, false);
+    assert.equal(canUnlockGodNode(god, [], `${god}_m7`).ok, false);
+
+    // Reaching m7 along ONLY Branch A (3 nodes) must stay blocked until 6 nodes are unlocked.
+    assert.equal(
+      canUnlockGodNode(god, [`${god}_a1`, `${god}_a2`, `${god}_a3`], `${god}_m7`).ok,
+      false,
+    );
+
+    const seg1 = [`${god}_a1`, `${god}_a2`, `${god}_a3`, `${god}_b1`, `${god}_b2`, `${god}_b3`];
+
+    assert.equal(canUnlockGodNode(god, seg1, `${god}_m7`).ok, true);
+
+    const upTo13 = [
+      ...seg1,
+      `${god}_m7`,
+      `${god}_a4`,
+      `${god}_a5`,
+      `${god}_a6`,
+      `${god}_b4`,
+      `${god}_b5`,
+      `${god}_b6`,
+    ];
+
+    assert.equal(canUnlockGodNode(god, upTo13, `${god}_m14`).ok, true);
+
+    const upTo19 = [
+      ...upTo13,
+      `${god}_m14`,
+      `${god}_a7`,
+      `${god}_a8`,
+      `${god}_b7`,
+      `${god}_b8`,
+      `${god}_c19`,
+    ];
+
+    assert.equal(canUnlockGodNode(god, upTo19, `${god}_m20`).ok, true);
+  }
 });
 
 test('Gods API enforces Lv 50 unlock, sequential 20/20 lock, Lv 1000 Supreme, and 14-day Fallen God', {

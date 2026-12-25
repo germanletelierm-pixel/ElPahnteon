@@ -166,7 +166,7 @@ export const PantheonWeaponsTab = ({
               }}
               sx={PANTHEON_UI.primaryGreenBtn}
             >
-              {t('pantheon.weaponBeltSave')}
+              {t('pantheon.hub.saveBelt')}
             </Button>
           </Stack>
         )}
@@ -378,7 +378,7 @@ export const PantheonWeaponsTab = ({
               }}>
                 {ownedWeapons.length === 0
                   ? t('pantheon.hub.weaponsNoOwned')
-                  : t('pantheon.weaponBeltAllEquipped')}
+                  : t('pantheon.hub.allWeaponsEquipped')}
               </Typography>
             ) : (
               <Stack spacing={0.75}>
