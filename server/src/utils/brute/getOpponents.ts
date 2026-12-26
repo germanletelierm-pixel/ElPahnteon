@@ -73,6 +73,32 @@ const sampleOpponentIds = (
 
   // A zero limit skips the fallback entirely. Keeping both pools in one
   // statement prevents a concurrent level change from returning a brute twice.
+  if (level >= 50) {
+    // High-level brutes (Lv 50..1000) broaden by nearest level proximity to always fill 6 slots.
+    return Prisma.sql`
+      WITH same_level AS (${sameLevel}),
+      lower_band AS (${sampleLevels(lowerLevels, excludedNames, maxSlots, remaining)}),
+      primary_pool AS (
+        SELECT id FROM same_level
+        UNION ALL
+        SELECT id FROM lower_band
+      ),
+      proximity_pool AS (
+        SELECT b.id
+        FROM "Brute" AS b
+        WHERE b."deletedAt" IS NULL
+          AND b.name NOT IN (${Prisma.join(excludedNames)})
+          AND b.id NOT IN (SELECT id FROM primary_pool)
+        ORDER BY ABS(b.level - ${level}) ASC, b.id ASC
+        LIMIT (${maxSlots} - (SELECT count(*) FROM primary_pool))
+      )
+      SELECT id FROM primary_pool
+      UNION ALL
+      SELECT id FROM proximity_pool
+      LIMIT ${maxSlots}
+    `;
+  }
+
   return Prisma.sql`
     WITH same_level AS (${sameLevel})
     SELECT id FROM same_level
@@ -115,7 +141,14 @@ export const getOpponents = async (
       b.skills::text[] AS skills,
       b.weapons::text[] AS weapons,
       b.pets::text[] AS pets,
-      b."eventId"
+      b."eventId",
+      b."rankedRating",
+      b."activeGod"::text AS "activeGod",
+      b."equippedAura"::text AS "equippedAura",
+      b."equippedTitle",
+      b."isGodState",
+      b."isFallenGod",
+      b."supremeSkill"
     FROM (${ids}) AS opponent_ids
     JOIN "Brute" AS b USING (id)
   `);

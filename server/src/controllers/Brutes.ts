@@ -1002,6 +1002,13 @@ export const Brutes = {
               weapons: true,
               pets: true,
               eventId: true,
+              rankedRating: true,
+              activeGod: true,
+              equippedAura: true,
+              equippedTitle: true,
+              isGodState: true,
+              isFallenGod: true,
+              supremeSkill: true,
             },
             orderBy: {
               name: 'asc',

@@ -17,6 +17,7 @@ import {
   PANTHEON_FALLEN_GOD_RITUAL_WINS,
   PANTHEON_GOD_MAX_TREE_LEVEL,
   PANTHEON_GOD_UNLOCK_LEVEL,
+  PANTHEON_GODS_RESPEC_GOLD_COST,
   PANTHEON_MAX_GODS_PER_BRUTE,
   PANTHEON_SUPREME_LEVEL,
   PANTHEON_TOTAL_GOD_NODES,
@@ -33,7 +34,26 @@ import { sendError } from '../utils/sendError.js';
 import { BadRequestError } from '../utils/requestValidation.js';
 import { traced } from '../utils/trace.js';
 import { translate } from '../utils/translate.js';
+import { recordCurrencyDelta } from './currencyLedger.js';
 import { incrementUserDailyMissionProgress } from './missions.js';
+
+export const getEffectiveRespecGoldCost = (): number => {
+  const rawOverride = process.env.PANTHEON_RESPEC_GOLD_COST;
+
+  if (rawOverride !== undefined && rawOverride !== '') {
+    const parsed = Number.parseInt(rawOverride, 10);
+
+    if (Number.isSafeInteger(parsed) && parsed >= 0) {
+      return parsed;
+    }
+  }
+
+  if (process.env.NODE_ENV !== 'production' || process.env.PANTHEON_FREE_RESPEC === 'true') {
+    return 0;
+  }
+
+  return PANTHEON_GODS_RESPEC_GOLD_COST;
+};
 
 const validGodNames = new Set<string>(Object.values(GodName));
 
@@ -256,6 +276,7 @@ const buildGodsStateResponse = (
     lastActiveAt: brute.lastActiveAt.toISOString(),
     supremeSkill: brute.supremeSkill,
     canChooseSupreme,
+    respecCostGold: getEffectiveRespecGoldCost(),
     bonuses,
   };
 };
@@ -801,6 +822,102 @@ export const PantheonGods = {
           progressRows,
           now,
         );
+      });
+
+      res.status(200).send(response);
+    } catch (error) {
+      sendError(res, error);
+    }
+  },
+
+  reset: (prisma: PrismaClient) => async (
+    req: Request<{ name: string }>,
+    res: Response<PantheonGodsStateResponse>,
+  ) => {
+    try {
+      const authed = await auth(prisma, req);
+      const bruteName = req.params.name?.trim();
+
+      if (!bruteName) {
+        throw new BadRequestError(translate('invalidParameters', authed));
+      }
+
+      const now = new Date();
+      const respecCost = getEffectiveRespecGoldCost();
+
+      const response = await prisma.$transaction(async (tx) => {
+        const brute = await lock.OwnedBrute(tx, authed.id, bruteName, [
+          'name',
+          'level',
+          'activeGod',
+          'equippedAura',
+          'supremeSkill',
+          'isGodState',
+          'isFallenGod',
+          'fallenGodRitualWins',
+          'lastActiveAt',
+        ]);
+
+        if (!brute) {
+          throw new NotFoundError(translate('bruteNotFound', authed));
+        }
+
+        let updatedGold: number | undefined;
+
+        if (respecCost > 0) {
+          const ledger = await recordCurrencyDelta(tx, {
+            userId: authed.id,
+            currency: 'GOLD',
+            delta: -respecCost,
+            reason: 'PANTHEON_GODS_RESPEC',
+            metadata: {
+              bruteId: brute.id,
+              bruteName: brute.name,
+            },
+          });
+
+          updatedGold = ledger.gold;
+        }
+
+        await traced('pantheon.gods.resetProgress', () => tx.bruteGodProgress.deleteMany({
+          where: { bruteId: brute.id },
+        }));
+
+        await traced('pantheon.gods.resetBruteFields', () => tx.brute.update({
+          where: { id: brute.id },
+          data: {
+            activeGod: null,
+            equippedAura: null,
+            supremeSkill: null,
+            isGodState: false,
+            isFallenGod: false,
+            fallenGodRitualWins: 0,
+            lastActiveAt: now,
+          },
+          select: { id: true },
+        }));
+
+        const nextState = buildGodsStateResponse(
+          {
+            ...brute,
+            activeGod: null,
+            equippedAura: null,
+            supremeSkill: null,
+            isGodState: false,
+            isFallenGod: false,
+            fallenGodRitualWins: 0,
+            lastActiveAt: now,
+          },
+          [],
+          now,
+        );
+
+        return updatedGold !== undefined
+          ? {
+            ...nextState,
+            gold: updatedGold,
+          }
+          : nextState;
       });
 
       res.status(200).send(response);

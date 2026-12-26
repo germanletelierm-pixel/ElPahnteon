@@ -501,6 +501,11 @@ export const Server = {
       { aura },
       'PUT',
     ),
+    resetGods: (name: string) => Fetch<PantheonGodsStateResponse>(
+      `/api/pantheon/brute/${encodeURIComponent(name)}/gods/reset`,
+      {},
+      'POST',
+    ),
     setTheme: (themeId: string) => Fetch<PantheonUpdateThemeResponse>(
       '/api/pantheon/user/theme',
       { themeId },

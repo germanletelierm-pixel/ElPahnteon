@@ -231,72 +231,340 @@ export const seedWorld = async (
     speedValue: 68,
   });
 
-  const lv1000HpStat = 11800;
-  const lv1000HpModifier = 1;
+  const showcaseWeaponPool: readonly WeaponName[] = [
+    WeaponName.sword,
+    WeaponName.scimitar,
+    WeaponName.broadsword,
+    WeaponName.trident,
+    WeaponName.halbard,
+    WeaponName.lance,
+    WeaponName.whip,
+    WeaponName.flail,
+    WeaponName.morningStar,
+    WeaponName.mammothBone,
+    WeaponName.axe,
+    WeaponName.hatchet,
+    WeaponName.shuriken,
+    WeaponName.sai,
+    WeaponName.baton,
+    WeaponName.knife,
+    WeaponName.bumps,
+    WeaponName.racquet,
+    WeaponName.fryingPan,
+    WeaponName.piopio,
+  ];
 
-  const god1000 = await playable('ZeusDios1000', 1000, {
-    gender: 'male',
-    body: getRandomBody('male'),
-    colors: getRandomColors('male'),
-    favorite: true,
-    activeGod: GodName.zeus,
-    equippedAura: GodName.zeus,
-    supremeSkill: 'supreme_zeus_wrath',
-    isGodState: true,
-    isFallenGod: false,
-    fallenGodRitualWins: 0,
-    lastActiveAt: now,
-    skills: [
-      SkillName.lightningReflexes,
-      SkillName.bloodlust,
-      SkillName.ironWill,
-      SkillName.venomBlade,
-      SkillName.stoneSkin,
-      SkillName.packLeader,
-      SkillName.executioner,
-    ],
-    pets: [PetName.dog1, PetName.panther, PetName.bear],
-    weapons: [WeaponName.sword, WeaponName.scimitar, WeaponName.trident, WeaponName.whip],
-    weaponBelt: [WeaponName.sword, WeaponName.scimitar, WeaponName.trident, WeaponName.whip],
-    hpStat: lv1000HpStat,
-    hpModifier: lv1000HpModifier,
-    hpValue: getBruteHP({
-      level: 1000,
-      hpStat: lv1000HpStat,
-      hpModifier: lv1000HpModifier,
-    }),
-    strengthStat: 820,
-    strengthValue: 820,
-    agilityStat: 740,
-    agilityValue: 740,
-    speedStat: 780,
-    speedValue: 780,
-  });
+  const showcaseSkillPool: readonly SkillName[] = [
+    SkillName.lightningReflexes,
+    SkillName.bloodlust,
+    SkillName.ironWill,
+    SkillName.venomBlade,
+    SkillName.stoneSkin,
+    SkillName.packLeader,
+    SkillName.executioner,
+    SkillName.herculeanStrength,
+    SkillName.felineAgility,
+    SkillName.lightningBolt,
+    SkillName.vitality,
+    SkillName.weaponsMaster,
+    SkillName.martialArts,
+    SkillName.sixthSense,
+    SkillName.shield,
+    SkillName.armor,
+    SkillName.toughenedSkin,
+    SkillName.untouchable,
+    SkillName.relentless,
+    SkillName.survival,
+    SkillName.leadSkeleton,
+    SkillName.determination,
+    SkillName.firstStrike,
+    SkillName.resistant,
+    SkillName.counterAttack,
+    SkillName.ironHead,
+    SkillName.regeneration,
+    SkillName.fierceBrute,
+    SkillName.flashFlood,
+    SkillName.haste,
+  ];
 
-  const showcaseGods: GodName[] = [GodName.zeus, GodName.athena];
+  const buildLv1000ShowcaseSpec = (seedOffset: number, leadWeapons: readonly WeaponName[]) => {
+    const pickedWeapons: WeaponName[] = [];
 
-  for (const [orderIdx, god] of showcaseGods.entries()) {
-    await db.bruteGodProgress.create({
-      data: {
-        bruteId: god1000.id,
-        god,
-        level: 20,
-        unlockedNodeIds: getAllGodNodeIds(god),
-        completedAt: now,
-        order: orderIdx + 1,
-      },
+    for (const weapon of leadWeapons) {
+      if (!pickedWeapons.includes(weapon)) {
+        pickedWeapons.push(weapon);
+      }
+    }
+
+    const targetWeaponCount = 14 + (seedOffset % 3);
+
+    for (
+      let i = 0;
+      pickedWeapons.length < targetWeaponCount && i < showcaseWeaponPool.length;
+      i++
+    ) {
+      const candidate = showcaseWeaponPool[(i + seedOffset * 3) % showcaseWeaponPool.length];
+
+      if (candidate && !pickedWeapons.includes(candidate)) {
+        pickedWeapons.push(candidate);
+      }
+    }
+
+    const pickedSkills: SkillName[] = showcaseSkillPool.slice(0, 7);
+    const targetSkillCount = 20 + (seedOffset % 5);
+    const remainingPool = showcaseSkillPool.slice(7);
+
+    for (let i = 0; pickedSkills.length < targetSkillCount && i < remainingPool.length; i++) {
+      const candidate = remainingPool[(i + seedOffset * 5) % remainingPool.length];
+
+      if (candidate && !pickedSkills.includes(candidate)) {
+        pickedSkills.push(candidate);
+      }
+    }
+
+    return {
+      weapons: pickedWeapons,
+      weaponBelt: pickedWeapons.slice(0, 12),
+      skills: pickedSkills,
+    };
+  };
+
+  type Lv1000ShowcaseConfig = {
+    name: string;
+    gender: 'male' | 'female';
+    gods: [GodName, GodName];
+    aura: GodName;
+    supremeSkill: string;
+    rankedRating: number;
+    hpStat: number;
+    strengthStat: number;
+    agilityStat: number;
+    speedStat: number;
+    leadWeapons: WeaponName[];
+    equippedTitle: string;
+    unlockedTitles: string[];
+    victories: number;
+    losses: number;
+  };
+
+  const lv1000Configs: readonly Lv1000ShowcaseConfig[] = [
+    {
+      name: 'ZeusDios1000',
+      gender: 'male',
+      gods: [GodName.zeus, GodName.athena],
+      aura: GodName.zeus,
+      supremeSkill: 'supreme_zeus_wrath',
+      rankedRating: 2520,
+      hpStat: 11800,
+      strengthStat: 820,
+      agilityStat: 740,
+      speedStat: 780,
+      leadWeapons: [WeaponName.sword, WeaponName.scimitar, WeaponName.trident, WeaponName.whip],
+      equippedTitle: 'immortal_1000',
+      unlockedTitles: [
+        'arena_initiate', 'veteran_gladiator', 'alpha_tamer',
+        'gold_champion', 'diamond_lord', 'master_colosseum',
+        'pantheon_demigod', 'immortal_1000',
+      ],
+      victories: 410,
+      losses: 38,
+    },
+    {
+      name: 'AresFuria1000',
+      gender: 'male',
+      gods: [GodName.ares, GodName.hades],
+      aura: GodName.ares,
+      supremeSkill: 'supreme_ares_carnage',
+      rankedRating: 1380,
+      hpStat: 11200,
+      strengthStat: 920,
+      agilityStat: 690,
+      speedStat: 720,
+      leadWeapons: [
+        WeaponName.broadsword, WeaponName.axe, WeaponName.morningStar, WeaponName.flail,
+      ],
+      equippedTitle: 'gold_champion',
+      unlockedTitles: [
+        'arena_initiate', 'veteran_gladiator', 'alpha_tamer',
+        'gold_champion', 'pantheon_demigod', 'immortal_1000',
+      ],
+      victories: 215,
+      losses: 64,
+    },
+    {
+      name: 'PoseidonOla1000',
+      gender: 'male',
+      gods: [GodName.poseidon, GodName.zeus],
+      aura: GodName.poseidon,
+      supremeSkill: 'supreme_poseidon_leviathan',
+      rankedRating: 1640,
+      hpStat: 11500,
+      strengthStat: 760,
+      agilityStat: 880,
+      speedStat: 840,
+      leadWeapons: [WeaponName.trident, WeaponName.lance, WeaponName.halbard, WeaponName.whip],
+      equippedTitle: 'platinum_conqueror',
+      unlockedTitles: [
+        'arena_initiate', 'veteran_gladiator', 'alpha_tamer',
+        'gold_champion', 'platinum_conqueror', 'pantheon_demigod', 'immortal_1000',
+      ],
+      victories: 268,
+      losses: 52,
+    },
+    {
+      name: 'HadesEstigia1000',
+      gender: 'male',
+      gods: [GodName.hades, GodName.gaia],
+      aura: GodName.hades,
+      supremeSkill: 'supreme_hades_reaper',
+      rankedRating: 1890,
+      hpStat: 12100,
+      strengthStat: 810,
+      agilityStat: 820,
+      speedStat: 750,
+      leadWeapons: [WeaponName.scimitar, WeaponName.shuriken, WeaponName.sai, WeaponName.whip],
+      equippedTitle: 'diamond_lord',
+      unlockedTitles: [
+        'arena_initiate', 'veteran_gladiator', 'alpha_tamer',
+        'gold_champion', 'platinum_conqueror', 'diamond_lord',
+        'pantheon_demigod', 'immortal_1000',
+      ],
+      victories: 312,
+      losses: 49,
+    },
+    {
+      name: 'AteneaEgida1000',
+      gender: 'female',
+      gods: [GodName.athena, GodName.apollo],
+      aura: GodName.athena,
+      supremeSkill: 'supreme_athena_invictus',
+      rankedRating: 2210,
+      hpStat: 12600,
+      strengthStat: 750,
+      agilityStat: 770,
+      speedStat: 790,
+      leadWeapons: [WeaponName.lance, WeaponName.sword, WeaponName.halbard, WeaponName.baton],
+      equippedTitle: 'master_colosseum',
+      unlockedTitles: [
+        'arena_initiate', 'veteran_gladiator', 'alpha_tamer',
+        'gold_champion', 'platinum_conqueror', 'diamond_lord',
+        'master_colosseum', 'pantheon_demigod', 'immortal_1000',
+      ],
+      victories: 356,
+      losses: 41,
+    },
+    {
+      name: 'ApoloSol1000',
+      gender: 'male',
+      gods: [GodName.apollo, GodName.ares],
+      aura: GodName.apollo,
+      supremeSkill: 'supreme_apollo_supernova',
+      rankedRating: 1960,
+      hpStat: 11400,
+      strengthStat: 790,
+      agilityStat: 860,
+      speedStat: 870,
+      leadWeapons: [WeaponName.scimitar, WeaponName.shuriken, WeaponName.sword, WeaponName.racquet],
+      equippedTitle: 'pantheon_demigod',
+      unlockedTitles: [
+        'arena_initiate', 'veteran_gladiator', 'alpha_tamer',
+        'gold_champion', 'platinum_conqueror', 'diamond_lord',
+        'pantheon_demigod', 'immortal_1000',
+      ],
+      victories: 329,
+      losses: 44,
+    },
+    {
+      name: 'GaiaTitan1000',
+      gender: 'female',
+      gods: [GodName.gaia, GodName.poseidon],
+      aura: GodName.gaia,
+      supremeSkill: 'supreme_gaia_worldtree',
+      rankedRating: 2440,
+      hpStat: 13200,
+      strengthStat: 770,
+      agilityStat: 760,
+      speedStat: 740,
+      leadWeapons: [
+        WeaponName.mammothBone, WeaponName.morningStar, WeaponName.flail, WeaponName.axe,
+      ],
+      equippedTitle: 'titan_executioner',
+      unlockedTitles: [
+        'arena_initiate', 'veteran_gladiator', 'alpha_tamer',
+        'gold_champion', 'platinum_conqueror', 'diamond_lord',
+        'master_colosseum', 'pantheon_demigod', 'titan_executioner', 'immortal_1000',
+      ],
+      victories: 388,
+      losses: 35,
+    },
+  ];
+
+  for (const [idx, cfg] of lv1000Configs.entries()) {
+    const spec = buildLv1000ShowcaseSpec(idx, cfg.leadWeapons);
+    const hpModifier = 1;
+
+    const showcaseBrute = await playable(cfg.name, 1000, {
+      gender: cfg.gender,
+      body: getRandomBody(cfg.gender),
+      colors: getRandomColors(cfg.gender),
+      favorite: cfg.name === 'ZeusDios1000',
+      activeGod: cfg.gods[0],
+      equippedAura: cfg.aura,
+      supremeSkill: cfg.supremeSkill,
+      isGodState: true,
+      isFallenGod: false,
+      fallenGodRitualWins: 0,
+      lastActiveAt: now,
+      rankedRating: cfg.rankedRating,
+      rankedPeakRating: cfg.rankedRating + 40,
+      rankedWins: Math.floor(cfg.victories * 0.4),
+      rankedLosses: Math.floor(cfg.losses * 0.5),
+      equippedTitle: cfg.equippedTitle,
+      unlockedTitles: cfg.unlockedTitles,
+      victories: cfg.victories,
+      losses: cfg.losses,
+      skills: spec.skills,
+      pets: [PetName.dog1, PetName.panther, PetName.bear],
+      weapons: spec.weapons,
+      weaponBelt: spec.weaponBelt,
+      hpStat: cfg.hpStat,
+      hpModifier,
+      hpValue: getBruteHP({
+        level: 1000,
+        hpStat: cfg.hpStat,
+        hpModifier,
+      }),
+      strengthStat: cfg.strengthStat,
+      strengthValue: cfg.strengthStat,
+      agilityStat: cfg.agilityStat,
+      agilityValue: cfg.agilityStat,
+      speedStat: cfg.speedStat,
+      speedValue: cfg.speedStat,
     });
-  }
 
-  for (const pet of [PetName.dog1, PetName.panther, PetName.bear]) {
-    await db.brutePet.create({
-      data: {
-        bruteId: god1000.id,
-        pet,
-        level: 50,
-        xp: 0,
-      },
-    });
+    for (const [orderIdx, god] of cfg.gods.entries()) {
+      await db.bruteGodProgress.create({
+        data: {
+          bruteId: showcaseBrute.id,
+          god,
+          level: 20,
+          unlockedNodeIds: getAllGodNodeIds(god),
+          completedAt: now,
+          order: orderIdx + 1,
+        },
+      });
+    }
+
+    for (const pet of [PetName.dog1, PetName.panther, PetName.bear]) {
+      await db.brutePet.create({
+        data: {
+          bruteId: showcaseBrute.id,
+          pet,
+          level: 50,
+          xp: 0,
+        },
+      });
+    }
   }
 
   await db.brute.update({

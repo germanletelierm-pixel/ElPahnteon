@@ -643,7 +643,9 @@ export type BrutesGetOpponentsResponse = Pick<Brute,
   'agilityValue' |
   'speedStat' |
   'speedModifier' |
-  'speedValue' | 'body' | 'colors' | 'skills' | 'weapons' | 'pets' | 'eventId'>[];
+  'speedValue' | 'body' | 'colors' | 'skills' | 'weapons' | 'pets' | 'eventId' |
+  'rankedRating' | 'activeGod' | 'equippedAura' | 'equippedTitle' |
+  'isGodState' | 'isFallenGod' | 'supremeSkill'>[];
 export type BrutesExistsResponse = {
   exists: false
 } | {

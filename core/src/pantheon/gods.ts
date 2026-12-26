@@ -24,6 +24,8 @@ export const PANTHEON_FALLEN_GOD_INACTIVITY_MS = (
 
 export const PANTHEON_FALLEN_GOD_RITUAL_WINS = 5;
 
+export const PANTHEON_GODS_RESPEC_GOLD_COST = 2500;
+
 // Hard combat balance caps enforced exclusively under `pantheon?.enabled`.
 export const PANTHEON_MAX_EVASION_CAP = 0.55;
 
@@ -190,6 +192,8 @@ export type PantheonGodsStateResponse = {
   lastActiveAt: string;
   supremeSkill: string | null;
   canChooseSupreme: boolean;
+  respecCostGold: number;
+  gold?: number;
   bonuses: PantheonAggregatedBonuses;
 };
 

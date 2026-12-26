@@ -28,9 +28,12 @@ import React, {
 } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useAlert } from '../hooks/useAlert';
+import { useAuth } from '../hooks/useAuth';
+import { useConfirm } from '../hooks/useConfirm';
 import { useLanguage } from '../hooks/useLanguage';
 import { useServer } from '../hooks/useServer';
 import { catchError } from '../utils/catchError';
+import { BrutePlaqueButton } from './BrutePlaqueButton';
 import { PantheonAurasTab } from './PantheonAurasTab';
 import { PantheonPetsTab } from './PantheonPetsTab';
 import { PantheonRadialTreeTab } from './PantheonRadialTreeTab';
@@ -75,6 +78,8 @@ export const PantheonAltarDialog = ({
   const localeKey = language === 'es' ? 'es' : 'en';
   const Server = useServer();
   const Alert = useAlert();
+  const Confirm = useConfirm();
+  const { updateData } = useAuth();
 
   const [activeTab, setActiveTab] = useState<PantheonHubTab>(initialTab);
   const [state, setState] = useState<PantheonGodsStateResponse | null>(null);
@@ -178,6 +183,36 @@ export const PantheonAltarDialog = ({
     }
   }, [Alert, Server.Pantheon, bruteName, t]);
 
+  const handleResetGods = useCallback(() => {
+    const cost = state?.respecCostGold ?? 0;
+
+    const confirmMessage = cost > 0
+      ? t('pantheon.gods.resetConfirmPaid', { cost })
+      : t('pantheon.gods.resetConfirmFree');
+
+    Confirm.open(t('pantheon.gods.resetTitle'), confirmMessage, () => {
+      setBusy(true);
+
+      Server.Pantheon.resetGods(bruteName).then((updated) => {
+        setState(updated);
+        onUpdatedRef.current(updated);
+
+        if (typeof updated.gold === 'number') {
+          const nextGold = updated.gold;
+
+          updateData((prev) => (prev ? {
+            ...prev,
+            gold: nextGold,
+          } : null));
+        }
+
+        Alert.open('success', t('pantheon.gods.resetSuccess'));
+      }).catch(catchError(Alert)).finally(() => {
+        setBusy(false);
+      });
+    });
+  }, [Alert, Confirm, Server.Pantheon, bruteName, state?.respecCostGold, t, updateData]);
+
   const fallbackState = useMemo<PantheonGodsStateResponse | null>(() => {
     if (!brute) {
       return null;
@@ -241,6 +276,7 @@ export const PantheonAltarDialog = ({
       supremeSkill: brute.supremeSkill ?? null,
       canChooseSupreme: brute.level >= PANTHEON_SUPREME_LEVEL
         && completedGodsCount >= PANTHEON_MAX_GODS_PER_BRUTE,
+      respecCostGold: 0,
       bonuses,
     };
   }, [brute]);
@@ -467,21 +503,52 @@ export const PantheonAltarDialog = ({
             <CircularProgress sx={{ color: '#FFD54F' }} />
           </Box>
         ) : effectiveState && (
-          <PantheonRadialTreeTab
-            state={effectiveState}
-            localeKey={localeKey}
-            isOwner={isOwner}
-            busy={busy}
-            onSelectGod={(god) => {
-              void handleSelectGod(god);
+          <Box
+            sx={{
+              position: 'relative',
+              flex: 1,
+              minHeight: 0,
+              display: 'flex',
+              flexDirection: 'column',
             }}
-            onUpgradeNode={(nodeId) => {
-              void handleUpgradeNode(nodeId);
-            }}
-            onChooseSupreme={(supremeSkillId) => {
-              void handleChooseSupreme(supremeSkillId);
-            }}
-          />
+          >
+            {isOwner && effectiveState.totalNodesCompleted > 0 && (
+              <Box
+                sx={{
+                  position: 'absolute',
+                  top: 12,
+                  left: 12,
+                  zIndex: 25,
+                }}
+              >
+                <BrutePlaqueButton
+                  variant="forge"
+                  size="sm"
+                  disabled={busy}
+                  onClick={handleResetGods}
+                >
+                  {effectiveState.respecCostGold > 0
+                    ? t('pantheon.gods.resetButtonPaid', { cost: effectiveState.respecCostGold })
+                    : t('pantheon.gods.resetButtonFree')}
+                </BrutePlaqueButton>
+              </Box>
+            )}
+            <PantheonRadialTreeTab
+              state={effectiveState}
+              localeKey={localeKey}
+              isOwner={isOwner}
+              busy={busy}
+              onSelectGod={(god) => {
+                void handleSelectGod(god);
+              }}
+              onUpgradeNode={(nodeId) => {
+                void handleUpgradeNode(nodeId);
+              }}
+              onChooseSupreme={(supremeSkillId) => {
+                void handleChooseSupreme(supremeSkillId);
+              }}
+            />
+          </Box>
         )
       )}
 
