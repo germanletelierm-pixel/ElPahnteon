@@ -51,6 +51,7 @@ import {
   PantheonRankedFightResponse,
   PantheonRankedLeaderboardResponse,
   PantheonRankedOpponentsResponse,
+  PantheonResetSkillsResponse,
   PantheonTitanClaimMilestoneResponse,
   PantheonTitanFightResponse,
   PantheonTitanStateResponse,
@@ -543,6 +544,11 @@ export const Server = {
     upgradeSkill: (name: string, skill: SkillName) => Fetch<PantheonUpgradeSkillResponse>(
       `/api/pantheon/brute/${encodeURIComponent(name)}/skills/${encodeURIComponent(skill)}/upgrade`,
       {},
+      'POST',
+    ),
+    resetSkills: (name: string, skill?: SkillName) => Fetch<PantheonResetSkillsResponse>(
+      `/api/pantheon/brute/${encodeURIComponent(name)}/skills/reset`,
+      skill ? { skill } : {},
       'POST',
     ),
     setTheme: (themeId: string) => Fetch<PantheonUpdateThemeResponse>(

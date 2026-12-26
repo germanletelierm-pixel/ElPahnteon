@@ -154,8 +154,9 @@ export const initPantheonRoutes = (
   // Direct pet star ascension (1★ -> 20★) using Gold.
   app.post('/api/pantheon/brute/:name/pets/:pet/ascend', PantheonPets.ascend(prisma));
 
-  // Direct skill level upgrade (Lv 1 -> 3) using Gold.
+  // Direct skill level upgrade (Lv 1 -> 3) & reset (Lv 2/3 -> Lv 1) using Gold.
   app.post('/api/pantheon/brute/:name/skills/:skill/upgrade', PantheonSkills.upgrade(prisma));
+  app.post('/api/pantheon/brute/:name/skills/reset', PantheonSkills.reset(prisma));
 
   // Interchangeable Cell backdrop themes (free & Diamond unlocks).
   app.put('/api/pantheon/user/theme', PantheonThemes.setActive(prisma));

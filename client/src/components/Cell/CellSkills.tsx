@@ -1,11 +1,22 @@
-import { PANTHEON_SKILL_MAX_LEVEL, skillList } from '@labrute/core';
+import {
+  getCalculatedBrute,
+  PANTHEON_SKILL_MAX_LEVEL,
+  skillList,
+} from '@labrute/core';
 import { SkillName } from '@labrute/prisma';
 import {
   Box, Grid, PaperProps, useTheme,
 } from '@mui/material';
 import React, { useMemo, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { useAlert } from '../../hooks/useAlert';
+import { useAuth } from '../../hooks/useAuth';
 import { useBrute } from '../../hooks/useBrute';
+import { useConfirm } from '../../hooks/useConfirm';
+import { useServer } from '../../hooks/useServer';
+import { BrutePlaqueButton } from '../../pantheon/BrutePlaqueButton';
 import { SkillUpgradeDialog } from '../../pantheon/SkillUpgradeDialog';
+import { catchError } from '../../utils/catchError';
 import { PerkColor } from '../../utils/StatColor';
 import { SkillTooltip } from '../Brute/SkillTooltip';
 import { SkillIcon } from '../SkillIcon';
@@ -21,15 +32,32 @@ export const CellSkills = ({
   hoverSelectAscend?: boolean,
   selectedSkill?: SkillName | null,
 }) => {
-  const { brute, owner } = useBrute();
+  const { t } = useTranslation();
+
+  const {
+    brute, owner, updateBrute,
+  } = useBrute();
+
+  const { modifiers, updateData } = useAuth();
+  const Server = useServer();
+  const Alert = useAlert();
+  const Confirm = useConfirm();
   const theme = useTheme();
 
   const [hoveredSkill, setHoveredSkill] = useState<SkillName | null>(null);
   const [upgradeSkill, setUpgradeSkill] = useState<SkillName | null>(null);
+  const [resetting, setResetting] = useState(false);
 
   const randomSkill = useMemo(
     () => (brute && !hoverSelectAscend ? brute.randomSkill : null),
     [brute, hoverSelectAscend],
+  );
+
+  const hasUpgradedSkill = useMemo(
+    () => Boolean(
+      brute && skillList.some((skill) => (brute.skills[skill.name] ?? 0) > 1),
+    ),
+    [brute],
   );
 
   const getFilter = (skill: SkillName) => {
@@ -49,6 +77,41 @@ export const CellSkills = ({
   };
 
   const canOpenUpgrade = selectCallback === undefined && Boolean(owner);
+
+  const handleResetAllSkills = () => {
+    if (!brute || resetting) {
+      return;
+    }
+
+    Confirm.open(
+      t('pantheon.skills.resetAllTitle'),
+      t('pantheon.skills.resetAllConfirm'),
+      () => {
+        setResetting(true);
+
+        Server.Pantheon.resetSkills(brute.name).then((response) => {
+          const calculated = getCalculatedBrute(response.brute, modifiers);
+
+          updateBrute(calculated);
+          updateData((prev) => (prev ? {
+            ...prev,
+            gold: response.userGold,
+            brutes: prev.brutes.map((b) => (b.id === brute.id ? {
+              ...b,
+              ...calculated,
+            } : b)),
+          } : null));
+
+          Alert.open(
+            'success',
+            t('pantheon.skills.resetAllSuccess', { count: response.resetCount }),
+          );
+        }).catch(catchError(Alert)).finally(() => {
+          setResetting(false);
+        });
+      },
+    );
+  };
 
   const onSkillClick = (clicked: SkillName) => () => {
     const skillLevel = brute?.skills[clicked] ?? 0;
@@ -146,6 +209,22 @@ export const CellSkills = ({
           );
         })}
       </Grid>
+      {canOpenUpgrade && hasUpgradedSkill && (
+        <Box sx={{
+          mt: 1.25,
+          display: 'flex',
+          justifyContent: 'center',
+        }}>
+          <BrutePlaqueButton
+            variant="leather"
+            size="sm"
+            disabled={resetting}
+            onClick={handleResetAllSkills}
+          >
+            {t('pantheon.skills.resetAllBtn')}
+          </BrutePlaqueButton>
+        </Box>
+      )}
       <SkillUpgradeDialog
         open={Boolean(upgradeSkill)}
         onClose={() => setUpgradeSkill(null)}

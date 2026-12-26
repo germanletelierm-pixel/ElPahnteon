@@ -19,6 +19,7 @@ import { SkillIcon } from '../components/SkillIcon';
 import { useAlert } from '../hooks/useAlert';
 import { useAuth } from '../hooks/useAuth';
 import { useBrute } from '../hooks/useBrute';
+import { useConfirm } from '../hooks/useConfirm';
 import { useLanguage } from '../hooks/useLanguage';
 import { useServer } from '../hooks/useServer';
 import { catchError } from '../utils/catchError';
@@ -43,6 +44,7 @@ export const SkillUpgradeDialog = ({
   const localeKey = language === 'es' ? 'es' : 'en';
   const Server = useServer();
   const Alert = useAlert();
+  const Confirm = useConfirm();
   const { brute, updateBrute } = useBrute();
   const { modifiers, updateData } = useAuth();
   const [busy, setBusy] = useState(false);
@@ -97,6 +99,41 @@ export const SkillUpgradeDialog = ({
     } finally {
       setBusy(false);
     }
+  };
+
+  const handleResetSingle = () => {
+    if (busy || clamped <= 1) {
+      return;
+    }
+
+    Confirm.open(
+      t('pantheon.skills.resetSingleTitle'),
+      t('pantheon.skills.resetSingleConfirm', { skill: t(skillName) }),
+      () => {
+        setBusy(true);
+
+        Server.Pantheon.resetSkills(brute.name, skillName).then((response) => {
+          const calculated = getCalculatedBrute(response.brute, modifiers);
+
+          updateBrute(calculated);
+          updateData((prev) => (prev ? {
+            ...prev,
+            gold: response.userGold,
+            brutes: prev.brutes.map((b) => (b.id === brute.id ? {
+              ...b,
+              ...calculated,
+            } : b)),
+          } : null));
+
+          Alert.open(
+            'success',
+            t('pantheon.skills.resetSingleSuccess', { skill: t(skillName) }),
+          );
+        }).catch(catchError(Alert)).finally(() => {
+          setBusy(false);
+        });
+      },
+    );
   };
 
   return (
@@ -264,7 +301,17 @@ export const SkillUpgradeDialog = ({
           )}
         </Box>
 
-        <Stack direction="row" spacing={1.25} justifyContent="flex-end">
+        <Stack direction="row" spacing={1.25} justifyContent="flex-end" flexWrap="wrap">
+          {clamped > 1 && (
+            <BrutePlaqueButton
+              variant="forge"
+              size="sm"
+              disabled={busy}
+              onClick={handleResetSingle}
+            >
+              {t('pantheon.skills.resetSingleBtn')}
+            </BrutePlaqueButton>
+          )}
           <BrutePlaqueButton
             variant="parchment"
             size="sm"

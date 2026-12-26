@@ -6,6 +6,10 @@ export const PANTHEON_SKILL_MIN_LEVEL = 1;
 
 export const PANTHEON_SKILL_MAX_LEVEL = 3;
 
+export const PANTHEON_SKILLS_RESET_GOLD_COST = 1000;
+
+export const PANTHEON_SINGLE_SKILL_RESET_GOLD_COST = 350;
+
 export type BruteSkillProgressDTO = {
   skill: SkillName;
   level: number;
@@ -16,6 +20,19 @@ export type PantheonUpgradeSkillResponse = {
   level: number;
   maxLevel: number;
   goldCost: number;
+  userGold: number;
+  brute: ServerHookBrute;
+};
+
+export type PantheonResetSkillsRequest = {
+  skill?: SkillName;
+};
+
+export type PantheonResetSkillsResponse = {
+  resetCount: number;
+  skill: SkillName | null;
+  goldCost: number;
+  respecCostGold: number;
   userGold: number;
   brute: ServerHookBrute;
 };
