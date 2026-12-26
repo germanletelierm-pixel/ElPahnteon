@@ -25,6 +25,7 @@ export interface AnimationFighter extends Omit<Fighter, 'shield' | 'skills'> {
   stunned?: boolean;
   paralyzed?: boolean;
   divineAuraContainer?: PIXI.Container;
+  divineAuraSetTime?: (timeSec: number) => void;
   divineAegisContainer?: PIXI.Container;
   paralysisIndicator?: PIXI.Container;
   fierceBrute?: boolean;

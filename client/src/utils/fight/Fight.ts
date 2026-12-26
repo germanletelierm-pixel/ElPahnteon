@@ -21,6 +21,7 @@ import { syncPetHpBarOrientation, updatePetHpBar } from '../../pantheon/petVisua
 import { resetCritScreenShake, triggerCritScreenShake } from '../../pantheon/critShake';
 import {
   playDivineStatusVfx,
+  setDivineAuraPlaybackTime,
   syncDivineStatusVisuals,
 } from '../../pantheon/divineVfx';
 import { sound } from '@pixi/sound';
@@ -426,6 +427,10 @@ export class Fight {
       }
 
       syncDivineStatusVisuals(this.app, fighter, this.seeking);
+
+      if (!this.seeking) {
+        setDivineAuraPlaybackTime(fighter, this.stepCount * 0.25);
+      }
     }
 
     for (const fighter of this.fighters.filter((candidate) => candidate.HUDFocused)) {
@@ -3180,6 +3185,10 @@ export class Fight {
     if (step.dv === 'paralysisEnd') {
       fighter.paralyzed = false;
       syncDivineStatusVisuals(this.app, fighter, this.seeking);
+
+      if (!this.seeking) {
+        setDivineAuraPlaybackTime(fighter, this.stepCount * 0.25);
+      }
 
       if (!this.seeking) {
         playDivineStatusVfx(this.app, fighter, 'paralysisEnd', this.speed);

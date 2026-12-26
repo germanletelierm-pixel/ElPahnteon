@@ -1,11 +1,58 @@
 import { PantheonDivineVfx } from '@labrute/core';
 import type { GodName } from '@labrute/prisma';
 import {
-  Application, Container, Graphics, Text, Ticker,
+  AnimatedSprite, Application, Assets, Container, Graphics, Rectangle, Text, Texture, Ticker,
 } from 'pixi.js';
 import type { AnimationFighter } from '../utils/fight/utils/findFighter';
 import { getFightClock } from '../utils/fight/utils/FightClock';
 import { tween } from '../utils/fight/utils/tween';
+import {
+  getPantheonAuraSprite,
+  PantheonSpriteSheetGod,
+} from './auraSprites';
+
+const auraFramesCache = new Map<PantheonSpriteSheetGod, Promise<Texture[] | null>>();
+
+export const loadAuraSpriteFrames = (god: PantheonSpriteSheetGod): Promise<Texture[] | null> => {
+  const existing = auraFramesCache.get(god);
+
+  if (existing) {
+    return existing;
+  }
+
+  const spec = getPantheonAuraSprite(god);
+
+  if (!spec) {
+    return Promise.resolve(null);
+  }
+
+  const promise = Assets.load<Texture>(spec.src).then((baseTex) => {
+    const frames: Texture[] = [];
+
+    for (let i = 0; i < spec.frameCount; i += 1) {
+      frames.push(new Texture({
+        source: baseTex.source,
+        frame: new Rectangle(i * spec.frameWidth, 0, spec.frameWidth, spec.frameHeight),
+      }));
+    }
+
+    return frames;
+  }).catch(() => {
+    auraFramesCache.delete(god);
+
+    return null;
+  });
+
+  auraFramesCache.set(god, promise);
+
+  return promise;
+};
+
+export const setDivineAuraPlaybackTime = (fighter: AnimationFighter, timeSec: number): void => {
+  if (fighter.divineAuraSetTime) {
+    fighter.divineAuraSetTime(Math.max(0, timeSec));
+  }
+};
 
 export const ZEUS_BOLT_SEGMENTS = 7;
 
@@ -204,9 +251,15 @@ export const destroyDivineFighterVisuals = (fighter: AnimationFighter): void => 
 
   if (fighter.divineAuraContainer) {
     fighter.divineAuraContainer.removeFromParent();
-    fighter.divineAuraContainer.destroy({ children: true });
+    fighter.divineAuraContainer.destroy({
+      children: true,
+      texture: false,
+      textureSource: false,
+    });
     fighter.divineAuraContainer = undefined;
   }
+
+  fighter.divineAuraSetTime = undefined;
 
   if (fighter.divineAegisContainer) {
     fighter.divineAegisContainer.removeFromParent();
@@ -392,85 +445,6 @@ const drawGroundRuneRing = (
   }
 };
 
-const drawSaiyanKiMantle = (
-  graphic: Graphics,
-  style: GodAuraStyle,
-  elapsed: number,
-  baseHeight: number,
-  shining: boolean,
-): void => {
-  const height = Math.max(58, baseHeight * (shining ? 1.18 : 1.12));
-  const halfW = shining ? 34 : 30;
-  const flutter = 1 + (0.08 * Math.sin(elapsed * 8.5));
-  const pulse = 0.94 + (0.06 * Math.sin(elapsed * 5.2));
-  const sway = Math.sin(elapsed * 6.5) * 2.4;
-
-  const outerPts: number[] = [
-    -halfW * 0.72, -2,
-    -halfW * flutter, -height * 0.22,
-    -halfW * 0.78, -height * 0.32,
-    -halfW * 1.12 * flutter, -height * 0.56,
-    -halfW * 0.8, -height * 0.64,
-    -halfW * 0.94 * pulse, -height * 0.86,
-    -halfW * 0.48, -height * 0.82,
-    sway, -height * 1.08 * pulse,
-    halfW * 0.48, -height * 0.82,
-    halfW * 0.94 * pulse, -height * 0.86,
-    halfW * 0.8, -height * 0.64,
-    halfW * 1.12 * flutter, -height * 0.56,
-    halfW * 0.78, -height * 0.32,
-    halfW * flutter, -height * 0.22,
-    halfW * 0.72, -2,
-  ];
-
-  const innerScale = 0.74;
-
-  const innerPts = outerPts.map((coord, idx) => (
-    idx % 2 === 0 ? coord * innerScale : -2 + ((coord + 2) * innerScale)
-  ));
-
-  const outerAlpha = style.motif === 'flames' ? 0.5 : 0.36;
-  const coreColor = style.motif === 'lightning' ? 0xffffff : style.secondary;
-
-  graphic.poly(outerPts).fill({
-    color: style.primary,
-    alpha: outerAlpha,
-  }).stroke({
-    color: style.runeColor,
-    width: shining ? 2.1 : 1.5,
-    alpha: 0.72,
-  });
-
-  graphic.poly(innerPts).fill({
-    color: coreColor,
-    alpha: style.motif === 'flames' ? 0.34 : 0.22,
-  });
-
-  // Zeus adds thick crackling SSJ2 lightning arcs around torso and crown.
-  if (style.motif === 'lightning') {
-    const zig = Math.sin(elapsed * 22) > 0 ? 5 : -5;
-
-    graphic.moveTo(-halfW * 0.9, -height * 0.92)
-      .lineTo(-halfW * 0.6 + zig, -height * 0.62)
-      .lineTo(-halfW * 0.92, -height * 0.44)
-      .lineTo(-halfW * 0.55 - zig, -height * 0.14)
-      .stroke({
-        color: 0xffffff,
-        width: 2.2,
-        alpha: 0.86,
-      });
-    graphic.moveTo(halfW * 0.9, -height * 0.9)
-      .lineTo(halfW * 0.58 - zig, -height * 0.58)
-      .lineTo(halfW * 0.94, -height * 0.4)
-      .lineTo(halfW * 0.55 + zig, -height * 0.12)
-      .stroke({
-        color: 0xffffff,
-        width: 2.2,
-        alpha: 0.86,
-      });
-  }
-};
-
 const drawAuraParticles = (
   graphic: Graphics,
   style: GodAuraStyle,
@@ -483,10 +457,7 @@ const drawAuraParticles = (
 
   graphic.clear();
 
-  // Full-body Saiyan / Ki energy mantle layered strictly behind the original Brute sprite.
-  drawSaiyanKiMantle(graphic, style, elapsed, baseHeight, shining);
-
-  // Persistent god-specific backdrop shape behind original Brute sprite.
+  // Persistent god-specific backdrop shape behind original Brute sprite (clean Apollo solar halo).
   if (style.motif === 'sunbeams') {
     const cx = 0;
     const cy = -baseHeight * 0.62;
@@ -666,6 +637,7 @@ export const attachShiningDivineAura = (
 
   const style = getGodAuraStyle(auraGod);
   const shining = Boolean(fighter.divine?.shiningArmor);
+  const spriteSpec = getPantheonAuraSprite(auraGod);
   const aura = new Container();
   const groundRing = new Graphics();
   const particlesLayer = new Graphics();
@@ -679,6 +651,54 @@ export const attachShiningDivineAura = (
   aura.zIndex = -2;
 
   let elapsed = 0;
+  let animSprite: AnimatedSprite | null = null;
+  let spriteFrameCount = 1;
+
+  const syncSpriteFrameAndScale = () => {
+    if (!animSprite || !spriteSpec) {
+      return;
+    }
+
+    const frameIdx = Math.floor(elapsed * spriteSpec.fps) % spriteFrameCount;
+
+    animSprite.gotoAndStop(frameIdx);
+
+    const targetHeight = Math.max(122, fighter.animation.baseHeight * (shining ? 1.72 : 1.62));
+    const scaleMag = targetHeight / spriteSpec.frameHeight;
+    const signX = fighter.animation.container.scale.x < 0 ? -1 : 1;
+
+    animSprite.scale.set(scaleMag * signX, scaleMag);
+  };
+
+  if (spriteSpec) {
+    void loadAuraSpriteFrames(spriteSpec.god).then((frames) => {
+      if (
+        !frames
+        || frames.length === 0
+        || aura.destroyed
+        || fighter.animation.container.destroyed
+      ) {
+        return;
+      }
+
+      const sprite = new AnimatedSprite(frames);
+
+      sprite.autoUpdate = false;
+      sprite.loop = true;
+      sprite.anchor.set(0.5, spriteSpec.footAnchorRatio);
+      sprite.y = 0;
+      sprite.eventMode = 'none';
+
+      animSprite = sprite;
+      spriteFrameCount = frames.length;
+      aura.addChild(sprite);
+
+      // Hide procedural fallback once the official WebP spritesheet is ready.
+      groundRing.visible = false;
+      particlesLayer.visible = false;
+      syncSpriteFrameAndScale();
+    });
+  }
 
   const update = (ticker: Ticker) => {
     if (aura.destroyed || fighter.animation.container.destroyed) {
@@ -697,8 +717,24 @@ export const attachShiningDivineAura = (
 
     aura.visible = fighter.animation.seekPose.visible;
     elapsed += (Math.max(0, ticker.elapsedMS) / 1000) * currentSpeed;
-    drawGroundRuneRing(groundRing, style, elapsed, shining);
-    drawAuraParticles(particlesLayer, style, elapsed, fighter.animation.baseHeight, shining);
+
+    if (animSprite) {
+      syncSpriteFrameAndScale();
+    } else {
+      drawGroundRuneRing(groundRing, style, elapsed, shining);
+      drawAuraParticles(particlesLayer, style, elapsed, fighter.animation.baseHeight, shining);
+    }
+  };
+
+  fighter.divineAuraSetTime = (timeSec: number) => {
+    elapsed = Math.max(0, timeSec);
+
+    if (animSprite) {
+      syncSpriteFrameAndScale();
+    } else {
+      drawGroundRuneRing(groundRing, style, elapsed, shining);
+      drawAuraParticles(particlesLayer, style, elapsed, fighter.animation.baseHeight, shining);
+    }
   };
 
   aura.once('destroyed', () => {
