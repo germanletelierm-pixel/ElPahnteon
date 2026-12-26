@@ -333,20 +333,25 @@ const drawGroundRuneRing = (
     alpha: shining ? 0.88 : 0.62,
   });
 
-  // Hades adds underworld fissure lines beneath the feet.
+  // Hades projects a crisp 5-pointed death pentagram inside the ground ellipse.
   if (style.motif === 'wisps') {
-    for (let i = 0; i < 4; i += 1) {
-      const ang = (i * (Math.PI / 2)) + 0.3;
+    const starOrder = [0, 2, 4, 1, 3, 0];
+    const starPts: number[] = [];
 
-      graphic.moveTo(0, -2)
-        .lineTo(Math.cos(ang) * rxOuter * 0.6, -2 + (Math.sin(ang) * ryOuter * 0.6))
-        .lineTo(Math.cos(ang + 0.2) * rxOuter, -2 + (Math.sin(ang + 0.2) * ryOuter))
-        .stroke({
-          color: 0x0d0514,
-          width: 2.2,
-          alpha: 0.85,
-        });
+    for (const idx of starOrder) {
+      const ang = (-Math.PI / 2) + ((idx / 5) * Math.PI * 2);
+
+      starPts.push(
+        Math.cos(ang) * rxOuter * 0.85,
+        -2 + (Math.sin(ang) * ryOuter * 0.85),
+      );
     }
+
+    graphic.poly(starPts).stroke({
+      color: 0xe1bee7,
+      width: 1.8,
+      alpha: 0.92,
+    });
   }
 
   // Apollo adds a solar cross sigil on the arena floor.
@@ -387,6 +392,85 @@ const drawGroundRuneRing = (
   }
 };
 
+const drawSaiyanKiMantle = (
+  graphic: Graphics,
+  style: GodAuraStyle,
+  elapsed: number,
+  baseHeight: number,
+  shining: boolean,
+): void => {
+  const height = Math.max(58, baseHeight * (shining ? 1.18 : 1.12));
+  const halfW = shining ? 34 : 30;
+  const flutter = 1 + (0.08 * Math.sin(elapsed * 8.5));
+  const pulse = 0.94 + (0.06 * Math.sin(elapsed * 5.2));
+  const sway = Math.sin(elapsed * 6.5) * 2.4;
+
+  const outerPts: number[] = [
+    -halfW * 0.72, -2,
+    -halfW * flutter, -height * 0.22,
+    -halfW * 0.78, -height * 0.32,
+    -halfW * 1.12 * flutter, -height * 0.56,
+    -halfW * 0.8, -height * 0.64,
+    -halfW * 0.94 * pulse, -height * 0.86,
+    -halfW * 0.48, -height * 0.82,
+    sway, -height * 1.08 * pulse,
+    halfW * 0.48, -height * 0.82,
+    halfW * 0.94 * pulse, -height * 0.86,
+    halfW * 0.8, -height * 0.64,
+    halfW * 1.12 * flutter, -height * 0.56,
+    halfW * 0.78, -height * 0.32,
+    halfW * flutter, -height * 0.22,
+    halfW * 0.72, -2,
+  ];
+
+  const innerScale = 0.74;
+
+  const innerPts = outerPts.map((coord, idx) => (
+    idx % 2 === 0 ? coord * innerScale : -2 + ((coord + 2) * innerScale)
+  ));
+
+  const outerAlpha = style.motif === 'flames' ? 0.5 : 0.36;
+  const coreColor = style.motif === 'lightning' ? 0xffffff : style.secondary;
+
+  graphic.poly(outerPts).fill({
+    color: style.primary,
+    alpha: outerAlpha,
+  }).stroke({
+    color: style.runeColor,
+    width: shining ? 2.1 : 1.5,
+    alpha: 0.72,
+  });
+
+  graphic.poly(innerPts).fill({
+    color: coreColor,
+    alpha: style.motif === 'flames' ? 0.34 : 0.22,
+  });
+
+  // Zeus adds thick crackling SSJ2 lightning arcs around torso and crown.
+  if (style.motif === 'lightning') {
+    const zig = Math.sin(elapsed * 22) > 0 ? 5 : -5;
+
+    graphic.moveTo(-halfW * 0.9, -height * 0.92)
+      .lineTo(-halfW * 0.6 + zig, -height * 0.62)
+      .lineTo(-halfW * 0.92, -height * 0.44)
+      .lineTo(-halfW * 0.55 - zig, -height * 0.14)
+      .stroke({
+        color: 0xffffff,
+        width: 2.2,
+        alpha: 0.86,
+      });
+    graphic.moveTo(halfW * 0.9, -height * 0.9)
+      .lineTo(halfW * 0.58 - zig, -height * 0.58)
+      .lineTo(halfW * 0.94, -height * 0.4)
+      .lineTo(halfW * 0.55 + zig, -height * 0.12)
+      .stroke({
+        color: 0xffffff,
+        width: 2.2,
+        alpha: 0.86,
+      });
+  }
+};
+
 const drawAuraParticles = (
   graphic: Graphics,
   style: GodAuraStyle,
@@ -398,6 +482,9 @@ const drawAuraParticles = (
   const maxRise = Math.max(54, baseHeight * 1.04);
 
   graphic.clear();
+
+  // Full-body Saiyan / Ki energy mantle layered strictly behind the original Brute sprite.
+  drawSaiyanKiMantle(graphic, style, elapsed, baseHeight, shining);
 
   // Persistent god-specific backdrop shape behind original Brute sprite.
   if (style.motif === 'sunbeams') {
