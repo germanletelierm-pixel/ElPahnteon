@@ -1,5 +1,6 @@
 import {
   aggregatePantheonGodBonuses,
+  applyPantheonUniversalDamageReduction,
   BrutePantheonCombatProfile,
   getValidatedEquippedAura,
   PANTHEON_DIVINE_AURAS,
@@ -16,6 +17,24 @@ import type { DetailedFight, DetailedFighter } from '../utils/fight/generateFigh
 const getTempo = (speed: number) => 0.10 + (20 / Math.max(1, 10 + (speed * 1.5))) * 0.90;
 
 const pctMultiplier = (pct: number) => 1 + (pct / 100);
+
+/**
+ * Computes direct divine/elemental damage: applies caster Damage Bonus % and
+ * target Universal Damage Resistance % (+ Shining Divine Armor), strictly ignoring Armor.
+ */
+const computeDivineDirectDamage = (
+  rawDamage: number,
+  caster: DetailedFighter | null,
+  target: DetailedFighter,
+): number => {
+  let result = Math.max(1, Math.round(rawDamage));
+
+  if (caster?.pantheonDamageBonusPct && caster.pantheonDamageBonusPct > 0) {
+    result = Math.floor(result * pctMultiplier(caster.pantheonDamageBonusPct));
+  }
+
+  return applyPantheonUniversalDamageReduction(result, target);
+};
 
 const applyHealingBonus = (amount: number, target: DetailedFighter): number => {
   if (amount <= 0) {
@@ -309,19 +328,8 @@ export const applyDivineDamageModifiers = ({
     result = Math.floor(result * 1.2);
   }
 
-  // Aura damage resistance % (Poseidon +5%, Hades +4%).
-  if (opponent.pantheonDamageResistPct && opponent.pantheonDamageResistPct > 0) {
-    const resistFactor = Math.max(0.25, 1 - (opponent.pantheonDamageResistPct / 100));
-
-    result = Math.floor(result * resistFactor);
-  }
-
-  // Shining Divine Armor (Lv 1000, active only when not Fallen God).
-  if (opponent.shiningArmorActive) {
-    result = Math.floor(result * 0.9);
-  }
-
-  return Math.max(1, result);
+  // Universal damage resistance (Aura + Shining Divine Armor).
+  return applyPantheonUniversalDamageReduction(result, opponent);
 };
 
 /**
@@ -491,7 +499,13 @@ export const applyDivineOnHitEffects = ({
 
     if (Math.random() < hellfireChance) {
       const scaled = (fighter.strength * 0.38) + (fighter.agility * 0.3);
-      const fireDamage = Math.max(4, Math.round(scaled));
+
+      const fireDamage = computeDivineDirectDamage(
+        Math.max(4, Math.round(scaled)),
+        fighter,
+        opponent,
+      );
+
       const appliedDamage = Math.min(opponent.hp, fireDamage);
 
       opponent.hp -= appliedDamage;
@@ -532,7 +546,13 @@ export const applyDivineOnHitEffects = ({
 
     if (Math.random() < boltChance) {
       const scaled = (fighter.strength * 0.45) + (fighter.speed * 0.35);
-      const boltDamage = Math.max(4, Math.round(scaled));
+
+      const boltDamage = computeDivineDirectDamage(
+        Math.max(4, Math.round(scaled)),
+        fighter,
+        opponent,
+      );
+
       const appliedDamage = Math.min(opponent.hp, boltDamage);
 
       opponent.hp -= appliedDamage;
@@ -575,7 +595,13 @@ export const applyDivineOnHitEffects = ({
 
     if (Math.random() < beamChance) {
       const scaled = (fighter.strength * 0.36) + (fighter.speed * 0.34);
-      const beamDamage = Math.max(4, Math.round(scaled));
+
+      const beamDamage = computeDivineDirectDamage(
+        Math.max(4, Math.round(scaled)),
+        fighter,
+        opponent,
+      );
+
       const appliedDamage = Math.min(opponent.hp, beamDamage);
 
       opponent.hp -= appliedDamage;
@@ -622,7 +648,13 @@ export const applyDivineOnHitEffects = ({
 
     if (Math.random() < rootsChance) {
       const scaled = (fighter.strength * 0.3) + (fighter.maxHp * 0.035);
-      const rootsDamage = Math.max(4, Math.round(scaled));
+
+      const rootsDamage = computeDivineDirectDamage(
+        Math.max(4, Math.round(scaled)),
+        fighter,
+        opponent,
+      );
+
       const appliedDamage = Math.min(opponent.hp, rootsDamage);
 
       opponent.hp -= appliedDamage;
@@ -656,9 +688,10 @@ export const applyDivineOnHitEffects = ({
 
       if (livingEnemies.length > 0) {
         const scaled = (fighter.agility * 0.42) + (fighter.speed * 0.28);
-        const waveDamage = Math.max(4, Math.round(scaled));
+        const baseWave = Math.max(4, Math.round(scaled));
 
         for (const enemy of livingEnemies) {
+          const waveDamage = computeDivineDirectDamage(baseWave, fighter, enemy);
           const appliedDamage = Math.min(enemy.hp, waveDamage);
 
           if (appliedDamage <= 0) {
@@ -697,7 +730,13 @@ export const applyDivineOnHitEffects = ({
 
     if (Math.random() < counterChance) {
       const scaled = (opponent.strength * 0.35) + (opponent.speed * 0.3);
-      const boltDamage = Math.max(4, Math.round(scaled));
+
+      const boltDamage = computeDivineDirectDamage(
+        Math.max(4, Math.round(scaled)),
+        opponent,
+        fighter,
+      );
+
       const appliedDamage = Math.min(fighter.hp, boltDamage);
 
       fighter.hp -= appliedDamage;
@@ -738,9 +777,10 @@ export const applyDivineOnHitEffects = ({
       );
 
       const scaled = (opponent.agility * 0.45) + (opponent.speed * 0.25);
-      const waveDamage = Math.max(3, Math.round(scaled));
+      const baseWave = Math.max(3, Math.round(scaled));
 
       for (const enemy of livingEnemies) {
+        const waveDamage = computeDivineDirectDamage(baseWave, opponent, enemy);
         const appliedDamage = Math.min(enemy.hp, waveDamage);
 
         if (appliedDamage <= 0) {
@@ -804,7 +844,9 @@ export const tickDivineEndOfTurnEffects = ({
         Math.ceil(fighter.maxHp * perStackPct * fighter.aresBleedStacks),
       );
 
-      const bleedDamage = Math.min(fighter.hp, rawBleed);
+      // Bleed ignores Armor but is reduced by universal Damage Resistance %.
+      const resistedBleed = applyPantheonUniversalDamageReduction(rawBleed, fighter);
+      const bleedDamage = Math.min(fighter.hp, resistedBleed);
 
       fighter.hp -= bleedDamage;
       fightData.steps.push({

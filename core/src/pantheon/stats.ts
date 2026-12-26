@@ -1,0 +1,264 @@
+import type { GodName } from '@labrute/prisma';
+import { getValidatedEquippedAura, PANTHEON_DIVINE_AURAS } from './auras.js';
+import {
+  aggregatePantheonGodBonuses,
+  type BruteGodProgressDTO,
+  getGodProgressLevelsMap,
+  getGodUnlockedNodesMap,
+  PANTHEON_MAX_ARMOR_CAP,
+  PANTHEON_MAX_EVASION_CAP,
+} from './gods.js';
+import { getPantheonTitleById } from './titles.js';
+
+export type PantheonBaseStatsSnapshot = {
+  hpValue: number;
+  strengthValue: number;
+  agilityValue: number;
+  speedValue: number;
+};
+
+/**
+ * Equipment bonuses aggregated from equipped armor/amulet/ring items.
+ * Populated in F4-7; kept zero-safe here so F4-1 establishes one unified pipeline.
+ */
+export type PantheonGearBonusSummary = {
+  hpFlat: number;
+  strengthFlat: number;
+  agilityFlat: number;
+  speedFlat: number;
+  hpPct: number;
+  strengthPct: number;
+  agilityPct: number;
+  speedPct: number;
+  armorPct: number;
+  damagePct: number;
+  damageResistPct: number;
+  critChancePct: number;
+  evasionPct: number;
+  healingPct: number;
+};
+
+export type PantheonEquipmentStatInput = {
+  equipped?: boolean;
+  stats?: Partial<PantheonGearBonusSummary> | null;
+};
+
+export type PantheonBruteStatsContext = {
+  godProgress?: readonly Pick<BruteGodProgressDTO, 'god' | 'level' | 'unlockedNodeIds'>[] | null;
+  activeGod?: GodName | null;
+  equippedAura?: GodName | null;
+  isGodState?: boolean | null;
+  isFallenGod?: boolean | null;
+  supremeSkill?: string | null;
+  equippedTitle?: string | null;
+  equipmentItems?: readonly PantheonEquipmentStatInput[] | null;
+};
+
+export type PantheonComputedBruteStats = {
+  hpValue: number;
+  strengthValue: number;
+  agilityValue: number;
+  speedValue: number;
+  hpPct: number;
+  strengthPct: number;
+  agilityPct: number;
+  speedPct: number;
+  armorPct: number;
+  damageBonusPct: number;
+  damageResistPct: number;
+  healingBonusPct: number;
+  evasionPct: number;
+  critChancePct: number;
+  hasPantheonBonuses: boolean;
+};
+
+const pctMult = (pct: number): number => 1 + (pct / 100);
+
+export const emptyGearBonusSummary = (): PantheonGearBonusSummary => ({
+  hpFlat: 0,
+  strengthFlat: 0,
+  agilityFlat: 0,
+  speedFlat: 0,
+  hpPct: 0,
+  strengthPct: 0,
+  agilityPct: 0,
+  speedPct: 0,
+  armorPct: 0,
+  damagePct: 0,
+  damageResistPct: 0,
+  critChancePct: 0,
+  evasionPct: 0,
+  healingPct: 0,
+});
+
+export const aggregateEquippedGearBonuses = (
+  items?: readonly PantheonEquipmentStatInput[] | null,
+): PantheonGearBonusSummary => {
+  const total = emptyGearBonusSummary();
+
+  if (!items || items.length === 0) {
+    return total;
+  }
+
+  for (const item of items) {
+    if (!item.equipped || !item.stats) {
+      continue;
+    }
+
+    total.hpFlat += item.stats.hpFlat ?? 0;
+    total.strengthFlat += item.stats.strengthFlat ?? 0;
+    total.agilityFlat += item.stats.agilityFlat ?? 0;
+    total.speedFlat += item.stats.speedFlat ?? 0;
+    total.hpPct += item.stats.hpPct ?? 0;
+    total.strengthPct += item.stats.strengthPct ?? 0;
+    total.agilityPct += item.stats.agilityPct ?? 0;
+    total.speedPct += item.stats.speedPct ?? 0;
+    total.armorPct += item.stats.armorPct ?? 0;
+    total.damagePct += item.stats.damagePct ?? 0;
+    total.damageResistPct += item.stats.damageResistPct ?? 0;
+    total.critChancePct += item.stats.critChancePct ?? 0;
+    total.evasionPct += item.stats.evasionPct ?? 0;
+    total.healingPct += item.stats.healingPct ?? 0;
+  }
+
+  return total;
+};
+
+/**
+ * Single source of truth for displaying and validating a brute's real Pantheon stats
+ * (unlocked God nodes + Supreme/Shining Armor + validated Divine Aura + Title + Equipment).
+ *
+ * Legacy brutes with no Pantheon progression return the exact base stats unchanged.
+ */
+export const computePantheonBruteStats = (
+  base: PantheonBaseStatsSnapshot,
+  context: PantheonBruteStatsContext,
+): PantheonComputedBruteStats => {
+  const progressRows = context.godProgress ?? [];
+  const godLevels = getGodProgressLevelsMap(progressRows);
+  const godUnlockedNodes = getGodUnlockedNodesMap(progressRows);
+
+  const hasGodProgress = progressRows.some((row) => row.level > 0);
+  const godStateActive = Boolean(context.isGodState && !context.isFallenGod);
+  const auraGod = getValidatedEquippedAura(context.equippedAura, godLevels);
+  const titleDef = getPantheonTitleById(context.equippedTitle);
+  const gear = aggregateEquippedGearBonuses(context.equipmentItems);
+
+  const hasGear = (
+    gear.hpFlat !== 0
+    || gear.strengthFlat !== 0
+    || gear.agilityFlat !== 0
+    || gear.speedFlat !== 0
+    || gear.hpPct !== 0
+    || gear.strengthPct !== 0
+    || gear.agilityPct !== 0
+    || gear.speedPct !== 0
+    || gear.armorPct !== 0
+    || gear.damagePct !== 0
+    || gear.damageResistPct !== 0
+    || gear.critChancePct !== 0
+    || gear.evasionPct !== 0
+    || gear.healingPct !== 0
+  );
+
+  if (!hasGodProgress && !godStateActive && !auraGod && !titleDef && !hasGear) {
+    return {
+      hpValue: base.hpValue,
+      strengthValue: base.strengthValue,
+      agilityValue: base.agilityValue,
+      speedValue: base.speedValue,
+      hpPct: 0,
+      strengthPct: 0,
+      agilityPct: 0,
+      speedPct: 0,
+      armorPct: 0,
+      damageBonusPct: 0,
+      damageResistPct: 0,
+      healingBonusPct: 0,
+      evasionPct: 0,
+      critChancePct: 0,
+      hasPantheonBonuses: false,
+    };
+  }
+
+  const aggregated = aggregatePantheonGodBonuses(godLevels, {
+    isGodState: Boolean(context.isGodState),
+    isFallenGod: Boolean(context.isFallenGod),
+    supremeSkill: context.supremeSkill,
+    godUnlockedNodes,
+  });
+
+  const auraBonus = auraGod ? PANTHEON_DIVINE_AURAS[auraGod].bonusesPct : {};
+  const titleBonus = titleDef?.bonuses ?? {};
+
+  // Match combat order (divineCombat.ts -> titleCombat.ts) with flat gear added at base.
+  const baseHp = base.hpValue + gear.hpFlat;
+  const baseStrength = base.strengthValue + gear.strengthFlat;
+  const baseAgility = base.agilityValue + gear.agilityFlat;
+  const baseSpeed = base.speedValue + gear.speedFlat;
+
+  const divineHpPct = aggregated.bruteBonusesPct.hpPct + (auraBonus.hpPct ?? 0) + gear.hpPct;
+  const divineStrPct = aggregated.bruteBonusesPct.strengthPct + gear.strengthPct;
+
+  const divineAgiPct = aggregated.bruteBonusesPct.agilityPct
+    + (auraBonus.agilityPct ?? 0)
+    + gear.agilityPct;
+
+  const divineSpdPct = aggregated.bruteBonusesPct.speedPct + gear.speedPct;
+
+  let hpValue = Math.max(1, Math.round(baseHp * pctMult(divineHpPct)));
+  let strengthValue = Math.max(1, Math.round(baseStrength * pctMult(divineStrPct)));
+  let agilityValue = Math.max(1, Math.round(baseAgility * pctMult(divineAgiPct)));
+  let speedValue = Math.max(1, Math.round(baseSpeed * pctMult(divineSpdPct)));
+
+  if (titleBonus.hpPct) {
+    hpValue = Math.max(1, Math.round(hpValue * pctMult(titleBonus.hpPct)));
+  }
+
+  if (titleBonus.strengthPct) {
+    strengthValue = Math.max(1, Math.round(strengthValue * pctMult(titleBonus.strengthPct)));
+  }
+
+  if (titleBonus.agilityPct) {
+    agilityValue = Math.max(1, Math.round(agilityValue * pctMult(titleBonus.agilityPct)));
+  }
+
+  if (titleBonus.speedPct) {
+    speedValue = Math.max(1, Math.round(speedValue * pctMult(titleBonus.speedPct)));
+  }
+
+  const armorPct = Math.min(
+    PANTHEON_MAX_ARMOR_CAP * 100,
+    aggregated.bruteBonusesPct.armorPct
+      + (auraBonus.armorPct ?? 0)
+      + (titleBonus.armorPct ?? 0)
+      + gear.armorPct,
+  );
+
+  const evasionPct = Math.min(
+    PANTHEON_MAX_EVASION_CAP * 100,
+    aggregated.bruteBonusesPct.evasionPct + (auraBonus.evasionPct ?? 0) + gear.evasionPct,
+  );
+
+  const critChancePct = aggregated.bruteBonusesPct.critChancePct
+    + (titleBonus.critChancePct ?? 0)
+    + gear.critChancePct;
+
+  return {
+    hpValue,
+    strengthValue,
+    agilityValue,
+    speedValue,
+    hpPct: divineHpPct + (titleBonus.hpPct ?? 0),
+    strengthPct: divineStrPct + (titleBonus.strengthPct ?? 0),
+    agilityPct: divineAgiPct + (titleBonus.agilityPct ?? 0),
+    speedPct: divineSpdPct + (titleBonus.speedPct ?? 0),
+    armorPct,
+    damageBonusPct: (auraBonus.damagePct ?? 0) + gear.damagePct,
+    damageResistPct: (auraBonus.damageResistPct ?? 0) + gear.damageResistPct,
+    healingBonusPct: (auraBonus.healingPct ?? 0) + gear.healingPct,
+    evasionPct,
+    critChancePct,
+    hasPantheonBonuses: true,
+  };
+};

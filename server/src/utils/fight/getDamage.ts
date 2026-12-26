@@ -20,6 +20,9 @@ export const getDamage = (
   opponent: DetailedFighter,
   thrown?: Tiered<Weapon>,
   pantheonEnabled = false,
+  options?: {
+    ignoreArmor?: boolean;
+  },
 ) => {
   let base;
 
@@ -192,9 +195,10 @@ export const getDamage = (
     damage = Math.floor(damage * getFighterStat(chaos, fighter, FightStat.CRITICAL_DAMAGE));
   }
 
-  // Reduce damage with opponent's armor if not thrown
+  // Reduce damage with opponent's armor on physical non-thrown hits only.
+  // Armor is ignored by divine/elemental/piercing damage; Damage Resistance is universal.
   // Pantheon caps armor reduction at 65%; legacy keeps 90%.
-  if (!thrown) {
+  if (!thrown && !options?.ignoreArmor) {
     const maxArmorReduction = pantheonEnabled ? PANTHEON_MAX_ARMOR_CAP : 0.9;
 
     damage = Math.ceil(damage * (1 - Math.min(opponent.armor, maxArmorReduction)));

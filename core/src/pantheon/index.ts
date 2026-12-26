@@ -7,6 +7,7 @@ export * from './levelUp.js';
 export * from './missions.js';
 export * from './progression.js';
 export * from './ranked.js';
+export * from './stats.js';
 export * from './themes.js';
 export * from './titan.js';
 export * from './titles.js';

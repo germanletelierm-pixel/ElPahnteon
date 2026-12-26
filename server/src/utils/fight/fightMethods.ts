@@ -1,6 +1,7 @@
 
 import {
   AchievementsStore,
+  applyPantheonUniversalDamageReduction,
   ArriveStep,
   entries,
   ExtraTieredSkillData,
@@ -652,16 +653,30 @@ const registerHit = ({
       });
     }
 
-    const opponentDamage = actualDamage[opponent.index] ?? damage;
+    const rawOpponentDamage = actualDamage[opponent.index] ?? damage;
+
+    // Non-physical hit sources (poison, bomb, flashFlood, vampirism) ignore Armor
+    // and respect universal Damage Resistance % + Shining Divine Armor under Pantheon.
+    const resistsApplied = (
+      fightData.pantheon?.enabled
+      && (
+        source === 'poison'
+        || source === 'bomb'
+        || source === 'flashFlood'
+        || source === 'vampirism'
+      )
+    )
+      ? applyPantheonUniversalDamageReduction(rawOpponentDamage, opponent)
+      : rawOpponentDamage;
 
     const mitigatedDamage = fightData.pantheon?.enabled
       ? applyAthenaDivineShield({
         fightData,
         opponent,
-        damage: opponentDamage,
+        damage: resistsApplied,
         source,
       })
-      : opponentDamage;
+      : resistsApplied;
 
     actualDamage[opponent.index] = mitigatedDamage;
 

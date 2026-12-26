@@ -53,6 +53,7 @@ import {
   useColosseumSummary,
 } from '../pantheon/CellColosseumActivities';
 import { WeekendEventBanner } from '../pantheon/WeekendEventBanner';
+import { recalculateHookBrute } from '../pantheon/recalculateHookBrute';
 
 /**
  * CellView component
@@ -130,17 +131,13 @@ export const CellView = () => {
       godProgress: godState.progress,
     };
 
-    updateBrute((prev) => (prev ? {
-      ...prev,
-      ...patch,
-    } : null));
+    updateBrute((prev) => (prev ? recalculateHookBrute(prev, patch) : null));
 
     updateData((data) => (data ? {
       ...data,
-      brutes: data.brutes.map((b) => (b.id === bruteId ? {
-        ...b,
-        ...patch,
-      } : b)),
+      brutes: data.brutes.map((b) => (b.id === bruteId
+        ? recalculateHookBrute(b, patch)
+        : b)),
     } : null));
   }, [bruteId, updateBrute, updateData]);
 

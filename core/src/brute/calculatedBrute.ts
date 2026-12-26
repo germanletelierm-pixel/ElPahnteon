@@ -1,9 +1,15 @@
 import {
-  Brute, FightModifier, PetName, SkillName, WeaponName,
+  Brute, FightModifier, GodName, PetName, SkillName, WeaponName,
 } from '@labrute/prisma';
 import {
   CalculatedBrute, Modifiers, TieredPerks,
 } from '../types.js';
+import {
+  type BruteGodProgressDTO,
+  computePantheonBruteStats,
+  type PantheonBaseStatsSnapshot,
+  type PantheonEquipmentStatInput,
+} from '../pantheon/index.js';
 import { getTempWeapon } from './getTempWeapon.js';
 import { getTempSkill } from './getTempSkill.js';
 import { entries } from '../utils/index.js';
@@ -153,6 +159,45 @@ export const getCalculatedBrute = <T extends Pick<Brute, 'id' | 'weapons' | 'ski
     }
   }
 
+  // Apply unified Pantheon bonuses (God tree + Divine Aura + Title + Equipment)
+  // while keeping raw pre-Pantheon base values in `pantheonBaseStats`.
+  const pantheonBrute = brute as {
+    godProgress?: readonly Pick<BruteGodProgressDTO, 'god' | 'level' | 'unlockedNodeIds'>[] | null;
+    activeGod?: GodName | null;
+    equippedAura?: GodName | null;
+    isGodState?: boolean | null;
+    isFallenGod?: boolean | null;
+    supremeSkill?: string | null;
+    equippedTitle?: string | null;
+    equipmentItems?: readonly PantheonEquipmentStatInput[] | null;
+  };
+
+  const baseSnapshot: PantheonBaseStatsSnapshot = {
+    hpValue: calculatedBrute.hpValue,
+    strengthValue: calculatedBrute.strengthValue,
+    agilityValue: calculatedBrute.agilityValue,
+    speedValue: calculatedBrute.speedValue,
+  };
+
+  const computed = computePantheonBruteStats(baseSnapshot, {
+    godProgress: pantheonBrute.godProgress,
+    activeGod: pantheonBrute.activeGod,
+    equippedAura: pantheonBrute.equippedAura,
+    isGodState: pantheonBrute.isGodState,
+    isFallenGod: pantheonBrute.isFallenGod,
+    supremeSkill: pantheonBrute.supremeSkill,
+    equippedTitle: pantheonBrute.equippedTitle,
+    equipmentItems: pantheonBrute.equipmentItems,
+  });
+
+  if (computed.hasPantheonBonuses) {
+    calculatedBrute.pantheonBaseStats = baseSnapshot;
+    calculatedBrute.hpValue = computed.hpValue;
+    calculatedBrute.strengthValue = computed.strengthValue;
+    calculatedBrute.agilityValue = computed.agilityValue;
+    calculatedBrute.speedValue = computed.speedValue;
+  }
+
   return calculatedBrute;
 };
 
@@ -192,15 +237,25 @@ export const getPetsList = (brute: Pick<CalculatedBrute, 'pets'>) => {
   return pets;
 };
 
-export const getBruteToSave = <T extends Pick<CalculatedBrute, 'weapons' | 'skills' | 'pets'>>(
+export const getBruteToSave = <T extends Pick<CalculatedBrute, 'weapons' | 'skills' | 'pets' | 'pantheonBaseStats' | 'equipmentItems'>>(
   brute: T,
 ) => {
-  const bruteToSave: Omit<T, 'weapons' | 'skills' | 'pets'> & Pick<Brute, 'weapons' | 'skills' | 'pets'> = {
-    ...brute,
+  const {
+    pantheonBaseStats,
+    equipmentItems: _equipmentItems,
+    ...rest
+  } = brute;
+
+  const bruteToSave = {
+    ...rest,
     weapons: getWeaponsList(brute),
     skills: getSkillsList(brute),
     pets: getPetsList(brute),
-  };
+  } as Omit<T, 'weapons' | 'skills' | 'pets' | 'pantheonBaseStats' | 'equipmentItems'> & Pick<Brute, 'weapons' | 'skills' | 'pets'>;
+
+  if (pantheonBaseStats) {
+    Object.assign(bruteToSave, pantheonBaseStats);
+  }
 
   return bruteToSave;
 };

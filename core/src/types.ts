@@ -16,6 +16,10 @@ import {
 import { BruteRanking } from './constants.js';
 import type { BrutePetProgress } from './pantheon/combat.js';
 import type { BruteGodProgressDTO, PantheonDivineVfx } from './pantheon/gods.js';
+import type {
+  PantheonBaseStatsSnapshot,
+  PantheonEquipmentStatInput,
+} from './pantheon/stats.js';
 
 export { ClanPermission } from '@labrute/prisma';
 
@@ -1218,6 +1222,9 @@ export type TieredPerks = {
   pets: Partial<Record<PetName, number>>;
   brutePets?: BrutePetProgress[];
   godProgress?: BruteGodProgressDTO[];
+  /** Preserved raw pre-Pantheon stats so combat never double-applies God/Aura/Title bonuses. */
+  pantheonBaseStats?: PantheonBaseStatsSnapshot;
+  equipmentItems?: PantheonEquipmentStatInput[];
   /* Only used to display the random weapon differently in the brute cell */
   randomWeapon?: WeaponName;
   /* Only used to display the random skill differently in the brute cell */

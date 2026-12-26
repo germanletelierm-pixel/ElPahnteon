@@ -138,6 +138,37 @@ export const getPetVisualScale = (level: number): number => {
   return 1;
 };
 
+/**
+ * Universal damage mitigation (Damage Resistance % + Shining Divine Armor).
+ * Applies to ALL incoming damage types (physical, divine, elemental, poison, bleed, piercing).
+ * Strictly distinct from Armor (which reduces physical hits only).
+ */
+export const applyPantheonUniversalDamageReduction = (
+  damage: number,
+  target: {
+    pantheonDamageResistPct?: number;
+    shiningArmorActive?: boolean;
+  },
+): number => {
+  if (damage <= 0) {
+    return 0;
+  }
+
+  let result = damage;
+
+  if (target.pantheonDamageResistPct && target.pantheonDamageResistPct > 0) {
+    const resistFactor = Math.max(0.25, 1 - (target.pantheonDamageResistPct / 100));
+
+    result = Math.floor(result * resistFactor);
+  }
+
+  if (target.shiningArmorActive) {
+    result = Math.floor(result * 0.9);
+  }
+
+  return Math.max(1, result);
+};
+
 // Passive pet XP awarded to participating arena pets after each fight.
 export const getPetFightXpReward = (won: boolean): number => (
   won ? PANTHEON_PET_WIN_XP : PANTHEON_PET_LOSS_XP
@@ -253,7 +284,13 @@ export const calculatePantheonPetStats = ({
 }: {
   brute?: Pick<
     CalculatedBrute,
-    'hpValue' | 'strengthValue' | 'agilityValue' | 'speedValue' | 'skills' | 'equippedTitle'
+    'hpValue'
+    | 'strengthValue'
+    | 'agilityValue'
+    | 'speedValue'
+    | 'skills'
+    | 'equippedTitle'
+    | 'pantheonBaseStats'
   >;
   petName: PetName;
   tier?: number;
@@ -269,17 +306,20 @@ export const calculatePantheonPetStats = ({
     tier: safeTier,
   };
 
-  const ownerStats = brute ?? {
+  // Match getFighters.ts: scale pets from raw pre-Pantheon owner stats so bonuses apply once.
+  const rawOwner = brute?.pantheonBaseStats ?? brute;
+
+  const ownerStats = rawOwner ?? {
     hpValue: 100,
     strengthValue: 10,
     agilityValue: 10,
     speedValue: 10,
   };
 
-  const ownerSpeed = brute
+  const ownerSpeed = rawOwner
     ? Math.max(
       1,
-      Math.round(brute.speedValue * (1 + ((bonuses?.bruteBonusesPct.speedPct ?? 0) / 100))),
+      Math.round(rawOwner.speedValue * (1 + ((bonuses?.bruteBonusesPct.speedPct ?? 0) / 100))),
     )
     : 10;
 

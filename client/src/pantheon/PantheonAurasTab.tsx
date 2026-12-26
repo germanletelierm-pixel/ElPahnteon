@@ -106,6 +106,49 @@ export const PantheonAurasTab = ({
 
       <Box
         sx={{
+          p: 1.25,
+          mb: 2,
+          borderRadius: 2,
+          bgcolor: '#FBF1D6',
+          border: `1.5px solid ${PANTHEON_COLORS.slotBorder}`,
+          display: 'flex',
+          flexWrap: 'wrap',
+          gap: 1.5,
+          fontSize: 12.5,
+          color: PANTHEON_COLORS.textSecondary,
+        }}
+      >
+        <Typography
+          sx={{
+            fontSize: 12.5,
+            fontWeight: 700,
+            color: PANTHEON_COLORS.textPrimary,
+          }}
+        >
+          {t('pantheon.auras.armorVsResistTitle')}
+        </Typography>
+        <Typography
+          sx={{
+            fontSize: 12,
+            fontWeight: 600,
+            color: PANTHEON_COLORS.textSecondary,
+          }}
+        >
+          {t('pantheon.auras.armorRule')}
+        </Typography>
+        <Typography
+          sx={{
+            fontSize: 12,
+            fontWeight: 600,
+            color: PANTHEON_COLORS.textSecondary,
+          }}
+        >
+          {t('pantheon.auras.resistRule')}
+        </Typography>
+      </Box>
+
+      <Box
+        sx={{
           display: 'grid',
           gridTemplateColumns: {
             xs: '1fr',

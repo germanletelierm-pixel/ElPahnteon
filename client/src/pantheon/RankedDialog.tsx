@@ -37,6 +37,7 @@ import { useLanguage } from '../hooks/useLanguage';
 import { useServer } from '../hooks/useServer';
 import { catchError } from '../utils/catchError';
 import { PANTHEON_COLORS, PANTHEON_UI } from './pantheonUiTheme';
+import { recalculateHookBrute } from './recalculateHookBrute';
 
 export type RankedDialogProps = {
   open: boolean;
@@ -170,10 +171,19 @@ export const RankedDialog = ({
         },
       } : null));
 
-      updateBrute((prev) => (prev ? {
-        ...prev,
+      updateBrute((prev) => (prev ? recalculateHookBrute(prev, {
         equippedTitle: res.equippedTitle,
         unlockedTitles: res.unlockedTitles,
+      }) : null));
+
+      updateData((data) => (data ? {
+        ...data,
+        brutes: data.brutes.map((b) => (b.name === bruteName
+          ? recalculateHookBrute(b, {
+            equippedTitle: res.equippedTitle,
+            unlockedTitles: res.unlockedTitles,
+          })
+          : b)),
       } : null));
 
       Alert.open('success', t('pantheon.ranked.titleUpdated'));
