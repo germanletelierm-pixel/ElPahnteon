@@ -18,6 +18,10 @@ export type PantheonRankedDivisionDefinition = {
   bgColor: string;
   borderColor: string;
   winGold: number;
+  shieldImage: string;
+  headerGradient: string;
+  frameBorder: string;
+  accentGlow: string;
 };
 
 export const PANTHEON_RANKED_BASE_RATING = 1000;
@@ -37,6 +41,10 @@ export const PANTHEON_RANKED_DIVISIONS: readonly PantheonRankedDivisionDefinitio
     bgColor: '#8D5524',
     borderColor: '#5C3312',
     winGold: 15,
+    shieldImage: '/images/ranks/bronze.png',
+    headerGradient: 'linear-gradient(135deg, #4A2B15 0%, #734423 55%, #3B2010 100%)',
+    frameBorder: '#A66D3E',
+    accentGlow: 'rgba(205, 127, 50, 0.35)',
   },
   {
     id: 'silver',
@@ -50,6 +58,10 @@ export const PANTHEON_RANKED_DIVISIONS: readonly PantheonRankedDivisionDefinitio
     bgColor: '#B8C2CC',
     borderColor: '#6C757D',
     winGold: 20,
+    shieldImage: '/images/ranks/silver.png',
+    headerGradient: 'linear-gradient(135deg, #2D353C 0%, #586570 55%, #242B30 100%)',
+    frameBorder: '#AEB8C2',
+    accentGlow: 'rgba(192, 204, 216, 0.35)',
   },
   {
     id: 'gold',
@@ -63,6 +75,10 @@ export const PANTHEON_RANKED_DIVISIONS: readonly PantheonRankedDivisionDefinitio
     bgColor: '#F4C542',
     borderColor: '#A6780E',
     winGold: 25,
+    shieldImage: '/images/ranks/gold.png',
+    headerGradient: 'linear-gradient(135deg, #4A3206 0%, #8A5E0F 55%, #332104 100%)',
+    frameBorder: '#E5B83B',
+    accentGlow: 'rgba(244, 197, 66, 0.4)',
   },
   {
     id: 'platinum',
@@ -76,6 +92,10 @@ export const PANTHEON_RANKED_DIVISIONS: readonly PantheonRankedDivisionDefinitio
     bgColor: '#267C85',
     borderColor: '#134D54',
     winGold: 30,
+    shieldImage: '/images/ranks/platinum.png',
+    headerGradient: 'linear-gradient(135deg, #103238 0%, #1F636B 55%, #0B252A 100%)',
+    frameBorder: '#69C6CF',
+    accentGlow: 'rgba(72, 202, 214, 0.38)',
   },
   {
     id: 'diamond',
@@ -89,6 +109,10 @@ export const PANTHEON_RANKED_DIVISIONS: readonly PantheonRankedDivisionDefinitio
     bgColor: '#1E66C4',
     borderColor: '#0E3E82',
     winGold: 35,
+    shieldImage: '/images/ranks/diamond.png',
+    headerGradient: 'linear-gradient(135deg, #0D274C 0%, #19539B 55%, #081B36 100%)',
+    frameBorder: '#5CA9F5',
+    accentGlow: 'rgba(92, 169, 245, 0.42)',
   },
   {
     id: 'master',
@@ -102,6 +126,10 @@ export const PANTHEON_RANKED_DIVISIONS: readonly PantheonRankedDivisionDefinitio
     bgColor: '#6A1B9A',
     borderColor: '#3E0E5C',
     winGold: 40,
+    shieldImage: '/images/ranks/master.png',
+    headerGradient: 'linear-gradient(135deg, #2D0C44 0%, #631F8B 55%, #1D072D 100%)',
+    frameBorder: '#C77DFF',
+    accentGlow: 'rgba(186, 104, 200, 0.44)',
   },
   {
     id: 'god',
@@ -115,6 +143,10 @@ export const PANTHEON_RANKED_DIVISIONS: readonly PantheonRankedDivisionDefinitio
     bgColor: '#FFD54F',
     borderColor: '#B8331B',
     winGold: 45,
+    shieldImage: '/images/ranks/god.png',
+    headerGradient: 'linear-gradient(135deg, #3D2006 0%, #8C5B0A 45%, #4A190C 100%)',
+    frameBorder: '#FFD54F',
+    accentGlow: 'rgba(255, 213, 79, 0.5)',
   },
 ];
 

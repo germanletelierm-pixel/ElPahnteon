@@ -733,6 +733,7 @@
   "pantheon.hub.petStats.agility": "Agilidad",
   "pantheon.hub.petStats.speed": "Velocidad",
   "pantheon.hub.petStats.initiative": "Iniciativa",
+  "pantheon.hub.petStarBonus": "Estrellas: +{{hp}}% PV · +{{dmg}}% Ataque",
   "pantheon.levelUp.ascendPet": "Ascender Mascota (+1 ★)",
   "pantheon.levelUp.ascendPetStars": "★ {{current}} → ★ {{next}} / {{max}}",
   "pantheon.hub.upcomingPetsTitle": "Próximas Mascotas / Bestiario",

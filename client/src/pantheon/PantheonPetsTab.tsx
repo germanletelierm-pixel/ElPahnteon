@@ -2,13 +2,16 @@ import {
   BrutePetProgress,
   CalculatedBrute,
   calculatePantheonPetStats,
+  clampPetStars,
+  getPetStarMultipliers,
   getPetXpForNextLevel,
   PANTHEON_PET_MAX_LEVEL,
+  PANTHEON_PET_MAX_STARS,
   PantheonAggregatedBonuses,
 } from '@labrute/core';
 import type { PetName } from '@labrute/prisma';
 import {
-  AutoAwesome, Pets, Star,
+  AutoAwesome, Bolt, Favorite, FlashOn, Pets, Speed, Star, Whatshot,
 } from '@mui/icons-material';
 import {
   Box, Chip, LinearProgress, Stack, Typography,
@@ -18,20 +21,16 @@ import { useTranslation } from 'react-i18next';
 import { PetIllustrationSvg } from './PetIllustrationSvg';
 import { PANTHEON_COLORS } from './pantheonUiTheme';
 
-const getPetMilestoneStars = (level: number): number => {
-  if (level >= 45) {
-    return 3;
+const getPetBiomeBackground = (petName: PetName): string => {
+  if (petName === 'bear') {
+    return '/images/pets/bg_bear.png';
   }
 
-  if (level >= 30) {
-    return 2;
+  if (petName === 'panther') {
+    return '/images/pets/bg_panther.png';
   }
 
-  if (level >= 15) {
-    return 1;
-  }
-
-  return 0;
+  return '/images/pets/bg_dog.png';
 };
 
 type PantheonPetsTabProps = {
@@ -178,6 +177,7 @@ export const PantheonPetsTab = ({
               pet: petName,
               level: 1,
               xp: 0,
+              stars: 1,
             };
 
             const needed = getPetXpForNextLevel(entry.level);
@@ -186,7 +186,10 @@ export const PantheonPetsTab = ({
               ? 100
               : Math.min(100, Math.round((entry.xp / needed) * 100));
 
-            const milestoneStars = getPetMilestoneStars(entry.level);
+            const stars = clampPetStars(entry.stars ?? 1);
+            const starMult = getPetStarMultipliers(petName, stars);
+            const hpStarPct = Math.round((starMult.hp - 1) * 100);
+            const dmgStarPct = Math.round((starMult.damage - 1) * 100);
             const tier = brute?.pets[petName] ?? 1;
 
             const stats = calculatePantheonPetStats({
@@ -194,6 +197,7 @@ export const PantheonPetsTab = ({
               petName,
               tier,
               petLevel: entry.level,
+              petStars: stars,
               bonuses,
             });
 
@@ -203,30 +207,50 @@ export const PantheonPetsTab = ({
                 label: t('pantheon.hub.petStats.hp'),
                 value: stats.hp,
                 color: '#1E6B27',
+                icon: <Favorite sx={{
+                  fontSize: 13,
+                  color: '#2E7D32',
+                }} />,
               },
               {
                 key: 'attack',
                 label: t('pantheon.hub.petStats.attack'),
                 value: stats.attack,
                 color: '#9B1C1C',
+                icon: <Whatshot sx={{
+                  fontSize: 13,
+                  color: '#C62828',
+                }} />,
               },
               {
                 key: 'agility',
                 label: t('pantheon.hub.petStats.agility'),
                 value: stats.agility,
                 color: '#8B5A00',
+                icon: <FlashOn sx={{
+                  fontSize: 13,
+                  color: '#B8860B',
+                }} />,
               },
               {
                 key: 'speed',
                 label: t('pantheon.hub.petStats.speed'),
                 value: stats.speed,
                 color: '#0D47A1',
+                icon: <Speed sx={{
+                  fontSize: 13,
+                  color: '#1565C0',
+                }} />,
               },
               {
                 key: 'initiative',
                 label: t('pantheon.hub.petStats.initiative'),
                 value: stats.initiative,
                 color: '#4A148C',
+                icon: <Bolt sx={{
+                  fontSize: 13,
+                  color: '#6A1B9A',
+                }} />,
               },
             ];
 
@@ -237,16 +261,18 @@ export const PantheonPetsTab = ({
                   p: 1.5,
                   borderRadius: 2,
                   bgcolor: PANTHEON_COLORS.slotBg,
-                  border: `2.5px solid ${milestoneStars >= 3 ? '#B8860B' : PANTHEON_COLORS.slotBorder}`,
-                  boxShadow: '0 4px 12px rgba(43, 24, 14, 0.16)',
+                  border: `2.5px solid ${stars >= 15 ? '#B8860B' : PANTHEON_COLORS.slotBorder}`,
+                  boxShadow: stars >= 20
+                    ? '0 0 14px rgba(212, 160, 23, 0.4), 0 4px 12px rgba(43, 24, 14, 0.2)'
+                    : '0 4px 12px rgba(43, 24, 14, 0.16)',
                   display: 'flex',
                   flexDirection: 'column',
-                  gap: 1.25,
+                  gap: 1.15,
                 }}
               >
-                {/* Header: Generic name + discreet stars + Lv X/50 */}
+                {/* Header: Generic name + ★ X/20 Ascension badge + Lv X/50 */}
                 <Stack direction="row" justifyContent="space-between" alignItems="center" spacing={1}>
-                  <Stack direction="row" spacing={0.5} alignItems="center">
+                  <Stack direction="row" spacing={0.65} alignItems="center">
                     <Typography sx={{
                       fontWeight: 900,
                       fontSize: 16.5,
@@ -254,19 +280,22 @@ export const PantheonPetsTab = ({
                     }}>
                       {t(petName)}
                     </Typography>
-                    {milestoneStars > 0 && (
-                      <Stack direction="row" spacing={0.15} alignItems="center">
-                        {Array.from({ length: milestoneStars }).map((_, idx) => (
-                          <Star
-                            key={idx}
-                            sx={{
-                              fontSize: 15,
-                              color: '#D4A017',
-                            }}
-                          />
-                        ))}
-                      </Stack>
-                    )}
+                    <Chip
+                      size="small"
+                      icon={<Star sx={{
+                        fontSize: '14px !important',
+                        color: '#FFD54F !important',
+                      }} />}
+                      label={`${stars}/${PANTHEON_PET_MAX_STARS}`}
+                      sx={{
+                        height: 22,
+                        bgcolor: '#3E2723',
+                        color: '#FFD54F',
+                        border: '1.5px solid #D4A017',
+                        fontWeight: 900,
+                        fontSize: 11.5,
+                      }}
+                    />
                   </Stack>
                   <Chip
                     size="small"
@@ -282,11 +311,11 @@ export const PantheonPetsTab = ({
                   />
                 </Stack>
 
-                {/* Dark arena pedestal with authentic full vector sprite */}
+                {/* Official natural habitat biome header with contact shadow */}
                 <Box
                   sx={{
                     position: 'relative',
-                    height: 152,
+                    height: 164,
                     borderRadius: '10px',
                     border: `2.5px solid ${PANTHEON_COLORS.wood}`,
                     overflow: 'hidden',
@@ -294,23 +323,34 @@ export const PantheonPetsTab = ({
                     alignItems: 'flex-end',
                     justifyContent: 'center',
                     pb: 1.5,
-                    background: 'radial-gradient(circle at 50% 62%, #433020 0%, #241810 70%, #140D08 100%)',
-                    boxShadow: 'inset 0 0 18px rgba(0, 0, 0, 0.72)',
+                    backgroundImage: `url(${getPetBiomeBackground(petName)})`,
+                    backgroundSize: 'cover',
+                    backgroundPosition: 'center',
+                    boxShadow: 'inset 0 0 18px rgba(0, 0, 0, 0.38)',
                   }}
                 >
                   <Box
                     aria-hidden="true"
                     sx={{
                       position: 'absolute',
-                      bottom: 10,
+                      inset: 0,
+                      background: 'linear-gradient(180deg, rgba(0,0,0,0.06) 0%, rgba(0,0,0,0.22) 100%)',
+                      pointerEvents: 'none',
+                    }}
+                  />
+                  {/* Soft contact shadow beneath pet paws */}
+                  <Box
+                    aria-hidden="true"
+                    sx={{
+                      position: 'absolute',
+                      bottom: 12,
                       left: '50%',
                       transform: 'translateX(-50%)',
-                      width: 146,
-                      height: 26,
+                      width: 118,
+                      height: 18,
                       borderRadius: '50%',
-                      background: 'radial-gradient(ellipse, #6B4D30 0%, #3E2A19 65%, rgba(20,13,8,0) 100%)',
-                      border: '1px solid rgba(196, 154, 69, 0.25)',
-                      zIndex: 0,
+                      background: 'radial-gradient(ellipse, rgba(0,0,0,0.58) 0%, rgba(0,0,0,0) 75%)',
+                      zIndex: 1,
                     }}
                   />
                   <Box sx={{
@@ -319,13 +359,40 @@ export const PantheonPetsTab = ({
                     display: 'flex',
                     alignItems: 'flex-end',
                     justifyContent: 'center',
+                    filter: 'drop-shadow(0 4px 6px rgba(0,0,0,0.45))',
                   }}>
-                    <PetIllustrationSvg pet={petName} size={110} />
+                    <PetIllustrationSvg pet={petName} size={114} />
                   </Box>
                 </Box>
 
-                {/* Clean XP progress bar */}
+                {/* Star bonus summary + clean XP progress bar */}
                 <Box>
+                  <Stack
+                    direction="row"
+                    justifyContent="space-between"
+                    alignItems="center"
+                    sx={{ mb: 0.4 }}
+                  >
+                    <Typography sx={{
+                      fontSize: 11,
+                      fontWeight: 800,
+                      color: '#7A4924',
+                    }}>
+                      {t('pantheon.hub.petStarBonus', {
+                        hp: hpStarPct,
+                        dmg: dmgStarPct,
+                      })}
+                    </Typography>
+                    <Typography sx={{
+                      fontSize: 11,
+                      fontWeight: 700,
+                      color: PANTHEON_COLORS.textSecondary,
+                    }}>
+                      {entry.level >= PANTHEON_PET_MAX_LEVEL
+                        ? 'MAX'
+                        : `${entry.xp} / ${needed} XP`}
+                    </Typography>
+                  </Stack>
                   <LinearProgress
                     variant="determinate"
                     value={pct}
@@ -339,47 +406,49 @@ export const PantheonPetsTab = ({
                       },
                     }}
                   />
-                  <Typography sx={{
-                    mt: 0.35,
-                    fontSize: 11.5,
-                    fontWeight: 700,
-                    color: PANTHEON_COLORS.textSecondary,
-                    textAlign: 'right',
-                  }}>
-                    {entry.level >= PANTHEON_PET_MAX_LEVEL
-                      ? 'MAX'
-                      : `${entry.xp} / ${needed} XP`}
-                  </Typography>
                 </Box>
 
-                {/* Real calculated combat stats panel (5 stats) */}
+                {/* 5 sculpted combat stat tiles */}
                 <Box
                   sx={{
-                    p: 1,
-                    borderRadius: 1.5,
-                    bgcolor: '#FBF1D6',
-                    border: `1.5px solid ${PANTHEON_COLORS.slotBorder}`,
                     display: 'grid',
                     gridTemplateColumns: 'repeat(5, minmax(0, 1fr))',
-                    gap: 0.5,
+                    gap: 0.6,
                     textAlign: 'center',
                   }}
                 >
                   {statItems.map((item) => (
-                    <Box key={item.key}>
+                    <Box
+                      key={item.key}
+                      sx={{
+                        px: 0.35,
+                        py: 0.65,
+                        borderRadius: 1.25,
+                        bgcolor: '#FBF1D6',
+                        border: `1.5px solid ${PANTHEON_COLORS.slotBorder}`,
+                        boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.65), 0 2px 3px rgba(43,24,14,0.12)',
+                      }}
+                    >
+                      <Box sx={{
+                        display: 'flex',
+                        justifyContent: 'center',
+                        mb: 0.15,
+                      }}>
+                        {item.icon}
+                      </Box>
                       <Typography sx={{
-                        fontSize: 10.5,
-                        fontWeight: 700,
+                        fontSize: 9.5,
+                        fontWeight: 800,
                         color: PANTHEON_COLORS.textSecondary,
-                        lineHeight: 1.15,
+                        lineHeight: 1.1,
                       }}>
                         {item.label}
                       </Typography>
                       <Typography sx={{
-                        fontSize: 14,
+                        fontSize: 13.5,
                         fontWeight: 900,
                         color: item.color,
-                        mt: 0.25,
+                        mt: 0.2,
                       }}>
                         {item.value}
                       </Typography>

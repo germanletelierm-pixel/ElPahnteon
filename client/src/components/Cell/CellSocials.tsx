@@ -101,165 +101,294 @@ export const CellSocials = ({
     }
   };
 
+  const division = !brute?.eventId
+    ? getPantheonRankedDivision(brute?.rankedRating ?? 1000)
+    : null;
+
+  const activeTitle = !brute?.eventId
+    ? getPantheonTitleById(brute?.equippedTitle)
+    : null;
+
   return brute && (
     <Paper sx={{
       position: 'relative',
+      overflow: 'visible',
+      p: division ? 1.5 : undefined,
+      background: division ? division.headerGradient : undefined,
+      border: division ? `2.5px solid ${division.frameBorder}` : undefined,
+      boxShadow: division
+        ? `0 6px 18px ${division.accentGlow}, inset 0 1px 0 rgba(255,255,255,0.18)`
+        : undefined,
       ...sx,
     }} {...rest}>
-      <Grid container spacing={1}>
-        <Grid item xs={smallScreen ? 12 : 6}>
-          {/* No achievements for bots */}
-          {brute.userId && (
-            <Tooltip title={t('achievements')}>
-              <Link
-                to={`/${brute.name}/achievements`}
-                sx={{ mr: 1 }}
-              >
-                <MilitaryTech color="warning" />
-              </Link>
-            </Tooltip>
-          )}
-          {/* No destiny for bots */}
-          {brute.userId ? (
-            <Tooltip title={`${t('destinyOf')} ${brute.name}`}>
-              <Link
-                to={`/${brute.name}/destiny`}
-                sx={{ mr: 1 }}
-              >
-                <AccountTree color="success" />
-              </Link>
-            </Tooltip>
-          ) : (
-            <Tooltip title={t('bot')}>
-              <SmartToy sx={{ mr: 1 }} color="warning" />
-            </Tooltip>
-          )}
-          <Text h2 smallCaps sx={{ display: 'inline-block' }}>{brute.name}</Text>
-          {!brute.eventId && (() => {
-            const division = getPantheonRankedDivision(brute.rankedRating ?? 1000);
-            const activeTitle = getPantheonTitleById(brute.equippedTitle);
-
-            return (
-              <Stack
-                direction="row"
-                spacing={0.5}
-                flexWrap="wrap"
-                useFlexGap
-                sx={{ mt: 0.4 }}
-              >
-                <Chip
-                  size="small"
-                  icon={<EmojiEvents sx={{
-                    fontSize: '13px !important',
-                    color: `${division.color} !important`,
-                  }} />}
-                  label={`${division.name[localeKey]} · ${brute.rankedRating ?? 1000}`}
-                  sx={{
-                    height: 20,
-                    fontSize: 10.5,
-                    fontWeight: 800,
-                    bgcolor: division.bgColor,
-                    color: division.color,
-                    border: `1.5px solid ${division.borderColor}`,
-                  }}
-                />
-                {activeTitle && (
-                  <Tooltip title={activeTitle.bonusSummary[localeKey]}>
-                    <Chip
-                      size="small"
-                      label={activeTitle.name[localeKey]}
-                      sx={{
-                        height: 20,
-                        fontSize: 10.5,
-                        fontWeight: 800,
-                        bgcolor: activeTitle.badgeColor,
-                        color: '#FFF8E7',
-                        border: '1px solid #3D220E',
-                      }}
-                    />
-                  </Tooltip>
-                )}
-              </Stack>
-            );
-          })()}
-          <Box>
-            {brute.user && (
-              <>
-                {user?.moderator && (
-                  <Tooltip title={t('copyUserId')}>
-                    <IconButton size="small" onClick={copyUserId}>
-                      <CopyAll color="primary" />
-                    </IconButton>
-                  </Tooltip>
-                )}
-                <Button
-                  component={RouterLink}
-                  to={`/user/${brute.user.id}`}
-                  size="small"
-                  startIcon={<Person fontSize="small" />}
-                  color="secondary"
-                >
-                  <Text smallCaps subtitle2>{brute.user.name}</Text>
-                  <ActivityStatus user={brute.user} sx={{
-                    fontSize: 10,
-                    ml: 0.5,
-                  }} />
-                </Button>
-              </>
+      <Grid container spacing={1.25} alignItems="center">
+        <Grid item xs={smallScreen ? 12 : 6.5}>
+          <Stack direction="row" spacing={1.25} alignItems="center">
+            {division && (
+              <Box
+                component="img"
+                src={division.shieldImage}
+                alt={division.name[localeKey]}
+                sx={{
+                  width: smallScreen ? 52 : 66,
+                  height: smallScreen ? 52 : 66,
+                  objectFit: 'contain',
+                  flexShrink: 0,
+                  filter: `drop-shadow(0 4px 10px ${division.accentGlow})`,
+                }}
+              />
             )}
-          </Box>
+            <Box sx={{ minWidth: 0 }}>
+              <Stack direction="row" spacing={0.5} alignItems="center" flexWrap="wrap">
+                {/* No achievements for bots */}
+                {brute.userId && (
+                  <Tooltip title={t('achievements')}>
+                    <Link
+                      to={`/${brute.name}/achievements`}
+                      sx={{ display: 'inline-flex' }}
+                    >
+                      <MilitaryTech sx={{ color: division ? '#FFD54F' : 'warning.main' }} />
+                    </Link>
+                  </Tooltip>
+                )}
+                {/* No destiny for bots */}
+                {brute.userId ? (
+                  <Tooltip title={`${t('destinyOf')} ${brute.name}`}>
+                    <Link
+                      to={`/${brute.name}/destiny`}
+                      sx={{ display: 'inline-flex' }}
+                    >
+                      <AccountTree sx={{ color: division ? '#A5D6A7' : 'success.main' }} />
+                    </Link>
+                  </Tooltip>
+                ) : (
+                  <Tooltip title={t('bot')}>
+                    <SmartToy sx={{ color: '#FFD54F' }} />
+                  </Tooltip>
+                )}
+                <Text
+                  h2
+                  smallCaps
+                  sx={{
+                    display: 'inline-block',
+                    color: division ? '#FFF8E7' : undefined,
+                    textShadow: division ? '0 2px 4px rgba(0,0,0,0.65)' : undefined,
+                    lineHeight: 1.05,
+                  }}
+                >
+                  {brute.name}
+                </Text>
+              </Stack>
+
+              {division && (
+                <Stack
+                  direction="row"
+                  spacing={0.6}
+                  flexWrap="wrap"
+                  useFlexGap
+                  alignItems="center"
+                  sx={{ mt: 0.4 }}
+                >
+                  <Chip
+                    size="small"
+                    icon={<EmojiEvents sx={{
+                      fontSize: '13px !important',
+                      color: `${division.color} !important`,
+                    }} />}
+                    label={`${division.name[localeKey]} · ${brute.rankedRating ?? 1000}`}
+                    sx={{
+                      height: 21,
+                      fontSize: 11,
+                      fontWeight: 900,
+                      bgcolor: division.bgColor,
+                      color: division.color,
+                      border: `1.5px solid ${division.frameBorder}`,
+                    }}
+                  />
+                  {activeTitle && (
+                    <Tooltip title={activeTitle.bonusSummary[localeKey]}>
+                      <Chip
+                        size="small"
+                        label={activeTitle.name[localeKey]}
+                        sx={{
+                          height: 21,
+                          fontSize: 10.5,
+                          fontWeight: 800,
+                          bgcolor: activeTitle.badgeColor,
+                          color: '#FFF8E7',
+                          border: '1px solid #FFE082',
+                        }}
+                      />
+                    </Tooltip>
+                  )}
+                </Stack>
+              )}
+
+              <Box sx={{ mt: 0.35 }}>
+                {brute.user && (
+                  <>
+                    {user?.moderator && (
+                      <Tooltip title={t('copyUserId')}>
+                        <IconButton size="small" onClick={copyUserId} sx={{ p: 0.25 }}>
+                          <CopyAll sx={{ color: division ? '#FFE082' : 'primary.main' }} />
+                        </IconButton>
+                      </Tooltip>
+                    )}
+                    <Button
+                      component={RouterLink}
+                      to={`/user/${brute.user.id}`}
+                      size="small"
+                      startIcon={<Person fontSize="small" />}
+                      sx={{
+                        p: 0.25,
+                        color: division ? '#F6E7C1' : 'secondary.main',
+                        textTransform: 'none',
+                      }}
+                    >
+                      <Text
+                        smallCaps
+                        subtitle2
+                        sx={{ color: division ? '#F6E7C1' : undefined }}
+                      >
+                        {brute.user.name}
+                      </Text>
+                      <ActivityStatus user={brute.user} sx={{
+                        fontSize: 10,
+                        ml: 0.5,
+                      }} />
+                    </Button>
+                  </>
+                )}
+              </Box>
+            </Box>
+          </Stack>
         </Grid>
         <Grid
           item
-          xs={smallScreen ? 12 : 6}
-          sx={{ pr: owner && !smallScreen ? 10 : 0 }}
+          xs={smallScreen ? 12 : 5.5}
+          sx={{ pr: owner && !smallScreen ? 11 : 0 }}
         >
-          <Grid container>
+          <Grid container spacing={0.65}>
             {!!brute.master && (
               <Grid item xs={6}>
-                <Text bold color="secondary" component="span">{t('master')}: </Text>
-                <Text bold component="span"><Link to={`/${brute.master.name}/cell`}>{brute.master.name}</Link></Text>
+                <Box sx={division ? {
+                  px: 0.85,
+                  py: 0.4,
+                  borderRadius: 1,
+                  bgcolor: 'rgba(15, 10, 5, 0.48)',
+                  border: '1px solid rgba(255, 224, 130, 0.28)',
+                } : undefined}>
+                  <Text
+                    bold
+                    component="span"
+                    sx={{ color: division ? '#FFE082' : 'secondary.main' }}
+                  >
+                    {t('master')}:{' '}
+                  </Text>
+                  <Text bold component="span">
+                    <Link
+                      to={`/${brute.master.name}/cell`}
+                      sx={{ color: division ? '#FFF8E7' : undefined }}
+                    >
+                      {brute.master.name}
+                    </Link>
+                  </Text>
+                </Box>
               </Grid>
             )}
             <Grid item xs={6}>
               <Tooltip title={t('rankingUpdatedDaily')}>
-                <Link to={`/${brute.name}/ranking/${brute.eventId ? -1 : brute.ranking}`}>
-                  <Text bold color="secondary" component="span">{t('ranking')}: </Text>
-                  <Text bold component="span">
-                    {ranking || 'NA'}
-                  </Text>
-                </Link>
+                <Box sx={division ? {
+                  px: 0.85,
+                  py: 0.4,
+                  borderRadius: 1,
+                  bgcolor: 'rgba(15, 10, 5, 0.48)',
+                  border: '1px solid rgba(255, 224, 130, 0.28)',
+                } : undefined}>
+                  <Link to={`/${brute.name}/ranking/${brute.eventId ? -1 : brute.ranking}`}>
+                    <Text
+                      bold
+                      component="span"
+                      sx={{ color: division ? '#FFE082' : 'secondary.main' }}
+                    >
+                      {t('ranking')}:{' '}
+                    </Text>
+                    <Text bold component="span" sx={{ color: division ? '#FFF8E7' : undefined }}>
+                      {ranking || 'NA'}
+                    </Text>
+                  </Link>
+                </Box>
               </Tooltip>
             </Grid>
             <Grid item xs={6}>
-              <Text bold color="secondary" component="span">{t('winrate')}: </Text>
               <Tooltip title={t('wins-losses', {
                 wins: brute.victories,
                 losses: brute.losses,
               })}>
-                <Text bold component="span">
-                  {getBruteWinrate(brute)}
-                </Text>
+                <Box sx={division ? {
+                  px: 0.85,
+                  py: 0.4,
+                  borderRadius: 1,
+                  bgcolor: 'rgba(15, 10, 5, 0.48)',
+                  border: '1px solid rgba(255, 224, 130, 0.28)',
+                } : undefined}>
+                  <Text
+                    bold
+                    component="span"
+                    sx={{ color: division ? '#FFE082' : 'secondary.main' }}
+                  >
+                    {t('winrate')}:{' '}
+                  </Text>
+                  <Text bold component="span" sx={{ color: division ? '#FFF8E7' : undefined }}>
+                    {getBruteWinrate(brute)}
+                  </Text>
+                </Box>
               </Tooltip>
             </Grid>
             <Grid item xs={6}>
               <Tooltip title={t('created', { date: dayjs.utc(brute.createdAt).format('LLL') })}>
-                <Text bold component="span">
-                  <Today color="secondary" sx={{
-                    verticalAlign: 'middle',
-                    mr: 0.5,
-                  }} />
-                  {dayjs.utc(brute.createdAt).fromNow()}
-                </Text>
+                <Box sx={division ? {
+                  px: 0.85,
+                  py: 0.4,
+                  borderRadius: 1,
+                  bgcolor: 'rgba(15, 10, 5, 0.48)',
+                  border: '1px solid rgba(255, 224, 130, 0.28)',
+                } : undefined}>
+                  <Text bold component="span" sx={{ color: division ? '#FFF8E7' : undefined }}>
+                    <Today sx={{
+                      verticalAlign: 'middle',
+                      mr: 0.5,
+                      fontSize: 16,
+                      color: division ? '#FFE082' : 'secondary.main',
+                    }} />
+                    {dayjs.utc(brute.createdAt).fromNow()}
+                  </Text>
+                </Box>
               </Tooltip>
             </Grid>
             {!!brute.pupilsCount && (
               <Grid item xs={6}>
-                <Link to={`/${brute.name}/dojo`}>
-                  <Text bold color="secondary" component="span">{t('pupils')}: </Text>
-                  <Text bold component="span">{brute.pupilsCount}</Text>
-                  <DojoRankIcon pupilsCount={brute.pupilsCount} sx={{ ml: 0.5 }} />
-                </Link>
+                <Box sx={division ? {
+                  px: 0.85,
+                  py: 0.4,
+                  borderRadius: 1,
+                  bgcolor: 'rgba(15, 10, 5, 0.48)',
+                  border: '1px solid rgba(255, 224, 130, 0.28)',
+                } : undefined}>
+                  <Link to={`/${brute.name}/dojo`}>
+                    <Text
+                      bold
+                      component="span"
+                      sx={{ color: division ? '#FFE082' : 'secondary.main' }}
+                    >
+                      {t('pupils')}:{' '}
+                    </Text>
+                    <Text bold component="span" sx={{ color: division ? '#FFF8E7' : undefined }}>
+                      {brute.pupilsCount}
+                    </Text>
+                    <DojoRankIcon pupilsCount={brute.pupilsCount} sx={{ ml: 0.5 }} />
+                  </Link>
+                </Box>
               </Grid>
             )}
           </Grid>

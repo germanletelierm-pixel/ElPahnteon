@@ -2,6 +2,7 @@ import {
   BrutesGetOpponentsResponse,
   getCalculatedBrute,
   getFightsLeft,
+  getPantheonRankedDivision,
   getXPNeeded,
   PANTHEON_FIGHT_COOLDOWN_MS,
 } from '@labrute/core';
@@ -316,21 +317,46 @@ export const ArenaView = () => {
               <Grid item xs={12} md={5.6}>
                 {loading ? <Loader height={346} /> : (
                   <Grid container spacing={1} mb={3}>
-                    {opponents.map((opponent) => (
-                      <Grid item key={opponent.name} xs={12} sm={6}>
-                        <BruteButton
-                          brute={opponent}
-                          onClick={goToVersus(opponent)}
-                          displayDetails={user?.displayOpponentDetails}
-                          shiftMargin
-                          sx={{
+                    {opponents.map((opponent) => {
+                      const oppDivision = getPantheonRankedDivision(opponent.rankedRating ?? 1000);
+
+                      return (
+                        <Grid item key={opponent.name} xs={12} sm={6}>
+                          <Box sx={{
+                            position: 'relative',
                             width: 185,
-                            height: 1,
                             mx: 'auto',
-                          }}
-                        />
-                      </Grid>
-                    ))}
+                            height: 1,
+                          }}>
+                            <BruteButton
+                              brute={opponent}
+                              onClick={goToVersus(opponent)}
+                              displayDetails={user?.displayOpponentDetails}
+                              shiftMargin
+                              sx={{
+                                width: 185,
+                                height: 1,
+                              }}
+                            />
+                            <Box
+                              component="img"
+                              src={oppDivision.shieldImage}
+                              alt={oppDivision.id}
+                              sx={{
+                                position: 'absolute',
+                                top: 2,
+                                right: 2,
+                                width: 30,
+                                height: 30,
+                                objectFit: 'contain',
+                                pointerEvents: 'none',
+                                filter: 'drop-shadow(0 2px 3px rgba(0,0,0,0.45))',
+                              }}
+                            />
+                          </Box>
+                        </Grid>
+                      );
+                    })}
                   </Grid>
                 )}
                 <Box sx={{

@@ -292,7 +292,17 @@ export const RankedDialog = ({
                     gap: 1,
                   }}
                 >
-                  <Stack direction="row" spacing={1} alignItems="center">
+                  <Stack direction="row" spacing={1.25} alignItems="center">
+                    <Box
+                      component="img"
+                      src={div.shieldImage}
+                      alt={div.name[localeKey]}
+                      sx={{
+                        width: 48,
+                        height: 48,
+                        objectFit: 'contain',
+                      }}
+                    />
                     <Chip
                       label={div.name[localeKey]}
                       sx={{
@@ -339,26 +349,43 @@ export const RankedDialog = ({
                         gap: 1,
                       }}
                     >
-                      <Box sx={{ minWidth: 0 }}>
-                        <Typography sx={{
-                          color: PANTHEON_COLORS.textPrimary,
-                          fontWeight: 800,
-                          fontSize: 14,
-                        }}>
-                          {opp.name}
-                        </Typography>
-                        <Stack direction="row" spacing={0.5} alignItems="center" sx={{ mt: 0.25 }}>
-                          <Chip
-                            size="small"
-                            label={`${oppDiv.name[localeKey]} · ${opp.rankedRating}`}
-                            sx={{
-                              height: 19,
-                              fontSize: 10.5,
-                              fontWeight: 800,
-                              bgcolor: oppDiv.bgColor,
-                              color: oppDiv.color,
-                            }}
-                          />
+                      <Box sx={{
+                        display: 'flex',
+                        alignItems: 'center',
+                        gap: 1,
+                        minWidth: 0,
+                      }}>
+                        <Box
+                          component="img"
+                          src={oppDiv.shieldImage}
+                          alt={oppDiv.name[localeKey]}
+                          sx={{
+                            width: 36,
+                            height: 36,
+                            objectFit: 'contain',
+                            flexShrink: 0,
+                          }}
+                        />
+                        <Box sx={{ minWidth: 0 }}>
+                          <Typography sx={{
+                            color: PANTHEON_COLORS.textPrimary,
+                            fontWeight: 800,
+                            fontSize: 14,
+                          }}>
+                            {opp.name}
+                          </Typography>
+                          <Stack direction="row" spacing={0.5} alignItems="center" sx={{ mt: 0.25 }}>
+                            <Chip
+                              size="small"
+                              label={`${oppDiv.name[localeKey]} · ${opp.rankedRating}`}
+                              sx={{
+                                height: 19,
+                                fontSize: 10.5,
+                                fontWeight: 800,
+                                bgcolor: oppDiv.bgColor,
+                                color: oppDiv.color,
+                              }}
+                            />
                           <Typography sx={{
                             color: PANTHEON_COLORS.textSecondary,
                             fontSize: 11.5,
@@ -367,6 +394,7 @@ export const RankedDialog = ({
                             {`Nv. ${opp.level}`}
                           </Typography>
                         </Stack>
+                      </Box>
                       </Box>
                       <Button
                         size="small"
@@ -460,6 +488,16 @@ export const RankedDialog = ({
                       }}>
                         {`#${idx + 1}`}
                       </Typography>
+                      <Box
+                        component="img"
+                        src={div.shieldImage}
+                        alt={div.name[localeKey]}
+                        sx={{
+                          width: 28,
+                          height: 28,
+                          objectFit: 'contain',
+                        }}
+                      />
                       <Typography sx={{
                         color: PANTHEON_COLORS.textPrimary,
                         fontWeight: 800,

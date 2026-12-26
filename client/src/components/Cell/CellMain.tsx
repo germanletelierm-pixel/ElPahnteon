@@ -123,34 +123,106 @@ export const CellMain = ({
           {t(`deletionReason.${brute.deletionReason}`, { days: dayjs.utc(brute.willBeDeletedAt).diff(dayjs.utc(), 'days') })}
         </MuiAlert>
       )}
-      <Box display="flex" justifyContent="space-between" alignItems="flex-start" sx={{ mb: 2 }}>
+      <Box
+        sx={{
+          position: 'relative',
+          display: 'flex',
+          justifyContent: 'space-between',
+          alignItems: 'center',
+          mb: 2,
+          px: 1.5,
+          py: 1,
+          borderRadius: 1.5,
+          background: 'linear-gradient(180deg, #6E4726 0%, #4A2E17 100%)',
+          border: '2.5px solid #2E1B0C',
+          boxShadow: 'inset 0 1px 0 rgba(255, 224, 160, 0.25), 0 4px 8px rgba(30, 15, 5, 0.35)',
+        }}
+      >
+        {/* Corner metallic rivets */}
+        <Box sx={{
+          position: 'absolute',
+          top: 4,
+          left: 4,
+          width: 6,
+          height: 6,
+          borderRadius: '50%',
+          bgcolor: '#C49A45',
+          border: '1px solid #3A260E',
+        }} />
+        <Box sx={{
+          position: 'absolute',
+          top: 4,
+          right: 4,
+          width: 6,
+          height: 6,
+          borderRadius: '50%',
+          bgcolor: '#C49A45',
+          border: '1px solid #3A260E',
+        }} />
+        <Box sx={{
+          position: 'absolute',
+          bottom: 4,
+          left: 4,
+          width: 6,
+          height: 6,
+          borderRadius: '50%',
+          bgcolor: '#C49A45',
+          border: '1px solid #3A260E',
+        }} />
+        <Box sx={{
+          position: 'absolute',
+          bottom: 4,
+          right: 4,
+          width: 6,
+          height: 6,
+          borderRadius: '50%',
+          bgcolor: '#C49A45',
+          border: '1px solid #3A260E',
+        }} />
+
         {/* LEVEL + XP */}
-        <BruteLevelAndXP brute={brute} sx={{ pl: 1 }} />
+        <BruteLevelAndXP
+          brute={brute}
+          textProps={{ sx: { color: '#FFF8E7' } }}
+          sx={{ pl: 0.5 }}
+        />
         {/* RANKING */}
         {!brute.eventId && (
           <Box sx={{
-            width: 140,
             display: 'flex',
             flexDirection: 'row',
+            alignItems: 'center',
+            gap: 0.5,
+            pr: 0.5,
           }}>
             <Box component="img" sx={{
-              width: 40,
-              height: 40,
+              width: 38,
+              height: 38,
             }} src={`/images/rankings/lvl_${brute.ranking}.webp`} />
             <Box sx={{
               display: 'flex',
               flexDirection: 'row',
               alignItems: 'center',
             }}>
-              <Text bold color="secondary" sx={{ pl: 0.5 }}>{t(`lvl_${brute.ranking as BruteRanking}`)}</Text>
+              <Text bold sx={{
+                color: '#FFE082',
+                textShadow: '0 1px 2px rgba(0,0,0,0.65)',
+              }}>
+                {t(`lvl_${brute.ranking as BruteRanking}`)}
+              </Text>
               {brute.ascensions > 0 && (
                 <Tooltip title={t('ascensions')}>
                   <Box sx={{
                     display: 'flex',
                     flexDirection: 'row',
-                    marginLeft: 'auto',
+                    marginLeft: 0.5,
                   }}>
-                    <Text bold color="secondary" sx={{ pl: 0.5 }}>{`x${brute.ascensions}`}</Text>
+                    <Text bold sx={{
+                      color: '#FFE082',
+                      pl: 0.25,
+                    }}>
+                      {`x${brute.ascensions}`}
+                    </Text>
                     <Box component="img" sx={{
                       width: 16,
                       height: 16,
