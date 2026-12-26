@@ -317,6 +317,10 @@ export const LevelUpView = () => {
         return perkUpgrade ? `${t('skillUpgrade')}:` : `${t('newSkill')}:`;
       }
 
+      if (option.type === 'pet' && option.pet && option.petAscension) {
+        return t('pantheon.levelUp.ascendPet');
+      }
+
       return perkUpgrade ? `${t('petUpgrade')}:` : `${t('newPet')}:`;
     };
 
@@ -383,32 +387,60 @@ export const LevelUpView = () => {
       }
 
       if (option.type === 'pet' && option.pet) {
+        const currentStars = brute.brutePets?.find((p) => p.pet === option.pet)?.stars ?? 1;
+        const nextStars = option.nextStars ?? Math.min(20, currentStars + 1);
+        const maxStars = option.maxStars ?? 20;
+
         return (
-          <PetTooltip pet={pets[option.pet]} tier={tier}>
+          <PetTooltip
+            pet={pets[option.pet]}
+            tier={option.petAscension ? Math.max(1, tier - 1) : tier}
+          >
             <Box sx={{
               display: 'flex',
+              flexDirection: 'column',
               alignItems: 'center',
               justifyContent: 'center',
-              gap: 0.75,
+              gap: 0.4,
             }}>
-              <Box
-                component="img"
-                src={`/images/pets/${option.pet}.svg`}
-                alt={option.pet}
-                sx={{
-                  width: 28,
-                  filter: tier > 1
-                    ? `${gameIconShadow} drop-shadow(0 0 1px ${TieredPerkColor[tier]})`
-                    : gameIconShadow,
-                }}
-              />
-              <Typography sx={{
-                color: PANTHEON_COLORS.textPrimary,
-                fontWeight: 800,
-                fontSize: 16,
+              <Box sx={{
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                gap: 0.75,
               }}>
-                {t(option.pet as PetName)}
-              </Typography>
+                <Box
+                  component="img"
+                  src={`/images/pets/${option.pet}.svg`}
+                  alt={option.pet}
+                  sx={{
+                    width: 28,
+                    filter: tier > 1
+                      ? `${gameIconShadow} drop-shadow(0 0 1px ${TieredPerkColor[tier]})`
+                      : gameIconShadow,
+                  }}
+                />
+                <Typography sx={{
+                  color: PANTHEON_COLORS.textPrimary,
+                  fontWeight: 800,
+                  fontSize: 16,
+                }}>
+                  {t(option.pet as PetName)}
+                </Typography>
+              </Box>
+              {option.petAscension && (
+                <Typography sx={{
+                  color: '#B86E00',
+                  fontWeight: 900,
+                  fontSize: 12.5,
+                }}>
+                  {t('pantheon.levelUp.ascendPetStars', {
+                    current: currentStars,
+                    next: nextStars,
+                    max: maxStars,
+                  })}
+                </Typography>
+              )}
             </Box>
           </PetTooltip>
         );

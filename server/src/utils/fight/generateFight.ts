@@ -282,14 +282,21 @@ export const generateFight = async ({
       ...effectivePantheon.petLevelsByBruteId,
     };
 
+    const nextPetStarsByBruteId = {
+      ...effectivePantheon.petStarsByBruteId,
+    };
+
     if (backup.brutePets?.length && !nextPetLevelsByBruteId[backup.id]) {
       const petLevels: Partial<Record<PetName, number>> = {};
+      const petStars: Partial<Record<PetName, number>> = {};
 
       for (const progress of backup.brutePets) {
         petLevels[progress.pet] = progress.level;
+        petStars[progress.pet] = progress.stars ?? 1;
       }
 
       nextPetLevelsByBruteId[backup.id] = petLevels;
+      nextPetStarsByBruteId[backup.id] = petStars;
     }
 
     const nextGodsByBruteId = {
@@ -304,6 +311,7 @@ export const generateFight = async ({
       ...effectivePantheon,
       beltByBruteId: nextBeltByBruteId,
       petLevelsByBruteId: nextPetLevelsByBruteId,
+      petStarsByBruteId: nextPetStarsByBruteId,
       godsByBruteId: nextGodsByBruteId,
     };
   };
@@ -330,6 +338,7 @@ export const generateFight = async ({
               pet: true,
               level: true,
               xp: true,
+              stars: true,
             },
           },
           godProgress: {
@@ -367,6 +376,7 @@ export const generateFight = async ({
               pet: true,
               level: true,
               xp: true,
+              stars: true,
             },
           },
           godProgress: {

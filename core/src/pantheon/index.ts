@@ -5,6 +5,7 @@ export * from './combat.js';
 export * from './gods.js';
 export * from './levelUp.js';
 export * from './missions.js';
+export * from './pets.js';
 export * from './progression.js';
 export * from './ranked.js';
 export * from './stats.js';

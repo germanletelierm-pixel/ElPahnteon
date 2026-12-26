@@ -1,8 +1,10 @@
 import { randomUUID } from 'node:crypto';
 import {
   canLevelUp,
+  clampPetStars,
   ExpectedError,
   generatePantheonLevelUpOptions,
+  getBruteHP,
   getTieredPets,
   getTieredSkills,
   getXPNeeded,
@@ -15,6 +17,7 @@ import {
   PANTHEON_LEVEL_UP_CHOICES_COUNT,
   PANTHEON_MAX_DIAMOND_REROLLS,
   PANTHEON_MAX_GOLD_REROLLS,
+  PANTHEON_PET_MAX_STARS,
   PantheonCurrency,
   PantheonLevelUpChooseResponse,
   PantheonLevelUpOfferResponse,
@@ -41,6 +44,22 @@ import { traced } from '../utils/trace.js';
 import { translate } from '../utils/translate.js';
 import { recordCurrencyDelta } from './currencyLedger.js';
 import { incrementUserDailyMissionProgress } from './missions.js';
+import { toPetStarsMap } from './petReform.js';
+
+const loadBrutePetStars = async (
+  tx: Prisma.TransactionClient,
+  bruteId: string,
+): Promise<Partial<Record<PetName, number>>> => {
+  const rows = await traced('pantheon.levelUp.loadPetStars', () => tx.brutePet.findMany({
+    where: { bruteId },
+    select: {
+      pet: true,
+      stars: true,
+    },
+  }));
+
+  return toPetStarsMap(rows);
+};
 
 type LevelUpRerollBody = {
   currency?: unknown;
@@ -146,7 +165,8 @@ const getOrCreateLockedOffer = async (
     return existing;
   }
 
-  const generated = generatePantheonLevelUpOptions(brute, randomUUID);
+  const petStarsByPet = await loadBrutePetStars(tx, brute.id);
+  const generated = generatePantheonLevelUpOptions(brute, randomUUID, petStarsByPet);
 
   await traced('pantheon.levelUp.createOffer', () => tx.levelUpOffer.createMany({
     data: [{
@@ -326,7 +346,8 @@ export const PantheonLevelUp = {
           },
         });
 
-        const nextOptions = generatePantheonLevelUpOptions(brute, randomUUID);
+        const petStarsByPet = await loadBrutePetStars(tx, brute.id);
+        const nextOptions = generatePantheonLevelUpOptions(brute, randomUUID, petStarsByPet);
 
         const updatedOffer = await traced('pantheon.levelUp.updateOffer', () => tx.levelUpOffer.update({
           where: { id: offer.id },
@@ -440,12 +461,34 @@ export const PantheonLevelUp = {
           throw new LimitError(translate('maxTierReached', authed));
         }
 
-        if (
-          chosenOption.type === DestinyChoiceType.pet
-          && chosenOption.pet
-          && (brutePets[chosenOption.pet] ?? 0) >= pets[chosenOption.pet].hp.length
-        ) {
-          throw new LimitError(translate('maxTierReached', authed));
+        let isPetAscension = false;
+        let ascendedPetName: PetName | null = null;
+        let nextPetStars = 1;
+
+        if (chosenOption.type === DestinyChoiceType.pet && chosenOption.pet) {
+          const ownedTier = brutePets[chosenOption.pet] ?? 0;
+
+          if (ownedTier >= pets[chosenOption.pet].hp.length) {
+            const existingPet = await tx.brutePet.findUnique({
+              where: {
+                bruteId_pet: {
+                  bruteId: brute.id,
+                  pet: chosenOption.pet,
+                },
+              },
+              select: { stars: true },
+            });
+
+            const currentStars = clampPetStars(existingPet?.stars ?? 1);
+
+            if (currentStars >= PANTHEON_PET_MAX_STARS) {
+              throw new LimitError(translate('maxTierReached', authed));
+            }
+
+            isPetAscension = true;
+            ascendedPetName = chosenOption.pet;
+            nextPetStars = currentStars + 1;
+          }
         }
 
         const destinyPath = [...brute.destinyPath, DestinyChoiceSide.LEFT];
@@ -481,8 +524,6 @@ export const PantheonLevelUp = {
           },
         }));
 
-        const { id: _id, ...updatedBruteData } = updateBruteData(brute, destinyChoice);
-
         const oldBrute = {
           ...brute,
           destinyPath: [...brute.destinyPath],
@@ -490,6 +531,66 @@ export const PantheonLevelUp = {
           skills: [...brute.skills],
           weapons: [...brute.weapons],
         };
+
+        let updatedBruteData: Partial<typeof brute>;
+
+        if (isPetAscension && ascendedPetName) {
+          // Star Ascension NEVER duplicates brute.pets or re-applies hpMalus.
+          const nextLevel = brute.level + 1;
+
+          updatedBruteData = {
+            level: nextLevel,
+            hpValue: getBruteHP({
+              level: nextLevel,
+              hpStat: brute.hpStat,
+              hpModifier: brute.hpModifier,
+            }),
+          };
+
+          const petToAscend = ascendedPetName;
+
+          await traced('pantheon.levelUp.ascendPet', () => tx.brutePet.upsert({
+            where: {
+              bruteId_pet: {
+                bruteId: brute.id,
+                pet: petToAscend,
+              },
+            },
+            update: { stars: nextPetStars },
+            create: {
+              bruteId: brute.id,
+              pet: petToAscend,
+              level: 1,
+              xp: 0,
+              stars: nextPetStars,
+            },
+          }));
+        } else {
+          const { id: _id, ...regularData } = updateBruteData(brute, destinyChoice);
+
+          updatedBruteData = regularData;
+
+          if (chosenOption.type === DestinyChoiceType.pet && chosenOption.pet) {
+            const unlockedPet = chosenOption.pet;
+
+            await traced('pantheon.levelUp.initPet', () => tx.brutePet.upsert({
+              where: {
+                bruteId_pet: {
+                  bruteId: brute.id,
+                  pet: unlockedPet,
+                },
+              },
+              update: {},
+              create: {
+                bruteId: brute.id,
+                pet: unlockedPet,
+                level: 1,
+                xp: 0,
+                stars: 1,
+              },
+            }));
+          }
+        }
 
         const updatedBrute = await traced('pantheon.levelUp.updateBrute', () => tx.brute.update({
           where: { id: brute.id },
@@ -505,6 +606,7 @@ export const PantheonLevelUp = {
                 pet: true,
                 level: true,
                 xp: true,
+                stars: true,
               },
             },
             godProgress: {

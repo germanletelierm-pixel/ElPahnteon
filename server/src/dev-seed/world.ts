@@ -556,12 +556,21 @@ export const seedWorld = async (
     }
 
     for (const pet of [PetName.dog1, PetName.panther, PetName.bear]) {
+      let petStars = 14;
+
+      if (pet === PetName.bear) {
+        petStars = 20;
+      } else if (pet === PetName.panther) {
+        petStars = 16;
+      }
+
       await db.brutePet.create({
         data: {
           bruteId: showcaseBrute.id,
           pet,
           level: 50,
           xp: 0,
+          stars: petStars,
         },
       });
     }

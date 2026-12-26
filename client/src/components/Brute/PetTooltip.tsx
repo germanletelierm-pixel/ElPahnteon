@@ -1,31 +1,24 @@
-import { gameEffectColor } from '../../theme/gameColors';
 import {
+  aggregatePantheonGodBonuses,
   BrutePetProgress,
-  Pet,
-  TieredNumberKeysOf,
-  getPetScaledStat,
+  calculatePantheonPetStats,
+  clampPetStars,
+  getGodProgressLevelsMap,
+  getGodUnlockedNodesMap,
   getPetXpForNextLevel,
   PANTHEON_PET_MAX_LEVEL,
+  PANTHEON_PET_MAX_STARS,
+  Pet,
 } from '@labrute/core';
-import { Brute, FightModifier } from '@labrute/prisma';
+import type { Brute, PetName } from '@labrute/prisma';
+import { Star } from '@mui/icons-material';
 import {
-  Box, LinearProgress, Tooltip, TooltipProps, useTheme,
+  Box, LinearProgress, Stack, Tooltip, TooltipProps, Typography,
 } from '@mui/material';
 import React, { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useAuth } from '../../hooks/useAuth';
 import { useBrute } from '../../hooks/useBrute';
-import { StatColor } from '../../utils/StatColor';
-import { Text } from '../Text';
-import { TierStar } from './TierStar';
-import { TieredStat } from '../TieredStat';
-
-const textShadowBase = [[-1, -1], [1, -1], [-1, 1], [1, 1]].map(([x, y]) => `${x}px ${y}px 0 ${gameEffectColor('tooltipOutline')}`).join(', ');
-
-const textProps = {
-  fontSize: 12,
-  lineHeight: 1.2,
-} as const;
+import { PANTHEON_COLORS } from '../../pantheon/pantheonUiTheme';
 
 export interface PetTooltipProps extends Omit<TooltipProps, 'title'> {
   pet?: Pet | null;
@@ -36,6 +29,22 @@ export interface PetTooltipProps extends Omit<TooltipProps, 'title'> {
   random?: boolean;
 }
 
+const getGenericPetLabel = (petName: PetName): string => {
+  if (petName === 'bear') {
+    return 'bear';
+  }
+
+  if (petName === 'panther') {
+    return 'panther';
+  }
+
+  return 'dog1';
+};
+
+/**
+ * Clean high-contrast parchment Pet tooltip: hides raw backend formulas, hpMalus,
+ * bracketed multi-tier values, and internal RNG percentages.
+ */
 export const PetTooltip = ({
   pet,
   brute: specificBrute,
@@ -48,27 +57,11 @@ export const PetTooltip = ({
 }: PetTooltipProps) => {
   const { t } = useTranslation();
   const { brute: authedBrute } = useBrute();
-  const theme = useTheme();
-  const { modifiers } = useAuth();
-  const chaos = useMemo(() => !!modifiers[FightModifier.chaos], [modifiers]);
-
-  const textShadow = useMemo(() => (theme.palette.mode === 'dark' ? textShadowBase : undefined), [theme.palette.mode]);
-
-  const tieredPet = useMemo(() => {
-    if (!pet) {
-      return null;
-    }
-
-    return {
-      ...pet,
-      tier,
-    };
-  }, [pet, tier]);
 
   const brute = specificBrute || authedBrute;
 
-  const petProgress = useMemo(() => {
-    if (!tieredPet) {
+  const petProgress = useMemo<BrutePetProgress | null>(() => {
+    if (!pet) {
       return null;
     }
 
@@ -76,165 +69,212 @@ export const PetTooltip = ({
       return specificProgress;
     }
 
-    return authedBrute?.brutePets?.find((entry) => entry.pet === tieredPet.name) ?? {
-      pet: tieredPet.name,
+    return authedBrute?.brutePets?.find((entry) => entry.pet === pet.name) ?? {
+      pet: pet.name,
       level: 1,
       xp: 0,
+      stars: 1,
     };
-  }, [authedBrute?.brutePets, specificProgress, tieredPet]);
+  }, [authedBrute?.brutePets, pet, specificProgress]);
 
-  const petXpNext = petProgress ? getPetXpForNextLevel(petProgress.level) : 0;
+  const divineBonuses = useMemo(() => {
+    if (!authedBrute || specificBrute) {
+      return undefined;
+    }
 
-  const petXpPercent = !petProgress || petProgress.level >= PANTHEON_PET_MAX_LEVEL || petXpNext <= 0
+    return aggregatePantheonGodBonuses(
+      getGodProgressLevelsMap(authedBrute.godProgress),
+      {
+        isGodState: authedBrute.isGodState,
+        isFallenGod: authedBrute.isFallenGod,
+        supremeSkill: authedBrute.supremeSkill,
+        godUnlockedNodes: getGodUnlockedNodesMap(authedBrute.godProgress),
+      },
+    );
+  }, [authedBrute, specificBrute]);
+
+  const petStars = clampPetStars(petProgress?.stars ?? 1);
+  const petLevel = petProgress?.level ?? 1;
+  const petXpNext = getPetXpForNextLevel(petLevel);
+
+  const petXpPercent = petLevel >= PANTHEON_PET_MAX_LEVEL || petXpNext <= 0
     ? 100
-    : Math.min(100, Math.round((petProgress.xp / petXpNext) * 100));
+    : Math.min(100, Math.round(((petProgress?.xp ?? 0) / petXpNext) * 100));
 
-  const statLine = (
-    stat: TieredNumberKeysOf<Pet>,
-    percent: boolean,
-    precision?: number,
-    labelFirst?: boolean,
-  ) => {
-    if (!brute || !tieredPet?.[stat][0]) {
+  const calculatedStats = useMemo(() => {
+    if (!pet || !brute) {
       return null;
     }
 
-    const color = stat === 'hpMalus' ? StatColor.hp : StatColor[stat];
+    const ownerForCalc = brute === authedBrute && authedBrute
+      ? authedBrute
+      : {
+        ...brute,
+        skills: {},
+        equippedTitle: null,
+      };
 
-    const formatter = (currentTier: number) => Math.abs(Math.round(
-      getPetScaledStat(chaos, brute, {
-        ...tieredPet,
-        tier: currentTier,
-      }, stat, precision) * (percent ? 100 : 1),
-    ));
+    return calculatePantheonPetStats({
+      brute: ownerForCalc,
+      petName: pet.name,
+      tier,
+      petLevel,
+      petStars,
+      bonuses: divineBonuses,
+    });
+  }, [authedBrute, brute, divineBonuses, pet, petLevel, petStars, tier]);
 
-    if (labelFirst) {
-      return (
-        <Text {...textProps}>
-          {t(stat)}:
-          {' '}
-          <Text component="span" bold sx={{
-            color,
-            textShadow,
-          }} {...textProps}>
-            <TieredStat
-              values={tieredPet[stat]}
-              tier={tier}
-              formatter={(_, index) => formatter(index + 1)}
-              percent={percent}
-            />
-          </Text>
-        </Text>
-      );
-    }
-
-    return (
-      <Text bold sx={{
-        color,
-        textShadow,
-      }} {...textProps}>
-        {(tieredPet[stat][tieredPet.tier - 1] ?? 0) > 0 ? '+' : '-'}
-        <TieredStat
-          values={tieredPet[stat]}
-          tier={tier}
-          formatter={(_, index) => formatter(index + 1)}
-          percent={percent}
-        />
-        {' '}{t(stat)}
-      </Text>
-    );
-  };
+  const statTile = (label: string, value: number, accent: string) => (
+    <Box
+      sx={{
+        px: 0.9,
+        py: 0.5,
+        borderRadius: 1,
+        bgcolor: '#EAD39C',
+        border: `1px solid ${PANTHEON_COLORS.slotBorder}`,
+        display: 'flex',
+        justifyContent: 'space-between',
+        alignItems: 'center',
+      }}
+    >
+      <Typography sx={{
+        fontSize: 11,
+        fontWeight: 700,
+        color: PANTHEON_COLORS.textSecondary,
+      }}>
+        {label}
+      </Typography>
+      <Typography sx={{
+        fontSize: 12.5,
+        fontWeight: 900,
+        color: accent,
+      }}>
+        {value}
+      </Typography>
+    </Box>
+  );
 
   return (
     <Tooltip
       {...rest}
-      title={(tieredPet && brute) ? (
-        <>
-          {tier > 1 && (
-            <Box>
-              {Array.from({ length: tier - 1 }).map((_, index) => (
-                <TierStar key={index} />
-              ))}
-            </Box>
-          )}
-          {/* NAME */}
-          <Box sx={{
-            display: 'flex',
-            gap: 0.5,
-            alignItems: 'center',
-            justifyContent: 'center',
-          }}>
-            <Text bold h5>{t(tieredPet.name)}</Text>
-            {ascended && <Box component="img" sx={{
-              width: 16,
-              height: 16,
-            }} src="/images/ear.gif" />}
-          </Box>
-          {petProgress && (
-            <Box sx={{ my: 0.75 }}>
-              <Box sx={{
-                display: 'flex',
-                justifyContent: 'space-between',
+      title={(pet && brute && calculatedStats) ? (
+        <Box sx={{ p: 0.5 }}>
+          <Stack direction="row" justifyContent="space-between" alignItems="center" spacing={1}>
+            <Typography sx={{
+              fontWeight: 900,
+              fontSize: 14.5,
+              color: PANTHEON_COLORS.textPrimary,
+            }}>
+              {t(getGenericPetLabel(pet.name))}
+            </Typography>
+            <Box
+              sx={{
+                display: 'inline-flex',
                 alignItems: 'center',
-              }}>
-                <Text bold {...textProps}>
-                  {t('pantheon.petLevelShort', {
-                    level: petProgress.level,
-                    max: PANTHEON_PET_MAX_LEVEL,
-                  })}
-                </Text>
-                <Text {...textProps} sx={{ opacity: 0.85 }}>
-                  {petProgress.level >= PANTHEON_PET_MAX_LEVEL
-                    ? 'MAX'
-                    : `${petProgress.xp}/${petXpNext} XP`}
-                </Text>
-              </Box>
-              <LinearProgress
-                variant="determinate"
-                value={petXpPercent}
-                color={petProgress.level >= PANTHEON_PET_MAX_LEVEL ? 'warning' : 'success'}
-                sx={{
-                  height: 4,
-                  borderRadius: 2,
-                  my: 0.25,
-                }}
-              />
+                gap: 0.25,
+                px: 0.7,
+                py: 0.15,
+                borderRadius: 1,
+                bgcolor: PANTHEON_COLORS.wood,
+                color: '#FFD54F',
+                fontWeight: 900,
+                fontSize: 11.5,
+              }}
+            >
+              <Star sx={{
+                fontSize: 13,
+                color: '#FFD54F',
+              }} />
+              <span>{petStars}/{PANTHEON_PET_MAX_STARS}</span>
             </Box>
-          )}
-          {statLine('hpMalus', true, undefined, true)}
-          {statLine('initiative', false, 2, true)}
-          {statLine('strength', false, undefined, true)}
-          {statLine('agility', false, undefined, true)}
-          {statLine('speed', false, undefined, true)}
-          {statLine('hp', false, undefined, true)}
-          {statLine('damage', false, undefined, true)}
-          {statLine('evasion', true, 2)}
-          {statLine('accuracy', true, 2)}
-          {statLine('disarm', true, 2)}
-          {statLine('block', true, 2)}
-          {statLine('combo', true, 2)}
+          </Stack>
+
+          <Box sx={{ my: 0.75 }}>
+            <Box sx={{
+              display: 'flex',
+              justifyContent: 'space-between',
+              alignItems: 'center',
+              mb: 0.25,
+            }}>
+              <Typography sx={{
+                fontSize: 11,
+                fontWeight: 800,
+                color: PANTHEON_COLORS.textPrimary,
+              }}>
+                {t('pantheon.petLevelShort', {
+                  level: petLevel,
+                  max: PANTHEON_PET_MAX_LEVEL,
+                })}
+              </Typography>
+              <Typography sx={{
+                fontSize: 10.5,
+                fontWeight: 700,
+                color: PANTHEON_COLORS.textSecondary,
+              }}>
+                {petLevel >= PANTHEON_PET_MAX_LEVEL
+                  ? 'MAX'
+                  : `${petProgress?.xp ?? 0}/${petXpNext} XP`}
+              </Typography>
+            </Box>
+            <LinearProgress
+              variant="determinate"
+              value={petXpPercent}
+              sx={{
+                height: 5,
+                borderRadius: 2.5,
+                bgcolor: '#D6BC85',
+                '& .MuiLinearProgress-bar': {
+                  bgcolor: petLevel >= PANTHEON_PET_MAX_LEVEL ? '#D4A017' : '#2E7D32',
+                },
+              }}
+            />
+          </Box>
+
+          <Box
+            sx={{
+              display: 'grid',
+              gridTemplateColumns: '1fr 1fr',
+              gap: 0.6,
+            }}
+          >
+            {statTile(t('pantheon.hub.petStats.hp'), calculatedStats.hp, '#2E7D32')}
+            {statTile(t('pantheon.hub.petStats.attack'), calculatedStats.attack, '#B53D1E')}
+            {statTile(t('pantheon.hub.petStats.agility'), calculatedStats.agility, '#1565C0')}
+            {statTile(t('pantheon.hub.petStats.speed'), calculatedStats.speed, '#6A1B9A')}
+          </Box>
+
           {ascended && (
-            <Text caption sx={{
+            <Typography sx={{
               display: 'block',
-              opacity: 0.7,
-              pt: 1,
-              lineHeight: 1,
-            }}>{t('perk.ascended.pet')} {t('perk.ascended.desc')}</Text>
+              mt: 0.6,
+              fontSize: 10,
+              fontWeight: 700,
+              color: PANTHEON_COLORS.textSecondary,
+            }}>
+              {t('perk.ascended.pet')}
+            </Typography>
           )}
           {random && (
-            <Text caption sx={{
+            <Typography sx={{
               display: 'block',
-              opacity: 0.7,
-              pt: 1,
-              lineHeight: 1,
-            }}>{t('perk.random.pet')} {t('perk.random.desc')}</Text>
+              mt: 0.4,
+              fontSize: 10,
+              fontWeight: 700,
+              color: PANTHEON_COLORS.textSecondary,
+            }}>
+              {t('perk.random.pet')}
+            </Typography>
           )}
-        </>
+        </Box>
       ) : ''}
       componentsProps={{
         tooltip: {
           sx: {
-            minHeight: 68,
+            bgcolor: PANTHEON_COLORS.parchment,
+            border: `2px solid ${PANTHEON_COLORS.wood}`,
+            boxShadow: '0 8px 20px rgba(30, 15, 5, 0.45)',
+            borderRadius: 1.5,
+            minWidth: 230,
           },
         },
         popper: { sx: { width: 250 } },

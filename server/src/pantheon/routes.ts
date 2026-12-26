@@ -26,6 +26,7 @@ import { translate } from '../utils/translate.js';
 import { PantheonAuth } from './auth.js';
 import { pantheonArenaCooldown } from './fightCooldown.js';
 import { PantheonGods, toCombatGodProfile } from './gods.js';
+import { toPetStarsMap } from './petReform.js';
 import { PantheonLevelUp } from './levelUp.js';
 import {
   ensureUserDailyMissions,
@@ -384,6 +385,7 @@ export const initPantheonRoutes = (
                   pet: true,
                   level: true,
                   xp: true,
+                  stars: true,
                 },
               },
               godProgress: {
@@ -436,6 +438,9 @@ export const initPantheonRoutes = (
             petLevelsByBruteId: sanitizedPets ? {
               [brute.id]: sanitizedPets,
             } : undefined,
+            petStarsByBruteId: {
+              [brute.id]: toPetStarsMap(baseBrute.brutePets),
+            },
             godsByBruteId: {
               [brute.id]: toCombatGodProfile(baseBrute),
             },

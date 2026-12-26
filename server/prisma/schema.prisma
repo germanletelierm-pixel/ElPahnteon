@@ -457,6 +457,7 @@ model BrutePet {
   pet     PetName
   level   Int     @default(1)
   xp      Int     @default(0)
+  stars   Int     @default(1)
 
   @@unique([bruteId, pet])
   @@index([bruteId])

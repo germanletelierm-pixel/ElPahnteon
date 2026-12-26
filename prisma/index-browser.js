@@ -278,7 +278,8 @@ exports.Prisma.BrutePetScalarFieldEnum = {
   bruteId: 'bruteId',
   pet: 'pet',
   level: 'level',
-  xp: 'xp'
+  xp: 'xp',
+  stars: 'stars'
 };
 
 exports.Prisma.BruteStartingStatsScalarFieldEnum = {

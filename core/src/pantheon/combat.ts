@@ -9,6 +9,7 @@ import type {
   BrutePantheonCombatProfile,
   PantheonAggregatedBonuses,
 } from './gods.js';
+import { clampPetStars, getPetStarMultipliers } from './pets.js';
 import { getPantheonTitleById } from './titles.js';
 
 export const PANTHEON_FIGHT_COOLDOWN_MS = 5000;
@@ -40,6 +41,7 @@ export type BrutePetProgress = {
   pet: PetName;
   level: number;
   xp: number;
+  stars?: number;
 };
 
 export type PantheonUpdateWeaponBeltResponse = {
@@ -73,6 +75,7 @@ export type PantheonFightOptions = {
   mode?: PantheonFightMode;
   beltByBruteId?: Record<string, WeaponName[]>;
   petLevelsByBruteId?: Record<string, Partial<Record<PetName, number>>>;
+  petStarsByBruteId?: Record<string, Partial<Record<PetName, number>>>;
   godsByBruteId?: Record<string, BrutePantheonCombatProfile>;
   titlesByBruteId?: Record<string, string | null | undefined>;
   trainingDummy?: boolean;
@@ -280,6 +283,7 @@ export const calculatePantheonPetStats = ({
   petName,
   tier = 1,
   petLevel = 1,
+  petStars = 1,
   bonuses,
 }: {
   brute?: Pick<
@@ -295,11 +299,14 @@ export const calculatePantheonPetStats = ({
   petName: PetName;
   tier?: number;
   petLevel?: number;
+  petStars?: number;
   bonuses?: PantheonAggregatedBonuses;
 }): PantheonPetCalculatedStats => {
   const safeTier = Math.max(1, Math.min(3, Math.floor(tier))) as 1 | 2 | 3;
   const clampedLevel = clampPetLevel(petLevel);
+  const clampedStars = clampPetStars(petStars);
   const multiplier = getPetLevelStatMultiplier(clampedLevel);
+  const starMult = getPetStarMultipliers(petName, clampedStars);
 
   const petDef = {
     ...pets[petName],
@@ -323,21 +330,30 @@ export const calculatePantheonPetStats = ({
     )
     : 10;
 
-  let hp = Math.max(1, Math.round(getPetScaledStat(false, ownerStats, petDef, 'hp') * multiplier));
+  let hp = Math.max(
+    1,
+    Math.round(getPetScaledStat(false, ownerStats, petDef, 'hp') * multiplier * starMult.hp),
+  );
 
   let strength = Math.max(
     1,
-    Math.round(getPetScaledStat(false, ownerStats, petDef, 'strength') * multiplier),
+    Math.round(
+      getPetScaledStat(false, ownerStats, petDef, 'strength') * multiplier * starMult.damage,
+    ),
   );
 
   let baseDamage = Math.max(
     1,
-    Math.round(getPetScaledStat(false, ownerStats, petDef, 'damage') * multiplier),
+    Math.round(
+      getPetScaledStat(false, ownerStats, petDef, 'damage') * multiplier * starMult.damage,
+    ),
   );
 
   let agility = Math.max(
     1,
-    Math.round(getPetScaledStat(false, ownerStats, petDef, 'agility') * multiplier),
+    Math.round(
+      getPetScaledStat(false, ownerStats, petDef, 'agility') * multiplier * starMult.agility,
+    ),
   );
 
   const levelProgress = (clampedLevel - 1) / 49;
@@ -348,9 +364,12 @@ export const calculatePantheonPetStats = ({
 
   let speed = Math.max(
     brute ? 8 : 1,
-    Math.round(getPetScaledStat(false, ownerStats, petDef, 'speed') * multiplier)
-      + ownerSpeedSynergy,
+    Math.round(
+      (getPetScaledStat(false, ownerStats, petDef, 'speed') * multiplier) + ownerSpeedSynergy,
+    ) * starMult.speed,
   );
+
+  speed = Math.max(1, Math.round(speed));
 
   // Pack Leader skill (+20% / tier bonus to HP and attack).
   const packLeaderTier = brute?.skills?.packLeader ?? 0;

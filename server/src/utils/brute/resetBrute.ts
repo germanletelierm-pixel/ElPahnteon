@@ -283,6 +283,7 @@ export const resetBrute = async ({
           pet: true,
           level: true,
           xp: true,
+          stars: true,
         },
       },
     },

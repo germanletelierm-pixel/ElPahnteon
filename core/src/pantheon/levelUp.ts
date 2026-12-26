@@ -10,6 +10,7 @@ import {
 import { keys, randomBetween } from '../utils/index.js';
 import { weightedRandom } from '../utils/weightedRandom.js';
 import type { BrutePetProgress } from './combat.js';
+import { clampPetStars, PANTHEON_PET_MAX_STARS } from './pets.js';
 
 export const PANTHEON_LEVEL_UP_CHOICES_COUNT = 3;
 
@@ -29,6 +30,9 @@ export type PantheonLevelUpOption = {
   skill?: SkillName;
   weapon?: WeaponName;
   pet?: PetName;
+  petAscension?: boolean;
+  nextStars?: number;
+  maxStars?: number;
   stat1?: BruteStat;
   stat1Value?: number;
   stat2?: BruteStat;
@@ -123,12 +127,16 @@ const createStatsOption = (
 const isEligiblePet = (
   brutePets: Partial<Record<PetName, number>>,
   petName: PetName,
+  petStarsByPet?: Partial<Record<PetName, number>>,
 ): boolean => {
   const tier = brutePets[petName] ?? 0;
   const maxTier = pets[petName].hp.length;
 
+  // Already-owned pets at max tier remain eligible for Star Ascension up to 20★.
   if (tier >= maxTier) {
-    return false;
+    const currentStars = clampPetStars(petStarsByPet?.[petName] ?? 1);
+
+    return currentStars < PANTHEON_PET_MAX_STARS;
   }
 
   if (petName === PetName.dog2 && !brutePets[PetName.dog1]) {
@@ -179,6 +187,7 @@ const pickUniquePerkOption = (
   brute: Pick<Brute, 'level' | 'pets' | 'skills' | 'weapons'>,
   usedKeys: Set<string>,
   createId: () => string,
+  petStarsByPet?: Partial<Record<PetName, number>>,
 ): PantheonLevelUpOption | null => {
   const ownedWeapons = new Set<WeaponName>(brute.weapons);
   const ownedLimitedCount = brute.weapons.filter((w) => limitedWeapons.includes(w)).length;
@@ -208,8 +217,32 @@ const pickUniquePerkOption = (
   );
 
   const eligiblePets = petList.filter(
-    (pet) => isEligiblePet(brutePets, pet.name) && !usedKeys.has(`pet:${pet.name}`),
+    (pet) => isEligiblePet(brutePets, pet.name, petStarsByPet) && !usedKeys.has(`pet:${pet.name}`),
   );
+
+  const buildPetOption = (petName: PetName): PantheonLevelUpOption => {
+    const tier = brutePets[petName] ?? 0;
+    const isMaxTier = tier >= pets[petName].hp.length;
+
+    if (isMaxTier) {
+      const currentStars = clampPetStars(petStarsByPet?.[petName] ?? 1);
+
+      return {
+        id: createId(),
+        type: DestinyChoiceType.pet,
+        pet: petName,
+        petAscension: true,
+        nextStars: Math.min(PANTHEON_PET_MAX_STARS, currentStars + 1),
+        maxStars: PANTHEON_PET_MAX_STARS,
+      };
+    }
+
+    return {
+      id: createId(),
+      type: DestinyChoiceType.pet,
+      pet: petName,
+    };
+  };
 
   const weaponOdds = eligibleWeapons.reduce((acc, item) => acc + item.odds, 0);
   const skillOdds = eligibleSkills.reduce((acc, item) => acc + item.odds, 0);
@@ -275,12 +308,7 @@ const pickUniquePerkOption = (
       }
     } else if (category === DestinyChoiceType.pet && eligiblePets.length > 0) {
       const chosen = weightedRandom(eligiblePets);
-
-      const option: PantheonLevelUpOption = {
-        id: createId(),
-        type: DestinyChoiceType.pet,
-        pet: chosen.name,
-      };
+      const option = buildPetOption(chosen.name);
 
       if (!usedKeys.has(getPantheonLevelUpOptionKey(option))) {
         return option;
@@ -306,11 +334,7 @@ const pickUniquePerkOption = (
   }
 
   if (eligiblePets.length > 0 && eligiblePets[0]) {
-    return {
-      id: createId(),
-      type: DestinyChoiceType.pet,
-      pet: eligiblePets[0].name,
-    };
+    return buildPetOption(eligiblePets[0].name);
   }
 
   return null;
@@ -325,6 +349,7 @@ const pickUniquePerkOption = (
 export const generatePantheonLevelUpOptions = (
   brute: Pick<Brute, 'level' | 'pets' | 'skills' | 'weapons'>,
   createId: () => string,
+  petStarsByPet?: Partial<Record<PetName, number>>,
 ): [PantheonLevelUpOption, PantheonLevelUpOption, PantheonLevelUpOption] => {
   const options: PantheonLevelUpOption[] = [];
   const usedKeys = new Set<string>();
@@ -337,7 +362,7 @@ export const generatePantheonLevelUpOptions = (
       continue;
     }
 
-    const perkOption = pickUniquePerkOption(brute, usedKeys, createId);
+    const perkOption = pickUniquePerkOption(brute, usedKeys, createId, petStarsByPet);
 
     if (perkOption) {
       usedKeys.add(getPantheonLevelUpOptionKey(perkOption));

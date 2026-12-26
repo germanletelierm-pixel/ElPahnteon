@@ -31,6 +31,7 @@ export const authenticatedUserSelect = {
           pet: true,
           level: true,
           xp: true,
+          stars: true,
         },
       },
       godProgress: {

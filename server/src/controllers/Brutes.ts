@@ -286,6 +286,7 @@ export const Brutes = {
               pet: true,
               level: true,
               xp: true,
+              stars: true,
             },
           },
           godProgress: {

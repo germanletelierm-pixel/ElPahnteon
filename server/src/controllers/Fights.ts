@@ -38,7 +38,7 @@ import {
   claimBruteFightCooldown,
   isPantheonUnlimitedFightsEnabled,
 } from '../pantheon/fightCooldown.js';
-import { selectPetsForMode } from '../pantheon/petReform.js';
+import { selectPetsForMode, toPetStarsMap } from '../pantheon/petReform.js';
 import {
   evaluateGodInactivity,
   getFallenGodVictoryUpdate,
@@ -142,6 +142,7 @@ export const Fights = {
               pet: true,
               level: true,
               xp: true,
+              stars: true,
             },
           },
           godProgress: {
@@ -172,6 +173,7 @@ export const Fights = {
               pet: true,
               level: true,
               xp: true,
+              stars: true,
             },
           },
           godProgress: {
@@ -245,6 +247,10 @@ export const Fights = {
         petLevelsByBruteId: {
           [brute1.id]: toPetLevelsMap(baseBrute1.brutePets),
           [brute2.id]: toPetLevelsMap(baseBrute2.brutePets),
+        },
+        petStarsByBruteId: {
+          [brute1.id]: toPetStarsMap(baseBrute1.brutePets),
+          [brute2.id]: toPetStarsMap(baseBrute2.brutePets),
         },
         godsByBruteId: {
           [brute1.id]: toCombatGodProfile(baseBrute1),

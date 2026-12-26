@@ -50,7 +50,7 @@ import {
   toCombatGodProfile,
 } from './gods.js';
 import { incrementUserDailyMissionProgress } from './missions.js';
-import { selectPetsForMode } from './petReform.js';
+import { toPetStarsMap, selectPetsForMode } from './petReform.js';
 import { getValidatedEquippedTitle } from './titleCombat.js';
 
 const toPetLevelsMap = (
@@ -349,6 +349,7 @@ export const PantheonRanked = {
               pet: true,
               level: true,
               xp: true,
+              stars: true,
             },
           },
           godProgress: {
@@ -380,6 +381,7 @@ export const PantheonRanked = {
               pet: true,
               level: true,
               xp: true,
+              stars: true,
             },
           },
           godProgress: {
@@ -438,6 +440,10 @@ export const PantheonRanked = {
         petLevelsByBruteId: {
           [brute1.id]: toPetLevelsMap(baseBrute1.brutePets),
           [brute2.id]: toPetLevelsMap(baseBrute2.brutePets),
+        },
+        petStarsByBruteId: {
+          [brute1.id]: toPetStarsMap(baseBrute1.brutePets),
+          [brute2.id]: toPetStarsMap(baseBrute2.brutePets),
         },
         godsByBruteId: {
           [brute1.id]: toCombatGodProfile(baseBrute1),

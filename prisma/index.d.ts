@@ -16143,11 +16143,13 @@ export namespace Prisma {
   export type BrutePetAvgAggregateOutputType = {
     level: number | null
     xp: number | null
+    stars: number | null
   }
 
   export type BrutePetSumAggregateOutputType = {
     level: number | null
     xp: number | null
+    stars: number | null
   }
 
   export type BrutePetMinAggregateOutputType = {
@@ -16156,6 +16158,7 @@ export namespace Prisma {
     pet: $Enums.PetName | null
     level: number | null
     xp: number | null
+    stars: number | null
   }
 
   export type BrutePetMaxAggregateOutputType = {
@@ -16164,6 +16167,7 @@ export namespace Prisma {
     pet: $Enums.PetName | null
     level: number | null
     xp: number | null
+    stars: number | null
   }
 
   export type BrutePetCountAggregateOutputType = {
@@ -16172,6 +16176,7 @@ export namespace Prisma {
     pet: number
     level: number
     xp: number
+    stars: number
     _all: number
   }
 
@@ -16179,11 +16184,13 @@ export namespace Prisma {
   export type BrutePetAvgAggregateInputType = {
     level?: true
     xp?: true
+    stars?: true
   }
 
   export type BrutePetSumAggregateInputType = {
     level?: true
     xp?: true
+    stars?: true
   }
 
   export type BrutePetMinAggregateInputType = {
@@ -16192,6 +16199,7 @@ export namespace Prisma {
     pet?: true
     level?: true
     xp?: true
+    stars?: true
   }
 
   export type BrutePetMaxAggregateInputType = {
@@ -16200,6 +16208,7 @@ export namespace Prisma {
     pet?: true
     level?: true
     xp?: true
+    stars?: true
   }
 
   export type BrutePetCountAggregateInputType = {
@@ -16208,6 +16217,7 @@ export namespace Prisma {
     pet?: true
     level?: true
     xp?: true
+    stars?: true
     _all?: true
   }
 
@@ -16303,6 +16313,7 @@ export namespace Prisma {
     pet: $Enums.PetName
     level: number
     xp: number
+    stars: number
     _count: BrutePetCountAggregateOutputType | null
     _avg: BrutePetAvgAggregateOutputType | null
     _sum: BrutePetSumAggregateOutputType | null
@@ -16330,6 +16341,7 @@ export namespace Prisma {
     pet?: boolean
     level?: boolean
     xp?: boolean
+    stars?: boolean
     brute?: boolean | BruteDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["brutePet"]>
 
@@ -16339,6 +16351,7 @@ export namespace Prisma {
     pet?: boolean
     level?: boolean
     xp?: boolean
+    stars?: boolean
     brute?: boolean | BruteDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["brutePet"]>
 
@@ -16348,6 +16361,7 @@ export namespace Prisma {
     pet?: boolean
     level?: boolean
     xp?: boolean
+    stars?: boolean
     brute?: boolean | BruteDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["brutePet"]>
 
@@ -16357,9 +16371,10 @@ export namespace Prisma {
     pet?: boolean
     level?: boolean
     xp?: boolean
+    stars?: boolean
   }
 
-  export type BrutePetOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "bruteId" | "pet" | "level" | "xp", ExtArgs["result"]["brutePet"]>
+  export type BrutePetOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "bruteId" | "pet" | "level" | "xp" | "stars", ExtArgs["result"]["brutePet"]>
   export type BrutePetInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     brute?: boolean | BruteDefaultArgs<ExtArgs>
   }
@@ -16381,6 +16396,7 @@ export namespace Prisma {
       pet: $Enums.PetName
       level: number
       xp: number
+      stars: number
     }, ExtArgs["result"]["brutePet"]>
     composites: {}
   }
@@ -16810,6 +16826,7 @@ export namespace Prisma {
     readonly pet: FieldRef<"BrutePet", 'PetName'>
     readonly level: FieldRef<"BrutePet", 'Int'>
     readonly xp: FieldRef<"BrutePet", 'Int'>
+    readonly stars: FieldRef<"BrutePet", 'Int'>
   }
     
 
@@ -74290,7 +74307,8 @@ export namespace Prisma {
     bruteId: 'bruteId',
     pet: 'pet',
     level: 'level',
-    xp: 'xp'
+    xp: 'xp',
+    stars: 'stars'
   };
 
   export type BrutePetScalarFieldEnum = (typeof BrutePetScalarFieldEnum)[keyof typeof BrutePetScalarFieldEnum]
@@ -76483,6 +76501,7 @@ export namespace Prisma {
     pet?: EnumPetNameFilter<"BrutePet"> | $Enums.PetName
     level?: IntFilter<"BrutePet"> | number
     xp?: IntFilter<"BrutePet"> | number
+    stars?: IntFilter<"BrutePet"> | number
     brute?: XOR<BruteScalarRelationFilter, BruteWhereInput>
   }
 
@@ -76492,6 +76511,7 @@ export namespace Prisma {
     pet?: SortOrder
     level?: SortOrder
     xp?: SortOrder
+    stars?: SortOrder
     brute?: BruteOrderByWithRelationInput
   }
 
@@ -76505,6 +76525,7 @@ export namespace Prisma {
     pet?: EnumPetNameFilter<"BrutePet"> | $Enums.PetName
     level?: IntFilter<"BrutePet"> | number
     xp?: IntFilter<"BrutePet"> | number
+    stars?: IntFilter<"BrutePet"> | number
     brute?: XOR<BruteScalarRelationFilter, BruteWhereInput>
   }, "id" | "id" | "bruteId_pet">
 
@@ -76514,6 +76535,7 @@ export namespace Prisma {
     pet?: SortOrder
     level?: SortOrder
     xp?: SortOrder
+    stars?: SortOrder
     _count?: BrutePetCountOrderByAggregateInput
     _avg?: BrutePetAvgOrderByAggregateInput
     _max?: BrutePetMaxOrderByAggregateInput
@@ -76530,6 +76552,7 @@ export namespace Prisma {
     pet?: EnumPetNameWithAggregatesFilter<"BrutePet"> | $Enums.PetName
     level?: IntWithAggregatesFilter<"BrutePet"> | number
     xp?: IntWithAggregatesFilter<"BrutePet"> | number
+    stars?: IntWithAggregatesFilter<"BrutePet"> | number
   }
 
   export type BruteStartingStatsWhereInput = {
@@ -81248,6 +81271,7 @@ export namespace Prisma {
     pet: $Enums.PetName
     level?: number
     xp?: number
+    stars?: number
     brute: BruteCreateNestedOneWithoutBrutePetsInput
   }
 
@@ -81257,6 +81281,7 @@ export namespace Prisma {
     pet: $Enums.PetName
     level?: number
     xp?: number
+    stars?: number
   }
 
   export type BrutePetUpdateInput = {
@@ -81264,6 +81289,7 @@ export namespace Prisma {
     pet?: EnumPetNameFieldUpdateOperationsInput | $Enums.PetName
     level?: IntFieldUpdateOperationsInput | number
     xp?: IntFieldUpdateOperationsInput | number
+    stars?: IntFieldUpdateOperationsInput | number
     brute?: BruteUpdateOneRequiredWithoutBrutePetsNestedInput
   }
 
@@ -81273,6 +81299,7 @@ export namespace Prisma {
     pet?: EnumPetNameFieldUpdateOperationsInput | $Enums.PetName
     level?: IntFieldUpdateOperationsInput | number
     xp?: IntFieldUpdateOperationsInput | number
+    stars?: IntFieldUpdateOperationsInput | number
   }
 
   export type BrutePetCreateManyInput = {
@@ -81281,6 +81308,7 @@ export namespace Prisma {
     pet: $Enums.PetName
     level?: number
     xp?: number
+    stars?: number
   }
 
   export type BrutePetUpdateManyMutationInput = {
@@ -81288,6 +81316,7 @@ export namespace Prisma {
     pet?: EnumPetNameFieldUpdateOperationsInput | $Enums.PetName
     level?: IntFieldUpdateOperationsInput | number
     xp?: IntFieldUpdateOperationsInput | number
+    stars?: IntFieldUpdateOperationsInput | number
   }
 
   export type BrutePetUncheckedUpdateManyInput = {
@@ -81296,6 +81325,7 @@ export namespace Prisma {
     pet?: EnumPetNameFieldUpdateOperationsInput | $Enums.PetName
     level?: IntFieldUpdateOperationsInput | number
     xp?: IntFieldUpdateOperationsInput | number
+    stars?: IntFieldUpdateOperationsInput | number
   }
 
   export type BruteStartingStatsCreateInput = {
@@ -86229,11 +86259,13 @@ export namespace Prisma {
     pet?: SortOrder
     level?: SortOrder
     xp?: SortOrder
+    stars?: SortOrder
   }
 
   export type BrutePetAvgOrderByAggregateInput = {
     level?: SortOrder
     xp?: SortOrder
+    stars?: SortOrder
   }
 
   export type BrutePetMaxOrderByAggregateInput = {
@@ -86242,6 +86274,7 @@ export namespace Prisma {
     pet?: SortOrder
     level?: SortOrder
     xp?: SortOrder
+    stars?: SortOrder
   }
 
   export type BrutePetMinOrderByAggregateInput = {
@@ -86250,11 +86283,13 @@ export namespace Prisma {
     pet?: SortOrder
     level?: SortOrder
     xp?: SortOrder
+    stars?: SortOrder
   }
 
   export type BrutePetSumOrderByAggregateInput = {
     level?: SortOrder
     xp?: SortOrder
+    stars?: SortOrder
   }
 
   export type EnumPetNameWithAggregatesFilter<$PrismaModel = never> = {
@@ -97311,6 +97346,7 @@ export namespace Prisma {
     pet: $Enums.PetName
     level?: number
     xp?: number
+    stars?: number
   }
 
   export type BrutePetUncheckedCreateWithoutBruteInput = {
@@ -97318,6 +97354,7 @@ export namespace Prisma {
     pet: $Enums.PetName
     level?: number
     xp?: number
+    stars?: number
   }
 
   export type BrutePetCreateOrConnectWithoutBruteInput = {
@@ -99476,6 +99513,7 @@ export namespace Prisma {
     pet?: EnumPetNameFilter<"BrutePet"> | $Enums.PetName
     level?: IntFilter<"BrutePet"> | number
     xp?: IntFilter<"BrutePet"> | number
+    stars?: IntFilter<"BrutePet"> | number
   }
 
   export type BruteGodProgressUpsertWithWhereUniqueWithoutBruteInput = {
@@ -120894,6 +120932,7 @@ export namespace Prisma {
     pet: $Enums.PetName
     level?: number
     xp?: number
+    stars?: number
   }
 
   export type BruteGodProgressCreateManyBruteInput = {
@@ -121213,6 +121252,7 @@ export namespace Prisma {
     pet?: EnumPetNameFieldUpdateOperationsInput | $Enums.PetName
     level?: IntFieldUpdateOperationsInput | number
     xp?: IntFieldUpdateOperationsInput | number
+    stars?: IntFieldUpdateOperationsInput | number
   }
 
   export type BrutePetUncheckedUpdateWithoutBruteInput = {
@@ -121220,6 +121260,7 @@ export namespace Prisma {
     pet?: EnumPetNameFieldUpdateOperationsInput | $Enums.PetName
     level?: IntFieldUpdateOperationsInput | number
     xp?: IntFieldUpdateOperationsInput | number
+    stars?: IntFieldUpdateOperationsInput | number
   }
 
   export type BrutePetUncheckedUpdateManyWithoutBruteInput = {
@@ -121227,6 +121268,7 @@ export namespace Prisma {
     pet?: EnumPetNameFieldUpdateOperationsInput | $Enums.PetName
     level?: IntFieldUpdateOperationsInput | number
     xp?: IntFieldUpdateOperationsInput | number
+    stars?: IntFieldUpdateOperationsInput | number
   }
 
   export type BruteGodProgressUpdateWithoutBruteInput = {

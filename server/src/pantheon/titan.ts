@@ -54,6 +54,7 @@ import { recordCurrencyDelta } from './currencyLedger.js';
 import { serializeFighterDivineMeta } from './divineCombat.js';
 import { claimBruteFightCooldown } from './fightCooldown.js';
 import { toCombatGodProfile } from './gods.js';
+import { toPetStarsMap } from './petReform.js';
 import { syncBruteUnlockedTitles } from './ranked.js';
 import { getValidatedEquippedTitle } from './titleCombat.js';
 import { summarizeTrainingFight } from './trainingDummy.js';
@@ -609,6 +610,7 @@ export const PantheonTitan = {
               pet: true,
               level: true,
               xp: true,
+              stars: true,
             },
           },
           godProgress: {
@@ -646,6 +648,9 @@ export const PantheonTitan = {
           : undefined,
         petLevelsByBruteId: {
           [brute.id]: toPetLevelsMap(baseBrute.brutePets),
+        },
+        petStarsByBruteId: {
+          [brute.id]: toPetStarsMap(baseBrute.brutePets),
         },
         godsByBruteId: {
           [brute.id]: toCombatGodProfile(baseBrute),
