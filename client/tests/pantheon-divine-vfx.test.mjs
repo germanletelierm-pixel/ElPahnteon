@@ -1,4 +1,6 @@
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
 import {
   after, before, test,
 } from 'node:test';
@@ -6,6 +8,7 @@ import { createServer } from 'vite';
 
 let server;
 let divineVfx;
+let auraSprites;
 
 before(async () => {
   server = await createServer({
@@ -24,6 +27,7 @@ before(async () => {
     },
   });
   divineVfx = await server.ssrLoadModule('/src/pantheon/divineVfx.ts');
+  auraSprites = await server.ssrLoadModule('/src/pantheon/auraSprites.ts');
 });
 
 after(async () => {
@@ -94,4 +98,48 @@ test('getGodAuraStyle returns unique motifs and palettes for all 7 gods', () => 
 
   assert.equal(motifs.size, 7);
   assert.equal(primaries.size, 7);
+});
+
+test('F4.2-1/F4.2-3: 6 aura spritesheets exist within WebGL 4096px limit and Apollo uses clean halo', () => {
+  const spriteGods = ['zeus', 'ares', 'gaia', 'hades', 'athena', 'poseidon'];
+
+  for (const god of spriteGods) {
+    const spec = auraSprites.getPantheonAuraSprite(god);
+
+    assert.ok(spec, `Expected spritesheet spec for ${god}`);
+    assert.ok(spec.frameCount >= 16);
+    assert.ok(spec.frameWidth * spec.frameCount <= 4096, `${god} exceeds WebGL 4096px width cap`);
+    assert.ok(spec.footAnchorRatio > 0.75 && spec.footAnchorRatio < 0.96);
+
+    const diskPath = path.resolve('public', spec.src.replace(/^\//, ''));
+
+    assert.ok(fs.existsSync(diskPath), `Missing WebP asset on disk: ${diskPath}`);
+  }
+
+  assert.equal(auraSprites.getPantheonAuraSprite('apollo'), null);
+  assert.equal(auraSprites.getPantheonAuraSprite(null), null);
+});
+
+test('F4.2-3: destroyDivineFighterVisuals preserves cached textures and clears callbacks', () => {
+  const destroyedOpts = [];
+
+  const fighter = {
+    divineAuraContainer: {
+      removeFromParent() {},
+      destroy(opts) {
+        destroyedOpts.push(opts);
+      },
+    },
+    divineAuraSetTime: () => {},
+  };
+
+  divineVfx.destroyDivineFighterVisuals(fighter);
+
+  assert.equal(fighter.divineAuraContainer, undefined);
+  assert.equal(fighter.divineAuraSetTime, undefined);
+  assert.deepEqual(destroyedOpts[0], {
+    children: true,
+    texture: false,
+    textureSource: false,
+  });
 });

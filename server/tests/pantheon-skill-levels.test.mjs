@@ -336,3 +336,186 @@ test('F4.1-6 DB: Cell skill upgrade 1->2->3 debits Gold, writes ledger, and caps
 
   assert.equal(over.statusCode, 409);
 });
+
+test('F4.2-4 DB: reset skills (single & global) restores Lv 1, round-trips stats, and skips charge when already Lv 1', {
+  skip: !enabled,
+}, async () => {
+  const userId = randomUUID();
+  const bruteId = randomUUID();
+  const bruteName = `SkillRst${randomUUID().slice(0, 6)}`;
+  const initialGold = 10000;
+
+  await db.user.create({
+    data: {
+      id: userId,
+      name: `U${userId.slice(0, 6)}`,
+      gold: initialGold,
+      diamonds: 50,
+      termsAccepted: true,
+    },
+  });
+
+  await db.brute.create({
+    data: {
+      id: bruteId,
+      name: bruteName,
+      userId,
+      gender: Gender.male,
+      body: 'p1',
+      colors: 'col0',
+      level: 30,
+      hpStat: 300,
+      hpModifier: 1,
+      hpValue: 300,
+      strengthStat: 50,
+      strengthModifier: 1,
+      strengthValue: 50,
+      agilityStat: 40,
+      agilityModifier: 1,
+      agilityValue: 40,
+      speedStat: 30,
+      speedModifier: 1,
+      speedValue: 30,
+      skills: [
+        SkillName.herculeanStrength,
+        SkillName.lightningBolt,
+        SkillName.shield,
+      ],
+    },
+  });
+
+  const session = await makeSession(userId);
+
+  // Upgrade herculeanStrength 1 -> 2 and lightningBolt 1 -> 3.
+  const hercUp = await callHandler(
+    PantheonSkills.upgrade(db),
+    makeReq({
+      params: {
+        name: bruteName,
+        skill: SkillName.herculeanStrength,
+      },
+      session,
+    }),
+  );
+
+  assert.equal(hercUp.statusCode, 200);
+  const strengthLv2 = hercUp.body.brute.strengthValue;
+
+  assert.ok(strengthLv2 > 50, 'herculeanStrength Lv 2 must raise strengthValue');
+
+  await callHandler(
+    PantheonSkills.upgrade(db),
+    makeReq({
+      params: {
+        name: bruteName,
+        skill: SkillName.lightningBolt,
+      },
+      session,
+    }),
+  );
+  await callHandler(
+    PantheonSkills.upgrade(db),
+    makeReq({
+      params: {
+        name: bruteName,
+        skill: SkillName.lightningBolt,
+      },
+      session,
+    }),
+  );
+
+  const prevOverride = process.env.PANTHEON_SKILLS_RESPEC_GOLD_COST;
+
+  delete process.env.PANTHEON_SKILLS_RESPEC_GOLD_COST;
+
+  try {
+    // 1. Free single-skill reset (default dev mode).
+    const goldBeforeSingle = (await db.user.findUnique({
+      where: { id: userId },
+      select: { gold: true },
+    })).gold;
+
+    const singleReset = await callHandler(
+      PantheonSkills.reset(db),
+      makeReq({
+        params: { name: bruteName },
+        body: { skill: SkillName.herculeanStrength },
+        session,
+      }),
+    );
+
+    assert.equal(singleReset.statusCode, 200);
+    assert.equal(singleReset.body.resetCount, 1);
+    assert.equal(singleReset.body.goldCost, 0);
+    assert.equal(singleReset.body.userGold, goldBeforeSingle);
+    assert.equal(singleReset.body.brute.strengthValue, 50, 'Resetting strength must revert delta');
+
+    const boltRow = await db.bruteSkillProgress.findUnique({
+      where: {
+        bruteId_skill: {
+          bruteId,
+          skill: SkillName.lightningBolt,
+        },
+      },
+    });
+
+    assert.equal(boltRow.level, 3, 'Unrelated skill must remain at Lv 3');
+
+    // 2. Paid global reset logs CurrencyTransaction.
+    process.env.PANTHEON_SKILLS_RESPEC_GOLD_COST = '1000';
+
+    const globalReset = await callHandler(
+      PantheonSkills.reset(db),
+      makeReq({
+        params: { name: bruteName },
+        body: {},
+        session,
+      }),
+    );
+
+    assert.equal(globalReset.statusCode, 200);
+    assert.equal(globalReset.body.resetCount, 1);
+    assert.equal(globalReset.body.goldCost, 1000);
+    assert.equal(globalReset.body.userGold, goldBeforeSingle - 1000);
+
+    const ledger = await db.currencyTransaction.findMany({
+      where: {
+        userId,
+        reason: 'PANTHEON_SKILLS_RESET',
+      },
+    });
+
+    assert.equal(ledger.length, 1);
+    assert.equal(ledger[0].amount, -1000);
+
+    // 3. Re-running reset when all skills are already Lv 1 MUST NOT charge gold or log ledger.
+    const noopReset = await callHandler(
+      PantheonSkills.reset(db),
+      makeReq({
+        params: { name: bruteName },
+        body: {},
+        session,
+      }),
+    );
+
+    assert.equal(noopReset.statusCode, 200);
+    assert.equal(noopReset.body.resetCount, 0);
+    assert.equal(noopReset.body.goldCost, 0);
+    assert.equal(noopReset.body.userGold, goldBeforeSingle - 1000);
+
+    const ledgerAfterNoop = await db.currencyTransaction.findMany({
+      where: {
+        userId,
+        reason: 'PANTHEON_SKILLS_RESET',
+      },
+    });
+
+    assert.equal(ledgerAfterNoop.length, 1);
+  } finally {
+    if (prevOverride === undefined) {
+      delete process.env.PANTHEON_SKILLS_RESPEC_GOLD_COST;
+    } else {
+      process.env.PANTHEON_SKILLS_RESPEC_GOLD_COST = prevOverride;
+    }
+  }
+});
