@@ -370,6 +370,17 @@ export const PantheonRanked = {
               forgeLevel: true,
             },
           },
+          equipmentItems: {
+            select: {
+              id: true,
+              slot: true,
+              templateKey: true,
+              rarity: true,
+              forgeLevel: true,
+              equipped: true,
+              bonusStats: true,
+            },
+          },
         },
       }));
 
@@ -407,6 +418,17 @@ export const PantheonRanked = {
               weapon: true,
               rarity: true,
               forgeLevel: true,
+            },
+          },
+          equipmentItems: {
+            select: {
+              id: true,
+              slot: true,
+              templateKey: true,
+              rarity: true,
+              forgeLevel: true,
+              equipped: true,
+              bonusStats: true,
             },
           },
         },

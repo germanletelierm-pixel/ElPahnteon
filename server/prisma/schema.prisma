@@ -79,6 +79,7 @@ model User {
   currencyTransactions    CurrencyTransaction[]
   dailyMissions           UserDailyMission[]
   titanMilestoneClaims    WeeklyTitanMilestoneClaim[]
+  craftingMaterials       UserCraftingMaterial[]
   // Users sharing the same browser (big families) (manually updated)
   sharedBrowser           SharedBrowser?           @relation(fields: [sharedBrowserId], references: [id])
   sharedBrowserId         String?                  @db.VarChar(255)
@@ -348,6 +349,7 @@ model Brute {
   pets                         PetName[]               @default([])
   brutePets                    BrutePet[]
   weaponItems                  BruteWeaponItem[]
+  equipmentItems               BruteEquipmentItem[]
   activeGod                    GodName?
   equippedAura                 GodName?
   supremeSkill                 String?
@@ -1524,4 +1526,38 @@ model BruteWeaponItem {
 
   @@unique([bruteId, weapon])
   @@index([bruteId])
+}
+
+enum EquipmentSlot {
+  armor
+  amulet
+  ring
+}
+
+model BruteEquipmentItem {
+  id          String        @id @unique @default(dbgenerated("uuid_generate_v4()")) @db.Uuid
+  brute       Brute         @relation(fields: [bruteId], references: [id], onDelete: Cascade)
+  bruteId     String        @db.Uuid
+  slot        EquipmentSlot
+  templateKey String        @db.VarChar(64)
+  rarity      ItemRarity    @default(normal)
+  forgeLevel  Int           @default(0)
+  equipped    Boolean       @default(false)
+  bonusStats  Json?
+  createdAt   DateTime      @default(now()) @db.Timestamptz(3)
+  updatedAt   DateTime      @updatedAt @db.Timestamptz(3)
+
+  @@index([bruteId, slot])
+}
+
+model UserCraftingMaterial {
+  id          String   @id @unique @default(dbgenerated("uuid_generate_v4()")) @db.Uuid
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId      String   @db.Uuid
+  materialKey String   @db.VarChar(64)
+  amount      Int      @default(0)
+  updatedAt   DateTime @updatedAt @db.Timestamptz(3)
+
+  @@unique([userId, materialKey])
+  @@index([userId])
 }

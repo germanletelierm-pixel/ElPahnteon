@@ -35,6 +35,7 @@ import { BadRequestError } from '../utils/requestValidation.js';
 import { traced } from '../utils/trace.js';
 import { translate } from '../utils/translate.js';
 import { recordCurrencyDelta } from './currencyLedger.js';
+import { toEquipmentStatInputs } from './equipment.js';
 import { incrementUserDailyMissionProgress } from './missions.js';
 
 export const getEffectiveRespecGoldCost = (): number => {
@@ -90,6 +91,11 @@ export const toCombatGodProfile = (brute: {
   isGodState: boolean;
   isFallenGod: boolean;
   godProgress?: readonly Pick<BruteGodProgressDTO, 'god' | 'level' | 'unlockedNodeIds'>[];
+  equipmentItems?: readonly {
+    templateKey: string;
+    equipped: boolean;
+    bonusStats: unknown;
+  }[];
 }): BrutePantheonCombatProfile => ({
   activeGod: brute.activeGod,
   equippedAura: brute.equippedAura ?? null,
@@ -98,6 +104,7 @@ export const toCombatGodProfile = (brute: {
   supremeSkill: brute.supremeSkill,
   isGodState: brute.isGodState,
   isFallenGod: brute.isFallenGod,
+  equipmentItems: toEquipmentStatInputs(brute.equipmentItems),
 });
 
 /**

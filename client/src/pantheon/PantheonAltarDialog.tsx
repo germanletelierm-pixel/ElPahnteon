@@ -1,5 +1,6 @@
 import {
   aggregatePantheonGodBonuses,
+  BruteEquipmentItemDTO,
   BruteWeaponItemDTO,
   CalculatedBrute,
   getGodProgressLevelsMap,
@@ -53,6 +54,7 @@ type PantheonAltarDialogProps = {
   onUpdated: (state: PantheonGodsStateResponse) => void;
   onBeltSaved?: (savedBelt: WeaponName[]) => void;
   onWeaponItemsUpdated?: (items: BruteWeaponItemDTO[]) => void;
+  onEquipmentUpdated?: (items: BruteEquipmentItemDTO[]) => void;
 };
 
 const RIVET_SX = {
@@ -75,6 +77,7 @@ export const PantheonAltarDialog = ({
   onUpdated,
   onBeltSaved,
   onWeaponItemsUpdated,
+  onEquipmentUpdated,
 }: PantheonAltarDialogProps) => {
   const { t } = useTranslation();
   const { language } = useLanguage();
@@ -581,6 +584,7 @@ export const PantheonAltarDialog = ({
             }
           }}
           onWeaponItemsUpdated={onWeaponItemsUpdated}
+          onEquipmentUpdated={onEquipmentUpdated}
         />
       )}
 

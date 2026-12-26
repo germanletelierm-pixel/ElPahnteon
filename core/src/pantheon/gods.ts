@@ -227,6 +227,25 @@ export type BrutePantheonCombatProfile = {
   supremeSkill: string | null;
   isGodState: boolean;
   isFallenGod: boolean;
+  equipmentItems?: readonly {
+    equipped?: boolean;
+    stats?: {
+      hpFlat?: number;
+      strengthFlat?: number;
+      agilityFlat?: number;
+      speedFlat?: number;
+      hpPct?: number;
+      strengthPct?: number;
+      agilityPct?: number;
+      speedPct?: number;
+      armorPct?: number;
+      damagePct?: number;
+      damageResistPct?: number;
+      critChancePct?: number;
+      evasionPct?: number;
+      healingPct?: number;
+    } | null;
+  }[];
 };
 
 const emptyBruteBonuses = (): Required<PantheonStatBonusPct> => ({

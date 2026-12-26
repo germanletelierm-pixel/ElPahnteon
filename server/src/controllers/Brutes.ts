@@ -306,6 +306,17 @@ export const Brutes = {
               forgeLevel: true,
             },
           },
+          equipmentItems: {
+            select: {
+              id: true,
+              slot: true,
+              templateKey: true,
+              rarity: true,
+              forgeLevel: true,
+              equipped: true,
+              bonusStats: true,
+            },
+          },
         },
       }));
 

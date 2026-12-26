@@ -1,4 +1,5 @@
 import {
+  aggregateEquippedGearBonuses,
   aggregatePantheonGodBonuses,
   applyPantheonUniversalDamageReduction,
   BrutePantheonCombatProfile,
@@ -101,6 +102,7 @@ export const applyDivinePreCombatToBrute = (
   const bonus = aggregated.bruteBonusesPct;
   const auraGod = getValidatedEquippedAura(profile.equippedAura, profile.godLevels);
   const auraBonus = auraGod ? PANTHEON_DIVINE_AURAS[auraGod].bonusesPct : {};
+  const gear = aggregateEquippedGearBonuses(profile.equipmentItems);
 
   fighter.divineProfile = profile;
   fighter.unlockedDivineSkillIds = new Set(aggregated.unlockedSkillIds);
@@ -108,20 +110,37 @@ export const applyDivinePreCombatToBrute = (
   fighter.activeSupremeId = aggregated.activeSupreme?.id ?? null;
   fighter.equippedAura = auraGod;
 
-  const totalHpPct = bonus.hpPct + (auraBonus.hpPct ?? 0);
-  const totalAgilityPct = bonus.agilityPct + (auraBonus.agilityPct ?? 0);
-  const totalArmorPct = bonus.armorPct + (auraBonus.armorPct ?? 0);
-  const totalEvasionPct = bonus.evasionPct + (auraBonus.evasionPct ?? 0);
+  const totalHpPct = bonus.hpPct + (auraBonus.hpPct ?? 0) + gear.hpPct;
+  const totalStrPct = bonus.strengthPct + gear.strengthPct;
+  const totalAgilityPct = bonus.agilityPct + (auraBonus.agilityPct ?? 0) + gear.agilityPct;
+  const totalSpeedPct = bonus.speedPct + gear.speedPct;
+  const totalArmorPct = bonus.armorPct + (auraBonus.armorPct ?? 0) + gear.armorPct;
+  const totalEvasionPct = bonus.evasionPct + (auraBonus.evasionPct ?? 0) + gear.evasionPct;
 
-  fighter.maxHp = Math.max(1, Math.round(fighter.maxHp * pctMultiplier(totalHpPct)));
+  fighter.maxHp = Math.max(
+    1,
+    Math.round((fighter.maxHp + gear.hpFlat) * pctMultiplier(totalHpPct)),
+  );
   fighter.hp = fighter.maxHp;
-  fighter.strength = Math.max(1, Math.round(fighter.strength * pctMultiplier(bonus.strengthPct)));
-  fighter.agility = Math.max(1, Math.round(fighter.agility * pctMultiplier(totalAgilityPct)));
-  fighter.speed = Math.max(1, Math.round(fighter.speed * pctMultiplier(bonus.speedPct)));
+  fighter.strength = Math.max(
+    1,
+    Math.round((fighter.strength + gear.strengthFlat) * pctMultiplier(totalStrPct)),
+  );
+  fighter.agility = Math.max(
+    1,
+    Math.round((fighter.agility + gear.agilityFlat) * pctMultiplier(totalAgilityPct)),
+  );
+  fighter.speed = Math.max(
+    1,
+    Math.round((fighter.speed + gear.speedFlat) * pctMultiplier(totalSpeedPct)),
+  );
   fighter.tempo = getTempo(fighter.speed);
 
   fighter.armor = Math.min(PANTHEON_MAX_ARMOR_CAP, fighter.armor + (totalArmorPct / 100));
-  fighter.criticalChance = Math.min(0.95, fighter.criticalChance + (bonus.critChancePct / 100));
+  fighter.criticalChance = Math.min(
+    0.95,
+    fighter.criticalChance + ((bonus.critChancePct + gear.critChancePct) / 100),
+  );
   fighter.criticalDamage += bonus.critDamagePct / 100;
   fighter.evasion = Math.min(PANTHEON_MAX_EVASION_CAP, fighter.evasion + (totalEvasionPct / 100));
   fighter.block = Math.min(PANTHEON_MAX_BLOCK_CAP, fighter.block + (bonus.blockPct / 100));
@@ -130,11 +149,14 @@ export const applyDivinePreCombatToBrute = (
   fighter.accuracy += bonus.accuracyPct / 100;
 
   fighter.pantheonDamageBonusPct = (fighter.pantheonDamageBonusPct ?? 0)
-    + (auraBonus.damagePct ?? 0);
+    + (auraBonus.damagePct ?? 0)
+    + gear.damagePct;
   fighter.pantheonDamageResistPct = (fighter.pantheonDamageResistPct ?? 0)
-    + (auraBonus.damageResistPct ?? 0);
+    + (auraBonus.damageResistPct ?? 0)
+    + gear.damageResistPct;
   fighter.pantheonHealingBonusPct = (fighter.pantheonHealingBonusPct ?? 0)
-    + (auraBonus.healingPct ?? 0);
+    + (auraBonus.healingPct ?? 0)
+    + gear.healingPct;
 
   // Athena Aegis is an independent divine shield (never drops or replaces SkillName.shield).
   if (

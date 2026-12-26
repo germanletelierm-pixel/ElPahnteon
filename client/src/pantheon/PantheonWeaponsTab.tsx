@@ -1,4 +1,5 @@
 import {
+  BruteEquipmentItemDTO,
   BruteWeaponItemDTO,
   getPantheonWeaponRarity,
   normalizePantheonWeaponBelt,
@@ -8,7 +9,7 @@ import {
 } from '@labrute/core';
 import type { WeaponName } from '@labrute/prisma';
 import {
-  Add, ArrowDownward, ArrowUpward, AutoFixHigh, Close, GridView, Hardware, Shield,
+  Add, ArrowDownward, ArrowUpward, AutoAwesome, AutoFixHigh, Close, GridView, Hardware, Shield,
 } from '@mui/icons-material';
 import {
   Box, Button, Chip, IconButton, Stack, Typography,
@@ -18,6 +19,7 @@ import { useTranslation } from 'react-i18next';
 import { useAlert } from '../hooks/useAlert';
 import { useServer } from '../hooks/useServer';
 import { catchError } from '../utils/catchError';
+import { PantheonEquipmentPanel } from './PantheonEquipmentPanel';
 import { PantheonForgePanel } from './PantheonForgePanel';
 import { PANTHEON_COLORS, PANTHEON_UI } from './pantheonUiTheme';
 
@@ -29,6 +31,7 @@ type PantheonWeaponsTabProps = {
   localeKey: 'es' | 'en';
   onBeltSaved: (savedBelt: WeaponName[]) => void;
   onWeaponItemsUpdated?: (items: BruteWeaponItemDTO[]) => void;
+  onEquipmentUpdated?: (items: BruteEquipmentItemDTO[]) => void;
 };
 
 export const PantheonWeaponsTab = ({
@@ -39,12 +42,13 @@ export const PantheonWeaponsTab = ({
   localeKey,
   onBeltSaved,
   onWeaponItemsUpdated,
+  onEquipmentUpdated,
 }: PantheonWeaponsTabProps) => {
   const { t } = useTranslation();
   const Server = useServer();
   const Alert = useAlert();
 
-  const [viewMode, setViewMode] = useState<'belt' | 'forge' | 'catalog'>('belt');
+  const [viewMode, setViewMode] = useState<'belt' | 'forge' | 'equipment' | 'catalog'>('belt');
   const [saving, setSaving] = useState(false);
 
   const [belt, setBelt] = useState<WeaponName[]>(() => (
@@ -151,6 +155,13 @@ export const PantheonWeaponsTab = ({
             {t('pantheon.hub.weaponsForgeToggle')}
           </Button>
           <Button
+            startIcon={<AutoAwesome />}
+            onClick={() => setViewMode('equipment')}
+            sx={viewMode === 'equipment' ? PANTHEON_UI.cellWoodBtn : PANTHEON_UI.secondaryBtn}
+          >
+            {t('pantheon.hub.weaponsEquipmentToggle')}
+          </Button>
+          <Button
             startIcon={<GridView />}
             onClick={() => setViewMode('catalog')}
             sx={viewMode === 'catalog' ? PANTHEON_UI.cellWoodBtn : PANTHEON_UI.secondaryBtn}
@@ -190,6 +201,15 @@ export const PantheonWeaponsTab = ({
           isOwner={isOwner}
           localeKey={localeKey}
           onItemsUpdated={onWeaponItemsUpdated}
+        />
+      )}
+
+      {viewMode === 'equipment' && (
+        <PantheonEquipmentPanel
+          bruteName={bruteName}
+          isOwner={isOwner}
+          localeKey={localeKey}
+          onEquipmentUpdated={onEquipmentUpdated}
         />
       )}
 

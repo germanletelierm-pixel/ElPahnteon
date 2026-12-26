@@ -39,6 +39,7 @@ import {
   PantheonClaimMissionResponse,
   PantheonClaimStreakResponse,
   PantheonColosseumSummaryResponse,
+  PantheonEquipmentStateResponse,
   PantheonForgeWeaponResponse,
   PantheonGodsStateResponse,
   PantheonWeaponForgeListResponse,
@@ -519,6 +520,18 @@ export const Server = {
       `/api/pantheon/brute/${encodeURIComponent(name)}/weapons/${encodeURIComponent(weapon)}/forge`,
       { protectWithDiamonds },
       'POST',
+    ),
+    getEquipment: (name: string) => Fetch<PantheonEquipmentStateResponse>(
+      `/api/pantheon/brute/${encodeURIComponent(name)}/equipment`,
+    ),
+    equipSlot: (
+      name: string,
+      slot: 'armor' | 'amulet' | 'ring',
+      itemId: string | null,
+    ) => Fetch<PantheonEquipmentStateResponse>(
+      `/api/pantheon/brute/${encodeURIComponent(name)}/equipment/${slot}`,
+      { itemId },
+      'PUT',
     ),
     setTheme: (themeId: string) => Fetch<PantheonUpdateThemeResponse>(
       '/api/pantheon/user/theme',

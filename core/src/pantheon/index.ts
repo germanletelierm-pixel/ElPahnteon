@@ -2,6 +2,7 @@ export * from './auras.js';
 export * from './auth.js';
 export * from './colosseum.js';
 export * from './combat.js';
+export * from './equipment.js';
 export * from './forging.js';
 export * from './gods.js';
 export * from './levelUp.js';

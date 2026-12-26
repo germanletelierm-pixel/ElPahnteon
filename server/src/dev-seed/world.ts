@@ -9,7 +9,8 @@ import {
 } from '@labrute/core';
 import {
   AchievementName, BossName, Brute, BruteReportStatus, ClanPermission, ClanWarStatus, ClanWarType,
-  DestinyChoiceType, EventStatus, FightModifier, GodName, InventoryItemType, Lang, LogType,
+  DestinyChoiceType, EquipmentSlot, EventStatus, FightModifier, GodName, InventoryItemType,
+  ItemRarity, Lang, LogType,
   MultipleAccountCaseDecision, NotificationSeverity, PetName, Prisma, PrismaClient,
   SkillName, StatsGranularity, TournamentType, UserLogType, WeaponName,
 } from '@labrute/prisma';
@@ -573,6 +574,86 @@ export const seedWorld = async (
           stars: petStars,
         },
       });
+    }
+
+    const showcaseRarities: ItemRarity[] = [
+      ItemRarity.mythic,
+      ItemRarity.legendary,
+      ItemRarity.epic,
+      ItemRarity.rare,
+      ItemRarity.normal,
+    ];
+
+    for (const [wIdx, weapon] of [...new Set(spec.weapons)].entries()) {
+      await db.bruteWeaponItem.create({
+        data: {
+          bruteId: showcaseBrute.id,
+          weapon,
+          rarity: showcaseRarities[wIdx % showcaseRarities.length] ?? ItemRarity.normal,
+          forgeLevel: Math.max(2, Math.min(10, 10 - (wIdx % 9))),
+        },
+      });
+    }
+
+    if (cfg.name === 'ZeusDios1000') {
+      await db.bruteEquipmentItem.createMany({
+        data: [
+          {
+            bruteId: showcaseBrute.id,
+            slot: EquipmentSlot.armor,
+            templateKey: 'olympian_cuirass',
+            rarity: ItemRarity.legendary,
+            forgeLevel: 4,
+            equipped: true,
+          },
+          {
+            bruteId: showcaseBrute.id,
+            slot: EquipmentSlot.armor,
+            templateKey: 'iron_cuirass',
+            rarity: ItemRarity.rare,
+            forgeLevel: 1,
+            equipped: false,
+          },
+          {
+            bruteId: showcaseBrute.id,
+            slot: EquipmentSlot.amulet,
+            templateKey: 'zeus_pendant',
+            rarity: ItemRarity.epic,
+            forgeLevel: 3,
+            equipped: true,
+          },
+          {
+            bruteId: showcaseBrute.id,
+            slot: EquipmentSlot.ring,
+            templateKey: 'ares_signet',
+            rarity: ItemRarity.mythic,
+            forgeLevel: 5,
+            equipped: true,
+          },
+        ],
+      });
+
+      for (const [materialKey, amount] of [
+        ['iron_ore', 45],
+        ['divine_essence', 18],
+        ['titan_shard', 7],
+        ['mythic_ember', 3],
+      ] as const) {
+        await db.userCraftingMaterial.upsert({
+          where: {
+            userId_materialKey: {
+              userId: admin.id,
+              materialKey,
+            },
+          },
+          update: { amount },
+          create: {
+            userId: admin.id,
+            materialKey,
+            amount,
+          },
+        });
+      }
     }
   }
 

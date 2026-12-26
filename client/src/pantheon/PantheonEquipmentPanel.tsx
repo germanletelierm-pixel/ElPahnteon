@@ -1,0 +1,394 @@
+import {
+  BruteEquipmentItemDTO,
+  formatEquipmentStatLines,
+  getEquipmentTemplateByKey,
+  PANTHEON_CRAFTING_MATERIALS,
+  PANTHEON_EQUIPMENT_SLOTS,
+  PANTHEON_ITEM_RARITIES,
+  UserCraftingMaterialDTO,
+} from '@labrute/core';
+import type { EquipmentSlot } from '@labrute/prisma';
+import {
+  AutoAwesome, CheckCircle, Diamond, Inventory2, Shield,
+} from '@mui/icons-material';
+import {
+  Box, Chip, CircularProgress, Stack, Typography,
+} from '@mui/material';
+import React, {
+  useCallback, useEffect, useState,
+} from 'react';
+import { useTranslation } from 'react-i18next';
+import { useAlert } from '../hooks/useAlert';
+import { useServer } from '../hooks/useServer';
+import { catchError } from '../utils/catchError';
+import { BrutePlaqueButton } from './BrutePlaqueButton';
+import { PANTHEON_COLORS } from './pantheonUiTheme';
+
+type PantheonEquipmentPanelProps = {
+  bruteName: string;
+  isOwner: boolean;
+  localeKey: 'es' | 'en';
+  onEquipmentUpdated?: (items: BruteEquipmentItemDTO[]) => void;
+};
+
+const getSlotIcon = (slot: EquipmentSlot) => {
+  if (slot === 'armor') {
+    return <Shield sx={{ color: '#5C3A21' }} />;
+  }
+
+  if (slot === 'amulet') {
+    return <AutoAwesome sx={{ color: '#B8860B' }} />;
+  }
+
+  return <Diamond sx={{ color: '#1565C0' }} />;
+};
+
+export const PantheonEquipmentPanel = ({
+  bruteName,
+  isOwner,
+  localeKey,
+  onEquipmentUpdated,
+}: PantheonEquipmentPanelProps) => {
+  const { t } = useTranslation();
+  const Server = useServer();
+  const Alert = useAlert();
+
+  const [items, setItems] = useState<BruteEquipmentItemDTO[]>([]);
+  const [materials, setMaterials] = useState<UserCraftingMaterialDTO[]>([]);
+  const [loading, setLoading] = useState(false);
+  const [busySlot, setBusySlot] = useState<EquipmentSlot | null>(null);
+
+  const loadEquipment = useCallback(async () => {
+    if (!isOwner) {
+      return;
+    }
+
+    setLoading(true);
+
+    try {
+      const res = await Server.Pantheon.getEquipment(bruteName);
+
+      setItems(res.items);
+      setMaterials(res.materials);
+      onEquipmentUpdated?.(res.items);
+    } catch (error) {
+      catchError(Alert, error);
+    } finally {
+      setLoading(false);
+    }
+  }, [Alert, Server.Pantheon, bruteName, isOwner, onEquipmentUpdated]);
+
+  useEffect(() => {
+    void loadEquipment();
+  }, [loadEquipment]);
+
+  const handleEquip = async (slot: EquipmentSlot, itemId: string | null) => {
+    setBusySlot(slot);
+
+    try {
+      const res = await Server.Pantheon.equipSlot(bruteName, slot, itemId);
+
+      setItems(res.items);
+      setMaterials(res.materials);
+      onEquipmentUpdated?.(res.items);
+      Alert.open('success', t('pantheon.equipment.updated'));
+    } catch (error) {
+      catchError(Alert, error);
+    } finally {
+      setBusySlot(null);
+    }
+  };
+
+  const getSlotLabel = (slot: EquipmentSlot) => {
+    if (slot === 'armor') {
+      return t('pantheon.equipment.slotArmor');
+    }
+
+    if (slot === 'amulet') {
+      return t('pantheon.equipment.slotAmulet');
+    }
+
+    return t('pantheon.equipment.slotRing');
+  };
+
+  if (loading && items.length === 0) {
+    return (
+      <Box sx={{
+        py: 6,
+        display: 'flex',
+        justifyContent: 'center',
+      }}>
+        <CircularProgress sx={{ color: PANTHEON_COLORS.wood }} />
+      </Box>
+    );
+  }
+
+  return (
+    <Box>
+      <Box
+        sx={{
+          p: 1.5,
+          mb: 2,
+          borderRadius: 2,
+          bgcolor: '#EFE0B9',
+          border: `2px solid ${PANTHEON_COLORS.slotBorder}`,
+        }}
+      >
+        <Typography sx={{
+          fontWeight: 900,
+          fontSize: 14,
+          color: PANTHEON_COLORS.textPrimary,
+        }}>
+          {t('pantheon.equipment.subtitle')}
+        </Typography>
+      </Box>
+
+      {/* 3 Equipment Slots (Armor, Amulet, Ring) */}
+      <Box
+        sx={{
+          display: 'grid',
+          gridTemplateColumns: {
+            xs: '1fr',
+            md: 'repeat(3, 1fr)',
+          },
+          gap: 1.5,
+          mb: 2.5,
+        }}
+      >
+        {PANTHEON_EQUIPMENT_SLOTS.map((slot) => {
+          const slotItems = items.filter((item) => item.slot === slot);
+          const equipped = slotItems.find((item) => item.equipped) ?? null;
+          const equippedTpl = equipped ? getEquipmentTemplateByKey(equipped.templateKey) : null;
+          const equippedRarity = equipped ? PANTHEON_ITEM_RARITIES[equipped.rarity] : null;
+
+          return (
+            <Box
+              key={slot}
+              sx={{
+                p: 1.5,
+                borderRadius: 2,
+                bgcolor: PANTHEON_COLORS.slotBg,
+                border: `2.5px solid ${equippedRarity ? equippedRarity.border : PANTHEON_COLORS.slotBorder}`,
+                display: 'flex',
+                flexDirection: 'column',
+                gap: 1,
+              }}
+            >
+              <Stack direction="row" spacing={0.75} alignItems="center">
+                {getSlotIcon(slot)}
+                <Typography sx={{
+                  fontWeight: 900,
+                  fontSize: 15,
+                  color: PANTHEON_COLORS.textPrimary,
+                }}>
+                  {getSlotLabel(slot)}
+                </Typography>
+              </Stack>
+
+              {equipped && equippedTpl && equippedRarity ? (
+                <Box
+                  sx={{
+                    p: 1.15,
+                    borderRadius: 1.5,
+                    bgcolor: '#FBF1D6',
+                    border: `2px solid ${equippedRarity.border}`,
+                  }}
+                >
+                  <Stack direction="row" justifyContent="space-between" alignItems="center" mb={0.5}>
+                    <Typography sx={{
+                      fontWeight: 900,
+                      fontSize: 13.5,
+                      color: PANTHEON_COLORS.textPrimary,
+                    }}>
+                      {`${equippedTpl.name[localeKey]}${equipped.forgeLevel > 0 ? ` +${equipped.forgeLevel}` : ''}`}
+                    </Typography>
+                    <CheckCircle sx={{
+                      color: '#2E7D32',
+                      fontSize: 18,
+                    }} />
+                  </Stack>
+                  <Chip
+                    size="small"
+                    label={equippedRarity.label[localeKey]}
+                    sx={{
+                      height: 19,
+                      mb: 0.75,
+                      bgcolor: equippedRarity.bg,
+                      border: `1.5px solid ${equippedRarity.border}`,
+                      color: equippedRarity.text,
+                      fontSize: 10,
+                      fontWeight: 900,
+                    }}
+                  />
+                  <Stack spacing={0.25} mb={1}>
+                    {formatEquipmentStatLines(equipped.stats, localeKey).map((line) => (
+                      <Typography key={line} sx={{
+                        fontSize: 12,
+                        fontWeight: 800,
+                        color: PANTHEON_COLORS.textPrimary,
+                      }}>
+                        {`• ${line}`}
+                      </Typography>
+                    ))}
+                  </Stack>
+                  {isOwner && (
+                    <BrutePlaqueButton
+                      variant="leather"
+                      size="sm"
+                      fullWidth
+                      disabled={busySlot === slot}
+                      onClick={() => {
+                        void handleEquip(slot, null);
+                      }}
+                    >
+                      {t('pantheon.equipment.unequipBtn')}
+                    </BrutePlaqueButton>
+                  )}
+                </Box>
+              ) : (
+                <Box
+                  sx={{
+                    p: 2,
+                    borderRadius: 1.5,
+                    bgcolor: '#EFE0B9',
+                    border: `1.5px dashed ${PANTHEON_COLORS.slotEmptyBorder}`,
+                    textAlign: 'center',
+                  }}
+                >
+                  <Typography sx={{
+                    fontSize: 12,
+                    fontWeight: 700,
+                    color: PANTHEON_COLORS.textSecondary,
+                  }}>
+                    {t('pantheon.equipment.emptySlot')}
+                  </Typography>
+                </Box>
+              )}
+
+              {/* Spare items in inventory for this slot */}
+              {slotItems.filter((item) => !item.equipped).map((spare) => {
+                const tpl = getEquipmentTemplateByKey(spare.templateKey);
+                const rarity = PANTHEON_ITEM_RARITIES[spare.rarity];
+
+                return (
+                  <Box
+                    key={spare.id}
+                    sx={{
+                      p: 1,
+                      borderRadius: 1.5,
+                      bgcolor: '#EFE0B9',
+                      border: `1.5px solid ${rarity.border}`,
+                      display: 'flex',
+                      justifyContent: 'space-between',
+                      alignItems: 'center',
+                      gap: 1,
+                    }}
+                  >
+                    <Box sx={{ minWidth: 0 }}>
+                      <Typography sx={{
+                        fontSize: 12.5,
+                        fontWeight: 800,
+                        color: PANTHEON_COLORS.textPrimary,
+                      }}>
+                        {tpl ? tpl.name[localeKey] : spare.templateKey}
+                      </Typography>
+                      <Typography sx={{
+                        fontSize: 10.5,
+                        fontWeight: 700,
+                        color: PANTHEON_COLORS.textSecondary,
+                      }}>
+                        {formatEquipmentStatLines(spare.stats, localeKey).join(' · ')}
+                      </Typography>
+                    </Box>
+                    {isOwner && (
+                      <BrutePlaqueButton
+                        variant="divine"
+                        size="sm"
+                        disabled={busySlot === slot}
+                        onClick={() => {
+                          void handleEquip(slot, spare.id);
+                        }}
+                      >
+                        {t('pantheon.equipment.equipBtn')}
+                      </BrutePlaqueButton>
+                    )}
+                  </Box>
+                );
+              })}
+            </Box>
+          );
+        })}
+      </Box>
+
+      {/* Crafting Materials Preview (foundation for Dungeons / Infinite Tower) */}
+      <Box
+        sx={{
+          p: 1.5,
+          borderRadius: 2,
+          bgcolor: '#EFE0B9',
+          border: `2px solid ${PANTHEON_COLORS.slotBorder}`,
+        }}
+      >
+        <Stack direction="row" spacing={1} alignItems="center" mb={1.25}>
+          <Inventory2 sx={{ color: PANTHEON_COLORS.wood }} />
+          <Typography sx={{
+            fontWeight: 900,
+            fontSize: 14.5,
+            color: PANTHEON_COLORS.textPrimary,
+          }}>
+            {t('pantheon.equipment.materialsTitle')}
+          </Typography>
+        </Stack>
+        <Box
+          sx={{
+            display: 'grid',
+            gridTemplateColumns: {
+              xs: 'repeat(2, 1fr)',
+              md: 'repeat(4, 1fr)',
+            },
+            gap: 1,
+          }}
+        >
+          {PANTHEON_CRAFTING_MATERIALS.map((mat) => {
+            const amount = materials.find((m) => m.materialKey === mat.materialKey)?.amount ?? 0;
+
+            return (
+              <Box
+                key={mat.materialKey}
+                sx={{
+                  p: 1,
+                  borderRadius: 1.5,
+                  bgcolor: '#FBF1D6',
+                  border: `2px solid ${mat.accentColor}`,
+                  textAlign: 'center',
+                }}
+              >
+                <Typography sx={{
+                  fontWeight: 900,
+                  fontSize: 18,
+                  color: PANTHEON_COLORS.textPrimary,
+                }}>
+                  {amount}
+                </Typography>
+                <Typography sx={{
+                  fontWeight: 800,
+                  fontSize: 12,
+                  color: PANTHEON_COLORS.textPrimary,
+                }}>
+                  {mat.name[localeKey]}
+                </Typography>
+                <Typography sx={{
+                  fontWeight: 700,
+                  fontSize: 10.5,
+                  color: PANTHEON_COLORS.textSecondary,
+                }}>
+                  {mat.sourceHint[localeKey]}
+                </Typography>
+              </Box>
+            );
+          })}
+        </Box>
+      </Box>
+    </Box>
+  );
+};

@@ -1,5 +1,6 @@
 import type { GodName } from '@labrute/prisma';
 import { getValidatedEquippedAura, PANTHEON_DIVINE_AURAS } from './auras.js';
+import { parseEquipmentBonusStats } from './equipment.js';
 import {
   aggregatePantheonGodBonuses,
   type BruteGodProgressDTO,
@@ -40,6 +41,8 @@ export type PantheonGearBonusSummary = {
 
 export type PantheonEquipmentStatInput = {
   equipped?: boolean;
+  templateKey?: string;
+  bonusStats?: unknown;
   stats?: Partial<PantheonGearBonusSummary> | null;
 };
 
@@ -101,24 +104,31 @@ export const aggregateEquippedGearBonuses = (
   }
 
   for (const item of items) {
-    if (!item.equipped || !item.stats) {
+    if (!item.equipped) {
       continue;
     }
 
-    total.hpFlat += item.stats.hpFlat ?? 0;
-    total.strengthFlat += item.stats.strengthFlat ?? 0;
-    total.agilityFlat += item.stats.agilityFlat ?? 0;
-    total.speedFlat += item.stats.speedFlat ?? 0;
-    total.hpPct += item.stats.hpPct ?? 0;
-    total.strengthPct += item.stats.strengthPct ?? 0;
-    total.agilityPct += item.stats.agilityPct ?? 0;
-    total.speedPct += item.stats.speedPct ?? 0;
-    total.armorPct += item.stats.armorPct ?? 0;
-    total.damagePct += item.stats.damagePct ?? 0;
-    total.damageResistPct += item.stats.damageResistPct ?? 0;
-    total.critChancePct += item.stats.critChancePct ?? 0;
-    total.evasionPct += item.stats.evasionPct ?? 0;
-    total.healingPct += item.stats.healingPct ?? 0;
+    const resolved = item.stats
+      ?? (item.templateKey ? parseEquipmentBonusStats(item.templateKey, item.bonusStats) : null);
+
+    if (!resolved) {
+      continue;
+    }
+
+    total.hpFlat += resolved.hpFlat ?? 0;
+    total.strengthFlat += resolved.strengthFlat ?? 0;
+    total.agilityFlat += resolved.agilityFlat ?? 0;
+    total.speedFlat += resolved.speedFlat ?? 0;
+    total.hpPct += resolved.hpPct ?? 0;
+    total.strengthPct += resolved.strengthPct ?? 0;
+    total.agilityPct += resolved.agilityPct ?? 0;
+    total.speedPct += resolved.speedPct ?? 0;
+    total.armorPct += resolved.armorPct ?? 0;
+    total.damagePct += resolved.damagePct ?? 0;
+    total.damageResistPct += resolved.damageResistPct ?? 0;
+    total.critChancePct += resolved.critChancePct ?? 0;
+    total.evasionPct += resolved.evasionPct ?? 0;
+    total.healingPct += resolved.healingPct ?? 0;
   }
 
   return total;

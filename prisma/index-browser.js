@@ -800,6 +800,27 @@ exports.Prisma.BruteWeaponItemScalarFieldEnum = {
   updatedAt: 'updatedAt'
 };
 
+exports.Prisma.BruteEquipmentItemScalarFieldEnum = {
+  id: 'id',
+  bruteId: 'bruteId',
+  slot: 'slot',
+  templateKey: 'templateKey',
+  rarity: 'rarity',
+  forgeLevel: 'forgeLevel',
+  equipped: 'equipped',
+  bonusStats: 'bonusStats',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.UserCraftingMaterialScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  materialKey: 'materialKey',
+  amount: 'amount',
+  updatedAt: 'updatedAt'
+};
+
 exports.Prisma.SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -1237,6 +1258,12 @@ exports.ItemRarity = exports.$Enums.ItemRarity = {
   mythic: 'mythic'
 };
 
+exports.EquipmentSlot = exports.$Enums.EquipmentSlot = {
+  armor: 'armor',
+  amulet: 'amulet',
+  ring: 'ring'
+};
+
 exports.Prisma.ModelName = {
   User: 'User',
   AccountActivitySample: 'AccountActivitySample',
@@ -1294,7 +1321,9 @@ exports.Prisma.ModelName = {
   WeeklyTitanAttempt: 'WeeklyTitanAttempt',
   WeeklyTitanMilestoneClaim: 'WeeklyTitanMilestoneClaim',
   BruteWorkSession: 'BruteWorkSession',
-  BruteWeaponItem: 'BruteWeaponItem'
+  BruteWeaponItem: 'BruteWeaponItem',
+  BruteEquipmentItem: 'BruteEquipmentItem',
+  UserCraftingMaterial: 'UserCraftingMaterial'
 };
 
 /**
