@@ -97,7 +97,7 @@ Checklist atómico. Tras cada tarea: `pnpm compile`, check de `client`, ESLint e
 ## Fase 4.2 — Spritesheets Oficiales de 6 Auras, Restauración de Apolo y Reset de Habilidades
 
 - [x] **F4.2-1**: Extraer e integrar los 6 spritesheets animados `.webp` con canal alpha (`zeus_aura.webp`, `ares_aura.webp`, `gaia_aura.webp`, `hades_aura.webp`, `atenea_aura.webp`, `poseidon_aura.webp`, `216×308 × 18`, `<= 4096px`) en `client/public/images/auras/` + manifiesto `client/src/pantheon/auraSprites.ts`, inspección visual limpia sin recuadro negro.
-- [ ] **F4.2-2**: Restaurar el halo solar limpio de Apolo previo a `F4.1-3` y reproducir las 6 auras `.webp` a 60 FPS en `CellAuraPreview.tsx` (Celda, Arena y pestaña `Auras`) alineadas exactamente bajo los pies del Bruto real.
+- [x] **F4.2-2**: Restaurar el halo solar limpio de Apolo previo a `F4.1-3` y reproducir las 6 auras `.webp` a 60 FPS en `CellAuraPreview.tsx` (Celda, Arena y pestaña `Auras`) alineadas exactamente bajo los pies del Bruto real.
 - [ ] **F4.2-3**: Integrar `PIXI.AnimatedSprite` con caché de texturas en `divineVfx.ts` (pausa, `x1/x2/x3`, `seek`/`rewind`, liberación en `unmount`) + restaurar halo solar limpio de Apolo en PixiJS.
 - [ ] **F4.2-4**: Sistema autoritativo y permanente para resetear niveles de habilidades (`POST /api/pantheon/brute/:name/skills/reset`, individual o global, gratis en dev / Oro configurable en prod con `CurrencyTransaction`) + UI artesanal en `CellSkills.tsx` y `SkillUpgradeDialog.tsx`.
 - [ ] **F4.2-5**: Tests de manifiesto/limpieza VFX y de reset individual/global de habilidades, builds, ESLint `0/0`, `i18n:check` `0/0/0`, `fight-determinism` `6/6`, caché Vite limpia, `pnpm dev` en `3001` y verificación en navegador vivo con 0 errores de consola.

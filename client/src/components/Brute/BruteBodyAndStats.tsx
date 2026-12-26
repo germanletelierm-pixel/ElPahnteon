@@ -41,18 +41,18 @@ export const BruteBodyAndStats = ({
         display="flex"
         justifyContent="center"
         sx={{
-          minWidth: 126,
+          minWidth: 146,
           mt: 1,
         }}
       >
         <Box
           sx={{
             position: 'relative',
-            width: 126,
-            minHeight: 204,
+            width: 146,
+            minHeight: 212,
             px: 1,
-            pt: 2.5,
-            pb: 1.5,
+            pt: 3,
+            pb: 2,
             display: 'flex',
             alignItems: 'flex-end',
             justifyContent: 'center',
