@@ -1,5 +1,6 @@
 import {
   BruteEquipmentItemDTO,
+  BrutePetProgress,
   BruteWeaponItemDTO,
   getBruteGoldValue,
   getCalculatedBrute,
@@ -176,6 +177,25 @@ export const CellView = () => {
       brutes: data.brutes.map((b) => (b.id === bruteId
         ? recalculateHookBrute(b, { equipmentItems: items })
         : b)),
+    } : null));
+  }, [bruteId, updateBrute, updateData]);
+
+  const handlePetsUpdated = useCallback((pets: BrutePetProgress[]) => {
+    if (!bruteId) {
+      return;
+    }
+
+    updateBrute((prev) => (prev ? {
+      ...prev,
+      brutePets: pets,
+    } : null));
+
+    updateData((data) => (data ? {
+      ...data,
+      brutes: data.brutes.map((b) => (b.id === bruteId ? {
+        ...b,
+        brutePets: pets,
+      } : b)),
     } : null));
   }, [bruteId, updateBrute, updateData]);
 
@@ -413,6 +433,7 @@ export const CellView = () => {
           onBeltSaved={handleBeltSaved}
           onWeaponItemsUpdated={handleWeaponItemsUpdated}
           onEquipmentUpdated={handleEquipmentUpdated}
+          onPetsUpdated={handlePetsUpdated}
         />
         {owner && (
           <>
@@ -688,6 +709,7 @@ export const CellView = () => {
           onBeltSaved={handleBeltSaved}
           onWeaponItemsUpdated={handleWeaponItemsUpdated}
           onEquipmentUpdated={handleEquipmentUpdated}
+          onPetsUpdated={handlePetsUpdated}
         />
       </Page>
     ));

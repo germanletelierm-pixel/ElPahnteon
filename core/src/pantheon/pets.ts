@@ -1,8 +1,18 @@
 import type { PetName } from '@labrute/prisma';
+import type { BrutePetProgress } from './combat.js';
 
 export const PANTHEON_PET_MIN_STARS = 1;
 
 export const PANTHEON_PET_MAX_STARS = 20;
+
+export type PantheonAscendPetResponse = {
+  pet: PetName;
+  stars: number;
+  maxStars: number;
+  goldCost: number;
+  userGold: number;
+  brutePets: BrutePetProgress[];
+};
 
 export const clampPetStars = (stars: number | null | undefined): number => {
   if (typeof stars !== 'number' || !Number.isFinite(stars)) {
@@ -13,6 +23,22 @@ export const clampPetStars = (stars: number | null | undefined): number => {
     PANTHEON_PET_MIN_STARS,
     Math.min(PANTHEON_PET_MAX_STARS, Math.floor(stars)),
   );
+};
+
+/**
+ * Progressive Gold cost for ascending a pet directly from `currentStars` to `currentStars + 1`.
+ * Returns 0 once the pet has reached the 20★ cap.
+ */
+export const getPetStarAscendGoldCost = (currentStars: number | null | undefined): number => {
+  const clamped = clampPetStars(currentStars);
+
+  if (clamped >= PANTHEON_PET_MAX_STARS) {
+    return 0;
+  }
+
+  const s = clamped - 1;
+
+  return Math.round(150 + (s * 95) + ((s ** 2) * 18));
 };
 
 export type PantheonPetStarMultipliers = {

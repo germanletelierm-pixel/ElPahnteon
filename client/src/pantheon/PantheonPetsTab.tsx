@@ -3,6 +3,7 @@ import {
   CalculatedBrute,
   calculatePantheonPetStats,
   clampPetStars,
+  getPetStarAscendGoldCost,
   getPetStarMultipliers,
   getPetXpForNextLevel,
   PANTHEON_PET_MAX_LEVEL,
@@ -16,8 +17,13 @@ import {
 import {
   Box, Chip, LinearProgress, Stack, Typography,
 } from '@mui/material';
-import React from 'react';
+import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { useAlert } from '../hooks/useAlert';
+import { useAuth } from '../hooks/useAuth';
+import { useServer } from '../hooks/useServer';
+import { catchError } from '../utils/catchError';
+import { BrutePlaqueButton } from './BrutePlaqueButton';
 import { PetIllustrationSvg } from './PetIllustrationSvg';
 import { PANTHEON_COLORS } from './pantheonUiTheme';
 
@@ -33,20 +39,88 @@ const getPetBiomeBackground = (petName: PetName): string => {
   return '/images/pets/bg_dog.png';
 };
 
+// Realistic species proportions decoupled from pet level (1..50).
+const getPetBiomeSpriteSize = (petName: PetName): number => {
+  if (petName === 'bear') {
+    return 114;
+  }
+
+  if (petName === 'panther') {
+    return 82;
+  }
+
+  return 76;
+};
+
+const getPetBiomeShadowWidth = (petName: PetName): number => {
+  if (petName === 'bear') {
+    return 118;
+  }
+
+  if (petName === 'panther') {
+    return 86;
+  }
+
+  return 78;
+};
+
 type PantheonPetsTabProps = {
+  bruteName: string;
+  isOwner: boolean;
   brute?: CalculatedBrute;
   ownedPets: PetName[];
   petProgress: readonly BrutePetProgress[];
   bonuses: PantheonAggregatedBonuses;
+  onPetsUpdated?: (pets: BrutePetProgress[]) => void;
 };
 
 export const PantheonPetsTab = ({
+  bruteName,
+  isOwner,
   brute,
   ownedPets,
   petProgress,
   bonuses,
+  onPetsUpdated,
 }: PantheonPetsTabProps) => {
   const { t } = useTranslation();
+  const Server = useServer();
+  const Alert = useAlert();
+  const { updateData } = useAuth();
+  const [ascendingPet, setAscendingPet] = useState<PetName | null>(null);
+
+  const handleAscendPet = async (petName: PetName) => {
+    if (ascendingPet) {
+      return;
+    }
+
+    setAscendingPet(petName);
+
+    try {
+      const response = await Server.Pantheon.ascendPet(bruteName, petName);
+
+      updateData((prev) => (prev ? {
+        ...prev,
+        gold: response.userGold,
+      } : null));
+
+      if (onPetsUpdated) {
+        onPetsUpdated(response.brutePets);
+      }
+
+      Alert.open(
+        'success',
+        t('pantheon.hub.petAscendSuccess', {
+          pet: t(petName),
+          stars: response.stars,
+        }),
+      );
+    } catch (error) {
+      catchError(Alert, error);
+    } finally {
+      setAscendingPet(null);
+    }
+  };
 
   const petBonus = bonuses.petBonusesPct;
 
@@ -346,7 +420,7 @@ export const PantheonPetsTab = ({
                       bottom: 12,
                       left: '50%',
                       transform: 'translateX(-50%)',
-                      width: 118,
+                      width: getPetBiomeShadowWidth(petName),
                       height: 18,
                       borderRadius: '50%',
                       background: 'radial-gradient(ellipse, rgba(0,0,0,0.58) 0%, rgba(0,0,0,0) 75%)',
@@ -361,7 +435,7 @@ export const PantheonPetsTab = ({
                     justifyContent: 'center',
                     filter: 'drop-shadow(0 4px 6px rgba(0,0,0,0.45))',
                   }}>
-                    <PetIllustrationSvg pet={petName} size={114} />
+                    <PetIllustrationSvg pet={petName} size={getPetBiomeSpriteSize(petName)} />
                   </Box>
                 </Box>
 
@@ -455,6 +529,45 @@ export const PantheonPetsTab = ({
                     </Box>
                   ))}
                 </Box>
+
+                {/* Direct Star Ascension control (1★ -> 20★) */}
+                {stars >= PANTHEON_PET_MAX_STARS ? (
+                  <Box
+                    sx={{
+                      mt: 0.25,
+                      py: 0.65,
+                      px: 1,
+                      borderRadius: 1.25,
+                      textAlign: 'center',
+                      bgcolor: '#3E2723',
+                      border: '2px solid #FFD54F',
+                      color: '#FFD54F',
+                      fontWeight: 900,
+                      fontSize: 12.5,
+                      letterSpacing: 0.4,
+                    }}
+                  >
+                    {t('pantheon.hub.petMaxStarsBadge')}
+                  </Box>
+                ) : isOwner && (
+                  <Box sx={{ mt: 0.25 }}>
+                    <BrutePlaqueButton
+                      variant="divine"
+                      size="sm"
+                      fullWidth
+                      disabled={Boolean(ascendingPet)}
+                      onClick={() => {
+                        void handleAscendPet(petName);
+                      }}
+                    >
+                      {t('pantheon.hub.petAscendBtn', {
+                        from: stars,
+                        to: stars + 1,
+                        cost: getPetStarAscendGoldCost(stars),
+                      })}
+                    </BrutePlaqueButton>
+                  </Box>
+                )}
               </Box>
             );
           })}

@@ -28,6 +28,7 @@ import { PantheonEquipment } from './equipment.js';
 import { pantheonArenaCooldown } from './fightCooldown.js';
 import { PantheonForging, toWeaponItemsMap } from './forging.js';
 import { PantheonGods, toCombatGodProfile } from './gods.js';
+import { PantheonPets } from './pets.js';
 import { toPetStarsMap } from './petReform.js';
 import { PantheonLevelUp } from './levelUp.js';
 import {
@@ -148,6 +149,9 @@ export const initPantheonRoutes = (
   // Equipment slots (armor, amulet, ring) & crafting materials foundation.
   app.get('/api/pantheon/brute/:name/equipment', PantheonEquipment.get(prisma));
   app.put('/api/pantheon/brute/:name/equipment/:slot', PantheonEquipment.equipSlot(prisma));
+
+  // Direct pet star ascension (1★ -> 20★) using Gold.
+  app.post('/api/pantheon/brute/:name/pets/:pet/ascend', PantheonPets.ascend(prisma));
 
   // Interchangeable Cell backdrop themes (free & Diamond unlocks).
   app.put('/api/pantheon/user/theme', PantheonThemes.setActive(prisma));

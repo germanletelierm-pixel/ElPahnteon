@@ -1,6 +1,7 @@
 import {
   aggregatePantheonGodBonuses,
   BruteEquipmentItemDTO,
+  BrutePetProgress,
   BruteWeaponItemDTO,
   CalculatedBrute,
   getGodProgressLevelsMap,
@@ -55,6 +56,7 @@ type PantheonAltarDialogProps = {
   onBeltSaved?: (savedBelt: WeaponName[]) => void;
   onWeaponItemsUpdated?: (items: BruteWeaponItemDTO[]) => void;
   onEquipmentUpdated?: (items: BruteEquipmentItemDTO[]) => void;
+  onPetsUpdated?: (pets: BrutePetProgress[]) => void;
 };
 
 const RIVET_SX = {
@@ -78,6 +80,7 @@ export const PantheonAltarDialog = ({
   onBeltSaved,
   onWeaponItemsUpdated,
   onEquipmentUpdated,
+  onPetsUpdated,
 }: PantheonAltarDialogProps) => {
   const { t } = useTranslation();
   const { language } = useLanguage();
@@ -670,10 +673,13 @@ export const PantheonAltarDialog = ({
 
       {activeTab === 'pets' && (
         <PantheonPetsTab
+          bruteName={bruteName}
+          isOwner={isOwner}
           brute={brute}
           ownedPets={ownedPets}
           petProgress={brute?.brutePets ?? []}
           bonuses={fallbackBonuses}
+          onPetsUpdated={onPetsUpdated}
         />
       )}
     </Dialog>

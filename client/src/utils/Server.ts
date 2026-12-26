@@ -33,6 +33,7 @@ import {
   KnownFingerprintListResponse, KnownFingerprintRemoveRequest,
   LogGetForUserFeedResponse, LogListResponse, Modifiers, NotificationListResponse,
   OAuthTokenRequest,
+  PantheonAscendPetResponse,
   PantheonAuthLoginRequest,
   PantheonAuthLogoutResponse,
   PantheonAuthRegisterRequest,
@@ -532,6 +533,11 @@ export const Server = {
       `/api/pantheon/brute/${encodeURIComponent(name)}/equipment/${slot}`,
       { itemId },
       'PUT',
+    ),
+    ascendPet: (name: string, pet: PetName) => Fetch<PantheonAscendPetResponse>(
+      `/api/pantheon/brute/${encodeURIComponent(name)}/pets/${encodeURIComponent(pet)}/ascend`,
+      {},
+      'POST',
     ),
     setTheme: (themeId: string) => Fetch<PantheonUpdateThemeResponse>(
       '/api/pantheon/user/theme',
