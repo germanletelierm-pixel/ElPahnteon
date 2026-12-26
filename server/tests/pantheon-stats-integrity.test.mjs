@@ -95,7 +95,10 @@ test('F4-1: equipping Gaia/Athena/all 7 Auras updates calculated stats consisten
 
   assert.equal(withGaia.hpValue, gaiaExpected.hpValue);
   assert.ok(withGaia.hpValue > baseNoAura.hpValue, 'Gaia Aura +10% HP must raise Cell HP immediately');
-  assert.equal(withGaia.hpValue - baseNoAura.hpValue, gaiaExpected.hpValue - noAuraExpected.hpValue);
+  assert.equal(
+    withGaia.hpValue - baseNoAura.hpValue,
+    gaiaExpected.hpValue - noAuraExpected.hpValue,
+  );
   assert.equal(gaiaExpected.damageBonusPct, 10);
   // Gaia tree grants 4 nodes × +1% Healing (+4%) + Gaia Aura (+5%) = +9%.
   assert.equal(gaiaExpected.healingBonusPct, 9);
@@ -105,6 +108,7 @@ test('F4-1: equipping Gaia/Athena/all 7 Auras updates calculated stats consisten
 
   // getBruteToSave MUST restore raw base stats so Aura % is never permanently baked into DB.
   const saved = getBruteToSave(withGaia);
+
   assert.equal(saved.hpValue, 1000);
   assert.equal(saved.strengthValue, 500);
   assert.equal('pantheonBaseStats' in saved, false);
@@ -117,7 +121,11 @@ test('F4-1: equipping Gaia/Athena/all 7 Auras updates calculated stats consisten
       bosses: [],
     },
     team2: {
-      brutes: [getCalculatedBrute(makeBaseBrute({ id: 'brute-2', godProgress: [], equippedAura: null }), {})],
+      brutes: [getCalculatedBrute(makeBaseBrute({
+        id: 'brute-2',
+        godProgress: [],
+        equippedAura: null,
+      }), {})],
       backups: [],
       bosses: [],
     },
@@ -142,6 +150,7 @@ test('F4-1: equipping Gaia/Athena/all 7 Auras updates calculated stats consisten
   });
 
   const gaiaFighter = fighters.find((f) => f.id === withGaia.id);
+
   assert.ok(gaiaFighter);
   assert.equal(gaiaFighter.maxHp, withGaia.hpValue, 'Combat maxHp must equal Cell hpValue without double-applying');
   assert.equal(gaiaFighter.pantheonDamageBonusPct, 10);
@@ -150,6 +159,7 @@ test('F4-1: equipping Gaia/Athena/all 7 Auras updates calculated stats consisten
   // Validate all 7 divine auras math through computePantheonBruteStats.
   for (const god of PANTHEON_GOD_ORDER) {
     const aura = PANTHEON_DIVINE_AURAS[god];
+
     const result = computePantheonBruteStats(
       {
         hpValue: 1000,
@@ -275,15 +285,44 @@ test('F4-1: Armor reduces physical hits only; Damage Resistance reduces ALL dama
   Math.random = () => 0;
 
   try {
-    const attacker = makeFighter({ index: 1, team: 'L' });
-    const unarmored = makeFighter({ index: 2, team: 'R', armor: 0, pantheonDamageResistPct: 0 });
-    const armored = makeFighter({ index: 2, team: 'R', armor: 0.5, pantheonDamageResistPct: 0 });
-    const resistant = makeFighter({ index: 2, team: 'R', armor: 0, pantheonDamageResistPct: 20 });
+    const attacker = makeFighter({
+      index: 1,
+      team: 'L',
+    });
+
+    const unarmored = makeFighter({
+      index: 2,
+      team: 'R',
+      armor: 0,
+      pantheonDamageResistPct: 0,
+    });
+
+    const armored = makeFighter({
+      index: 2,
+      team: 'R',
+      armor: 0.5,
+      pantheonDamageResistPct: 0,
+    });
+
+    const resistant = makeFighter({
+      index: 2,
+      team: 'R',
+      armor: 0,
+      pantheonDamageResistPct: 20,
+    });
 
     const physUnarmored = getDamage(false, attacker, unarmored, undefined, true).damage;
     const physArmored = getDamage(false, attacker, armored, undefined, true).damage;
     const physResistant = getDamage(false, attacker, resistant, undefined, true).damage;
-    const pierceArmored = getDamage(false, attacker, armored, undefined, true, { ignoreArmor: true }).damage;
+
+    const pierceArmored = getDamage(
+      false,
+      attacker,
+      armored,
+      undefined,
+      true,
+      { ignoreArmor: true },
+    ).damage;
 
     assert.ok(physArmored < physUnarmored, 'Armor must reduce physical melee damage');
     assert.equal(pierceArmored, physUnarmored, 'Armor must be ignored when ignoreArmor is true');
@@ -300,9 +339,26 @@ test('F4-1: Armor reduces physical hits only; Damage Resistance reduces ALL dama
       unlockedDivineSkillIds: new Set(['zeus_storm_spark']),
     });
 
-    const armoredClone = makeFighter({ index: 2, team: 'R', armor: 0.6, pantheonDamageResistPct: 0 });
-    const unarmoredClone = makeFighter({ index: 2, team: 'R', armor: 0, pantheonDamageResistPct: 0 });
-    const resistClone = makeFighter({ index: 2, team: 'R', armor: 0, pantheonDamageResistPct: 25 });
+    const armoredClone = makeFighter({
+      index: 2,
+      team: 'R',
+      armor: 0.6,
+      pantheonDamageResistPct: 0,
+    });
+
+    const unarmoredClone = makeFighter({
+      index: 2,
+      team: 'R',
+      armor: 0,
+      pantheonDamageResistPct: 0,
+    });
+
+    const resistClone = makeFighter({
+      index: 2,
+      team: 'R',
+      armor: 0,
+      pantheonDamageResistPct: 25,
+    });
 
     const runLightning = (target) => {
       const fightData = {
@@ -354,19 +410,51 @@ test('F4-1: Armor reduces physical hits only; Damage Resistance reduces ALL dama
       return fightData.steps.find((s) => s.dv === 'aresBleed').d;
     };
 
-    const bleedUnarmored = runBleed(makeFighter({ index: 2, team: 'R', armor: 0, pantheonDamageResistPct: 0 }));
-    const bleedArmored = runBleed(makeFighter({ index: 2, team: 'R', armor: 0.65, pantheonDamageResistPct: 0 }));
-    const bleedResist = runBleed(makeFighter({ index: 2, team: 'R', armor: 0, pantheonDamageResistPct: 25 }));
+    const bleedUnarmored = runBleed(makeFighter({
+      index: 2,
+      team: 'R',
+      armor: 0,
+      pantheonDamageResistPct: 0,
+    }));
+
+    const bleedArmored = runBleed(makeFighter({
+      index: 2,
+      team: 'R',
+      armor: 0.65,
+      pantheonDamageResistPct: 0,
+    }));
+
+    const bleedResist = runBleed(makeFighter({
+      index: 2,
+      team: 'R',
+      armor: 0,
+      pantheonDamageResistPct: 25,
+    }));
 
     assert.equal(bleedArmored, bleedUnarmored, 'Armor must NOT reduce Ares bleed');
     assert.ok(bleedResist < bleedUnarmored, 'Damage Resistance MUST reduce Ares bleed');
 
     // Shining armor universal reduction applies in applyDivineDamageModifiers.
-    const shiningTarget = makeFighter({ index: 2, team: 'R', shiningArmorActive: true });
-    assert.equal(applyDivineDamageModifiers({ damage: 100, fighter: attacker, opponent: shiningTarget }), 90);
+    const shiningTarget = makeFighter({
+      index: 2,
+      team: 'R',
+      shiningArmorActive: true,
+    });
+
+    assert.equal(applyDivineDamageModifiers({
+      damage: 100,
+      fighter: attacker,
+      opponent: shiningTarget,
+    }), 90);
 
     // applyDivinePreCombatToBrute does not apply Aura twice if called once with base fighter.
-    const preFighter = makeFighter({ index: 1, team: 'L', maxHp: 1000, hp: 1000 });
+    const preFighter = makeFighter({
+      index: 1,
+      team: 'L',
+      maxHp: 1000,
+      hp: 1000,
+    });
+
     applyDivinePreCombatToBrute(preFighter, {
       activeGod: 'gaia',
       equippedAura: 'gaia',
@@ -393,6 +481,7 @@ test('F4.1-2: Ares Aura/nodes, Gaia healing nodes, and Apollo Solar Beam +2% exa
 
   // Ares 20/20 tree nodes grant exact +5% Agility and +5% Evasion.
   const aresAgg = aggregatePantheonGodBonuses({ ares: 20 });
+
   assert.equal(aresAgg.bruteBonusesPct.agilityPct, 5);
   assert.equal(aresAgg.bruteBonusesPct.evasionPct, 5);
 
@@ -400,8 +489,10 @@ test('F4.1-2: Ares Aura/nodes, Gaia healing nodes, and Apollo Solar Beam +2% exa
   const gaiaHealNodes = PANTHEON_GODS_CATALOG.gaia.nodes.filter(
     (node) => node.bruteBonusesPct.healingPct === 1,
   );
+
   assert.ok(gaiaHealNodes.length >= 3, 'Gaia must have at least 3 +1% Healing nodes');
   const gaiaAgg = aggregatePantheonGodBonuses({ gaia: 20 });
+
   assert.equal(gaiaAgg.bruteBonusesPct.healingPct, 4);
 
   // Apollo Solar Beam damage multiplier is +2%.
@@ -464,11 +555,20 @@ test('F4.1-2: Ares Aura/nodes, Gaia healing nodes, and Apollo Solar Beam +2% exa
   });
 
   const origRandom = Math.random;
+
   Math.random = () => 0;
 
   try {
-    const attacker = makeCombatFighter({ index: 1, team: 'L' });
-    const aresDefender = makeCombatFighter({ index: 2, team: 'R' });
+    const attacker = makeCombatFighter({
+      index: 1,
+      team: 'L',
+    });
+
+    const aresDefender = makeCombatFighter({
+      index: 2,
+      team: 'R',
+    });
+
     applyDivinePreCombatToBrute(aresDefender, {
       activeGod: 'ares',
       equippedAura: 'ares',
@@ -481,6 +581,7 @@ test('F4.1-2: Ares Aura/nodes, Gaia healing nodes, and Apollo Solar Beam +2% exa
     assert.equal(aresDefender.pantheonDamageTakenHealPct, 3);
 
     const aresHealed = [];
+
     applyDivineOnHitEffects({
       fightData: {
         pantheon: { enabled: true },
@@ -501,13 +602,19 @@ test('F4.1-2: Ares Aura/nodes, Gaia healing nodes, and Apollo Solar Beam +2% exa
       team: 'L',
       unlockedDivineSkillIds: new Set(['apollo_phoenix_radiance']),
     });
-    const dummy = makeCombatFighter({ index: 2, team: 'R' });
+
+    const dummy = makeCombatFighter({
+      index: 2,
+      team: 'R',
+    });
+
     const apolloFightData = {
       pantheon: { enabled: true },
       loser: null,
       fighters: [apolloCaster, dummy],
       steps: [],
     };
+
     applyDivineOnHitEffects({
       fightData: apolloFightData,
       fighter: apolloCaster,
@@ -515,9 +622,11 @@ test('F4.1-2: Ares Aura/nodes, Gaia healing nodes, and Apollo Solar Beam +2% exa
       dealt: 100,
       healFighter: () => undefined,
     });
+
     const beamStep = apolloFightData.steps.find(
       (s) => s.dv === 'apollo_solar_beam' && typeof s.d === 'number',
     );
+
     assert.ok(beamStep, 'Apollo Solar Beam must fire when Math.random() === 0');
     assert.equal(beamStep.d, Math.round(((500 * 0.36) + (400 * 0.34)) * 1.02));
   } finally {

@@ -7,6 +7,7 @@ import {
 } from 'node:test';
 import {
   calculatePantheonPetStats,
+  getPetStarAscendGoldCost,
   getPetStarMultipliers,
   getXPNeeded,
   PANTHEON_PET_MAX_STARS,
@@ -19,6 +20,7 @@ import { createSecurityDatabase } from './helpers/securityDatabase.mjs';
 import { GLOBAL } from '../lib/context.js';
 import { PantheonGods } from '../lib/pantheon/gods.js';
 import { PantheonLevelUp } from '../lib/pantheon/levelUp.js';
+import { PantheonPets } from '../lib/pantheon/pets.js';
 import { ServerState } from '../lib/utils/ServerState.js';
 import { getFighters } from '../lib/utils/fight/getFighters.js';
 
@@ -176,8 +178,20 @@ test('F4-3: Bear 20★ scaling strongly outperforms 1★ in preview and getFight
   assert.ok(bear20.attack > bear1.attack * 2.2);
 
   const fighters1 = getFighters({
-    team1: { brutes: [owner], backups: [], bosses: [] },
-    team2: { brutes: [{ ...owner, id: 'opp', pets: {} }], backups: [], bosses: [] },
+    team1: {
+      brutes: [owner],
+      backups: [],
+      bosses: [],
+    },
+    team2: {
+      brutes: [{
+        ...owner,
+        id: 'opp',
+        pets: {},
+      }],
+      backups: [],
+      bosses: [],
+    },
     modifiers: {},
     pantheon: {
       enabled: true,
@@ -188,8 +202,20 @@ test('F4-3: Bear 20★ scaling strongly outperforms 1★ in preview and getFight
   });
 
   const fighters20 = getFighters({
-    team1: { brutes: [owner], backups: [], bosses: [] },
-    team2: { brutes: [{ ...owner, id: 'opp', pets: {} }], backups: [], bosses: [] },
+    team1: {
+      brutes: [owner],
+      backups: [],
+      bosses: [],
+    },
+    team2: {
+      brutes: [{
+        ...owner,
+        id: 'opp',
+        pets: {},
+      }],
+      backups: [],
+      bosses: [],
+    },
     modifiers: {},
     pantheon: {
       enabled: true,
@@ -319,10 +345,68 @@ test('F4-3 & F4-2 DB: pet star ascension avoids duplicate pets/hpMalus & respec 
   assert.equal(chooseRes.body.brute.hpModifier, 0.7, 'Must NOT re-apply hpMalus');
 
   const petRow = await db.brutePet.findUnique({
-    where: { bruteId_pet: { bruteId, pet: PetName.bear } },
+    where: {
+      bruteId_pet: {
+        bruteId,
+        pet: PetName.bear,
+      },
+    },
   });
 
   assert.equal(petRow.stars, 2);
+
+  // F4.1-5: Direct star ascension with Gold debits exact cost and records PET_STAR_ASCEND.
+  const ascendCost = getPetStarAscendGoldCost(2);
+
+  const directAscend = await callHandler(
+    PantheonPets.ascend(db),
+    makeReq({
+      params: {
+        name: bruteName,
+        pet: PetName.bear,
+      },
+      session,
+    }),
+  );
+
+  assert.equal(directAscend.statusCode, 200);
+  assert.equal(directAscend.body.stars, 3);
+  assert.equal(directAscend.body.goldCost, ascendCost);
+  assert.equal(directAscend.body.userGold, 5000 - ascendCost);
+
+  const petTx = await db.currencyTransaction.findFirst({
+    where: {
+      userId,
+      reason: 'PET_STAR_ASCEND',
+    },
+  });
+
+  assert.ok(petTx);
+  assert.equal(petTx.amount, -ascendCost);
+
+  // Cap check at 20★.
+  await db.brutePet.update({
+    where: {
+      bruteId_pet: {
+        bruteId,
+        pet: PetName.bear,
+      },
+    },
+    data: { stars: PANTHEON_PET_MAX_STARS },
+  });
+
+  const capRes = await callHandler(
+    PantheonPets.ascend(db),
+    makeReq({
+      params: {
+        name: bruteName,
+        pet: PetName.bear,
+      },
+      session,
+    }),
+  );
+
+  assert.equal(capRes.statusCode, 409);
 
   // Free respec (default non-prod).
   const prevOverride = process.env.PANTHEON_RESPEC_GOLD_COST;
@@ -332,7 +416,10 @@ test('F4-3 & F4-2 DB: pet star ascension avoids duplicate pets/hpMalus & respec 
   try {
     const freeRes = await callHandler(
       PantheonGods.reset(db),
-      makeReq({ params: { name: bruteName }, session }),
+      makeReq({
+        params: { name: bruteName },
+        session,
+      }),
     );
 
     assert.equal(freeRes.statusCode, 200);
@@ -358,11 +445,14 @@ test('F4-3 & F4-2 DB: pet star ascension avoids duplicate pets/hpMalus & respec 
 
     const paidRes = await callHandler(
       PantheonGods.reset(db),
-      makeReq({ params: { name: bruteName }, session }),
+      makeReq({
+        params: { name: bruteName },
+        session,
+      }),
     );
 
     assert.equal(paidRes.statusCode, 200);
-    assert.equal(paidRes.body.gold, 2500);
+    assert.equal(paidRes.body.gold, 5000 - ascendCost - 2500);
 
     const txEntry = await db.currencyTransaction.findFirst({
       where: {
@@ -373,7 +463,7 @@ test('F4-3 & F4-2 DB: pet star ascension avoids duplicate pets/hpMalus & respec 
 
     assert.ok(txEntry);
     assert.equal(txEntry.amount, -2500);
-    assert.equal(txEntry.balanceAfter, 2500);
+    assert.equal(txEntry.balanceAfter, 5000 - ascendCost - 2500);
   } finally {
     if (prevOverride === undefined) {
       delete process.env.PANTHEON_RESPEC_GOLD_COST;

@@ -1,0 +1,338 @@
+import assert from 'node:assert/strict';
+import {
+  createHash, randomBytes, randomUUID,
+} from 'node:crypto';
+import {
+  after, before, test,
+} from 'node:test';
+import {
+  generatePantheonLevelUpOptions,
+  getCalculatedBrute,
+  getSkillUpgradeGoldCost,
+  PANTHEON_SKILL_MAX_LEVEL,
+} from '@labrute/core';
+import { Gender, SkillName } from '@labrute/prisma';
+import i18next from 'i18next';
+import { createSecurityDatabase } from './helpers/securityDatabase.mjs';
+import { GLOBAL } from '../lib/context.js';
+import { PantheonSkills } from '../lib/pantheon/skills.js';
+import { getFighters } from '../lib/utils/fight/getFighters.js';
+import { ServerState } from '../lib/utils/ServerState.js';
+
+const SESSION_COOKIE = '__Host-labrute-session';
+const enabled = !!process.env.OBSERVATION_TEST_DATABASE_URL;
+let fixture;
+let db;
+
+const makeSession = async (userId) => {
+  const token = randomBytes(32).toString('base64url');
+  const tokenHash = createHash('sha256').update(token).digest();
+  const browserId = randomUUID();
+  const fingerprint = `fp-${randomUUID()}`;
+  const expiresAt = new Date(Date.now() + 60 * 60 * 1000);
+
+  await db.$executeRaw`
+    UPDATE "User"
+    SET "sessionTokenHash" = ${tokenHash},
+        "sessionBrowserId" = ${browserId}::uuid,
+        "sessionExpiresAt" = ${expiresAt},
+        "browserIds" = ARRAY[${browserId}]::text[],
+        "fingerprints" = ARRAY[${fingerprint}]::text[]
+    WHERE id = ${userId}::uuid
+  `;
+
+  return {
+    token,
+    browserId,
+    fingerprint,
+    cookieHeader: `${SESSION_COOKIE}=${token}`,
+  };
+};
+
+const makeReq = ({
+  params = {}, body = {}, session,
+}) => ({
+  params,
+  body,
+  cookies: {
+    [SESSION_COOKIE]: session.token,
+  },
+  headers: {
+    cookie: session.cookieHeader,
+  },
+  security: {
+    browserId: session.browserId,
+    fingerprint: session.fingerprint,
+    validHeaders: true,
+    visitorId: '',
+  },
+  ip: '127.0.0.1',
+  socket: {
+    remoteAddress: '127.0.0.1',
+  },
+  get: (name) => (name.toLowerCase() === 'cookie' ? session.cookieHeader : undefined),
+});
+
+const callHandler = async (handler, req) => {
+  const res = {
+    statusCode: 200,
+    body: undefined,
+    headersSent: false,
+    destroyed: false,
+    type() {
+      return this;
+    },
+    status(code) {
+      this.statusCode = code;
+
+      return this;
+    },
+    send(payload) {
+      this.body = payload;
+      this.headersSent = true;
+
+      return this;
+    },
+  };
+
+  await handler(req, res);
+
+  return res;
+};
+
+before(async () => {
+  await i18next.init({
+    lng: 'es',
+    resources: {
+      es: {
+        translation: {
+          invalidParameters: 'invalidParameters',
+          bruteNotFound: 'bruteNotFound',
+          userNotFound: 'userNotFound',
+          maxTierReached: 'maxTierReached',
+        },
+      },
+    },
+  });
+
+  if (!enabled) {
+    return;
+  }
+
+  fixture = await createSecurityDatabase();
+  db = fixture.prisma;
+  await ServerState.setModifiers(db, {});
+});
+
+after(async () => {
+  await fixture?.close();
+  await GLOBAL.close();
+});
+
+test('F4.1-6: skill level scaling affects Pantheon combat stats & excludes Lv 3 skills from level-up', () => {
+  const makeBrute = (skillLevel) => ({
+    id: `skill-lvl-${skillLevel}`,
+    name: `SkillLvl${skillLevel}`,
+    gender: Gender.male,
+    colors: 'col0',
+    body: 'p1',
+    ranking: 0,
+    level: 50,
+    pupilsCount: 0,
+    hpStat: 500,
+    hpModifier: 1,
+    hpValue: 500,
+    strengthStat: 100,
+    strengthModifier: 1,
+    strengthValue: 100,
+    agilityStat: 100,
+    agilityModifier: 1,
+    agilityValue: 100,
+    speedStat: 100,
+    speedModifier: 1,
+    speedValue: 100,
+    weapons: [],
+    pets: [],
+    skills: [SkillName.shield],
+    skillProgress: [
+      {
+        skill: SkillName.shield,
+        level: skillLevel,
+      },
+    ],
+  });
+
+  const calc1 = getCalculatedBrute(makeBrute(1), {});
+  const calc2 = getCalculatedBrute(makeBrute(2), {});
+  const calc3 = getCalculatedBrute(makeBrute(3), {});
+
+  assert.equal(calc1.skills[SkillName.shield], 1);
+  assert.equal(calc2.skills[SkillName.shield], 2);
+  assert.equal(calc3.skills[SkillName.shield], 3);
+
+  const getBlock = (calc) => {
+    const fighters = getFighters({
+      team1: {
+        brutes: [calc],
+        backups: [],
+        bosses: [],
+      },
+      team2: {
+        brutes: [{
+          ...calc,
+          id: 'opp',
+          skills: {},
+        }],
+        backups: [],
+        bosses: [],
+      },
+      modifiers: {},
+      pantheon: {
+        enabled: true,
+        mode: '1v1',
+      },
+    });
+
+    return fighters.find((f) => f.id === calc.id).block;
+  };
+
+  assert.ok(getBlock(calc2) > getBlock(calc1), 'Lv 2 Shield must grant more Block than Lv 1');
+  assert.ok(getBlock(calc3) > getBlock(calc2), 'Lv 3 Shield must grant more Block than Lv 2');
+
+  // Level-up generator never offers a skill that is already Lv 3/3.
+  const maxedBrute = {
+    level: 50,
+    pets: [],
+    weapons: [],
+    skills: [SkillName.armor, SkillName.armor, SkillName.armor],
+  };
+
+  for (let i = 0; i < 40; i++) {
+    const options = generatePantheonLevelUpOptions(maxedBrute, randomUUID);
+
+    for (const option of options) {
+      if (option.type === 'skill') {
+        assert.notEqual(option.skill, SkillName.armor);
+      }
+    }
+  }
+});
+
+test('F4.1-6 DB: Cell skill upgrade 1->2->3 debits Gold, writes ledger, and caps at Lv 3', {
+  skip: !enabled,
+}, async () => {
+  const userId = randomUUID();
+  const bruteId = randomUUID();
+  const bruteName = `SkillUpg${randomUUID().slice(0, 6)}`;
+  const initialGold = 5000;
+
+  await db.user.create({
+    data: {
+      id: userId,
+      name: `U${userId.slice(0, 6)}`,
+      gold: initialGold,
+      diamonds: 50,
+      termsAccepted: true,
+    },
+  });
+
+  await db.brute.create({
+    data: {
+      id: bruteId,
+      name: bruteName,
+      userId,
+      gender: Gender.male,
+      body: 'p1',
+      colors: 'col0',
+      level: 20,
+      hpStat: 200,
+      hpModifier: 1,
+      hpValue: 200,
+      strengthStat: 40,
+      strengthModifier: 1,
+      strengthValue: 40,
+      agilityStat: 30,
+      agilityModifier: 1,
+      agilityValue: 30,
+      speedStat: 25,
+      speedModifier: 1,
+      speedValue: 25,
+      skills: [SkillName.shield],
+    },
+  });
+
+  const session = await makeSession(userId);
+  const cost1to2 = getSkillUpgradeGoldCost(SkillName.shield, 1);
+  const cost2to3 = getSkillUpgradeGoldCost(SkillName.shield, 2);
+
+  // 1 -> 2
+  const up2 = await callHandler(
+    PantheonSkills.upgrade(db),
+    makeReq({
+      params: {
+        name: bruteName,
+        skill: SkillName.shield,
+      },
+      session,
+    }),
+  );
+
+  assert.equal(up2.statusCode, 200);
+  assert.equal(up2.body.level, 2);
+  assert.equal(up2.body.goldCost, cost1to2);
+  assert.equal(up2.body.userGold, initialGold - cost1to2);
+
+  // 2 -> 3
+  const up3 = await callHandler(
+    PantheonSkills.upgrade(db),
+    makeReq({
+      params: {
+        name: bruteName,
+        skill: SkillName.shield,
+      },
+      session,
+    }),
+  );
+
+  assert.equal(up3.statusCode, 200);
+  assert.equal(up3.body.level, PANTHEON_SKILL_MAX_LEVEL);
+  assert.equal(up3.body.goldCost, cost2to3);
+  assert.equal(up3.body.userGold, initialGold - cost1to2 - cost2to3);
+
+  const progressRow = await db.bruteSkillProgress.findUnique({
+    where: {
+      bruteId_skill: {
+        bruteId,
+        skill: SkillName.shield,
+      },
+    },
+  });
+
+  assert.equal(progressRow.level, 3);
+
+  const ledgerEntries = await db.currencyTransaction.findMany({
+    where: {
+      userId,
+      reason: 'SKILL_LEVEL_UPGRADE',
+    },
+    orderBy: { createdAt: 'asc' },
+  });
+
+  assert.equal(ledgerEntries.length, 2);
+  assert.equal(ledgerEntries[0].amount, -cost1to2);
+  assert.equal(ledgerEntries[1].amount, -cost2to3);
+
+  // 3 -> 4 must fail with cap error.
+  const over = await callHandler(
+    PantheonSkills.upgrade(db),
+    makeReq({
+      params: {
+        name: bruteName,
+        skill: SkillName.shield,
+      },
+      session,
+    }),
+  );
+
+  assert.equal(over.statusCode, 409);
+});
