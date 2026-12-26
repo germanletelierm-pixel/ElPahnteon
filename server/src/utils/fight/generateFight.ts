@@ -155,6 +155,7 @@ export type DetailedFighter = {
   pantheonDamageBonusPct?: number;
   pantheonDamageResistPct?: number;
   pantheonHealingBonusPct?: number;
+  pantheonDamageTakenHealPct?: number;
   paralyzedTurns?: number;
   paralysisImmunityTurns?: number;
   aresBleedStacks?: number;

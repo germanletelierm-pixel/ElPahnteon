@@ -128,11 +128,19 @@ test('All 7 official Divine Auras numerically apply exact stats and damage modif
     const withAura = buildSingleFighter(god, { pets: [PetName.dog1] });
     const expected = PANTHEON_DIVINE_AURAS[god].bonusesPct;
 
+    const expectedNodeHealingPct = god === 'gaia' ? 4 : 0;
+
     assert.equal(withAura.hero.equippedAura, god);
     assert.equal(withAura.hero.pantheonDamageBonusPct, expected.damagePct ?? 0);
     assert.equal(withAura.hero.pantheonDamageResistPct, expected.damageResistPct ?? 0);
-    assert.equal(withAura.hero.pantheonHealingBonusPct, expected.healingPct ?? 0);
-    assert.equal(withAura.pet.pantheonHealingBonusPct, expected.healingPct ?? 0);
+    assert.equal(
+      withAura.hero.pantheonHealingBonusPct,
+      expectedNodeHealingPct + (expected.healingPct ?? 0),
+    );
+    assert.equal(
+      withAura.pet.pantheonHealingBonusPct,
+      expectedNodeHealingPct + (expected.healingPct ?? 0),
+    );
 
     if (expected.hpPct) {
       assert.ok(withAura.hero.maxHp > withoutAuraHero.maxHp, `${god} aura must boost HP`);
@@ -151,8 +159,11 @@ test('All 7 official Divine Auras numerically apply exact stats and damage modif
     }
 
     if (expected.healingPct) {
-      assert.equal(withoutAuraPet.pantheonHealingBonusPct, 0);
-      assert.equal(withAura.pet.pantheonHealingBonusPct, expected.healingPct);
+      assert.equal(withoutAuraPet.pantheonHealingBonusPct, expectedNodeHealingPct);
+      assert.equal(
+        withAura.pet.pantheonHealingBonusPct,
+        expectedNodeHealingPct + expected.healingPct,
+      );
     }
 
     // Verify outgoing damage reflects Aura damage bonus under pantheonEnabled.

@@ -1,12 +1,15 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {
+  aggregatePantheonGodBonuses,
   applyPantheonUniversalDamageReduction,
   computePantheonBruteStats,
   getBruteToSave,
   getCalculatedBrute,
+  PANTHEON_APOLLO_SOLAR_BEAM_DAMAGE_MULT,
   PANTHEON_DIVINE_AURAS,
   PANTHEON_GOD_ORDER,
+  PANTHEON_GODS_CATALOG,
 } from '@labrute/core';
 import { Gender } from '@labrute/prisma';
 import {
@@ -94,7 +97,8 @@ test('F4-1: equipping Gaia/Athena/all 7 Auras updates calculated stats consisten
   assert.ok(withGaia.hpValue > baseNoAura.hpValue, 'Gaia Aura +10% HP must raise Cell HP immediately');
   assert.equal(withGaia.hpValue - baseNoAura.hpValue, gaiaExpected.hpValue - noAuraExpected.hpValue);
   assert.equal(gaiaExpected.damageBonusPct, 10);
-  assert.equal(gaiaExpected.healingBonusPct, 5);
+  // Gaia tree grants 4 nodes × +1% Healing (+4%) + Gaia Aura (+5%) = +9%.
+  assert.equal(gaiaExpected.healingBonusPct, 9);
 
   // Athena Aura adds +10% HP and +10% Armor.
   assert.ok(withAthena.hpValue > baseNoAura.hpValue, 'Athena Aura +10% HP must raise Cell HP');
@@ -141,7 +145,7 @@ test('F4-1: equipping Gaia/Athena/all 7 Auras updates calculated stats consisten
   assert.ok(gaiaFighter);
   assert.equal(gaiaFighter.maxHp, withGaia.hpValue, 'Combat maxHp must equal Cell hpValue without double-applying');
   assert.equal(gaiaFighter.pantheonDamageBonusPct, 10);
-  assert.equal(gaiaFighter.pantheonHealingBonusPct, 5);
+  assert.equal(gaiaFighter.pantheonHealingBonusPct, 9);
 
   // Validate all 7 divine auras math through computePantheonBruteStats.
   for (const god of PANTHEON_GOD_ORDER) {
@@ -182,9 +186,15 @@ test('F4-1: equipping Gaia/Athena/all 7 Auras updates calculated stats consisten
       },
     );
 
+    const expectedNodeHealingPct = god === 'gaia' ? 4 : 0;
+
     assert.equal(result.damageBonusPct, aura.bonusesPct.damagePct ?? 0, `${god} damagePct`);
     assert.equal(result.damageResistPct, aura.bonusesPct.damageResistPct ?? 0, `${god} damageResistPct`);
-    assert.equal(result.healingBonusPct, aura.bonusesPct.healingPct ?? 0, `${god} healingPct`);
+    assert.equal(
+      result.healingBonusPct,
+      expectedNodeHealingPct + (aura.bonusesPct.healingPct ?? 0),
+      `${god} healingPct`,
+    );
 
     if (aura.bonusesPct.hpPct) {
       assert.ok(result.hpValue > noAura.hpValue, `${god} hpPct must raise HP`);
@@ -365,8 +375,151 @@ test('F4-1: Armor reduces physical hits only; Damage Resistance reduces ALL dama
       isFallenGod: false,
       supremeSkill: null,
     });
-    assert.equal(preFighter.pantheonHealingBonusPct, 5);
+    assert.equal(preFighter.pantheonHealingBonusPct, 9);
     assert.equal(preFighter.pantheonDamageBonusPct, 10);
+  } finally {
+    Math.random = origRandom;
+  }
+});
+
+test('F4.1-2: Ares Aura/nodes, Gaia healing nodes, and Apollo Solar Beam +2% exact math', () => {
+  // Ares Aura exact bonuses.
+  assert.deepEqual(PANTHEON_DIVINE_AURAS.ares.bonusesPct, {
+    damagePct: 10,
+    agilityPct: 7,
+    evasionPct: 2,
+    damageTakenHealPct: 3,
+  });
+
+  // Ares 20/20 tree nodes grant exact +5% Agility and +5% Evasion.
+  const aresAgg = aggregatePantheonGodBonuses({ ares: 20 });
+  assert.equal(aresAgg.bruteBonusesPct.agilityPct, 5);
+  assert.equal(aresAgg.bruteBonusesPct.evasionPct, 5);
+
+  // Gaia has at least 3 distinct +1% Healing nodes (4 total = +4%).
+  const gaiaHealNodes = PANTHEON_GODS_CATALOG.gaia.nodes.filter(
+    (node) => node.bruteBonusesPct.healingPct === 1,
+  );
+  assert.ok(gaiaHealNodes.length >= 3, 'Gaia must have at least 3 +1% Healing nodes');
+  const gaiaAgg = aggregatePantheonGodBonuses({ gaia: 20 });
+  assert.equal(gaiaAgg.bruteBonusesPct.healingPct, 4);
+
+  // Apollo Solar Beam damage multiplier is +2%.
+  assert.equal(PANTHEON_APOLLO_SOLAR_BEAM_DAMAGE_MULT, 1.02);
+
+  // Ares Aura heals 3% of incoming damage, and stacks with Gaia (10% + 3% = 13%) in combat.
+  const makeCombatFighter = (overrides = {}) => ({
+    id: 'f',
+    index: 1,
+    team: 'L',
+    name: 'F',
+    rank: 0,
+    level: 1000,
+    type: 'brute',
+    maxHp: 10000,
+    hp: 5000,
+    strength: 500,
+    agility: 400,
+    speed: 400,
+    criticalChance: 0,
+    criticalDamage: 2,
+    regeneration: 0,
+    initiative: 0,
+    hitSpeed: 0,
+    tempo: 0.2,
+    baseDamage: 20,
+    counter: 0,
+    combo: 0,
+    deflect: 0,
+    reversal: 0,
+    block: 0,
+    accuracy: 0,
+    armor: 0,
+    disarm: 0,
+    weaponGrip: 0,
+    sabotage: 0,
+    evasion: 0,
+    reach: 0,
+    determination: 0,
+    resistant: 0,
+    ironHead: 0,
+    size: 1,
+    bodybuilder: false,
+    survival: false,
+    balletShoes: false,
+    retryAttack: false,
+    fastMetabolism: null,
+    skills: {},
+    weapons: {},
+    reloadableSkills: {},
+    reloadableWeapons: {},
+    shield: false,
+    activeSkills: [],
+    activeWeapon: null,
+    keepWeaponChance: 0,
+    poisonedBy: null,
+    trapped: false,
+    hitBy: {},
+    ...overrides,
+  });
+
+  const origRandom = Math.random;
+  Math.random = () => 0;
+
+  try {
+    const attacker = makeCombatFighter({ index: 1, team: 'L' });
+    const aresDefender = makeCombatFighter({ index: 2, team: 'R' });
+    applyDivinePreCombatToBrute(aresDefender, {
+      activeGod: 'ares',
+      equippedAura: 'ares',
+      godLevels: { ares: 20 },
+      isGodState: false,
+      isFallenGod: false,
+      supremeSkill: null,
+    });
+    aresDefender.hp = 5000;
+    assert.equal(aresDefender.pantheonDamageTakenHealPct, 3);
+
+    const aresHealed = [];
+    applyDivineOnHitEffects({
+      fightData: {
+        pantheon: { enabled: true },
+        loser: null,
+        fighters: [attacker, aresDefender],
+        steps: [],
+      },
+      fighter: attacker,
+      opponent: aresDefender,
+      dealt: 1000,
+      healFighter: (_target, amount) => aresHealed.push(amount),
+    });
+    assert.equal(aresHealed[0], 30, 'Ares Aura must heal 3% of 1000 damage taken = 30 HP');
+
+    // Apollo Solar Beam deals exact floor/round((500*0.36 + 400*0.34) * 1.02) = 322 damage.
+    const apolloCaster = makeCombatFighter({
+      index: 1,
+      team: 'L',
+      unlockedDivineSkillIds: new Set(['apollo_phoenix_radiance']),
+    });
+    const dummy = makeCombatFighter({ index: 2, team: 'R' });
+    const apolloFightData = {
+      pantheon: { enabled: true },
+      loser: null,
+      fighters: [apolloCaster, dummy],
+      steps: [],
+    };
+    applyDivineOnHitEffects({
+      fightData: apolloFightData,
+      fighter: apolloCaster,
+      opponent: dummy,
+      dealt: 100,
+      healFighter: () => undefined,
+    });
+    const beamStep = apolloFightData.steps.find(
+      (s) => s.dv === 'apollo_solar_beam' && typeof s.d === 'number',
+    );
+    assert.ok(beamStep, 'Apollo Solar Beam must fire when Math.random() === 0');
+    assert.equal(beamStep.d, Math.round(((500 * 0.36) + (400 * 0.34)) * 1.02));
   } finally {
     Math.random = origRandom;
   }

@@ -4,6 +4,7 @@ import {
   applyPantheonUniversalDamageReduction,
   BrutePantheonCombatProfile,
   getValidatedEquippedAura,
+  PANTHEON_APOLLO_SOLAR_BEAM_DAMAGE_MULT,
   PANTHEON_DIVINE_AURAS,
   PANTHEON_MAX_ARMOR_CAP,
   PANTHEON_MAX_BLOCK_CAP,
@@ -155,8 +156,11 @@ export const applyDivinePreCombatToBrute = (
     + (auraBonus.damageResistPct ?? 0)
     + gear.damageResistPct;
   fighter.pantheonHealingBonusPct = (fighter.pantheonHealingBonusPct ?? 0)
+    + bonus.healingPct
     + (auraBonus.healingPct ?? 0)
     + gear.healingPct;
+  fighter.pantheonDamageTakenHealPct = (fighter.pantheonDamageTakenHealPct ?? 0)
+    + (auraBonus.damageTakenHealPct ?? 0);
 
   // Athena Aegis is an independent divine shield (never drops or replaces SkillName.shield).
   if (
@@ -204,7 +208,9 @@ export const applyDivinePreCombatToPet = (
   pet.unlockedDivineSkillIds = new Set(aggregated.unlockedSkillIds);
   pet.shiningArmorActive = false;
   pet.activeSupremeId = owner.activeSupremeId ?? null;
-  pet.pantheonHealingBonusPct = (pet.pantheonHealingBonusPct ?? 0) + (auraBonus.healingPct ?? 0);
+  pet.pantheonHealingBonusPct = (pet.pantheonHealingBonusPct ?? 0)
+    + aggregated.bruteBonusesPct.healingPct
+    + (auraBonus.healingPct ?? 0);
 
   pet.maxHp = Math.max(1, Math.round(pet.maxHp * pctMultiplier(bonus.hpPct)));
   pet.hp = pet.maxHp;
@@ -471,17 +477,18 @@ export const applyDivineOnHitEffects = ({
     }
   }
 
-  // Gaia healing on damage taken (+10%, amplified by Gaia aura +5% healing).
-  if (
-    opponent.hp > 0
-    && opponent.hp < opponent.maxHp
-    && (
-      defenderSkills?.has('gaia_bark_ward')
-      || defenderSkills?.has('gaia_titan_heart')
-      || opponent.activeSupremeId === 'supreme_gaia_worldtree'
-    )
-  ) {
-    const rawHeal = applyHealingBonus(Math.max(1, Math.round(dealt * 0.10)), opponent);
+  // Healing on damage taken: Gaia (+10%) stacks with Ares Aura (+3% damage taken heal).
+  const hasGaiaTakenHeal = Boolean(
+    defenderSkills?.has('gaia_bark_ward')
+    || defenderSkills?.has('gaia_titan_heart')
+    || opponent.activeSupremeId === 'supreme_gaia_worldtree',
+  );
+
+  const takenHealRatio = (hasGaiaTakenHeal ? 0.10 : 0)
+    + ((opponent.pantheonDamageTakenHealPct ?? 0) / 100);
+
+  if (opponent.hp > 0 && opponent.hp < opponent.maxHp && takenHealRatio > 0) {
+    const rawHeal = applyHealingBonus(Math.max(1, Math.round(dealt * takenHealRatio)), opponent);
     const heal = Math.min(rawHeal, opponent.maxHp - opponent.hp);
 
     if (heal > 0) {
@@ -490,7 +497,7 @@ export const applyDivineOnHitEffects = ({
         a: StepType.Regeneration,
         f: opponent.index,
         h: heal,
-        dv: 'gaia_heal',
+        dv: hasGaiaTakenHeal ? 'gaia_heal' : 'aresFury',
       });
     }
   }
@@ -616,7 +623,9 @@ export const applyDivineOnHitEffects = ({
     const beamChance = fighter.activeSupremeId === 'supreme_apollo_supernova' ? 0.34 : 0.26;
 
     if (Math.random() < beamChance) {
-      const scaled = (fighter.strength * 0.36) + (fighter.speed * 0.34);
+      const scaled = (
+        (fighter.strength * 0.36) + (fighter.speed * 0.34)
+      ) * PANTHEON_APOLLO_SOLAR_BEAM_DAMAGE_MULT;
 
       const beamDamage = computeDivineDirectDamage(
         Math.max(4, Math.round(scaled)),

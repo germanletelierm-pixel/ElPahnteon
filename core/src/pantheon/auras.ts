@@ -13,6 +13,7 @@ export type PantheonAuraBonusesPct = {
   damagePct?: number;
   damageResistPct?: number;
   healingPct?: number;
+  damageTakenHealPct?: number;
 };
 
 export type PantheonDivineAuraDefinition = {
@@ -50,11 +51,14 @@ export const PANTHEON_DIVINE_AURAS: Record<GodName, PantheonDivineAuraDefinition
       en: 'Aura of Ares',
     },
     description: {
-      es: '+10% Daño adicional',
-      en: '+10% Additional Damage',
+      es: '+10% Daño, +7% Agilidad, +2% Esquiva, +3% Curación por daño recibido',
+      en: '+10% Damage, +7% Agility, +2% Evasion, +3% Healing from damage taken',
     },
     bonusesPct: {
       damagePct: 10,
+      agilityPct: 7,
+      evasionPct: 2,
+      damageTakenHealPct: 3,
     },
     accentColor: '#E53935',
     secondaryColor: '#FF6D00',
@@ -225,6 +229,12 @@ export const getAuraStatLines = (
     lines.push(locale === 'es'
       ? `+${bonusesPct.healingPct}% Curaciones (Bruto y Mascotas)`
       : `+${bonusesPct.healingPct}% Healing (Brute & Pets)`);
+  }
+
+  if (bonusesPct.damageTakenHealPct) {
+    lines.push(locale === 'es'
+      ? `+${bonusesPct.damageTakenHealPct}% Curación por daño recibido`
+      : `+${bonusesPct.damageTakenHealPct}% Healing from damage taken`);
   }
 
   return lines;

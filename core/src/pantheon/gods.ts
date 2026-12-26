@@ -35,6 +35,8 @@ export const PANTHEON_MAX_ARMOR_CAP = 0.65;
 
 export const PANTHEON_PARALYSIS_IMMUNITY_TURNS = 2;
 
+export const PANTHEON_APOLLO_SOLAR_BEAM_DAMAGE_MULT = 1.02;
+
 export const PANTHEON_GOD_ORDER: readonly GodName[] = [
   'zeus',
   'ares',
@@ -89,6 +91,7 @@ export type PantheonStatBonusPct = {
   counterPct?: number;
   comboPct?: number;
   accuracyPct?: number;
+  healingPct?: number;
 };
 
 export type PantheonPetBonusPct = {
@@ -261,6 +264,7 @@ const emptyBruteBonuses = (): Required<PantheonStatBonusPct> => ({
   counterPct: 0,
   comboPct: 0,
   accuracyPct: 0,
+  healingPct: 0,
 });
 
 const emptyPetBonuses = (): Required<PantheonPetBonusPct> => ({
@@ -286,6 +290,7 @@ const addBruteBonuses = (
   target.counterPct += source.counterPct ?? 0;
   target.comboPct += source.comboPct ?? 0;
   target.accuracyPct += source.accuracyPct ?? 0;
+  target.healingPct += source.healingPct ?? 0;
 };
 
 const addPetBonuses = (
@@ -326,6 +331,7 @@ const formatNodeDesc = (
   pushStat(bruteBonusesPct.counterPct, 'Contraataque', 'Counter');
   pushStat(bruteBonusesPct.comboPct, 'Combo', 'Combo');
   pushStat(bruteBonusesPct.accuracyPct, 'Precisión', 'Accuracy');
+  pushStat(bruteBonusesPct.healingPct, 'Curaciones', 'Healing');
 
   const petEs: string[] = [];
   const petEn: string[] = [];
@@ -566,6 +572,7 @@ type GodBlueprint = {
   branchABrute: (notable: boolean) => PantheonStatBonusPct;
   branchBBrute: (notable: boolean) => PantheonStatBonusPct;
   coreBrute: (tier: PantheonGodNodeKind) => PantheonStatBonusPct;
+  nodeExtraBrute?: Partial<Record<string, PantheonStatBonusPct>>;
   stepPet: (branch: PantheonGodNodeBranch, notable: boolean) => PantheonPetBonusPct;
   skills: [
     PantheonDivineSkillDefinition,
@@ -597,13 +604,32 @@ const buildGodNodes = (blueprint: GodBlueprint): PantheonGodNodeDefinition[] => 
     let branchLabel: PantheonLocalizedText = CORE_LABEL;
 
     if (spec.branch === 'A') {
-      bruteBonusesPct = blueprint.branchABrute(isNotable);
+      bruteBonusesPct = { ...blueprint.branchABrute(isNotable) };
       branchLabel = blueprint.branchALabel;
     } else if (spec.branch === 'B') {
-      bruteBonusesPct = blueprint.branchBBrute(isNotable);
+      bruteBonusesPct = { ...blueprint.branchBBrute(isNotable) };
       branchLabel = blueprint.branchBLabel;
     } else {
-      bruteBonusesPct = blueprint.coreBrute(spec.kind);
+      bruteBonusesPct = { ...blueprint.coreBrute(spec.kind) };
+    }
+
+    const extraBrute = blueprint.nodeExtraBrute?.[spec.suffix];
+
+    if (extraBrute) {
+      const merged = emptyBruteBonuses();
+
+      addBruteBonuses(merged, bruteBonusesPct);
+      addBruteBonuses(merged, extraBrute);
+
+      const cleaned: PantheonStatBonusPct = {};
+
+      for (const key of Object.keys(merged) as (keyof PantheonStatBonusPct)[]) {
+        if (merged[key] !== 0) {
+          cleaned[key] = merged[key];
+        }
+      }
+
+      bruteBonusesPct = cleaned;
     }
 
     const petBonusesPct = blueprint.stepPet(spec.branch, isNotable);
@@ -825,6 +851,19 @@ export const PANTHEON_GODS_CATALOG: Record<GodName, PantheonGodDefinition> = {
       strengthPct: kind === 'gold' ? 6 : 3,
       comboPct: kind === 'gold' ? 3 : 1,
     }),
+    // Exactly +5% Agility and +5% Evasion across Ares's 20/20 path.
+    nodeExtraBrute: {
+      a3: { agilityPct: 1 },
+      a6: { agilityPct: 1 },
+      a8: { agilityPct: 1 },
+      c19: { agilityPct: 1 },
+      m20: { agilityPct: 1 },
+      b3: { evasionPct: 1 },
+      b6: { evasionPct: 1 },
+      b8: { evasionPct: 1 },
+      m7: { evasionPct: 1 },
+      m14: { evasionPct: 1 },
+    },
     stepPet: (_branch, notable) => ({
       damagePct: notable ? 4 : 2,
       hpPct: notable ? 2 : 1,
@@ -931,6 +970,13 @@ export const PANTHEON_GODS_CATALOG: Record<GodName, PantheonGodDefinition> = {
       hpPct: kind === 'gold' ? 7 : 4,
       armorPct: kind === 'gold' ? 4 : 2,
     }),
+    // 4 distinct nodes granting +1% Healing each (+4% total, stacking with Gaia's Aura).
+    nodeExtraBrute: {
+      b3: { healingPct: 1 },
+      b6: { healingPct: 1 },
+      b8: { healingPct: 1 },
+      m20: { healingPct: 1 },
+    },
     stepPet: (_branch, notable) => ({
       hpPct: notable ? 5 : 2,
       damagePct: notable ? 1 : 0,
@@ -1081,8 +1127,8 @@ export const PANTHEON_GODS_CATALOG: Record<GodName, PantheonGodDefinition> = {
           en: 'Solar Light Beam',
         },
         description: {
-          es: 'Cada ataque puede invocar un rayo solar que daña y cura un +5% del daño causado.',
-          en: 'Every attack can call a solar beam that deals damage and heals 5% of damage dealt.',
+          es: 'Cada ataque puede invocar un rayo solar (+2% daño) y cura un +5% del daño causado.',
+          en: 'Every attack can call a solar beam (+2% damage) and heals 5% of damage dealt.',
         },
       },
     ],

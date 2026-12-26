@@ -266,7 +266,9 @@ export const computePantheonBruteStats = (
     armorPct,
     damageBonusPct: (auraBonus.damagePct ?? 0) + gear.damagePct,
     damageResistPct: (auraBonus.damageResistPct ?? 0) + gear.damageResistPct,
-    healingBonusPct: (auraBonus.healingPct ?? 0) + gear.healingPct,
+    healingBonusPct: aggregated.bruteBonusesPct.healingPct
+      + (auraBonus.healingPct ?? 0)
+      + gear.healingPct,
     evasionPct,
     critChancePct,
     hasPantheonBonuses: true,
