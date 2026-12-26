@@ -2,7 +2,7 @@ import {
   Brute, BruteStat, DestinyChoiceType, PetName, SkillName, WeaponName,
 } from '@labrute/prisma';
 import { getTieredPets, getTieredSkills } from '../brute/calculatedBrute.js';
-import { petList, pets } from '../brute/pets.js';
+import { petList } from '../brute/pets.js';
 import { skillList, skills } from '../brute/skills.js';
 import {
   limitedWeapons, MAX_LIMITED_WEAPONS, weaponList,
@@ -130,10 +130,9 @@ const isEligiblePet = (
   petStarsByPet?: Partial<Record<PetName, number>>,
 ): boolean => {
   const tier = brutePets[petName] ?? 0;
-  const maxTier = pets[petName].hp.length;
 
-  // Already-owned pets at max tier remain eligible for Star Ascension up to 20★.
-  if (tier >= maxTier) {
+  // Already-owned pets remain eligible for Star Ascension up to 20★.
+  if (tier >= 1) {
     const currentStars = clampPetStars(petStarsByPet?.[petName] ?? 1);
 
     return currentStars < PANTHEON_PET_MAX_STARS;
@@ -222,9 +221,8 @@ const pickUniquePerkOption = (
 
   const buildPetOption = (petName: PetName): PantheonLevelUpOption => {
     const tier = brutePets[petName] ?? 0;
-    const isMaxTier = tier >= pets[petName].hp.length;
 
-    if (isMaxTier) {
+    if (tier >= 1) {
       const currentStars = clampPetStars(petStarsByPet?.[petName] ?? 1);
 
       return {

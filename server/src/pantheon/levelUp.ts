@@ -469,7 +469,12 @@ export const PantheonLevelUp = {
         if (chosenOption.type === DestinyChoiceType.pet && chosenOption.pet) {
           const ownedTier = brutePets[chosenOption.pet] ?? 0;
 
-          if (ownedTier >= pets[chosenOption.pet].hp.length) {
+          const wantsAscension = Boolean(
+            ownedTier >= 1
+            && (chosenOption.petAscension || ownedTier >= pets[chosenOption.pet].hp.length),
+          );
+
+          if (wantsAscension) {
             const existingPet = await tx.brutePet.findUnique({
               where: {
                 bruteId_pet: {
