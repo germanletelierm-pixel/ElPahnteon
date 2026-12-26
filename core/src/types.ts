@@ -17,6 +17,7 @@ import { BruteRanking } from './constants.js';
 import type { BrutePetProgress } from './pantheon/combat.js';
 import type { BruteWeaponItemDTO } from './pantheon/forging.js';
 import type { BruteGodProgressDTO, PantheonDivineVfx } from './pantheon/gods.js';
+import type { BruteSkillProgressDTO } from './pantheon/skillLevels.js';
 import type {
   PantheonBaseStatsSnapshot,
   PantheonEquipmentStatInput,
@@ -562,6 +563,7 @@ export type UserWithAchievements = User & {
 // Brute
 export type ServerHookBrute = Brute & {
   brutePets?: BrutePetProgress[];
+  skillProgress?: BruteSkillProgressDTO[];
   godProgress?: BruteGodProgressDTO[];
   master: Pick<Brute, 'id' | 'name'> | null;
   clan: Pick<Clan, 'id' | 'name'> | null;
@@ -1224,6 +1226,7 @@ export type TieredPerks = {
   skills: Partial<Record<SkillName, number>>;
   pets: Partial<Record<PetName, number>>;
   brutePets?: BrutePetProgress[];
+  skillProgress?: BruteSkillProgressDTO[];
   godProgress?: BruteGodProgressDTO[];
   weaponItems?: BruteWeaponItemDTO[];
   /** Preserved raw pre-Pantheon stats so combat never double-applies God/Aura/Title bonuses. */

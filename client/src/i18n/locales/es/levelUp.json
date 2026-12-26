@@ -5,6 +5,6 @@
   "chooseOneOfTheFollowingBonuses": "Elige una de las siguientes opciones",
   "maxTierReached": "Máxima categoría alcanzada",
   "weaponUpgrade": "Mejora de arma",
-  "skillUpgrade": "Mejora de habilidad",
+  "skillUpgrade": "Mejorar Habilidad (Nv. {{level}}/{{max}})",
   "petUpgrade": "Mejora de mascota"
 }

@@ -612,6 +612,16 @@ export const seedWorld = async (
       ItemRarity.normal,
     ];
 
+    for (const [sIdx, skill] of [...new Set(spec.skills)].entries()) {
+      await db.bruteSkillProgress.create({
+        data: {
+          bruteId: showcaseBrute.id,
+          skill,
+          level: ((sIdx + idx) % 3) + 1,
+        },
+      });
+    }
+
     for (const [wIdx, weapon] of [...new Set(spec.weapons)].entries()) {
       await db.bruteWeaponItem.create({
         data: {

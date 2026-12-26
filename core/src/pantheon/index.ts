@@ -10,6 +10,7 @@ export * from './missions.js';
 export * from './pets.js';
 export * from './progression.js';
 export * from './ranked.js';
+export * from './skillLevels.js';
 export * from './stats.js';
 export * from './themes.js';
 export * from './titan.js';

@@ -58,6 +58,7 @@ import {
   PantheonUpdateThemeResponse,
   PantheonUpdateTitleResponse,
   PantheonUpdateWeaponBeltResponse,
+  PantheonUpgradeSkillResponse,
   PantheonWorkClaimResponse,
   PantheonWorkJobKey,
   PantheonWorkSessionDTO,
@@ -536,6 +537,11 @@ export const Server = {
     ),
     ascendPet: (name: string, pet: PetName) => Fetch<PantheonAscendPetResponse>(
       `/api/pantheon/brute/${encodeURIComponent(name)}/pets/${encodeURIComponent(pet)}/ascend`,
+      {},
+      'POST',
+    ),
+    upgradeSkill: (name: string, skill: SkillName) => Fetch<PantheonUpgradeSkillResponse>(
+      `/api/pantheon/brute/${encodeURIComponent(name)}/skills/${encodeURIComponent(skill)}/upgrade`,
       {},
       'POST',
     ),

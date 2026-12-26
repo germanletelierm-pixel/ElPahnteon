@@ -314,7 +314,12 @@ export const LevelUpView = () => {
       }
 
       if (option.type === 'skill') {
-        return perkUpgrade ? `${t('skillUpgrade')}:` : `${t('newSkill')}:`;
+        return perkUpgrade
+          ? `${t('skillUpgrade', {
+            level: tier,
+            max: 3,
+          })}:`
+          : `${t('newSkill')}:`;
       }
 
       if (option.type === 'pet' && option.pet && option.petAscension) {

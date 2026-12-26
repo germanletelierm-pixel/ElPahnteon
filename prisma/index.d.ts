@@ -44,6 +44,11 @@ export type Brute = $Result.DefaultSelection<Prisma.$BrutePayload>
  */
 export type BrutePet = $Result.DefaultSelection<Prisma.$BrutePetPayload>
 /**
+ * Model BruteSkillProgress
+ * 
+ */
+export type BruteSkillProgress = $Result.DefaultSelection<Prisma.$BruteSkillProgressPayload>
+/**
  * Model BruteStartingStats
  * 
  */
@@ -1122,6 +1127,16 @@ export class PrismaClient<
   get brutePet(): Prisma.BrutePetDelegate<ExtArgs, ClientOptions>;
 
   /**
+   * `prisma.bruteSkillProgress`: Exposes CRUD operations for the **BruteSkillProgress** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more BruteSkillProgresses
+    * const bruteSkillProgresses = await prisma.bruteSkillProgress.findMany()
+    * ```
+    */
+  get bruteSkillProgress(): Prisma.BruteSkillProgressDelegate<ExtArgs, ClientOptions>;
+
+  /**
    * `prisma.bruteStartingStats`: Exposes CRUD operations for the **BruteStartingStats** model.
     * Example usage:
     * ```ts
@@ -2097,6 +2112,7 @@ export namespace Prisma {
     UserLog: 'UserLog',
     Brute: 'Brute',
     BrutePet: 'BrutePet',
+    BruteSkillProgress: 'BruteSkillProgress',
     BruteStartingStats: 'BruteStartingStats',
     UnlockedColors: 'UnlockedColors',
     Fight: 'Fight',
@@ -2168,7 +2184,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "user" | "accountActivitySample" | "accountObservation" | "userLog" | "brute" | "brutePet" | "bruteStartingStats" | "unlockedColors" | "fight" | "log" | "destinyChoice" | "tournament" | "tournamentAchievement" | "tournamentGold" | "tournamentXp" | "bruteRanking" | "titleRequirement" | "titleProgress" | "achievement" | "bruteReport" | "serverState" | "bannedWord" | "bannedIp" | "bannedFingerprint" | "knownFingerprint" | "sharedBrowser" | "sharedBrowserExemption" | "securityAction" | "bannedBrowser" | "multipleAccountCase" | "multipleAccountCaseAction" | "multipleAccountCaseReview" | "clan" | "clanThread" | "clanPost" | "bossDamage" | "clanWar" | "clanWarFighters" | "inventoryItem" | "release" | "event" | "notification" | "config" | "clanRole" | "userStats" | "bruteStats" | "userLevelUpStat" | "bruteLevelUpStat" | "currencyTransaction" | "levelUpOffer" | "bruteGodProgress" | "userDailyMission" | "weeklyTitan" | "weeklyTitanAttempt" | "weeklyTitanMilestoneClaim" | "bruteWorkSession" | "bruteWeaponItem" | "bruteEquipmentItem" | "userCraftingMaterial"
+      modelProps: "user" | "accountActivitySample" | "accountObservation" | "userLog" | "brute" | "brutePet" | "bruteSkillProgress" | "bruteStartingStats" | "unlockedColors" | "fight" | "log" | "destinyChoice" | "tournament" | "tournamentAchievement" | "tournamentGold" | "tournamentXp" | "bruteRanking" | "titleRequirement" | "titleProgress" | "achievement" | "bruteReport" | "serverState" | "bannedWord" | "bannedIp" | "bannedFingerprint" | "knownFingerprint" | "sharedBrowser" | "sharedBrowserExemption" | "securityAction" | "bannedBrowser" | "multipleAccountCase" | "multipleAccountCaseAction" | "multipleAccountCaseReview" | "clan" | "clanThread" | "clanPost" | "bossDamage" | "clanWar" | "clanWarFighters" | "inventoryItem" | "release" | "event" | "notification" | "config" | "clanRole" | "userStats" | "bruteStats" | "userLevelUpStat" | "bruteLevelUpStat" | "currencyTransaction" | "levelUpOffer" | "bruteGodProgress" | "userDailyMission" | "weeklyTitan" | "weeklyTitanAttempt" | "weeklyTitanMilestoneClaim" | "bruteWorkSession" | "bruteWeaponItem" | "bruteEquipmentItem" | "userCraftingMaterial"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -2613,6 +2629,80 @@ export namespace Prisma {
           count: {
             args: Prisma.BrutePetCountArgs<ExtArgs>
             result: $Utils.Optional<BrutePetCountAggregateOutputType> | number
+          }
+        }
+      }
+      BruteSkillProgress: {
+        payload: Prisma.$BruteSkillProgressPayload<ExtArgs>
+        fields: Prisma.BruteSkillProgressFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.BruteSkillProgressFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BruteSkillProgressPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.BruteSkillProgressFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BruteSkillProgressPayload>
+          }
+          findFirst: {
+            args: Prisma.BruteSkillProgressFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BruteSkillProgressPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.BruteSkillProgressFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BruteSkillProgressPayload>
+          }
+          findMany: {
+            args: Prisma.BruteSkillProgressFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BruteSkillProgressPayload>[]
+          }
+          create: {
+            args: Prisma.BruteSkillProgressCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BruteSkillProgressPayload>
+          }
+          createMany: {
+            args: Prisma.BruteSkillProgressCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.BruteSkillProgressCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BruteSkillProgressPayload>[]
+          }
+          delete: {
+            args: Prisma.BruteSkillProgressDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BruteSkillProgressPayload>
+          }
+          update: {
+            args: Prisma.BruteSkillProgressUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BruteSkillProgressPayload>
+          }
+          deleteMany: {
+            args: Prisma.BruteSkillProgressDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.BruteSkillProgressUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.BruteSkillProgressUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BruteSkillProgressPayload>[]
+          }
+          upsert: {
+            args: Prisma.BruteSkillProgressUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BruteSkillProgressPayload>
+          }
+          aggregate: {
+            args: Prisma.BruteSkillProgressAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateBruteSkillProgress>
+          }
+          groupBy: {
+            args: Prisma.BruteSkillProgressGroupByArgs<ExtArgs>
+            result: $Utils.Optional<BruteSkillProgressGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.BruteSkillProgressCountArgs<ExtArgs>
+            result: $Utils.Optional<BruteSkillProgressCountAggregateOutputType> | number
           }
         }
       }
@@ -6640,6 +6730,7 @@ export namespace Prisma {
     userLog?: UserLogOmit
     brute?: BruteOmit
     brutePet?: BrutePetOmit
+    bruteSkillProgress?: BruteSkillProgressOmit
     bruteStartingStats?: BruteStartingStatsOmit
     unlockedColors?: UnlockedColorsOmit
     fight?: FightOmit
@@ -6985,6 +7076,7 @@ export namespace Prisma {
 
   export type BruteCountOutputType = {
     brutePets: number
+    skillProgress: number
     weaponItems: number
     equipmentItems: number
     godProgress: number
@@ -7020,6 +7112,7 @@ export namespace Prisma {
 
   export type BruteCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     brutePets?: boolean | BruteCountOutputTypeCountBrutePetsArgs
+    skillProgress?: boolean | BruteCountOutputTypeCountSkillProgressArgs
     weaponItems?: boolean | BruteCountOutputTypeCountWeaponItemsArgs
     equipmentItems?: boolean | BruteCountOutputTypeCountEquipmentItemsArgs
     godProgress?: boolean | BruteCountOutputTypeCountGodProgressArgs
@@ -7069,6 +7162,13 @@ export namespace Prisma {
    */
   export type BruteCountOutputTypeCountBrutePetsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: BrutePetWhereInput
+  }
+
+  /**
+   * BruteCountOutputType without action
+   */
+  export type BruteCountOutputTypeCountSkillProgressArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: BruteSkillProgressWhereInput
   }
 
   /**
@@ -14178,6 +14278,7 @@ export namespace Prisma {
     clanRoleId?: boolean
     user?: boolean | Brute$userArgs<ExtArgs>
     brutePets?: boolean | Brute$brutePetsArgs<ExtArgs>
+    skillProgress?: boolean | Brute$skillProgressArgs<ExtArgs>
     weaponItems?: boolean | Brute$weaponItemsArgs<ExtArgs>
     equipmentItems?: boolean | Brute$equipmentItemsArgs<ExtArgs>
     godProgress?: boolean | Brute$godProgressArgs<ExtArgs>
@@ -14464,6 +14565,7 @@ export namespace Prisma {
   export type BruteInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     user?: boolean | Brute$userArgs<ExtArgs>
     brutePets?: boolean | Brute$brutePetsArgs<ExtArgs>
+    skillProgress?: boolean | Brute$skillProgressArgs<ExtArgs>
     weaponItems?: boolean | Brute$weaponItemsArgs<ExtArgs>
     equipmentItems?: boolean | Brute$equipmentItemsArgs<ExtArgs>
     godProgress?: boolean | Brute$godProgressArgs<ExtArgs>
@@ -14527,6 +14629,7 @@ export namespace Prisma {
     objects: {
       user: Prisma.$UserPayload<ExtArgs> | null
       brutePets: Prisma.$BrutePetPayload<ExtArgs>[]
+      skillProgress: Prisma.$BruteSkillProgressPayload<ExtArgs>[]
       weaponItems: Prisma.$BruteWeaponItemPayload<ExtArgs>[]
       equipmentItems: Prisma.$BruteEquipmentItemPayload<ExtArgs>[]
       godProgress: Prisma.$BruteGodProgressPayload<ExtArgs>[]
@@ -15037,6 +15140,7 @@ export namespace Prisma {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     user<T extends Brute$userArgs<ExtArgs> = {}>(args?: Subset<T, Brute$userArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     brutePets<T extends Brute$brutePetsArgs<ExtArgs> = {}>(args?: Subset<T, Brute$brutePetsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$BrutePetPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    skillProgress<T extends Brute$skillProgressArgs<ExtArgs> = {}>(args?: Subset<T, Brute$skillProgressArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$BruteSkillProgressPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     weaponItems<T extends Brute$weaponItemsArgs<ExtArgs> = {}>(args?: Subset<T, Brute$weaponItemsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$BruteWeaponItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     equipmentItems<T extends Brute$equipmentItemsArgs<ExtArgs> = {}>(args?: Subset<T, Brute$equipmentItemsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$BruteEquipmentItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     godProgress<T extends Brute$godProgressArgs<ExtArgs> = {}>(args?: Subset<T, Brute$godProgressArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$BruteGodProgressPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -15623,6 +15727,30 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: BrutePetScalarFieldEnum | BrutePetScalarFieldEnum[]
+  }
+
+  /**
+   * Brute.skillProgress
+   */
+  export type Brute$skillProgressArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BruteSkillProgress
+     */
+    select?: BruteSkillProgressSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the BruteSkillProgress
+     */
+    omit?: BruteSkillProgressOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BruteSkillProgressInclude<ExtArgs> | null
+    where?: BruteSkillProgressWhereInput
+    orderBy?: BruteSkillProgressOrderByWithRelationInput | BruteSkillProgressOrderByWithRelationInput[]
+    cursor?: BruteSkillProgressWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: BruteSkillProgressScalarFieldEnum | BruteSkillProgressScalarFieldEnum[]
   }
 
   /**
@@ -17659,6 +17787,1107 @@ export namespace Prisma {
      * Choose, which related nodes to fetch as well
      */
     include?: BrutePetInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model BruteSkillProgress
+   */
+
+  export type AggregateBruteSkillProgress = {
+    _count: BruteSkillProgressCountAggregateOutputType | null
+    _avg: BruteSkillProgressAvgAggregateOutputType | null
+    _sum: BruteSkillProgressSumAggregateOutputType | null
+    _min: BruteSkillProgressMinAggregateOutputType | null
+    _max: BruteSkillProgressMaxAggregateOutputType | null
+  }
+
+  export type BruteSkillProgressAvgAggregateOutputType = {
+    level: number | null
+  }
+
+  export type BruteSkillProgressSumAggregateOutputType = {
+    level: number | null
+  }
+
+  export type BruteSkillProgressMinAggregateOutputType = {
+    id: string | null
+    bruteId: string | null
+    skill: $Enums.SkillName | null
+    level: number | null
+    updatedAt: Date | null
+  }
+
+  export type BruteSkillProgressMaxAggregateOutputType = {
+    id: string | null
+    bruteId: string | null
+    skill: $Enums.SkillName | null
+    level: number | null
+    updatedAt: Date | null
+  }
+
+  export type BruteSkillProgressCountAggregateOutputType = {
+    id: number
+    bruteId: number
+    skill: number
+    level: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type BruteSkillProgressAvgAggregateInputType = {
+    level?: true
+  }
+
+  export type BruteSkillProgressSumAggregateInputType = {
+    level?: true
+  }
+
+  export type BruteSkillProgressMinAggregateInputType = {
+    id?: true
+    bruteId?: true
+    skill?: true
+    level?: true
+    updatedAt?: true
+  }
+
+  export type BruteSkillProgressMaxAggregateInputType = {
+    id?: true
+    bruteId?: true
+    skill?: true
+    level?: true
+    updatedAt?: true
+  }
+
+  export type BruteSkillProgressCountAggregateInputType = {
+    id?: true
+    bruteId?: true
+    skill?: true
+    level?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type BruteSkillProgressAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which BruteSkillProgress to aggregate.
+     */
+    where?: BruteSkillProgressWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of BruteSkillProgresses to fetch.
+     */
+    orderBy?: BruteSkillProgressOrderByWithRelationInput | BruteSkillProgressOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: BruteSkillProgressWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` BruteSkillProgresses from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` BruteSkillProgresses.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned BruteSkillProgresses
+    **/
+    _count?: true | BruteSkillProgressCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: BruteSkillProgressAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: BruteSkillProgressSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: BruteSkillProgressMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: BruteSkillProgressMaxAggregateInputType
+  }
+
+  export type GetBruteSkillProgressAggregateType<T extends BruteSkillProgressAggregateArgs> = {
+        [P in keyof T & keyof AggregateBruteSkillProgress]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateBruteSkillProgress[P]>
+      : GetScalarType<T[P], AggregateBruteSkillProgress[P]>
+  }
+
+
+
+
+  export type BruteSkillProgressGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: BruteSkillProgressWhereInput
+    orderBy?: BruteSkillProgressOrderByWithAggregationInput | BruteSkillProgressOrderByWithAggregationInput[]
+    by: BruteSkillProgressScalarFieldEnum[] | BruteSkillProgressScalarFieldEnum
+    having?: BruteSkillProgressScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: BruteSkillProgressCountAggregateInputType | true
+    _avg?: BruteSkillProgressAvgAggregateInputType
+    _sum?: BruteSkillProgressSumAggregateInputType
+    _min?: BruteSkillProgressMinAggregateInputType
+    _max?: BruteSkillProgressMaxAggregateInputType
+  }
+
+  export type BruteSkillProgressGroupByOutputType = {
+    id: string
+    bruteId: string
+    skill: $Enums.SkillName
+    level: number
+    updatedAt: Date
+    _count: BruteSkillProgressCountAggregateOutputType | null
+    _avg: BruteSkillProgressAvgAggregateOutputType | null
+    _sum: BruteSkillProgressSumAggregateOutputType | null
+    _min: BruteSkillProgressMinAggregateOutputType | null
+    _max: BruteSkillProgressMaxAggregateOutputType | null
+  }
+
+  type GetBruteSkillProgressGroupByPayload<T extends BruteSkillProgressGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<BruteSkillProgressGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof BruteSkillProgressGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], BruteSkillProgressGroupByOutputType[P]>
+            : GetScalarType<T[P], BruteSkillProgressGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type BruteSkillProgressSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    bruteId?: boolean
+    skill?: boolean
+    level?: boolean
+    updatedAt?: boolean
+    brute?: boolean | BruteDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["bruteSkillProgress"]>
+
+  export type BruteSkillProgressSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    bruteId?: boolean
+    skill?: boolean
+    level?: boolean
+    updatedAt?: boolean
+    brute?: boolean | BruteDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["bruteSkillProgress"]>
+
+  export type BruteSkillProgressSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    bruteId?: boolean
+    skill?: boolean
+    level?: boolean
+    updatedAt?: boolean
+    brute?: boolean | BruteDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["bruteSkillProgress"]>
+
+  export type BruteSkillProgressSelectScalar = {
+    id?: boolean
+    bruteId?: boolean
+    skill?: boolean
+    level?: boolean
+    updatedAt?: boolean
+  }
+
+  export type BruteSkillProgressOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "bruteId" | "skill" | "level" | "updatedAt", ExtArgs["result"]["bruteSkillProgress"]>
+  export type BruteSkillProgressInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    brute?: boolean | BruteDefaultArgs<ExtArgs>
+  }
+  export type BruteSkillProgressIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    brute?: boolean | BruteDefaultArgs<ExtArgs>
+  }
+  export type BruteSkillProgressIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    brute?: boolean | BruteDefaultArgs<ExtArgs>
+  }
+
+  export type $BruteSkillProgressPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "BruteSkillProgress"
+    objects: {
+      brute: Prisma.$BrutePayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      bruteId: string
+      skill: $Enums.SkillName
+      level: number
+      updatedAt: Date
+    }, ExtArgs["result"]["bruteSkillProgress"]>
+    composites: {}
+  }
+
+  type BruteSkillProgressGetPayload<S extends boolean | null | undefined | BruteSkillProgressDefaultArgs> = $Result.GetResult<Prisma.$BruteSkillProgressPayload, S>
+
+  type BruteSkillProgressCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<BruteSkillProgressFindManyArgs, 'select' | 'include' | 'distinct' | 'omit' | 'relationLoadStrategy'> & {
+      select?: BruteSkillProgressCountAggregateInputType | true
+    }
+
+  export interface BruteSkillProgressDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['BruteSkillProgress'], meta: { name: 'BruteSkillProgress' } }
+    /**
+     * Find zero or one BruteSkillProgress that matches the filter.
+     * @param {BruteSkillProgressFindUniqueArgs} args - Arguments to find a BruteSkillProgress
+     * @example
+     * // Get one BruteSkillProgress
+     * const bruteSkillProgress = await prisma.bruteSkillProgress.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends BruteSkillProgressFindUniqueArgs>(args: SelectSubset<T, BruteSkillProgressFindUniqueArgs<ExtArgs>>): Prisma__BruteSkillProgressClient<$Result.GetResult<Prisma.$BruteSkillProgressPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one BruteSkillProgress that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {BruteSkillProgressFindUniqueOrThrowArgs} args - Arguments to find a BruteSkillProgress
+     * @example
+     * // Get one BruteSkillProgress
+     * const bruteSkillProgress = await prisma.bruteSkillProgress.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends BruteSkillProgressFindUniqueOrThrowArgs>(args: SelectSubset<T, BruteSkillProgressFindUniqueOrThrowArgs<ExtArgs>>): Prisma__BruteSkillProgressClient<$Result.GetResult<Prisma.$BruteSkillProgressPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first BruteSkillProgress that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {BruteSkillProgressFindFirstArgs} args - Arguments to find a BruteSkillProgress
+     * @example
+     * // Get one BruteSkillProgress
+     * const bruteSkillProgress = await prisma.bruteSkillProgress.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends BruteSkillProgressFindFirstArgs>(args?: SelectSubset<T, BruteSkillProgressFindFirstArgs<ExtArgs>>): Prisma__BruteSkillProgressClient<$Result.GetResult<Prisma.$BruteSkillProgressPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first BruteSkillProgress that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {BruteSkillProgressFindFirstOrThrowArgs} args - Arguments to find a BruteSkillProgress
+     * @example
+     * // Get one BruteSkillProgress
+     * const bruteSkillProgress = await prisma.bruteSkillProgress.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends BruteSkillProgressFindFirstOrThrowArgs>(args?: SelectSubset<T, BruteSkillProgressFindFirstOrThrowArgs<ExtArgs>>): Prisma__BruteSkillProgressClient<$Result.GetResult<Prisma.$BruteSkillProgressPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more BruteSkillProgresses that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {BruteSkillProgressFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all BruteSkillProgresses
+     * const bruteSkillProgresses = await prisma.bruteSkillProgress.findMany()
+     * 
+     * // Get first 10 BruteSkillProgresses
+     * const bruteSkillProgresses = await prisma.bruteSkillProgress.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const bruteSkillProgressWithIdOnly = await prisma.bruteSkillProgress.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends BruteSkillProgressFindManyArgs>(args?: SelectSubset<T, BruteSkillProgressFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$BruteSkillProgressPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a BruteSkillProgress.
+     * @param {BruteSkillProgressCreateArgs} args - Arguments to create a BruteSkillProgress.
+     * @example
+     * // Create one BruteSkillProgress
+     * const BruteSkillProgress = await prisma.bruteSkillProgress.create({
+     *   data: {
+     *     // ... data to create a BruteSkillProgress
+     *   }
+     * })
+     * 
+     */
+    create<T extends BruteSkillProgressCreateArgs>(args: SelectSubset<T, BruteSkillProgressCreateArgs<ExtArgs>>): Prisma__BruteSkillProgressClient<$Result.GetResult<Prisma.$BruteSkillProgressPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many BruteSkillProgresses.
+     * @param {BruteSkillProgressCreateManyArgs} args - Arguments to create many BruteSkillProgresses.
+     * @example
+     * // Create many BruteSkillProgresses
+     * const bruteSkillProgress = await prisma.bruteSkillProgress.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends BruteSkillProgressCreateManyArgs>(args?: SelectSubset<T, BruteSkillProgressCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many BruteSkillProgresses and returns the data saved in the database.
+     * @param {BruteSkillProgressCreateManyAndReturnArgs} args - Arguments to create many BruteSkillProgresses.
+     * @example
+     * // Create many BruteSkillProgresses
+     * const bruteSkillProgress = await prisma.bruteSkillProgress.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many BruteSkillProgresses and only return the `id`
+     * const bruteSkillProgressWithIdOnly = await prisma.bruteSkillProgress.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends BruteSkillProgressCreateManyAndReturnArgs>(args?: SelectSubset<T, BruteSkillProgressCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$BruteSkillProgressPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a BruteSkillProgress.
+     * @param {BruteSkillProgressDeleteArgs} args - Arguments to delete one BruteSkillProgress.
+     * @example
+     * // Delete one BruteSkillProgress
+     * const BruteSkillProgress = await prisma.bruteSkillProgress.delete({
+     *   where: {
+     *     // ... filter to delete one BruteSkillProgress
+     *   }
+     * })
+     * 
+     */
+    delete<T extends BruteSkillProgressDeleteArgs>(args: SelectSubset<T, BruteSkillProgressDeleteArgs<ExtArgs>>): Prisma__BruteSkillProgressClient<$Result.GetResult<Prisma.$BruteSkillProgressPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one BruteSkillProgress.
+     * @param {BruteSkillProgressUpdateArgs} args - Arguments to update one BruteSkillProgress.
+     * @example
+     * // Update one BruteSkillProgress
+     * const bruteSkillProgress = await prisma.bruteSkillProgress.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends BruteSkillProgressUpdateArgs>(args: SelectSubset<T, BruteSkillProgressUpdateArgs<ExtArgs>>): Prisma__BruteSkillProgressClient<$Result.GetResult<Prisma.$BruteSkillProgressPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more BruteSkillProgresses.
+     * @param {BruteSkillProgressDeleteManyArgs} args - Arguments to filter BruteSkillProgresses to delete.
+     * @example
+     * // Delete a few BruteSkillProgresses
+     * const { count } = await prisma.bruteSkillProgress.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends BruteSkillProgressDeleteManyArgs>(args?: SelectSubset<T, BruteSkillProgressDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more BruteSkillProgresses.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {BruteSkillProgressUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many BruteSkillProgresses
+     * const bruteSkillProgress = await prisma.bruteSkillProgress.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends BruteSkillProgressUpdateManyArgs>(args: SelectSubset<T, BruteSkillProgressUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more BruteSkillProgresses and returns the data updated in the database.
+     * @param {BruteSkillProgressUpdateManyAndReturnArgs} args - Arguments to update many BruteSkillProgresses.
+     * @example
+     * // Update many BruteSkillProgresses
+     * const bruteSkillProgress = await prisma.bruteSkillProgress.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more BruteSkillProgresses and only return the `id`
+     * const bruteSkillProgressWithIdOnly = await prisma.bruteSkillProgress.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends BruteSkillProgressUpdateManyAndReturnArgs>(args: SelectSubset<T, BruteSkillProgressUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$BruteSkillProgressPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one BruteSkillProgress.
+     * @param {BruteSkillProgressUpsertArgs} args - Arguments to update or create a BruteSkillProgress.
+     * @example
+     * // Update or create a BruteSkillProgress
+     * const bruteSkillProgress = await prisma.bruteSkillProgress.upsert({
+     *   create: {
+     *     // ... data to create a BruteSkillProgress
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the BruteSkillProgress we want to update
+     *   }
+     * })
+     */
+    upsert<T extends BruteSkillProgressUpsertArgs>(args: SelectSubset<T, BruteSkillProgressUpsertArgs<ExtArgs>>): Prisma__BruteSkillProgressClient<$Result.GetResult<Prisma.$BruteSkillProgressPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of BruteSkillProgresses.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {BruteSkillProgressCountArgs} args - Arguments to filter BruteSkillProgresses to count.
+     * @example
+     * // Count the number of BruteSkillProgresses
+     * const count = await prisma.bruteSkillProgress.count({
+     *   where: {
+     *     // ... the filter for the BruteSkillProgresses we want to count
+     *   }
+     * })
+    **/
+    count<T extends BruteSkillProgressCountArgs>(
+      args?: Subset<T, BruteSkillProgressCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], BruteSkillProgressCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a BruteSkillProgress.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {BruteSkillProgressAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends BruteSkillProgressAggregateArgs>(args: Subset<T, BruteSkillProgressAggregateArgs>): Prisma.PrismaPromise<GetBruteSkillProgressAggregateType<T>>
+
+    /**
+     * Group by BruteSkillProgress.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {BruteSkillProgressGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends BruteSkillProgressGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: BruteSkillProgressGroupByArgs['orderBy'] }
+        : { orderBy?: BruteSkillProgressGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, BruteSkillProgressGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetBruteSkillProgressGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the BruteSkillProgress model
+   */
+  readonly fields: BruteSkillProgressFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for BruteSkillProgress.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__BruteSkillProgressClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    brute<T extends BruteDefaultArgs<ExtArgs> = {}>(args?: Subset<T, BruteDefaultArgs<ExtArgs>>): Prisma__BruteClient<$Result.GetResult<Prisma.$BrutePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the BruteSkillProgress model
+   */
+  interface BruteSkillProgressFieldRefs {
+    readonly id: FieldRef<"BruteSkillProgress", 'String'>
+    readonly bruteId: FieldRef<"BruteSkillProgress", 'String'>
+    readonly skill: FieldRef<"BruteSkillProgress", 'SkillName'>
+    readonly level: FieldRef<"BruteSkillProgress", 'Int'>
+    readonly updatedAt: FieldRef<"BruteSkillProgress", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * BruteSkillProgress findUnique
+   */
+  export type BruteSkillProgressFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BruteSkillProgress
+     */
+    select?: BruteSkillProgressSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the BruteSkillProgress
+     */
+    omit?: BruteSkillProgressOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BruteSkillProgressInclude<ExtArgs> | null
+    /**
+     * Filter, which BruteSkillProgress to fetch.
+     */
+    where: BruteSkillProgressWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * BruteSkillProgress findUniqueOrThrow
+   */
+  export type BruteSkillProgressFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BruteSkillProgress
+     */
+    select?: BruteSkillProgressSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the BruteSkillProgress
+     */
+    omit?: BruteSkillProgressOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BruteSkillProgressInclude<ExtArgs> | null
+    /**
+     * Filter, which BruteSkillProgress to fetch.
+     */
+    where: BruteSkillProgressWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * BruteSkillProgress findFirst
+   */
+  export type BruteSkillProgressFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BruteSkillProgress
+     */
+    select?: BruteSkillProgressSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the BruteSkillProgress
+     */
+    omit?: BruteSkillProgressOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BruteSkillProgressInclude<ExtArgs> | null
+    /**
+     * Filter, which BruteSkillProgress to fetch.
+     */
+    where?: BruteSkillProgressWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of BruteSkillProgresses to fetch.
+     */
+    orderBy?: BruteSkillProgressOrderByWithRelationInput | BruteSkillProgressOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for BruteSkillProgresses.
+     */
+    cursor?: BruteSkillProgressWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` BruteSkillProgresses from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` BruteSkillProgresses.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of BruteSkillProgresses.
+     */
+    distinct?: BruteSkillProgressScalarFieldEnum | BruteSkillProgressScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * BruteSkillProgress findFirstOrThrow
+   */
+  export type BruteSkillProgressFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BruteSkillProgress
+     */
+    select?: BruteSkillProgressSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the BruteSkillProgress
+     */
+    omit?: BruteSkillProgressOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BruteSkillProgressInclude<ExtArgs> | null
+    /**
+     * Filter, which BruteSkillProgress to fetch.
+     */
+    where?: BruteSkillProgressWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of BruteSkillProgresses to fetch.
+     */
+    orderBy?: BruteSkillProgressOrderByWithRelationInput | BruteSkillProgressOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for BruteSkillProgresses.
+     */
+    cursor?: BruteSkillProgressWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` BruteSkillProgresses from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` BruteSkillProgresses.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of BruteSkillProgresses.
+     */
+    distinct?: BruteSkillProgressScalarFieldEnum | BruteSkillProgressScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * BruteSkillProgress findMany
+   */
+  export type BruteSkillProgressFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BruteSkillProgress
+     */
+    select?: BruteSkillProgressSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the BruteSkillProgress
+     */
+    omit?: BruteSkillProgressOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BruteSkillProgressInclude<ExtArgs> | null
+    /**
+     * Filter, which BruteSkillProgresses to fetch.
+     */
+    where?: BruteSkillProgressWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of BruteSkillProgresses to fetch.
+     */
+    orderBy?: BruteSkillProgressOrderByWithRelationInput | BruteSkillProgressOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing BruteSkillProgresses.
+     */
+    cursor?: BruteSkillProgressWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` BruteSkillProgresses from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` BruteSkillProgresses.
+     */
+    skip?: number
+    distinct?: BruteSkillProgressScalarFieldEnum | BruteSkillProgressScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * BruteSkillProgress create
+   */
+  export type BruteSkillProgressCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BruteSkillProgress
+     */
+    select?: BruteSkillProgressSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the BruteSkillProgress
+     */
+    omit?: BruteSkillProgressOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BruteSkillProgressInclude<ExtArgs> | null
+    /**
+     * The data needed to create a BruteSkillProgress.
+     */
+    data: XOR<BruteSkillProgressCreateInput, BruteSkillProgressUncheckedCreateInput>
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * BruteSkillProgress createMany
+   */
+  export type BruteSkillProgressCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many BruteSkillProgresses.
+     */
+    data: BruteSkillProgressCreateManyInput | BruteSkillProgressCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * BruteSkillProgress createManyAndReturn
+   */
+  export type BruteSkillProgressCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BruteSkillProgress
+     */
+    select?: BruteSkillProgressSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the BruteSkillProgress
+     */
+    omit?: BruteSkillProgressOmit<ExtArgs> | null
+    /**
+     * The data used to create many BruteSkillProgresses.
+     */
+    data: BruteSkillProgressCreateManyInput | BruteSkillProgressCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BruteSkillProgressIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * BruteSkillProgress update
+   */
+  export type BruteSkillProgressUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BruteSkillProgress
+     */
+    select?: BruteSkillProgressSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the BruteSkillProgress
+     */
+    omit?: BruteSkillProgressOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BruteSkillProgressInclude<ExtArgs> | null
+    /**
+     * The data needed to update a BruteSkillProgress.
+     */
+    data: XOR<BruteSkillProgressUpdateInput, BruteSkillProgressUncheckedUpdateInput>
+    /**
+     * Choose, which BruteSkillProgress to update.
+     */
+    where: BruteSkillProgressWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * BruteSkillProgress updateMany
+   */
+  export type BruteSkillProgressUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update BruteSkillProgresses.
+     */
+    data: XOR<BruteSkillProgressUpdateManyMutationInput, BruteSkillProgressUncheckedUpdateManyInput>
+    /**
+     * Filter which BruteSkillProgresses to update
+     */
+    where?: BruteSkillProgressWhereInput
+    /**
+     * Limit how many BruteSkillProgresses to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * BruteSkillProgress updateManyAndReturn
+   */
+  export type BruteSkillProgressUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BruteSkillProgress
+     */
+    select?: BruteSkillProgressSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the BruteSkillProgress
+     */
+    omit?: BruteSkillProgressOmit<ExtArgs> | null
+    /**
+     * The data used to update BruteSkillProgresses.
+     */
+    data: XOR<BruteSkillProgressUpdateManyMutationInput, BruteSkillProgressUncheckedUpdateManyInput>
+    /**
+     * Filter which BruteSkillProgresses to update
+     */
+    where?: BruteSkillProgressWhereInput
+    /**
+     * Limit how many BruteSkillProgresses to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BruteSkillProgressIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * BruteSkillProgress upsert
+   */
+  export type BruteSkillProgressUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BruteSkillProgress
+     */
+    select?: BruteSkillProgressSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the BruteSkillProgress
+     */
+    omit?: BruteSkillProgressOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BruteSkillProgressInclude<ExtArgs> | null
+    /**
+     * The filter to search for the BruteSkillProgress to update in case it exists.
+     */
+    where: BruteSkillProgressWhereUniqueInput
+    /**
+     * In case the BruteSkillProgress found by the `where` argument doesn't exist, create a new BruteSkillProgress with this data.
+     */
+    create: XOR<BruteSkillProgressCreateInput, BruteSkillProgressUncheckedCreateInput>
+    /**
+     * In case the BruteSkillProgress was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<BruteSkillProgressUpdateInput, BruteSkillProgressUncheckedUpdateInput>
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * BruteSkillProgress delete
+   */
+  export type BruteSkillProgressDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BruteSkillProgress
+     */
+    select?: BruteSkillProgressSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the BruteSkillProgress
+     */
+    omit?: BruteSkillProgressOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BruteSkillProgressInclude<ExtArgs> | null
+    /**
+     * Filter which BruteSkillProgress to delete.
+     */
+    where: BruteSkillProgressWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * BruteSkillProgress deleteMany
+   */
+  export type BruteSkillProgressDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which BruteSkillProgresses to delete
+     */
+    where?: BruteSkillProgressWhereInput
+    /**
+     * Limit how many BruteSkillProgresses to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * BruteSkillProgress without action
+   */
+  export type BruteSkillProgressDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BruteSkillProgress
+     */
+    select?: BruteSkillProgressSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the BruteSkillProgress
+     */
+    omit?: BruteSkillProgressOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BruteSkillProgressInclude<ExtArgs> | null
   }
 
 
@@ -78116,6 +79345,17 @@ export namespace Prisma {
   export type BrutePetScalarFieldEnum = (typeof BrutePetScalarFieldEnum)[keyof typeof BrutePetScalarFieldEnum]
 
 
+  export const BruteSkillProgressScalarFieldEnum: {
+    id: 'id',
+    bruteId: 'bruteId',
+    skill: 'skill',
+    level: 'level',
+    updatedAt: 'updatedAt'
+  };
+
+  export type BruteSkillProgressScalarFieldEnum = (typeof BruteSkillProgressScalarFieldEnum)[keyof typeof BruteSkillProgressScalarFieldEnum]
+
+
   export const BruteStartingStatsScalarFieldEnum: {
     id: 'id',
     hp: 'hp',
@@ -79933,6 +81173,7 @@ export namespace Prisma {
     clanRoleId?: UuidNullableFilter<"Brute"> | string | null
     user?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
     brutePets?: BrutePetListRelationFilter
+    skillProgress?: BruteSkillProgressListRelationFilter
     weaponItems?: BruteWeaponItemListRelationFilter
     equipmentItems?: BruteEquipmentItemListRelationFilter
     godProgress?: BruteGodProgressListRelationFilter
@@ -80050,6 +81291,7 @@ export namespace Prisma {
     clanRoleId?: SortOrderInput | SortOrder
     user?: UserOrderByWithRelationInput
     brutePets?: BrutePetOrderByRelationAggregateInput
+    skillProgress?: BruteSkillProgressOrderByRelationAggregateInput
     weaponItems?: BruteWeaponItemOrderByRelationAggregateInput
     equipmentItems?: BruteEquipmentItemOrderByRelationAggregateInput
     godProgress?: BruteGodProgressOrderByRelationAggregateInput
@@ -80170,6 +81412,7 @@ export namespace Prisma {
     clanRoleId?: UuidNullableFilter<"Brute"> | string | null
     user?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
     brutePets?: BrutePetListRelationFilter
+    skillProgress?: BruteSkillProgressListRelationFilter
     weaponItems?: BruteWeaponItemListRelationFilter
     equipmentItems?: BruteEquipmentItemListRelationFilter
     godProgress?: BruteGodProgressListRelationFilter
@@ -80432,6 +81675,64 @@ export namespace Prisma {
     level?: IntWithAggregatesFilter<"BrutePet"> | number
     xp?: IntWithAggregatesFilter<"BrutePet"> | number
     stars?: IntWithAggregatesFilter<"BrutePet"> | number
+  }
+
+  export type BruteSkillProgressWhereInput = {
+    AND?: BruteSkillProgressWhereInput | BruteSkillProgressWhereInput[]
+    OR?: BruteSkillProgressWhereInput[]
+    NOT?: BruteSkillProgressWhereInput | BruteSkillProgressWhereInput[]
+    id?: UuidFilter<"BruteSkillProgress"> | string
+    bruteId?: UuidFilter<"BruteSkillProgress"> | string
+    skill?: EnumSkillNameFilter<"BruteSkillProgress"> | $Enums.SkillName
+    level?: IntFilter<"BruteSkillProgress"> | number
+    updatedAt?: DateTimeFilter<"BruteSkillProgress"> | Date | string
+    brute?: XOR<BruteScalarRelationFilter, BruteWhereInput>
+  }
+
+  export type BruteSkillProgressOrderByWithRelationInput = {
+    id?: SortOrder
+    bruteId?: SortOrder
+    skill?: SortOrder
+    level?: SortOrder
+    updatedAt?: SortOrder
+    brute?: BruteOrderByWithRelationInput
+  }
+
+  export type BruteSkillProgressWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    bruteId_skill?: BruteSkillProgressBruteIdSkillCompoundUniqueInput
+    AND?: BruteSkillProgressWhereInput | BruteSkillProgressWhereInput[]
+    OR?: BruteSkillProgressWhereInput[]
+    NOT?: BruteSkillProgressWhereInput | BruteSkillProgressWhereInput[]
+    bruteId?: UuidFilter<"BruteSkillProgress"> | string
+    skill?: EnumSkillNameFilter<"BruteSkillProgress"> | $Enums.SkillName
+    level?: IntFilter<"BruteSkillProgress"> | number
+    updatedAt?: DateTimeFilter<"BruteSkillProgress"> | Date | string
+    brute?: XOR<BruteScalarRelationFilter, BruteWhereInput>
+  }, "id" | "id" | "bruteId_skill">
+
+  export type BruteSkillProgressOrderByWithAggregationInput = {
+    id?: SortOrder
+    bruteId?: SortOrder
+    skill?: SortOrder
+    level?: SortOrder
+    updatedAt?: SortOrder
+    _count?: BruteSkillProgressCountOrderByAggregateInput
+    _avg?: BruteSkillProgressAvgOrderByAggregateInput
+    _max?: BruteSkillProgressMaxOrderByAggregateInput
+    _min?: BruteSkillProgressMinOrderByAggregateInput
+    _sum?: BruteSkillProgressSumOrderByAggregateInput
+  }
+
+  export type BruteSkillProgressScalarWhereWithAggregatesInput = {
+    AND?: BruteSkillProgressScalarWhereWithAggregatesInput | BruteSkillProgressScalarWhereWithAggregatesInput[]
+    OR?: BruteSkillProgressScalarWhereWithAggregatesInput[]
+    NOT?: BruteSkillProgressScalarWhereWithAggregatesInput | BruteSkillProgressScalarWhereWithAggregatesInput[]
+    id?: UuidWithAggregatesFilter<"BruteSkillProgress"> | string
+    bruteId?: UuidWithAggregatesFilter<"BruteSkillProgress"> | string
+    skill?: EnumSkillNameWithAggregatesFilter<"BruteSkillProgress"> | $Enums.SkillName
+    level?: IntWithAggregatesFilter<"BruteSkillProgress"> | number
+    updatedAt?: DateTimeWithAggregatesFilter<"BruteSkillProgress"> | Date | string
   }
 
   export type BruteStartingStatsWhereInput = {
@@ -84769,6 +86070,7 @@ export namespace Prisma {
     resets?: number
     user?: UserCreateNestedOneWithoutBrutesInput
     brutePets?: BrutePetCreateNestedManyWithoutBruteInput
+    skillProgress?: BruteSkillProgressCreateNestedManyWithoutBruteInput
     weaponItems?: BruteWeaponItemCreateNestedManyWithoutBruteInput
     equipmentItems?: BruteEquipmentItemCreateNestedManyWithoutBruteInput
     godProgress?: BruteGodProgressCreateNestedManyWithoutBruteInput
@@ -84885,6 +86187,7 @@ export namespace Prisma {
     resets?: number
     clanRoleId?: string | null
     brutePets?: BrutePetUncheckedCreateNestedManyWithoutBruteInput
+    skillProgress?: BruteSkillProgressUncheckedCreateNestedManyWithoutBruteInput
     weaponItems?: BruteWeaponItemUncheckedCreateNestedManyWithoutBruteInput
     equipmentItems?: BruteEquipmentItemUncheckedCreateNestedManyWithoutBruteInput
     godProgress?: BruteGodProgressUncheckedCreateNestedManyWithoutBruteInput
@@ -84991,6 +86294,7 @@ export namespace Prisma {
     resets?: IntFieldUpdateOperationsInput | number
     user?: UserUpdateOneWithoutBrutesNestedInput
     brutePets?: BrutePetUpdateManyWithoutBruteNestedInput
+    skillProgress?: BruteSkillProgressUpdateManyWithoutBruteNestedInput
     weaponItems?: BruteWeaponItemUpdateManyWithoutBruteNestedInput
     equipmentItems?: BruteEquipmentItemUpdateManyWithoutBruteNestedInput
     godProgress?: BruteGodProgressUpdateManyWithoutBruteNestedInput
@@ -85107,6 +86411,7 @@ export namespace Prisma {
     resets?: IntFieldUpdateOperationsInput | number
     clanRoleId?: NullableStringFieldUpdateOperationsInput | string | null
     brutePets?: BrutePetUncheckedUpdateManyWithoutBruteNestedInput
+    skillProgress?: BruteSkillProgressUncheckedUpdateManyWithoutBruteNestedInput
     weaponItems?: BruteWeaponItemUncheckedUpdateManyWithoutBruteNestedInput
     equipmentItems?: BruteEquipmentItemUncheckedUpdateManyWithoutBruteNestedInput
     godProgress?: BruteGodProgressUncheckedUpdateManyWithoutBruteNestedInput
@@ -85425,6 +86730,61 @@ export namespace Prisma {
     level?: IntFieldUpdateOperationsInput | number
     xp?: IntFieldUpdateOperationsInput | number
     stars?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type BruteSkillProgressCreateInput = {
+    id?: string
+    skill: $Enums.SkillName
+    level?: number
+    updatedAt?: Date | string
+    brute: BruteCreateNestedOneWithoutSkillProgressInput
+  }
+
+  export type BruteSkillProgressUncheckedCreateInput = {
+    id?: string
+    bruteId: string
+    skill: $Enums.SkillName
+    level?: number
+    updatedAt?: Date | string
+  }
+
+  export type BruteSkillProgressUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    skill?: EnumSkillNameFieldUpdateOperationsInput | $Enums.SkillName
+    level?: IntFieldUpdateOperationsInput | number
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    brute?: BruteUpdateOneRequiredWithoutSkillProgressNestedInput
+  }
+
+  export type BruteSkillProgressUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    bruteId?: StringFieldUpdateOperationsInput | string
+    skill?: EnumSkillNameFieldUpdateOperationsInput | $Enums.SkillName
+    level?: IntFieldUpdateOperationsInput | number
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type BruteSkillProgressCreateManyInput = {
+    id?: string
+    bruteId: string
+    skill: $Enums.SkillName
+    level?: number
+    updatedAt?: Date | string
+  }
+
+  export type BruteSkillProgressUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    skill?: EnumSkillNameFieldUpdateOperationsInput | $Enums.SkillName
+    level?: IntFieldUpdateOperationsInput | number
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type BruteSkillProgressUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    bruteId?: StringFieldUpdateOperationsInput | string
+    skill?: EnumSkillNameFieldUpdateOperationsInput | $Enums.SkillName
+    level?: IntFieldUpdateOperationsInput | number
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type BruteStartingStatsCreateInput = {
@@ -90050,6 +91410,12 @@ export namespace Prisma {
     none?: BrutePetWhereInput
   }
 
+  export type BruteSkillProgressListRelationFilter = {
+    every?: BruteSkillProgressWhereInput
+    some?: BruteSkillProgressWhereInput
+    none?: BruteSkillProgressWhereInput
+  }
+
   export type BruteWeaponItemListRelationFilter = {
     every?: BruteWeaponItemWhereInput
     some?: BruteWeaponItemWhereInput
@@ -90190,6 +91556,10 @@ export namespace Prisma {
   }
 
   export type BrutePetOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type BruteSkillProgressOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -90643,6 +92013,60 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumPetNameFilter<$PrismaModel>
     _max?: NestedEnumPetNameFilter<$PrismaModel>
+  }
+
+  export type EnumSkillNameFilter<$PrismaModel = never> = {
+    equals?: $Enums.SkillName | EnumSkillNameFieldRefInput<$PrismaModel>
+    in?: $Enums.SkillName[] | ListEnumSkillNameFieldRefInput<$PrismaModel>
+    notIn?: $Enums.SkillName[] | ListEnumSkillNameFieldRefInput<$PrismaModel>
+    not?: NestedEnumSkillNameFilter<$PrismaModel> | $Enums.SkillName
+  }
+
+  export type BruteSkillProgressBruteIdSkillCompoundUniqueInput = {
+    bruteId: string
+    skill: $Enums.SkillName
+  }
+
+  export type BruteSkillProgressCountOrderByAggregateInput = {
+    id?: SortOrder
+    bruteId?: SortOrder
+    skill?: SortOrder
+    level?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type BruteSkillProgressAvgOrderByAggregateInput = {
+    level?: SortOrder
+  }
+
+  export type BruteSkillProgressMaxOrderByAggregateInput = {
+    id?: SortOrder
+    bruteId?: SortOrder
+    skill?: SortOrder
+    level?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type BruteSkillProgressMinOrderByAggregateInput = {
+    id?: SortOrder
+    bruteId?: SortOrder
+    skill?: SortOrder
+    level?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type BruteSkillProgressSumOrderByAggregateInput = {
+    level?: SortOrder
+  }
+
+  export type EnumSkillNameWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.SkillName | EnumSkillNameFieldRefInput<$PrismaModel>
+    in?: $Enums.SkillName[] | ListEnumSkillNameFieldRefInput<$PrismaModel>
+    notIn?: $Enums.SkillName[] | ListEnumSkillNameFieldRefInput<$PrismaModel>
+    not?: NestedEnumSkillNameWithAggregatesFilter<$PrismaModel> | $Enums.SkillName
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumSkillNameFilter<$PrismaModel>
+    _max?: NestedEnumSkillNameFilter<$PrismaModel>
   }
 
   export type BruteStartingStatsCountOrderByAggregateInput = {
@@ -94513,6 +95937,13 @@ export namespace Prisma {
     connect?: BrutePetWhereUniqueInput | BrutePetWhereUniqueInput[]
   }
 
+  export type BruteSkillProgressCreateNestedManyWithoutBruteInput = {
+    create?: XOR<BruteSkillProgressCreateWithoutBruteInput, BruteSkillProgressUncheckedCreateWithoutBruteInput> | BruteSkillProgressCreateWithoutBruteInput[] | BruteSkillProgressUncheckedCreateWithoutBruteInput[]
+    connectOrCreate?: BruteSkillProgressCreateOrConnectWithoutBruteInput | BruteSkillProgressCreateOrConnectWithoutBruteInput[]
+    createMany?: BruteSkillProgressCreateManyBruteInputEnvelope
+    connect?: BruteSkillProgressWhereUniqueInput | BruteSkillProgressWhereUniqueInput[]
+  }
+
   export type BruteWeaponItemCreateNestedManyWithoutBruteInput = {
     create?: XOR<BruteWeaponItemCreateWithoutBruteInput, BruteWeaponItemUncheckedCreateWithoutBruteInput> | BruteWeaponItemCreateWithoutBruteInput[] | BruteWeaponItemUncheckedCreateWithoutBruteInput[]
     connectOrCreate?: BruteWeaponItemCreateOrConnectWithoutBruteInput | BruteWeaponItemCreateOrConnectWithoutBruteInput[]
@@ -94777,6 +96208,13 @@ export namespace Prisma {
     connectOrCreate?: BrutePetCreateOrConnectWithoutBruteInput | BrutePetCreateOrConnectWithoutBruteInput[]
     createMany?: BrutePetCreateManyBruteInputEnvelope
     connect?: BrutePetWhereUniqueInput | BrutePetWhereUniqueInput[]
+  }
+
+  export type BruteSkillProgressUncheckedCreateNestedManyWithoutBruteInput = {
+    create?: XOR<BruteSkillProgressCreateWithoutBruteInput, BruteSkillProgressUncheckedCreateWithoutBruteInput> | BruteSkillProgressCreateWithoutBruteInput[] | BruteSkillProgressUncheckedCreateWithoutBruteInput[]
+    connectOrCreate?: BruteSkillProgressCreateOrConnectWithoutBruteInput | BruteSkillProgressCreateOrConnectWithoutBruteInput[]
+    createMany?: BruteSkillProgressCreateManyBruteInputEnvelope
+    connect?: BruteSkillProgressWhereUniqueInput | BruteSkillProgressWhereUniqueInput[]
   }
 
   export type BruteWeaponItemUncheckedCreateNestedManyWithoutBruteInput = {
@@ -95096,6 +96534,20 @@ export namespace Prisma {
     update?: BrutePetUpdateWithWhereUniqueWithoutBruteInput | BrutePetUpdateWithWhereUniqueWithoutBruteInput[]
     updateMany?: BrutePetUpdateManyWithWhereWithoutBruteInput | BrutePetUpdateManyWithWhereWithoutBruteInput[]
     deleteMany?: BrutePetScalarWhereInput | BrutePetScalarWhereInput[]
+  }
+
+  export type BruteSkillProgressUpdateManyWithoutBruteNestedInput = {
+    create?: XOR<BruteSkillProgressCreateWithoutBruteInput, BruteSkillProgressUncheckedCreateWithoutBruteInput> | BruteSkillProgressCreateWithoutBruteInput[] | BruteSkillProgressUncheckedCreateWithoutBruteInput[]
+    connectOrCreate?: BruteSkillProgressCreateOrConnectWithoutBruteInput | BruteSkillProgressCreateOrConnectWithoutBruteInput[]
+    upsert?: BruteSkillProgressUpsertWithWhereUniqueWithoutBruteInput | BruteSkillProgressUpsertWithWhereUniqueWithoutBruteInput[]
+    createMany?: BruteSkillProgressCreateManyBruteInputEnvelope
+    set?: BruteSkillProgressWhereUniqueInput | BruteSkillProgressWhereUniqueInput[]
+    disconnect?: BruteSkillProgressWhereUniqueInput | BruteSkillProgressWhereUniqueInput[]
+    delete?: BruteSkillProgressWhereUniqueInput | BruteSkillProgressWhereUniqueInput[]
+    connect?: BruteSkillProgressWhereUniqueInput | BruteSkillProgressWhereUniqueInput[]
+    update?: BruteSkillProgressUpdateWithWhereUniqueWithoutBruteInput | BruteSkillProgressUpdateWithWhereUniqueWithoutBruteInput[]
+    updateMany?: BruteSkillProgressUpdateManyWithWhereWithoutBruteInput | BruteSkillProgressUpdateManyWithWhereWithoutBruteInput[]
+    deleteMany?: BruteSkillProgressScalarWhereInput | BruteSkillProgressScalarWhereInput[]
   }
 
   export type BruteWeaponItemUpdateManyWithoutBruteNestedInput = {
@@ -95620,6 +97072,20 @@ export namespace Prisma {
     deleteMany?: BrutePetScalarWhereInput | BrutePetScalarWhereInput[]
   }
 
+  export type BruteSkillProgressUncheckedUpdateManyWithoutBruteNestedInput = {
+    create?: XOR<BruteSkillProgressCreateWithoutBruteInput, BruteSkillProgressUncheckedCreateWithoutBruteInput> | BruteSkillProgressCreateWithoutBruteInput[] | BruteSkillProgressUncheckedCreateWithoutBruteInput[]
+    connectOrCreate?: BruteSkillProgressCreateOrConnectWithoutBruteInput | BruteSkillProgressCreateOrConnectWithoutBruteInput[]
+    upsert?: BruteSkillProgressUpsertWithWhereUniqueWithoutBruteInput | BruteSkillProgressUpsertWithWhereUniqueWithoutBruteInput[]
+    createMany?: BruteSkillProgressCreateManyBruteInputEnvelope
+    set?: BruteSkillProgressWhereUniqueInput | BruteSkillProgressWhereUniqueInput[]
+    disconnect?: BruteSkillProgressWhereUniqueInput | BruteSkillProgressWhereUniqueInput[]
+    delete?: BruteSkillProgressWhereUniqueInput | BruteSkillProgressWhereUniqueInput[]
+    connect?: BruteSkillProgressWhereUniqueInput | BruteSkillProgressWhereUniqueInput[]
+    update?: BruteSkillProgressUpdateWithWhereUniqueWithoutBruteInput | BruteSkillProgressUpdateWithWhereUniqueWithoutBruteInput[]
+    updateMany?: BruteSkillProgressUpdateManyWithWhereWithoutBruteInput | BruteSkillProgressUpdateManyWithWhereWithoutBruteInput[]
+    deleteMany?: BruteSkillProgressScalarWhereInput | BruteSkillProgressScalarWhereInput[]
+  }
+
   export type BruteWeaponItemUncheckedUpdateManyWithoutBruteNestedInput = {
     create?: XOR<BruteWeaponItemCreateWithoutBruteInput, BruteWeaponItemUncheckedCreateWithoutBruteInput> | BruteWeaponItemCreateWithoutBruteInput[] | BruteWeaponItemUncheckedCreateWithoutBruteInput[]
     connectOrCreate?: BruteWeaponItemCreateOrConnectWithoutBruteInput | BruteWeaponItemCreateOrConnectWithoutBruteInput[]
@@ -96094,6 +97560,24 @@ export namespace Prisma {
     upsert?: BruteUpsertWithoutBrutePetsInput
     connect?: BruteWhereUniqueInput
     update?: XOR<XOR<BruteUpdateToOneWithWhereWithoutBrutePetsInput, BruteUpdateWithoutBrutePetsInput>, BruteUncheckedUpdateWithoutBrutePetsInput>
+  }
+
+  export type BruteCreateNestedOneWithoutSkillProgressInput = {
+    create?: XOR<BruteCreateWithoutSkillProgressInput, BruteUncheckedCreateWithoutSkillProgressInput>
+    connectOrCreate?: BruteCreateOrConnectWithoutSkillProgressInput
+    connect?: BruteWhereUniqueInput
+  }
+
+  export type EnumSkillNameFieldUpdateOperationsInput = {
+    set?: $Enums.SkillName
+  }
+
+  export type BruteUpdateOneRequiredWithoutSkillProgressNestedInput = {
+    create?: XOR<BruteCreateWithoutSkillProgressInput, BruteUncheckedCreateWithoutSkillProgressInput>
+    connectOrCreate?: BruteCreateOrConnectWithoutSkillProgressInput
+    upsert?: BruteUpsertWithoutSkillProgressInput
+    connect?: BruteWhereUniqueInput
+    update?: XOR<XOR<BruteUpdateToOneWithWhereWithoutSkillProgressInput, BruteUpdateWithoutSkillProgressInput>, BruteUncheckedUpdateWithoutSkillProgressInput>
   }
 
   export type BruteCreateNestedOneWithoutStartingStatsInput = {
@@ -98650,6 +100134,23 @@ export namespace Prisma {
     _max?: NestedEnumPetNameFilter<$PrismaModel>
   }
 
+  export type NestedEnumSkillNameFilter<$PrismaModel = never> = {
+    equals?: $Enums.SkillName | EnumSkillNameFieldRefInput<$PrismaModel>
+    in?: $Enums.SkillName[] | ListEnumSkillNameFieldRefInput<$PrismaModel>
+    notIn?: $Enums.SkillName[] | ListEnumSkillNameFieldRefInput<$PrismaModel>
+    not?: NestedEnumSkillNameFilter<$PrismaModel> | $Enums.SkillName
+  }
+
+  export type NestedEnumSkillNameWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.SkillName | EnumSkillNameFieldRefInput<$PrismaModel>
+    in?: $Enums.SkillName[] | ListEnumSkillNameFieldRefInput<$PrismaModel>
+    notIn?: $Enums.SkillName[] | ListEnumSkillNameFieldRefInput<$PrismaModel>
+    not?: NestedEnumSkillNameWithAggregatesFilter<$PrismaModel> | $Enums.SkillName
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumSkillNameFilter<$PrismaModel>
+    _max?: NestedEnumSkillNameFilter<$PrismaModel>
+  }
+
   export type NestedEnumLogTypeFilter<$PrismaModel = never> = {
     equals?: $Enums.LogType | EnumLogTypeFieldRefInput<$PrismaModel>
     in?: $Enums.LogType[] | ListEnumLogTypeFieldRefInput<$PrismaModel>
@@ -99288,6 +100789,7 @@ export namespace Prisma {
     tournamentWins?: number
     resets?: number
     brutePets?: BrutePetCreateNestedManyWithoutBruteInput
+    skillProgress?: BruteSkillProgressCreateNestedManyWithoutBruteInput
     weaponItems?: BruteWeaponItemCreateNestedManyWithoutBruteInput
     equipmentItems?: BruteEquipmentItemCreateNestedManyWithoutBruteInput
     godProgress?: BruteGodProgressCreateNestedManyWithoutBruteInput
@@ -99403,6 +100905,7 @@ export namespace Prisma {
     resets?: number
     clanRoleId?: string | null
     brutePets?: BrutePetUncheckedCreateNestedManyWithoutBruteInput
+    skillProgress?: BruteSkillProgressUncheckedCreateNestedManyWithoutBruteInput
     weaponItems?: BruteWeaponItemUncheckedCreateNestedManyWithoutBruteInput
     equipmentItems?: BruteEquipmentItemUncheckedCreateNestedManyWithoutBruteInput
     godProgress?: BruteGodProgressUncheckedCreateNestedManyWithoutBruteInput
@@ -99723,6 +101226,7 @@ export namespace Prisma {
     resets?: number
     user?: UserCreateNestedOneWithoutBrutesInput
     brutePets?: BrutePetCreateNestedManyWithoutBruteInput
+    skillProgress?: BruteSkillProgressCreateNestedManyWithoutBruteInput
     weaponItems?: BruteWeaponItemCreateNestedManyWithoutBruteInput
     equipmentItems?: BruteEquipmentItemCreateNestedManyWithoutBruteInput
     godProgress?: BruteGodProgressCreateNestedManyWithoutBruteInput
@@ -99838,6 +101342,7 @@ export namespace Prisma {
     resets?: number
     clanRoleId?: string | null
     brutePets?: BrutePetUncheckedCreateNestedManyWithoutBruteInput
+    skillProgress?: BruteSkillProgressUncheckedCreateNestedManyWithoutBruteInput
     weaponItems?: BruteWeaponItemUncheckedCreateNestedManyWithoutBruteInput
     equipmentItems?: BruteEquipmentItemUncheckedCreateNestedManyWithoutBruteInput
     godProgress?: BruteGodProgressUncheckedCreateNestedManyWithoutBruteInput
@@ -101546,6 +103051,7 @@ export namespace Prisma {
     resets?: number
     user?: UserCreateNestedOneWithoutBrutesInput
     brutePets?: BrutePetCreateNestedManyWithoutBruteInput
+    skillProgress?: BruteSkillProgressCreateNestedManyWithoutBruteInput
     weaponItems?: BruteWeaponItemCreateNestedManyWithoutBruteInput
     equipmentItems?: BruteEquipmentItemCreateNestedManyWithoutBruteInput
     godProgress?: BruteGodProgressCreateNestedManyWithoutBruteInput
@@ -101661,6 +103167,7 @@ export namespace Prisma {
     resets?: number
     clanRoleId?: string | null
     brutePets?: BrutePetUncheckedCreateNestedManyWithoutBruteInput
+    skillProgress?: BruteSkillProgressUncheckedCreateNestedManyWithoutBruteInput
     weaponItems?: BruteWeaponItemUncheckedCreateNestedManyWithoutBruteInput
     equipmentItems?: BruteEquipmentItemUncheckedCreateNestedManyWithoutBruteInput
     godProgress?: BruteGodProgressUncheckedCreateNestedManyWithoutBruteInput
@@ -101905,6 +103412,7 @@ export namespace Prisma {
     resets?: IntFieldUpdateOperationsInput | number
     user?: UserUpdateOneWithoutBrutesNestedInput
     brutePets?: BrutePetUpdateManyWithoutBruteNestedInput
+    skillProgress?: BruteSkillProgressUpdateManyWithoutBruteNestedInput
     weaponItems?: BruteWeaponItemUpdateManyWithoutBruteNestedInput
     equipmentItems?: BruteEquipmentItemUpdateManyWithoutBruteNestedInput
     godProgress?: BruteGodProgressUpdateManyWithoutBruteNestedInput
@@ -102020,6 +103528,7 @@ export namespace Prisma {
     resets?: IntFieldUpdateOperationsInput | number
     clanRoleId?: NullableStringFieldUpdateOperationsInput | string | null
     brutePets?: BrutePetUncheckedUpdateManyWithoutBruteNestedInput
+    skillProgress?: BruteSkillProgressUncheckedUpdateManyWithoutBruteNestedInput
     weaponItems?: BruteWeaponItemUncheckedUpdateManyWithoutBruteNestedInput
     equipmentItems?: BruteEquipmentItemUncheckedUpdateManyWithoutBruteNestedInput
     godProgress?: BruteGodProgressUncheckedUpdateManyWithoutBruteNestedInput
@@ -102198,6 +103707,30 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type BruteSkillProgressCreateWithoutBruteInput = {
+    id?: string
+    skill: $Enums.SkillName
+    level?: number
+    updatedAt?: Date | string
+  }
+
+  export type BruteSkillProgressUncheckedCreateWithoutBruteInput = {
+    id?: string
+    skill: $Enums.SkillName
+    level?: number
+    updatedAt?: Date | string
+  }
+
+  export type BruteSkillProgressCreateOrConnectWithoutBruteInput = {
+    where: BruteSkillProgressWhereUniqueInput
+    create: XOR<BruteSkillProgressCreateWithoutBruteInput, BruteSkillProgressUncheckedCreateWithoutBruteInput>
+  }
+
+  export type BruteSkillProgressCreateManyBruteInputEnvelope = {
+    data: BruteSkillProgressCreateManyBruteInput | BruteSkillProgressCreateManyBruteInput[]
+    skipDuplicates?: boolean
+  }
+
   export type BruteWeaponItemCreateWithoutBruteInput = {
     id?: string
     weapon: $Enums.WeaponName
@@ -102362,6 +103895,7 @@ export namespace Prisma {
     resets?: number
     user?: UserCreateNestedOneWithoutBrutesInput
     brutePets?: BrutePetCreateNestedManyWithoutBruteInput
+    skillProgress?: BruteSkillProgressCreateNestedManyWithoutBruteInput
     weaponItems?: BruteWeaponItemCreateNestedManyWithoutBruteInput
     equipmentItems?: BruteEquipmentItemCreateNestedManyWithoutBruteInput
     godProgress?: BruteGodProgressCreateNestedManyWithoutBruteInput
@@ -102477,6 +104011,7 @@ export namespace Prisma {
     resets?: number
     clanRoleId?: string | null
     brutePets?: BrutePetUncheckedCreateNestedManyWithoutBruteInput
+    skillProgress?: BruteSkillProgressUncheckedCreateNestedManyWithoutBruteInput
     weaponItems?: BruteWeaponItemUncheckedCreateNestedManyWithoutBruteInput
     equipmentItems?: BruteEquipmentItemUncheckedCreateNestedManyWithoutBruteInput
     godProgress?: BruteGodProgressUncheckedCreateNestedManyWithoutBruteInput
@@ -102587,6 +104122,7 @@ export namespace Prisma {
     resets?: number
     user?: UserCreateNestedOneWithoutBrutesInput
     brutePets?: BrutePetCreateNestedManyWithoutBruteInput
+    skillProgress?: BruteSkillProgressCreateNestedManyWithoutBruteInput
     weaponItems?: BruteWeaponItemCreateNestedManyWithoutBruteInput
     equipmentItems?: BruteEquipmentItemCreateNestedManyWithoutBruteInput
     godProgress?: BruteGodProgressCreateNestedManyWithoutBruteInput
@@ -102701,6 +104237,7 @@ export namespace Prisma {
     resets?: number
     clanRoleId?: string | null
     brutePets?: BrutePetUncheckedCreateNestedManyWithoutBruteInput
+    skillProgress?: BruteSkillProgressUncheckedCreateNestedManyWithoutBruteInput
     weaponItems?: BruteWeaponItemUncheckedCreateNestedManyWithoutBruteInput
     equipmentItems?: BruteEquipmentItemUncheckedCreateNestedManyWithoutBruteInput
     godProgress?: BruteGodProgressUncheckedCreateNestedManyWithoutBruteInput
@@ -103159,6 +104696,7 @@ export namespace Prisma {
     resets?: number
     user?: UserCreateNestedOneWithoutBrutesInput
     brutePets?: BrutePetCreateNestedManyWithoutBruteInput
+    skillProgress?: BruteSkillProgressCreateNestedManyWithoutBruteInput
     weaponItems?: BruteWeaponItemCreateNestedManyWithoutBruteInput
     equipmentItems?: BruteEquipmentItemCreateNestedManyWithoutBruteInput
     godProgress?: BruteGodProgressCreateNestedManyWithoutBruteInput
@@ -103274,6 +104812,7 @@ export namespace Prisma {
     resets?: number
     clanRoleId?: string | null
     brutePets?: BrutePetUncheckedCreateNestedManyWithoutBruteInput
+    skillProgress?: BruteSkillProgressUncheckedCreateNestedManyWithoutBruteInput
     weaponItems?: BruteWeaponItemUncheckedCreateNestedManyWithoutBruteInput
     equipmentItems?: BruteEquipmentItemUncheckedCreateNestedManyWithoutBruteInput
     godProgress?: BruteGodProgressUncheckedCreateNestedManyWithoutBruteInput
@@ -103384,6 +104923,7 @@ export namespace Prisma {
     resets?: number
     user?: UserCreateNestedOneWithoutBrutesInput
     brutePets?: BrutePetCreateNestedManyWithoutBruteInput
+    skillProgress?: BruteSkillProgressCreateNestedManyWithoutBruteInput
     weaponItems?: BruteWeaponItemCreateNestedManyWithoutBruteInput
     equipmentItems?: BruteEquipmentItemCreateNestedManyWithoutBruteInput
     godProgress?: BruteGodProgressCreateNestedManyWithoutBruteInput
@@ -103499,6 +105039,7 @@ export namespace Prisma {
     resets?: number
     clanRoleId?: string | null
     brutePets?: BrutePetUncheckedCreateNestedManyWithoutBruteInput
+    skillProgress?: BruteSkillProgressUncheckedCreateNestedManyWithoutBruteInput
     weaponItems?: BruteWeaponItemUncheckedCreateNestedManyWithoutBruteInput
     equipmentItems?: BruteEquipmentItemUncheckedCreateNestedManyWithoutBruteInput
     godProgress?: BruteGodProgressUncheckedCreateNestedManyWithoutBruteInput
@@ -104429,6 +105970,33 @@ export namespace Prisma {
     stars?: IntFilter<"BrutePet"> | number
   }
 
+  export type BruteSkillProgressUpsertWithWhereUniqueWithoutBruteInput = {
+    where: BruteSkillProgressWhereUniqueInput
+    update: XOR<BruteSkillProgressUpdateWithoutBruteInput, BruteSkillProgressUncheckedUpdateWithoutBruteInput>
+    create: XOR<BruteSkillProgressCreateWithoutBruteInput, BruteSkillProgressUncheckedCreateWithoutBruteInput>
+  }
+
+  export type BruteSkillProgressUpdateWithWhereUniqueWithoutBruteInput = {
+    where: BruteSkillProgressWhereUniqueInput
+    data: XOR<BruteSkillProgressUpdateWithoutBruteInput, BruteSkillProgressUncheckedUpdateWithoutBruteInput>
+  }
+
+  export type BruteSkillProgressUpdateManyWithWhereWithoutBruteInput = {
+    where: BruteSkillProgressScalarWhereInput
+    data: XOR<BruteSkillProgressUpdateManyMutationInput, BruteSkillProgressUncheckedUpdateManyWithoutBruteInput>
+  }
+
+  export type BruteSkillProgressScalarWhereInput = {
+    AND?: BruteSkillProgressScalarWhereInput | BruteSkillProgressScalarWhereInput[]
+    OR?: BruteSkillProgressScalarWhereInput[]
+    NOT?: BruteSkillProgressScalarWhereInput | BruteSkillProgressScalarWhereInput[]
+    id?: UuidFilter<"BruteSkillProgress"> | string
+    bruteId?: UuidFilter<"BruteSkillProgress"> | string
+    skill?: EnumSkillNameFilter<"BruteSkillProgress"> | $Enums.SkillName
+    level?: IntFilter<"BruteSkillProgress"> | number
+    updatedAt?: DateTimeFilter<"BruteSkillProgress"> | Date | string
+  }
+
   export type BruteWeaponItemUpsertWithWhereUniqueWithoutBruteInput = {
     where: BruteWeaponItemWhereUniqueInput
     update: XOR<BruteWeaponItemUpdateWithoutBruteInput, BruteWeaponItemUncheckedUpdateWithoutBruteInput>
@@ -104602,6 +106170,7 @@ export namespace Prisma {
     resets?: IntFieldUpdateOperationsInput | number
     user?: UserUpdateOneWithoutBrutesNestedInput
     brutePets?: BrutePetUpdateManyWithoutBruteNestedInput
+    skillProgress?: BruteSkillProgressUpdateManyWithoutBruteNestedInput
     weaponItems?: BruteWeaponItemUpdateManyWithoutBruteNestedInput
     equipmentItems?: BruteEquipmentItemUpdateManyWithoutBruteNestedInput
     godProgress?: BruteGodProgressUpdateManyWithoutBruteNestedInput
@@ -104717,6 +106286,7 @@ export namespace Prisma {
     resets?: IntFieldUpdateOperationsInput | number
     clanRoleId?: NullableStringFieldUpdateOperationsInput | string | null
     brutePets?: BrutePetUncheckedUpdateManyWithoutBruteNestedInput
+    skillProgress?: BruteSkillProgressUncheckedUpdateManyWithoutBruteNestedInput
     weaponItems?: BruteWeaponItemUncheckedUpdateManyWithoutBruteNestedInput
     equipmentItems?: BruteEquipmentItemUncheckedUpdateManyWithoutBruteNestedInput
     godProgress?: BruteGodProgressUncheckedUpdateManyWithoutBruteNestedInput
@@ -105780,6 +107350,7 @@ export namespace Prisma {
     tournamentWins?: number
     resets?: number
     user?: UserCreateNestedOneWithoutBrutesInput
+    skillProgress?: BruteSkillProgressCreateNestedManyWithoutBruteInput
     weaponItems?: BruteWeaponItemCreateNestedManyWithoutBruteInput
     equipmentItems?: BruteEquipmentItemCreateNestedManyWithoutBruteInput
     godProgress?: BruteGodProgressCreateNestedManyWithoutBruteInput
@@ -105895,6 +107466,7 @@ export namespace Prisma {
     eventId?: string | null
     resets?: number
     clanRoleId?: string | null
+    skillProgress?: BruteSkillProgressUncheckedCreateNestedManyWithoutBruteInput
     weaponItems?: BruteWeaponItemUncheckedCreateNestedManyWithoutBruteInput
     equipmentItems?: BruteEquipmentItemUncheckedCreateNestedManyWithoutBruteInput
     godProgress?: BruteGodProgressUncheckedCreateNestedManyWithoutBruteInput
@@ -106016,6 +107588,7 @@ export namespace Prisma {
     tournamentWins?: IntFieldUpdateOperationsInput | number
     resets?: IntFieldUpdateOperationsInput | number
     user?: UserUpdateOneWithoutBrutesNestedInput
+    skillProgress?: BruteSkillProgressUpdateManyWithoutBruteNestedInput
     weaponItems?: BruteWeaponItemUpdateManyWithoutBruteNestedInput
     equipmentItems?: BruteEquipmentItemUpdateManyWithoutBruteNestedInput
     godProgress?: BruteGodProgressUpdateManyWithoutBruteNestedInput
@@ -106131,6 +107704,467 @@ export namespace Prisma {
     eventId?: NullableStringFieldUpdateOperationsInput | string | null
     resets?: IntFieldUpdateOperationsInput | number
     clanRoleId?: NullableStringFieldUpdateOperationsInput | string | null
+    skillProgress?: BruteSkillProgressUncheckedUpdateManyWithoutBruteNestedInput
+    weaponItems?: BruteWeaponItemUncheckedUpdateManyWithoutBruteNestedInput
+    equipmentItems?: BruteEquipmentItemUncheckedUpdateManyWithoutBruteNestedInput
+    godProgress?: BruteGodProgressUncheckedUpdateManyWithoutBruteNestedInput
+    pupils?: BruteUncheckedUpdateManyWithoutMasterNestedInput
+    fights?: FightUncheckedUpdateManyWithoutBrute1NestedInput
+    fightsAsAdversary?: FightUncheckedUpdateManyWithoutBrute2NestedInput
+    logs?: LogUncheckedUpdateManyWithoutCurrentBruteNestedInput
+    destinyChoices?: DestinyChoiceUncheckedUpdateManyWithoutBruteNestedInput
+    levelUpOffers?: LevelUpOfferUncheckedUpdateManyWithoutBruteNestedInput
+    titanAttempts?: WeeklyTitanAttemptUncheckedUpdateManyWithoutBruteNestedInput
+    workSessions?: BruteWorkSessionUncheckedUpdateManyWithoutBruteNestedInput
+    tournaments?: TournamentUncheckedUpdateManyWithoutParticipantsNestedInput
+    opponents?: BruteUncheckedUpdateManyWithoutOpponentOfNestedInput
+    opponentOf?: BruteUncheckedUpdateManyWithoutOpponentsNestedInput
+    achievements?: AchievementUncheckedUpdateManyWithoutBruteNestedInput
+    titles?: TitleProgressUncheckedUpdateManyWithoutBruteNestedInput
+    reports?: BruteReportUncheckedUpdateManyWithoutBruteNestedInput
+    masterOfClan?: ClanUncheckedUpdateOneWithoutMasterNestedInput
+    clanPosts?: ClanPostUncheckedUpdateManyWithoutAuthorNestedInput
+    threads?: ClanThreadUncheckedUpdateManyWithoutCreatorNestedInput
+    inventory?: InventoryItemUncheckedUpdateManyWithoutBruteNestedInput
+    tournamentAchievements?: TournamentAchievementUncheckedUpdateManyWithoutBruteNestedInput
+    tournamentXps?: TournamentXpUncheckedUpdateManyWithoutBruteNestedInput
+    startingStats?: BruteStartingStatsUncheckedUpdateOneWithoutBruteNestedInput
+    damageOnBosses?: BossDamageUncheckedUpdateManyWithoutBruteNestedInput
+    followers?: UserUncheckedUpdateManyWithoutFollowingNestedInput
+    inClanWarAttackerFighters?: ClanWarFightersUncheckedUpdateManyWithoutAttackersNestedInput
+    inClanWarDefenderFighters?: ClanWarFightersUncheckedUpdateManyWithoutDefendersNestedInput
+    wonEvents?: EventUncheckedUpdateManyWithoutWinnerNestedInput
+    userlogs?: UserLogUncheckedUpdateManyWithoutBruteNestedInput
+    unlockedColors?: UnlockedColorsUncheckedUpdateManyWithoutBruteNestedInput
+    bruteRanking?: BruteRankingUncheckedUpdateOneWithoutBruteNestedInput
+    stats?: BruteStatsUncheckedUpdateManyWithoutBruteNestedInput
+    levelUpStats?: BruteLevelUpStatUncheckedUpdateManyWithoutBruteNestedInput
+  }
+
+  export type BruteCreateWithoutSkillProgressInput = {
+    id?: string
+    name: string
+    nameLower?: string
+    deletedAt?: Date | string | null
+    createdAt?: Date | string
+    willBeDeletedAt?: Date | string | null
+    deletionReason?: string | null
+    destinyPath?: BruteCreatedestinyPathInput | $Enums.DestinyChoiceSide[]
+    previousDestinyPath?: BruteCreatepreviousDestinyPathInput | $Enums.DestinyChoiceSide[]
+    level?: number
+    xp?: number
+    hpStat?: number
+    hpModifier?: number
+    hpValue?: number
+    strengthStat?: number
+    strengthModifier?: number
+    strengthValue?: number
+    agilityStat?: number
+    agilityModifier?: number
+    agilityValue?: number
+    speedStat?: number
+    speedModifier?: number
+    speedValue?: number
+    ranking?: number
+    gender: $Enums.Gender
+    body?: string
+    colors?: string
+    weapons?: BruteCreateweaponsInput | $Enums.WeaponName[]
+    weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
+    skills?: BruteCreateskillsInput | $Enums.SkillName[]
+    pets?: BruteCreatepetsInput | $Enums.PetName[]
+    activeGod?: $Enums.GodName | null
+    equippedAura?: $Enums.GodName | null
+    supremeSkill?: string | null
+    isGodState?: boolean
+    isFallenGod?: boolean
+    fallenGodRitualWins?: number
+    lastActiveAt?: Date | string
+    ascensions?: number
+    ascendedWeapons?: BruteCreateascendedWeaponsInput | $Enums.WeaponName[]
+    ascendedSkills?: BruteCreateascendedSkillsInput | $Enums.SkillName[]
+    ascendedPets?: BruteCreateascendedPetsInput | $Enums.PetName[]
+    pupilsCount?: number
+    registeredForTournament?: boolean
+    nextTournamentDate?: Date | string | null
+    currentTournamentDate?: Date | string | null
+    currentTournamentStepWatched?: number | null
+    globalTournamentWatchedDate?: Date | string | null
+    globalTournamentRoundWatched?: number | null
+    eventTournamentWatchedDate?: Date | string | null
+    eventTournamentRoundWatched?: number | null
+    lastFight?: Date | string | null
+    lastFightAt?: Date | string | null
+    fightsLeft?: number
+    victories?: number
+    losses?: number
+    rankedRating?: number
+    rankedWins?: number
+    rankedLosses?: number
+    rankedPeakRating?: number
+    equippedTitle?: string | null
+    unlockedTitles?: BruteCreateunlockedTitlesInput | string[]
+    opponentsGeneratedAt?: Date | string | null
+    canRankUpSince?: Date | string | null
+    favorite?: boolean
+    tournamentWins?: number
+    resets?: number
+    user?: UserCreateNestedOneWithoutBrutesInput
+    brutePets?: BrutePetCreateNestedManyWithoutBruteInput
+    weaponItems?: BruteWeaponItemCreateNestedManyWithoutBruteInput
+    equipmentItems?: BruteEquipmentItemCreateNestedManyWithoutBruteInput
+    godProgress?: BruteGodProgressCreateNestedManyWithoutBruteInput
+    master?: BruteCreateNestedOneWithoutPupilsInput
+    pupils?: BruteCreateNestedManyWithoutMasterInput
+    clan?: ClanCreateNestedOneWithoutBrutesInput
+    fights?: FightCreateNestedManyWithoutBrute1Input
+    fightsAsAdversary?: FightCreateNestedManyWithoutBrute2Input
+    logs?: LogCreateNestedManyWithoutCurrentBruteInput
+    destinyChoices?: DestinyChoiceCreateNestedManyWithoutBruteInput
+    levelUpOffers?: LevelUpOfferCreateNestedManyWithoutBruteInput
+    titanAttempts?: WeeklyTitanAttemptCreateNestedManyWithoutBruteInput
+    workSessions?: BruteWorkSessionCreateNestedManyWithoutBruteInput
+    tournaments?: TournamentCreateNestedManyWithoutParticipantsInput
+    opponents?: BruteCreateNestedManyWithoutOpponentOfInput
+    opponentOf?: BruteCreateNestedManyWithoutOpponentsInput
+    achievements?: AchievementCreateNestedManyWithoutBruteInput
+    titles?: TitleProgressCreateNestedManyWithoutBruteInput
+    reports?: BruteReportCreateNestedManyWithoutBruteInput
+    masterOfClan?: ClanCreateNestedOneWithoutMasterInput
+    clanPosts?: ClanPostCreateNestedManyWithoutAuthorInput
+    wantToJoinClan?: ClanCreateNestedOneWithoutJoinRequestsInput
+    threads?: ClanThreadCreateNestedManyWithoutCreatorInput
+    inventory?: InventoryItemCreateNestedManyWithoutBruteInput
+    tournamentAchievements?: TournamentAchievementCreateNestedManyWithoutBruteInput
+    tournamentXps?: TournamentXpCreateNestedManyWithoutBruteInput
+    startingStats?: BruteStartingStatsCreateNestedOneWithoutBruteInput
+    damageOnBosses?: BossDamageCreateNestedManyWithoutBruteInput
+    followers?: UserCreateNestedManyWithoutFollowingInput
+    inClanWarAttackerFighters?: ClanWarFightersCreateNestedManyWithoutAttackersInput
+    inClanWarDefenderFighters?: ClanWarFightersCreateNestedManyWithoutDefendersInput
+    event?: EventCreateNestedOneWithoutBrutesInput
+    wonEvents?: EventCreateNestedManyWithoutWinnerInput
+    userlogs?: UserLogCreateNestedManyWithoutBruteInput
+    clanRole?: ClanRoleCreateNestedOneWithoutBrutesInput
+    unlockedColors?: UnlockedColorsCreateNestedManyWithoutBruteInput
+    bruteRanking?: BruteRankingCreateNestedOneWithoutBruteInput
+    stats?: BruteStatsCreateNestedManyWithoutBruteInput
+    levelUpStats?: BruteLevelUpStatCreateNestedManyWithoutBruteInput
+  }
+
+  export type BruteUncheckedCreateWithoutSkillProgressInput = {
+    id?: string
+    name: string
+    nameLower?: string
+    deletedAt?: Date | string | null
+    createdAt?: Date | string
+    willBeDeletedAt?: Date | string | null
+    deletionReason?: string | null
+    destinyPath?: BruteCreatedestinyPathInput | $Enums.DestinyChoiceSide[]
+    previousDestinyPath?: BruteCreatepreviousDestinyPathInput | $Enums.DestinyChoiceSide[]
+    level?: number
+    xp?: number
+    hpStat?: number
+    hpModifier?: number
+    hpValue?: number
+    strengthStat?: number
+    strengthModifier?: number
+    strengthValue?: number
+    agilityStat?: number
+    agilityModifier?: number
+    agilityValue?: number
+    speedStat?: number
+    speedModifier?: number
+    speedValue?: number
+    ranking?: number
+    gender: $Enums.Gender
+    userId?: string | null
+    body?: string
+    colors?: string
+    weapons?: BruteCreateweaponsInput | $Enums.WeaponName[]
+    weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
+    skills?: BruteCreateskillsInput | $Enums.SkillName[]
+    pets?: BruteCreatepetsInput | $Enums.PetName[]
+    activeGod?: $Enums.GodName | null
+    equippedAura?: $Enums.GodName | null
+    supremeSkill?: string | null
+    isGodState?: boolean
+    isFallenGod?: boolean
+    fallenGodRitualWins?: number
+    lastActiveAt?: Date | string
+    ascensions?: number
+    ascendedWeapons?: BruteCreateascendedWeaponsInput | $Enums.WeaponName[]
+    ascendedSkills?: BruteCreateascendedSkillsInput | $Enums.SkillName[]
+    ascendedPets?: BruteCreateascendedPetsInput | $Enums.PetName[]
+    masterId?: string | null
+    pupilsCount?: number
+    clanId?: string | null
+    registeredForTournament?: boolean
+    nextTournamentDate?: Date | string | null
+    currentTournamentDate?: Date | string | null
+    currentTournamentStepWatched?: number | null
+    globalTournamentWatchedDate?: Date | string | null
+    globalTournamentRoundWatched?: number | null
+    eventTournamentWatchedDate?: Date | string | null
+    eventTournamentRoundWatched?: number | null
+    lastFight?: Date | string | null
+    lastFightAt?: Date | string | null
+    fightsLeft?: number
+    victories?: number
+    losses?: number
+    rankedRating?: number
+    rankedWins?: number
+    rankedLosses?: number
+    rankedPeakRating?: number
+    equippedTitle?: string | null
+    unlockedTitles?: BruteCreateunlockedTitlesInput | string[]
+    opponentsGeneratedAt?: Date | string | null
+    canRankUpSince?: Date | string | null
+    favorite?: boolean
+    wantToJoinClanId?: string | null
+    tournamentWins?: number
+    eventId?: string | null
+    resets?: number
+    clanRoleId?: string | null
+    brutePets?: BrutePetUncheckedCreateNestedManyWithoutBruteInput
+    weaponItems?: BruteWeaponItemUncheckedCreateNestedManyWithoutBruteInput
+    equipmentItems?: BruteEquipmentItemUncheckedCreateNestedManyWithoutBruteInput
+    godProgress?: BruteGodProgressUncheckedCreateNestedManyWithoutBruteInput
+    pupils?: BruteUncheckedCreateNestedManyWithoutMasterInput
+    fights?: FightUncheckedCreateNestedManyWithoutBrute1Input
+    fightsAsAdversary?: FightUncheckedCreateNestedManyWithoutBrute2Input
+    logs?: LogUncheckedCreateNestedManyWithoutCurrentBruteInput
+    destinyChoices?: DestinyChoiceUncheckedCreateNestedManyWithoutBruteInput
+    levelUpOffers?: LevelUpOfferUncheckedCreateNestedManyWithoutBruteInput
+    titanAttempts?: WeeklyTitanAttemptUncheckedCreateNestedManyWithoutBruteInput
+    workSessions?: BruteWorkSessionUncheckedCreateNestedManyWithoutBruteInput
+    tournaments?: TournamentUncheckedCreateNestedManyWithoutParticipantsInput
+    opponents?: BruteUncheckedCreateNestedManyWithoutOpponentOfInput
+    opponentOf?: BruteUncheckedCreateNestedManyWithoutOpponentsInput
+    achievements?: AchievementUncheckedCreateNestedManyWithoutBruteInput
+    titles?: TitleProgressUncheckedCreateNestedManyWithoutBruteInput
+    reports?: BruteReportUncheckedCreateNestedManyWithoutBruteInput
+    masterOfClan?: ClanUncheckedCreateNestedOneWithoutMasterInput
+    clanPosts?: ClanPostUncheckedCreateNestedManyWithoutAuthorInput
+    threads?: ClanThreadUncheckedCreateNestedManyWithoutCreatorInput
+    inventory?: InventoryItemUncheckedCreateNestedManyWithoutBruteInput
+    tournamentAchievements?: TournamentAchievementUncheckedCreateNestedManyWithoutBruteInput
+    tournamentXps?: TournamentXpUncheckedCreateNestedManyWithoutBruteInput
+    startingStats?: BruteStartingStatsUncheckedCreateNestedOneWithoutBruteInput
+    damageOnBosses?: BossDamageUncheckedCreateNestedManyWithoutBruteInput
+    followers?: UserUncheckedCreateNestedManyWithoutFollowingInput
+    inClanWarAttackerFighters?: ClanWarFightersUncheckedCreateNestedManyWithoutAttackersInput
+    inClanWarDefenderFighters?: ClanWarFightersUncheckedCreateNestedManyWithoutDefendersInput
+    wonEvents?: EventUncheckedCreateNestedManyWithoutWinnerInput
+    userlogs?: UserLogUncheckedCreateNestedManyWithoutBruteInput
+    unlockedColors?: UnlockedColorsUncheckedCreateNestedManyWithoutBruteInput
+    bruteRanking?: BruteRankingUncheckedCreateNestedOneWithoutBruteInput
+    stats?: BruteStatsUncheckedCreateNestedManyWithoutBruteInput
+    levelUpStats?: BruteLevelUpStatUncheckedCreateNestedManyWithoutBruteInput
+  }
+
+  export type BruteCreateOrConnectWithoutSkillProgressInput = {
+    where: BruteWhereUniqueInput
+    create: XOR<BruteCreateWithoutSkillProgressInput, BruteUncheckedCreateWithoutSkillProgressInput>
+  }
+
+  export type BruteUpsertWithoutSkillProgressInput = {
+    update: XOR<BruteUpdateWithoutSkillProgressInput, BruteUncheckedUpdateWithoutSkillProgressInput>
+    create: XOR<BruteCreateWithoutSkillProgressInput, BruteUncheckedCreateWithoutSkillProgressInput>
+    where?: BruteWhereInput
+  }
+
+  export type BruteUpdateToOneWithWhereWithoutSkillProgressInput = {
+    where?: BruteWhereInput
+    data: XOR<BruteUpdateWithoutSkillProgressInput, BruteUncheckedUpdateWithoutSkillProgressInput>
+  }
+
+  export type BruteUpdateWithoutSkillProgressInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    nameLower?: StringFieldUpdateOperationsInput | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    willBeDeletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    deletionReason?: NullableStringFieldUpdateOperationsInput | string | null
+    destinyPath?: BruteUpdatedestinyPathInput | $Enums.DestinyChoiceSide[]
+    previousDestinyPath?: BruteUpdatepreviousDestinyPathInput | $Enums.DestinyChoiceSide[]
+    level?: IntFieldUpdateOperationsInput | number
+    xp?: IntFieldUpdateOperationsInput | number
+    hpStat?: IntFieldUpdateOperationsInput | number
+    hpModifier?: FloatFieldUpdateOperationsInput | number
+    hpValue?: IntFieldUpdateOperationsInput | number
+    strengthStat?: IntFieldUpdateOperationsInput | number
+    strengthModifier?: FloatFieldUpdateOperationsInput | number
+    strengthValue?: IntFieldUpdateOperationsInput | number
+    agilityStat?: IntFieldUpdateOperationsInput | number
+    agilityModifier?: FloatFieldUpdateOperationsInput | number
+    agilityValue?: IntFieldUpdateOperationsInput | number
+    speedStat?: IntFieldUpdateOperationsInput | number
+    speedModifier?: FloatFieldUpdateOperationsInput | number
+    speedValue?: IntFieldUpdateOperationsInput | number
+    ranking?: IntFieldUpdateOperationsInput | number
+    gender?: EnumGenderFieldUpdateOperationsInput | $Enums.Gender
+    body?: StringFieldUpdateOperationsInput | string
+    colors?: StringFieldUpdateOperationsInput | string
+    weapons?: BruteUpdateweaponsInput | $Enums.WeaponName[]
+    weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
+    skills?: BruteUpdateskillsInput | $Enums.SkillName[]
+    pets?: BruteUpdatepetsInput | $Enums.PetName[]
+    activeGod?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
+    equippedAura?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
+    supremeSkill?: NullableStringFieldUpdateOperationsInput | string | null
+    isGodState?: BoolFieldUpdateOperationsInput | boolean
+    isFallenGod?: BoolFieldUpdateOperationsInput | boolean
+    fallenGodRitualWins?: IntFieldUpdateOperationsInput | number
+    lastActiveAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    ascensions?: IntFieldUpdateOperationsInput | number
+    ascendedWeapons?: BruteUpdateascendedWeaponsInput | $Enums.WeaponName[]
+    ascendedSkills?: BruteUpdateascendedSkillsInput | $Enums.SkillName[]
+    ascendedPets?: BruteUpdateascendedPetsInput | $Enums.PetName[]
+    pupilsCount?: IntFieldUpdateOperationsInput | number
+    registeredForTournament?: BoolFieldUpdateOperationsInput | boolean
+    nextTournamentDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    currentTournamentDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    currentTournamentStepWatched?: NullableIntFieldUpdateOperationsInput | number | null
+    globalTournamentWatchedDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    globalTournamentRoundWatched?: NullableIntFieldUpdateOperationsInput | number | null
+    eventTournamentWatchedDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    eventTournamentRoundWatched?: NullableIntFieldUpdateOperationsInput | number | null
+    lastFight?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastFightAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    fightsLeft?: IntFieldUpdateOperationsInput | number
+    victories?: IntFieldUpdateOperationsInput | number
+    losses?: IntFieldUpdateOperationsInput | number
+    rankedRating?: IntFieldUpdateOperationsInput | number
+    rankedWins?: IntFieldUpdateOperationsInput | number
+    rankedLosses?: IntFieldUpdateOperationsInput | number
+    rankedPeakRating?: IntFieldUpdateOperationsInput | number
+    equippedTitle?: NullableStringFieldUpdateOperationsInput | string | null
+    unlockedTitles?: BruteUpdateunlockedTitlesInput | string[]
+    opponentsGeneratedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    canRankUpSince?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    favorite?: BoolFieldUpdateOperationsInput | boolean
+    tournamentWins?: IntFieldUpdateOperationsInput | number
+    resets?: IntFieldUpdateOperationsInput | number
+    user?: UserUpdateOneWithoutBrutesNestedInput
+    brutePets?: BrutePetUpdateManyWithoutBruteNestedInput
+    weaponItems?: BruteWeaponItemUpdateManyWithoutBruteNestedInput
+    equipmentItems?: BruteEquipmentItemUpdateManyWithoutBruteNestedInput
+    godProgress?: BruteGodProgressUpdateManyWithoutBruteNestedInput
+    master?: BruteUpdateOneWithoutPupilsNestedInput
+    pupils?: BruteUpdateManyWithoutMasterNestedInput
+    clan?: ClanUpdateOneWithoutBrutesNestedInput
+    fights?: FightUpdateManyWithoutBrute1NestedInput
+    fightsAsAdversary?: FightUpdateManyWithoutBrute2NestedInput
+    logs?: LogUpdateManyWithoutCurrentBruteNestedInput
+    destinyChoices?: DestinyChoiceUpdateManyWithoutBruteNestedInput
+    levelUpOffers?: LevelUpOfferUpdateManyWithoutBruteNestedInput
+    titanAttempts?: WeeklyTitanAttemptUpdateManyWithoutBruteNestedInput
+    workSessions?: BruteWorkSessionUpdateManyWithoutBruteNestedInput
+    tournaments?: TournamentUpdateManyWithoutParticipantsNestedInput
+    opponents?: BruteUpdateManyWithoutOpponentOfNestedInput
+    opponentOf?: BruteUpdateManyWithoutOpponentsNestedInput
+    achievements?: AchievementUpdateManyWithoutBruteNestedInput
+    titles?: TitleProgressUpdateManyWithoutBruteNestedInput
+    reports?: BruteReportUpdateManyWithoutBruteNestedInput
+    masterOfClan?: ClanUpdateOneWithoutMasterNestedInput
+    clanPosts?: ClanPostUpdateManyWithoutAuthorNestedInput
+    wantToJoinClan?: ClanUpdateOneWithoutJoinRequestsNestedInput
+    threads?: ClanThreadUpdateManyWithoutCreatorNestedInput
+    inventory?: InventoryItemUpdateManyWithoutBruteNestedInput
+    tournamentAchievements?: TournamentAchievementUpdateManyWithoutBruteNestedInput
+    tournamentXps?: TournamentXpUpdateManyWithoutBruteNestedInput
+    startingStats?: BruteStartingStatsUpdateOneWithoutBruteNestedInput
+    damageOnBosses?: BossDamageUpdateManyWithoutBruteNestedInput
+    followers?: UserUpdateManyWithoutFollowingNestedInput
+    inClanWarAttackerFighters?: ClanWarFightersUpdateManyWithoutAttackersNestedInput
+    inClanWarDefenderFighters?: ClanWarFightersUpdateManyWithoutDefendersNestedInput
+    event?: EventUpdateOneWithoutBrutesNestedInput
+    wonEvents?: EventUpdateManyWithoutWinnerNestedInput
+    userlogs?: UserLogUpdateManyWithoutBruteNestedInput
+    clanRole?: ClanRoleUpdateOneWithoutBrutesNestedInput
+    unlockedColors?: UnlockedColorsUpdateManyWithoutBruteNestedInput
+    bruteRanking?: BruteRankingUpdateOneWithoutBruteNestedInput
+    stats?: BruteStatsUpdateManyWithoutBruteNestedInput
+    levelUpStats?: BruteLevelUpStatUpdateManyWithoutBruteNestedInput
+  }
+
+  export type BruteUncheckedUpdateWithoutSkillProgressInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    nameLower?: StringFieldUpdateOperationsInput | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    willBeDeletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    deletionReason?: NullableStringFieldUpdateOperationsInput | string | null
+    destinyPath?: BruteUpdatedestinyPathInput | $Enums.DestinyChoiceSide[]
+    previousDestinyPath?: BruteUpdatepreviousDestinyPathInput | $Enums.DestinyChoiceSide[]
+    level?: IntFieldUpdateOperationsInput | number
+    xp?: IntFieldUpdateOperationsInput | number
+    hpStat?: IntFieldUpdateOperationsInput | number
+    hpModifier?: FloatFieldUpdateOperationsInput | number
+    hpValue?: IntFieldUpdateOperationsInput | number
+    strengthStat?: IntFieldUpdateOperationsInput | number
+    strengthModifier?: FloatFieldUpdateOperationsInput | number
+    strengthValue?: IntFieldUpdateOperationsInput | number
+    agilityStat?: IntFieldUpdateOperationsInput | number
+    agilityModifier?: FloatFieldUpdateOperationsInput | number
+    agilityValue?: IntFieldUpdateOperationsInput | number
+    speedStat?: IntFieldUpdateOperationsInput | number
+    speedModifier?: FloatFieldUpdateOperationsInput | number
+    speedValue?: IntFieldUpdateOperationsInput | number
+    ranking?: IntFieldUpdateOperationsInput | number
+    gender?: EnumGenderFieldUpdateOperationsInput | $Enums.Gender
+    userId?: NullableStringFieldUpdateOperationsInput | string | null
+    body?: StringFieldUpdateOperationsInput | string
+    colors?: StringFieldUpdateOperationsInput | string
+    weapons?: BruteUpdateweaponsInput | $Enums.WeaponName[]
+    weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
+    skills?: BruteUpdateskillsInput | $Enums.SkillName[]
+    pets?: BruteUpdatepetsInput | $Enums.PetName[]
+    activeGod?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
+    equippedAura?: NullableEnumGodNameFieldUpdateOperationsInput | $Enums.GodName | null
+    supremeSkill?: NullableStringFieldUpdateOperationsInput | string | null
+    isGodState?: BoolFieldUpdateOperationsInput | boolean
+    isFallenGod?: BoolFieldUpdateOperationsInput | boolean
+    fallenGodRitualWins?: IntFieldUpdateOperationsInput | number
+    lastActiveAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    ascensions?: IntFieldUpdateOperationsInput | number
+    ascendedWeapons?: BruteUpdateascendedWeaponsInput | $Enums.WeaponName[]
+    ascendedSkills?: BruteUpdateascendedSkillsInput | $Enums.SkillName[]
+    ascendedPets?: BruteUpdateascendedPetsInput | $Enums.PetName[]
+    masterId?: NullableStringFieldUpdateOperationsInput | string | null
+    pupilsCount?: IntFieldUpdateOperationsInput | number
+    clanId?: NullableStringFieldUpdateOperationsInput | string | null
+    registeredForTournament?: BoolFieldUpdateOperationsInput | boolean
+    nextTournamentDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    currentTournamentDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    currentTournamentStepWatched?: NullableIntFieldUpdateOperationsInput | number | null
+    globalTournamentWatchedDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    globalTournamentRoundWatched?: NullableIntFieldUpdateOperationsInput | number | null
+    eventTournamentWatchedDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    eventTournamentRoundWatched?: NullableIntFieldUpdateOperationsInput | number | null
+    lastFight?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastFightAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    fightsLeft?: IntFieldUpdateOperationsInput | number
+    victories?: IntFieldUpdateOperationsInput | number
+    losses?: IntFieldUpdateOperationsInput | number
+    rankedRating?: IntFieldUpdateOperationsInput | number
+    rankedWins?: IntFieldUpdateOperationsInput | number
+    rankedLosses?: IntFieldUpdateOperationsInput | number
+    rankedPeakRating?: IntFieldUpdateOperationsInput | number
+    equippedTitle?: NullableStringFieldUpdateOperationsInput | string | null
+    unlockedTitles?: BruteUpdateunlockedTitlesInput | string[]
+    opponentsGeneratedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    canRankUpSince?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    favorite?: BoolFieldUpdateOperationsInput | boolean
+    wantToJoinClanId?: NullableStringFieldUpdateOperationsInput | string | null
+    tournamentWins?: IntFieldUpdateOperationsInput | number
+    eventId?: NullableStringFieldUpdateOperationsInput | string | null
+    resets?: IntFieldUpdateOperationsInput | number
+    clanRoleId?: NullableStringFieldUpdateOperationsInput | string | null
+    brutePets?: BrutePetUncheckedUpdateManyWithoutBruteNestedInput
     weaponItems?: BruteWeaponItemUncheckedUpdateManyWithoutBruteNestedInput
     equipmentItems?: BruteEquipmentItemUncheckedUpdateManyWithoutBruteNestedInput
     godProgress?: BruteGodProgressUncheckedUpdateManyWithoutBruteNestedInput
@@ -106237,6 +108271,7 @@ export namespace Prisma {
     resets?: number
     user?: UserCreateNestedOneWithoutBrutesInput
     brutePets?: BrutePetCreateNestedManyWithoutBruteInput
+    skillProgress?: BruteSkillProgressCreateNestedManyWithoutBruteInput
     weaponItems?: BruteWeaponItemCreateNestedManyWithoutBruteInput
     equipmentItems?: BruteEquipmentItemCreateNestedManyWithoutBruteInput
     godProgress?: BruteGodProgressCreateNestedManyWithoutBruteInput
@@ -106352,6 +108387,7 @@ export namespace Prisma {
     resets?: number
     clanRoleId?: string | null
     brutePets?: BrutePetUncheckedCreateNestedManyWithoutBruteInput
+    skillProgress?: BruteSkillProgressUncheckedCreateNestedManyWithoutBruteInput
     weaponItems?: BruteWeaponItemUncheckedCreateNestedManyWithoutBruteInput
     equipmentItems?: BruteEquipmentItemUncheckedCreateNestedManyWithoutBruteInput
     godProgress?: BruteGodProgressUncheckedCreateNestedManyWithoutBruteInput
@@ -106473,6 +108509,7 @@ export namespace Prisma {
     resets?: IntFieldUpdateOperationsInput | number
     user?: UserUpdateOneWithoutBrutesNestedInput
     brutePets?: BrutePetUpdateManyWithoutBruteNestedInput
+    skillProgress?: BruteSkillProgressUpdateManyWithoutBruteNestedInput
     weaponItems?: BruteWeaponItemUpdateManyWithoutBruteNestedInput
     equipmentItems?: BruteEquipmentItemUpdateManyWithoutBruteNestedInput
     godProgress?: BruteGodProgressUpdateManyWithoutBruteNestedInput
@@ -106588,6 +108625,7 @@ export namespace Prisma {
     resets?: IntFieldUpdateOperationsInput | number
     clanRoleId?: NullableStringFieldUpdateOperationsInput | string | null
     brutePets?: BrutePetUncheckedUpdateManyWithoutBruteNestedInput
+    skillProgress?: BruteSkillProgressUncheckedUpdateManyWithoutBruteNestedInput
     weaponItems?: BruteWeaponItemUncheckedUpdateManyWithoutBruteNestedInput
     equipmentItems?: BruteEquipmentItemUncheckedUpdateManyWithoutBruteNestedInput
     godProgress?: BruteGodProgressUncheckedUpdateManyWithoutBruteNestedInput
@@ -106693,6 +108731,7 @@ export namespace Prisma {
     resets?: number
     user?: UserCreateNestedOneWithoutBrutesInput
     brutePets?: BrutePetCreateNestedManyWithoutBruteInput
+    skillProgress?: BruteSkillProgressCreateNestedManyWithoutBruteInput
     weaponItems?: BruteWeaponItemCreateNestedManyWithoutBruteInput
     equipmentItems?: BruteEquipmentItemCreateNestedManyWithoutBruteInput
     godProgress?: BruteGodProgressCreateNestedManyWithoutBruteInput
@@ -106808,6 +108847,7 @@ export namespace Prisma {
     resets?: number
     clanRoleId?: string | null
     brutePets?: BrutePetUncheckedCreateNestedManyWithoutBruteInput
+    skillProgress?: BruteSkillProgressUncheckedCreateNestedManyWithoutBruteInput
     weaponItems?: BruteWeaponItemUncheckedCreateNestedManyWithoutBruteInput
     equipmentItems?: BruteEquipmentItemUncheckedCreateNestedManyWithoutBruteInput
     godProgress?: BruteGodProgressUncheckedCreateNestedManyWithoutBruteInput
@@ -106929,6 +108969,7 @@ export namespace Prisma {
     resets?: IntFieldUpdateOperationsInput | number
     user?: UserUpdateOneWithoutBrutesNestedInput
     brutePets?: BrutePetUpdateManyWithoutBruteNestedInput
+    skillProgress?: BruteSkillProgressUpdateManyWithoutBruteNestedInput
     weaponItems?: BruteWeaponItemUpdateManyWithoutBruteNestedInput
     equipmentItems?: BruteEquipmentItemUpdateManyWithoutBruteNestedInput
     godProgress?: BruteGodProgressUpdateManyWithoutBruteNestedInput
@@ -107044,6 +109085,7 @@ export namespace Prisma {
     resets?: IntFieldUpdateOperationsInput | number
     clanRoleId?: NullableStringFieldUpdateOperationsInput | string | null
     brutePets?: BrutePetUncheckedUpdateManyWithoutBruteNestedInput
+    skillProgress?: BruteSkillProgressUncheckedUpdateManyWithoutBruteNestedInput
     weaponItems?: BruteWeaponItemUncheckedUpdateManyWithoutBruteNestedInput
     equipmentItems?: BruteEquipmentItemUncheckedUpdateManyWithoutBruteNestedInput
     godProgress?: BruteGodProgressUncheckedUpdateManyWithoutBruteNestedInput
@@ -107149,6 +109191,7 @@ export namespace Prisma {
     resets?: number
     user?: UserCreateNestedOneWithoutBrutesInput
     brutePets?: BrutePetCreateNestedManyWithoutBruteInput
+    skillProgress?: BruteSkillProgressCreateNestedManyWithoutBruteInput
     weaponItems?: BruteWeaponItemCreateNestedManyWithoutBruteInput
     equipmentItems?: BruteEquipmentItemCreateNestedManyWithoutBruteInput
     godProgress?: BruteGodProgressCreateNestedManyWithoutBruteInput
@@ -107264,6 +109307,7 @@ export namespace Prisma {
     resets?: number
     clanRoleId?: string | null
     brutePets?: BrutePetUncheckedCreateNestedManyWithoutBruteInput
+    skillProgress?: BruteSkillProgressUncheckedCreateNestedManyWithoutBruteInput
     weaponItems?: BruteWeaponItemUncheckedCreateNestedManyWithoutBruteInput
     equipmentItems?: BruteEquipmentItemUncheckedCreateNestedManyWithoutBruteInput
     godProgress?: BruteGodProgressUncheckedCreateNestedManyWithoutBruteInput
@@ -107374,6 +109418,7 @@ export namespace Prisma {
     resets?: number
     user?: UserCreateNestedOneWithoutBrutesInput
     brutePets?: BrutePetCreateNestedManyWithoutBruteInput
+    skillProgress?: BruteSkillProgressCreateNestedManyWithoutBruteInput
     weaponItems?: BruteWeaponItemCreateNestedManyWithoutBruteInput
     equipmentItems?: BruteEquipmentItemCreateNestedManyWithoutBruteInput
     godProgress?: BruteGodProgressCreateNestedManyWithoutBruteInput
@@ -107489,6 +109534,7 @@ export namespace Prisma {
     resets?: number
     clanRoleId?: string | null
     brutePets?: BrutePetUncheckedCreateNestedManyWithoutBruteInput
+    skillProgress?: BruteSkillProgressUncheckedCreateNestedManyWithoutBruteInput
     weaponItems?: BruteWeaponItemUncheckedCreateNestedManyWithoutBruteInput
     equipmentItems?: BruteEquipmentItemUncheckedCreateNestedManyWithoutBruteInput
     godProgress?: BruteGodProgressUncheckedCreateNestedManyWithoutBruteInput
@@ -107823,6 +109869,7 @@ export namespace Prisma {
     resets?: IntFieldUpdateOperationsInput | number
     user?: UserUpdateOneWithoutBrutesNestedInput
     brutePets?: BrutePetUpdateManyWithoutBruteNestedInput
+    skillProgress?: BruteSkillProgressUpdateManyWithoutBruteNestedInput
     weaponItems?: BruteWeaponItemUpdateManyWithoutBruteNestedInput
     equipmentItems?: BruteEquipmentItemUpdateManyWithoutBruteNestedInput
     godProgress?: BruteGodProgressUpdateManyWithoutBruteNestedInput
@@ -107938,6 +109985,7 @@ export namespace Prisma {
     resets?: IntFieldUpdateOperationsInput | number
     clanRoleId?: NullableStringFieldUpdateOperationsInput | string | null
     brutePets?: BrutePetUncheckedUpdateManyWithoutBruteNestedInput
+    skillProgress?: BruteSkillProgressUncheckedUpdateManyWithoutBruteNestedInput
     weaponItems?: BruteWeaponItemUncheckedUpdateManyWithoutBruteNestedInput
     equipmentItems?: BruteEquipmentItemUncheckedUpdateManyWithoutBruteNestedInput
     godProgress?: BruteGodProgressUncheckedUpdateManyWithoutBruteNestedInput
@@ -108054,6 +110102,7 @@ export namespace Prisma {
     resets?: IntFieldUpdateOperationsInput | number
     user?: UserUpdateOneWithoutBrutesNestedInput
     brutePets?: BrutePetUpdateManyWithoutBruteNestedInput
+    skillProgress?: BruteSkillProgressUpdateManyWithoutBruteNestedInput
     weaponItems?: BruteWeaponItemUpdateManyWithoutBruteNestedInput
     equipmentItems?: BruteEquipmentItemUpdateManyWithoutBruteNestedInput
     godProgress?: BruteGodProgressUpdateManyWithoutBruteNestedInput
@@ -108169,6 +110218,7 @@ export namespace Prisma {
     resets?: IntFieldUpdateOperationsInput | number
     clanRoleId?: NullableStringFieldUpdateOperationsInput | string | null
     brutePets?: BrutePetUncheckedUpdateManyWithoutBruteNestedInput
+    skillProgress?: BruteSkillProgressUncheckedUpdateManyWithoutBruteNestedInput
     weaponItems?: BruteWeaponItemUncheckedUpdateManyWithoutBruteNestedInput
     equipmentItems?: BruteEquipmentItemUncheckedUpdateManyWithoutBruteNestedInput
     godProgress?: BruteGodProgressUncheckedUpdateManyWithoutBruteNestedInput
@@ -108378,6 +110428,7 @@ export namespace Prisma {
     resets?: number
     user?: UserCreateNestedOneWithoutBrutesInput
     brutePets?: BrutePetCreateNestedManyWithoutBruteInput
+    skillProgress?: BruteSkillProgressCreateNestedManyWithoutBruteInput
     weaponItems?: BruteWeaponItemCreateNestedManyWithoutBruteInput
     equipmentItems?: BruteEquipmentItemCreateNestedManyWithoutBruteInput
     godProgress?: BruteGodProgressCreateNestedManyWithoutBruteInput
@@ -108493,6 +110544,7 @@ export namespace Prisma {
     resets?: number
     clanRoleId?: string | null
     brutePets?: BrutePetUncheckedCreateNestedManyWithoutBruteInput
+    skillProgress?: BruteSkillProgressUncheckedCreateNestedManyWithoutBruteInput
     weaponItems?: BruteWeaponItemUncheckedCreateNestedManyWithoutBruteInput
     equipmentItems?: BruteEquipmentItemUncheckedCreateNestedManyWithoutBruteInput
     godProgress?: BruteGodProgressUncheckedCreateNestedManyWithoutBruteInput
@@ -108698,6 +110750,7 @@ export namespace Prisma {
     resets?: IntFieldUpdateOperationsInput | number
     user?: UserUpdateOneWithoutBrutesNestedInput
     brutePets?: BrutePetUpdateManyWithoutBruteNestedInput
+    skillProgress?: BruteSkillProgressUpdateManyWithoutBruteNestedInput
     weaponItems?: BruteWeaponItemUpdateManyWithoutBruteNestedInput
     equipmentItems?: BruteEquipmentItemUpdateManyWithoutBruteNestedInput
     godProgress?: BruteGodProgressUpdateManyWithoutBruteNestedInput
@@ -108813,6 +110866,7 @@ export namespace Prisma {
     resets?: IntFieldUpdateOperationsInput | number
     clanRoleId?: NullableStringFieldUpdateOperationsInput | string | null
     brutePets?: BrutePetUncheckedUpdateManyWithoutBruteNestedInput
+    skillProgress?: BruteSkillProgressUncheckedUpdateManyWithoutBruteNestedInput
     weaponItems?: BruteWeaponItemUncheckedUpdateManyWithoutBruteNestedInput
     equipmentItems?: BruteEquipmentItemUncheckedUpdateManyWithoutBruteNestedInput
     godProgress?: BruteGodProgressUncheckedUpdateManyWithoutBruteNestedInput
@@ -109014,6 +111068,7 @@ export namespace Prisma {
     resets?: number
     user?: UserCreateNestedOneWithoutBrutesInput
     brutePets?: BrutePetCreateNestedManyWithoutBruteInput
+    skillProgress?: BruteSkillProgressCreateNestedManyWithoutBruteInput
     weaponItems?: BruteWeaponItemCreateNestedManyWithoutBruteInput
     equipmentItems?: BruteEquipmentItemCreateNestedManyWithoutBruteInput
     godProgress?: BruteGodProgressCreateNestedManyWithoutBruteInput
@@ -109129,6 +111184,7 @@ export namespace Prisma {
     resets?: number
     clanRoleId?: string | null
     brutePets?: BrutePetUncheckedCreateNestedManyWithoutBruteInput
+    skillProgress?: BruteSkillProgressUncheckedCreateNestedManyWithoutBruteInput
     weaponItems?: BruteWeaponItemUncheckedCreateNestedManyWithoutBruteInput
     equipmentItems?: BruteEquipmentItemUncheckedCreateNestedManyWithoutBruteInput
     godProgress?: BruteGodProgressUncheckedCreateNestedManyWithoutBruteInput
@@ -109286,6 +111342,7 @@ export namespace Prisma {
     resets?: IntFieldUpdateOperationsInput | number
     user?: UserUpdateOneWithoutBrutesNestedInput
     brutePets?: BrutePetUpdateManyWithoutBruteNestedInput
+    skillProgress?: BruteSkillProgressUpdateManyWithoutBruteNestedInput
     weaponItems?: BruteWeaponItemUpdateManyWithoutBruteNestedInput
     equipmentItems?: BruteEquipmentItemUpdateManyWithoutBruteNestedInput
     godProgress?: BruteGodProgressUpdateManyWithoutBruteNestedInput
@@ -109401,6 +111458,7 @@ export namespace Prisma {
     resets?: IntFieldUpdateOperationsInput | number
     clanRoleId?: NullableStringFieldUpdateOperationsInput | string | null
     brutePets?: BrutePetUncheckedUpdateManyWithoutBruteNestedInput
+    skillProgress?: BruteSkillProgressUncheckedUpdateManyWithoutBruteNestedInput
     weaponItems?: BruteWeaponItemUncheckedUpdateManyWithoutBruteNestedInput
     equipmentItems?: BruteEquipmentItemUncheckedUpdateManyWithoutBruteNestedInput
     godProgress?: BruteGodProgressUncheckedUpdateManyWithoutBruteNestedInput
@@ -109522,6 +111580,7 @@ export namespace Prisma {
     resets?: number
     user?: UserCreateNestedOneWithoutBrutesInput
     brutePets?: BrutePetCreateNestedManyWithoutBruteInput
+    skillProgress?: BruteSkillProgressCreateNestedManyWithoutBruteInput
     weaponItems?: BruteWeaponItemCreateNestedManyWithoutBruteInput
     equipmentItems?: BruteEquipmentItemCreateNestedManyWithoutBruteInput
     godProgress?: BruteGodProgressCreateNestedManyWithoutBruteInput
@@ -109637,6 +111696,7 @@ export namespace Prisma {
     resets?: number
     clanRoleId?: string | null
     brutePets?: BrutePetUncheckedCreateNestedManyWithoutBruteInput
+    skillProgress?: BruteSkillProgressUncheckedCreateNestedManyWithoutBruteInput
     weaponItems?: BruteWeaponItemUncheckedCreateNestedManyWithoutBruteInput
     equipmentItems?: BruteEquipmentItemUncheckedCreateNestedManyWithoutBruteInput
     godProgress?: BruteGodProgressUncheckedCreateNestedManyWithoutBruteInput
@@ -109897,6 +111957,7 @@ export namespace Prisma {
     resets?: number
     user?: UserCreateNestedOneWithoutBrutesInput
     brutePets?: BrutePetCreateNestedManyWithoutBruteInput
+    skillProgress?: BruteSkillProgressCreateNestedManyWithoutBruteInput
     weaponItems?: BruteWeaponItemCreateNestedManyWithoutBruteInput
     equipmentItems?: BruteEquipmentItemCreateNestedManyWithoutBruteInput
     godProgress?: BruteGodProgressCreateNestedManyWithoutBruteInput
@@ -110012,6 +112073,7 @@ export namespace Prisma {
     resets?: number
     clanRoleId?: string | null
     brutePets?: BrutePetUncheckedCreateNestedManyWithoutBruteInput
+    skillProgress?: BruteSkillProgressUncheckedCreateNestedManyWithoutBruteInput
     weaponItems?: BruteWeaponItemUncheckedCreateNestedManyWithoutBruteInput
     equipmentItems?: BruteEquipmentItemUncheckedCreateNestedManyWithoutBruteInput
     godProgress?: BruteGodProgressUncheckedCreateNestedManyWithoutBruteInput
@@ -110250,6 +112312,7 @@ export namespace Prisma {
     resets?: IntFieldUpdateOperationsInput | number
     user?: UserUpdateOneWithoutBrutesNestedInput
     brutePets?: BrutePetUpdateManyWithoutBruteNestedInput
+    skillProgress?: BruteSkillProgressUpdateManyWithoutBruteNestedInput
     weaponItems?: BruteWeaponItemUpdateManyWithoutBruteNestedInput
     equipmentItems?: BruteEquipmentItemUpdateManyWithoutBruteNestedInput
     godProgress?: BruteGodProgressUpdateManyWithoutBruteNestedInput
@@ -110365,6 +112428,7 @@ export namespace Prisma {
     resets?: IntFieldUpdateOperationsInput | number
     clanRoleId?: NullableStringFieldUpdateOperationsInput | string | null
     brutePets?: BrutePetUncheckedUpdateManyWithoutBruteNestedInput
+    skillProgress?: BruteSkillProgressUncheckedUpdateManyWithoutBruteNestedInput
     weaponItems?: BruteWeaponItemUncheckedUpdateManyWithoutBruteNestedInput
     equipmentItems?: BruteEquipmentItemUncheckedUpdateManyWithoutBruteNestedInput
     godProgress?: BruteGodProgressUncheckedUpdateManyWithoutBruteNestedInput
@@ -110833,6 +112897,7 @@ export namespace Prisma {
     resets?: number
     user?: UserCreateNestedOneWithoutBrutesInput
     brutePets?: BrutePetCreateNestedManyWithoutBruteInput
+    skillProgress?: BruteSkillProgressCreateNestedManyWithoutBruteInput
     weaponItems?: BruteWeaponItemCreateNestedManyWithoutBruteInput
     equipmentItems?: BruteEquipmentItemCreateNestedManyWithoutBruteInput
     godProgress?: BruteGodProgressCreateNestedManyWithoutBruteInput
@@ -110948,6 +113013,7 @@ export namespace Prisma {
     resets?: number
     clanRoleId?: string | null
     brutePets?: BrutePetUncheckedCreateNestedManyWithoutBruteInput
+    skillProgress?: BruteSkillProgressUncheckedCreateNestedManyWithoutBruteInput
     weaponItems?: BruteWeaponItemUncheckedCreateNestedManyWithoutBruteInput
     equipmentItems?: BruteEquipmentItemUncheckedCreateNestedManyWithoutBruteInput
     godProgress?: BruteGodProgressUncheckedCreateNestedManyWithoutBruteInput
@@ -111069,6 +113135,7 @@ export namespace Prisma {
     resets?: IntFieldUpdateOperationsInput | number
     user?: UserUpdateOneWithoutBrutesNestedInput
     brutePets?: BrutePetUpdateManyWithoutBruteNestedInput
+    skillProgress?: BruteSkillProgressUpdateManyWithoutBruteNestedInput
     weaponItems?: BruteWeaponItemUpdateManyWithoutBruteNestedInput
     equipmentItems?: BruteEquipmentItemUpdateManyWithoutBruteNestedInput
     godProgress?: BruteGodProgressUpdateManyWithoutBruteNestedInput
@@ -111184,6 +113251,7 @@ export namespace Prisma {
     resets?: IntFieldUpdateOperationsInput | number
     clanRoleId?: NullableStringFieldUpdateOperationsInput | string | null
     brutePets?: BrutePetUncheckedUpdateManyWithoutBruteNestedInput
+    skillProgress?: BruteSkillProgressUncheckedUpdateManyWithoutBruteNestedInput
     weaponItems?: BruteWeaponItemUncheckedUpdateManyWithoutBruteNestedInput
     equipmentItems?: BruteEquipmentItemUncheckedUpdateManyWithoutBruteNestedInput
     godProgress?: BruteGodProgressUncheckedUpdateManyWithoutBruteNestedInput
@@ -111289,6 +113357,7 @@ export namespace Prisma {
     resets?: number
     user?: UserCreateNestedOneWithoutBrutesInput
     brutePets?: BrutePetCreateNestedManyWithoutBruteInput
+    skillProgress?: BruteSkillProgressCreateNestedManyWithoutBruteInput
     weaponItems?: BruteWeaponItemCreateNestedManyWithoutBruteInput
     equipmentItems?: BruteEquipmentItemCreateNestedManyWithoutBruteInput
     godProgress?: BruteGodProgressCreateNestedManyWithoutBruteInput
@@ -111404,6 +113473,7 @@ export namespace Prisma {
     resets?: number
     clanRoleId?: string | null
     brutePets?: BrutePetUncheckedCreateNestedManyWithoutBruteInput
+    skillProgress?: BruteSkillProgressUncheckedCreateNestedManyWithoutBruteInput
     weaponItems?: BruteWeaponItemUncheckedCreateNestedManyWithoutBruteInput
     equipmentItems?: BruteEquipmentItemUncheckedCreateNestedManyWithoutBruteInput
     godProgress?: BruteGodProgressUncheckedCreateNestedManyWithoutBruteInput
@@ -111525,6 +113595,7 @@ export namespace Prisma {
     resets?: IntFieldUpdateOperationsInput | number
     user?: UserUpdateOneWithoutBrutesNestedInput
     brutePets?: BrutePetUpdateManyWithoutBruteNestedInput
+    skillProgress?: BruteSkillProgressUpdateManyWithoutBruteNestedInput
     weaponItems?: BruteWeaponItemUpdateManyWithoutBruteNestedInput
     equipmentItems?: BruteEquipmentItemUpdateManyWithoutBruteNestedInput
     godProgress?: BruteGodProgressUpdateManyWithoutBruteNestedInput
@@ -111640,6 +113711,7 @@ export namespace Prisma {
     resets?: IntFieldUpdateOperationsInput | number
     clanRoleId?: NullableStringFieldUpdateOperationsInput | string | null
     brutePets?: BrutePetUncheckedUpdateManyWithoutBruteNestedInput
+    skillProgress?: BruteSkillProgressUncheckedUpdateManyWithoutBruteNestedInput
     weaponItems?: BruteWeaponItemUncheckedUpdateManyWithoutBruteNestedInput
     equipmentItems?: BruteEquipmentItemUncheckedUpdateManyWithoutBruteNestedInput
     godProgress?: BruteGodProgressUncheckedUpdateManyWithoutBruteNestedInput
@@ -111862,6 +113934,7 @@ export namespace Prisma {
     resets?: number
     user?: UserCreateNestedOneWithoutBrutesInput
     brutePets?: BrutePetCreateNestedManyWithoutBruteInput
+    skillProgress?: BruteSkillProgressCreateNestedManyWithoutBruteInput
     weaponItems?: BruteWeaponItemCreateNestedManyWithoutBruteInput
     equipmentItems?: BruteEquipmentItemCreateNestedManyWithoutBruteInput
     godProgress?: BruteGodProgressCreateNestedManyWithoutBruteInput
@@ -111977,6 +114050,7 @@ export namespace Prisma {
     resets?: number
     clanRoleId?: string | null
     brutePets?: BrutePetUncheckedCreateNestedManyWithoutBruteInput
+    skillProgress?: BruteSkillProgressUncheckedCreateNestedManyWithoutBruteInput
     weaponItems?: BruteWeaponItemUncheckedCreateNestedManyWithoutBruteInput
     equipmentItems?: BruteEquipmentItemUncheckedCreateNestedManyWithoutBruteInput
     godProgress?: BruteGodProgressUncheckedCreateNestedManyWithoutBruteInput
@@ -112221,6 +114295,7 @@ export namespace Prisma {
     resets?: IntFieldUpdateOperationsInput | number
     user?: UserUpdateOneWithoutBrutesNestedInput
     brutePets?: BrutePetUpdateManyWithoutBruteNestedInput
+    skillProgress?: BruteSkillProgressUpdateManyWithoutBruteNestedInput
     weaponItems?: BruteWeaponItemUpdateManyWithoutBruteNestedInput
     equipmentItems?: BruteEquipmentItemUpdateManyWithoutBruteNestedInput
     godProgress?: BruteGodProgressUpdateManyWithoutBruteNestedInput
@@ -112336,6 +114411,7 @@ export namespace Prisma {
     resets?: IntFieldUpdateOperationsInput | number
     clanRoleId?: NullableStringFieldUpdateOperationsInput | string | null
     brutePets?: BrutePetUncheckedUpdateManyWithoutBruteNestedInput
+    skillProgress?: BruteSkillProgressUncheckedUpdateManyWithoutBruteNestedInput
     weaponItems?: BruteWeaponItemUncheckedUpdateManyWithoutBruteNestedInput
     equipmentItems?: BruteEquipmentItemUncheckedUpdateManyWithoutBruteNestedInput
     godProgress?: BruteGodProgressUncheckedUpdateManyWithoutBruteNestedInput
@@ -112441,6 +114517,7 @@ export namespace Prisma {
     resets?: number
     user?: UserCreateNestedOneWithoutBrutesInput
     brutePets?: BrutePetCreateNestedManyWithoutBruteInput
+    skillProgress?: BruteSkillProgressCreateNestedManyWithoutBruteInput
     weaponItems?: BruteWeaponItemCreateNestedManyWithoutBruteInput
     equipmentItems?: BruteEquipmentItemCreateNestedManyWithoutBruteInput
     godProgress?: BruteGodProgressCreateNestedManyWithoutBruteInput
@@ -112556,6 +114633,7 @@ export namespace Prisma {
     resets?: number
     clanRoleId?: string | null
     brutePets?: BrutePetUncheckedCreateNestedManyWithoutBruteInput
+    skillProgress?: BruteSkillProgressUncheckedCreateNestedManyWithoutBruteInput
     weaponItems?: BruteWeaponItemUncheckedCreateNestedManyWithoutBruteInput
     equipmentItems?: BruteEquipmentItemUncheckedCreateNestedManyWithoutBruteInput
     godProgress?: BruteGodProgressUncheckedCreateNestedManyWithoutBruteInput
@@ -112794,6 +114872,7 @@ export namespace Prisma {
     resets?: IntFieldUpdateOperationsInput | number
     user?: UserUpdateOneWithoutBrutesNestedInput
     brutePets?: BrutePetUpdateManyWithoutBruteNestedInput
+    skillProgress?: BruteSkillProgressUpdateManyWithoutBruteNestedInput
     weaponItems?: BruteWeaponItemUpdateManyWithoutBruteNestedInput
     equipmentItems?: BruteEquipmentItemUpdateManyWithoutBruteNestedInput
     godProgress?: BruteGodProgressUpdateManyWithoutBruteNestedInput
@@ -112909,6 +114988,7 @@ export namespace Prisma {
     resets?: IntFieldUpdateOperationsInput | number
     clanRoleId?: NullableStringFieldUpdateOperationsInput | string | null
     brutePets?: BrutePetUncheckedUpdateManyWithoutBruteNestedInput
+    skillProgress?: BruteSkillProgressUncheckedUpdateManyWithoutBruteNestedInput
     weaponItems?: BruteWeaponItemUncheckedUpdateManyWithoutBruteNestedInput
     equipmentItems?: BruteEquipmentItemUncheckedUpdateManyWithoutBruteNestedInput
     godProgress?: BruteGodProgressUncheckedUpdateManyWithoutBruteNestedInput
@@ -113137,6 +115217,7 @@ export namespace Prisma {
     resets?: number
     user?: UserCreateNestedOneWithoutBrutesInput
     brutePets?: BrutePetCreateNestedManyWithoutBruteInput
+    skillProgress?: BruteSkillProgressCreateNestedManyWithoutBruteInput
     weaponItems?: BruteWeaponItemCreateNestedManyWithoutBruteInput
     equipmentItems?: BruteEquipmentItemCreateNestedManyWithoutBruteInput
     godProgress?: BruteGodProgressCreateNestedManyWithoutBruteInput
@@ -113252,6 +115333,7 @@ export namespace Prisma {
     resets?: number
     clanRoleId?: string | null
     brutePets?: BrutePetUncheckedCreateNestedManyWithoutBruteInput
+    skillProgress?: BruteSkillProgressUncheckedCreateNestedManyWithoutBruteInput
     weaponItems?: BruteWeaponItemUncheckedCreateNestedManyWithoutBruteInput
     equipmentItems?: BruteEquipmentItemUncheckedCreateNestedManyWithoutBruteInput
     godProgress?: BruteGodProgressUncheckedCreateNestedManyWithoutBruteInput
@@ -113607,6 +115689,7 @@ export namespace Prisma {
     resets?: IntFieldUpdateOperationsInput | number
     user?: UserUpdateOneWithoutBrutesNestedInput
     brutePets?: BrutePetUpdateManyWithoutBruteNestedInput
+    skillProgress?: BruteSkillProgressUpdateManyWithoutBruteNestedInput
     weaponItems?: BruteWeaponItemUpdateManyWithoutBruteNestedInput
     equipmentItems?: BruteEquipmentItemUpdateManyWithoutBruteNestedInput
     godProgress?: BruteGodProgressUpdateManyWithoutBruteNestedInput
@@ -113722,6 +115805,7 @@ export namespace Prisma {
     resets?: IntFieldUpdateOperationsInput | number
     clanRoleId?: NullableStringFieldUpdateOperationsInput | string | null
     brutePets?: BrutePetUncheckedUpdateManyWithoutBruteNestedInput
+    skillProgress?: BruteSkillProgressUncheckedUpdateManyWithoutBruteNestedInput
     weaponItems?: BruteWeaponItemUncheckedUpdateManyWithoutBruteNestedInput
     equipmentItems?: BruteEquipmentItemUncheckedUpdateManyWithoutBruteNestedInput
     godProgress?: BruteGodProgressUncheckedUpdateManyWithoutBruteNestedInput
@@ -114793,6 +116877,7 @@ export namespace Prisma {
     resets?: number
     user?: UserCreateNestedOneWithoutBrutesInput
     brutePets?: BrutePetCreateNestedManyWithoutBruteInput
+    skillProgress?: BruteSkillProgressCreateNestedManyWithoutBruteInput
     weaponItems?: BruteWeaponItemCreateNestedManyWithoutBruteInput
     equipmentItems?: BruteEquipmentItemCreateNestedManyWithoutBruteInput
     godProgress?: BruteGodProgressCreateNestedManyWithoutBruteInput
@@ -114908,6 +116993,7 @@ export namespace Prisma {
     resets?: number
     clanRoleId?: string | null
     brutePets?: BrutePetUncheckedCreateNestedManyWithoutBruteInput
+    skillProgress?: BruteSkillProgressUncheckedCreateNestedManyWithoutBruteInput
     weaponItems?: BruteWeaponItemUncheckedCreateNestedManyWithoutBruteInput
     equipmentItems?: BruteEquipmentItemUncheckedCreateNestedManyWithoutBruteInput
     godProgress?: BruteGodProgressUncheckedCreateNestedManyWithoutBruteInput
@@ -115018,6 +117104,7 @@ export namespace Prisma {
     resets?: number
     user?: UserCreateNestedOneWithoutBrutesInput
     brutePets?: BrutePetCreateNestedManyWithoutBruteInput
+    skillProgress?: BruteSkillProgressCreateNestedManyWithoutBruteInput
     weaponItems?: BruteWeaponItemCreateNestedManyWithoutBruteInput
     equipmentItems?: BruteEquipmentItemCreateNestedManyWithoutBruteInput
     godProgress?: BruteGodProgressCreateNestedManyWithoutBruteInput
@@ -115132,6 +117219,7 @@ export namespace Prisma {
     resets?: number
     clanRoleId?: string | null
     brutePets?: BrutePetUncheckedCreateNestedManyWithoutBruteInput
+    skillProgress?: BruteSkillProgressUncheckedCreateNestedManyWithoutBruteInput
     weaponItems?: BruteWeaponItemUncheckedCreateNestedManyWithoutBruteInput
     equipmentItems?: BruteEquipmentItemUncheckedCreateNestedManyWithoutBruteInput
     godProgress?: BruteGodProgressUncheckedCreateNestedManyWithoutBruteInput
@@ -115248,6 +117336,7 @@ export namespace Prisma {
     resets?: number
     user?: UserCreateNestedOneWithoutBrutesInput
     brutePets?: BrutePetCreateNestedManyWithoutBruteInput
+    skillProgress?: BruteSkillProgressCreateNestedManyWithoutBruteInput
     weaponItems?: BruteWeaponItemCreateNestedManyWithoutBruteInput
     equipmentItems?: BruteEquipmentItemCreateNestedManyWithoutBruteInput
     godProgress?: BruteGodProgressCreateNestedManyWithoutBruteInput
@@ -115362,6 +117451,7 @@ export namespace Prisma {
     resets?: number
     clanRoleId?: string | null
     brutePets?: BrutePetUncheckedCreateNestedManyWithoutBruteInput
+    skillProgress?: BruteSkillProgressUncheckedCreateNestedManyWithoutBruteInput
     weaponItems?: BruteWeaponItemUncheckedCreateNestedManyWithoutBruteInput
     equipmentItems?: BruteEquipmentItemUncheckedCreateNestedManyWithoutBruteInput
     godProgress?: BruteGodProgressUncheckedCreateNestedManyWithoutBruteInput
@@ -115697,6 +117787,7 @@ export namespace Prisma {
     resets?: IntFieldUpdateOperationsInput | number
     user?: UserUpdateOneWithoutBrutesNestedInput
     brutePets?: BrutePetUpdateManyWithoutBruteNestedInput
+    skillProgress?: BruteSkillProgressUpdateManyWithoutBruteNestedInput
     weaponItems?: BruteWeaponItemUpdateManyWithoutBruteNestedInput
     equipmentItems?: BruteEquipmentItemUpdateManyWithoutBruteNestedInput
     godProgress?: BruteGodProgressUpdateManyWithoutBruteNestedInput
@@ -115812,6 +117903,7 @@ export namespace Prisma {
     resets?: IntFieldUpdateOperationsInput | number
     clanRoleId?: NullableStringFieldUpdateOperationsInput | string | null
     brutePets?: BrutePetUncheckedUpdateManyWithoutBruteNestedInput
+    skillProgress?: BruteSkillProgressUncheckedUpdateManyWithoutBruteNestedInput
     weaponItems?: BruteWeaponItemUncheckedUpdateManyWithoutBruteNestedInput
     equipmentItems?: BruteEquipmentItemUncheckedUpdateManyWithoutBruteNestedInput
     godProgress?: BruteGodProgressUncheckedUpdateManyWithoutBruteNestedInput
@@ -116119,6 +118211,7 @@ export namespace Prisma {
     resets?: number
     user?: UserCreateNestedOneWithoutBrutesInput
     brutePets?: BrutePetCreateNestedManyWithoutBruteInput
+    skillProgress?: BruteSkillProgressCreateNestedManyWithoutBruteInput
     weaponItems?: BruteWeaponItemCreateNestedManyWithoutBruteInput
     equipmentItems?: BruteEquipmentItemCreateNestedManyWithoutBruteInput
     godProgress?: BruteGodProgressCreateNestedManyWithoutBruteInput
@@ -116234,6 +118327,7 @@ export namespace Prisma {
     resets?: number
     clanRoleId?: string | null
     brutePets?: BrutePetUncheckedCreateNestedManyWithoutBruteInput
+    skillProgress?: BruteSkillProgressUncheckedCreateNestedManyWithoutBruteInput
     weaponItems?: BruteWeaponItemUncheckedCreateNestedManyWithoutBruteInput
     equipmentItems?: BruteEquipmentItemUncheckedCreateNestedManyWithoutBruteInput
     godProgress?: BruteGodProgressUncheckedCreateNestedManyWithoutBruteInput
@@ -116430,6 +118524,7 @@ export namespace Prisma {
     resets?: IntFieldUpdateOperationsInput | number
     user?: UserUpdateOneWithoutBrutesNestedInput
     brutePets?: BrutePetUpdateManyWithoutBruteNestedInput
+    skillProgress?: BruteSkillProgressUpdateManyWithoutBruteNestedInput
     weaponItems?: BruteWeaponItemUpdateManyWithoutBruteNestedInput
     equipmentItems?: BruteEquipmentItemUpdateManyWithoutBruteNestedInput
     godProgress?: BruteGodProgressUpdateManyWithoutBruteNestedInput
@@ -116545,6 +118640,7 @@ export namespace Prisma {
     resets?: IntFieldUpdateOperationsInput | number
     clanRoleId?: NullableStringFieldUpdateOperationsInput | string | null
     brutePets?: BrutePetUncheckedUpdateManyWithoutBruteNestedInput
+    skillProgress?: BruteSkillProgressUncheckedUpdateManyWithoutBruteNestedInput
     weaponItems?: BruteWeaponItemUncheckedUpdateManyWithoutBruteNestedInput
     equipmentItems?: BruteEquipmentItemUncheckedUpdateManyWithoutBruteNestedInput
     godProgress?: BruteGodProgressUncheckedUpdateManyWithoutBruteNestedInput
@@ -116695,6 +118791,7 @@ export namespace Prisma {
     resets?: number
     user?: UserCreateNestedOneWithoutBrutesInput
     brutePets?: BrutePetCreateNestedManyWithoutBruteInput
+    skillProgress?: BruteSkillProgressCreateNestedManyWithoutBruteInput
     weaponItems?: BruteWeaponItemCreateNestedManyWithoutBruteInput
     equipmentItems?: BruteEquipmentItemCreateNestedManyWithoutBruteInput
     godProgress?: BruteGodProgressCreateNestedManyWithoutBruteInput
@@ -116810,6 +118907,7 @@ export namespace Prisma {
     resets?: number
     clanRoleId?: string | null
     brutePets?: BrutePetUncheckedCreateNestedManyWithoutBruteInput
+    skillProgress?: BruteSkillProgressUncheckedCreateNestedManyWithoutBruteInput
     weaponItems?: BruteWeaponItemUncheckedCreateNestedManyWithoutBruteInput
     equipmentItems?: BruteEquipmentItemUncheckedCreateNestedManyWithoutBruteInput
     godProgress?: BruteGodProgressUncheckedCreateNestedManyWithoutBruteInput
@@ -116966,6 +119064,7 @@ export namespace Prisma {
     resets?: IntFieldUpdateOperationsInput | number
     user?: UserUpdateOneWithoutBrutesNestedInput
     brutePets?: BrutePetUpdateManyWithoutBruteNestedInput
+    skillProgress?: BruteSkillProgressUpdateManyWithoutBruteNestedInput
     weaponItems?: BruteWeaponItemUpdateManyWithoutBruteNestedInput
     equipmentItems?: BruteEquipmentItemUpdateManyWithoutBruteNestedInput
     godProgress?: BruteGodProgressUpdateManyWithoutBruteNestedInput
@@ -117081,6 +119180,7 @@ export namespace Prisma {
     resets?: IntFieldUpdateOperationsInput | number
     clanRoleId?: NullableStringFieldUpdateOperationsInput | string | null
     brutePets?: BrutePetUncheckedUpdateManyWithoutBruteNestedInput
+    skillProgress?: BruteSkillProgressUncheckedUpdateManyWithoutBruteNestedInput
     weaponItems?: BruteWeaponItemUncheckedUpdateManyWithoutBruteNestedInput
     equipmentItems?: BruteEquipmentItemUncheckedUpdateManyWithoutBruteNestedInput
     godProgress?: BruteGodProgressUncheckedUpdateManyWithoutBruteNestedInput
@@ -117186,6 +119286,7 @@ export namespace Prisma {
     resets?: number
     user?: UserCreateNestedOneWithoutBrutesInput
     brutePets?: BrutePetCreateNestedManyWithoutBruteInput
+    skillProgress?: BruteSkillProgressCreateNestedManyWithoutBruteInput
     weaponItems?: BruteWeaponItemCreateNestedManyWithoutBruteInput
     equipmentItems?: BruteEquipmentItemCreateNestedManyWithoutBruteInput
     godProgress?: BruteGodProgressCreateNestedManyWithoutBruteInput
@@ -117301,6 +119402,7 @@ export namespace Prisma {
     resets?: number
     clanRoleId?: string | null
     brutePets?: BrutePetUncheckedCreateNestedManyWithoutBruteInput
+    skillProgress?: BruteSkillProgressUncheckedCreateNestedManyWithoutBruteInput
     weaponItems?: BruteWeaponItemUncheckedCreateNestedManyWithoutBruteInput
     equipmentItems?: BruteEquipmentItemUncheckedCreateNestedManyWithoutBruteInput
     godProgress?: BruteGodProgressUncheckedCreateNestedManyWithoutBruteInput
@@ -117467,6 +119569,7 @@ export namespace Prisma {
     resets?: IntFieldUpdateOperationsInput | number
     user?: UserUpdateOneWithoutBrutesNestedInput
     brutePets?: BrutePetUpdateManyWithoutBruteNestedInput
+    skillProgress?: BruteSkillProgressUpdateManyWithoutBruteNestedInput
     weaponItems?: BruteWeaponItemUpdateManyWithoutBruteNestedInput
     equipmentItems?: BruteEquipmentItemUpdateManyWithoutBruteNestedInput
     godProgress?: BruteGodProgressUpdateManyWithoutBruteNestedInput
@@ -117582,6 +119685,7 @@ export namespace Prisma {
     resets?: IntFieldUpdateOperationsInput | number
     clanRoleId?: NullableStringFieldUpdateOperationsInput | string | null
     brutePets?: BrutePetUncheckedUpdateManyWithoutBruteNestedInput
+    skillProgress?: BruteSkillProgressUncheckedUpdateManyWithoutBruteNestedInput
     weaponItems?: BruteWeaponItemUncheckedUpdateManyWithoutBruteNestedInput
     equipmentItems?: BruteEquipmentItemUncheckedUpdateManyWithoutBruteNestedInput
     godProgress?: BruteGodProgressUncheckedUpdateManyWithoutBruteNestedInput
@@ -118169,6 +120273,7 @@ export namespace Prisma {
     resets?: number
     user?: UserCreateNestedOneWithoutBrutesInput
     brutePets?: BrutePetCreateNestedManyWithoutBruteInput
+    skillProgress?: BruteSkillProgressCreateNestedManyWithoutBruteInput
     weaponItems?: BruteWeaponItemCreateNestedManyWithoutBruteInput
     equipmentItems?: BruteEquipmentItemCreateNestedManyWithoutBruteInput
     godProgress?: BruteGodProgressCreateNestedManyWithoutBruteInput
@@ -118284,6 +120389,7 @@ export namespace Prisma {
     resets?: number
     clanRoleId?: string | null
     brutePets?: BrutePetUncheckedCreateNestedManyWithoutBruteInput
+    skillProgress?: BruteSkillProgressUncheckedCreateNestedManyWithoutBruteInput
     weaponItems?: BruteWeaponItemUncheckedCreateNestedManyWithoutBruteInput
     equipmentItems?: BruteEquipmentItemUncheckedCreateNestedManyWithoutBruteInput
     godProgress?: BruteGodProgressUncheckedCreateNestedManyWithoutBruteInput
@@ -118394,6 +120500,7 @@ export namespace Prisma {
     resets?: number
     user?: UserCreateNestedOneWithoutBrutesInput
     brutePets?: BrutePetCreateNestedManyWithoutBruteInput
+    skillProgress?: BruteSkillProgressCreateNestedManyWithoutBruteInput
     weaponItems?: BruteWeaponItemCreateNestedManyWithoutBruteInput
     equipmentItems?: BruteEquipmentItemCreateNestedManyWithoutBruteInput
     godProgress?: BruteGodProgressCreateNestedManyWithoutBruteInput
@@ -118509,6 +120616,7 @@ export namespace Prisma {
     resets?: number
     clanRoleId?: string | null
     brutePets?: BrutePetUncheckedCreateNestedManyWithoutBruteInput
+    skillProgress?: BruteSkillProgressUncheckedCreateNestedManyWithoutBruteInput
     weaponItems?: BruteWeaponItemUncheckedCreateNestedManyWithoutBruteInput
     equipmentItems?: BruteEquipmentItemUncheckedCreateNestedManyWithoutBruteInput
     godProgress?: BruteGodProgressUncheckedCreateNestedManyWithoutBruteInput
@@ -118694,6 +120802,7 @@ export namespace Prisma {
     resets?: number
     user?: UserCreateNestedOneWithoutBrutesInput
     brutePets?: BrutePetCreateNestedManyWithoutBruteInput
+    skillProgress?: BruteSkillProgressCreateNestedManyWithoutBruteInput
     weaponItems?: BruteWeaponItemCreateNestedManyWithoutBruteInput
     equipmentItems?: BruteEquipmentItemCreateNestedManyWithoutBruteInput
     godProgress?: BruteGodProgressCreateNestedManyWithoutBruteInput
@@ -118809,6 +120918,7 @@ export namespace Prisma {
     resets?: number
     clanRoleId?: string | null
     brutePets?: BrutePetUncheckedCreateNestedManyWithoutBruteInput
+    skillProgress?: BruteSkillProgressUncheckedCreateNestedManyWithoutBruteInput
     weaponItems?: BruteWeaponItemUncheckedCreateNestedManyWithoutBruteInput
     equipmentItems?: BruteEquipmentItemUncheckedCreateNestedManyWithoutBruteInput
     godProgress?: BruteGodProgressUncheckedCreateNestedManyWithoutBruteInput
@@ -119047,6 +121157,7 @@ export namespace Prisma {
     resets?: IntFieldUpdateOperationsInput | number
     user?: UserUpdateOneWithoutBrutesNestedInput
     brutePets?: BrutePetUpdateManyWithoutBruteNestedInput
+    skillProgress?: BruteSkillProgressUpdateManyWithoutBruteNestedInput
     weaponItems?: BruteWeaponItemUpdateManyWithoutBruteNestedInput
     equipmentItems?: BruteEquipmentItemUpdateManyWithoutBruteNestedInput
     godProgress?: BruteGodProgressUpdateManyWithoutBruteNestedInput
@@ -119162,6 +121273,7 @@ export namespace Prisma {
     resets?: IntFieldUpdateOperationsInput | number
     clanRoleId?: NullableStringFieldUpdateOperationsInput | string | null
     brutePets?: BrutePetUncheckedUpdateManyWithoutBruteNestedInput
+    skillProgress?: BruteSkillProgressUncheckedUpdateManyWithoutBruteNestedInput
     weaponItems?: BruteWeaponItemUncheckedUpdateManyWithoutBruteNestedInput
     equipmentItems?: BruteEquipmentItemUncheckedUpdateManyWithoutBruteNestedInput
     godProgress?: BruteGodProgressUncheckedUpdateManyWithoutBruteNestedInput
@@ -119390,6 +121502,7 @@ export namespace Prisma {
     resets?: number
     user?: UserCreateNestedOneWithoutBrutesInput
     brutePets?: BrutePetCreateNestedManyWithoutBruteInput
+    skillProgress?: BruteSkillProgressCreateNestedManyWithoutBruteInput
     weaponItems?: BruteWeaponItemCreateNestedManyWithoutBruteInput
     equipmentItems?: BruteEquipmentItemCreateNestedManyWithoutBruteInput
     godProgress?: BruteGodProgressCreateNestedManyWithoutBruteInput
@@ -119504,6 +121617,7 @@ export namespace Prisma {
     resets?: number
     clanRoleId?: string | null
     brutePets?: BrutePetUncheckedCreateNestedManyWithoutBruteInput
+    skillProgress?: BruteSkillProgressUncheckedCreateNestedManyWithoutBruteInput
     weaponItems?: BruteWeaponItemUncheckedCreateNestedManyWithoutBruteInput
     equipmentItems?: BruteEquipmentItemUncheckedCreateNestedManyWithoutBruteInput
     godProgress?: BruteGodProgressUncheckedCreateNestedManyWithoutBruteInput
@@ -119643,6 +121757,7 @@ export namespace Prisma {
     resets?: number
     user?: UserCreateNestedOneWithoutBrutesInput
     brutePets?: BrutePetCreateNestedManyWithoutBruteInput
+    skillProgress?: BruteSkillProgressCreateNestedManyWithoutBruteInput
     weaponItems?: BruteWeaponItemCreateNestedManyWithoutBruteInput
     equipmentItems?: BruteEquipmentItemCreateNestedManyWithoutBruteInput
     godProgress?: BruteGodProgressCreateNestedManyWithoutBruteInput
@@ -119758,6 +121873,7 @@ export namespace Prisma {
     resets?: number
     clanRoleId?: string | null
     brutePets?: BrutePetUncheckedCreateNestedManyWithoutBruteInput
+    skillProgress?: BruteSkillProgressUncheckedCreateNestedManyWithoutBruteInput
     weaponItems?: BruteWeaponItemUncheckedCreateNestedManyWithoutBruteInput
     equipmentItems?: BruteEquipmentItemUncheckedCreateNestedManyWithoutBruteInput
     godProgress?: BruteGodProgressUncheckedCreateNestedManyWithoutBruteInput
@@ -119924,6 +122040,7 @@ export namespace Prisma {
     resets?: IntFieldUpdateOperationsInput | number
     user?: UserUpdateOneWithoutBrutesNestedInput
     brutePets?: BrutePetUpdateManyWithoutBruteNestedInput
+    skillProgress?: BruteSkillProgressUpdateManyWithoutBruteNestedInput
     weaponItems?: BruteWeaponItemUpdateManyWithoutBruteNestedInput
     equipmentItems?: BruteEquipmentItemUpdateManyWithoutBruteNestedInput
     godProgress?: BruteGodProgressUpdateManyWithoutBruteNestedInput
@@ -120039,6 +122156,7 @@ export namespace Prisma {
     resets?: IntFieldUpdateOperationsInput | number
     clanRoleId?: NullableStringFieldUpdateOperationsInput | string | null
     brutePets?: BrutePetUncheckedUpdateManyWithoutBruteNestedInput
+    skillProgress?: BruteSkillProgressUncheckedUpdateManyWithoutBruteNestedInput
     weaponItems?: BruteWeaponItemUncheckedUpdateManyWithoutBruteNestedInput
     equipmentItems?: BruteEquipmentItemUncheckedUpdateManyWithoutBruteNestedInput
     godProgress?: BruteGodProgressUncheckedUpdateManyWithoutBruteNestedInput
@@ -120429,6 +122547,7 @@ export namespace Prisma {
     resets?: number
     user?: UserCreateNestedOneWithoutBrutesInput
     brutePets?: BrutePetCreateNestedManyWithoutBruteInput
+    skillProgress?: BruteSkillProgressCreateNestedManyWithoutBruteInput
     weaponItems?: BruteWeaponItemCreateNestedManyWithoutBruteInput
     equipmentItems?: BruteEquipmentItemCreateNestedManyWithoutBruteInput
     godProgress?: BruteGodProgressCreateNestedManyWithoutBruteInput
@@ -120543,6 +122662,7 @@ export namespace Prisma {
     eventId?: string | null
     resets?: number
     brutePets?: BrutePetUncheckedCreateNestedManyWithoutBruteInput
+    skillProgress?: BruteSkillProgressUncheckedCreateNestedManyWithoutBruteInput
     weaponItems?: BruteWeaponItemUncheckedCreateNestedManyWithoutBruteInput
     equipmentItems?: BruteEquipmentItemUncheckedCreateNestedManyWithoutBruteInput
     godProgress?: BruteGodProgressUncheckedCreateNestedManyWithoutBruteInput
@@ -120966,6 +123086,7 @@ export namespace Prisma {
     resets?: number
     user?: UserCreateNestedOneWithoutBrutesInput
     brutePets?: BrutePetCreateNestedManyWithoutBruteInput
+    skillProgress?: BruteSkillProgressCreateNestedManyWithoutBruteInput
     weaponItems?: BruteWeaponItemCreateNestedManyWithoutBruteInput
     equipmentItems?: BruteEquipmentItemCreateNestedManyWithoutBruteInput
     godProgress?: BruteGodProgressCreateNestedManyWithoutBruteInput
@@ -121081,6 +123202,7 @@ export namespace Prisma {
     resets?: number
     clanRoleId?: string | null
     brutePets?: BrutePetUncheckedCreateNestedManyWithoutBruteInput
+    skillProgress?: BruteSkillProgressUncheckedCreateNestedManyWithoutBruteInput
     weaponItems?: BruteWeaponItemUncheckedCreateNestedManyWithoutBruteInput
     equipmentItems?: BruteEquipmentItemUncheckedCreateNestedManyWithoutBruteInput
     godProgress?: BruteGodProgressUncheckedCreateNestedManyWithoutBruteInput
@@ -121202,6 +123324,7 @@ export namespace Prisma {
     resets?: IntFieldUpdateOperationsInput | number
     user?: UserUpdateOneWithoutBrutesNestedInput
     brutePets?: BrutePetUpdateManyWithoutBruteNestedInput
+    skillProgress?: BruteSkillProgressUpdateManyWithoutBruteNestedInput
     weaponItems?: BruteWeaponItemUpdateManyWithoutBruteNestedInput
     equipmentItems?: BruteEquipmentItemUpdateManyWithoutBruteNestedInput
     godProgress?: BruteGodProgressUpdateManyWithoutBruteNestedInput
@@ -121317,6 +123440,7 @@ export namespace Prisma {
     resets?: IntFieldUpdateOperationsInput | number
     clanRoleId?: NullableStringFieldUpdateOperationsInput | string | null
     brutePets?: BrutePetUncheckedUpdateManyWithoutBruteNestedInput
+    skillProgress?: BruteSkillProgressUncheckedUpdateManyWithoutBruteNestedInput
     weaponItems?: BruteWeaponItemUncheckedUpdateManyWithoutBruteNestedInput
     equipmentItems?: BruteEquipmentItemUncheckedUpdateManyWithoutBruteNestedInput
     godProgress?: BruteGodProgressUncheckedUpdateManyWithoutBruteNestedInput
@@ -121662,6 +123786,7 @@ export namespace Prisma {
     resets?: number
     user?: UserCreateNestedOneWithoutBrutesInput
     brutePets?: BrutePetCreateNestedManyWithoutBruteInput
+    skillProgress?: BruteSkillProgressCreateNestedManyWithoutBruteInput
     weaponItems?: BruteWeaponItemCreateNestedManyWithoutBruteInput
     equipmentItems?: BruteEquipmentItemCreateNestedManyWithoutBruteInput
     godProgress?: BruteGodProgressCreateNestedManyWithoutBruteInput
@@ -121777,6 +123902,7 @@ export namespace Prisma {
     resets?: number
     clanRoleId?: string | null
     brutePets?: BrutePetUncheckedCreateNestedManyWithoutBruteInput
+    skillProgress?: BruteSkillProgressUncheckedCreateNestedManyWithoutBruteInput
     weaponItems?: BruteWeaponItemUncheckedCreateNestedManyWithoutBruteInput
     equipmentItems?: BruteEquipmentItemUncheckedCreateNestedManyWithoutBruteInput
     godProgress?: BruteGodProgressUncheckedCreateNestedManyWithoutBruteInput
@@ -121898,6 +124024,7 @@ export namespace Prisma {
     resets?: IntFieldUpdateOperationsInput | number
     user?: UserUpdateOneWithoutBrutesNestedInput
     brutePets?: BrutePetUpdateManyWithoutBruteNestedInput
+    skillProgress?: BruteSkillProgressUpdateManyWithoutBruteNestedInput
     weaponItems?: BruteWeaponItemUpdateManyWithoutBruteNestedInput
     equipmentItems?: BruteEquipmentItemUpdateManyWithoutBruteNestedInput
     godProgress?: BruteGodProgressUpdateManyWithoutBruteNestedInput
@@ -122013,6 +124140,7 @@ export namespace Prisma {
     resets?: IntFieldUpdateOperationsInput | number
     clanRoleId?: NullableStringFieldUpdateOperationsInput | string | null
     brutePets?: BrutePetUncheckedUpdateManyWithoutBruteNestedInput
+    skillProgress?: BruteSkillProgressUncheckedUpdateManyWithoutBruteNestedInput
     weaponItems?: BruteWeaponItemUncheckedUpdateManyWithoutBruteNestedInput
     equipmentItems?: BruteEquipmentItemUncheckedUpdateManyWithoutBruteNestedInput
     godProgress?: BruteGodProgressUncheckedUpdateManyWithoutBruteNestedInput
@@ -122358,6 +124486,7 @@ export namespace Prisma {
     resets?: number
     user?: UserCreateNestedOneWithoutBrutesInput
     brutePets?: BrutePetCreateNestedManyWithoutBruteInput
+    skillProgress?: BruteSkillProgressCreateNestedManyWithoutBruteInput
     weaponItems?: BruteWeaponItemCreateNestedManyWithoutBruteInput
     equipmentItems?: BruteEquipmentItemCreateNestedManyWithoutBruteInput
     godProgress?: BruteGodProgressCreateNestedManyWithoutBruteInput
@@ -122473,6 +124602,7 @@ export namespace Prisma {
     resets?: number
     clanRoleId?: string | null
     brutePets?: BrutePetUncheckedCreateNestedManyWithoutBruteInput
+    skillProgress?: BruteSkillProgressUncheckedCreateNestedManyWithoutBruteInput
     weaponItems?: BruteWeaponItemUncheckedCreateNestedManyWithoutBruteInput
     equipmentItems?: BruteEquipmentItemUncheckedCreateNestedManyWithoutBruteInput
     godProgress?: BruteGodProgressUncheckedCreateNestedManyWithoutBruteInput
@@ -122594,6 +124724,7 @@ export namespace Prisma {
     resets?: IntFieldUpdateOperationsInput | number
     user?: UserUpdateOneWithoutBrutesNestedInput
     brutePets?: BrutePetUpdateManyWithoutBruteNestedInput
+    skillProgress?: BruteSkillProgressUpdateManyWithoutBruteNestedInput
     weaponItems?: BruteWeaponItemUpdateManyWithoutBruteNestedInput
     equipmentItems?: BruteEquipmentItemUpdateManyWithoutBruteNestedInput
     godProgress?: BruteGodProgressUpdateManyWithoutBruteNestedInput
@@ -122709,6 +124840,7 @@ export namespace Prisma {
     resets?: IntFieldUpdateOperationsInput | number
     clanRoleId?: NullableStringFieldUpdateOperationsInput | string | null
     brutePets?: BrutePetUncheckedUpdateManyWithoutBruteNestedInput
+    skillProgress?: BruteSkillProgressUncheckedUpdateManyWithoutBruteNestedInput
     weaponItems?: BruteWeaponItemUncheckedUpdateManyWithoutBruteNestedInput
     equipmentItems?: BruteEquipmentItemUncheckedUpdateManyWithoutBruteNestedInput
     godProgress?: BruteGodProgressUncheckedUpdateManyWithoutBruteNestedInput
@@ -122814,6 +124946,7 @@ export namespace Prisma {
     resets?: number
     user?: UserCreateNestedOneWithoutBrutesInput
     brutePets?: BrutePetCreateNestedManyWithoutBruteInput
+    skillProgress?: BruteSkillProgressCreateNestedManyWithoutBruteInput
     weaponItems?: BruteWeaponItemCreateNestedManyWithoutBruteInput
     equipmentItems?: BruteEquipmentItemCreateNestedManyWithoutBruteInput
     master?: BruteCreateNestedOneWithoutPupilsInput
@@ -122929,6 +125062,7 @@ export namespace Prisma {
     resets?: number
     clanRoleId?: string | null
     brutePets?: BrutePetUncheckedCreateNestedManyWithoutBruteInput
+    skillProgress?: BruteSkillProgressUncheckedCreateNestedManyWithoutBruteInput
     weaponItems?: BruteWeaponItemUncheckedCreateNestedManyWithoutBruteInput
     equipmentItems?: BruteEquipmentItemUncheckedCreateNestedManyWithoutBruteInput
     pupils?: BruteUncheckedCreateNestedManyWithoutMasterInput
@@ -123050,6 +125184,7 @@ export namespace Prisma {
     resets?: IntFieldUpdateOperationsInput | number
     user?: UserUpdateOneWithoutBrutesNestedInput
     brutePets?: BrutePetUpdateManyWithoutBruteNestedInput
+    skillProgress?: BruteSkillProgressUpdateManyWithoutBruteNestedInput
     weaponItems?: BruteWeaponItemUpdateManyWithoutBruteNestedInput
     equipmentItems?: BruteEquipmentItemUpdateManyWithoutBruteNestedInput
     master?: BruteUpdateOneWithoutPupilsNestedInput
@@ -123165,6 +125300,7 @@ export namespace Prisma {
     resets?: IntFieldUpdateOperationsInput | number
     clanRoleId?: NullableStringFieldUpdateOperationsInput | string | null
     brutePets?: BrutePetUncheckedUpdateManyWithoutBruteNestedInput
+    skillProgress?: BruteSkillProgressUncheckedUpdateManyWithoutBruteNestedInput
     weaponItems?: BruteWeaponItemUncheckedUpdateManyWithoutBruteNestedInput
     equipmentItems?: BruteEquipmentItemUncheckedUpdateManyWithoutBruteNestedInput
     pupils?: BruteUncheckedUpdateManyWithoutMasterNestedInput
@@ -123619,6 +125755,7 @@ export namespace Prisma {
     resets?: number
     user?: UserCreateNestedOneWithoutBrutesInput
     brutePets?: BrutePetCreateNestedManyWithoutBruteInput
+    skillProgress?: BruteSkillProgressCreateNestedManyWithoutBruteInput
     weaponItems?: BruteWeaponItemCreateNestedManyWithoutBruteInput
     equipmentItems?: BruteEquipmentItemCreateNestedManyWithoutBruteInput
     godProgress?: BruteGodProgressCreateNestedManyWithoutBruteInput
@@ -123734,6 +125871,7 @@ export namespace Prisma {
     resets?: number
     clanRoleId?: string | null
     brutePets?: BrutePetUncheckedCreateNestedManyWithoutBruteInput
+    skillProgress?: BruteSkillProgressUncheckedCreateNestedManyWithoutBruteInput
     weaponItems?: BruteWeaponItemUncheckedCreateNestedManyWithoutBruteInput
     equipmentItems?: BruteEquipmentItemUncheckedCreateNestedManyWithoutBruteInput
     godProgress?: BruteGodProgressUncheckedCreateNestedManyWithoutBruteInput
@@ -123890,6 +126028,7 @@ export namespace Prisma {
     resets?: IntFieldUpdateOperationsInput | number
     user?: UserUpdateOneWithoutBrutesNestedInput
     brutePets?: BrutePetUpdateManyWithoutBruteNestedInput
+    skillProgress?: BruteSkillProgressUpdateManyWithoutBruteNestedInput
     weaponItems?: BruteWeaponItemUpdateManyWithoutBruteNestedInput
     equipmentItems?: BruteEquipmentItemUpdateManyWithoutBruteNestedInput
     godProgress?: BruteGodProgressUpdateManyWithoutBruteNestedInput
@@ -124005,6 +126144,7 @@ export namespace Prisma {
     resets?: IntFieldUpdateOperationsInput | number
     clanRoleId?: NullableStringFieldUpdateOperationsInput | string | null
     brutePets?: BrutePetUncheckedUpdateManyWithoutBruteNestedInput
+    skillProgress?: BruteSkillProgressUncheckedUpdateManyWithoutBruteNestedInput
     weaponItems?: BruteWeaponItemUncheckedUpdateManyWithoutBruteNestedInput
     equipmentItems?: BruteEquipmentItemUncheckedUpdateManyWithoutBruteNestedInput
     godProgress?: BruteGodProgressUncheckedUpdateManyWithoutBruteNestedInput
@@ -124414,6 +126554,7 @@ export namespace Prisma {
     resets?: number
     user?: UserCreateNestedOneWithoutBrutesInput
     brutePets?: BrutePetCreateNestedManyWithoutBruteInput
+    skillProgress?: BruteSkillProgressCreateNestedManyWithoutBruteInput
     weaponItems?: BruteWeaponItemCreateNestedManyWithoutBruteInput
     equipmentItems?: BruteEquipmentItemCreateNestedManyWithoutBruteInput
     godProgress?: BruteGodProgressCreateNestedManyWithoutBruteInput
@@ -124529,6 +126670,7 @@ export namespace Prisma {
     resets?: number
     clanRoleId?: string | null
     brutePets?: BrutePetUncheckedCreateNestedManyWithoutBruteInput
+    skillProgress?: BruteSkillProgressUncheckedCreateNestedManyWithoutBruteInput
     weaponItems?: BruteWeaponItemUncheckedCreateNestedManyWithoutBruteInput
     equipmentItems?: BruteEquipmentItemUncheckedCreateNestedManyWithoutBruteInput
     godProgress?: BruteGodProgressUncheckedCreateNestedManyWithoutBruteInput
@@ -124650,6 +126792,7 @@ export namespace Prisma {
     resets?: IntFieldUpdateOperationsInput | number
     user?: UserUpdateOneWithoutBrutesNestedInput
     brutePets?: BrutePetUpdateManyWithoutBruteNestedInput
+    skillProgress?: BruteSkillProgressUpdateManyWithoutBruteNestedInput
     weaponItems?: BruteWeaponItemUpdateManyWithoutBruteNestedInput
     equipmentItems?: BruteEquipmentItemUpdateManyWithoutBruteNestedInput
     godProgress?: BruteGodProgressUpdateManyWithoutBruteNestedInput
@@ -124765,6 +126908,7 @@ export namespace Prisma {
     resets?: IntFieldUpdateOperationsInput | number
     clanRoleId?: NullableStringFieldUpdateOperationsInput | string | null
     brutePets?: BrutePetUncheckedUpdateManyWithoutBruteNestedInput
+    skillProgress?: BruteSkillProgressUncheckedUpdateManyWithoutBruteNestedInput
     weaponItems?: BruteWeaponItemUncheckedUpdateManyWithoutBruteNestedInput
     equipmentItems?: BruteEquipmentItemUncheckedUpdateManyWithoutBruteNestedInput
     godProgress?: BruteGodProgressUncheckedUpdateManyWithoutBruteNestedInput
@@ -124870,6 +127014,7 @@ export namespace Prisma {
     resets?: number
     user?: UserCreateNestedOneWithoutBrutesInput
     brutePets?: BrutePetCreateNestedManyWithoutBruteInput
+    skillProgress?: BruteSkillProgressCreateNestedManyWithoutBruteInput
     equipmentItems?: BruteEquipmentItemCreateNestedManyWithoutBruteInput
     godProgress?: BruteGodProgressCreateNestedManyWithoutBruteInput
     master?: BruteCreateNestedOneWithoutPupilsInput
@@ -124985,6 +127130,7 @@ export namespace Prisma {
     resets?: number
     clanRoleId?: string | null
     brutePets?: BrutePetUncheckedCreateNestedManyWithoutBruteInput
+    skillProgress?: BruteSkillProgressUncheckedCreateNestedManyWithoutBruteInput
     equipmentItems?: BruteEquipmentItemUncheckedCreateNestedManyWithoutBruteInput
     godProgress?: BruteGodProgressUncheckedCreateNestedManyWithoutBruteInput
     pupils?: BruteUncheckedCreateNestedManyWithoutMasterInput
@@ -125106,6 +127252,7 @@ export namespace Prisma {
     resets?: IntFieldUpdateOperationsInput | number
     user?: UserUpdateOneWithoutBrutesNestedInput
     brutePets?: BrutePetUpdateManyWithoutBruteNestedInput
+    skillProgress?: BruteSkillProgressUpdateManyWithoutBruteNestedInput
     equipmentItems?: BruteEquipmentItemUpdateManyWithoutBruteNestedInput
     godProgress?: BruteGodProgressUpdateManyWithoutBruteNestedInput
     master?: BruteUpdateOneWithoutPupilsNestedInput
@@ -125221,6 +127368,7 @@ export namespace Prisma {
     resets?: IntFieldUpdateOperationsInput | number
     clanRoleId?: NullableStringFieldUpdateOperationsInput | string | null
     brutePets?: BrutePetUncheckedUpdateManyWithoutBruteNestedInput
+    skillProgress?: BruteSkillProgressUncheckedUpdateManyWithoutBruteNestedInput
     equipmentItems?: BruteEquipmentItemUncheckedUpdateManyWithoutBruteNestedInput
     godProgress?: BruteGodProgressUncheckedUpdateManyWithoutBruteNestedInput
     pupils?: BruteUncheckedUpdateManyWithoutMasterNestedInput
@@ -125326,6 +127474,7 @@ export namespace Prisma {
     resets?: number
     user?: UserCreateNestedOneWithoutBrutesInput
     brutePets?: BrutePetCreateNestedManyWithoutBruteInput
+    skillProgress?: BruteSkillProgressCreateNestedManyWithoutBruteInput
     weaponItems?: BruteWeaponItemCreateNestedManyWithoutBruteInput
     godProgress?: BruteGodProgressCreateNestedManyWithoutBruteInput
     master?: BruteCreateNestedOneWithoutPupilsInput
@@ -125441,6 +127590,7 @@ export namespace Prisma {
     resets?: number
     clanRoleId?: string | null
     brutePets?: BrutePetUncheckedCreateNestedManyWithoutBruteInput
+    skillProgress?: BruteSkillProgressUncheckedCreateNestedManyWithoutBruteInput
     weaponItems?: BruteWeaponItemUncheckedCreateNestedManyWithoutBruteInput
     godProgress?: BruteGodProgressUncheckedCreateNestedManyWithoutBruteInput
     pupils?: BruteUncheckedCreateNestedManyWithoutMasterInput
@@ -125562,6 +127712,7 @@ export namespace Prisma {
     resets?: IntFieldUpdateOperationsInput | number
     user?: UserUpdateOneWithoutBrutesNestedInput
     brutePets?: BrutePetUpdateManyWithoutBruteNestedInput
+    skillProgress?: BruteSkillProgressUpdateManyWithoutBruteNestedInput
     weaponItems?: BruteWeaponItemUpdateManyWithoutBruteNestedInput
     godProgress?: BruteGodProgressUpdateManyWithoutBruteNestedInput
     master?: BruteUpdateOneWithoutPupilsNestedInput
@@ -125677,6 +127828,7 @@ export namespace Prisma {
     resets?: IntFieldUpdateOperationsInput | number
     clanRoleId?: NullableStringFieldUpdateOperationsInput | string | null
     brutePets?: BrutePetUncheckedUpdateManyWithoutBruteNestedInput
+    skillProgress?: BruteSkillProgressUncheckedUpdateManyWithoutBruteNestedInput
     weaponItems?: BruteWeaponItemUncheckedUpdateManyWithoutBruteNestedInput
     godProgress?: BruteGodProgressUncheckedUpdateManyWithoutBruteNestedInput
     pupils?: BruteUncheckedUpdateManyWithoutMasterNestedInput
@@ -126349,6 +128501,7 @@ export namespace Prisma {
     tournamentWins?: IntFieldUpdateOperationsInput | number
     resets?: IntFieldUpdateOperationsInput | number
     brutePets?: BrutePetUpdateManyWithoutBruteNestedInput
+    skillProgress?: BruteSkillProgressUpdateManyWithoutBruteNestedInput
     weaponItems?: BruteWeaponItemUpdateManyWithoutBruteNestedInput
     equipmentItems?: BruteEquipmentItemUpdateManyWithoutBruteNestedInput
     godProgress?: BruteGodProgressUpdateManyWithoutBruteNestedInput
@@ -126464,6 +128617,7 @@ export namespace Prisma {
     resets?: IntFieldUpdateOperationsInput | number
     clanRoleId?: NullableStringFieldUpdateOperationsInput | string | null
     brutePets?: BrutePetUncheckedUpdateManyWithoutBruteNestedInput
+    skillProgress?: BruteSkillProgressUncheckedUpdateManyWithoutBruteNestedInput
     weaponItems?: BruteWeaponItemUncheckedUpdateManyWithoutBruteNestedInput
     equipmentItems?: BruteEquipmentItemUncheckedUpdateManyWithoutBruteNestedInput
     godProgress?: BruteGodProgressUncheckedUpdateManyWithoutBruteNestedInput
@@ -126860,6 +129014,7 @@ export namespace Prisma {
     resets?: IntFieldUpdateOperationsInput | number
     user?: UserUpdateOneWithoutBrutesNestedInput
     brutePets?: BrutePetUpdateManyWithoutBruteNestedInput
+    skillProgress?: BruteSkillProgressUpdateManyWithoutBruteNestedInput
     weaponItems?: BruteWeaponItemUpdateManyWithoutBruteNestedInput
     equipmentItems?: BruteEquipmentItemUpdateManyWithoutBruteNestedInput
     godProgress?: BruteGodProgressUpdateManyWithoutBruteNestedInput
@@ -126975,6 +129130,7 @@ export namespace Prisma {
     resets?: IntFieldUpdateOperationsInput | number
     clanRoleId?: NullableStringFieldUpdateOperationsInput | string | null
     brutePets?: BrutePetUncheckedUpdateManyWithoutBruteNestedInput
+    skillProgress?: BruteSkillProgressUncheckedUpdateManyWithoutBruteNestedInput
     weaponItems?: BruteWeaponItemUncheckedUpdateManyWithoutBruteNestedInput
     equipmentItems?: BruteEquipmentItemUncheckedUpdateManyWithoutBruteNestedInput
     godProgress?: BruteGodProgressUncheckedUpdateManyWithoutBruteNestedInput
@@ -127387,6 +129543,13 @@ export namespace Prisma {
     stars?: number
   }
 
+  export type BruteSkillProgressCreateManyBruteInput = {
+    id?: string
+    skill: $Enums.SkillName
+    level?: number
+    updatedAt?: Date | string
+  }
+
   export type BruteWeaponItemCreateManyBruteInput = {
     id?: string
     weapon: $Enums.WeaponName
@@ -127744,6 +129907,27 @@ export namespace Prisma {
     stars?: IntFieldUpdateOperationsInput | number
   }
 
+  export type BruteSkillProgressUpdateWithoutBruteInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    skill?: EnumSkillNameFieldUpdateOperationsInput | $Enums.SkillName
+    level?: IntFieldUpdateOperationsInput | number
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type BruteSkillProgressUncheckedUpdateWithoutBruteInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    skill?: EnumSkillNameFieldUpdateOperationsInput | $Enums.SkillName
+    level?: IntFieldUpdateOperationsInput | number
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type BruteSkillProgressUncheckedUpdateManyWithoutBruteInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    skill?: EnumSkillNameFieldUpdateOperationsInput | $Enums.SkillName
+    level?: IntFieldUpdateOperationsInput | number
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type BruteWeaponItemUpdateWithoutBruteInput = {
     id?: StringFieldUpdateOperationsInput | string
     weapon?: EnumWeaponNameFieldUpdateOperationsInput | $Enums.WeaponName
@@ -127910,6 +130094,7 @@ export namespace Prisma {
     resets?: IntFieldUpdateOperationsInput | number
     user?: UserUpdateOneWithoutBrutesNestedInput
     brutePets?: BrutePetUpdateManyWithoutBruteNestedInput
+    skillProgress?: BruteSkillProgressUpdateManyWithoutBruteNestedInput
     weaponItems?: BruteWeaponItemUpdateManyWithoutBruteNestedInput
     equipmentItems?: BruteEquipmentItemUpdateManyWithoutBruteNestedInput
     godProgress?: BruteGodProgressUpdateManyWithoutBruteNestedInput
@@ -128024,6 +130209,7 @@ export namespace Prisma {
     resets?: IntFieldUpdateOperationsInput | number
     clanRoleId?: NullableStringFieldUpdateOperationsInput | string | null
     brutePets?: BrutePetUncheckedUpdateManyWithoutBruteNestedInput
+    skillProgress?: BruteSkillProgressUncheckedUpdateManyWithoutBruteNestedInput
     weaponItems?: BruteWeaponItemUncheckedUpdateManyWithoutBruteNestedInput
     equipmentItems?: BruteEquipmentItemUncheckedUpdateManyWithoutBruteNestedInput
     godProgress?: BruteGodProgressUncheckedUpdateManyWithoutBruteNestedInput
@@ -128532,6 +130718,7 @@ export namespace Prisma {
     resets?: IntFieldUpdateOperationsInput | number
     user?: UserUpdateOneWithoutBrutesNestedInput
     brutePets?: BrutePetUpdateManyWithoutBruteNestedInput
+    skillProgress?: BruteSkillProgressUpdateManyWithoutBruteNestedInput
     weaponItems?: BruteWeaponItemUpdateManyWithoutBruteNestedInput
     equipmentItems?: BruteEquipmentItemUpdateManyWithoutBruteNestedInput
     godProgress?: BruteGodProgressUpdateManyWithoutBruteNestedInput
@@ -128647,6 +130834,7 @@ export namespace Prisma {
     resets?: IntFieldUpdateOperationsInput | number
     clanRoleId?: NullableStringFieldUpdateOperationsInput | string | null
     brutePets?: BrutePetUncheckedUpdateManyWithoutBruteNestedInput
+    skillProgress?: BruteSkillProgressUncheckedUpdateManyWithoutBruteNestedInput
     weaponItems?: BruteWeaponItemUncheckedUpdateManyWithoutBruteNestedInput
     equipmentItems?: BruteEquipmentItemUncheckedUpdateManyWithoutBruteNestedInput
     godProgress?: BruteGodProgressUncheckedUpdateManyWithoutBruteNestedInput
@@ -128828,6 +131016,7 @@ export namespace Prisma {
     resets?: IntFieldUpdateOperationsInput | number
     user?: UserUpdateOneWithoutBrutesNestedInput
     brutePets?: BrutePetUpdateManyWithoutBruteNestedInput
+    skillProgress?: BruteSkillProgressUpdateManyWithoutBruteNestedInput
     weaponItems?: BruteWeaponItemUpdateManyWithoutBruteNestedInput
     equipmentItems?: BruteEquipmentItemUpdateManyWithoutBruteNestedInput
     godProgress?: BruteGodProgressUpdateManyWithoutBruteNestedInput
@@ -128943,6 +131132,7 @@ export namespace Prisma {
     resets?: IntFieldUpdateOperationsInput | number
     clanRoleId?: NullableStringFieldUpdateOperationsInput | string | null
     brutePets?: BrutePetUncheckedUpdateManyWithoutBruteNestedInput
+    skillProgress?: BruteSkillProgressUncheckedUpdateManyWithoutBruteNestedInput
     weaponItems?: BruteWeaponItemUncheckedUpdateManyWithoutBruteNestedInput
     equipmentItems?: BruteEquipmentItemUncheckedUpdateManyWithoutBruteNestedInput
     godProgress?: BruteGodProgressUncheckedUpdateManyWithoutBruteNestedInput
@@ -129977,6 +132167,7 @@ export namespace Prisma {
     resets?: IntFieldUpdateOperationsInput | number
     user?: UserUpdateOneWithoutBrutesNestedInput
     brutePets?: BrutePetUpdateManyWithoutBruteNestedInput
+    skillProgress?: BruteSkillProgressUpdateManyWithoutBruteNestedInput
     weaponItems?: BruteWeaponItemUpdateManyWithoutBruteNestedInput
     equipmentItems?: BruteEquipmentItemUpdateManyWithoutBruteNestedInput
     godProgress?: BruteGodProgressUpdateManyWithoutBruteNestedInput
@@ -130092,6 +132283,7 @@ export namespace Prisma {
     resets?: IntFieldUpdateOperationsInput | number
     clanRoleId?: NullableStringFieldUpdateOperationsInput | string | null
     brutePets?: BrutePetUncheckedUpdateManyWithoutBruteNestedInput
+    skillProgress?: BruteSkillProgressUncheckedUpdateManyWithoutBruteNestedInput
     weaponItems?: BruteWeaponItemUncheckedUpdateManyWithoutBruteNestedInput
     equipmentItems?: BruteEquipmentItemUncheckedUpdateManyWithoutBruteNestedInput
     godProgress?: BruteGodProgressUncheckedUpdateManyWithoutBruteNestedInput
@@ -130981,6 +133173,7 @@ export namespace Prisma {
     resets?: IntFieldUpdateOperationsInput | number
     user?: UserUpdateOneWithoutBrutesNestedInput
     brutePets?: BrutePetUpdateManyWithoutBruteNestedInput
+    skillProgress?: BruteSkillProgressUpdateManyWithoutBruteNestedInput
     weaponItems?: BruteWeaponItemUpdateManyWithoutBruteNestedInput
     equipmentItems?: BruteEquipmentItemUpdateManyWithoutBruteNestedInput
     godProgress?: BruteGodProgressUpdateManyWithoutBruteNestedInput
@@ -131095,6 +133288,7 @@ export namespace Prisma {
     resets?: IntFieldUpdateOperationsInput | number
     clanRoleId?: NullableStringFieldUpdateOperationsInput | string | null
     brutePets?: BrutePetUncheckedUpdateManyWithoutBruteNestedInput
+    skillProgress?: BruteSkillProgressUncheckedUpdateManyWithoutBruteNestedInput
     weaponItems?: BruteWeaponItemUncheckedUpdateManyWithoutBruteNestedInput
     equipmentItems?: BruteEquipmentItemUncheckedUpdateManyWithoutBruteNestedInput
     godProgress?: BruteGodProgressUncheckedUpdateManyWithoutBruteNestedInput
@@ -131276,6 +133470,7 @@ export namespace Prisma {
     resets?: IntFieldUpdateOperationsInput | number
     user?: UserUpdateOneWithoutBrutesNestedInput
     brutePets?: BrutePetUpdateManyWithoutBruteNestedInput
+    skillProgress?: BruteSkillProgressUpdateManyWithoutBruteNestedInput
     weaponItems?: BruteWeaponItemUpdateManyWithoutBruteNestedInput
     equipmentItems?: BruteEquipmentItemUpdateManyWithoutBruteNestedInput
     godProgress?: BruteGodProgressUpdateManyWithoutBruteNestedInput
@@ -131390,6 +133585,7 @@ export namespace Prisma {
     resets?: IntFieldUpdateOperationsInput | number
     clanRoleId?: NullableStringFieldUpdateOperationsInput | string | null
     brutePets?: BrutePetUncheckedUpdateManyWithoutBruteNestedInput
+    skillProgress?: BruteSkillProgressUncheckedUpdateManyWithoutBruteNestedInput
     weaponItems?: BruteWeaponItemUncheckedUpdateManyWithoutBruteNestedInput
     equipmentItems?: BruteEquipmentItemUncheckedUpdateManyWithoutBruteNestedInput
     godProgress?: BruteGodProgressUncheckedUpdateManyWithoutBruteNestedInput
@@ -131913,6 +134109,7 @@ export namespace Prisma {
     resets?: IntFieldUpdateOperationsInput | number
     user?: UserUpdateOneWithoutBrutesNestedInput
     brutePets?: BrutePetUpdateManyWithoutBruteNestedInput
+    skillProgress?: BruteSkillProgressUpdateManyWithoutBruteNestedInput
     weaponItems?: BruteWeaponItemUpdateManyWithoutBruteNestedInput
     equipmentItems?: BruteEquipmentItemUpdateManyWithoutBruteNestedInput
     godProgress?: BruteGodProgressUpdateManyWithoutBruteNestedInput
@@ -132028,6 +134225,7 @@ export namespace Prisma {
     resets?: IntFieldUpdateOperationsInput | number
     clanRoleId?: NullableStringFieldUpdateOperationsInput | string | null
     brutePets?: BrutePetUncheckedUpdateManyWithoutBruteNestedInput
+    skillProgress?: BruteSkillProgressUncheckedUpdateManyWithoutBruteNestedInput
     weaponItems?: BruteWeaponItemUncheckedUpdateManyWithoutBruteNestedInput
     equipmentItems?: BruteEquipmentItemUncheckedUpdateManyWithoutBruteNestedInput
     godProgress?: BruteGodProgressUncheckedUpdateManyWithoutBruteNestedInput
@@ -132209,6 +134407,7 @@ export namespace Prisma {
     resets?: IntFieldUpdateOperationsInput | number
     user?: UserUpdateOneWithoutBrutesNestedInput
     brutePets?: BrutePetUpdateManyWithoutBruteNestedInput
+    skillProgress?: BruteSkillProgressUpdateManyWithoutBruteNestedInput
     weaponItems?: BruteWeaponItemUpdateManyWithoutBruteNestedInput
     equipmentItems?: BruteEquipmentItemUpdateManyWithoutBruteNestedInput
     godProgress?: BruteGodProgressUpdateManyWithoutBruteNestedInput
@@ -132324,6 +134523,7 @@ export namespace Prisma {
     resets?: IntFieldUpdateOperationsInput | number
     clanRoleId?: NullableStringFieldUpdateOperationsInput | string | null
     brutePets?: BrutePetUncheckedUpdateManyWithoutBruteNestedInput
+    skillProgress?: BruteSkillProgressUncheckedUpdateManyWithoutBruteNestedInput
     weaponItems?: BruteWeaponItemUncheckedUpdateManyWithoutBruteNestedInput
     equipmentItems?: BruteEquipmentItemUncheckedUpdateManyWithoutBruteNestedInput
     godProgress?: BruteGodProgressUncheckedUpdateManyWithoutBruteNestedInput
@@ -132580,6 +134780,7 @@ export namespace Prisma {
     resets?: IntFieldUpdateOperationsInput | number
     user?: UserUpdateOneWithoutBrutesNestedInput
     brutePets?: BrutePetUpdateManyWithoutBruteNestedInput
+    skillProgress?: BruteSkillProgressUpdateManyWithoutBruteNestedInput
     weaponItems?: BruteWeaponItemUpdateManyWithoutBruteNestedInput
     equipmentItems?: BruteEquipmentItemUpdateManyWithoutBruteNestedInput
     godProgress?: BruteGodProgressUpdateManyWithoutBruteNestedInput
@@ -132694,6 +134895,7 @@ export namespace Prisma {
     resets?: IntFieldUpdateOperationsInput | number
     clanRoleId?: NullableStringFieldUpdateOperationsInput | string | null
     brutePets?: BrutePetUncheckedUpdateManyWithoutBruteNestedInput
+    skillProgress?: BruteSkillProgressUncheckedUpdateManyWithoutBruteNestedInput
     weaponItems?: BruteWeaponItemUncheckedUpdateManyWithoutBruteNestedInput
     equipmentItems?: BruteEquipmentItemUncheckedUpdateManyWithoutBruteNestedInput
     godProgress?: BruteGodProgressUncheckedUpdateManyWithoutBruteNestedInput
@@ -132950,6 +135152,7 @@ export namespace Prisma {
     resets?: IntFieldUpdateOperationsInput | number
     user?: UserUpdateOneWithoutBrutesNestedInput
     brutePets?: BrutePetUpdateManyWithoutBruteNestedInput
+    skillProgress?: BruteSkillProgressUpdateManyWithoutBruteNestedInput
     weaponItems?: BruteWeaponItemUpdateManyWithoutBruteNestedInput
     equipmentItems?: BruteEquipmentItemUpdateManyWithoutBruteNestedInput
     godProgress?: BruteGodProgressUpdateManyWithoutBruteNestedInput
@@ -133064,6 +135267,7 @@ export namespace Prisma {
     eventId?: NullableStringFieldUpdateOperationsInput | string | null
     resets?: IntFieldUpdateOperationsInput | number
     brutePets?: BrutePetUncheckedUpdateManyWithoutBruteNestedInput
+    skillProgress?: BruteSkillProgressUncheckedUpdateManyWithoutBruteNestedInput
     weaponItems?: BruteWeaponItemUncheckedUpdateManyWithoutBruteNestedInput
     equipmentItems?: BruteEquipmentItemUncheckedUpdateManyWithoutBruteNestedInput
     godProgress?: BruteGodProgressUncheckedUpdateManyWithoutBruteNestedInput

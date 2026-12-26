@@ -282,6 +282,14 @@ exports.Prisma.BrutePetScalarFieldEnum = {
   stars: 'stars'
 };
 
+exports.Prisma.BruteSkillProgressScalarFieldEnum = {
+  id: 'id',
+  bruteId: 'bruteId',
+  skill: 'skill',
+  level: 'level',
+  updatedAt: 'updatedAt'
+};
+
 exports.Prisma.BruteStartingStatsScalarFieldEnum = {
   id: 'id',
   hp: 'hp',
@@ -1271,6 +1279,7 @@ exports.Prisma.ModelName = {
   UserLog: 'UserLog',
   Brute: 'Brute',
   BrutePet: 'BrutePet',
+  BruteSkillProgress: 'BruteSkillProgress',
   BruteStartingStats: 'BruteStartingStats',
   UnlockedColors: 'UnlockedColors',
   Fight: 'Fight',

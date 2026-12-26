@@ -6,6 +6,8 @@ import {
 } from '../types.js';
 import {
   type BruteGodProgressDTO,
+  type BruteSkillProgressDTO,
+  clampSkillLevel,
   computePantheonBruteStats,
   type PantheonBaseStatsSnapshot,
   type PantheonEquipmentStatInput,
@@ -91,6 +93,18 @@ export const getCalculatedBrute = <T extends Pick<Brute, 'id' | 'weapons' | 'ski
   // Skills
   for (const skill of brute.skills) {
     calculatedBrute.skills[skill] = (calculatedBrute.skills[skill] ?? 0) + 1;
+  }
+
+  const skillProgressRows = (brute as {
+    skillProgress?: readonly BruteSkillProgressDTO[] | null;
+  }).skillProgress;
+
+  if (skillProgressRows) {
+    for (const row of skillProgressRows) {
+      const current = calculatedBrute.skills[row.skill] ?? 0;
+
+      calculatedBrute.skills[row.skill] = clampSkillLevel(Math.max(current, row.level));
+    }
   }
 
   const randomSkill = getTempSkill(brute, modifiers);
@@ -237,13 +251,14 @@ export const getPetsList = (brute: Pick<CalculatedBrute, 'pets'>) => {
   return pets;
 };
 
-export const getBruteToSave = <T extends Pick<CalculatedBrute, 'weapons' | 'skills' | 'pets' | 'pantheonBaseStats' | 'equipmentItems' | 'weaponItems'>>(
+export const getBruteToSave = <T extends Pick<CalculatedBrute, 'weapons' | 'skills' | 'pets' | 'pantheonBaseStats' | 'equipmentItems' | 'weaponItems' | 'skillProgress'>>(
   brute: T,
 ) => {
   const {
     pantheonBaseStats,
     equipmentItems: _equipmentItems,
     weaponItems: _weaponItems,
+    skillProgress: _skillProgress,
     ...rest
   } = brute;
 
@@ -252,7 +267,7 @@ export const getBruteToSave = <T extends Pick<CalculatedBrute, 'weapons' | 'skil
     weapons: getWeaponsList(brute),
     skills: getSkillsList(brute),
     pets: getPetsList(brute),
-  } as Omit<T, 'weapons' | 'skills' | 'pets' | 'pantheonBaseStats' | 'equipmentItems' | 'weaponItems'> & Pick<Brute, 'weapons' | 'skills' | 'pets'>;
+  } as Omit<T, 'weapons' | 'skills' | 'pets' | 'pantheonBaseStats' | 'equipmentItems' | 'weaponItems' | 'skillProgress'> & Pick<Brute, 'weapons' | 'skills' | 'pets'>;
 
   if (pantheonBaseStats) {
     Object.assign(bruteToSave, pantheonBaseStats);

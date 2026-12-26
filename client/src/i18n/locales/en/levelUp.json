@@ -5,6 +5,6 @@
   "chooseOneOfTheFollowingBonuses": "Choose one of the following bonuses",
   "maxTierReached": "Maximum tier reached",
   "weaponUpgrade": "Weapon upgrade",
-  "skillUpgrade": "Skill upgrade",
+  "skillUpgrade": "Upgrade Skill (Lv. {{level}}/{{max}})",
   "petUpgrade": "Pet upgrade"
 }

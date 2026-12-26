@@ -26,7 +26,10 @@ import {
 import { DetailedFighter } from './generateFight.js';
 import { filterWeaponsToBelt, normalizeWeaponBelt } from '../../pantheon/weaponBelt.js';
 import { applyPetLevelScaling, selectPetsForMode } from '../../pantheon/petReform.js';
-import { applyPackLeaderToPet } from '../../pantheon/combatSkills.js';
+import {
+  applyPackLeaderToPet,
+  applyPantheonExtraSkillScaling,
+} from '../../pantheon/combatSkills.js';
 import {
   applyDivinePreCombatToBrute,
   applyDivinePreCombatToPet,
@@ -323,6 +326,7 @@ export const getFighters = ({
       handleSkills(chaos, fighter);
 
       if (pantheon?.enabled) {
+        applyPantheonExtraSkillScaling(fighter);
         applyDivinePreCombatToBrute(fighter, pantheon.godsByBruteId?.[brute.id]);
         applyTitlePreCombatToBrute(fighter, pantheon.titlesByBruteId?.[brute.id]);
       }

@@ -289,6 +289,12 @@ export const Brutes = {
               stars: true,
             },
           },
+          skillProgress: {
+            select: {
+              skill: true,
+              level: true,
+            },
+          },
           godProgress: {
             select: {
               god: true,

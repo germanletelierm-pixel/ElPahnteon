@@ -1,10 +1,86 @@
-import { ExtraTieredSkillData, StepType } from '@labrute/core';
+import {
+  ExtraTieredSkillData,
+  getPantheonExtraSkillBonus,
+  getStoneSkinCritReduction,
+  getVenomBladePoisonPct,
+  PANTHEON_MAX_ARMOR_CAP,
+  PANTHEON_MAX_BLOCK_CAP,
+  PANTHEON_MAX_EVASION_CAP,
+  StepType,
+} from '@labrute/core';
 import { SkillName } from '@labrute/prisma';
 import type { DetailedFight, DetailedFighter } from '../utils/fight/generateFight.js';
 
-const STONE_SKIN_CRIT_CHANCE_REDUCTION = 0.15;
-const STONE_SKIN_CRIT_DAMAGE_REDUCTION = [0.25, 0.32, 0.4] as const;
 const VENOM_BLADE_POISON_PCT = 0.04;
+
+/**
+ * Applies Pantheon-only Lv 2/3 scaling for skills that originally had flat boolean effects.
+ * Called strictly inside `if (pantheon?.enabled)` so legacy golden hashes stay unchanged.
+ */
+export const applyPantheonExtraSkillScaling = (fighter: DetailedFighter): void => {
+  for (const skill of Object.values(fighter.skills)) {
+    if (!skill) {
+      continue;
+    }
+
+    const bonus = getPantheonExtraSkillBonus(skill.name, skill.tier);
+
+    if (!bonus) {
+      continue;
+    }
+
+    if (bonus.blockPct) {
+      fighter.block = Math.min(PANTHEON_MAX_BLOCK_CAP, fighter.block + (bonus.blockPct / 100));
+    }
+
+    if (bonus.counterPct) {
+      fighter.counter += bonus.counterPct / 100;
+    }
+
+    if (bonus.reversalPct) {
+      fighter.reversal += bonus.reversalPct / 100;
+    }
+
+    if (bonus.comboPct) {
+      fighter.combo += bonus.comboPct / 100;
+    }
+
+    if (bonus.evasionPct) {
+      fighter.evasion = Math.min(
+        PANTHEON_MAX_EVASION_CAP,
+        fighter.evasion + (bonus.evasionPct / 100),
+      );
+    }
+
+    if (bonus.initiativeFlat) {
+      fighter.initiative -= bonus.initiativeFlat / 100;
+    }
+
+    if (bonus.armorPct) {
+      fighter.armor = Math.min(PANTHEON_MAX_ARMOR_CAP, fighter.armor + (bonus.armorPct / 100));
+    }
+
+    if (bonus.accuracyPct) {
+      fighter.accuracy += bonus.accuracyPct / 100;
+    }
+
+    if (bonus.deflectPct) {
+      fighter.deflect += bonus.deflectPct / 100;
+    }
+
+    if (bonus.disarmPct) {
+      fighter.disarm += bonus.disarmPct / 100;
+    }
+
+    if (bonus.weaponGripPct) {
+      fighter.weaponGrip += bonus.weaponGripPct / 100;
+    }
+
+    if (bonus.healingPct) {
+      fighter.pantheonHealingBonusPct = (fighter.pantheonHealingBonusPct ?? 0) + bonus.healingPct;
+    }
+  }
+};
 
 export const applyPackLeaderToPet = (
   owner: DetailedFighter,
@@ -34,11 +110,15 @@ export const adjustCriticalChanceForPantheonSkills = (
   baseCritChance: number,
   opponent: DetailedFighter,
 ): number => {
-  if (!opponent.skills[SkillName.stoneSkin]) {
+  const stoneSkin = opponent.skills[SkillName.stoneSkin];
+
+  if (!stoneSkin) {
     return baseCritChance;
   }
 
-  return Math.max(0, baseCritChance - STONE_SKIN_CRIT_CHANCE_REDUCTION);
+  const { critChanceReduction } = getStoneSkinCritReduction(stoneSkin.tier);
+
+  return Math.max(0, baseCritChance - critChanceReduction);
 };
 
 export const applyPantheonSkillDamageModifiers = ({
@@ -67,9 +147,9 @@ export const applyPantheonSkillDamageModifiers = ({
   const stoneSkin = opponent.skills[SkillName.stoneSkin];
 
   if (stoneSkin && criticalHit) {
-    const reduction = STONE_SKIN_CRIT_DAMAGE_REDUCTION[stoneSkin.tier - 1] ?? 0.25;
+    const { critDamageReduction } = getStoneSkinCritReduction(stoneSkin.tier);
 
-    result = Math.floor(result * (1 - reduction));
+    result = Math.floor(result * (1 - critDamageReduction));
   }
 
   // Iron Will: damage taken reduction when below 40% HP.
@@ -135,10 +215,11 @@ export const applyPantheonSkillOnHitEffects = ({
     && opponent.hp > 0
   ) {
     const turns = ExtraTieredSkillData[SkillName.venomBlade]?.[venomBlade.tier - 1] ?? 2;
+    const poisonPct = getVenomBladePoisonPct(venomBlade.tier);
 
     opponent.pantheonPoisonTurns = Math.max(opponent.pantheonPoisonTurns ?? 0, turns);
     opponent.pantheonPoisonSource = fighter.index;
-    opponent.pantheonPoisonPct = Math.max(opponent.pantheonPoisonPct ?? 0, VENOM_BLADE_POISON_PCT);
+    opponent.pantheonPoisonPct = Math.max(opponent.pantheonPoisonPct ?? 0, poisonPct);
   }
 };
 

@@ -576,6 +576,26 @@ export const PantheonLevelUp = {
 
           updatedBruteData = regularData;
 
+          if (chosenOption.type === DestinyChoiceType.skill && chosenOption.skill) {
+            const upgradedSkill = chosenOption.skill;
+            const nextSkillLevel = Math.min(3, (bruteSkills[upgradedSkill] ?? 0) + 1);
+
+            await traced('pantheon.levelUp.upsertSkillProgress', () => tx.bruteSkillProgress.upsert({
+              where: {
+                bruteId_skill: {
+                  bruteId: brute.id,
+                  skill: upgradedSkill,
+                },
+              },
+              update: { level: nextSkillLevel },
+              create: {
+                bruteId: brute.id,
+                skill: upgradedSkill,
+                level: nextSkillLevel,
+              },
+            }));
+          }
+
           if (chosenOption.type === DestinyChoiceType.pet && chosenOption.pet) {
             const unlockedPet = chosenOption.pet;
 
@@ -633,6 +653,12 @@ export const PantheonLevelUp = {
                 level: true,
                 xp: true,
                 stars: true,
+              },
+            },
+            skillProgress: {
+              select: {
+                skill: true,
+                level: true,
               },
             },
             godProgress: {

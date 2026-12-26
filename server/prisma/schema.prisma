@@ -348,6 +348,7 @@ model Brute {
   skills                       SkillName[]             @default([])
   pets                         PetName[]               @default([])
   brutePets                    BrutePet[]
+  skillProgress                BruteSkillProgress[]
   weaponItems                  BruteWeaponItem[]
   equipmentItems               BruteEquipmentItem[]
   activeGod                    GodName?
@@ -463,6 +464,18 @@ model BrutePet {
   stars   Int     @default(1)
 
   @@unique([bruteId, pet])
+  @@index([bruteId])
+}
+
+model BruteSkillProgress {
+  id        String    @id @unique @default(dbgenerated("uuid_generate_v4()")) @db.Uuid
+  brute     Brute     @relation(fields: [bruteId], references: [id], onDelete: Cascade)
+  bruteId   String    @db.Uuid
+  skill     SkillName
+  level     Int       @default(1)
+  updatedAt DateTime  @updatedAt @db.Timestamptz()
+
+  @@unique([bruteId, skill])
   @@index([bruteId])
 }
 
