@@ -344,13 +344,14 @@ export const ArenaView = () => {
                               alt={oppDivision.id}
                               sx={{
                                 position: 'absolute',
-                                top: 2,
-                                right: 2,
-                                width: 30,
-                                height: 30,
+                                top: -10,
+                                right: -10,
+                                zIndex: 3,
+                                width: 32,
+                                height: 32,
                                 objectFit: 'contain',
                                 pointerEvents: 'none',
-                                filter: 'drop-shadow(0 2px 3px rgba(0,0,0,0.45))',
+                                filter: 'drop-shadow(0 2px 4px rgba(0,0,0,0.5))',
                               }}
                             />
                           </Box>
