@@ -394,31 +394,60 @@ const drawAuraParticles = (
   baseHeight: number,
   shining: boolean,
 ): void => {
-  const count = shining ? 8 : 6;
-  const maxRise = Math.max(48, baseHeight * 0.96);
+  const count = shining ? 10 : 8;
+  const maxRise = Math.max(54, baseHeight * 1.04);
 
   graphic.clear();
 
   // Persistent god-specific backdrop shape behind original Brute sprite.
   if (style.motif === 'sunbeams') {
-    graphic.circle(0, -baseHeight * 0.62, shining ? 30 : 25).stroke({
+    const cx = 0;
+    const cy = -baseHeight * 0.62;
+    const outerR = shining ? 34 : 29;
+
+    graphic.circle(cx, cy, outerR).stroke({
       color: 0xfff8e1,
-      width: 2.4,
-      alpha: 0.52 + (0.14 * Math.sin(elapsed * 3.1)),
+      width: 2.6,
+      alpha: 0.58 + (0.14 * Math.sin(elapsed * 3.1)),
     });
+
+    for (let r = 0; r < 12; r += 1) {
+      const rayAngle = (elapsed * 0.6) + ((r * Math.PI) / 6);
+      const len = r % 2 === 0 ? outerR + 10 : outerR + 4;
+
+      const innerR = outerR - 6;
+
+      graphic.moveTo(cx + (Math.cos(rayAngle) * innerR), cy + (Math.sin(rayAngle) * innerR))
+        .lineTo(cx + (Math.cos(rayAngle) * len), cy + (Math.sin(rayAngle) * len))
+        .stroke({
+          color: r % 2 === 0 ? 0xffd54f : 0xfff8e1,
+          width: r % 2 === 0 ? 2.2 : 1.3,
+          alpha: 0.6,
+        });
+    }
   } else if (style.motif === 'aegis') {
-    drawHexagon(graphic, 0, -baseHeight * 0.5, shining ? 34 : 29, elapsed * 0.9);
+    drawHexagon(graphic, 0, -baseHeight * 0.5, shining ? 38 : 32, elapsed * 0.9);
     graphic.stroke({
       color: style.primary,
-      width: 2.2,
-      alpha: 0.65,
+      width: 2.6,
+      alpha: 0.72,
     });
-    drawHexagon(graphic, 0, -baseHeight * 0.5, shining ? 26 : 22, -elapsed * 1.1);
+    drawHexagon(graphic, 0, -baseHeight * 0.5, shining ? 29 : 24, -elapsed * 1.15);
     graphic.stroke({
       color: style.secondary,
-      width: 1.5,
-      alpha: 0.55,
+      width: 1.8,
+      alpha: 0.65,
     });
+  } else if (style.motif === 'leaves') {
+    graphic.moveTo(-26, -2)
+      .quadraticCurveTo(-14, -12, -2, -2)
+      .moveTo(26, -2)
+      .quadraticCurveTo(14, -12, 2, -2)
+      .stroke({
+        color: 0x8d6e63,
+        width: 2.6,
+        alpha: 0.72,
+      });
   }
 
   for (let i = 0; i < count; i += 1) {

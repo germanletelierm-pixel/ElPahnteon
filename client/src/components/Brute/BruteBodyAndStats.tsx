@@ -35,24 +35,24 @@ export const BruteBodyAndStats = ({
       justifyContent={isMd ? 'center' : 'space-between'}
       {...rest}
     >
-      {/* BRUTE INSIDE FRAMED ARENA/TEMPLE PEDESTAL */}
+      {/* BRUTE INSIDE FRAMED ARENA/TEMPLE PEDESTAL (full-body, zero head clipping) */}
       <Box
         flexGrow={centered ? 0 : 1}
         display="flex"
         justifyContent="center"
         sx={{
-          minWidth: 118,
+          minWidth: 126,
           mt: 1,
         }}
       >
         <Box
           sx={{
             position: 'relative',
-            width: 118,
-            minHeight: 138,
+            width: 126,
+            minHeight: 204,
             px: 1,
-            pt: 1,
-            pb: 1.25,
+            pt: 2.5,
+            pb: 1.5,
             display: 'flex',
             alignItems: 'flex-end',
             justifyContent: 'center',
@@ -60,8 +60,8 @@ export const BruteBodyAndStats = ({
             border: '3px solid #5C3A21',
             outline: '1px solid #C49A45',
             overflow: 'hidden',
-            background: 'radial-gradient(circle at 50% 58%, #463222 0%, #271B12 68%, #150E09 100%)',
-            boxShadow: 'inset 0 0 18px rgba(0, 0, 0, 0.72), 0 4px 10px rgba(43, 24, 14, 0.30)',
+            background: 'radial-gradient(circle at 50% 58%, #4A3524 0%, #271B12 68%, #150E09 100%)',
+            boxShadow: 'inset 0 0 20px rgba(0, 0, 0, 0.72), 0 4px 10px rgba(43, 24, 14, 0.30)',
           }}
         >
           {/* Arena stone/sand floor ellipse */}
@@ -72,11 +72,11 @@ export const BruteBodyAndStats = ({
               bottom: 8,
               left: '50%',
               transform: 'translateX(-50%)',
-              width: 94,
+              width: 102,
               height: 24,
               borderRadius: '50%',
-              background: 'radial-gradient(ellipse, #6B4D30 0%, #3E2A19 65%, rgba(21,14,9,0) 100%)',
-              border: '1px solid rgba(196, 154, 69, 0.25)',
+              background: 'radial-gradient(ellipse, #7A5838 0%, #3E2A19 65%, rgba(21,14,9,0) 100%)',
+              border: '1px solid rgba(196, 154, 69, 0.32)',
               zIndex: 0,
             }}
           />
@@ -88,7 +88,7 @@ export const BruteBodyAndStats = ({
             sx={{
               position: 'relative',
               zIndex: 2,
-              width: 84,
+              width: 74,
               mx: 'auto',
             }}
           >

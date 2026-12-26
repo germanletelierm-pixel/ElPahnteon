@@ -247,33 +247,36 @@ export const PantheonAurasTab = ({
                 />
               </Stack>
 
-              {/* Dark Temple/Arena live Aura preview */}
+              {/* Dark Temple/Arena live Aura preview (full-body, zero head clipping) */}
               <Box
                 sx={{
                   position: 'relative',
-                  height: 150,
+                  height: 224,
+                  minHeight: 224,
+                  pt: 3,
+                  pb: 1.75,
                   borderRadius: '10px',
                   border: `2.5px solid ${isEquipped ? auraDef.accentColor : PANTHEON_COLORS.wood}`,
                   overflow: 'hidden',
                   display: 'flex',
                   alignItems: 'flex-end',
                   justifyContent: 'center',
-                  pb: 1.25,
-                  background: 'radial-gradient(circle at 50% 58%, #433020 0%, #241810 68%, #130C07 100%)',
-                  boxShadow: 'inset 0 0 18px rgba(0, 0, 0, 0.72)',
+                  background: 'radial-gradient(circle at 50% 58%, #4A3524 0%, #241810 68%, #130C07 100%)',
+                  boxShadow: 'inset 0 0 22px rgba(0, 0, 0, 0.74)',
                 }}
               >
                 <Box
                   aria-hidden="true"
                   sx={{
                     position: 'absolute',
-                    bottom: 8,
+                    bottom: 10,
                     left: '50%',
                     transform: 'translateX(-50%)',
-                    width: 108,
+                    width: 112,
                     height: 26,
                     borderRadius: '50%',
-                    background: 'radial-gradient(ellipse, #6B4D30 0%, #3E2A19 65%, rgba(19,12,7,0) 100%)',
+                    background: 'radial-gradient(ellipse, #7A5838 0%, #3E2A19 65%, rgba(19,12,7,0) 100%)',
+                    border: '1px solid rgba(196, 154, 69, 0.35)',
                     zIndex: 0,
                   }}
                 />
@@ -283,7 +286,7 @@ export const PantheonAurasTab = ({
                     sx={{
                       position: 'relative',
                       zIndex: 2,
-                      width: 82,
+                      width: 74,
                     }}
                   >
                     <BruteRender brute={brute} />
@@ -296,8 +299,8 @@ export const PantheonAurasTab = ({
                     sx={{
                       position: 'relative',
                       zIndex: 2,
-                      width: 96,
-                      height: 96,
+                      width: 104,
+                      height: 104,
                       objectFit: 'contain',
                     }}
                   />
