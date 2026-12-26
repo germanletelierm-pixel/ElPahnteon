@@ -683,6 +683,7 @@
   "pantheon.gods.fallenGodRitual": "Ritual de Recuperación: {{wins}}/{{required}} victorias en Arena",
   "pantheon.gods.supremeIntro": "Al alcanzar el Nivel 1000 y completar tus 2 Dioses (40/40), elige 1 de las Habilidades Supremas de esos Dioses para activar la Armadura Divina Brillante.",
   "pantheon.gods.twoGodCapNotice": "Límite alcanzado: máximo {{max}} Dioses por Bruto.",
+  "pantheon.gods.chooseSecondGodBanner": "1.º Dios completado (20/20) — Elige un 2.º medallón de Dios para iniciar tu segunda rama.",
   "pantheon.gods.supremeEquip": "Ascender / Equipar Suprema",
   "pantheon.gods.supremeEquipped": "Suprema Equipada",
   "pantheon.gods.selectedSuccess": "Has consagrado tu camino a {{god}}.",

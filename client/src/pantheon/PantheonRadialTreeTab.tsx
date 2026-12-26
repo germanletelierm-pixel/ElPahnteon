@@ -27,14 +27,14 @@ import { useTranslation } from 'react-i18next';
 import { PantheonGodSeal } from './PantheonGodEmblems';
 import { PANTHEON_COLORS, PANTHEON_UI } from './pantheonUiTheme';
 
-const CANVAS_SIZE = 1120;
+const CANVAS_SIZE = 1380;
 const CENTER = CANVAS_SIZE / 2;
 const CENTER_RING_RADIUS = 104;
-const TREE_INNER_RADIUS = 148;
-const TREE_SPAN = 310;
-const PORTRAIT_RADIUS = 468;
+const TREE_INNER_RADIUS = 152;
+const TREE_SPAN = 330;
+const PORTRAIT_RADIUS = 602;
 
-const MIN_ZOOM = 0.55;
+const MIN_ZOOM = 0.48;
 const MAX_ZOOM = 2.0;
 
 const degToRad = (deg: number) => (deg * Math.PI) / 180;
@@ -42,7 +42,7 @@ const degToRad = (deg: number) => (deg * Math.PI) / 180;
 const getNodePosition = (god: GodName, node: PantheonGodNodeDefinition) => {
   const sectorAngle = PANTHEON_GOD_SECTOR_ANGLES_DEG[god];
   const angleRad = degToRad(sectorAngle + node.angleOffsetDeg);
-  const norm = Math.max(0, Math.min(1, (node.radiusNorm - 0.30) / 0.63));
+  const norm = Math.max(0, Math.min(1, (node.radiusNorm - 0.30) / 0.66));
   const radius = TREE_INNER_RADIUS + (norm * TREE_SPAN);
 
   return {
@@ -127,7 +127,7 @@ export const PantheonRadialTreeTab = ({
     originY: 0,
   });
 
-  const [zoom, setZoom] = useState(0.78);
+  const [zoom, setZoom] = useState(0.68);
 
   const [pan, setPan] = useState({
     x: 0,
@@ -287,7 +287,7 @@ export const PantheonRadialTreeTab = ({
   }, []);
 
   const resetView = useCallback(() => {
-    setZoom(0.78);
+    setZoom(0.68);
     setPan({
       x: 0,
       y: 0,
@@ -308,6 +308,33 @@ export const PantheonRadialTreeTab = ({
       firstAvailable?.id ?? def.nodes[def.nodes.length - 1]?.id ?? null,
     );
   }, [unlockedByGod]);
+
+  const promptSecondGod = isOwner
+    && state.unlocked
+    && completedGods.size === 1
+    && !state.hasIncompleteActiveGod
+    && state.availableDivinePoints > 0;
+
+  React.useEffect(() => {
+    const def = PANTHEON_GODS_CATALOG[selectedGod];
+    const unlocked = unlockedByGod[selectedGod];
+
+    if (selectedNodeId && !unlocked.has(selectedNodeId)) {
+      const stillValid = def.nodes.some((n) => n.id === selectedNodeId);
+
+      if (stillValid) {
+        return;
+      }
+    }
+
+    const nextAvailable = def.nodes.find(
+      (n) => canUnlockGodNode(selectedGod, Array.from(unlocked), n.id).ok,
+    );
+
+    if (nextAvailable && nextAvailable.id !== selectedNodeId) {
+      setSelectedNodeId(nextAvailable.id);
+    }
+  }, [selectedGod, selectedNodeId, unlockedByGod]);
 
   const activeSupreme = findSupremeSkillById(state.supremeSkill);
 
@@ -392,7 +419,7 @@ export const PantheonRadialTreeTab = ({
             <circle
               cx={CENTER}
               cy={CENTER}
-              r={525}
+              r={664}
               fill="#2B231C"
               stroke="#7A5C38"
               strokeWidth={10}
@@ -400,7 +427,7 @@ export const PantheonRadialTreeTab = ({
             <circle
               cx={CENTER}
               cy={CENTER}
-              r={492}
+              r={628}
               fill="#332921"
               stroke="#5A4329"
               strokeWidth={3}
@@ -408,7 +435,7 @@ export const PantheonRadialTreeTab = ({
             <circle
               cx={CENTER}
               cy={CENTER}
-              r={375}
+              r={482}
               fill="none"
               stroke="#7A5C38"
               strokeWidth={2.5}
@@ -417,7 +444,7 @@ export const PantheonRadialTreeTab = ({
             <circle
               cx={CENTER}
               cy={CENTER}
-              r={262}
+              r={324}
               fill="none"
               stroke="#7A5C38"
               strokeWidth={2.5}
@@ -426,7 +453,7 @@ export const PantheonRadialTreeTab = ({
             <circle
               cx={CENTER}
               cy={CENTER}
-              r={154}
+              r={156}
               fill="none"
               stroke="#7A5C38"
               strokeWidth={3}
@@ -446,8 +473,8 @@ export const PantheonRadialTreeTab = ({
               const angle = degToRad(PANTHEON_GOD_SECTOR_ANGLES_DEG[god] + 25.714);
               const x1 = CENTER + (Math.cos(angle) * (CENTER_RING_RADIUS + 14));
               const y1 = CENTER + (Math.sin(angle) * (CENTER_RING_RADIUS + 14));
-              const x2 = CENTER + (Math.cos(angle) * 490);
-              const y2 = CENTER + (Math.sin(angle) * 490);
+              const x2 = CENTER + (Math.cos(angle) * 625);
+              const y2 = CENTER + (Math.sin(angle) * 625);
 
               return (
                 <line
@@ -685,6 +712,10 @@ export const PantheonRadialTreeTab = ({
                     setSelectedGod(god);
                     setSelectedNodeId(node.id);
                     setShowSupremePanel(false);
+
+                    if (isOwner && !busy && unlockCheck.ok) {
+                      onUpgradeNode(node.id);
+                    }
                   }}
                   sx={{
                     position: 'absolute',
@@ -752,12 +783,15 @@ export const PantheonRadialTreeTab = ({
             const completed = lvl >= PANTHEON_GOD_MAX_TREE_LEVEL;
             const active = state.activeGod === god;
             const isSelected = selectedGod === god;
-            const portraitSize = 114;
+            const portraitSize = 112;
             const blockedByCap = isGodBlockedByCap(god);
+            const eligibleForSecondGod = promptSecondGod && !completed && !blockedByCap;
             let portraitGlow = 'drop-shadow(0 6px 14px rgba(0,0,0,0.7))';
 
             if (completed) {
               portraitGlow = 'drop-shadow(0 0 14px rgba(255,215,0,0.85)) drop-shadow(0 6px 12px rgba(0,0,0,0.7))';
+            } else if (eligibleForSecondGod) {
+              portraitGlow = 'drop-shadow(0 0 18px rgba(255,215,0,0.95)) drop-shadow(0 6px 12px rgba(0,0,0,0.7))';
             } else if (active || isSelected) {
               portraitGlow = `drop-shadow(0 0 12px ${def.accentColor}) drop-shadow(0 6px 12px rgba(0,0,0,0.7))`;
             } else if (blockedByCap) {
@@ -790,6 +824,14 @@ export const PantheonRadialTreeTab = ({
                   cursor: 'pointer',
                   zIndex: isSelected ? 8 : 4,
                   transition: 'transform 140ms ease',
+                  ...(eligibleForSecondGod ? {
+                    animation: 'pantheonSecondGodPulse 1.7s ease-in-out infinite',
+                    '@keyframes pantheonSecondGodPulse': {
+                      '0%': { transform: 'scale(1)' },
+                      '50%': { transform: 'scale(1.06)' },
+                      '100%': { transform: 'scale(1)' },
+                    },
+                  } : {}),
                   '&:hover': { transform: 'scale(1.07)' },
                 }}
               >
@@ -904,6 +946,35 @@ export const PantheonRadialTreeTab = ({
             <PanTool sx={{ fontSize: 18 }} />
           </Button>
         </Stack>
+
+        {/* Prompt Banner when 1st God is completed at 20/20 */}
+        {promptSecondGod && (
+          <Box
+            data-radial-interactive="true"
+            sx={{
+              position: 'absolute',
+              top: 14,
+              right: 14,
+              zIndex: 14,
+              px: 1.5,
+              py: 0.9,
+              borderRadius: 1.5,
+              bgcolor: '#3E2723',
+              border: '2px solid #FFD54F',
+              boxShadow: '0 0 16px rgba(255, 213, 79, 0.45)',
+              maxWidth: 320,
+            }}
+          >
+            <Typography sx={{
+              color: '#FFD54F',
+              fontWeight: 900,
+              fontSize: 12.5,
+              lineHeight: 1.3,
+            }}>
+              {t('pantheon.gods.chooseSecondGodBanner')}
+            </Typography>
+          </Box>
+        )}
 
         {/* Single Lightweight Parchment Hover Card (avoids 147 Popper instances inside zoom) */}
         {hoverCard && (() => {

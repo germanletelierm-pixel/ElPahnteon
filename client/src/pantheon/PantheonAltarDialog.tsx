@@ -91,6 +91,7 @@ export const PantheonAltarDialog = ({
   const [state, setState] = useState<PantheonGodsStateResponse | null>(null);
   const [loading, setLoading] = useState(false);
   const [busy, setBusy] = useState(false);
+  const upgradingNodeIdRef = useRef<string | null>(null);
   const onUpdatedRef = useRef(onUpdated);
 
   onUpdatedRef.current = onUpdated;
@@ -139,20 +140,99 @@ export const PantheonAltarDialog = ({
   }, [Alert, Server.Pantheon, bruteName, t]);
 
   const handleUpgradeNode = useCallback(async (nodeId: string) => {
-    setBusy(true);
+    if (upgradingNodeIdRef.current === nodeId) {
+      return;
+    }
+
+    const previousState = state;
+
+    upgradingNodeIdRef.current = nodeId;
+
+    // Optimistic socket illumination so consecutive node clicks feel instant.
+    if (previousState?.activeGod && previousState.availableDivinePoints > 0) {
+      const targetGod = previousState.activeGod;
+
+      setState((prev) => {
+        if (!prev || prev.activeGod !== targetGod) {
+          return prev;
+        }
+
+        const existingRow = prev.progress.find((r) => r.god === targetGod);
+
+        const nextUnlocked = existingRow?.unlockedNodeIds
+          ? [...existingRow.unlockedNodeIds]
+          : [];
+
+        if (nextUnlocked.includes(nodeId)) {
+          return prev;
+        }
+
+        nextUnlocked.push(nodeId);
+        const nextLevel = Math.min(PANTHEON_GOD_MAX_TREE_LEVEL, nextUnlocked.length);
+
+        const nextProgress = existingRow
+          ? prev.progress.map((r) => (r.god === targetGod
+            ? {
+              ...r,
+              level: nextLevel,
+              unlockedNodeIds: nextUnlocked,
+            }
+            : r))
+          : [
+            ...prev.progress,
+            {
+              god: targetGod,
+              level: nextLevel,
+              unlockedNodeIds: nextUnlocked,
+              completedAt: null,
+              order: prev.progress.length + 1,
+            },
+          ];
+
+        const spentDivinePoints = prev.spentDivinePoints + 1;
+
+        const completedGodsCount = nextProgress.filter(
+          (r) => r.level >= PANTHEON_GOD_MAX_TREE_LEVEL,
+        ).length;
+
+        const hasIncompleteActiveGod = nextLevel < PANTHEON_GOD_MAX_TREE_LEVEL;
+
+        return {
+          ...prev,
+          progress: nextProgress,
+          spentDivinePoints,
+          totalNodesCompleted: spentDivinePoints,
+          availableDivinePoints: Math.max(0, prev.availableDivinePoints - 1),
+          completedGodsCount,
+          hasIncompleteActiveGod,
+        };
+      });
+    }
 
     try {
       const updated = await Server.Pantheon.upgradeGod(bruteName, nodeId);
 
       setState(updated);
       onUpdatedRef.current(updated);
-      Alert.open('success', t('pantheon.gods.upgradedSuccess'));
+
+      const justCompletedGod = Boolean(
+        previousState
+        && updated.completedGodsCount > previousState.completedGodsCount,
+      );
+
+      if (justCompletedGod) {
+        Alert.open('success', t('pantheon.gods.upgradedSuccess'));
+      }
     } catch (error) {
+      if (previousState) {
+        setState(previousState);
+      }
+
       catchError(Alert, error);
     } finally {
-      setBusy(false);
+      upgradingNodeIdRef.current = null;
     }
-  }, [Alert, Server.Pantheon, bruteName, t]);
+  }, [Alert, Server.Pantheon, bruteName, state, t]);
 
   const handleChooseSupreme = useCallback(async (supremeSkillId: string) => {
     setBusy(true);

@@ -503,7 +503,7 @@ const NODE_LAYOUT_SPECS: readonly NodeLayoutSpec[] = [
     kind: 'minor',
     branch: 'A',
     angleOffsetDeg: -10.5,
-    radiusNorm: 0.79,
+    radiusNorm: 0.75,
     edges: ['m14'],
   },
   {
@@ -512,7 +512,7 @@ const NODE_LAYOUT_SPECS: readonly NodeLayoutSpec[] = [
     kind: 'notable',
     branch: 'A',
     angleOffsetDeg: -10.0,
-    radiusNorm: 0.85,
+    radiusNorm: 0.80,
     edges: ['a7'],
   },
   {
@@ -521,7 +521,7 @@ const NODE_LAYOUT_SPECS: readonly NodeLayoutSpec[] = [
     kind: 'minor',
     branch: 'B',
     angleOffsetDeg: 10.5,
-    radiusNorm: 0.79,
+    radiusNorm: 0.75,
     edges: ['m14'],
   },
   {
@@ -530,7 +530,7 @@ const NODE_LAYOUT_SPECS: readonly NodeLayoutSpec[] = [
     kind: 'notable',
     branch: 'B',
     angleOffsetDeg: 10.0,
-    radiusNorm: 0.85,
+    radiusNorm: 0.80,
     edges: ['b7'],
   },
   {
@@ -539,7 +539,7 @@ const NODE_LAYOUT_SPECS: readonly NodeLayoutSpec[] = [
     kind: 'notable',
     branch: 'core',
     angleOffsetDeg: 0,
-    radiusNorm: 0.865,
+    radiusNorm: 0.83,
     edges: ['a8', 'b8'],
   },
   {
@@ -548,7 +548,7 @@ const NODE_LAYOUT_SPECS: readonly NodeLayoutSpec[] = [
     kind: 'gold',
     branch: 'core',
     angleOffsetDeg: 0,
-    radiusNorm: 0.925,
+    radiusNorm: 0.96,
     edges: ['c19'],
     milestoneRequiredCount: 19,
   },
