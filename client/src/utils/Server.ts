@@ -39,7 +39,9 @@ import {
   PantheonClaimMissionResponse,
   PantheonClaimStreakResponse,
   PantheonColosseumSummaryResponse,
+  PantheonForgeWeaponResponse,
   PantheonGodsStateResponse,
+  PantheonWeaponForgeListResponse,
   PantheonLevelUpChooseResponse,
   PantheonLevelUpOfferResponse,
   PantheonLevelUpRerollRequest,
@@ -504,6 +506,18 @@ export const Server = {
     resetGods: (name: string) => Fetch<PantheonGodsStateResponse>(
       `/api/pantheon/brute/${encodeURIComponent(name)}/gods/reset`,
       {},
+      'POST',
+    ),
+    getWeaponForge: (name: string) => Fetch<PantheonWeaponForgeListResponse>(
+      `/api/pantheon/brute/${encodeURIComponent(name)}/weapons/forge`,
+    ),
+    forgeWeapon: (
+      name: string,
+      weapon: WeaponName,
+      protectWithDiamonds: boolean,
+    ) => Fetch<PantheonForgeWeaponResponse>(
+      `/api/pantheon/brute/${encodeURIComponent(name)}/weapons/${encodeURIComponent(weapon)}/forge`,
+      { protectWithDiamonds },
       'POST',
     ),
     setTheme: (themeId: string) => Fetch<PantheonUpdateThemeResponse>(

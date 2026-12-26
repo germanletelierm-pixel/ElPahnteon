@@ -2,6 +2,7 @@ import {
   BARE_HANDS_DAMAGE,
   BASE_FIGHTER_STATS,
   getPantheonWeaponRarity,
+  getScaledWeaponBaseDamage,
   getWeaponScaledStat,
   Weapon,
 } from '@labrute/core';
@@ -12,6 +13,7 @@ import React, { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { FightModifier } from '@labrute/prisma';
 import { useAuth } from '../../hooks/useAuth';
+import { useBrute } from '../../hooks/useBrute';
 import { useLanguage } from '../../hooks/useLanguage';
 import { Text } from '../Text';
 import { TierStar } from './TierStar';
@@ -39,6 +41,7 @@ export const WeaponTooltip = ({
   const { t } = useTranslation();
   const { language } = useLanguage();
   const { modifiers } = useAuth();
+  const { brute } = useBrute();
   const localeKey = language === 'es' ? 'es' : 'en';
 
   const chaos = useMemo(() => !!modifiers[FightModifier.chaos], [modifiers]);
@@ -48,9 +51,21 @@ export const WeaponTooltip = ({
     tier,
   }) : undefined), [weapon, tier]);
 
-  const damageValue = useMemo(() => (tieredWeapon
-    ? getWeaponScaledStat(chaos, tieredWeapon, 'damage')
-    : BARE_HANDS_DAMAGE), [chaos, tieredWeapon]);
+  const weaponItemMeta = useMemo(() => (weapon
+    ? brute?.weaponItems?.find((entry) => entry.weapon === weapon.name)
+    : undefined), [brute?.weaponItems, weapon]);
+
+  const damageValue = useMemo(() => {
+    const raw = tieredWeapon
+      ? getWeaponScaledStat(chaos, tieredWeapon, 'damage')
+      : BARE_HANDS_DAMAGE;
+
+    if (!weapon || !weaponItemMeta) {
+      return raw;
+    }
+
+    return getScaledWeaponBaseDamage(raw, weaponItemMeta.rarity, weaponItemMeta.forgeLevel);
+  }, [chaos, tieredWeapon, weapon, weaponItemMeta]);
 
   const evasionPct = useMemo(() => {
     const raw = tieredWeapon
@@ -69,8 +84,8 @@ export const WeaponTooltip = ({
   }, [chaos, tieredWeapon]);
 
   const rarity = useMemo(() => (weapon
-    ? getPantheonWeaponRarity(weapon.name)
-    : null), [weapon]);
+    ? getPantheonWeaponRarity(weapon.name, weaponItemMeta?.rarity)
+    : null), [weapon, weaponItemMeta?.rarity]);
 
   return (
     <Tooltip
@@ -103,7 +118,11 @@ export const WeaponTooltip = ({
                   lineHeight: 1.2,
                 }}
               >
-                {weapon ? t(weapon.name) : t('bareHands')}
+                {weapon
+                  ? `${t(weapon.name)}${weaponItemMeta && weaponItemMeta.forgeLevel > 0
+                    ? ` +${weaponItemMeta.forgeLevel}`
+                    : ''}`
+                  : t('bareHands')}
               </Text>
               {ascended && (
                 <Box
@@ -119,7 +138,9 @@ export const WeaponTooltip = ({
             {rarity && (
               <Chip
                 size="small"
-                label={rarity.label[localeKey]}
+                label={rarity.damageBonusPct > 0
+                  ? `${rarity.label[localeKey]} (${t('pantheon.weaponStat.rarityBonus', { pct: rarity.damageBonusPct })})`
+                  : rarity.label[localeKey]}
                 sx={{
                   mt: 0.4,
                   height: 20,

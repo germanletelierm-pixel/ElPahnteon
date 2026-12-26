@@ -1,6 +1,12 @@
 import {
-  FightStat, getScaledStat,
-  getWeaponScaledStat, PANTHEON_MAX_ARMOR_CAP, SkillDamageModifiers, Tiered, Weapon,
+  FightStat,
+  getScaledStat,
+  getScaledWeaponBaseDamage,
+  getWeaponScaledStat,
+  PANTHEON_MAX_ARMOR_CAP,
+  SkillDamageModifiers,
+  Tiered,
+  Weapon,
 } from '@labrute/core';
 import { SkillName, WeaponName } from '@labrute/prisma';
 import { getFighterStat } from './getFighterStat.js';
@@ -28,8 +34,20 @@ export const getDamage = (
 
   if (thrown) {
     base = thrown.damage[thrown.tier - 1] ?? 0;
+
+    if (pantheonEnabled && fighter.pantheonWeaponItems?.[thrown.name]) {
+      const itemMeta = fighter.pantheonWeaponItems[thrown.name];
+
+      base = getScaledWeaponBaseDamage(base, itemMeta?.rarity, itemMeta?.forgeLevel);
+    }
   } else if (fighter.activeWeapon) {
     base = getWeaponScaledStat(chaos, fighter.activeWeapon, 'damage');
+
+    if (pantheonEnabled && fighter.pantheonWeaponItems?.[fighter.activeWeapon.name]) {
+      const itemMeta = fighter.pantheonWeaponItems[fighter.activeWeapon.name];
+
+      base = getScaledWeaponBaseDamage(base, itemMeta?.rarity, itemMeta?.forgeLevel);
+    }
   } else {
     base = fighter.baseDamage;
   }

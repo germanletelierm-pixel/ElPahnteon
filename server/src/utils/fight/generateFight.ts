@@ -20,7 +20,7 @@ import {
   weightedRandom,
 } from '@labrute/core';
 import {
-  Gender, GodName, PetName, Prisma,
+  Gender, GodName, ItemRarity, PetName, Prisma,
   SkillName,
   WeaponName,
 } from '@labrute/prisma';
@@ -136,6 +136,11 @@ export type DetailedFighter = {
   immune?: boolean;
   // Pantheon Phase 1: optional strict weapon draw order (max 12)
   weaponBeltOrder?: WeaponName[];
+  // Pantheon Phase 4: per-weapon rarity & +1..+10 forge metadata
+  pantheonWeaponItems?: Partial<Record<WeaponName, {
+    rarity: ItemRarity;
+    forgeLevel: number;
+  }>>;
   // Pantheon Phase 2: timed poison state (venomBlade / Hades)
   pantheonPoisonTurns?: number;
   pantheonPoisonSource?: number;

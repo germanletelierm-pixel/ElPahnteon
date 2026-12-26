@@ -1,5 +1,5 @@
 import type {
-  GodName, PetName, WeaponName,
+  GodName, ItemRarity, PetName, WeaponName,
 } from '@labrute/prisma';
 import { ExtraTieredSkillData } from '../brute/skills.js';
 import { pets } from '../brute/pets.js';
@@ -76,6 +76,10 @@ export type PantheonFightOptions = {
   beltByBruteId?: Record<string, WeaponName[]>;
   petLevelsByBruteId?: Record<string, Partial<Record<PetName, number>>>;
   petStarsByBruteId?: Record<string, Partial<Record<PetName, number>>>;
+  weaponItemsByBruteId?: Record<
+    string,
+    Partial<Record<WeaponName, { rarity: ItemRarity; forgeLevel: number }>>
+  >;
   godsByBruteId?: Record<string, BrutePantheonCombatProfile>;
   titlesByBruteId?: Record<string, string | null | undefined>;
   trainingDummy?: boolean;

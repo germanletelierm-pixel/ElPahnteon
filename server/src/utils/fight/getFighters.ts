@@ -20,7 +20,7 @@ import {
 } from '@labrute/core';
 import { Boss } from '@labrute/core/src/brute/bosses.js';
 import {
-  FightModifier, SkillName,
+  FightModifier, ItemRarity, SkillName,
   WeaponName,
 } from '@labrute/prisma';
 import { DetailedFighter } from './generateFight.js';
@@ -238,12 +238,17 @@ export const getFighters = ({
 
       let weaponBeltOrder: WeaponName[] | undefined;
 
+      let weaponItemsMap: Partial<
+        Record<WeaponName, { rarity: ItemRarity; forgeLevel: number }>
+      > | undefined;
+
       if (pantheon?.enabled) {
         weaponBeltOrder = normalizeWeaponBelt(
           keys(brute.weapons),
           pantheon.beltByBruteId?.[brute.id],
         );
         tieredWeapons = filterWeaponsToBelt(tieredWeapons, weaponBeltOrder);
+        weaponItemsMap = pantheon.weaponItemsByBruteId?.[brute.id];
       }
 
       // Brute stats: read raw pre-Pantheon base snapshot when present so God/Aura/Title/Gear
@@ -312,6 +317,7 @@ export const getFighters = ({
         trapped: false,
         hitBy: {},
         weaponBeltOrder,
+        pantheonWeaponItems: weaponItemsMap,
       };
 
       handleSkills(chaos, fighter);

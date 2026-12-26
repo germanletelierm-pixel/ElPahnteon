@@ -44,6 +44,13 @@ export const authenticatedUserSelect = {
         },
         orderBy: { order: 'asc' },
       },
+      weaponItems: {
+        select: {
+          weapon: true,
+          rarity: true,
+          forgeLevel: true,
+        },
+      },
     },
   },
   following: { select: { id: true } },

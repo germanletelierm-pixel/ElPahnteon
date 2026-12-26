@@ -237,12 +237,13 @@ export const getPetsList = (brute: Pick<CalculatedBrute, 'pets'>) => {
   return pets;
 };
 
-export const getBruteToSave = <T extends Pick<CalculatedBrute, 'weapons' | 'skills' | 'pets' | 'pantheonBaseStats' | 'equipmentItems'>>(
+export const getBruteToSave = <T extends Pick<CalculatedBrute, 'weapons' | 'skills' | 'pets' | 'pantheonBaseStats' | 'equipmentItems' | 'weaponItems'>>(
   brute: T,
 ) => {
   const {
     pantheonBaseStats,
     equipmentItems: _equipmentItems,
+    weaponItems: _weaponItems,
     ...rest
   } = brute;
 
@@ -251,7 +252,7 @@ export const getBruteToSave = <T extends Pick<CalculatedBrute, 'weapons' | 'skil
     weapons: getWeaponsList(brute),
     skills: getSkillsList(brute),
     pets: getPetsList(brute),
-  } as Omit<T, 'weapons' | 'skills' | 'pets' | 'pantheonBaseStats' | 'equipmentItems'> & Pick<Brute, 'weapons' | 'skills' | 'pets'>;
+  } as Omit<T, 'weapons' | 'skills' | 'pets' | 'pantheonBaseStats' | 'equipmentItems' | 'weaponItems'> & Pick<Brute, 'weapons' | 'skills' | 'pets'>;
 
   if (pantheonBaseStats) {
     Object.assign(bruteToSave, pantheonBaseStats);

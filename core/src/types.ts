@@ -15,6 +15,7 @@ import {
 } from './brute/weapons.js';
 import { BruteRanking } from './constants.js';
 import type { BrutePetProgress } from './pantheon/combat.js';
+import type { BruteWeaponItemDTO } from './pantheon/forging.js';
 import type { BruteGodProgressDTO, PantheonDivineVfx } from './pantheon/gods.js';
 import type {
   PantheonBaseStatsSnapshot,
@@ -1224,6 +1225,7 @@ export type TieredPerks = {
   pets: Partial<Record<PetName, number>>;
   brutePets?: BrutePetProgress[];
   godProgress?: BruteGodProgressDTO[];
+  weaponItems?: BruteWeaponItemDTO[];
   /** Preserved raw pre-Pantheon stats so combat never double-applies God/Aura/Title bonuses. */
   pantheonBaseStats?: PantheonBaseStatsSnapshot;
   equipmentItems?: PantheonEquipmentStatInput[];

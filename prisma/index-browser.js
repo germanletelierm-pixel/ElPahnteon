@@ -790,6 +790,16 @@ exports.Prisma.BruteWorkSessionScalarFieldEnum = {
   createdAt: 'createdAt'
 };
 
+exports.Prisma.BruteWeaponItemScalarFieldEnum = {
+  id: 'id',
+  bruteId: 'bruteId',
+  weapon: 'weapon',
+  rarity: 'rarity',
+  forgeLevel: 'forgeLevel',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
 exports.Prisma.SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -1219,6 +1229,14 @@ exports.CurrencyType = exports.$Enums.CurrencyType = {
   DIAMONDS: 'DIAMONDS'
 };
 
+exports.ItemRarity = exports.$Enums.ItemRarity = {
+  normal: 'normal',
+  rare: 'rare',
+  epic: 'epic',
+  legendary: 'legendary',
+  mythic: 'mythic'
+};
+
 exports.Prisma.ModelName = {
   User: 'User',
   AccountActivitySample: 'AccountActivitySample',
@@ -1275,7 +1293,8 @@ exports.Prisma.ModelName = {
   WeeklyTitan: 'WeeklyTitan',
   WeeklyTitanAttempt: 'WeeklyTitanAttempt',
   WeeklyTitanMilestoneClaim: 'WeeklyTitanMilestoneClaim',
-  BruteWorkSession: 'BruteWorkSession'
+  BruteWorkSession: 'BruteWorkSession',
+  BruteWeaponItem: 'BruteWeaponItem'
 };
 
 /**

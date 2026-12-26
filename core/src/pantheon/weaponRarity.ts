@@ -1,121 +1,54 @@
-import type { WeaponName } from '@labrute/prisma';
-import type { PantheonLocalizedText } from './gods.js';
+import type { ItemRarity, WeaponName } from '@labrute/prisma';
+import {
+  PANTHEON_ITEM_RARITIES,
+  PANTHEON_ITEM_RARITY_ORDER,
+  type PantheonItemRarityDefinition,
+} from './forging.js';
 
-export type PantheonWeaponRarityId = 'opaque' | 'common' | 'rare' | 'epic' | 'gold';
+export type PantheonWeaponRarityId = ItemRarity;
 
-export type PantheonWeaponRarityDefinition = {
-  id: PantheonWeaponRarityId;
-  order: number;
-  label: PantheonLocalizedText;
-  bg: string;
-  border: string;
-  text: string;
+export type PantheonWeaponRarityDefinition = PantheonItemRarityDefinition;
+
+export const PANTHEON_WEAPON_RARITIES = PANTHEON_ITEM_RARITIES;
+
+export const PANTHEON_WEAPON_RARITY_ORDER = PANTHEON_ITEM_RARITY_ORDER;
+
+const WEAPON_RARITY_MAP: Record<WeaponName, ItemRarity> = {
+  broadsword: 'normal',
+  knife: 'normal',
+  baton: 'normal',
+  bumps: 'normal',
+  hatchet: 'normal',
+  lance: 'normal',
+  mammothBone: 'rare',
+  trident: 'rare',
+  shuriken: 'rare',
+  morningStar: 'epic',
+  sai: 'epic',
+  scimitar: 'epic',
+  flail: 'epic',
+  sword: 'epic',
+  axe: 'legendary',
+  whip: 'legendary',
+  fan: 'legendary',
+  halbard: 'legendary',
+  fryingPan: 'mythic',
+  keyboard: 'mythic',
+  leek: 'mythic',
+  mug: 'mythic',
+  noodleBowl: 'mythic',
+  piopio: 'mythic',
+  racquet: 'mythic',
+  trombone: 'mythic',
 };
 
-export const PANTHEON_WEAPON_RARITIES: Record<
-  PantheonWeaponRarityId,
-  PantheonWeaponRarityDefinition
-> = {
-  opaque: {
-    id: 'opaque',
-    order: 1,
-    label: {
-      es: 'Opaco',
-      en: 'Opaque',
-    },
-    bg: '#E0DED7',
-    border: '#6E6A63',
-    text: '#2F2C27',
-  },
-  common: {
-    id: 'common',
-    order: 2,
-    label: {
-      es: 'Común',
-      en: 'Common',
-    },
-    bg: '#D4EDDA',
-    border: '#2E7D32',
-    text: '#144419',
-  },
-  rare: {
-    id: 'rare',
-    order: 3,
-    label: {
-      es: 'Raro',
-      en: 'Rare',
-    },
-    bg: '#D6E9FF',
-    border: '#1565C0',
-    text: '#0D386E',
-  },
-  epic: {
-    id: 'epic',
-    order: 4,
-    label: {
-      es: 'Épico',
-      en: 'Epic',
-    },
-    bg: '#FADBD8',
-    border: '#C62828',
-    text: '#781515',
-  },
-  gold: {
-    id: 'gold',
-    order: 5,
-    label: {
-      es: 'Dorado',
-      en: 'Gold',
-    },
-    bg: '#FFF2C2',
-    border: '#B8860B',
-    text: '#5C3D00',
-  },
-};
-
-export const PANTHEON_WEAPON_RARITY_ORDER: readonly PantheonWeaponRarityId[] = [
-  'opaque',
-  'common',
-  'rare',
-  'epic',
-  'gold',
-] as const;
-
-const WEAPON_RARITY_MAP: Record<WeaponName, PantheonWeaponRarityId> = {
-  broadsword: 'opaque',
-  knife: 'opaque',
-  baton: 'opaque',
-  bumps: 'opaque',
-  hatchet: 'opaque',
-  lance: 'opaque',
-  mammothBone: 'common',
-  trident: 'common',
-  shuriken: 'common',
-  morningStar: 'rare',
-  sai: 'rare',
-  scimitar: 'rare',
-  flail: 'rare',
-  sword: 'rare',
-  axe: 'epic',
-  whip: 'epic',
-  fan: 'epic',
-  halbard: 'epic',
-  fryingPan: 'gold',
-  keyboard: 'gold',
-  leek: 'gold',
-  mug: 'gold',
-  noodleBowl: 'gold',
-  piopio: 'gold',
-  racquet: 'gold',
-  trombone: 'gold',
-};
-
-export const getPantheonWeaponRarityId = (weaponName: WeaponName): PantheonWeaponRarityId => (
-  WEAPON_RARITY_MAP[weaponName] ?? 'opaque'
+export const getPantheonWeaponRarityId = (weaponName: WeaponName): ItemRarity => (
+  WEAPON_RARITY_MAP[weaponName] ?? 'normal'
 );
 
 export const getPantheonWeaponRarity = (
   weaponName: WeaponName,
-): PantheonWeaponRarityDefinition => (
-  PANTHEON_WEAPON_RARITIES[getPantheonWeaponRarityId(weaponName)]
+  overrideRarity?: ItemRarity | null,
+): PantheonItemRarityDefinition => (
+  PANTHEON_ITEM_RARITIES[overrideRarity ?? getPantheonWeaponRarityId(weaponName)]
 );

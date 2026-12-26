@@ -55,6 +55,7 @@ import { serializeFighterDivineMeta } from './divineCombat.js';
 import { claimBruteFightCooldown } from './fightCooldown.js';
 import { toCombatGodProfile } from './gods.js';
 import { toPetStarsMap } from './petReform.js';
+import { toWeaponItemsMap } from './forging.js';
 import { syncBruteUnlockedTitles } from './ranked.js';
 import { getValidatedEquippedTitle } from './titleCombat.js';
 import { summarizeTrainingFight } from './trainingDummy.js';
@@ -623,6 +624,13 @@ export const PantheonTitan = {
             },
             orderBy: { order: 'asc' },
           },
+          weaponItems: {
+            select: {
+              weapon: true,
+              rarity: true,
+              forgeLevel: true,
+            },
+          },
         },
       });
 
@@ -651,6 +659,9 @@ export const PantheonTitan = {
         },
         petStarsByBruteId: {
           [brute.id]: toPetStarsMap(baseBrute.brutePets),
+        },
+        weaponItemsByBruteId: {
+          [brute.id]: toWeaponItemsMap(baseBrute.weaponItems),
         },
         godsByBruteId: {
           [brute.id]: toCombatGodProfile(baseBrute),

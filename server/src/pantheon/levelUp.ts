@@ -5,6 +5,7 @@ import {
   ExpectedError,
   generatePantheonLevelUpOptions,
   getBruteHP,
+  getPantheonWeaponRarityId,
   getTieredPets,
   getTieredSkills,
   getXPNeeded,
@@ -590,6 +591,26 @@ export const PantheonLevelUp = {
               },
             }));
           }
+
+          if (chosenOption.type === DestinyChoiceType.weapon && chosenOption.weapon) {
+            const unlockedWeapon = chosenOption.weapon;
+
+            await traced('pantheon.levelUp.initWeaponItem', () => tx.bruteWeaponItem.upsert({
+              where: {
+                bruteId_weapon: {
+                  bruteId: brute.id,
+                  weapon: unlockedWeapon,
+                },
+              },
+              update: {},
+              create: {
+                bruteId: brute.id,
+                weapon: unlockedWeapon,
+                rarity: getPantheonWeaponRarityId(unlockedWeapon),
+                forgeLevel: 0,
+              },
+            }));
+          }
         }
 
         const updatedBrute = await traced('pantheon.levelUp.updateBrute', () => tx.brute.update({
@@ -618,6 +639,13 @@ export const PantheonLevelUp = {
                 order: true,
               },
               orderBy: { order: 'asc' },
+            },
+            weaponItems: {
+              select: {
+                weapon: true,
+                rarity: true,
+                forgeLevel: true,
+              },
             },
           },
         }));

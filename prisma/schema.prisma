@@ -347,6 +347,7 @@ model Brute {
   skills                       SkillName[]             @default([])
   pets                         PetName[]               @default([])
   brutePets                    BrutePet[]
+  weaponItems                  BruteWeaponItem[]
   activeGod                    GodName?
   equippedAura                 GodName?
   supremeSkill                 String?
@@ -1501,4 +1502,26 @@ model BruteWorkSession {
   createdAt       DateTime  @default(now()) @db.Timestamptz(3)
 
   @@index([bruteId, claimedAt])
+}
+
+enum ItemRarity {
+  normal
+  rare
+  epic
+  legendary
+  mythic
+}
+
+model BruteWeaponItem {
+  id         String     @id @unique @default(dbgenerated("uuid_generate_v4()")) @db.Uuid
+  brute      Brute      @relation(fields: [bruteId], references: [id], onDelete: Cascade)
+  bruteId    String     @db.Uuid
+  weapon     WeaponName
+  rarity     ItemRarity @default(normal)
+  forgeLevel Int        @default(0)
+  createdAt  DateTime   @default(now()) @db.Timestamptz(3)
+  updatedAt  DateTime   @updatedAt @db.Timestamptz(3)
+
+  @@unique([bruteId, weapon])
+  @@index([bruteId])
 }

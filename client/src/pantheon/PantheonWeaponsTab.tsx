@@ -1,4 +1,5 @@
 import {
+  BruteWeaponItemDTO,
   getPantheonWeaponRarity,
   normalizePantheonWeaponBelt,
   PANTHEON_MAX_BELT_WEAPONS,
@@ -7,7 +8,7 @@ import {
 } from '@labrute/core';
 import type { WeaponName } from '@labrute/prisma';
 import {
-  Add, ArrowDownward, ArrowUpward, AutoFixHigh, Close, GridView, Shield,
+  Add, ArrowDownward, ArrowUpward, AutoFixHigh, Close, GridView, Hardware, Shield,
 } from '@mui/icons-material';
 import {
   Box, Button, Chip, IconButton, Stack, Typography,
@@ -17,6 +18,7 @@ import { useTranslation } from 'react-i18next';
 import { useAlert } from '../hooks/useAlert';
 import { useServer } from '../hooks/useServer';
 import { catchError } from '../utils/catchError';
+import { PantheonForgePanel } from './PantheonForgePanel';
 import { PANTHEON_COLORS, PANTHEON_UI } from './pantheonUiTheme';
 
 type PantheonWeaponsTabProps = {
@@ -26,6 +28,7 @@ type PantheonWeaponsTabProps = {
   currentBelt: WeaponName[];
   localeKey: 'es' | 'en';
   onBeltSaved: (savedBelt: WeaponName[]) => void;
+  onWeaponItemsUpdated?: (items: BruteWeaponItemDTO[]) => void;
 };
 
 export const PantheonWeaponsTab = ({
@@ -35,12 +38,13 @@ export const PantheonWeaponsTab = ({
   currentBelt,
   localeKey,
   onBeltSaved,
+  onWeaponItemsUpdated,
 }: PantheonWeaponsTabProps) => {
   const { t } = useTranslation();
   const Server = useServer();
   const Alert = useAlert();
 
-  const [viewMode, setViewMode] = useState<'belt' | 'catalog'>('belt');
+  const [viewMode, setViewMode] = useState<'belt' | 'forge' | 'catalog'>('belt');
   const [saving, setSaving] = useState(false);
 
   const [belt, setBelt] = useState<WeaponName[]>(() => (
@@ -128,7 +132,7 @@ export const PantheonWeaponsTab = ({
         gap={1}
         sx={{ mb: 2 }}
       >
-        <Stack direction="row" spacing={1}>
+        <Stack direction="row" spacing={1} flexWrap="wrap" useFlexGap>
           <Button
             startIcon={<Shield />}
             onClick={() => setViewMode('belt')}
@@ -138,6 +142,13 @@ export const PantheonWeaponsTab = ({
               count: belt.length,
               max: PANTHEON_MAX_BELT_WEAPONS,
             })}
+          </Button>
+          <Button
+            startIcon={<Hardware />}
+            onClick={() => setViewMode('forge')}
+            sx={viewMode === 'forge' ? PANTHEON_UI.cellWoodBtn : PANTHEON_UI.secondaryBtn}
+          >
+            {t('pantheon.hub.weaponsForgeToggle')}
           </Button>
           <Button
             startIcon={<GridView />}
@@ -172,7 +183,17 @@ export const PantheonWeaponsTab = ({
         )}
       </Stack>
 
-      {viewMode === 'belt' ? (
+      {viewMode === 'forge' && (
+        <PantheonForgePanel
+          bruteName={bruteName}
+          ownedWeapons={ownedWeapons}
+          isOwner={isOwner}
+          localeKey={localeKey}
+          onItemsUpdated={onWeaponItemsUpdated}
+        />
+      )}
+
+      {viewMode === 'belt' && (
         <Box
           sx={{
             display: 'grid',
@@ -450,7 +471,9 @@ export const PantheonWeaponsTab = ({
             )}
           </Box>
         </Box>
-      ) : (
+      )}
+
+      {viewMode === 'catalog' && (
         /* Full 26-weapon catalog with 5 rarity classes */
         <Box
           sx={{

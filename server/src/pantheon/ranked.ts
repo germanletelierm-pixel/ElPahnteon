@@ -50,6 +50,7 @@ import {
   toCombatGodProfile,
 } from './gods.js';
 import { incrementUserDailyMissionProgress } from './missions.js';
+import { toWeaponItemsMap } from './forging.js';
 import { toPetStarsMap, selectPetsForMode } from './petReform.js';
 import { getValidatedEquippedTitle } from './titleCombat.js';
 
@@ -362,6 +363,13 @@ export const PantheonRanked = {
             },
             orderBy: { order: 'asc' },
           },
+          weaponItems: {
+            select: {
+              weapon: true,
+              rarity: true,
+              forgeLevel: true,
+            },
+          },
         },
       }));
 
@@ -393,6 +401,13 @@ export const PantheonRanked = {
               order: true,
             },
             orderBy: { order: 'asc' },
+          },
+          weaponItems: {
+            select: {
+              weapon: true,
+              rarity: true,
+              forgeLevel: true,
+            },
           },
         },
       }));
@@ -444,6 +459,10 @@ export const PantheonRanked = {
         petStarsByBruteId: {
           [brute1.id]: toPetStarsMap(baseBrute1.brutePets),
           [brute2.id]: toPetStarsMap(baseBrute2.brutePets),
+        },
+        weaponItemsByBruteId: {
+          [brute1.id]: toWeaponItemsMap(baseBrute1.weaponItems),
+          [brute2.id]: toWeaponItemsMap(baseBrute2.weaponItems),
         },
         godsByBruteId: {
           [brute1.id]: toCombatGodProfile(baseBrute1),

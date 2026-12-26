@@ -299,6 +299,13 @@ export const Brutes = {
             },
             orderBy: { order: 'asc' },
           },
+          weaponItems: {
+            select: {
+              weapon: true,
+              rarity: true,
+              forgeLevel: true,
+            },
+          },
         },
       }));
 

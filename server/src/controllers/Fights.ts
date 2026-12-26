@@ -39,6 +39,7 @@ import {
   isPantheonUnlimitedFightsEnabled,
 } from '../pantheon/fightCooldown.js';
 import { selectPetsForMode, toPetStarsMap } from '../pantheon/petReform.js';
+import { toWeaponItemsMap } from '../pantheon/forging.js';
 import {
   evaluateGodInactivity,
   getFallenGodVictoryUpdate,
@@ -155,6 +156,13 @@ export const Fights = {
             },
             orderBy: { order: 'asc' },
           },
+          weaponItems: {
+            select: {
+              weapon: true,
+              rarity: true,
+              forgeLevel: true,
+            },
+          },
         },
       }));
 
@@ -185,6 +193,13 @@ export const Fights = {
               order: true,
             },
             orderBy: { order: 'asc' },
+          },
+          weaponItems: {
+            select: {
+              weapon: true,
+              rarity: true,
+              forgeLevel: true,
+            },
           },
         },
       }));
@@ -251,6 +266,10 @@ export const Fights = {
         petStarsByBruteId: {
           [brute1.id]: toPetStarsMap(baseBrute1.brutePets),
           [brute2.id]: toPetStarsMap(baseBrute2.brutePets),
+        },
+        weaponItemsByBruteId: {
+          [brute1.id]: toWeaponItemsMap(baseBrute1.weaponItems),
+          [brute2.id]: toWeaponItemsMap(baseBrute2.weaponItems),
         },
         godsByBruteId: {
           [brute1.id]: toCombatGodProfile(baseBrute1),

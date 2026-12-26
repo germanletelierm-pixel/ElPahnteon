@@ -25,6 +25,7 @@ import { traced } from '../utils/trace.js';
 import { translate } from '../utils/translate.js';
 import { PantheonAuth } from './auth.js';
 import { pantheonArenaCooldown } from './fightCooldown.js';
+import { PantheonForging, toWeaponItemsMap } from './forging.js';
 import { PantheonGods, toCombatGodProfile } from './gods.js';
 import { toPetStarsMap } from './petReform.js';
 import { PantheonLevelUp } from './levelUp.js';
@@ -138,6 +139,10 @@ export const initPantheonRoutes = (
   app.post('/api/pantheon/brute/:name/gods/supreme', PantheonGods.chooseSupreme(prisma));
   app.post('/api/pantheon/brute/:name/gods/reset', PantheonGods.reset(prisma));
   app.put('/api/pantheon/brute/:name/aura', PantheonGods.setAura(prisma));
+
+  // Weapons rarity & +1..+10 Forging anvil.
+  app.get('/api/pantheon/brute/:name/weapons/forge', PantheonForging.list(prisma));
+  app.post('/api/pantheon/brute/:name/weapons/:weapon/forge', PantheonForging.forge(prisma));
 
   // Interchangeable Cell backdrop themes (free & Diamond unlocks).
   app.put('/api/pantheon/user/theme', PantheonThemes.setActive(prisma));
@@ -398,6 +403,13 @@ export const initPantheonRoutes = (
                 },
                 orderBy: { order: 'asc' },
               },
+              weaponItems: {
+                select: {
+                  weapon: true,
+                  rarity: true,
+                  forgeLevel: true,
+                },
+              },
             },
           }),
         );
@@ -440,6 +452,9 @@ export const initPantheonRoutes = (
             } : undefined,
             petStarsByBruteId: {
               [brute.id]: toPetStarsMap(baseBrute.brutePets),
+            },
+            weaponItemsByBruteId: {
+              [brute.id]: toWeaponItemsMap(baseBrute.weaponItems),
             },
             godsByBruteId: {
               [brute.id]: toCombatGodProfile(baseBrute),
