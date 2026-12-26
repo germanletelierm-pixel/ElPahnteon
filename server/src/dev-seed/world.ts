@@ -253,6 +253,12 @@ export const seedWorld = async (
     WeaponName.racquet,
     WeaponName.fryingPan,
     WeaponName.piopio,
+    WeaponName.fan,
+    WeaponName.keyboard,
+    WeaponName.leek,
+    WeaponName.mug,
+    WeaponName.trombone,
+    WeaponName.noodleBowl,
   ];
 
   const showcaseSkillPool: readonly SkillName[] = [
@@ -286,6 +292,28 @@ export const seedWorld = async (
     SkillName.fierceBrute,
     SkillName.flashFlood,
     SkillName.haste,
+    SkillName.hostility,
+    SkillName.fistsOfFury,
+    SkillName.sabotage,
+    SkillName.shock,
+    SkillName.bodybuilder,
+    SkillName.balletShoes,
+    SkillName.thief,
+    SkillName.tragicPotion,
+    SkillName.net,
+    SkillName.bomb,
+    SkillName.hammer,
+    SkillName.cryOfTheDamned,
+    SkillName.hypnosis,
+    SkillName.tamer,
+    SkillName.monk,
+    SkillName.vampirism,
+    SkillName.chaining,
+    SkillName.treat,
+    SkillName.repulse,
+    SkillName.stickyHands,
+    SkillName.reconnaissance,
+    SkillName.immortality,
   ];
 
   const buildLv1000ShowcaseSpec = (seedOffset: number, leadWeapons: readonly WeaponName[]) => {
@@ -297,7 +325,7 @@ export const seedWorld = async (
       }
     }
 
-    const targetWeaponCount = 14 + (seedOffset % 3);
+    const targetWeaponCount = 17 + (seedOffset % 5);
 
     for (
       let i = 0;
@@ -312,7 +340,7 @@ export const seedWorld = async (
     }
 
     const pickedSkills: SkillName[] = showcaseSkillPool.slice(0, 7);
-    const targetSkillCount = 20 + (seedOffset % 5);
+    const targetSkillCount = 34 + (seedOffset % 7);
     const remainingPool = showcaseSkillPool.slice(7);
 
     for (let i = 0; pickedSkills.length < targetSkillCount && i < remainingPool.length; i++) {

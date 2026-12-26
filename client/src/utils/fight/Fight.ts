@@ -27,9 +27,6 @@ import { sound } from '@pixi/sound';
 import {
   getRandomPosition, getMultipleRandomPosition, WEAPONS_PER_ROW, WEAPON_SIZE,
   WEAPON_SPACING,
-  SKILL_SIZE,
-  SKILLS_PER_ROW,
-  SKILL_SPACING,
 } from './utils/fightPositions';
 import {
   updateShadow, airbornMove, tweenShadow,
@@ -2976,41 +2973,37 @@ export class Fight {
         (illustration) => illustration.label === skillId.toString(),
       );
 
-      if (!skillSprite) {
-        console.error('Skill sprite not found for skill', skillId);
+      if (skillSprite) {
+        // Create a 3x copy of the skill sprite
+        const skillCopy = new Sprite(skillSprite.texture);
 
-        return;
+        skillCopy.scale.x = skillSprite.scale.x * 3;
+        skillCopy.scale.y = skillSprite.scale.y * 3;
+        skillCopy.zIndex = 1000;
+
+        // Center it on the original skill sprite
+        const originalWidth = skillSprite.width;
+        const originalHeight = skillSprite.height;
+        const copyWidth = originalWidth * 3;
+        const copyHeight = originalHeight * 3;
+
+        skillCopy.x = skillSprite.x - (copyWidth - originalWidth) / 2;
+        skillCopy.y = skillSprite.y - (copyHeight - originalHeight) / 2;
+
+        // Add to stage
+        this.app.stage.addChild(getFightClock().transient(skillCopy));
+
+        // Animate: float up and fade out
+        tween(skillCopy, {
+          duration: 3 / this.speed.current,
+          ease: Easing.easeOutQuad,
+          y: skillCopy.y - 30,
+          alpha: 0,
+        }).then(() => {
+          // Remove the copy after animation
+          skillCopy.destroy();
+        }).catch(console.error);
       }
-
-      // Create a 3x copy of the skill sprite
-      const skillCopy = new Sprite(skillSprite.texture);
-
-      skillCopy.scale.x = skillSprite.scale.x * 3;
-      skillCopy.scale.y = skillSprite.scale.y * 3;
-      skillCopy.zIndex = 1000;
-
-      // Center it on the original skill sprite
-      const originalWidth = skillSprite.width;
-      const originalHeight = skillSprite.height;
-      const copyWidth = originalWidth * 3;
-      const copyHeight = originalHeight * 3;
-
-      skillCopy.x = skillSprite.x - (copyWidth - originalWidth) / 2;
-      skillCopy.y = skillSprite.y - (copyHeight - originalHeight) / 2;
-
-      // Add to stage
-      this.app.stage.addChild(getFightClock().transient(skillCopy));
-
-      // Animate: float up and fade out
-      tween(skillCopy, {
-        duration: 3 / this.speed.current,
-        ease: Easing.easeOutQuad,
-        y: skillCopy.y - 30,
-        alpha: 0,
-      }).then(() => {
-        // Remove the copy after animation
-        skillCopy.destroy();
-      }).catch(console.error);
     }
 
     // Remove one use
@@ -4485,62 +4478,8 @@ export class Fight {
       addSkillUse(brute, skillId, skillTier);
     }
 
-    if (this.seeking) {
-      return;
-    }
-
-    const spritesheet = this.spritesheets.skills;
-
-    // Only affect the HUD for the focused brutes
-    if (brute.HUDFocused) {
-      // Calculate starting Y position based on number of weapons
-      const weaponCount = Object.keys(brute.weapons).length;
-      const weaponRows = Math.ceil(weaponCount / WEAPONS_PER_ROW);
-      const skillsStartY = weaponRows * (WEAPON_SIZE + WEAPON_SPACING) + 40;
-
-      // Generate new list
-      entries(brute.skills)
-        // Ignore non usable skills
-        .filter(([, currentSkill]) => currentSkill.uses)
-        .forEach(([s, currentSkill], index) => {
-          const skillName = SkillById[+s as SkillId];
-
-          const texture = spritesheet.textures[`tier-${currentSkill.tier}/${skillName}.png`]
-            ?? Texture.EMPTY;
-
-          const sprite = new Sprite(texture);
-
-          sprite.label = s.toString();
-          sprite.zIndex = 104;
-          sprite.width = SKILL_SIZE;
-          sprite.height = SKILL_SIZE;
-
-          if (brute.team === 'L') {
-            sprite.x = (index % SKILLS_PER_ROW) * (SKILL_SIZE + SKILL_SPACING) + 60;
-          } else {
-            sprite.x = 480 - ((index % SKILLS_PER_ROW) * (SKILL_SIZE + SKILL_SPACING) + 60);
-          }
-
-          sprite.y = Math.floor(index / SKILLS_PER_ROW)
-            * (SKILL_SIZE + SKILL_SPACING)
-            + skillsStartY;
-
-          if (brute.toggleTooltip) {
-            bindFightTooltip(sprite, () => ({
-              type: 'skill',
-              skill: skills[skillName],
-              tier: currentSkill.tier,
-            }), brute.toggleTooltip);
-          }
-
-          this.app.stage.addChild(sprite);
-          brute.teamSkillsIllustrations.push(sprite);
-
-          if (action === 'add' && +s === skillId && this.speed) {
-            animatePerkGain(this.app, sprite, this.speed);
-          }
-        });
-    }
+    // Skills are intentionally kept out of the top-corner weapons HUD (Pantheon F4.1-4).
+    // Internal brute.skills state above stays synchronized for fight-seek / rewind / reload.
   }
 
   itemDrop(
