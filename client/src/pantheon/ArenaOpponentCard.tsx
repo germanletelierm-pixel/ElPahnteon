@@ -160,7 +160,7 @@ export const ArenaOpponentCard = ({
       sx={{
         position: 'relative',
         width: '100%',
-        minHeight: displayDetails ? 156 : 114,
+        minHeight: displayDetails ? 174 : 138,
         boxSizing: 'border-box',
         borderRadius: '8px',
         cursor: 'pointer',
@@ -222,7 +222,7 @@ export const ArenaOpponentCard = ({
           flexDirection: 'column',
           borderRadius: '6px',
           overflow: 'hidden',
-          pt: 1,
+          pt: 1.15,
           pb: '14px',
           pl: 1.5,
           pr: 1,
@@ -247,7 +247,7 @@ export const ArenaOpponentCard = ({
           sx={{
             position: 'relative',
             zIndex: 2,
-            pr: '88px',
+            pr: '92px',
             minWidth: 0,
           }}
         >
@@ -358,14 +358,14 @@ export const ArenaOpponentCard = ({
           )}
         </Box>
 
-        {/* Untouched original rival Brute sprite */}
+        {/* Untouched original rival Brute sprite (full head & body framed above meander) */}
         <Box
           sx={{
             position: 'absolute',
-            right: 8,
-            bottom: 8,
-            width: 72,
-            height: 108,
+            right: 18,
+            bottom: 1,
+            width: 58,
+            height: 128,
             display: 'flex',
             alignItems: 'flex-end',
             justifyContent: 'center',
@@ -373,7 +373,7 @@ export const ArenaOpponentCard = ({
             zIndex: 2,
           }}
         >
-          <Box sx={{ width: 68 }}>
+          <Box sx={{ width: 58 }}>
             <BruteRender brute={opponent} looking="left" />
           </Box>
         </Box>

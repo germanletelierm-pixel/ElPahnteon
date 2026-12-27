@@ -32,9 +32,9 @@ export const BruteBodyAndStats = ({
         display: 'grid',
         gridTemplateColumns: {
           xs: 'minmax(0, 1fr)',
-          sm: centered ? 'auto auto' : '184px minmax(0, 1fr)',
+          sm: centered ? 'auto auto' : '176px minmax(0, 1fr)',
         },
-        gap: '14px',
+        gap: '12px',
         alignItems: 'center',
         justifyContent: isMd || centered ? 'center' : 'stretch',
         width: '100%',
@@ -48,14 +48,14 @@ export const BruteBodyAndStats = ({
         justifyContent="center"
         sx={{
           minWidth: 0,
-          width: 184,
+          width: 176,
           mx: 'auto',
         }}
       >
         <Box
           sx={{
             position: 'relative',
-            width: 184,
+            width: 176,
             minHeight: 294,
             px: 1,
             pt: 4,
@@ -133,7 +133,8 @@ export const BruteBodyAndStats = ({
               sx={{
                 color: StatColor.hp,
                 whiteSpace: 'nowrap',
-                fontSize: 13.5,
+                fontSize: 13,
+                pr: 0.5,
               }}
             >
               {t('healthPoints')}

@@ -329,8 +329,8 @@ export const ArenaView = () => {
                 display: 'grid',
                 gridTemplateColumns: {
                   xs: 'minmax(0, 1fr)',
-                  md: '330px minmax(0, 1fr)',
-                  lg: '336px minmax(0, 1fr) 216px',
+                  md: '352px minmax(0, 1fr)',
+                  lg: '360px minmax(0, 1fr) 204px',
                 },
                 gap: '16px',
                 p: '16px',
