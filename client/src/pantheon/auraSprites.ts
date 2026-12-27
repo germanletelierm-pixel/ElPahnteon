@@ -9,11 +9,17 @@ export type PantheonAuraSpriteSpec = {
   fps: number;
   footAnchorY: number;
   footAnchorRatio: number;
+  /** Horizontal offset in frame-relative % to center the aura ring exactly on the Brute. */
+  centerOffsetX: number;
+  /** Calibrated UI scale multiplier (Cell, Arena, and Auras tab) with headroom for top energy. */
+  uiScale: number;
+  /** Calibrated PixiJS combat height multiplier relative to FighterHolder.baseHeight. */
+  fightScale: number;
 };
 
 /**
- * Manifest of all 7 official animated WebP aura spritesheets
- * (3888×308 each, <= 4096px WebGL limit).
+ * Calibrated manifest of all 7 official animated WebP aura spritesheets.
+ * Every sheet stays strictly <= 4096px wide (WebGL safe) with clean transparent margins.
  */
 export const PANTHEON_AURA_SPRITES: Record<GodName, PantheonAuraSpriteSpec> = {
   zeus: {
@@ -25,6 +31,9 @@ export const PANTHEON_AURA_SPRITES: Record<GodName, PantheonAuraSpriteSpec> = {
     fps: 12,
     footAnchorY: 268,
     footAnchorRatio: 268 / 308,
+    centerOffsetX: -0.7,
+    uiScale: 1.08,
+    fightScale: 1.98,
   },
   ares: {
     god: 'ares',
@@ -35,6 +44,9 @@ export const PANTHEON_AURA_SPRITES: Record<GodName, PantheonAuraSpriteSpec> = {
     fps: 12,
     footAnchorY: 272,
     footAnchorRatio: 272 / 308,
+    centerOffsetX: 1.2,
+    uiScale: 1.08,
+    fightScale: 1.98,
   },
   gaia: {
     god: 'gaia',
@@ -45,16 +57,22 @@ export const PANTHEON_AURA_SPRITES: Record<GodName, PantheonAuraSpriteSpec> = {
     fps: 12,
     footAnchorY: 268,
     footAnchorRatio: 268 / 308,
+    centerOffsetX: -1.4,
+    uiScale: 1.06,
+    fightScale: 1.95,
   },
   apollo: {
     god: 'apollo',
     src: '/images/auras/apolo_aura.webp',
-    frameWidth: 216,
-    frameHeight: 308,
-    frameCount: 18,
+    frameWidth: 240,
+    frameHeight: 340,
+    frameCount: 16,
     fps: 10,
-    footAnchorY: 266,
-    footAnchorRatio: 266 / 308,
+    footAnchorY: 286,
+    footAnchorRatio: 286 / 340,
+    centerOffsetX: 0.4,
+    uiScale: 1.12,
+    fightScale: 2.08,
   },
   hades: {
     god: 'hades',
@@ -65,6 +83,9 @@ export const PANTHEON_AURA_SPRITES: Record<GodName, PantheonAuraSpriteSpec> = {
     fps: 12,
     footAnchorY: 268,
     footAnchorRatio: 268 / 308,
+    centerOffsetX: 0.9,
+    uiScale: 1.06,
+    fightScale: 1.95,
   },
   athena: {
     god: 'athena',
@@ -75,16 +96,22 @@ export const PANTHEON_AURA_SPRITES: Record<GodName, PantheonAuraSpriteSpec> = {
     fps: 12,
     footAnchorY: 267,
     footAnchorRatio: 267 / 308,
+    centerOffsetX: 0.2,
+    uiScale: 1.06,
+    fightScale: 1.94,
   },
   poseidon: {
     god: 'poseidon',
     src: '/images/auras/poseidon_aura.webp',
-    frameWidth: 216,
-    frameHeight: 308,
-    frameCount: 18,
+    frameWidth: 240,
+    frameHeight: 340,
+    frameCount: 16,
     fps: 10,
-    footAnchorY: 252,
-    footAnchorRatio: 252 / 308,
+    footAnchorY: 273,
+    footAnchorRatio: 273 / 340,
+    centerOffsetX: 0.2,
+    uiScale: 1.1,
+    fightScale: 2.04,
   },
 };
 

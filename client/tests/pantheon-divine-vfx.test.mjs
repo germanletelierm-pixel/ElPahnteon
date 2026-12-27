@@ -100,7 +100,7 @@ test('getGodAuraStyle returns unique motifs and palettes for all 7 gods', () => 
   assert.equal(primaries.size, 7);
 });
 
-test('VP-1: all 7 god aura spritesheets exist within WebGL 4096px limit', () => {
+test('VF-1: all 7 god aura spritesheets have padding, calibration, and stay <= 4096px wide', () => {
   const spriteGods = ['zeus', 'ares', 'gaia', 'apollo', 'hades', 'athena', 'poseidon'];
 
   for (const god of spriteGods) {
@@ -110,6 +110,9 @@ test('VP-1: all 7 god aura spritesheets exist within WebGL 4096px limit', () => 
     assert.ok(spec.frameCount >= 16);
     assert.ok(spec.frameWidth * spec.frameCount <= 4096, `${god} exceeds WebGL 4096px width cap`);
     assert.ok(spec.footAnchorRatio > 0.75 && spec.footAnchorRatio < 0.96);
+    assert.equal(typeof spec.centerOffsetX, 'number');
+    assert.ok(spec.uiScale >= 1 && spec.uiScale <= 1.25);
+    assert.ok(spec.fightScale >= 1.8 && spec.fightScale <= 2.3);
 
     const diskPath = path.resolve('public', spec.src.replace(/^\//, ''));
 

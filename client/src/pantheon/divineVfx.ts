@@ -660,10 +660,18 @@ export const attachShiningDivineAura = (
 
     animSprite.gotoAndStop(frameIdx);
 
-    const targetHeight = Math.max(152, fighter.animation.baseHeight * (shining ? 2.15 : 2.025));
+    const scaleBoost = shining ? 1.06 : 1;
+
+    const targetHeight = Math.max(
+      150,
+      fighter.animation.baseHeight * spriteSpec.fightScale * scaleBoost,
+    );
+
     const scaleMag = targetHeight / spriteSpec.frameHeight;
     const signX = fighter.animation.container.scale.x < 0 ? -1 : 1;
 
+    animSprite.x = (spriteSpec.centerOffsetX / 100) * spriteSpec.frameWidth * scaleMag * signX;
+    animSprite.y = 0;
     animSprite.scale.set(scaleMag * signX, scaleMag);
   };
 

@@ -251,10 +251,10 @@ export const PantheonAurasTab = ({
               <Box
                 sx={{
                   position: 'relative',
-                  height: 276,
-                  minHeight: 276,
+                  height: 282,
+                  minHeight: 282,
                   pt: 5,
-                  pb: 2,
+                  pb: '18px',
                   borderRadius: '10px',
                   border: `2.5px solid ${isEquipped ? auraDef.accentColor : PANTHEON_COLORS.wood}`,
                   overflow: 'hidden',

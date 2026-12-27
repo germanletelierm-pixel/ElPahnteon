@@ -20,12 +20,11 @@ type CellAuraPreviewProps = {
 };
 
 const AURA_BASE_HEIGHT_PCT = 96;
-const AURA_SCALE_FACTOR = 1.25;
 
 /**
  * Renders all 7 official animated WebP aura spritesheets via GPU-composited steps()
- * scaled +25% with transform-origin locked to footAnchorRatio so the floor ring
- * stays aligned directly beneath the Brute's feet.
+ * with per-aura centerOffsetX, uiScale, and footAnchorRatio so the floor ring
+ * rests cleanly beneath the Brute's feet without clipping side waves or top energy.
  * Always layered strictly behind the original Brute sprite (zIndex: 1).
  */
 export const CellAuraPreview = ({
@@ -69,18 +68,18 @@ export const CellAuraPreview = ({
         />
       )}
 
-      {/* Official Animated WebP Spritesheets for all 7 Gods (+25% scale locked to foot anchor) */}
+      {/* Official Animated WebP Spritesheets calibrated per god */}
       {spriteSpec && (
         <Box
           data-aura-sprite={spriteSpec.god}
           sx={{
             position: 'absolute',
-            left: '50%',
-            bottom: `calc(20px - ${bottomOffsetPct.toFixed(2)}%)`,
+            left: `calc(50% + ${spriteSpec.centerOffsetX}%)`,
+            bottom: `calc(18px - ${bottomOffsetPct.toFixed(2)}%)`,
             height: `${AURA_BASE_HEIGHT_PCT}%`,
             maxWidth: 'none',
             aspectRatio: `${spriteSpec.frameWidth} / ${spriteSpec.frameHeight}`,
-            transform: `translateX(-50%) scale(${AURA_SCALE_FACTOR})`,
+            transform: `translateX(-50%) scale(${spriteSpec.uiScale})`,
             transformOrigin: `50% ${(spriteSpec.footAnchorRatio * 100).toFixed(2)}%`,
             overflow: 'hidden',
           }}
