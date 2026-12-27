@@ -110,6 +110,7 @@ export const PantheonHeroSvg = forwardRef<HTMLDivElement, PantheonHeroSvgProps>(
         display: 'block',
         width: '100%',
         aspectRatio: getCropAspectRatio(crop),
+        overflow: crop === 'full' ? 'visible' : 'hidden',
         lineHeight: 0,
         userSelect: 'none',
         ...sx,
@@ -124,7 +125,7 @@ export const PantheonHeroSvg = forwardRef<HTMLDivElement, PantheonHeroSvgProps>(
           display: 'block',
           width: '100%',
           height: '100%',
-          overflow: 'visible',
+          overflow: crop === 'full' ? 'visible' : 'hidden',
         }}
       >
         <g

@@ -290,3 +290,15 @@ test('heroRigAnimations collects trash and arrive markers cleanly', () => {
   assert.deepEqual(arriveEnd, ['arrive:end']);
   assert.deepEqual(trashEvents, ['trash:trashed', 'trash:end']);
 });
+
+test('head crop uses expanded square viewBox and omits starter skirt/chest', () => {
+  const headSvg = builder.buildHeroStandaloneSvg({
+    appearance: DEFAULT_FEMALE_HERO_APPEARANCE,
+    idPrefix: 'head',
+    crop: 'head',
+  });
+
+  assert.ok(headSvg.includes('viewBox="35 16 130 130"'));
+  assert.ok(!headSvg.includes('data-part="starter-skirt"'));
+  assert.ok(!headSvg.includes('data-part="starter-chest"'));
+});

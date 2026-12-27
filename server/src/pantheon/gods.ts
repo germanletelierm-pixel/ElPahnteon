@@ -92,8 +92,10 @@ export const toCombatGodProfile = (brute: {
   isFallenGod: boolean;
   godProgress?: readonly Pick<BruteGodProgressDTO, 'god' | 'level' | 'unlockedNodeIds'>[];
   equipmentItems?: readonly {
+    slot?: import('@labrute/prisma').EquipmentSlot;
     templateKey: string;
     rarity?: import('@labrute/prisma').ItemRarity;
+    forgeLevel?: number;
     equipped: boolean;
     bonusStats: unknown;
   }[];

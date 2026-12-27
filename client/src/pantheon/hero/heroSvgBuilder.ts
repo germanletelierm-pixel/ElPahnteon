@@ -56,7 +56,7 @@ export type HeroCropMode = 'full' | 'head' | 'bust';
 
 export const HERO_CROP_VIEWBOX: Record<HeroCropMode, string> = {
   full: `0 0 ${HERO_VIEWBOX_WIDTH} ${HERO_VIEWBOX_HEIGHT}`,
-  head: '42 22 118 118',
+  head: '35 16 130 130',
   bust: '28 22 144 128',
 };
 
@@ -149,7 +149,9 @@ export const buildHeroInnerSvg = (
       return '';
     }
 
-    const content = layers[layerName];
+    const content = layerName === 'torsoBase' && !showLowerBody
+      ? renderTorsoSkinSvg(ctx)
+      : layers[layerName];
 
     if (!content) {
       return '';

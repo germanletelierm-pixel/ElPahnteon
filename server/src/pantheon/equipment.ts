@@ -28,8 +28,10 @@ const isEquipmentSlot = (value: unknown): value is EquipmentSlot => (
 
 export const toEquipmentStatInputs = (
   rows: readonly {
+    slot?: EquipmentSlot;
     templateKey: string;
     rarity?: ItemRarity;
+    forgeLevel?: number;
     equipped: boolean;
     bonusStats: unknown;
   }[] | undefined,
@@ -39,8 +41,11 @@ export const toEquipmentStatInputs = (
   }
 
   return rows.map((row) => ({
+    slot: row.slot,
+    templateKey: row.templateKey,
     equipped: row.equipped,
     rarity: row.rarity,
+    forgeLevel: row.forgeLevel,
     stats: parseEquipmentBonusStats(row.templateKey, row.bonusStats),
   }));
 };

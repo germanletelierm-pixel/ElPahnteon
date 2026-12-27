@@ -40,6 +40,7 @@ import {
 import i18next from 'i18next';
 import { GLOBAL } from '../lib/context.js';
 import { PantheonAppearance } from '../lib/pantheon/appearance.js';
+import { toCombatGodProfile } from '../lib/pantheon/gods.js';
 import { getOpponents } from '../lib/utils/brute/getOpponents.js';
 import { getFighters } from '../lib/utils/fight/getFighters.js';
 import { createSecurityDatabase } from './helpers/securityDatabase.mjs';
@@ -375,6 +376,165 @@ test('getFighters attaches pantheonHero only when pantheon.enabled is true', () 
     pantheonFighters[0].pantheonHero?.equippedVisuals?.helmet?.templateKey,
     'olympian_helm',
   );
+});
+
+test('toCombatGodProfile + getFighters preserves all 4 equipped gear visuals', () => {
+  const makeBrute = (id, name, equipmentItems) => ({
+    id,
+    name,
+    nameLower: name.toLowerCase(),
+    deletedAt: null,
+    createdAt: new Date(0),
+    willBeDeletedAt: null,
+    deletionReason: null,
+    destinyPath: [],
+    previousDestinyPath: [],
+    level: 50,
+    xp: 0,
+    hpStat: 10,
+    hpModifier: 1,
+    hpValue: 120,
+    strengthStat: 5,
+    strengthModifier: 1,
+    strengthValue: 5,
+    agilityStat: 5,
+    agilityModifier: 1,
+    agilityValue: 5,
+    speedStat: 5,
+    speedModifier: 1,
+    speedValue: 5,
+    ranking: 11,
+    gender: Gender.male,
+    userId: null,
+    body: '00000000000',
+    colors: '0'.repeat(96),
+    heroAppearance: null,
+    weapons: {},
+    weaponBelt: [],
+    skills: {},
+    pets: {},
+    equipmentItems,
+    ascensions: 0,
+    ascendedWeapons: [],
+    ascendedSkills: [],
+    ascendedPets: [],
+    masterId: null,
+    pupilsCount: 0,
+    clanId: null,
+    registeredForTournament: false,
+    nextTournamentDate: null,
+    currentTournamentDate: null,
+    currentTournamentStepWatched: 0,
+    globalTournamentWatchedDate: null,
+    globalTournamentRoundWatched: null,
+    eventTournamentWatchedDate: null,
+    eventTournamentRoundWatched: null,
+    lastFight: null,
+    lastFightAt: null,
+    fightsLeft: 6,
+    victories: 0,
+    losses: 0,
+    rankedRating: 1000,
+    rankedWins: 0,
+    rankedLosses: 0,
+    rankedPeakRating: 1000,
+    equippedTitle: null,
+    unlockedTitles: [],
+    opponentsGeneratedAt: null,
+    canRankUpSince: null,
+    favorite: false,
+    wantToJoinClanId: null,
+    tournamentWins: 0,
+    eventId: null,
+    resets: 0,
+    clanRoleId: null,
+    activeGod: null,
+    equippedAura: null,
+    supremeSkill: null,
+    isGodState: false,
+    isFallenGod: false,
+    fallenGodRitualWins: 0,
+    lastActiveAt: new Date(0),
+  });
+
+  const gearRows = [
+    {
+      slot: EquipmentSlot.helmet,
+      templateKey: 'olympus_helmet',
+      rarity: ItemRarity.legendary,
+      forgeLevel: 4,
+      equipped: true,
+      bonusStats: {},
+    },
+    {
+      slot: EquipmentSlot.armor,
+      templateKey: 'olympus_cuirass',
+      rarity: ItemRarity.mythic,
+      forgeLevel: 2,
+      equipped: true,
+      bonusStats: {},
+    },
+    {
+      slot: EquipmentSlot.amulet,
+      templateKey: 'zeus_pendant',
+      rarity: ItemRarity.epic,
+      forgeLevel: 1,
+      equipped: true,
+      bonusStats: {},
+    },
+    {
+      slot: EquipmentSlot.ring,
+      templateKey: 'ares_signet',
+      rarity: ItemRarity.rare,
+      forgeLevel: 0,
+      equipped: true,
+      bonusStats: {},
+    },
+  ];
+
+  const brute1 = makeBrute('g1', 'GearHeroOne', []);
+  const brute2 = makeBrute('g2', 'GearHeroTwo', []);
+
+  const profile1 = toCombatGodProfile({
+    activeGod: null,
+    equippedAura: null,
+    supremeSkill: null,
+    isGodState: false,
+    isFallenGod: false,
+    godProgress: [],
+    equipmentItems: gearRows,
+  });
+
+  const fighters = getFighters({
+    team1: {
+      brutes: [brute1],
+      backups: [],
+      bosses: [],
+    },
+    team2: {
+      brutes: [brute2],
+      backups: [],
+      bosses: [],
+    },
+    modifiers: {},
+    pantheon: {
+      enabled: true,
+      godsByBruteId: {
+        g1: profile1,
+      },
+    },
+  });
+
+  const visuals = fighters[0].pantheonHero?.equippedVisuals;
+
+  assert.equal(visuals?.helmet?.templateKey, 'olympus_helmet');
+  assert.equal(visuals?.helmet?.rarity, ItemRarity.legendary);
+  assert.equal(visuals?.armor?.templateKey, 'olympus_cuirass');
+  assert.equal(visuals?.armor?.rarity, ItemRarity.mythic);
+  assert.equal(visuals?.amulet?.templateKey, 'zeus_pendant');
+  assert.equal(visuals?.amulet?.rarity, ItemRarity.epic);
+  assert.equal(visuals?.ring?.templateKey, 'ares_signet');
+  assert.equal(visuals?.ring?.rarity, ItemRarity.rare);
 });
 
 test('PUT /api/pantheon/brute/:name/appearance enforces ownership and persists data', {

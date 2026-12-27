@@ -359,8 +359,8 @@ export const getFighters = ({
           : undefined;
 
         const equippedVisuals = extractHeroEquippedVisuals(
-          pantheon.godsByBruteId?.[brute.id]?.equipmentItems ?? brute.equipmentItems,
-        );
+          pantheon.godsByBruteId?.[brute.id]?.equipmentItems,
+        ) ?? extractHeroEquippedVisuals(brute.equipmentItems);
 
         fighter.pantheonHero = {
           appearance: resolveBruteHeroAppearance({
