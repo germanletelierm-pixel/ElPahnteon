@@ -6,9 +6,12 @@ import {
   after, before, test,
 } from 'node:test';
 import {
+  canBruteEquipRarity,
   getCalculatedBrute,
   getScaledWeaponBaseDamage,
+  getWeaponRarityPassiveBonuses,
   PANTHEON_ITEM_RARITIES,
+  scalePantheonWeaponStatModifier,
   weapons,
 } from '@labrute/core';
 import {
@@ -567,4 +570,42 @@ test('F4-6 & F4-7 DB: forge +1..+10 ledger/protection and 3-slot equipment stats
   assert.ok(fighter1);
   assert.equal(fighter1.maxHp, 1170);
   assert.equal(fighter1.pantheonDamageResistPct, 9);
+});
+
+test('VP-3: 5-rarity locks, penalty reduction, and mythic zero-penalty passives', () => {
+  assert.equal(canBruteEquipRarity('normal', { level: 1 }).allowed, true);
+  assert.equal(canBruteEquipRarity('rare', { level: 49 }).allowed, false);
+  assert.equal(canBruteEquipRarity('rare', { level: 50 }).allowed, true);
+  assert.equal(canBruteEquipRarity('epic', { level: 249 }).allowed, false);
+  assert.equal(canBruteEquipRarity('epic', { level: 250 }).allowed, true);
+  assert.equal(canBruteEquipRarity('legendary', { level: 499 }).allowed, false);
+  assert.equal(canBruteEquipRarity('legendary', { level: 500 }).allowed, true);
+  assert.equal(canBruteEquipRarity('mythic', {
+    level: 1000,
+    isGodState: false,
+  }).allowed, false);
+  assert.equal(canBruteEquipRarity('mythic', {
+    level: 1000,
+    isGodState: true,
+    isFallenGod: true,
+  }).allowed, false);
+  assert.equal(canBruteEquipRarity('mythic', {
+    level: 1000,
+    isGodState: true,
+    isFallenGod: false,
+  }).allowed, true);
+
+  assert.equal(scalePantheonWeaponStatModifier(-0.4, 'normal'), -0.4);
+  assert.equal(scalePantheonWeaponStatModifier(-0.4, 'rare'), -0.3);
+  assert.equal(scalePantheonWeaponStatModifier(-0.4, 'epic'), -0.2);
+  assert.equal(scalePantheonWeaponStatModifier(-0.4, 'legendary'), 0);
+  assert.equal(scalePantheonWeaponStatModifier(-0.4, 'mythic'), 0);
+  assert.equal(scalePantheonWeaponStatModifier(0.25, 'mythic'), 0.25);
+
+  assert.equal(Object.keys(getWeaponRarityPassiveBonuses('axe', 'normal')).length, 0);
+  assert.equal(Object.keys(getWeaponRarityPassiveBonuses('axe', 'rare')).length, 0);
+  assert.deepEqual(Object.values(getWeaponRarityPassiveBonuses('axe', 'epic')), [1]);
+  assert.deepEqual(Object.values(getWeaponRarityPassiveBonuses('axe', 'legendary')), [2]);
+  assert.deepEqual(Object.values(getWeaponRarityPassiveBonuses('axe', 'mythic')), [3, 3]);
+  assert.equal(PANTHEON_ITEM_RARITIES.mythic.damageBonusPct, 38);
 });

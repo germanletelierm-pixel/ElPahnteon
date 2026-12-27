@@ -269,9 +269,33 @@ test('PUT /api/pantheon/brute/:name/weapon-belt enforces ownership, dedupe, orde
       name: `bt${randomUUID().slice(0, 8)}`,
       gender: 'male',
       userId: owner.id,
+      level: 1000,
+      isGodState: true,
+      isFallenGod: false,
       weapons: ownedWeapons,
     },
   });
+
+  // VP-3: A level 1 brute cannot equip Legendary/Mythic weapons into the belt.
+  const lowBrute = await db.brute.create({
+    data: {
+      name: `lw${randomUUID().slice(0, 8)}`,
+      gender: 'male',
+      userId: owner.id,
+      level: 1,
+      weapons: ['axe', 'piopio'],
+    },
+  });
+
+  const ownerSession = await makeSession(owner.id);
+  const lockedRes = makeRes();
+
+  await putBelt(makeReq({
+    params: { name: lowBrute.name },
+    body: { weaponBelt: ['piopio'] },
+    session: ownerSession,
+  }), lockedRes);
+  assert.equal(lockedRes.statusCode, 400);
 
   const otherSession = await makeSession(other.id);
   const unownedRes = makeRes();
@@ -283,7 +307,6 @@ test('PUT /api/pantheon/brute/:name/weapon-belt enforces ownership, dedupe, orde
   }), unownedRes);
   assert.equal(unownedRes.statusCode, 404, `Expected 404, got ${unownedRes.statusCode}: ${JSON.stringify(unownedRes.body)}`);
 
-  const ownerSession = await makeSession(owner.id);
   const saveRes = makeRes();
 
   await putBelt(makeReq({

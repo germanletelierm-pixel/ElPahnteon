@@ -82,6 +82,9 @@ test('simulated Pantheon fight equips weapons in exact requested belt order', ()
   const left = makeBrute('left', ['whip', 'sword', 'baton', 'knife', 'fan', 'axe']);
   const right = makeBrute('right', []);
 
+  // VP-3: Legendary/Epic weapons require level >= 500 to equip in combat.
+  left.level = 500;
+
   const pantheon = {
     enabled: true,
     beltByBruteId: {
