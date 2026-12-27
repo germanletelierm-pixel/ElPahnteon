@@ -28,7 +28,6 @@ import { DetailedFighter } from './generateFight.js';
 import { filterWeaponsToBelt, normalizeWeaponBelt } from '../../pantheon/weaponBelt.js';
 import { applyPetLevelScaling, selectPetsForMode } from '../../pantheon/petReform.js';
 import {
-  applyPackLeaderToPet,
   applyPantheonExtraSkillScaling,
 } from '../../pantheon/combatSkills.js';
 import {
@@ -37,7 +36,6 @@ import {
 } from '../../pantheon/divineCombat.js';
 import {
   applyTitlePreCombatToBrute,
-  applyTitlePreCombatToPet,
 } from '../../pantheon/titleCombat.js';
 
 type Team = {
@@ -426,11 +424,10 @@ export const getFighters = ({
         if (pantheon?.enabled) {
           const petLevel = pantheon.petLevelsByBruteId?.[brute.id]?.[petName] ?? 1;
           const petStars = pantheon.petStarsByBruteId?.[brute.id]?.[petName] ?? 1;
+          const equippedTitle = pantheon.titlesByBruteId?.[brute.id];
 
-          applyPetLevelScaling(petFighter, petLevel, fighter, petStars);
-          applyPackLeaderToPet(fighter, petFighter);
+          applyPetLevelScaling(petFighter, petLevel, fighter, petStars, equippedTitle);
           applyDivinePreCombatToPet(petFighter, fighter, pantheon.godsByBruteId?.[brute.id]);
-          applyTitlePreCombatToPet(petFighter, pantheon.titlesByBruteId?.[brute.id]);
         }
 
         fighters.push(petFighter);

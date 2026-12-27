@@ -1,10 +1,12 @@
 import {
+  aggregatePantheonGodBonuses,
   BrutePetProgress,
   clampPetLevel,
   clampPetStars,
+  computePantheonBalancedPetCombatStats,
   entries,
-  getPetLevelStatMultiplier,
-  getPetStarMultipliers,
+  ExtraTieredSkillData,
+  getPantheonTitleById,
   getPetVisualScale,
   PANTHEON_PET_LIMITS,
   PantheonFightMode,
@@ -47,53 +49,75 @@ const getPetTempo = (speed: number) => (
   0.10 + (20 / Math.max(1, 10 + (speed * 1.5))) * 0.90
 );
 
-// Scales pet combat stats linearly (levels 1-50), multiplies by Ascension Stars (1★-20★),
-// applies visual size milestones (15/30/45), and anchors initiative/tempo to the owner
-// so pets keep attacking at high levels (e.g. Lv 1000).
+// VP-5: Computes bounded additive pet combat stats directly from the owner's FINAL stats
+// (no runaway multiplicative cascade), applies visual size milestones (15/30/45), and keeps
+// initiative/tempo responsive so pets stay active at all levels including Lv. 1000.
 export const applyPetLevelScaling = (
   petFighter: DetailedFighter,
   level: number,
   owner?: DetailedFighter,
   stars = 1,
+  equippedTitle?: string | null,
 ): DetailedFighter => {
   const clampedLevel = clampPetLevel(level);
   const clampedStars = clampPetStars(stars);
-  const multiplier = getPetLevelStatMultiplier(clampedLevel);
-  const starMult = getPetStarMultipliers(petFighter.name as PetName, clampedStars);
   const scale = getPetVisualScale(clampedLevel);
-  const maxHp = Math.max(1, Math.round(petFighter.maxHp * multiplier * starMult.hp));
 
   petFighter.level = clampedLevel;
   petFighter.size = scale;
-  petFighter.maxHp = maxHp;
-  petFighter.hp = maxHp;
-  petFighter.strength = Math.max(1, Math.round(petFighter.strength * multiplier * starMult.damage));
-  petFighter.agility = Math.max(1, Math.round(petFighter.agility * multiplier * starMult.agility));
-  petFighter.baseDamage = Math.max(
-    1,
-    Math.round(petFighter.baseDamage * multiplier * starMult.damage),
-  );
+
+  const ownerMaxHp = owner?.maxHp ?? petFighter.maxHp * 4;
+  const ownerStrength = owner?.strength ?? petFighter.strength * 2;
+  const ownerAgility = owner?.agility ?? petFighter.agility * 2;
+  const ownerSpeed = owner?.speed ?? petFighter.speed * 2;
+
+  const packLeaderTier = owner?.skills?.packLeader?.tier ?? 0;
+
+  const packLeaderBonusPct = packLeaderTier > 0
+    ? Math.round((ExtraTieredSkillData.packLeader?.[packLeaderTier - 1] ?? 0) * 100)
+    : 0;
+
+  const divinePetBonusesPct = owner?.divineProfile
+    ? aggregatePantheonGodBonuses(owner.divineProfile.godLevels, {
+      isGodState: owner.divineProfile.isGodState,
+      isFallenGod: owner.divineProfile.isFallenGod,
+      supremeSkill: owner.divineProfile.supremeSkill,
+      godUnlockedNodes: owner.divineProfile.godUnlockedNodes,
+    }).petBonusesPct
+    : undefined;
+
+  const titlePetStatsPct = getPantheonTitleById(equippedTitle)?.bonuses.petStatsPct ?? 0;
+
+  const balanced = computePantheonBalancedPetCombatStats({
+    ownerMaxHp,
+    ownerStrength,
+    ownerAgility,
+    ownerSpeed,
+    petName: petFighter.name as PetName,
+    petLevel: clampedLevel,
+    petStars: clampedStars,
+    packLeaderBonusPct,
+    divinePetBonusesPct,
+    titlePetStatsPct,
+  });
+
+  petFighter.maxHp = balanced.hp;
+  petFighter.hp = balanced.hp;
+  petFighter.strength = balanced.strength;
+  petFighter.agility = balanced.agility;
+  petFighter.baseDamage = balanced.baseDamage;
+  petFighter.speed = balanced.speed;
 
   if (owner) {
-    const levelProgress = (clampedLevel - 1) / 49;
-    const ownerSpeedSynergy = Math.floor(owner.speed * (0.20 + (0.35 * levelProgress)));
-
-    const scaledSpeed = Math.max(
-      8,
-      Math.round(
-        ((petFighter.speed * multiplier) + ownerSpeedSynergy) * starMult.speed,
-      ),
-    );
-
-    const rawPetTempo = getPetTempo(scaledSpeed);
     const initiativeOffset = Math.max(0.06, Math.min(0.45, petFighter.initiative));
 
-    petFighter.speed = scaledSpeed;
-    petFighter.tempo = Math.min(rawPetTempo, Math.max(0.14, owner.tempo * 1.45));
+    petFighter.tempo = Math.min(
+      getPetTempo(balanced.speed),
+      Math.max(0.14, owner.tempo * (petFighter.name === 'bear' ? 1.35 : 1.05)),
+    );
     petFighter.initiative = owner.initiative + initiativeOffset;
   } else {
-    petFighter.speed = Math.max(1, Math.round(petFighter.speed * multiplier * starMult.speed));
-    petFighter.tempo = getPetTempo(petFighter.speed);
+    petFighter.tempo = getPetTempo(balanced.speed);
   }
 
   return petFighter;

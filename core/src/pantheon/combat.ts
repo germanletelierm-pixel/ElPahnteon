@@ -274,12 +274,148 @@ export type PantheonPetCalculatedStats = {
   initiative: number;
 };
 
+export type PantheonBalancedPetStatsInput = {
+  ownerMaxHp: number;
+  ownerStrength: number;
+  ownerAgility: number;
+  ownerSpeed: number;
+  petName: PetName;
+  petLevel: number;
+  petStars?: number;
+  packLeaderBonusPct?: number;
+  divinePetBonusesPct?: Partial<{
+    hpPct: number;
+    damagePct: number;
+    agilityPct: number;
+    speedPct: number;
+  }>;
+  titlePetStatsPct?: number;
+};
+
+export type PantheonBalancedPetCombatStats = {
+  hp: number;
+  strength: number;
+  baseDamage: number;
+  agility: number;
+  speed: number;
+  attack: number;
+  tempo: number;
+  initiative: number;
+};
+
 const getPetTempoForStats = (speed: number): number => (
   0.10 + ((20 / Math.max(1, 10 + (speed * 1.5))) * 0.90)
 );
 
 /**
- * Mirrors server combat scaling (petReform + packLeader + divine synergies + equipped title)
+ * Bounded additive pet scaling relative to the owner's FINAL combat stats (VP-5).
+ * Replaces runaway multiplicative cascades so pets never eclipse a Lv. 1000 God Brute:
+ * - Dog 20★ (Lv. 50): ~21.5–24.5% of owner HP, ~1.15x owner speed.
+ * - Panther 20★ (Lv. 50): ~31.5–34.5% of owner HP, ~1.25x owner speed.
+ * - Bear 20★ (Lv. 50): ~59–63.5% of owner HP, ~0.75x owner speed (heavy tank).
+ */
+export const computePantheonBalancedPetCombatStats = ({
+  ownerMaxHp,
+  ownerStrength,
+  ownerAgility,
+  ownerSpeed,
+  petName,
+  petLevel,
+  petStars = 1,
+  packLeaderBonusPct = 0,
+  divinePetBonusesPct,
+  titlePetStatsPct = 0,
+}: PantheonBalancedPetStatsInput): PantheonBalancedPetCombatStats => {
+  const clampedLevel = clampPetLevel(petLevel);
+  const clampedStars = clampPetStars(petStars);
+  const levelProgress = (clampedLevel - 1) / (PANTHEON_PET_MAX_LEVEL - 1);
+  const starProgress = (clampedStars - 1) / 19;
+
+  const safeHp = Math.max(1, ownerMaxHp);
+  const safeStr = Math.max(1, ownerStrength);
+  const safeAgi = Math.max(1, ownerAgility);
+  const safeSpd = Math.max(1, ownerSpeed);
+
+  const totalHpSynergyPct = Math.max(
+    0,
+    packLeaderBonusPct + (divinePetBonusesPct?.hpPct ?? 0) + titlePetStatsPct,
+  );
+
+  const totalAtkSynergyPct = Math.max(
+    0,
+    packLeaderBonusPct + (divinePetBonusesPct?.damagePct ?? 0) + titlePetStatsPct,
+  );
+
+  const totalAgiSynergyPct = Math.max(
+    0,
+    (divinePetBonusesPct?.agilityPct ?? 0) + titlePetStatsPct,
+  );
+
+  const totalSpdSynergyPct = Math.max(
+    0,
+    (divinePetBonusesPct?.speedPct ?? 0) + titlePetStatsPct,
+  );
+
+  // Additive bounded caps keep 20★ pets strictly inside their intended role bands.
+  const synergyHpAdd = Math.min(0.03, totalHpSynergyPct / 3500);
+  const synergyAtkMult = 1 + Math.min(0.22, totalAtkSynergyPct / 300);
+  const synergyAgiMult = 1 + Math.min(0.20, totalAgiSynergyPct / 300);
+  const synergySpdAdd = Math.min(0.04, totalSpdSynergyPct / 2500);
+
+  let hpRatio: number;
+  let speedRatio: number;
+  let rawBaseDamage: number;
+  let strRatio: number;
+  let agiRatio: number;
+
+  if (petName === 'bear') {
+    hpRatio = 0.14 + (0.08 * levelProgress) + (0.37 * starProgress) + (synergyHpAdd * 1.5);
+    speedRatio = 0.48 + (0.10 * levelProgress) + (0.16 * starProgress) + (synergySpdAdd * 0.5);
+    rawBaseDamage = 10 + (2 * levelProgress) + (4 * starProgress);
+    strRatio = (0.18 + (0.08 * levelProgress) + (0.34 * starProgress)) * synergyAtkMult;
+    agiRatio = (0.25 + (0.10 * levelProgress) + (0.20 * starProgress)) * synergyAgiMult;
+  } else if (petName === 'panther') {
+    hpRatio = 0.08 + (0.06 * levelProgress) + (0.175 * starProgress) + synergyHpAdd;
+    speedRatio = 0.85 + (0.15 * levelProgress) + (0.23 * starProgress) + synergySpdAdd;
+    rawBaseDamage = 7 + (2 * levelProgress) + (3 * starProgress);
+    strRatio = (0.14 + (0.08 * levelProgress) + (0.20 * starProgress)) * synergyAtkMult;
+    agiRatio = (0.65 + (0.20 * levelProgress) + (0.30 * starProgress)) * synergyAgiMult;
+  } else {
+    // Dogs (dog1 / dog2 / dog3)
+    hpRatio = 0.055 + (0.045 * levelProgress) + (0.115 * starProgress) + synergyHpAdd;
+    speedRatio = 0.78 + (0.14 * levelProgress) + (0.21 * starProgress) + synergySpdAdd;
+    rawBaseDamage = 5 + (1.5 * levelProgress) + (2.5 * starProgress);
+    strRatio = (0.10 + (0.06 * levelProgress) + (0.14 * starProgress)) * synergyAtkMult;
+    agiRatio = (0.45 + (0.15 * levelProgress) + (0.25 * starProgress)) * synergyAgiMult;
+  }
+
+  const baseDamage = Math.max(1, Math.round(rawBaseDamage * synergyAtkMult));
+
+  const hp = Math.max(1, Math.round(safeHp * hpRatio));
+  const strength = Math.max(1, Math.round(safeStr * strRatio));
+  const agility = Math.max(1, Math.round(safeAgi * agiRatio));
+  const speed = Math.max(1, Math.round(safeSpd * speedRatio));
+
+  // Matches getDamage.ts melee formula: baseDamage + strength * (0.2 + baseDamage * 0.05).
+  const attack = Math.max(1, Math.round(baseDamage + (strength * (0.2 + (baseDamage * 0.05)))));
+
+  const tempo = getPetTempoForStats(speed);
+  const initiative = Math.max(10, Math.round(100 / tempo));
+
+  return {
+    hp,
+    strength,
+    baseDamage,
+    agility,
+    speed,
+    attack,
+    tempo,
+    initiative,
+  };
+};
+
+/**
+ * Mirrors server combat scaling (VP-5 bounded ratios)
  * so the Hub Mascotas tab displays accurate real combat stats.
  */
 export const calculatePantheonPetStats = ({
@@ -306,125 +442,42 @@ export const calculatePantheonPetStats = ({
   petStars?: number;
   bonuses?: PantheonAggregatedBonuses;
 }): PantheonPetCalculatedStats => {
-  const safeTier = Math.max(1, Math.min(3, Math.floor(tier))) as 1 | 2 | 3;
-  const clampedLevel = clampPetLevel(petLevel);
-  const clampedStars = clampPetStars(petStars);
-  const multiplier = getPetLevelStatMultiplier(clampedLevel);
-  const starMult = getPetStarMultipliers(petName, clampedStars);
+  void tier;
+  void pets;
+  void getPetScaledStat;
+  void getPetStarMultipliers;
 
-  const petDef = {
-    ...pets[petName],
-    tier: safeTier,
-  };
+  const ownerMaxHp = brute?.hpValue ?? 100;
+  const ownerStrength = brute?.strengthValue ?? 10;
+  const ownerAgility = brute?.agilityValue ?? 10;
+  const ownerSpeed = brute?.speedValue ?? 10;
 
-  // Match getFighters.ts: scale pets from raw pre-Pantheon owner stats so bonuses apply once.
-  const rawOwner = brute?.pantheonBaseStats ?? brute;
-
-  const ownerStats = rawOwner ?? {
-    hpValue: 100,
-    strengthValue: 10,
-    agilityValue: 10,
-    speedValue: 10,
-  };
-
-  const ownerSpeed = rawOwner
-    ? Math.max(
-      1,
-      Math.round(rawOwner.speedValue * (1 + ((bonuses?.bruteBonusesPct.speedPct ?? 0) / 100))),
-    )
-    : 10;
-
-  let hp = Math.max(
-    1,
-    Math.round(getPetScaledStat(false, ownerStats, petDef, 'hp') * multiplier * starMult.hp),
-  );
-
-  let strength = Math.max(
-    1,
-    Math.round(
-      getPetScaledStat(false, ownerStats, petDef, 'strength') * multiplier * starMult.damage,
-    ),
-  );
-
-  let baseDamage = Math.max(
-    1,
-    Math.round(
-      getPetScaledStat(false, ownerStats, petDef, 'damage') * multiplier * starMult.damage,
-    ),
-  );
-
-  let agility = Math.max(
-    1,
-    Math.round(
-      getPetScaledStat(false, ownerStats, petDef, 'agility') * multiplier * starMult.agility,
-    ),
-  );
-
-  const levelProgress = (clampedLevel - 1) / 49;
-
-  const ownerSpeedSynergy = brute
-    ? Math.floor(ownerSpeed * (0.20 + (0.35 * levelProgress)))
-    : 0;
-
-  let speed = Math.max(
-    brute ? 8 : 1,
-    Math.round(
-      (getPetScaledStat(false, ownerStats, petDef, 'speed') * multiplier) + ownerSpeedSynergy,
-    ) * starMult.speed,
-  );
-
-  speed = Math.max(1, Math.round(speed));
-
-  // Pack Leader skill (+20% / tier bonus to HP and attack).
   const packLeaderTier = brute?.skills?.packLeader ?? 0;
 
-  if (packLeaderTier > 0) {
-    const packBonus = ExtraTieredSkillData.packLeader?.[packLeaderTier - 1] ?? 0;
+  const packLeaderBonusPct = packLeaderTier > 0
+    ? Math.round((ExtraTieredSkillData.packLeader?.[packLeaderTier - 1] ?? 0) * 100)
+    : 0;
 
-    if (packBonus > 0) {
-      const packMult = 1 + packBonus;
+  const titlePetStatsPct = getPantheonTitleById(brute?.equippedTitle)?.bonuses.petStatsPct ?? 0;
 
-      hp = Math.max(1, Math.round(hp * packMult));
-      strength = Math.max(1, Math.round(strength * packMult));
-      baseDamage = Math.max(1, Math.round(baseDamage * packMult));
-    }
-  }
-
-  // Divine pet synergies from completed tree nodes.
-  const petBonus = bonuses?.petBonusesPct;
-
-  if (petBonus) {
-    hp = Math.max(1, Math.round(hp * (1 + (petBonus.hpPct / 100))));
-    strength = Math.max(1, Math.round(strength * (1 + (petBonus.damagePct / 100))));
-    baseDamage = Math.max(1, Math.round(baseDamage * (1 + (petBonus.damagePct / 100))));
-    agility = Math.max(1, Math.round(agility * (1 + (petBonus.agilityPct / 100))));
-    speed = Math.max(1, Math.round(speed * (1 + (petBonus.speedPct / 100))));
-  }
-
-  // Equipped Pantheon Title pet stats synergy.
-  const titlePetPct = getPantheonTitleById(brute?.equippedTitle)?.bonuses.petStatsPct ?? 0;
-
-  if (titlePetPct > 0) {
-    const titleMult = 1 + (titlePetPct / 100);
-
-    hp = Math.max(1, Math.round(hp * titleMult));
-    strength = Math.max(1, Math.round(strength * titleMult));
-    baseDamage = Math.max(1, Math.round(baseDamage * titleMult));
-    agility = Math.max(1, Math.round(agility * titleMult));
-    speed = Math.max(1, Math.round(speed * titleMult));
-  }
-
-  // Matches getDamage.ts melee formula: baseDamage + strength * (0.2 + baseDamage * 0.05).
-  const attack = Math.max(1, Math.round(baseDamage + (strength * (0.2 + (baseDamage * 0.05)))));
-
-  const tempo = getPetTempoForStats(speed);
-  const initiative = Math.max(10, Math.round(100 / tempo));
+  const computed = computePantheonBalancedPetCombatStats({
+    ownerMaxHp,
+    ownerStrength,
+    ownerAgility,
+    ownerSpeed,
+    petName,
+    petLevel,
+    petStars,
+    packLeaderBonusPct,
+    divinePetBonusesPct: bonuses?.petBonusesPct,
+    titlePetStatsPct,
+  });
 
   return {
-    hp,
-    attack,
-    agility,
-    speed,
-    initiative,
+    hp: computed.hp,
+    attack: computed.attack,
+    agility: computed.agility,
+    speed: computed.speed,
+    initiative: computed.initiative,
   };
 };

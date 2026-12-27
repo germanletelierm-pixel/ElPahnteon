@@ -8,6 +8,7 @@ import {
   getValidatedEquippedAura,
   getWeaponRarityPassiveBonuses,
   PANTHEON_APOLLO_SOLAR_BEAM_DAMAGE_MULT,
+  PANTHEON_DIVINE_ASCENSION_ATTACK_MULT,
   PANTHEON_DIVINE_AURAS,
   PANTHEON_MAX_ARMOR_CAP,
   PANTHEON_MAX_BLOCK_CAP,
@@ -36,6 +37,11 @@ const computeDivineDirectDamage = (
 
   if (caster?.pantheonDamageBonusPct && caster.pantheonDamageBonusPct > 0) {
     result = Math.floor(result * pctMultiplier(caster.pantheonDamageBonusPct));
+  }
+
+  // VP-5: Active God State grants +25% divine attack power.
+  if (caster?.shiningArmorActive) {
+    result = Math.floor(result * PANTHEON_DIVINE_ASCENSION_ATTACK_MULT);
   }
 
   return applyPantheonUniversalDamageReduction(result, target);
@@ -231,7 +237,6 @@ export const applyDivinePreCombatToPet = (
     godUnlockedNodes: profile.godUnlockedNodes,
   });
 
-  const bonus = aggregated.petBonusesPct;
   const auraGod = getValidatedEquippedAura(profile.equippedAura, profile.godLevels);
   const auraBonus = auraGod ? PANTHEON_DIVINE_AURAS[auraGod].bonusesPct : {};
 
@@ -242,13 +247,9 @@ export const applyDivinePreCombatToPet = (
     + aggregated.bruteBonusesPct.healingPct
     + (auraBonus.healingPct ?? 0);
 
-  pet.maxHp = Math.max(1, Math.round(pet.maxHp * pctMultiplier(bonus.hpPct)));
-  pet.hp = pet.maxHp;
-  pet.strength = Math.max(1, Math.round(pet.strength * pctMultiplier(bonus.damagePct)));
-  pet.baseDamage = Math.max(1, Math.round(pet.baseDamage * pctMultiplier(bonus.damagePct)));
-  pet.agility = Math.max(1, Math.round(pet.agility * pctMultiplier(bonus.agilityPct)));
-  pet.speed = Math.max(1, Math.round(pet.speed * pctMultiplier(bonus.speedPct)));
-  pet.tempo = getTempo(pet.speed);
+  // VP-5: Pet HP/STR/AGI/SPD are already computed via bounded additive ratios in
+  // computePantheonBalancedPetCombatStats; do NOT re-multiply them here.
+  void getTempo;
 };
 
 /**

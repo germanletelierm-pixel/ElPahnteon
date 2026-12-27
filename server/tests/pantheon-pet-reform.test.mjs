@@ -128,9 +128,11 @@ test('pet levels 1-50 scale stats and visual milestones at 15, 30, 45', () => {
 
 test('post-mortem victory: dead brute wins when its level-50 pet defeats the opponent', () => {
   const left = makeBrute('left', {
-    hpValue: 1,
-    hpStat: 1,
-    speedValue: 1,
+    hpValue: 200,
+    hpStat: 200,
+    strengthValue: 40,
+    agilityValue: 30,
+    speedValue: 20,
     pets: { bear: 3 },
   });
 
@@ -146,6 +148,9 @@ test('post-mortem victory: dead brute wins when its level-50 pet defeats the opp
     mode: '1v1',
     petLevelsByBruteId: {
       left: { bear: 50 },
+    },
+    petStarsByBruteId: {
+      left: { bear: 20 },
     },
   };
 
@@ -335,7 +340,7 @@ test('calculatePantheonPetStats scales with level 1->50, packLeader, and divine 
   const baseBrute = makeBrute('tamer', {
     hpValue: 500,
     strengthValue: 60,
-    agilityValue: 40,
+    agilityValue: 100,
     speedValue: 50,
     skills: {},
     equippedTitle: null,
@@ -382,4 +387,84 @@ test('calculatePantheonPetStats scales with level 1->50, packLeader, and divine 
   assert.ok(boosted.attack > lv50.attack);
   assert.ok(boosted.agility > lv50.agility);
   assert.ok(boosted.speed > lv50.speed);
+});
+
+test('VP-5: 20★ pets stay within role bands vs God-State brute (+40% HP / +35% stats)', () => {
+  const godBrute = makeBrute('god1000', {
+    level: 1000,
+    hpValue: 10000,
+    strengthValue: 1000,
+    agilityValue: 1000,
+    speedValue: 1000,
+    pets: {
+      dog1: 1,
+      panther: 1,
+      bear: 1,
+    },
+  });
+
+  const godBonuses = aggregatePantheonGodBonuses(
+    {
+      zeus: 20,
+      ares: 20,
+    },
+    {
+      isGodState: true,
+      isFallenGod: false,
+    },
+  );
+
+  // Active God State grants baseline +40% HP and +35% STR/AGI/SPD on top of God nodes.
+  const baseNoGod = aggregatePantheonGodBonuses({
+    zeus: 20,
+    ares: 20,
+  });
+
+  assert.equal(godBonuses.bruteBonusesPct.hpPct - baseNoGod.bruteBonusesPct.hpPct, 40);
+  assert.equal(godBonuses.bruteBonusesPct.strengthPct - baseNoGod.bruteBonusesPct.strengthPct, 35);
+  assert.equal(godBonuses.bruteBonusesPct.agilityPct - baseNoGod.bruteBonusesPct.agilityPct, 35);
+  assert.equal(godBonuses.bruteBonusesPct.speedPct - baseNoGod.bruteBonusesPct.speedPct, 35);
+
+  const dog = calculatePantheonPetStats({
+    brute: godBrute,
+    petName: 'dog1',
+    petLevel: 50,
+    petStars: 20,
+    bonuses: godBonuses,
+  });
+
+  const panther = calculatePantheonPetStats({
+    brute: godBrute,
+    petName: 'panther',
+    petLevel: 50,
+    petStars: 20,
+    bonuses: godBonuses,
+  });
+
+  const bear = calculatePantheonPetStats({
+    brute: godBrute,
+    petName: 'bear',
+    petLevel: 50,
+    petStars: 20,
+    bonuses: godBonuses,
+  });
+
+  const dogHpRatio = dog.hp / godBrute.hpValue;
+  const pantherHpRatio = panther.hp / godBrute.hpValue;
+  const bearHpRatio = bear.hp / godBrute.hpValue;
+
+  assert.ok(dogHpRatio >= 0.20 && dogHpRatio <= 0.25, `Dog HP ratio=${dogHpRatio}`);
+  assert.ok(pantherHpRatio >= 0.30 && pantherHpRatio <= 0.35, `Panther HP ratio=${pantherHpRatio}`);
+  assert.ok(bearHpRatio >= 0.55 && bearHpRatio <= 0.65, `Bear HP ratio=${bearHpRatio}`);
+
+  const dogSpdRatio = dog.speed / godBrute.speedValue;
+  const pantherSpdRatio = panther.speed / godBrute.speedValue;
+  const bearSpdRatio = bear.speed / godBrute.speedValue;
+
+  assert.ok(dogSpdRatio >= 1.12 && dogSpdRatio <= 1.18, `Dog speed ratio=${dogSpdRatio}`);
+  assert.ok(
+    pantherSpdRatio >= 1.22 && pantherSpdRatio <= 1.28,
+    `Panther speed ratio=${pantherSpdRatio}`,
+  );
+  assert.ok(bearSpdRatio >= 0.72 && bearSpdRatio <= 0.78, `Bear speed ratio=${bearSpdRatio}`);
 });

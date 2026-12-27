@@ -35,6 +35,12 @@ export const PANTHEON_MAX_ARMOR_CAP = 0.65;
 
 export const PANTHEON_PARALYSIS_IMMUNITY_TURNS = 2;
 
+/**
+ * Multiplier applied to direct divine attacks while in active God State
+ * (Lv. 1000 + 2 Gods 20/20, not Fallen God).
+ */
+export const PANTHEON_DIVINE_ASCENSION_ATTACK_MULT = 1.25;
+
 export const PANTHEON_APOLLO_SOLAR_BEAM_DAMAGE_MULT = 1.02;
 
 export const PANTHEON_GOD_ORDER: readonly GodName[] = [
@@ -1721,12 +1727,12 @@ export const aggregatePantheonGodBonuses = (
   const activeSupreme = shiningArmorActive ? findSupremeSkillById(options.supremeSkill) : null;
 
   if (shiningArmorActive) {
-    // Shining Divine Armor baseline bonus (disabled while Fallen God).
+    // Divine Ascension Blessing baseline (VP-5): +40% HP, +35% STR/AGI/SPD, +10% Armor.
     addBruteBonuses(bruteBonusesPct, {
-      hpPct: 15,
-      strengthPct: 15,
-      agilityPct: 15,
-      speedPct: 15,
+      hpPct: 40,
+      strengthPct: 35,
+      agilityPct: 35,
+      speedPct: 35,
       armorPct: 10,
     });
     addPetBonuses(petBonusesPct, {
