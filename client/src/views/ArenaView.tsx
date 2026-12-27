@@ -16,7 +16,6 @@ import React, {
 import { useTranslation } from 'react-i18next';
 import { useNavigate, useParams } from 'react-router';
 import { BruteBodyAndStats } from '../components/Brute/BruteBodyAndStats';
-import { BruteButton } from '../components/Brute/BruteButton';
 import { BruteLevelAndXP } from '../components/Brute/BruteLevelAndXP';
 import { Loader } from '../components/Loader';
 import { Page } from '../components/Page';
@@ -27,6 +26,7 @@ import { useAuth } from '../hooks/useAuth';
 import { useBrute } from '../hooks/useBrute';
 import { useServer } from '../hooks/useServer';
 import { ArenaHeaderCornice } from '../pantheon/ArenaHeaderCornice';
+import { ArenaOpponentCard } from '../pantheon/ArenaOpponentCard';
 import { BrutePlaqueButton } from '../pantheon/BrutePlaqueButton';
 import { BruteProfileHeader } from '../pantheon/BruteProfileHeader';
 import { useFightCooldown } from '../pantheon/useFightCooldown';
@@ -488,53 +488,14 @@ export const ArenaView = () => {
                     const oppDivision = getPantheonRankedDivision(opponent.rankedRating ?? 1000);
 
                     return (
-                      <Box
+                      <ArenaOpponentCard
                         key={opponent.name}
-                        sx={{
-                          position: 'relative',
-                          width: '100%',
-                          boxSizing: 'border-box',
-                          p: '4px',
-                          borderRadius: '10px',
-                          bgcolor: panelSkin.palette.cardBg,
-                          border: `2.5px solid ${panelSkin.palette.cardBorder}`,
-                          boxShadow: isMarble
-                            ? 'inset 0 0 0 1px rgba(212,175,55,0.45), 0 3px 8px rgba(15,30,60,0.12)'
-                            : 'inset 0 1px 0 rgba(255,255,255,0.5), 0 3px 8px rgba(43,24,14,0.18)',
-                          transition: 'border-color 0.15s ease, transform 0.15s ease',
-                          '&:hover': {
-                            borderColor: panelSkin.palette.cardHoverBorder,
-                            transform: 'translateY(-1px)',
-                          },
-                        }}
-                      >
-                        <BruteButton
-                          brute={opponent}
-                          onClick={goToVersus(opponent)}
-                          displayDetails={user?.displayOpponentDetails}
-                          shiftMargin
-                          sx={{
-                            width: '100%',
-                            m: 0,
-                          }}
-                        />
-                        <Box
-                          component="img"
-                          src={oppDivision.shieldImage}
-                          alt={oppDivision.id}
-                          sx={{
-                            position: 'absolute',
-                            top: 4,
-                            right: 6,
-                            zIndex: 3,
-                            width: 30,
-                            height: 30,
-                            objectFit: 'contain',
-                            pointerEvents: 'none',
-                            filter: 'drop-shadow(0 2px 4px rgba(0,0,0,0.5))',
-                          }}
-                        />
-                      </Box>
+                        opponent={opponent}
+                        division={oppDivision}
+                        isMarble={isMarble}
+                        displayDetails={user?.displayOpponentDetails}
+                        onClick={goToVersus(opponent)}
+                      />
                     );
                   })}
                 </Box>
