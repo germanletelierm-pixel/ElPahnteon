@@ -128,6 +128,37 @@ test('VF-1: all 7 god aura spritesheets have padding, calibration, and stay <= 4
   assert.equal(auraSprites.getPantheonAuraSprite(null), null);
 });
 
+test('VF-6.3 & VF-6.4: calibrated centering bounds and majestic speed for hades/athena', () => {
+  const spriteGods = ['zeus', 'ares', 'gaia', 'apollo', 'hades', 'athena', 'poseidon'];
+
+  for (const god of spriteGods) {
+    const spec = auraSprites.getPantheonAuraSprite(god);
+
+    assert.ok(
+      Math.abs(spec.centerOffsetX) <= 3,
+      `${god} centerOffsetX out of calibrated bounds: ${spec.centerOffsetX}`,
+    );
+    assert.ok(
+      spec.footAnchorRatio >= 0.72 && spec.footAnchorRatio <= 0.94,
+      `${god} footAnchorRatio out of bounds: ${spec.footAnchorRatio}`,
+    );
+  }
+
+  const zeus = auraSprites.getPantheonAuraSprite('zeus');
+  const ares = auraSprites.getPantheonAuraSprite('ares');
+  const gaia = auraSprites.getPantheonAuraSprite('gaia');
+  const hades = auraSprites.getPantheonAuraSprite('hades');
+  const athena = auraSprites.getPantheonAuraSprite('athena');
+
+  for (const slow of [hades, athena]) {
+    const cycleSec = slow.frameCount / slow.fps;
+
+    assert.ok(slow.fps >= 6 && slow.fps <= 8, `${slow.god} fps expected in [6, 8]: ${slow.fps}`);
+    assert.ok(cycleSec >= 2.4 && cycleSec <= 2.85, `${slow.god} cycle out of range: ${cycleSec}`);
+    assert.ok(slow.fps < zeus.fps && slow.fps < ares.fps && slow.fps < gaia.fps);
+  }
+});
+
 test('F4.2-3: destroyDivineFighterVisuals preserves cached textures and clears callbacks', () => {
   const destroyedOpts = [];
 
