@@ -68,3 +68,13 @@ docker-compose.local.yml
 
 # Full verification reports and per-check logs.
 /test-results/
+
+# Pantheon defensive exclusions (env variants, Vite cache, temp media & DB dumps)
+.env.*
+!.env.sample
+.vite/
+*.mp4
+*.mov
+*.dump
+*.sql.gz
+*.bak
