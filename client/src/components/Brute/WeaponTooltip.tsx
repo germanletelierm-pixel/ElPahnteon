@@ -125,7 +125,7 @@ export const WeaponTooltip = ({
         <Box sx={{ color: '#2B180E' }}>
           <Box sx={{
             textAlign: 'center',
-            mb: 0.75,
+            mb: 0.85,
           }}>
             {tier > 1 && (
               <Box sx={{ mb: 0.25 }}>
@@ -134,99 +134,21 @@ export const WeaponTooltip = ({
                 ))}
               </Box>
             )}
-            <Box sx={{
-              display: 'flex',
-              gap: 0.5,
-              alignItems: 'center',
-              justifyContent: 'center',
-            }}>
-              <Text
-                bold
-                sx={{
-                  color: '#2B180E',
-                  fontSize: 16,
-                  fontWeight: 800,
-                  lineHeight: 1.2,
-                }}
-              >
-                {weapon
-                  ? `${t(weapon.name)}${weaponItemMeta && weaponItemMeta.forgeLevel > 0
-                    ? ` +${weaponItemMeta.forgeLevel}`
-                    : ''}`
-                  : t('bareHands')}
-              </Text>
-              {passiveLines.length > 0 && (
-            <Box sx={{
-              mt: 0.65,
-              px: 0.75,
-              py: 0.45,
-              borderRadius: 1,
-              bgcolor: '#FBF1D6',
-              border: `1px solid ${rarity?.border ?? '#8C6239'}`,
-              textAlign: 'center',
-            }}>
-              {passiveLines.map((line) => (
-                <Text
-                  key={line}
-                  sx={{
-                    display: 'block',
-                    fontSize: 10.5,
-                    fontWeight: 800,
-                    color: rarity?.text ?? '#2B180E',
-                  }}
-                >
-                  {`✦ ${line}`}
-                </Text>
-              ))}
-            </Box>
-              )}
-
-          {rarity && rarity.penaltyMultiplier === 0 && (
-            <Text sx={{
-              display: 'block',
-              color: '#14532D',
-              fontSize: 10,
-              fontWeight: 800,
-              pt: 0.45,
-              textAlign: 'center',
-            }}>
-              {t('pantheon.weaponStat.noPenalties')}
+            <Text
+              bold
+              sx={{
+                color: '#2B180E',
+                fontSize: 16,
+                fontWeight: 800,
+                lineHeight: 1.2,
+              }}
+            >
+              {weapon
+                ? `${t(weapon.name)}${weaponItemMeta && weaponItemMeta.forgeLevel > 0
+                  ? ` +${weaponItemMeta.forgeLevel}`
+                  : ''}`
+                : t('bareHands')}
             </Text>
-          )}
-
-          {!equipCheck.allowed && (
-            <Box sx={{
-              mt: 0.5,
-              px: 0.75,
-              py: 0.35,
-              borderRadius: 1,
-              bgcolor: '#FEE2E2',
-              border: '1px solid #DC2626',
-              textAlign: 'center',
-            }}>
-              <Text sx={{
-                fontSize: 10.5,
-                fontWeight: 900,
-                color: '#7F1D1D',
-              }}>
-                {equipCheck.requiresGodState
-                  ? t('pantheon.rarityLock.godState')
-                  : t('pantheon.rarityLock.level', { level: equipCheck.requiredLevel })}
-              </Text>
-            </Box>
-          )}
-
-          {ascended && (
-                <Box
-                  component="img"
-                  src="/images/ear.gif"
-                  sx={{
-                    width: 16,
-                    height: 16,
-                  }}
-                />
-          )}
-            </Box>
             {rarity && (
               <Chip
                 size="small"
@@ -234,7 +156,7 @@ export const WeaponTooltip = ({
                   ? `${rarity.label[localeKey]} (${t('pantheon.weaponStat.rarityBonus', { pct: rarity.damageBonusPct })})`
                   : rarity.label[localeKey]}
                 sx={{
-                  mt: 0.4,
+                  mt: 0.45,
                   height: 20,
                   bgcolor: rarity.bg,
                   border: `1.5px solid ${rarity.border}`,
@@ -244,22 +166,6 @@ export const WeaponTooltip = ({
                   '& .MuiChip-label': {
                     px: 0.75,
                   },
-                }}
-              />
-            )}
-            {weapon && (
-              <Box
-                component="img"
-                src={`/images/weapons/${weapon.name}.png`}
-                alt={weapon.name}
-                sx={{
-                  display: 'block',
-                  mx: 'auto',
-                  mt: 0.75,
-                  maxHeight: 54,
-                  maxWidth: 110,
-                  objectFit: 'contain',
-                  filter: 'drop-shadow(1px 2px 1px rgba(43, 24, 14, 0.35))',
                 }}
               />
             )}

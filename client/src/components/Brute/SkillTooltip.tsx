@@ -21,7 +21,6 @@ import { PANTHEON_COLORS } from '../../pantheon/pantheonUiTheme';
 import { StatColor } from '../../utils/StatColor';
 import { Text } from '../Text';
 import { FightModifier } from '@labrute/prisma';
-import { SkillIcon } from '../SkillIcon';
 
 // Describe sabotage + Distinguish regen from bandage
 const statName = (stat: FightStat) => {
@@ -144,61 +143,35 @@ export const SkillTooltip = ({
           <Box sx={{
             display: 'flex',
             alignItems: 'center',
+            justifyContent: 'space-between',
             gap: 1,
             mb: 0.75,
           }}>
-            <SkillIcon
-              skill={skill.name}
-              tier={clampedTier}
-              sx={{
-                width: 48,
-                height: 48,
-                flexShrink: 0,
-                borderRadius: 1,
-                border: `1.5px solid ${PANTHEON_COLORS.wood}`,
-              }}
-            />
-            <Box sx={{
+            <Text bold h5 sx={{
+              color: PANTHEON_COLORS.textPrimary,
+              lineHeight: 1.15,
+              fontSize: 15,
               flex: 1,
               minWidth: 0,
             }}>
-              <Box sx={{
-                display: 'flex',
-                alignItems: 'center',
-                gap: 0.5,
-                flexWrap: 'wrap',
-              }}>
-                <Text bold h5 sx={{
-                  color: PANTHEON_COLORS.textPrimary,
-                  lineHeight: 1.15,
-                  fontSize: 15,
-                }}>
-                  {t(skill.name)}
-                </Text>
-                {ascended && (
-                  <Box component="img" sx={{
-                    width: 15,
-                    height: 15,
-                  }} src="/images/ear.gif" />
-                )}
-              </Box>
-              <Chip
-                size="small"
-                label={t('pantheon.skills.levelBadge', {
-                  level: clampedTier,
-                  max: PANTHEON_SKILL_MAX_LEVEL,
-                })}
-                sx={{
-                  mt: 0.35,
-                  height: 19,
-                  fontSize: 10.5,
-                  fontWeight: 900,
-                  bgcolor: clampedTier >= PANTHEON_SKILL_MAX_LEVEL ? '#3E2723' : '#7A4924',
-                  color: clampedTier >= PANTHEON_SKILL_MAX_LEVEL ? '#FFD54F' : '#FFF8E7',
-                  border: `1px solid ${clampedTier >= PANTHEON_SKILL_MAX_LEVEL ? '#FFD54F' : '#3D220E'}`,
-                }}
-              />
-            </Box>
+              {t(skill.name)}
+            </Text>
+            <Chip
+              size="small"
+              label={t('pantheon.skills.levelBadge', {
+                level: clampedTier,
+                max: PANTHEON_SKILL_MAX_LEVEL,
+              })}
+              sx={{
+                flexShrink: 0,
+                height: 19,
+                fontSize: 10.5,
+                fontWeight: 900,
+                bgcolor: clampedTier >= PANTHEON_SKILL_MAX_LEVEL ? '#3E2723' : '#7A4924',
+                color: clampedTier >= PANTHEON_SKILL_MAX_LEVEL ? '#FFD54F' : '#FFF8E7',
+                border: `1px solid ${clampedTier >= PANTHEON_SKILL_MAX_LEVEL ? '#FFD54F' : '#3D220E'}`,
+              }}
+            />
           </Box>
           <Divider sx={{ borderColor: 'rgba(92, 58, 33, 0.32)' }} />
           <Text sx={{
