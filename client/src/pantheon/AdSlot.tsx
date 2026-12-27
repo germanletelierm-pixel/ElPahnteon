@@ -37,7 +37,9 @@ export const AdSlot = ({
     <Box
       data-pantheon-ad-slot={placement}
       sx={{
-        maxWidth: placement === 'home' ? 460 : 260,
+        maxWidth: placement === 'home' ? 460 : '100%',
+        width: '100%',
+        boxSizing: 'border-box',
         mx: 'auto',
         ...sx,
       }}

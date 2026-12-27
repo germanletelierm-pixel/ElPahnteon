@@ -84,7 +84,9 @@ export const CellLog = ({
     <Paper
       sx={{
         display: 'flex',
-        width: 250,
+        width: '100%',
+        maxWidth: '100%',
+        boxSizing: 'border-box',
         minHeight: 50,
         p: 0,
         m: 1,

@@ -78,6 +78,8 @@ export const Header = ({
       sx={{
         position: 'relative',
         zIndex: 2,
+        maxWidth: 930,
+        mx: 'auto',
       }}
       {...rest}
     >

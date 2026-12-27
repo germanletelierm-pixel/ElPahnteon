@@ -31,7 +31,6 @@ import { CellLog } from '../components/Cell/CellLog';
 import { CellMain } from '../components/Cell/CellMain';
 import { CellPets } from '../components/Cell/CellPets';
 import { CellSkills } from '../components/Cell/CellSkills';
-import { CellSocials } from '../components/Cell/CellSocials';
 import { CellWeapons } from '../components/Cell/CellWeapons';
 import { FantasyButton } from '../components/FantasyButton';
 import { Page } from '../components/Page';
@@ -48,8 +47,8 @@ import { useServer } from '../hooks/useServer';
 import { catchError } from '../utils/catchError';
 import { WeaponBeltDialog } from '../pantheon/WeaponBeltDialog';
 import { TrainingDummyDialog } from '../pantheon/TrainingDummyDialog';
+import { BruteProfileHeader } from '../pantheon/BruteProfileHeader';
 import { CellDivineSkillsTray } from '../pantheon/CellDivineSkillsTray';
-import { CellRecruitClanPlaque } from '../pantheon/CellRecruitClanPlaque';
 import { PantheonAltarDialog, PantheonHubTab } from '../pantheon/PantheonAltarDialog';
 import { BrutePlaqueButton } from '../pantheon/BrutePlaqueButton';
 import {
@@ -468,33 +467,11 @@ export const CellView = () => {
       >
         <WeekendEventBanner weekendEvent={colosseumSummary?.weekendEvent} />
         {previousBruteArrow}
-        <Box
-          display="flex"
-          alignItems="stretch"
-          gap={1.25}
-          sx={{
-            mx: 2,
-            mb: 1,
-            zIndex: 2,
-            position: 'relative',
-          }}
-        >
-          {/* UNIFIED BRUTE BANNER */}
-          <CellSocials
-            sx={{
-              flexGrow: 1,
-              minWidth: 0,
-              m: 0,
-            }}
-          />
-          {/* UNIFIED RECRUIT + CLAN PLAQUE (eliminates blank cream gap & ref overlap) */}
-          <CellRecruitClanPlaque
-            brute={brute}
-            showClan={(Boolean(owner) || Boolean(brute.clanId)) && !brute.eventId}
-            skin={panelSkin}
-          />
-        </Box>
+        {/* UNIFIED SHARED PROFILE HEADER (matches ArenaView width & height 1:1) */}
+        <BruteProfileHeader />
         <Paper sx={{
+          width: '100%',
+          boxSizing: 'border-box',
           bgcolor: panelSkin.palette.panelBg,
           backgroundImage: `url(${panelSkin.frameTextureImage})`,
           backgroundSize: '512px 256px',
@@ -520,29 +497,47 @@ export const CellView = () => {
               opacity: 0.92,
             }}
           />
-          <Box display="flex" sx={{
-            p: 1,
-            gap: 1,
-          }}>
-            <Box sx={{
-              display: 'flex',
-              flexGrow: 1,
-              minWidth: 0,
-            }}>
+          {/* STRICT 2-COLUMN CSS GRID: Zero overlap between CellMain and right sidebar */}
+          <Box
+            sx={{
+              display: 'grid',
+              gridTemplateColumns: {
+                xs: 'minmax(0, 1fr)',
+                md: 'minmax(0, 1fr) 292px',
+              },
+              gap: '16px',
+              p: '14px',
+              alignItems: 'start',
+              boxSizing: 'border-box',
+              overflowX: 'hidden',
+            }}
+          >
+            {/* LEFT MAIN CELL COLUMN: sub-grid of Zone A (Weapons/Skills/Pets) + Zone B (Main) */}
+            <Box
+              sx={{
+                display: 'grid',
+                gridTemplateColumns: {
+                  xs: 'minmax(0, 1fr)',
+                  lg: '296px minmax(0, 1fr)',
+                },
+                gap: '16px',
+                alignItems: 'start',
+                minWidth: 0,
+              }}
+            >
+              {/* Zone A: Weapons, Belt/Dummy buttons, Skills, Pantheon button, Pets */}
               <Box sx={{
-                width: 292,
-                flexShrink: 0,
+                minWidth: 0,
+                width: '100%',
               }}>
                 {/* WEAPONS */}
                 <CellWeapons />
                 {owner && (
                   <Box sx={{
-                    display: 'flex',
-                    justifyContent: 'center',
-                    flexWrap: 'nowrap',
-                    gap: 1,
+                    display: 'grid',
+                    gridTemplateColumns: 'repeat(2, minmax(0, 1fr))',
+                    gap: '8px',
                     my: 1,
-                    px: 0.25,
                   }}>
                     <BrutePlaqueButton
                       variant="leather"
@@ -550,7 +545,7 @@ export const CellView = () => {
                       icon={<Shield sx={{ fontSize: 14 }} />}
                       onClick={() => openHubTab('weapons')}
                       sx={{
-                        flex: 1,
+                        width: '100%',
                         minWidth: 0,
                       }}
                     >
@@ -565,7 +560,7 @@ export const CellView = () => {
                       icon={<GpsFixed sx={{ fontSize: 14 }} />}
                       onClick={() => setDummyDialogOpen(true)}
                       sx={{
-                        flex: 1,
+                        width: '100%',
                         minWidth: 0,
                       }}
                     >
@@ -583,45 +578,52 @@ export const CellView = () => {
                 {/* PETS */}
                 <CellPets sx={{ mt: 2 }} />
               </Box>
-              {/* MAIN */}
+              {/* Zone B: Brute Level plaque, Pedestal + Aura, Stats, Arena, Tournaments */}
               <CellMain
-                sx={{ flexGrow: 1 }}
+                sx={{
+                  minWidth: 0,
+                  width: '100%',
+                }}
                 language={language}
                 confirmSacrifice={confirmSacrifice}
                 confirmReset={confirmReset}
               />
             </Box>
-            {/* RIGHT SIDE */}
-            <Box sx={{
-              position: 'relative',
-              width: 232,
-              flexShrink: 0,
-              pr: 0.5,
-            }}
+            {/* RIGHT SIDEBAR COLUMN (strict fixed 292px track, zero negative margins) */}
+            <Box
+              sx={{
+                display: 'flex',
+                flexDirection: 'column',
+                gap: '10px',
+                minWidth: 0,
+                width: '100%',
+                boxSizing: 'border-box',
+              }}
             >
               {/* PANTHEON INTERNAL BANNER */}
               <AdSlot
                 placement="cell"
                 sx={{
-                  mt: 0.5,
-                  mb: 1,
-                  ml: 0.5,
+                  width: '100%',
+                  m: 0,
                 }}
               />
               {/* LOGS */}
               <Box sx={{
-                ml: 0.5,
-                mt: 1,
+                display: 'flex',
+                flexDirection: 'column',
+                gap: '6px',
+                width: '100%',
+                minWidth: 0,
               }}>
                 {logs.map((log) => <CellLog key={log.id} log={log} />)}
               </Box>
               {!brute.eventId && (
                 <Box sx={{
                   display: 'flex',
-                  ml: 2,
                   justifyContent: 'center',
                 }}>
-                  <FantasyButton color="secondary" to={`/${brute.name}/tournaments`} sx={{ m: 1 }}>
+                  <FantasyButton color="secondary" to={`/${brute.name}/tournaments`} sx={{ m: 0.5 }}>
                     <History sx={{
                       verticalAlign: 'middle',
                       mr: 1,
@@ -632,10 +634,9 @@ export const CellView = () => {
               )}
               <Box sx={{
                 display: 'flex',
-                ml: 2,
                 justifyContent: 'center',
               }}>
-                <FantasyButton color="primary" to={`/${brute.name}/event/history`} sx={{ m: 1 }}>
+                <FantasyButton color="primary" to={`/${brute.name}/event/history`} sx={{ m: 0.5 }}>
                   <History sx={{
                     verticalAlign: 'middle',
                     mr: 1,
@@ -644,22 +645,19 @@ export const CellView = () => {
                 </FantasyButton>
               </Box>
               {/* COLOSSEUM ACTIVITIES (PHASE 3) */}
-              <CellColosseumActivities
-                brute={brute}
-                isOwner={Boolean(owner)}
-                summary={colosseumSummary}
-                onRefresh={refreshColosseum}
-              />
+            <CellColosseumActivities
+              brute={brute}
+              isOwner={Boolean(owner)}
+              summary={colosseumSummary}
+              onRefresh={refreshColosseum}
+            />
               {user && brute.userId !== user.id && (
                 <Text
                   smallCaps
                   subtitle2
                   center
                   onClick={confirmReport}
-                  sx={{
-                    cursor: 'pointer',
-                    ml: 2,
-                  }}
+                  sx={{ cursor: 'pointer' }}
                 >
                   {t('report')}
                 </Text>
@@ -667,7 +665,6 @@ export const CellView = () => {
               {user?.admin && (
                 <Box sx={{
                   display: 'flex',
-                  ml: 2,
                   justifyContent: 'center',
                 }}>
                   <Tooltip title={t('adminPanel')}>

@@ -23,24 +23,55 @@ export const CellStats = ({
   const { t } = useTranslation();
 
   return (
-    <Box>
-      <Box>
-        <Box component="img" src={`/images/stats/${stat}.webp`} sx={{
-          mr: 0.5,
-          width: 11,
-        }} alt={stat} />
-        <Text bold component="span" sx={{ color: StatColor[stat] }}>{t(stat)} : {value}</Text>
+    <Box sx={{
+      minWidth: 0,
+      width: '100%',
+    }}>
+      <Box sx={{
+        display: 'flex',
+        alignItems: 'center',
+        gap: 0.5,
+        whiteSpace: 'nowrap',
+      }}>
+        <Box
+          component="img"
+          src={`/images/stats/${stat}.webp`}
+          sx={{
+            width: 11,
+            flexShrink: 0,
+          }}
+          alt={stat}
+        />
+        <Text
+          bold
+          component="span"
+          sx={{
+            color: StatColor[stat],
+            whiteSpace: 'nowrap',
+            fontSize: 13.5,
+          }}
+        >
+          {t(stat)} : {value}
+        </Text>
       </Box>
       <Tooltip title={t(`${stat}.desc`)}>
-        <Box>
+        <Box
+          sx={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(10, minmax(0, 1fr))',
+            gap: '3px',
+            width: '100%',
+            maxWidth: 172,
+            mt: 0.25,
+          }}
+        >
           {excesses.map((excess) => (
             <Box
               key={excess}
               sx={{
-                height: 20,
-                width: 12,
-                mr: 0.25,
-                display: 'inline-block',
+                height: 18,
+                width: '100%',
+                boxSizing: 'border-box',
                 border: '2px solid',
                 borderColor: 'divider',
                 bgcolor: (theme) => resolveStatBarBlockColor(theme.palette.heat, value, excess),

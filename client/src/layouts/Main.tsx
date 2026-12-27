@@ -111,11 +111,17 @@ export const Main = () => {
   const [isFullscreen, setIsFullscreen] = useState(() => Boolean(document.fullscreenElement));
 
   const isCellRoute = /^\/[^/]+\/cell\/?$/.test(pathname);
+  const isArenaRoute = /^\/[^/]+\/arena\/?$/.test(pathname);
+  const isPantheonStageRoute = isCellRoute || isArenaRoute;
 
   const activeBackdropTheme = previewThemeId
     ?? brute?.user?.activeCellTheme
     ?? user?.activeCellTheme
     ?? 'classic_colosseum';
+
+  const activePanelSkinId = brute?.user?.activePanelSkin
+    ?? user?.activePanelSkin
+    ?? 'classic_wood';
 
   useEffect(() => {
     const onOpenThemes = () => {
@@ -1110,14 +1116,21 @@ export const Main = () => {
           </List>
         </ThemeProvider>
       </Drawer>
-      {isCellRoute && <CellBackdropLayer themeId={activeBackdropTheme} />}
+      {isPantheonStageRoute && (
+        <CellBackdropLayer
+          themeId={activeBackdropTheme}
+          panelSkinId={activePanelSkinId}
+          usePanelSkinBackdrop={isArenaRoute || activeBackdropTheme === 'classic_colosseum'}
+        />
+      )}
       <Box sx={{
         position: 'relative',
         zIndex: 1,
         height: 1,
         m: '0 auto',
-        width: 930,
-        maxWidth: 1,
+        width: isPantheonStageRoute ? 1150 : 930,
+        maxWidth: 'calc(100vw - 20px)',
+        boxSizing: 'border-box',
       }}
       >
         <GlobalStyles styles={{
@@ -1132,7 +1145,7 @@ export const Main = () => {
           },
           '#root': {
             minHeight: '100%',
-            background: isCellRoute
+            background: isPantheonStageRoute
               ? 'transparent'
               : `linear-gradient(180deg, ${theme.palette.background.light} 0%, ${theme.palette.background.default} 160px)`,
           },

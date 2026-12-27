@@ -28,31 +28,38 @@ export const BruteBodyAndStats = ({
   return (
     <Box
       position="relative"
-      display="flex"
-      flexDirection="row"
-      alignItems="center"
-      gap={1.5}
-      justifyContent={isMd ? 'center' : 'space-between'}
-      {...rest}
+      sx={{
+        display: 'grid',
+        gridTemplateColumns: {
+          xs: 'minmax(0, 1fr)',
+          sm: centered ? 'auto auto' : '184px minmax(0, 1fr)',
+        },
+        gap: '14px',
+        alignItems: 'center',
+        justifyContent: isMd || centered ? 'center' : 'stretch',
+        width: '100%',
+        boxSizing: 'border-box',
+        ...rest.sx,
+      }}
     >
-      {/* BRUTE INSIDE FRAMED ARENA/TEMPLE PEDESTAL (full-body, +25% aura headroom) */}
+      {/* BRUTE INSIDE FRAMED ARENA/TEMPLE PEDESTAL (full-body, aura headroom) */}
       <Box
-        flexGrow={centered ? 0 : 1}
         display="flex"
         justifyContent="center"
         sx={{
-          minWidth: 184,
-          mt: 1,
+          minWidth: 0,
+          width: 184,
+          mx: 'auto',
         }}
       >
         <Box
           sx={{
             position: 'relative',
             width: 184,
-            minHeight: 266,
+            minHeight: 274,
             px: 1,
             pt: 5,
-            pb: 2,
+            pb: '18px',
             display: 'flex',
             alignItems: 'flex-end',
             justifyContent: 'center',
@@ -62,6 +69,7 @@ export const BruteBodyAndStats = ({
             overflow: 'hidden',
             background: 'radial-gradient(circle at 50% 58%, #4A3524 0%, #271B12 68%, #150E09 100%)',
             boxShadow: 'inset 0 0 20px rgba(0, 0, 0, 0.72), 0 4px 10px rgba(43, 24, 14, 0.30)',
+            boxSizing: 'border-box',
           }}
         >
           {/* Arena stone/sand floor ellipse */}
@@ -72,7 +80,7 @@ export const BruteBodyAndStats = ({
               bottom: 10,
               left: '50%',
               transform: 'translateX(-50%)',
-              width: 124,
+              width: 128,
               height: 28,
               borderRadius: '50%',
               background: 'radial-gradient(ellipse, #7A5838 0%, #3E2A19 65%, rgba(21,14,9,0) 100%)',
@@ -96,7 +104,10 @@ export const BruteBodyAndStats = ({
           </Box>
         </Box>
       </Box>
-      <Stack spacing={1} sx={{ minWidth: 153 }}>
+      <Stack spacing={1} sx={{
+        minWidth: 0,
+        width: '100%',
+      }}>
         {/* HP */}
         <Tooltip title={(
           <>
@@ -108,13 +119,23 @@ export const BruteBodyAndStats = ({
           </>
         )}
         >
-          <Box>
+          <Box sx={{
+            display: 'flex',
+            alignItems: 'center',
+            gap: 0.75,
+            minWidth: 0,
+          }}>
             <BruteHP hp={brute.hpValue} />
-            <Text bold sx={{
-              display: 'inline-block',
-              ml: 1,
-              color: StatColor.hp,
-            }}>{t('healthPoints')}</Text>
+            <Text
+              bold
+              sx={{
+                color: StatColor.hp,
+                whiteSpace: 'nowrap',
+                fontSize: 13.5,
+              }}
+            >
+              {t('healthPoints')}
+            </Text>
           </Box>
         </Tooltip>
         {/* STRENGTH */}
