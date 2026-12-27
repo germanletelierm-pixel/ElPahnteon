@@ -358,8 +358,8 @@ export const ArenaView = () => {
                 {t('noXP')}
               </MuiAlert>
             )}
-            <Grid container spacing={1}>
-              <Grid item xs={12} md={4}>
+            <Grid container spacing={1} sx={{ px: 1 }}>
+              <Grid item xs={12} md={4.5}>
                 <Text h4 bold color="secondary" center>{brute.name}</Text>
                 <BruteLevelAndXP
                   brute={brute}
@@ -388,7 +388,7 @@ export const ArenaView = () => {
                   )}
                 </Box>
               </Grid>
-              <Grid item xs={12} md={5.6}>
+              <Grid item xs={12} md={5.3}>
                 {loading ? <Loader height={346} /> : (
                   <Grid container spacing={1} mb={3}>
                     {opponents.map((opponent) => {
@@ -458,7 +458,7 @@ export const ArenaView = () => {
                 </Box>
               </Grid>
               {!isMd && (
-                <Grid item xs={12} md={2.4}>
+                <Grid item xs={12} md={2.2}>
                   <Text bold>{t('selectedOpponents')}</Text>
                   <Box component="img" src={`/images${theme.palette.mode === 'dark' ? '/dark' : ''}/arena/referee.webp`} sx={{ maxWidth: 1 }} />
                 </Grid>

@@ -768,7 +768,7 @@
   "pantheon.forge.failedDowngraded": "Falló la forja: {{weapon}} bajó a +{{level}}.",
   "pantheon.forge.failedSafe": "Falló la forja, pero {{weapon}} se mantuvo en +{{level}}.",
   "pantheon.weaponStat.rarityBonus": "+{{pct}}% Rareza",
-  "pantheon.hub.weaponsEquipmentToggle": "Reliquias (3 Ranuras)",
+  "pantheon.hub.weaponsEquipmentToggle": "Reliquias (4 Ranuras)",
   "pantheon.equipment.subtitle": "Equipa hasta 1 Armadura, 1 Yelmo, 1 Amuleto y 1 Anillo. Los materiales se obtendrán en Mazmorras y la Torre Infinita.",
   "pantheon.equipment.slotArmor": "Armadura",
   "pantheon.equipment.slotHelmet": "Yelmo",

@@ -520,12 +520,19 @@ export const CellView = () => {
               opacity: 0.92,
             }}
           />
-          <Box display="flex" sx={{ p: 1.25 }}>
+          <Box display="flex" sx={{
+            p: 1,
+            gap: 1,
+          }}>
             <Box sx={{
               display: 'flex',
               flexGrow: 1,
+              minWidth: 0,
             }}>
-              <Box sx={{ width: 315 }}>
+              <Box sx={{
+                width: 292,
+                flexShrink: 0,
+              }}>
                 {/* WEAPONS */}
                 <CellWeapons />
                 {owner && (
@@ -587,8 +594,9 @@ export const CellView = () => {
             {/* RIGHT SIDE */}
             <Box sx={{
               position: 'relative',
-              width: 270,
+              width: 232,
               flexShrink: 0,
+              pr: 0.5,
             }}
             >
               {/* PANTHEON INTERNAL BANNER */}
@@ -597,12 +605,12 @@ export const CellView = () => {
                 sx={{
                   mt: 0.5,
                   mb: 1,
-                  ml: 2,
+                  ml: 0.5,
                 }}
               />
               {/* LOGS */}
               <Box sx={{
-                ml: 2,
+                ml: 0.5,
                 mt: 1,
               }}>
                 {logs.map((log) => <CellLog key={log.id} log={log} />)}

@@ -292,9 +292,9 @@ export const CellSocials = ({
         <Grid
           item
           xs={smallScreen ? 12 : 5.5}
-          sx={{ pr: owner && !smallScreen ? 11 : 0 }}
+          sx={{ pr: owner && !smallScreen ? 9.5 : 0 }}
         >
-          <Grid container spacing={0.65}>
+          <Grid container spacing={0.5}>
             {!!brute.master && (
               <Grid item xs={6}>
                 <Box sx={{
@@ -325,21 +325,42 @@ export const CellSocials = ({
             <Grid item xs={6}>
               <Tooltip title={t('rankingUpdatedDaily')}>
                 <Box sx={{
-                  px: 0.85,
-                  py: 0.4,
+                  px: 0.7,
+                  py: 0.35,
                   borderRadius: 1,
                   bgcolor: panelSkin.palette.headerStatBg,
                   border: `1.5px solid ${panelSkin.palette.headerStatBorder}`,
+                  overflow: 'hidden',
                 }}>
-                  <Link to={`/${brute.name}/ranking/${brute.eventId ? -1 : brute.ranking}`}>
+                  <Link
+                    to={`/${brute.name}/ranking/${brute.eventId ? -1 : brute.ranking}`}
+                    sx={{
+                      display: 'block',
+                      fontSize: 12,
+                      lineHeight: 1.25,
+                      whiteSpace: 'nowrap',
+                      overflow: 'hidden',
+                      textOverflow: 'ellipsis',
+                    }}
+                  >
                     <Text
                       bold
                       component="span"
-                      sx={{ color: panelSkin.palette.headerStatLabel }}
+                      sx={{
+                        color: panelSkin.palette.headerStatLabel,
+                        fontSize: 11.5,
+                      }}
                     >
                       {t('ranking')}:{' '}
                     </Text>
-                    <Text bold component="span" sx={{ color: panelSkin.palette.headerStatValue }}>
+                    <Text
+                      bold
+                      component="span"
+                      sx={{
+                        color: panelSkin.palette.headerStatValue,
+                        fontSize: 12,
+                      }}
+                    >
                       {ranking || 'NA'}
                     </Text>
                   </Link>
