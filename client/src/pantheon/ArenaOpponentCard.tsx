@@ -10,8 +10,8 @@ import {
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { ArenaStat } from '../components/Arena/ArenaStat';
-import { BruteRender } from '../components/Brute/Body/BruteRender';
 import { BruteHP } from '../components/Brute/BruteHP';
+import { PantheonHeroSvg } from './hero/PantheonHeroSvg';
 import { BruteName } from '../components/Brute/BruteName';
 import { BruteSmallPetList } from '../components/Brute/BruteSmallPetList';
 import { BruteSmallSkillList } from '../components/Brute/BruteSmallSkillList';
@@ -358,14 +358,14 @@ export const ArenaOpponentCard = ({
           )}
         </Box>
 
-        {/* Untouched original rival Brute sprite (full head & body framed above meander) */}
+        {/* Modular Pantheon rival hero (full head & body framed above meander) */}
         <Box
           sx={{
             position: 'absolute',
-            right: 18,
-            bottom: 1,
-            width: 58,
-            height: 128,
+            right: 8,
+            bottom: 4,
+            width: 96,
+            height: 126,
             display: 'flex',
             alignItems: 'flex-end',
             justifyContent: 'center',
@@ -373,8 +373,8 @@ export const ArenaOpponentCard = ({
             zIndex: 2,
           }}
         >
-          <Box sx={{ width: 58 }}>
-            <BruteRender brute={opponent} looking="left" />
+          <Box sx={{ width: 92 }}>
+            <PantheonHeroSvg brute={opponent} looking="left" showGroundShadow={false} />
           </Box>
         </Box>
 

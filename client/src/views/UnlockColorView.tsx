@@ -195,6 +195,7 @@ export const UnlockColorView = () => {
                 >
                   {bruteColors && (
                     <BruteRender
+                      legacySprite
                       brute={{
                         ...brute,
                         colors: bruteColors,

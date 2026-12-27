@@ -16,9 +16,9 @@ import {
 } from '@mui/material';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { BruteRender } from '../components/Brute/Body/BruteRender';
 import { BrutePlaqueButton } from './BrutePlaqueButton';
 import { CellAuraPreview } from './CellAuraPreview';
+import { PantheonHeroSvg } from './hero/PantheonHeroSvg';
 import { PANTHEON_COLORS } from './pantheonUiTheme';
 
 const getGodPortraitFilename = (god: GodName): string => {
@@ -254,7 +254,7 @@ export const PantheonAurasTab = ({
                   height: 296,
                   minHeight: 296,
                   pt: 4,
-                  pb: '28px',
+                  pb: '32px',
                   borderRadius: '10px',
                   border: `2.5px solid ${isEquipped ? auraDef.accentColor : PANTHEON_COLORS.wood}`,
                   overflow: 'hidden',
@@ -286,11 +286,11 @@ export const PantheonAurasTab = ({
                     sx={{
                       position: 'relative',
                       zIndex: 2,
-                      width: 74,
-                      transform: 'translateX(-10.5%)',
+                      width: 148,
+                      mx: 'auto',
                     }}
                   >
-                    <BruteRender brute={brute} />
+                    <PantheonHeroSvg brute={brute} showGroundShadow={false} />
                   </Box>
                 ) : (
                   <Box

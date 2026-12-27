@@ -1,9 +1,14 @@
-import { BruteColor, BruteForRender } from '@labrute/core';
+import {
+  BruteColor,
+  BruteForRender,
+  type PantheonHeroEquippedVisuals,
+} from '@labrute/core';
 import {
   Box, BoxProps, useTheme,
 } from '@mui/material';
 import React, { forwardRef, useEffect } from 'react';
 import { useRenderer } from '../../../hooks/useRenderer';
+import { PantheonHeroSvg } from '../../../pantheon/hero/PantheonHeroSvg';
 import {
   PORTRAIT_HEIGHT, PORTRAIT_WIDTH, PortraitFrame, portraitLayout,
 } from '../../../utils/portraitLayout';
@@ -16,6 +21,9 @@ interface BruteRenderProps extends BoxProps {
   small?: boolean;
   skipCache?: boolean;
   highlightColorName?: BruteColor;
+  equippedVisuals?: PantheonHeroEquippedVisuals | null;
+  /** Internal fallback flag to render the legacy Flash-era sprite (e.g. color unlock / admin). */
+  legacySprite?: boolean;
 }
 
 export const BruteRender = forwardRef<HTMLDivElement, BruteRenderProps>(({
@@ -26,6 +34,8 @@ export const BruteRender = forwardRef<HTMLDivElement, BruteRenderProps>(({
   small,
   skipCache,
   highlightColorName,
+  equippedVisuals,
+  legacySprite = false,
   sx,
   ...rest
 }, ref) => {
@@ -38,7 +48,7 @@ export const BruteRender = forwardRef<HTMLDivElement, BruteRenderProps>(({
   }>();
 
   useEffect(() => {
-    if (!brute) {
+    if (!legacySprite || !brute) {
       return;
     }
 
@@ -57,9 +67,31 @@ export const BruteRender = forwardRef<HTMLDivElement, BruteRenderProps>(({
       skipCache,
       highlightColorName,
     });
-  }, [brute, renderer, skipCache, highlightColorName]);
+  }, [brute, highlightColorName, legacySprite, renderer, skipCache]);
 
-  if (!brute || !portrait) {
+  if (!brute) {
+    return null;
+  }
+
+  if (!legacySprite) {
+    return (
+      <PantheonHeroSvg
+        ref={ref}
+        brute={brute}
+        equippedVisuals={equippedVisuals}
+        looking={looking}
+        sx={{
+          left: x,
+          top: y,
+          ...sx,
+          filter: `drop-shadow(0 0 ${small ? 2 : 4}px ${theme.palette.divider}) ${(sx && 'filter' in sx) ? sx.filter ?? '' : ''}`,
+        }}
+        {...rest}
+      />
+    );
+  }
+
+  if (!portrait) {
     return null;
   }
 

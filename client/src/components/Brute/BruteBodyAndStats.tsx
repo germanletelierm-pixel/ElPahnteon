@@ -15,7 +15,7 @@ import { StatColor } from '../../utils/StatColor';
 import { CellStats } from '../Cell/CellStats';
 import { Text } from '../Text';
 import { CellAuraPreview } from '../../pantheon/CellAuraPreview';
-import { BruteRender } from './Body/BruteRender';
+import { PantheonHeroSvg } from '../../pantheon/hero/PantheonHeroSvg';
 import { BruteHP } from './BruteHP';
 
 interface BruteBodyAndStatsProps extends BoxProps {
@@ -146,7 +146,7 @@ export const BruteBodyAndStats = ({
             minHeight: 294,
             px: 1,
             pt: 4,
-            pb: '28px',
+            pb: '32px',
             display: 'flex',
             alignItems: 'flex-end',
             justifyContent: 'center',
@@ -179,17 +179,16 @@ export const BruteBodyAndStats = ({
             aura={brute.equippedAura ?? null}
             shiningArmor={Boolean(brute.isGodState && !brute.isFallenGod)}
           />
-          {/* BruteRender's looking="right" body/foot axis sits at ~60.5% of box width */}
+          {/* PantheonHeroSvg is mathematically centered at x=100, footAnchorY=236 */}
           <Box
             sx={{
               position: 'relative',
               zIndex: 2,
-              width: 78,
+              width: 148,
               mx: 'auto',
-              transform: 'translateX(-10.5%)',
             }}
           >
-            <BruteRender brute={brute} />
+            <PantheonHeroSvg brute={brute} showGroundShadow={false} />
           </Box>
         </Box>
       </Box>

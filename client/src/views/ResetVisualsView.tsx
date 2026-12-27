@@ -132,6 +132,7 @@ export const ResetVisualsView = () => {
             }}
             >
               <BruteRender
+                legacySprite
                 brute={{
                   id: '',
                   name: brute.name,
