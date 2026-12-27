@@ -16,7 +16,7 @@ import {
   BruteReportReason, Gender, type GodName, WeaponName,
 } from '@labrute/prisma';
 import {
-  GpsFixed, History, NavigateBefore, NavigateNext, Policy, Shield,
+  FaceRetouchingNatural, GpsFixed, History, NavigateBefore, NavigateNext, Policy, Shield,
 } from '@mui/icons-material';
 import {
   Box, Fab, IconButton, Paper, Tooltip, useMediaQuery,
@@ -51,6 +51,7 @@ import { TrainingDummyDialog } from '../pantheon/TrainingDummyDialog';
 import { BruteProfileHeader } from '../pantheon/BruteProfileHeader';
 import { CellDivineSkillsTray } from '../pantheon/CellDivineSkillsTray';
 import { PantheonAltarDialog, PantheonHubTab } from '../pantheon/PantheonAltarDialog';
+import { PantheonHeroCustomizeDialog } from '../pantheon/PantheonHeroCustomizeDialog';
 import { BrutePlaqueButton } from '../pantheon/BrutePlaqueButton';
 import {
   CellColosseumActivities,
@@ -86,6 +87,7 @@ export const CellView = () => {
   const [beltDialogOpen, setBeltDialogOpen] = useState(false);
   const [dummyDialogOpen, setDummyDialogOpen] = useState(false);
   const [altarDialogOpen, setAltarDialogOpen] = useState(false);
+  const [customizeDialogOpen, setCustomizeDialogOpen] = useState(false);
   const [hubInitialTab, setHubInitialTab] = useState<PantheonHubTab>('pantheon');
 
   const panelSkin = useMemo(
@@ -592,6 +594,19 @@ export const CellView = () => {
                     >
                       {t('pantheon.trainingDummyButton')}
                     </BrutePlaqueButton>
+                    <BrutePlaqueButton
+                      variant="parchment"
+                      size="sm"
+                      icon={<FaceRetouchingNatural sx={{ fontSize: 14 }} />}
+                      onClick={() => setCustomizeDialogOpen(true)}
+                      sx={{
+                        gridColumn: '1 / -1',
+                        width: '100%',
+                        minWidth: 0,
+                      }}
+                    >
+                      {t('pantheon.hero.customizeButton')}
+                    </BrutePlaqueButton>
                   </Box>
                 )}
                 {/* SKILLS */}
@@ -740,6 +755,14 @@ export const CellView = () => {
           onPetsUpdated={handlePetsUpdated}
           onAppearanceUpdated={handleAppearanceUpdated}
         />
+        {owner && (
+          <PantheonHeroCustomizeDialog
+            open={customizeDialogOpen}
+            onClose={() => setCustomizeDialogOpen(false)}
+            brute={brute}
+            onSaved={handleAppearanceUpdated}
+          />
+        )}
       </Page>
     ));
 };

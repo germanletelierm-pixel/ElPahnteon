@@ -1,14 +1,20 @@
 import {
-  getCalculatedBrute, getRandomBody, getRandomColors,
-  isNameValid, refreshChaosSeeds,
+  DEFAULT_FEMALE_HERO_APPEARANCE,
+  getCalculatedBrute,
+  getRandomBody,
+  getRandomColors,
+  isNameValid,
+  refreshChaosSeeds,
+  validateHeroAppearance,
   Version,
+  type PantheonHeroAppearance,
 } from '@labrute/core';
 import { EventStatus, Gender } from '@labrute/prisma';
 import {
-  EmojiEvents, EmojiEventsOutlined, Lock, LockOpen,
+  EmojiEvents, EmojiEventsOutlined,
 } from '@mui/icons-material';
 import {
-  Box, IconButton, Tooltip, useMediaQuery, useTheme,
+  Box, IconButton, Tooltip, useTheme,
 } from '@mui/material';
 import React, {
   useCallback, useEffect, useState,
@@ -16,28 +22,52 @@ import React, {
 import { useTranslation } from 'react-i18next';
 import { useNavigate, useSearchParams } from 'react-router';
 import { BoxBg } from '../components/BoxBg';
-import { BruteRender } from '../components/Brute/Body/BruteRender';
-import { EmptyBrute } from '../components/Brute/Body/EmptyBrute';
-import { FantasyButton } from '../components/FantasyButton';
 import { Page } from '../components/Page';
-import { StyledButton } from '../components/StyledButton';
-import { StyledInput } from '../components/StyledInput';
 import { Text } from '../components/Text';
 import { useAlert } from '../hooks/useAlert';
 import { LoggedInUser, useAuth } from '../hooks/useAuth';
-import { useLanguage } from '../hooks/useLanguage';
-import { HomeMobileView } from './mobile/HomeMobileView';
-import { AdSlot } from '../pantheon/AdSlot';
-import { useServer } from '../hooks/useServer';
 import { useFingerprint } from '../hooks/useFingerprint';
+import { useLanguage } from '../hooks/useLanguage';
+import { useServer } from '../hooks/useServer';
+import { AdSlot } from '../pantheon/AdSlot';
+import { PantheonHeroEditor } from '../pantheon/hero/PantheonHeroEditor';
 import { catchError } from '../utils/catchError';
 
+const HERO_DRAFT_STORAGE_KEY = 'pantheon_hero_draft_v1';
+
+const loadHeroDraft = (): {
+  name: string;
+  appearance: PantheonHeroAppearance;
+} => {
+  try {
+    const raw = window.sessionStorage.getItem(HERO_DRAFT_STORAGE_KEY);
+
+    if (raw) {
+      const parsed = JSON.parse(raw) as {
+        name?: unknown;
+        appearance?: unknown;
+      };
+
+      return {
+        name: typeof parsed.name === 'string' ? parsed.name : '',
+        appearance: validateHeroAppearance(parsed.appearance, 'female'),
+      };
+    }
+  } catch {
+    // Ignore storage read errors in restricted contexts.
+  }
+
+  return {
+    name: '',
+    appearance: DEFAULT_FEMALE_HERO_APPEARANCE,
+  };
+};
+
 /**
- * HomeView component
+ * HomeView component hosting the Pantheon modular character creation studio.
  */
 export const HomeView = () => {
   const { t } = useTranslation(['home', 'event']);
-  const smallScreen = useMediaQuery('(max-width: 935px)');
   const Alert = useAlert();
 
   const {
@@ -55,10 +85,27 @@ export const HomeView = () => {
   const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
   const eventId = searchParams.get('event');
-  const { setLanguage } = useLanguage();
+  const { language, setLanguage } = useLanguage();
+  const localeKey = language === 'es' ? 'es' : 'en';
   const { palette: { mode } } = useTheme();
   const Server = useServer();
   const fingerprint = useFingerprint();
+
+  const [initialDraft] = useState(loadHeroDraft);
+  const [name, setName] = useState(initialDraft.name);
+  const [appearance, setAppearance] = useState<PantheonHeroAppearance>(initialDraft.appearance);
+  const [creating, setCreating] = useState(false);
+
+  useEffect(() => {
+    try {
+      window.sessionStorage.setItem(HERO_DRAFT_STORAGE_KEY, JSON.stringify({
+        name,
+        appearance,
+      }));
+    } catch {
+      // Ignore storage quota errors.
+    }
+  }, [appearance, name]);
 
   // On login error
   useEffect(() => {
@@ -70,7 +117,7 @@ export const HomeView = () => {
     }
   }, [Alert, t]);
 
-  // On login success
+  // On login success (OAuth callback preservation)
   useEffect(() => {
     const cleanUrl = new URL(window.location.href);
 
@@ -104,7 +151,6 @@ export const HomeView = () => {
 
     const cleanUrlSearch = cleanUrl.search;
 
-    // Keep callback credentials out of the address bar once the exchange starts.
     window.history.replaceState(window.history.state, '', cleanUrl);
     setAuthing(true);
     Server.OAuth.token({
@@ -116,7 +162,6 @@ export const HomeView = () => {
       refreshChaosSeeds(response.modifiers);
       setCurrentEvent(response.currentEvent);
 
-      // Compare version
       if (response.version !== Version) {
         Alert.open('warning', t('outdatedVersion'));
       }
@@ -125,7 +170,6 @@ export const HomeView = () => {
         throw new Error('No user returned from OAuth token endpoint');
       }
 
-      // Update language
       setLanguage(response.user.lang);
 
       const loggedInUser: LoggedInUser = {
@@ -135,10 +179,8 @@ export const HomeView = () => {
       };
 
       updateData(loggedInUser);
-
       Alert.open('success', t('loginSuccess'));
 
-      // Redirect to first brute if exists, else home, using navigate (no reload)
       if (loggedInUser.brutes.length) {
         const brutePath = `/${loggedInUser.brutes[0]?.name}/cell`;
 
@@ -164,76 +206,27 @@ export const HomeView = () => {
   }, [Alert, Server.OAuth, authing, fingerprint.eventId,
     setAuthing, setLanguage, t, updateData, user, navigate, setModifiers, setCurrentEvent]);
 
-  const [name, setName] = useState('');
-
-  /* CHARACTER CREATOR */
-  const [creationStarted, setCreationStarted] = useState(false);
-  const [fixBruteAppearance, setFixBruteAppearance] = useState(false);
-  const [gender, setGender] = useState<Gender>(Gender.female);
-  const [body, setBody] = useState(getRandomBody(gender));
-  const [colors, setColors] = useState(getRandomColors(gender));
-
-  // Colors randomizer
-  const randomizeColors = useCallback((currentGender: Gender) => {
-    setColors(getRandomColors(currentGender));
-  }, []);
-
-  // Body parts randomizer
-  const randomizeAppearance = useCallback(() => {
-    const newGender = gender === 'male' ? 'female' : 'male';
-
-    setGender(newGender);
-
-    setBody(getRandomBody(newGender));
-
-    randomizeColors(newGender);
-  }, [gender, randomizeColors]);
-
-  // Name change handler
-  const changeName = useCallback((event: React.ChangeEvent<HTMLInputElement>) => {
-    setName(event.target.value);
-
-    // Change character
-    if (!creationStarted) {
-      setCreationStarted(true);
-    }
-
-    if (!fixBruteAppearance) {
-      randomizeAppearance();
-    }
-  }, [creationStarted, fixBruteAppearance, randomizeAppearance]);
-
-  // Change appearance
-  const changeAppearance = useCallback(() => {
-    if (creationStarted) {
-      randomizeAppearance();
-    }
-  }, [creationStarted, randomizeAppearance]);
-
-  // Change colors
-  const changeColors = useCallback(() => {
-    if (creationStarted) {
-      randomizeColors(gender);
-    }
-  }, [creationStarted, gender, randomizeColors]);
+  const login = useCallback(() => {
+    openAuthDialog('login');
+  }, [openAuthDialog]);
 
   const createBrute = useCallback(async () => {
-    // Check if logged in
     if (!user) {
-      Alert.open('error', t('pleaseLogin'));
+      Alert.open('info', t('pleaseLogin'));
+      openAuthDialog('register');
 
       return;
     }
 
-    // Check name validity
     if (!isNameValid(name)) {
       Alert.open('error', t('invalidName'));
 
       return;
     }
 
+    setCreating(true);
+
     try {
-      // Check if the name is available
       const isNameAvailable = await Server.Brute.isNameAvailable(name);
 
       if (!isNameAvailable) {
@@ -242,20 +235,21 @@ export const HomeView = () => {
         return;
       }
 
-      // Create brute
-
-      // Get referer
       const url = new URL(window.location.href);
       const referer = url.searchParams.get('ref');
+      const legacyGender = appearance.gender === 'female' ? Gender.female : Gender.male;
+      const legacyBody = getRandomBody(legacyGender);
+      const legacyColors = getRandomColors(legacyGender);
 
       const response = await Server.Brute.create(
         name,
         user.id,
-        gender,
-        body,
-        colors,
+        legacyGender,
+        legacyBody,
+        legacyColors,
         referer,
         eventId,
+        appearance,
       );
 
       const createdBrute = getCalculatedBrute(response.brute, modifiers);
@@ -266,7 +260,6 @@ export const HomeView = () => {
           return data;
         }
 
-        // A brute sacrificed in another tab can still be in this tab's roster.
         const remainingBrutes = data.brutes.filter((brute) => (
           brute.name.toLowerCase() !== createdName
         ));
@@ -278,20 +271,33 @@ export const HomeView = () => {
           bruteLimit: response.newLimit,
         };
       });
-      // Redirect to brute page
+
+      try {
+        window.sessionStorage.removeItem(HERO_DRAFT_STORAGE_KEY);
+      } catch {
+        // Ignore storage errors.
+      }
+
       navigate(`/${name}/cell`);
     } catch (error) {
       catchError(Alert, error);
+    } finally {
+      setCreating(false);
     }
-  }, [user, name, Server.Brute, Alert, gender, body, colors, t,
-    updateData, modifiers, navigate, eventId]);
+  }, [
+    Alert,
+    Server.Brute,
+    appearance,
+    eventId,
+    modifiers,
+    name,
+    navigate,
+    openAuthDialog,
+    t,
+    updateData,
+    user,
+  ]);
 
-  // Login
-  const login = useCallback(() => {
-    openAuthDialog('login');
-  }, [openAuthDialog]);
-
-  // Event toggle button for creating a brute for the current event
   const toggleEvent = () => {
     if (!currentEvent) {
       return;
@@ -319,205 +325,66 @@ export const HomeView = () => {
           color={eventId === currentEvent.id ? 'default' : 'primary'}
           onClick={toggleEvent}
           size="small"
-          sx={{
-            float: 'right',
-            mt: 1,
-          }}
         >
           {eventId === currentEvent.id ? <EmojiEvents /> : <EmojiEventsOutlined />}
         </IconButton>
       </Tooltip>
   );
 
-  const character = (
-    <Box sx={{
-      mx: 'auto',
-      mt: 2,
-      width: 70,
-      height: 194,
-    }}
-    >
-      {creationStarted ? (
-        <BruteRender
-          brute={{
-            id: '',
-            name: '',
-            body,
-            colors,
-            gender,
+  return (
+    <Page>
+      <Box
+        sx={{
+          display: 'flex',
+          flexDirection: 'column',
+          gap: 2,
+          width: '100%',
+          maxWidth: 1120,
+          mx: 'auto',
+          mb: 2,
+        }}
+      >
+        <PantheonHeroEditor
+          mode="create"
+          appearance={appearance}
+          onChange={setAppearance}
+          localeKey={localeKey}
+          name={name}
+          onNameChange={setName}
+          eventToggle={eventToggle}
+          isLoggedIn={Boolean(user)}
+          onLogin={login}
+          saving={creating}
+          onSubmit={() => {
+            void createBrute();
           }}
         />
-      ) : <EmptyBrute style={{ marginTop: '16px' }} />}
-    </Box>
+
+        {/* Compact Welcome + Internal Ad Slot */}
+        <BoxBg
+          src={`/images/${mode === 'dark' ? 'dark/' : ''}main-bg.gif`}
+          sx={{
+            width: '100%',
+            p: 2,
+            borderRadius: 2,
+            border: '2px solid #8C6239',
+            display: 'grid',
+            gridTemplateColumns: {
+              xs: 'minmax(0, 1fr)',
+              md: 'minmax(0, 1fr) 320px',
+            },
+            gap: 2,
+            alignItems: 'center',
+            boxSizing: 'border-box',
+          }}
+        >
+          <Box>
+            <Text h5 bold typo="handwritten" color="secondary">{t('heroTitle')}</Text>
+            <Text bold color="text.primary">{t('heroBody')}</Text>
+          </Box>
+          <AdSlot placement="home" />
+        </BoxBg>
+      </Box>
+    </Page>
   );
-
-  return smallScreen
-    ? (
-      <HomeMobileView
-        changeName={changeName}
-        name={name}
-        changeAppearance={changeAppearance}
-        changeColors={changeColors}
-        createBrute={createBrute}
-        character={character}
-        fixBruteAppearance={fixBruteAppearance}
-        setFixBruteAppearance={setFixBruteAppearance}
-        eventToggle={eventToggle}
-        isLoggedIn={Boolean(user)}
-        onLogin={login}
-      />
-    )
-    : (
-      <Page
-      >
-        <Box sx={{
-          display: 'flex',
-          justifyContent: 'space-between',
-          mb: 1,
-        }}>
-          {/* CHARACTER CREATION */}
-          <BoxBg
-            src={`/images${mode === 'dark' ? '/dark' : ''}/creation/bg.png`}
-            sx={{
-              width: 290,
-              height: 454,
-              backgroundSize: '270px 364px',
-              backgroundPosition: '20px -2px',
-            }}
-          >
-            {/* CREATION HEADER */}
-            <Box sx={{
-              display: 'flex',
-              justifyContent: 'center',
-              alignItems: 'center',
-              gap: 1,
-              mt: 1.5,
-            }}
-            >
-              <Text sx={{
-                typography: 'Pixelized',
-                fontSize: 7,
-              }} color="secondary">{t('chooseName')}</Text>
-              <Box
-                component="img"
-                src="/images/creation/arrow.png"
-                sx={{ width: 20 }}
-              />
-            </Box>
-            {/* NAME INPUT */}
-            <Box sx={{
-              pl: 6.5,
-              pr: 4,
-            }}>
-              <StyledInput
-                onChange={changeName}
-                value={name}
-              />
-              <Tooltip title={fixBruteAppearance
-                ? t('unlockBruteAppearance')
-                : t('lockBruteAppearance')}
-              >
-                <IconButton onClick={() => setFixBruteAppearance((prev) => !prev)} size="small" sx={{
-                  float: 'right',
-                  mt: 1,
-                }}>
-                  {fixBruteAppearance ? <Lock /> : <LockOpen />}
-                </IconButton>
-              </Tooltip>
-              {eventToggle}
-              {/* CHARACTER */}
-              {character}
-              {/* CUSTOMIZATION BUTTONS */}
-              <Box sx={{
-                display: 'flex',
-                justifyContent: 'space-between',
-                mt: -11.25,
-              }}
-              >
-                <Tooltip title={t('changeAppearance')}>
-                  <StyledButton
-                    onClick={changeAppearance}
-                    image="/images/creation/bodyType.svg"
-                    swapImage={false}
-                    sx={{
-                      width: 89,
-                      height: 89,
-                      backgroundSize: '100%',
-                    }}
-                  />
-                </Tooltip>
-                <Tooltip title={t('changeColors')}>
-                  <StyledButton
-                    onClick={changeColors}
-                    image="/images/creation/color.svg"
-                    swapImage={false}
-                    sx={{
-                      width: 89,
-                      height: 89,
-                      backgroundSize: '100%',
-                    }}
-                  />
-                </Tooltip>
-              </Box>
-              {/* VISUAL NOISE */}
-              <Box
-                component="img"
-                src={`/images${mode === 'dark' ? '/dark' : ''}/creation/broken.png`}
-                alt="Crack"
-                sx={{
-                  mt: -0.25,
-                  ml: 16,
-                }}
-              />
-              {/* VALIDATION */}
-              <Box sx={{ textAlign: 'center' }}>
-                <StyledButton onClick={createBrute}>{t('validate')}</StyledButton>
-              </Box>
-
-              {(user || authing) ? (
-                // Visual noise
-                <Box
-                  component="img"
-                  src="/images/creation/scratches.png"
-                  alt="Scratch"
-                  sx={{ ml: 6 }}
-                />
-              ) : (
-                <FantasyButton
-                  color="success"
-                  onClick={login}
-                  sx={{ mt: 2 }}
-                >
-                  {t('connect')}
-                </FantasyButton>
-              )}
-            </Box>
-          </BoxBg>
-          {/* RIGHT SIDE */}
-          <BoxBg
-            src={`/images/${mode === 'dark' ? 'dark/' : ''}main-bg.gif`}
-            sx={{
-              width: 640,
-              height: 454,
-            }}
-          >
-            {/* FIRST TEXT */}
-            <Box sx={{
-              width: 300,
-              mt: 2,
-            }}>
-              <Text h5 bold typo="handwritten" color="secondary">{t('heroTitle')}</Text>
-              <Text bold color="text.primary">{t('heroBody')}</Text>
-            </Box>
-            {/* PANTHEON INTERNAL BANNER */}
-            <Box sx={{
-              mt: 4,
-              mx: 3,
-            }}>
-              <AdSlot placement="home" />
-            </Box>
-          </BoxBg>
-        </Box>
-      </Page>
-    );
 };
