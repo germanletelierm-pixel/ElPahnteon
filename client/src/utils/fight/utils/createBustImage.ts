@@ -1,6 +1,7 @@
 import { RendererContextInterface } from '../../../hooks/useRenderer';
-import { Fighter } from '@labrute/core';
+import { Fighter, resolveBruteHeroAppearance } from '@labrute/core';
 import { Gender } from '@labrute/prisma';
+import { buildHeroStandaloneSvg } from '../../../pantheon/hero/heroSvgBuilder';
 import { AnimationFighter } from './findFighter';
 import {
   BUST_HEIGHT, bustLayout, PORTRAIT_SCALE, PORTRAIT_WIDTH,
@@ -10,6 +11,34 @@ export async function createBustImage(
   brute: AnimationFighter | Fighter,
   renderer: RendererContextInterface,
 ) {
+  if (brute.type === 'brute') {
+    const appearance = brute.pantheonHero?.appearance
+      ?? resolveBruteHeroAppearance({
+        id: brute.id,
+        name: brute.name,
+        gender: brute.gender,
+      });
+
+    const svg = buildHeroStandaloneSvg({
+      appearance,
+      equippedVisuals: brute.pantheonHero?.equippedVisuals,
+      idPrefix: `bust-${brute.id}-${brute.name}`,
+      crop: 'bust',
+      looking: 'left',
+      showGroundShadow: false,
+      width: PORTRAIT_WIDTH * PORTRAIT_SCALE,
+      height: BUST_HEIGHT,
+    });
+
+    return new Promise<HTMLImageElement>((resolve, reject) => {
+      const img = new Image();
+
+      img.onload = () => resolve(img);
+      img.onerror = () => reject(new Error(`Failed to load hero bust for ${brute.name}`));
+      img.src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
+    });
+  }
+
   return new Promise<HTMLImageElement>((resolve, reject) => {
     // Since non-main brutes have negative ids, we need to make them unique
     // To avoid different backup brutes loading the same cache

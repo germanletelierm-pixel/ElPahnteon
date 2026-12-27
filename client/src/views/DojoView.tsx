@@ -102,7 +102,7 @@ export const DojoView = () => {
       }
     };
 
-    const waitForHolderLoaded = async (holder: FighterHolder) => {
+    const waitForHolderLoaded = async (holder: AnimationFighter['animation']) => {
       while (!shouldAbort() && !holder.loaded && !holder.container.destroyed) {
         await new Promise((resolve) => {
           setTimeout(resolve, 16);

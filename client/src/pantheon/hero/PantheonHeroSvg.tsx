@@ -36,7 +36,7 @@ const getCropAspectRatio = (crop: HeroCropMode): string => {
   }
 
   if (crop === 'bust') {
-    return '136 / 160';
+    return '144 / 128';
   }
 
   return '200 / 260';

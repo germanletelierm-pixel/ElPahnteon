@@ -1,6 +1,7 @@
 import { Fighter, SkillId } from '@labrute/core';
 import * as PIXI from 'pixi.js';
 import { FighterHolder } from '../FighterHolder';
+import type { PantheonHeroPixiRig } from '../../../pantheon/hero/PantheonHeroPixiRig';
 import { ToggleFightTooltip } from './fightTooltip';
 
 export interface AnimationFighter extends Omit<Fighter, 'shield' | 'skills'> {
@@ -16,7 +17,7 @@ export interface AnimationFighter extends Omit<Fighter, 'shield' | 'skills'> {
   teamSkillsIllustrations: PIXI.Sprite[];
   HUDFocused: boolean;
   toggleTooltip?: ToggleFightTooltip;
-  animation: FighterHolder;
+  animation: FighterHolder | PantheonHeroPixiRig;
   bustImage: HTMLImageElement | null;
   bust: PIXI.Sprite | undefined;
   text: PIXI.Text | undefined;

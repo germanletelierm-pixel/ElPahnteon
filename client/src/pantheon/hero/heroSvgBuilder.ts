@@ -57,7 +57,7 @@ export type HeroCropMode = 'full' | 'head' | 'bust';
 export const HERO_CROP_VIEWBOX: Record<HeroCropMode, string> = {
   full: `0 0 ${HERO_VIEWBOX_WIDTH} ${HERO_VIEWBOX_HEIGHT}`,
   head: '42 22 118 118',
-  bust: '32 18 136 160',
+  bust: '28 22 144 128',
 };
 
 export const createHeroRenderContext = (params: {

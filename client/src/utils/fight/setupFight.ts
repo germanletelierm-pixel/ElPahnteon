@@ -16,6 +16,7 @@ import {
 } from 'pixi.js';
 import { RendererContextInterface } from '../../hooks/useRenderer';
 import { FighterHolder } from './FighterHolder';
+import { PantheonHeroPixiRig } from '../../pantheon/hero/PantheonHeroPixiRig';
 import { createBustImage } from './utils/createBustImage';
 import { BUST_HEIGHT } from '../portraitLayout';
 import { AnimationFighter, findHUDFocusedFighter } from './utils/findFighter';
@@ -752,12 +753,20 @@ export const setupFight: (
             },
           ];
         })),
-        animation: new FighterHolder(
-          app,
-          fighter,
-          speed,
-          resolvePetDisplayScale(fighter),
-        ),
+        animation: fighter.type === 'brute'
+          ? new PantheonHeroPixiRig(
+            app,
+            fighter,
+            speed,
+            spritesheets,
+            resolvePetDisplayScale(fighter),
+          )
+          : new FighterHolder(
+            app,
+            fighter,
+            speed,
+            resolvePetDisplayScale(fighter),
+          ),
       };
 
       if (fighter.type === 'pet') {
