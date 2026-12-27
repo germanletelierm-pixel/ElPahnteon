@@ -870,5 +870,13 @@
   "pantheon.colosseum.workBtn": "AFK Work",
   "pantheon.colosseum.workAvailable": "Available",
   "pantheon.colosseum.workReady": "Ready to claim!",
-  "pantheon.colosseum.loginHint": "Sign in"
+  "pantheon.colosseum.loginHint": "Sign in",
+  "pantheon.hpSummary.title": "Health Points Summary",
+  "pantheon.hpSummary.total": "Current total",
+  "pantheon.hpSummary.baseAndLevel": "Base & level",
+  "pantheon.hpSummary.skills": "Skills",
+  "pantheon.hpSummary.weaponsAndGear": "Weapons & gear",
+  "pantheon.hpSummary.pantheonAndAura": "Pantheon & Aura",
+  "pantheon.hpSummary.godBlessing": "God Blessing",
+  "pantheon.hpSummary.titleBonus": "Equipped Title"
 }

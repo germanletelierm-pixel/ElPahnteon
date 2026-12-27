@@ -54,7 +54,41 @@ export const CellStats = ({
           {t(stat)} : {value}
         </Text>
       </Box>
-      <Tooltip title={t(`${stat}.desc`)}>
+      <Tooltip
+        componentsProps={{
+          tooltip: {
+            sx: {
+              bgcolor: '#F6E7C1',
+              color: '#2B180E',
+              border: '2px solid #5C3A21',
+              borderRadius: 1.5,
+              boxShadow: '0 8px 20px rgba(30, 15, 5, 0.45)',
+              p: 1.1,
+              maxWidth: 230,
+            },
+          },
+        }}
+        title={(
+          <Box sx={{ color: '#2B180E' }}>
+            <Text bold sx={{
+              fontSize: 13,
+              fontWeight: 900,
+              color: StatColor[stat],
+              mb: 0.35,
+            }}>
+              {`${t(stat)}: ${value}`}
+            </Text>
+            <Text sx={{
+              fontSize: 11.5,
+              fontWeight: 600,
+              color: '#5A3E28',
+              lineHeight: 1.35,
+            }}>
+              {t(`${stat}.desc`)}
+            </Text>
+          </Box>
+        )}
+      >
         <Box
           sx={{
             display: 'grid',

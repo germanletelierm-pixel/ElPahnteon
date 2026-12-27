@@ -17,6 +17,9 @@ import {
   PANTHEON_MAX_ARMOR_CAP,
   PANTHEON_MAX_EVASION_CAP,
 } from './gods.js';
+import {
+  getPantheonPositiveSkillModifiers,
+} from './skillLevels.js';
 import { getPantheonTitleById } from './titles.js';
 
 export type PantheonBaseStatsSnapshot = {
@@ -322,4 +325,179 @@ export const computePantheonBruteStats = (
     critChancePct,
     hasPantheonBonuses: true,
   };
+};
+
+export type PantheonHpBreakdown = {
+  baseAndLevel: number;
+  skills: number;
+  weaponsAndGear: number;
+  pantheonAndAura: number;
+  godBlessing: number;
+  title: number;
+  total: number;
+};
+
+export type PantheonHpBreakdownInput = {
+  level: number;
+  hpStat: number;
+  hpModifier: number;
+  hpValue: number;
+  skills: Partial<Record<import('@labrute/prisma').SkillName, number>>;
+  pantheonBaseStats?: PantheonBaseStatsSnapshot;
+  godProgress?: readonly Pick<BruteGodProgressDTO, 'god' | 'level' | 'unlockedNodeIds'>[] | null;
+  activeGod?: GodName | null;
+  equippedAura?: GodName | null;
+  isGodState?: boolean | null;
+  isFallenGod?: boolean | null;
+  supremeSkill?: string | null;
+  equippedTitle?: string | null;
+  equipmentItems?: readonly PantheonEquipmentStatInput[] | null;
+  weaponBeltItems?: readonly PantheonWeaponPassiveInput[] | null;
+};
+
+const computeBaseHpOnly = (
+  level: number,
+  hpStat: number,
+  hpModifier: number,
+  skillsMap: Partial<Record<import('@labrute/prisma').SkillName, number>>,
+): number => {
+  let skillFlatHp = 0;
+  let skillPctHp = 0;
+
+  for (const [unsafeSkill, rawTier] of Object.entries(skillsMap)) {
+    if (!rawTier || rawTier <= 0) {
+      continue;
+    }
+
+    const tierIndex = Math.max(0, Math.min(2, Math.floor(rawTier) - 1));
+
+    const hpMod = getPantheonPositiveSkillModifiers(
+      unsafeSkill as import('@labrute/prisma').SkillName,
+    ).hp;
+
+    if (hpMod?.flat) {
+      skillFlatHp += Math.max(0, hpMod.flat[tierIndex] ?? 0);
+    }
+
+    if (hpMod?.percent) {
+      skillPctHp += Math.max(0, hpMod.percent[tierIndex] ?? 0);
+    }
+  }
+
+  const rawStat = Math.max(0, hpStat - skillFlatHp);
+  const rawMod = Math.max(0.1, hpModifier - skillPctHp);
+
+  return Math.max(1, Math.floor(50 + (rawStat * rawMod) + (level * 2)));
+};
+
+/**
+ * Player-friendly positive HP breakdown guaranteed to sum strictly to `input.hpValue`.
+ * Contains zero backend formulas or variable names.
+ */
+export const computeBruteHpBreakdown = (
+  input: PantheonHpBreakdownInput,
+): PantheonHpBreakdown => {
+  const total = Math.max(1, Math.round(input.hpValue));
+  const prePantheonHp = Math.max(1, Math.round(input.pantheonBaseStats?.hpValue ?? total));
+
+  const rawBase = computeBaseHpOnly(
+    input.level,
+    input.hpStat,
+    input.hpModifier,
+    input.skills,
+  );
+
+  const baseAndLevel = Math.min(prePantheonHp, rawBase);
+  const skills = Math.max(0, prePantheonHp - baseAndLevel);
+
+  const dummyBase: PantheonBaseStatsSnapshot = {
+    hpValue: prePantheonHp,
+    strengthValue: 1,
+    agilityValue: 1,
+    speedValue: 1,
+  };
+
+  const withGearOnly = computePantheonBruteStats(dummyBase, {
+    level: input.level,
+    equipmentItems: input.equipmentItems,
+    weaponBeltItems: input.weaponBeltItems,
+    isGodState: input.isGodState,
+    isFallenGod: input.isFallenGod,
+  }).hpValue;
+
+  const withPantheon = computePantheonBruteStats(dummyBase, {
+    level: input.level,
+    equipmentItems: input.equipmentItems,
+    weaponBeltItems: input.weaponBeltItems,
+    godProgress: input.godProgress,
+    activeGod: input.activeGod,
+    equippedAura: input.equippedAura,
+    isGodState: false,
+    isFallenGod: false,
+  }).hpValue;
+
+  const withGodBlessing = computePantheonBruteStats(dummyBase, {
+    level: input.level,
+    equipmentItems: input.equipmentItems,
+    weaponBeltItems: input.weaponBeltItems,
+    godProgress: input.godProgress,
+    activeGod: input.activeGod,
+    equippedAura: input.equippedAura,
+    isGodState: input.isGodState,
+    isFallenGod: input.isFallenGod,
+    supremeSkill: input.supremeSkill,
+  }).hpValue;
+
+  const withTitle = computePantheonBruteStats(dummyBase, {
+    level: input.level,
+    equipmentItems: input.equipmentItems,
+    weaponBeltItems: input.weaponBeltItems,
+    godProgress: input.godProgress,
+    activeGod: input.activeGod,
+    equippedAura: input.equippedAura,
+    isGodState: input.isGodState,
+    isFallenGod: input.isFallenGod,
+    supremeSkill: input.supremeSkill,
+    equippedTitle: input.equippedTitle,
+  }).hpValue;
+
+  const breakdown: PantheonHpBreakdown = {
+    baseAndLevel,
+    skills,
+    weaponsAndGear: Math.max(0, withGearOnly - prePantheonHp),
+    pantheonAndAura: Math.max(0, withPantheon - withGearOnly),
+    godBlessing: Math.max(0, withGodBlessing - withPantheon),
+    title: Math.max(0, withTitle - withGodBlessing),
+    total,
+  };
+
+  // Reconcile any ±1 rounding drift onto the final active bucket.
+  const currentSum = (
+    breakdown.baseAndLevel
+    + breakdown.skills
+    + breakdown.weaponsAndGear
+    + breakdown.pantheonAndAura
+    + breakdown.godBlessing
+    + breakdown.title
+  );
+
+  const delta = total - currentSum;
+
+  if (delta !== 0) {
+    if (breakdown.title > 0) {
+      breakdown.title = Math.max(0, breakdown.title + delta);
+    } else if (breakdown.godBlessing > 0) {
+      breakdown.godBlessing = Math.max(0, breakdown.godBlessing + delta);
+    } else if (breakdown.pantheonAndAura > 0) {
+      breakdown.pantheonAndAura = Math.max(0, breakdown.pantheonAndAura + delta);
+    } else if (breakdown.weaponsAndGear > 0) {
+      breakdown.weaponsAndGear = Math.max(0, breakdown.weaponsAndGear + delta);
+    } else if (breakdown.skills > 0) {
+      breakdown.skills = Math.max(0, breakdown.skills + delta);
+    } else {
+      breakdown.baseAndLevel = Math.max(1, breakdown.baseAndLevel + delta);
+    }
+  }
+
+  return breakdown;
 };

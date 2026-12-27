@@ -870,5 +870,13 @@
   "pantheon.colosseum.workBtn": "Trabajo AFK",
   "pantheon.colosseum.workAvailable": "Disponible",
   "pantheon.colosseum.workReady": "¡Listo para cobrar!",
-  "pantheon.colosseum.loginHint": "Inicia sesión"
+  "pantheon.colosseum.loginHint": "Inicia sesión",
+  "pantheon.hpSummary.title": "Resumen de Puntos de Vida",
+  "pantheon.hpSummary.total": "Total actual",
+  "pantheon.hpSummary.baseAndLevel": "Vida base y nivel",
+  "pantheon.hpSummary.skills": "Habilidades",
+  "pantheon.hpSummary.weaponsAndGear": "Armas y equipo",
+  "pantheon.hpSummary.pantheonAndAura": "Panteón y Aura",
+  "pantheon.hpSummary.godBlessing": "Bendición de Dios",
+  "pantheon.hpSummary.titleBonus": "Título equipado"
 }
