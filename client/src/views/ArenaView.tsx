@@ -26,6 +26,7 @@ import { useAlert } from '../hooks/useAlert';
 import { useAuth } from '../hooks/useAuth';
 import { useBrute } from '../hooks/useBrute';
 import { useServer } from '../hooks/useServer';
+import { ArenaHeaderCornice } from '../pantheon/ArenaHeaderCornice';
 import { BrutePlaqueButton } from '../pantheon/BrutePlaqueButton';
 import { BruteProfileHeader } from '../pantheon/BruteProfileHeader';
 import { useFightCooldown } from '../pantheon/useFightCooldown';
@@ -241,6 +242,14 @@ export const ArenaView = () => {
     user,
   ]);
 
+  const fightsLeftLabel = useMemo(() => {
+    if (!isEventBrute || !brute) {
+      return null;
+    }
+
+    return fightsLeft > 1 ? t('fightsLeft', { value: getFightsLeft(brute) }) : t('fightLeft');
+  }, [brute, fightsLeft, isEventBrute, t]);
+
   const cornerBracketSx = {
     position: 'absolute' as const,
     width: 18,
@@ -264,7 +273,7 @@ export const ArenaView = () => {
           position: 'relative',
           width: '100%',
           boxSizing: 'border-box',
-          overflow: 'hidden',
+          overflow: 'visible',
           borderRadius: '14px',
           bgcolor: panelSkin.palette.panelBg,
           backgroundImage: `url(${panelSkin.frameTextureImage})`,
@@ -295,108 +304,16 @@ export const ArenaView = () => {
           right: 6,
         }} />
 
-        {/* Architectural Header Frieze with ARENA crest & unlimited ribbon */}
-        <Box
-          sx={{
-            position: 'relative',
-            display: 'flex',
-            flexDirection: 'column',
-            alignItems: 'center',
-            gap: '8px',
-            px: 3,
-            py: 1.5,
-            backgroundImage: `url(${panelSkin.headerFriezeImage})`,
-            backgroundSize: 'auto 100%',
-            backgroundRepeat: 'repeat-x',
-            borderBottom: `3px solid ${panelSkin.palette.outerBorder}`,
-            boxShadow: 'inset 0 -4px 10px rgba(0,0,0,0.18)',
-          }}
-        >
-          <Box
-            sx={{
-              px: 4.5,
-              py: 0.4,
-              borderRadius: '8px',
-              bgcolor: isMarble ? '#1E62A8' : '#7A4E27',
-              border: `3px solid ${isMarble ? '#D4AF37' : '#3E220D'}`,
-              boxShadow: '0 4px 10px rgba(0,0,0,0.34), inset 0 1px 0 rgba(255,255,255,0.3)',
-            }}
-          >
-            <Text
-              h3
-              bold
-              upperCase
-              typo="handwritten"
-              sx={{
-                color: '#FFFDF5',
-                fontSize: {
-                  xs: 22,
-                  sm: 26,
-                },
-                letterSpacing: '0.06em',
-                textShadow: '0 2px 4px rgba(0,0,0,0.55)',
-                lineHeight: 1.05,
-              }}
-            >
-              {t('title')}
-            </Text>
-          </Box>
-          <Box sx={{
-            display: 'flex',
-            flexWrap: 'wrap',
-            justifyContent: 'center',
-            gap: 1,
-          }}>
-            {isEventBrute ? (
-              <Text
-                bold
-                sx={{
-                  px: 1.5,
-                  py: 0.25,
-                  borderRadius: '999px',
-                  bgcolor: '#8B1E1E',
-                  color: '#FFFFFF',
-                  border: '2px solid #4A0E0E',
-                  fontSize: 12.5,
-                }}
-              >
-                {fightsLeft > 1 ? t('fightsLeft', { value: getFightsLeft(brute) }) : t('fightLeft')}
-              </Text>
-            ) : (
-              <Text
-                bold
-                sx={{
-                  px: 1.75,
-                  py: 0.25,
-                  borderRadius: '999px',
-                  bgcolor: panelSkin.palette.arenaBadgeBg,
-                  color: panelSkin.palette.arenaBadgeColor,
-                  border: `2px solid ${panelSkin.palette.arenaBadgeBorder}`,
-                  fontSize: 12.5,
-                  boxShadow: '0 2px 6px rgba(0,0,0,0.26)',
-                }}
-              >
-                {t('pantheon.unlimitedArena')}
-              </Text>
-            )}
-            {isCoolingDown && (
-              <Text
-                bold
-                sx={{
-                  px: 1.5,
-                  py: 0.25,
-                  borderRadius: '999px',
-                  bgcolor: '#D85A1A',
-                  color: '#FFFFFF',
-                  border: '2px solid #5C2408',
-                  fontSize: 12.5,
-                }}
-              >
-                {t('pantheon.cooldownCountdown', { seconds: remainingSeconds })}
-              </Text>
-            )}
-          </Box>
-        </Box>
+        {/* Faithful Architectural Header Cornice (VF-6.1) */}
+        <ArenaHeaderCornice
+          panelSkin={panelSkin}
+          title={t('title')}
+          unlimitedLabel={t('pantheon.unlimitedArena')}
+          fightsLeftLabel={fightsLeftLabel}
+          cooldownLabel={isCoolingDown
+            ? t('pantheon.cooldownCountdown', { seconds: remainingSeconds })
+            : null}
+        />
 
         {loading ? <Loader height={420} /> : (
           <>
