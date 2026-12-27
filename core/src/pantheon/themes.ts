@@ -177,6 +177,7 @@ export type PantheonPanelSkinDefinition = {
   name: PantheonLocalizedText;
   description: PantheonLocalizedText;
   swatchColor: string;
+  backdropImage: string;
   headerBannerImage: string;
   recruitPlaqueImage: string;
   frameTextureImage: string;
@@ -217,14 +218,15 @@ export const PANTHEON_PANEL_SKINS: readonly PantheonPanelSkinDefinition[] = [
   {
     id: 'classic_wood',
     name: {
-      es: 'Madera Clásica',
-      en: 'Classic Wood',
+      es: 'Coliseo Clásico (Madera)',
+      en: 'Classic Colosseum (Wood)',
     },
     description: {
-      es: 'Tablones de madera claveteada, friso tallado y pergamino cálido tradicional.',
-      en: 'Riveted wooden planks, carved stone frieze, and classic warm parchment.',
+      es: 'Arcos de coliseo cálido, tablones de madera claveteada y pergamino tradicional.',
+      en: 'Warm colosseum arches, riveted wooden planks, and classic parchment.',
     },
     swatchColor: '#8B5A2B',
+    backdropImage: '/images/panels/classic_wood_backdrop.webp',
     headerBannerImage: '/images/panels/rank_banner_wood.png',
     recruitPlaqueImage: '/images/panels/recruit_clan_plaque.png',
     frameTextureImage: '/images/panels/classic_wood_frame.png',
@@ -261,14 +263,15 @@ export const PANTHEON_PANEL_SKINS: readonly PantheonPanelSkinDefinition[] = [
   {
     id: 'olympus_marble',
     name: {
-      es: 'Mármol del Olimpo',
-      en: 'Olympus Marble',
+      es: 'Templo del Olimpo (Mármol)',
+      en: 'Olympus Temple (Marble)',
     },
     description: {
-      es: 'Mármol blanco vetado, filigrana dorada y acentos azul real de los dioses.',
-      en: 'Veined white marble, gold filigree, and royal blue accents of the gods.',
+      es: 'Columnas griegas de mármol blanco, filigrana dorada y acentos azul real.',
+      en: 'White marble Greek columns, gold filigree, and royal blue accents.',
     },
     swatchColor: '#1E62A8',
+    backdropImage: '/images/panels/olympus_marble_backdrop.webp',
     headerBannerImage: '/images/panels/olympus_marble_header.png',
     recruitPlaqueImage: '/images/panels/olympus_marble_frame.png',
     frameTextureImage: '/images/panels/olympus_marble_frame.png',

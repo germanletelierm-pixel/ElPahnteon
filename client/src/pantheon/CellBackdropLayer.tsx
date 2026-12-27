@@ -1,18 +1,31 @@
-import { getPantheonCellTheme, PantheonCellThemeId } from '@labrute/core';
+import {
+  getPantheonCellTheme,
+  getPantheonPanelSkin,
+  PantheonCellThemeId,
+  PantheonPanelSkinId,
+} from '@labrute/core';
 import { Box } from '@mui/material';
 import React, { useEffect, useState } from 'react';
 
 type CellBackdropLayerProps = {
   themeId?: PantheonCellThemeId | string | null;
+  panelSkinId?: PantheonPanelSkinId | string | null;
+  usePanelSkinBackdrop?: boolean;
 };
 
 /**
- * Non-destructive panoramic backdrop rendered behind the 930px parchment Cell layout.
- * Probes /images/themes/<id>.webp and falls back cleanly to a multi-layered procedural
- * colosseum arch illustration so every theme looks polished even without WebP art assets.
+ * Non-destructive panoramic backdrop rendered behind the Cell/Arena layout.
+ * Uses the active panel skin backdrop (Coliseo Clásico / Templo del Olimpo) when enabled,
+ * or probes /images/themes/<id>.webp with a procedural colosseum arch fallback.
  */
-export const CellBackdropLayer = ({ themeId }: CellBackdropLayerProps) => {
+export const CellBackdropLayer = ({
+  themeId,
+  panelSkinId,
+  usePanelSkinBackdrop = false,
+}: CellBackdropLayerProps) => {
   const theme = getPantheonCellTheme(themeId);
+  const skin = getPantheonPanelSkin(panelSkinId);
+  const resolvedImagePath = usePanelSkinBackdrop ? skin.backdropImage : theme.imagePath;
   const [imageReady, setImageReady] = useState(false);
 
   useEffect(() => {
@@ -34,12 +47,12 @@ export const CellBackdropLayer = ({ themeId }: CellBackdropLayerProps) => {
       }
     };
 
-    img.src = theme.imagePath;
+    img.src = resolvedImagePath;
 
     return () => {
       active = false;
     };
-  }, [theme.imagePath]);
+  }, [resolvedImagePath]);
 
   const { palette } = theme;
 
@@ -61,7 +74,7 @@ export const CellBackdropLayer = ({ themeId }: CellBackdropLayerProps) => {
           sx={{
             position: 'absolute',
             inset: 0,
-            backgroundImage: `url("${theme.imagePath}")`,
+            backgroundImage: `url("${resolvedImagePath}")`,
             backgroundSize: 'cover',
             backgroundPosition: 'center top',
             backgroundRepeat: 'no-repeat',
