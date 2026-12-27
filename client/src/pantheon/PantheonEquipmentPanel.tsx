@@ -6,14 +6,16 @@ import {
   PANTHEON_CRAFTING_MATERIALS,
   PANTHEON_EQUIPMENT_SLOTS,
   PANTHEON_ITEM_RARITIES,
+  PantheonHeroAppearance,
+  resolveBruteHeroAppearance,
   UserCraftingMaterialDTO,
 } from '@labrute/core';
-import type { EquipmentSlot } from '@labrute/prisma';
+import type { EquipmentSlot, Gender } from '@labrute/prisma';
 import {
   AutoAwesome, CheckCircle, Diamond, Inventory2, Lock, Security, Shield,
 } from '@mui/icons-material';
 import {
-  Box, Chip, CircularProgress, Stack, Typography,
+  Box, Chip, CircularProgress, FormControlLabel, Stack, Switch, Typography,
 } from '@mui/material';
 import React, {
   useCallback, useEffect, useState,
@@ -31,6 +33,7 @@ type PantheonEquipmentPanelProps = {
   isOwner: boolean;
   localeKey: 'es' | 'en';
   onEquipmentUpdated?: (items: BruteEquipmentItemDTO[]) => void;
+  onAppearanceUpdated?: (appearance: PantheonHeroAppearance, gender: Gender) => void;
 };
 
 const getSlotIcon = (slot: EquipmentSlot) => {
@@ -54,6 +57,7 @@ export const PantheonEquipmentPanel = ({
   isOwner,
   localeKey,
   onEquipmentUpdated,
+  onAppearanceUpdated,
 }: PantheonEquipmentPanelProps) => {
   const { t } = useTranslation();
   const Server = useServer();
@@ -64,6 +68,49 @@ export const PantheonEquipmentPanel = ({
   const [materials, setMaterials] = useState<UserCraftingMaterialDTO[]>([]);
   const [loading, setLoading] = useState(false);
   const [busySlot, setBusySlot] = useState<EquipmentSlot | null>(null);
+  const [savingHelmet, setSavingHelmet] = useState(false);
+
+  const currentAppearance = brute
+    ? resolveBruteHeroAppearance(brute)
+    : null;
+
+  const showHelmet = currentAppearance?.showHelmet ?? true;
+
+  const handleToggleHelmet = async (
+    _event: React.ChangeEvent<HTMLInputElement>,
+    checked: boolean,
+  ) => {
+    if (!isOwner || savingHelmet) {
+      return;
+    }
+
+    setSavingHelmet(true);
+
+    if (currentAppearance) {
+      onAppearanceUpdated?.(
+        {
+          ...currentAppearance,
+          showHelmet: checked,
+        },
+        currentAppearance.gender as Gender,
+      );
+    }
+
+    try {
+      const res = await Server.Pantheon.updateAppearance(bruteName, { showHelmet: checked });
+
+      onAppearanceUpdated?.(res.heroAppearance, res.gender);
+      Alert.open('success', t('pantheon.equipment.helmetVisibilityUpdated'));
+    } catch (error) {
+      if (currentAppearance) {
+        onAppearanceUpdated?.(currentAppearance, currentAppearance.gender as Gender);
+      }
+
+      catchError(Alert, error);
+    } finally {
+      setSavingHelmet(false);
+    }
+  };
 
   const loadEquipment = useCallback(async () => {
     if (!isOwner) {
@@ -143,15 +190,64 @@ export const PantheonEquipmentPanel = ({
           borderRadius: 2,
           bgcolor: '#EFE0B9',
           border: `2px solid ${PANTHEON_COLORS.slotBorder}`,
+          display: 'flex',
+          flexWrap: 'wrap',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          gap: 1.5,
         }}
       >
         <Typography sx={{
           fontWeight: 900,
           fontSize: 14,
           color: PANTHEON_COLORS.textPrimary,
+          flex: '1 1 260px',
         }}>
           {t('pantheon.equipment.subtitle')}
         </Typography>
+        {isOwner && (
+          <Box sx={{
+            px: 1.25,
+            py: 0.4,
+            borderRadius: 1.5,
+            bgcolor: '#FBF1D6',
+            border: `1.5px solid ${PANTHEON_COLORS.slotBorder}`,
+          }}>
+            <FormControlLabel
+              control={(
+                <Switch
+                  checked={showHelmet}
+                  disabled={savingHelmet}
+                  onChange={(event, checked) => {
+                    void handleToggleHelmet(event, checked);
+                  }}
+                  color="warning"
+                />
+              )}
+              label={(
+                <Box>
+                  <Typography sx={{
+                    fontSize: 12.5,
+                    fontWeight: 900,
+                    color: PANTHEON_COLORS.textPrimary,
+                    lineHeight: 1.15,
+                  }}>
+                    {t('pantheon.equipment.showHelmet')}
+                  </Typography>
+                  <Typography sx={{
+                    fontSize: 10.5,
+                    fontWeight: 600,
+                    color: PANTHEON_COLORS.textSecondary,
+                    lineHeight: 1.15,
+                  }}>
+                    {t('pantheon.equipment.showHelmetHint')}
+                  </Typography>
+                </Box>
+              )}
+              sx={{ m: 0 }}
+            />
+          </Box>
+        )}
       </Box>
 
       {/* 4 Equipment Slots (Armor, Helmet, Amulet, Ring) */}

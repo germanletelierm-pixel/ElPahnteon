@@ -17,9 +17,14 @@ import {
   PANTHEON_SUPREME_LEVEL,
   PANTHEON_TOTAL_GOD_NODES,
   PantheonGodsStateResponse,
+  PantheonHeroAppearance,
   resolveUnlockedGodNodeIds,
 } from '@labrute/core';
-import type { GodName, WeaponName } from '@labrute/prisma';
+import type {
+  Gender,
+  GodName,
+  WeaponName,
+} from '@labrute/prisma';
 import {
   AutoAwesome, Close, Star,
 } from '@mui/icons-material';
@@ -57,6 +62,7 @@ type PantheonAltarDialogProps = {
   onWeaponItemsUpdated?: (items: BruteWeaponItemDTO[]) => void;
   onEquipmentUpdated?: (items: BruteEquipmentItemDTO[]) => void;
   onPetsUpdated?: (pets: BrutePetProgress[]) => void;
+  onAppearanceUpdated?: (appearance: PantheonHeroAppearance, gender: Gender) => void;
 };
 
 const RIVET_SX = {
@@ -81,6 +87,7 @@ export const PantheonAltarDialog = ({
   onWeaponItemsUpdated,
   onEquipmentUpdated,
   onPetsUpdated,
+  onAppearanceUpdated,
 }: PantheonAltarDialogProps) => {
   const { t } = useTranslation();
   const { language } = useLanguage();
@@ -668,6 +675,7 @@ export const PantheonAltarDialog = ({
           }}
           onWeaponItemsUpdated={onWeaponItemsUpdated}
           onEquipmentUpdated={onEquipmentUpdated}
+          onAppearanceUpdated={onAppearanceUpdated}
         />
       )}
 

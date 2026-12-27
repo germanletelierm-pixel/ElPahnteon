@@ -151,9 +151,26 @@ export const renderEquippedAmuletSvg = (ctx: HeroRenderContext): string => {
   const sY = ctx.metrics.shoulderY;
   const line = sw(ctx, 1.8);
   const pY = sY + 17;
+  const isZeus = amulet.templateKey === 'zeus_pendant';
+  const isGaia = amulet.templateKey === 'gaia_amulet';
+  const gemColor = isGaia ? '#43A047' : mat.gem;
+
+  let centerDetail = `<circle cx="${cx}" cy="${pY}" `
+    + `r="${amulet.rarity === 'normal' ? 2.1 : 3.0}" fill="${gemColor}"/>`;
+
+  if (isZeus) {
+    centerDetail = `<path d="M${cx + 1} ${pY - 3.6} L${cx - 2.2} ${pY + 0.4} `
+      + `L${cx + 0.5} ${pY + 0.4} L${cx - 1.2} ${pY + 3.8} L${cx + 2.4} ${pY - 0.6} `
+      + `L${cx - 0.2} ${pY - 0.6} Z" fill="#FFF59D" stroke="${HERO_OUTLINE}" stroke-width="0.6"/>`;
+  } else if (isGaia) {
+    centerDetail = `<ellipse cx="${cx - 1.4}" cy="${pY}" rx="2.8" ry="1.6" `
+      + `transform="rotate(-35 ${cx - 1.4} ${pY})" fill="#66BB6A" stroke="${HERO_OUTLINE}" stroke-width="0.6"/>`
+      + `<ellipse cx="${cx + 1.4}" cy="${pY}" rx="2.8" ry="1.6" `
+      + `transform="rotate(35 ${cx + 1.4} ${pY})" fill="#A5D6A7" stroke="${HERO_OUTLINE}" stroke-width="0.6"/>`;
+  }
 
   return (
-    `<g data-part="equipment-amulet" data-rarity="${amulet.rarity}">`
+    `<g data-part="equipment-amulet" data-rarity="${amulet.rarity}" data-template="${amulet.templateKey}">`
     + `<path d="M${cx - 12} ${sY - 1} Q${cx} ${sY + 19} ${cx + 13} ${sY - 1}" `
     + `fill="none" stroke="${HERO_OUTLINE}" stroke-width="4.0" stroke-linecap="round"/>`
     + `<path d="M${cx - 12} ${sY - 1} Q${cx} ${sY + 19} ${cx + 13} ${sY - 1}" `
@@ -163,7 +180,7 @@ export const renderEquippedAmuletSvg = (ctx: HeroRenderContext): string => {
       : '')
     + `<circle cx="${cx}" cy="${pY}" r="${amulet.rarity === 'normal' ? 4.6 : 5.8}" `
     + `fill="${mat.main}" stroke="${HERO_OUTLINE}" stroke-width="${line}"/>`
-    + `<circle cx="${cx}" cy="${pY}" r="${amulet.rarity === 'normal' ? 2.1 : 3.0}" fill="${mat.gem}"/>`
+    + centerDetail
     + `<circle cx="${cx - 1.2}" cy="${pY - 1.2}" r="1.0" fill="#FFFFFF" opacity="0.85"/>`
     + '</g>'
   );
@@ -249,8 +266,13 @@ export const renderEquippedHelmetSvg = (ctx: HeroRenderContext): string => {
     );
   }
 
+  const extraHelmetCrest = helmet.templateKey === 'spartan_helm'
+    ? `<path d="M84 35 C92 17, 122 16, 130 33 L120 35 Q102 27 84 35 Z" fill="#A82A26" stroke="${HERO_OUTLINE}" stroke-width="${sw(ctx, 1.8)}"/>`
+    : '';
+
   return (
-    `<g data-part="equipment-helmet" data-rarity="${helmet.rarity}" transform="${transform}">`
+    `<g data-part="equipment-helmet" data-rarity="${helmet.rarity}" data-template="${helmet.templateKey}" transform="${transform}">`
+    + extraHelmetCrest
     + markup
     + '</g>'
   );
@@ -275,7 +297,7 @@ export const renderEquippedRingSvg = (ctx: HeroRenderContext): string => {
   const hw = m.armThickness * 0.95;
 
   return (
-    `<g data-part="equipment-ring" data-rarity="${ring.rarity}">`
+    `<g data-part="equipment-ring" data-rarity="${ring.rarity}" data-template="${ring.templateKey}">`
     // Sculpted vambrace / gauntlet cuff on front forearm (matches section 5 vambraces!)
     + `<path d="M${cuffX - hw} ${topY} L${cuffX + hw} ${topY} L${cuffX + hw * 0.92} ${botY} L${cuffX - hw * 0.92} ${botY} Z" `
     + `fill="${mat.main}" stroke="${HERO_OUTLINE}" stroke-width="${line}" stroke-linejoin="round"/>`

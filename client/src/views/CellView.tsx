@@ -10,9 +10,10 @@ import {
   normalizePantheonWeaponBelt,
   PANTHEON_MAX_BELT_WEAPONS,
   PantheonGodsStateResponse,
+  PantheonHeroAppearance,
 } from '@labrute/core';
 import {
-  BruteReportReason, type GodName, WeaponName,
+  BruteReportReason, Gender, type GodName, WeaponName,
 } from '@labrute/prisma';
 import {
   GpsFixed, History, NavigateBefore, NavigateNext, Policy, Shield,
@@ -200,6 +201,30 @@ export const CellView = () => {
       brutes: data.brutes.map((b) => (b.id === bruteId ? {
         ...b,
         brutePets: pets,
+      } : b)),
+    } : null));
+  }, [bruteId, updateBrute, updateData]);
+
+  const handleAppearanceUpdated = useCallback((
+    heroAppearance: PantheonHeroAppearance,
+    gender: Gender,
+  ) => {
+    if (!bruteId) {
+      return;
+    }
+
+    updateBrute((prev) => (prev ? {
+      ...prev,
+      heroAppearance,
+      gender,
+    } : null));
+
+    updateData((data) => (data ? {
+      ...data,
+      brutes: data.brutes.map((b) => (b.id === bruteId ? {
+        ...b,
+        heroAppearance,
+        gender,
       } : b)),
     } : null));
   }, [bruteId, updateBrute, updateData]);
@@ -439,6 +464,7 @@ export const CellView = () => {
           onWeaponItemsUpdated={handleWeaponItemsUpdated}
           onEquipmentUpdated={handleEquipmentUpdated}
           onPetsUpdated={handlePetsUpdated}
+          onAppearanceUpdated={handleAppearanceUpdated}
         />
         {owner && (
           <>
@@ -645,12 +671,12 @@ export const CellView = () => {
                 </FantasyButton>
               </Box>
               {/* COLOSSEUM ACTIVITIES (PHASE 3) */}
-            <CellColosseumActivities
-              brute={brute}
-              isOwner={Boolean(owner)}
-              summary={colosseumSummary}
-              onRefresh={refreshColosseum}
-            />
+              <CellColosseumActivities
+                brute={brute}
+                isOwner={Boolean(owner)}
+                summary={colosseumSummary}
+                onRefresh={refreshColosseum}
+              />
               {user && brute.userId !== user.id && (
                 <Text
                   smallCaps
@@ -712,6 +738,7 @@ export const CellView = () => {
           onWeaponItemsUpdated={handleWeaponItemsUpdated}
           onEquipmentUpdated={handleEquipmentUpdated}
           onPetsUpdated={handlePetsUpdated}
+          onAppearanceUpdated={handleAppearanceUpdated}
         />
       </Page>
     ));

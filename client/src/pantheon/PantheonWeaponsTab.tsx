@@ -5,10 +5,11 @@ import {
   getPantheonWeaponRarity,
   normalizePantheonWeaponBelt,
   PANTHEON_MAX_BELT_WEAPONS,
+  PantheonHeroAppearance,
   weaponList,
   weapons,
 } from '@labrute/core';
-import type { WeaponName } from '@labrute/prisma';
+import type { Gender, WeaponName } from '@labrute/prisma';
 import {
   Add, ArrowDownward, ArrowUpward, AutoAwesome, AutoFixHigh, Close, GridView, Hardware, Lock,
   Shield,
@@ -35,6 +36,7 @@ type PantheonWeaponsTabProps = {
   onBeltSaved: (savedBelt: WeaponName[]) => void;
   onWeaponItemsUpdated?: (items: BruteWeaponItemDTO[]) => void;
   onEquipmentUpdated?: (items: BruteEquipmentItemDTO[]) => void;
+  onAppearanceUpdated?: (appearance: PantheonHeroAppearance, gender: Gender) => void;
 };
 
 export const PantheonWeaponsTab = ({
@@ -46,6 +48,7 @@ export const PantheonWeaponsTab = ({
   onBeltSaved,
   onWeaponItemsUpdated,
   onEquipmentUpdated,
+  onAppearanceUpdated,
 }: PantheonWeaponsTabProps) => {
   const { t } = useTranslation();
   const Server = useServer();
@@ -225,6 +228,7 @@ export const PantheonWeaponsTab = ({
           isOwner={isOwner}
           localeKey={localeKey}
           onEquipmentUpdated={onEquipmentUpdated}
+          onAppearanceUpdated={onAppearanceUpdated}
         />
       )}
 
