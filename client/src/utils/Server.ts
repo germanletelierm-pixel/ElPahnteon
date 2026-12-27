@@ -530,7 +530,7 @@ export const Server = {
     ),
     equipSlot: (
       name: string,
-      slot: 'armor' | 'amulet' | 'ring',
+      slot: 'armor' | 'helmet' | 'amulet' | 'ring',
       itemId: string | null,
     ) => Fetch<PantheonEquipmentStateResponse>(
       `/api/pantheon/brute/${encodeURIComponent(name)}/equipment/${slot}`,

@@ -1544,6 +1544,7 @@ model BruteWeaponItem {
 
 enum EquipmentSlot {
   armor
+  helmet
   amulet
   ring
 }

@@ -441,7 +441,83 @@ test('F4-6 & F4-7 DB: forge +1..+10 ledger/protection and 3-slot equipment stats
   assert.equal(dbArmors.find((a) => a.id === armorA.id).equipped, false);
   assert.equal(dbArmors.find((a) => a.id === armorB.id).equipped, true);
 
-  // Equipped Olympian Cuirass (+6% HP, +8% Armor, +3% Dmg Resist) applies identically in Cell & combat.
+  // VP-4: also equip Helmet (olympian_helm), Amulet (gaia_amulet), and Ring (athena_band)
+  // so all 4 slots stack identically in Cell & combat.
+  const helm = await db.bruteEquipmentItem.create({
+    data: {
+      bruteId,
+      slot: EquipmentSlot.helmet,
+      templateKey: 'olympian_helm',
+      rarity: ItemRarity.legendary,
+      equipped: false,
+    },
+  });
+
+  const helmRes = await callHandler(
+    PantheonEquipment.equipSlot(db),
+    makeReq({
+      params: {
+        name: bruteName,
+        slot: EquipmentSlot.helmet,
+      },
+      body: { itemId: helm.id },
+      session,
+    }),
+  );
+
+  assert.equal(helmRes.statusCode, 200);
+
+  const amulet = await db.bruteEquipmentItem.create({
+    data: {
+      bruteId,
+      slot: EquipmentSlot.amulet,
+      templateKey: 'gaia_amulet',
+      rarity: ItemRarity.legendary,
+      equipped: false,
+    },
+  });
+
+  const amuletRes = await callHandler(
+    PantheonEquipment.equipSlot(db),
+    makeReq({
+      params: {
+        name: bruteName,
+        slot: EquipmentSlot.amulet,
+      },
+      body: { itemId: amulet.id },
+      session,
+    }),
+  );
+
+  assert.equal(amuletRes.statusCode, 200);
+
+  const ring = await db.bruteEquipmentItem.create({
+    data: {
+      bruteId,
+      slot: EquipmentSlot.ring,
+      templateKey: 'athena_band',
+      rarity: ItemRarity.rare,
+      equipped: false,
+    },
+  });
+
+  const ringRes = await callHandler(
+    PantheonEquipment.equipSlot(db),
+    makeReq({
+      params: {
+        name: bruteName,
+        slot: EquipmentSlot.ring,
+      },
+      body: { itemId: ring.id },
+      session,
+    }),
+  );
+
+  assert.equal(ringRes.statusCode, 200);
+
+  // Equipped 4 slots:
+  // HP%: 6 (armor) + 6 (helmet) + 5 (amulet) = +17% -> 1170 HP
+  // Dmg Resist%: 3 (armor) + 3 (helmet) + 3 (amulet) = 9%
   const rawBrute = await db.brute.findUnique({
     where: { id: bruteId },
     include: {
@@ -452,7 +528,7 @@ test('F4-6 & F4-7 DB: forge +1..+10 ledger/protection and 3-slot equipment stats
 
   const calculated = getCalculatedBrute(rawBrute, {});
 
-  assert.equal(calculated.hpValue, 1060);
+  assert.equal(calculated.hpValue, 1170);
 
   const fighters = getFighters({
     team1: {
@@ -480,7 +556,7 @@ test('F4-6 & F4-7 DB: forge +1..+10 ledger/protection and 3-slot equipment stats
           supremeSkill: null,
           isGodState: false,
           isFallenGod: false,
-          equipmentItems: eqRes.body.items,
+          equipmentItems: ringRes.body.items,
         },
       },
     },
@@ -489,6 +565,6 @@ test('F4-6 & F4-7 DB: forge +1..+10 ledger/protection and 3-slot equipment stats
   const fighter1 = fighters.find((f) => f.id === bruteId);
 
   assert.ok(fighter1);
-  assert.equal(fighter1.maxHp, 1060);
-  assert.equal(fighter1.pantheonDamageResistPct, 3);
+  assert.equal(fighter1.maxHp, 1170);
+  assert.equal(fighter1.pantheonDamageResistPct, 9);
 });

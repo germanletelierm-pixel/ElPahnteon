@@ -654,6 +654,22 @@ export const seedWorld = async (
           },
           {
             bruteId: showcaseBrute.id,
+            slot: EquipmentSlot.helmet,
+            templateKey: 'olympian_helm',
+            rarity: ItemRarity.legendary,
+            forgeLevel: 4,
+            equipped: true,
+          },
+          {
+            bruteId: showcaseBrute.id,
+            slot: EquipmentSlot.helmet,
+            templateKey: 'spartan_helm',
+            rarity: ItemRarity.rare,
+            forgeLevel: 1,
+            equipped: false,
+          },
+          {
+            bruteId: showcaseBrute.id,
             slot: EquipmentSlot.amulet,
             templateKey: 'zeus_pendant',
             rarity: ItemRarity.epic,

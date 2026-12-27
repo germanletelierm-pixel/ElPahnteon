@@ -820,6 +820,7 @@ export type ItemRarity = (typeof ItemRarity)[keyof typeof ItemRarity]
 
 export const EquipmentSlot: {
   armor: 'armor',
+  helmet: 'helmet',
   amulet: 'amulet',
   ring: 'ring'
 };

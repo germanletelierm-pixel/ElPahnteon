@@ -10,7 +10,7 @@ import {
 } from '@labrute/core';
 import type { EquipmentSlot } from '@labrute/prisma';
 import {
-  AutoAwesome, CheckCircle, Diamond, Inventory2, Lock, Shield,
+  AutoAwesome, CheckCircle, Diamond, Inventory2, Lock, Security, Shield,
 } from '@mui/icons-material';
 import {
   Box, Chip, CircularProgress, Stack, Typography,
@@ -36,6 +36,10 @@ type PantheonEquipmentPanelProps = {
 const getSlotIcon = (slot: EquipmentSlot) => {
   if (slot === 'armor') {
     return <Shield sx={{ color: '#5C3A21' }} />;
+  }
+
+  if (slot === 'helmet') {
+    return <Security sx={{ color: '#455A64' }} />;
   }
 
   if (slot === 'amulet') {
@@ -107,6 +111,10 @@ export const PantheonEquipmentPanel = ({
       return t('pantheon.equipment.slotArmor');
     }
 
+    if (slot === 'helmet') {
+      return t('pantheon.equipment.slotHelmet');
+    }
+
     if (slot === 'amulet') {
       return t('pantheon.equipment.slotAmulet');
     }
@@ -146,13 +154,14 @@ export const PantheonEquipmentPanel = ({
         </Typography>
       </Box>
 
-      {/* 3 Equipment Slots (Armor, Amulet, Ring) */}
+      {/* 4 Equipment Slots (Armor, Helmet, Amulet, Ring) */}
       <Box
         sx={{
           display: 'grid',
           gridTemplateColumns: {
             xs: '1fr',
-            md: 'repeat(3, 1fr)',
+            sm: 'repeat(2, 1fr)',
+            xl: 'repeat(4, 1fr)',
           },
           gap: 1.5,
           mb: 2.5,

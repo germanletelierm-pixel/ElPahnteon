@@ -4,6 +4,7 @@ import type { PantheonGearBonusSummary } from './stats.js';
 
 export const PANTHEON_EQUIPMENT_SLOTS: readonly EquipmentSlot[] = [
   'armor',
+  'helmet',
   'amulet',
   'ring',
 ] as const;
@@ -69,6 +70,74 @@ export const PANTHEON_EQUIPMENT_TEMPLATES: readonly PantheonEquipmentTemplate[] 
     baseStats: {
       hpPct: 3,
       armorPct: 4,
+    },
+  },
+  {
+    templateKey: 'leather_cap',
+    slot: 'helmet',
+    name: {
+      es: 'Casco de Cuero',
+      en: 'Leather Cap',
+    },
+    baseRarity: 'normal',
+    baseStats: {
+      hpPct: 2,
+      armorPct: 2,
+    },
+  },
+  {
+    templateKey: 'spartan_helm',
+    slot: 'helmet',
+    name: {
+      es: 'Yelmo Espartano',
+      en: 'Spartan Helm',
+    },
+    baseRarity: 'rare',
+    baseStats: {
+      hpPct: 3,
+      armorPct: 4,
+    },
+  },
+  {
+    templateKey: 'valkyrie_helm',
+    slot: 'helmet',
+    name: {
+      es: 'Yelmo de Valquiria',
+      en: 'Valkyrie Helm',
+    },
+    baseRarity: 'epic',
+    baseStats: {
+      hpPct: 4,
+      agilityPct: 4,
+      critChancePct: 3,
+    },
+  },
+  {
+    templateKey: 'olympian_helm',
+    slot: 'helmet',
+    name: {
+      es: 'Yelmo Olímpico',
+      en: 'Olympian Helm',
+    },
+    baseRarity: 'legendary',
+    baseStats: {
+      hpPct: 6,
+      armorPct: 6,
+      damageResistPct: 3,
+    },
+  },
+  {
+    templateKey: 'ares_warhelm',
+    slot: 'helmet',
+    name: {
+      es: 'Yelmo de Guerra de Ares',
+      en: 'Ares Warhelm',
+    },
+    baseRarity: 'mythic',
+    baseStats: {
+      strengthPct: 7,
+      damagePct: 6,
+      armorPct: 5,
     },
   },
   {

@@ -1269,6 +1269,7 @@ exports.ItemRarity = exports.$Enums.ItemRarity = {
 
 exports.EquipmentSlot = exports.$Enums.EquipmentSlot = {
   armor: 'armor',
+  helmet: 'helmet',
   amulet: 'amulet',
   ring: 'ring'
 };
