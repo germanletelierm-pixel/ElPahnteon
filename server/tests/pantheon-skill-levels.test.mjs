@@ -8,6 +8,7 @@ import {
 import {
   generatePantheonLevelUpOptions,
   getCalculatedBrute,
+  getPantheonPositiveSkillModifiers,
   getSkillUpgradeGoldCost,
   PANTHEON_SKILL_MAX_LEVEL,
 } from '@labrute/core';
@@ -16,6 +17,7 @@ import i18next from 'i18next';
 import { createSecurityDatabase } from './helpers/securityDatabase.mjs';
 import { GLOBAL } from '../lib/context.js';
 import { PantheonSkills } from '../lib/pantheon/skills.js';
+import { getDamage } from '../lib/utils/fight/getDamage.js';
 import { getFighters } from '../lib/utils/fight/getFighters.js';
 import { ServerState } from '../lib/utils/ServerState.js';
 
@@ -517,5 +519,171 @@ test('F4.2-4 DB: reset skills (single & global) restores Lv 1, round-trips stats
     } else {
       process.env.PANTHEON_SKILLS_RESPEC_GOLD_COST = prevOverride;
     }
+  }
+});
+
+test('VF-7.3: Pantheon strips all negative self-penalties from skills while preserving positive bonuses', () => {
+  const checkedSkills = [
+    SkillName.immortality,
+    SkillName.armor,
+    SkillName.shield,
+    SkillName.deity,
+    SkillName.monk,
+    SkillName.fastMetabolism,
+    SkillName.leadSkeleton,
+    SkillName.reconnaissance,
+  ];
+
+  for (const skillName of checkedSkills) {
+    const posMods = getPantheonPositiveSkillModifiers(skillName);
+
+    for (const [stat, mod] of Object.entries(posMods)) {
+      if (mod.opponent) {
+        continue;
+      }
+
+      if (mod.flat) {
+        assert.ok(mod.flat.every((v) => v >= 0), `${skillName}.${stat}.flat must be >= 0`);
+      }
+
+      if (mod.percent) {
+        assert.ok(mod.percent.every((v) => v >= 0), `${skillName}.${stat}.percent must be >= 0`);
+      }
+    }
+  }
+
+  // Inherited DB negative modifiers (e.g. Immortality -25%, Armor -15%) are neutralized in profile.
+  const inherited = getCalculatedBrute({
+    id: 'vf73-inherited',
+    name: 'Vf73Hero',
+    gender: Gender.male,
+    colors: 'col0',
+    body: 'p1',
+    ranking: 0,
+    level: 50,
+    pupilsCount: 0,
+    hpStat: 500,
+    hpModifier: 3.5,
+    hpValue: 1850,
+    strengthStat: 100,
+    strengthModifier: 0.75,
+    strengthValue: 75,
+    agilityStat: 100,
+    agilityModifier: 0.75,
+    agilityValue: 75,
+    speedStat: 100,
+    speedModifier: 0.6,
+    speedValue: 60,
+    weapons: [],
+    pets: [],
+    skills: [
+      SkillName.immortality,
+      SkillName.armor,
+      SkillName.shield,
+      SkillName.monk,
+      SkillName.fastMetabolism,
+      SkillName.leadSkeleton,
+      SkillName.reconnaissance,
+    ],
+  }, {});
+
+  assert.equal(inherited.strengthModifier, 1);
+  assert.equal(inherited.strengthValue, 100);
+  assert.equal(inherited.agilityModifier, 1);
+  assert.equal(inherited.agilityValue, 100);
+  assert.ok(inherited.speedModifier >= 2.5);
+  assert.ok(inherited.speedValue >= 250);
+
+  const opp = getCalculatedBrute({
+    id: 'vf73-opp',
+    name: 'Vf73Opp',
+    gender: Gender.male,
+    colors: 'col0',
+    body: 'p1',
+    ranking: 0,
+    level: 50,
+    pupilsCount: 0,
+    hpStat: 500,
+    hpModifier: 1,
+    hpValue: 500,
+    strengthStat: 100,
+    strengthModifier: 1,
+    strengthValue: 100,
+    agilityStat: 100,
+    agilityModifier: 1,
+    agilityValue: 100,
+    speedStat: 100,
+    speedModifier: 1,
+    speedValue: 100,
+    weapons: [],
+    pets: [],
+    skills: [],
+  }, {});
+
+  const pantheonFighters = getFighters({
+    team1: {
+      brutes: [inherited],
+      backups: [],
+      bosses: [],
+    },
+    team2: {
+      brutes: [opp],
+      backups: [],
+      bosses: [],
+    },
+    modifiers: {},
+    pantheon: {
+      enabled: true,
+      mode: '1v1',
+    },
+  });
+
+  const heroFighter = pantheonFighters.find((f) => f.id === inherited.id);
+  const oppFighter = pantheonFighters.find((f) => f.id === opp.id);
+
+  assert.ok(heroFighter.hitSpeed >= 0, 'monk/fastMetabolism must not subtract hitSpeed');
+  assert.ok(heroFighter.criticalChance >= 0, 'fastMetabolism must not subtract criticalChance');
+  assert.ok(heroFighter.evasion >= 0, 'leadSkeleton must not subtract evasion');
+
+  // Verify shield does NOT apply -25% damage penalty under Pantheon combat.
+  const noShieldFighters = getFighters({
+    team1: {
+      brutes: [{
+        ...inherited,
+        id: 'vf73-noshield',
+        skills: {},
+      }],
+      backups: [],
+      bosses: [],
+    },
+    team2: {
+      brutes: [{
+        ...opp,
+        id: 'vf73-opp2',
+      }],
+      backups: [],
+      bosses: [],
+    },
+    modifiers: {},
+    pantheon: {
+      enabled: true,
+      mode: '1v1',
+    },
+  });
+
+  const noShieldFighter = noShieldFighters.find((f) => f.id === 'vf73-noshield');
+  const oppFighter2 = noShieldFighters.find((f) => f.id === 'vf73-opp2');
+
+  const prevRand = Math.random;
+
+  Math.random = () => 0.99;
+
+  try {
+    const dmgWithShield = getDamage(false, heroFighter, oppFighter, undefined, true).damage;
+    const dmgNoShield = getDamage(false, noShieldFighter, oppFighter2, undefined, true).damage;
+
+    assert.equal(dmgWithShield, dmgNoShield, 'Shield must not reduce hero damage in Pantheon');
+  } finally {
+    Math.random = prevRand;
   }
 });

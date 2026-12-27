@@ -3,12 +3,14 @@ import test from 'node:test';
 import {
   aggregatePantheonGodBonuses,
   applyPantheonUniversalDamageReduction,
+  computeBruteHpBreakdown,
   computePantheonBruteStats,
   getBruteToSave,
   getCalculatedBrute,
   PANTHEON_APOLLO_SOLAR_BEAM_DAMAGE_MULT,
   PANTHEON_DIVINE_AURAS,
   PANTHEON_GOD_ORDER,
+  PANTHEON_GOD_SECTOR_ANGLES_DEG,
   PANTHEON_GODS_CATALOG,
 } from '@labrute/core';
 import { Gender } from '@labrute/prisma';
@@ -632,4 +634,130 @@ test('F4.1-2: Ares Aura/nodes, Gaia healing nodes, and Apollo Solar Beam +2% exa
   } finally {
     Math.random = origRandom;
   }
+});
+
+test('VF-7.2: all 7 radial god branches enforce clear node spacing (>= 1.65x avg diameter)', () => {
+  const TREE_INNER_RADIUS = 148;
+  const TREE_SPAN = 450;
+  const degToRad = (deg) => (deg * Math.PI) / 180;
+
+  const points = [];
+
+  for (const god of PANTHEON_GOD_ORDER) {
+    const baseAngle = PANTHEON_GOD_SECTOR_ANGLES_DEG[god];
+
+    for (const node of PANTHEON_GODS_CATALOG[god].nodes) {
+      const norm = Math.max(0, Math.min(1, (node.radiusNorm - 0.3) / 0.66));
+      const radius = TREE_INNER_RADIUS + (norm * TREE_SPAN);
+      const rad = degToRad(baseAngle + node.angleOffsetDeg);
+      let diameter = 44;
+
+      if (node.kind === 'minor') {
+        diameter = 22;
+      } else if (node.kind === 'notable') {
+        diameter = 28;
+      }
+
+      points.push({
+        id: node.id,
+        x: Math.cos(rad) * radius,
+        y: Math.sin(rad) * radius,
+        diameter,
+      });
+    }
+  }
+
+  for (let i = 0; i < points.length; i += 1) {
+    for (let j = i + 1; j < points.length; j += 1) {
+      const a = points[i];
+      const b = points[j];
+      const dist = Math.hypot(a.x - b.x, a.y - b.y);
+      const avgDiameter = (a.diameter + b.diameter) / 2;
+      const minAllowed = avgDiameter * 1.65;
+
+      assert.ok(
+        dist >= minAllowed,
+        `Nodes ${a.id} and ${b.id} too close: ${dist.toFixed(1)}px < ${minAllowed.toFixed(1)}px`,
+      );
+    }
+  }
+});
+
+test('VF-7.5: computeBruteHpBreakdown sums cleanly to hpValue with non-negative buckets', () => {
+  const simple = getCalculatedBrute(makeBaseBrute({
+    level: 1,
+    hpStat: 100,
+    hpModifier: 1,
+    hpValue: 152,
+    godProgress: [],
+    equippedAura: null,
+    isGodState: false,
+    isFallenGod: false,
+    equippedTitle: null,
+  }), {});
+
+  const simpleBreakdown = computeBruteHpBreakdown({
+    level: simple.level,
+    hpStat: simple.hpStat,
+    hpModifier: simple.hpModifier,
+    hpValue: simple.hpValue,
+    skills: simple.skills,
+    pantheonBaseStats: simple.pantheonBaseStats,
+  });
+
+  const simpleSum = (
+    simpleBreakdown.baseAndLevel
+    + simpleBreakdown.skills
+    + simpleBreakdown.weaponsAndGear
+    + simpleBreakdown.pantheonAndAura
+    + simpleBreakdown.godBlessing
+    + simpleBreakdown.title
+  );
+
+  assert.equal(simpleSum, simple.hpValue);
+  assert.equal(simpleBreakdown.skills, 0);
+  assert.equal(simpleBreakdown.pantheonAndAura, 0);
+
+  const godBrute = getCalculatedBrute(makeBaseBrute({
+    hpStat: 1000,
+    hpModifier: 4.5,
+    hpValue: 6550,
+    skills: ['immortality'],
+    equippedAura: 'gaia',
+    isGodState: true,
+    isFallenGod: false,
+    supremeSkill: 'supreme_gaia_worldtree',
+    equippedTitle: 'gladiator_champion',
+  }), {});
+
+  const godBreakdown = computeBruteHpBreakdown({
+    level: godBrute.level,
+    hpStat: godBrute.hpStat,
+    hpModifier: godBrute.hpModifier,
+    hpValue: godBrute.hpValue,
+    skills: godBrute.skills,
+    pantheonBaseStats: godBrute.pantheonBaseStats,
+    godProgress: godBrute.godProgress,
+    activeGod: godBrute.activeGod,
+    equippedAura: godBrute.equippedAura,
+    isGodState: godBrute.isGodState,
+    isFallenGod: godBrute.isFallenGod,
+    supremeSkill: godBrute.supremeSkill,
+    equippedTitle: godBrute.equippedTitle,
+  });
+
+  const godSum = (
+    godBreakdown.baseAndLevel
+    + godBreakdown.skills
+    + godBreakdown.weaponsAndGear
+    + godBreakdown.pantheonAndAura
+    + godBreakdown.godBlessing
+    + godBreakdown.title
+  );
+
+  assert.equal(godSum, godBrute.hpValue);
+  assert.ok(godBreakdown.baseAndLevel > 0);
+  assert.ok(godBreakdown.skills > 0);
+  assert.ok(godBreakdown.pantheonAndAura > 0);
+  assert.ok(godBreakdown.godBlessing > 0);
 });

@@ -1,4 +1,6 @@
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
 import test from 'node:test';
 import {
   getBrutePlaquePalette,
@@ -44,4 +46,60 @@ test('getBrutePlaquePalette exposes all six authentic El Bruto variants', () => 
     assert.ok(palette.stroke.startsWith('#'));
     assert.ok(palette.text.startsWith('#'));
   }
+});
+
+test('VF-7.4 & VF-7.5: tooltips omit broken icons, duplicate passives, and raw HP formulas', () => {
+  const skillSrc = fs.readFileSync(
+    path.resolve('src/components/Brute/SkillTooltip.tsx'),
+    'utf8',
+  );
+
+  const weaponSrc = fs.readFileSync(
+    path.resolve('src/components/Brute/WeaponTooltip.tsx'),
+    'utf8',
+  );
+
+  const bodySrc = fs.readFileSync(
+    path.resolve('src/components/Brute/BruteBodyAndStats.tsx'),
+    'utf8',
+  );
+
+  assert.equal(skillSrc.includes('<SkillIcon'), false, 'SkillTooltip must not render broken icon');
+  assert.equal(
+    skillSrc.includes('getPantheonPositiveSkillModifiers'),
+    true,
+    'SkillTooltip must use positive-only Pantheon skill modifiers',
+  );
+  assert.equal(
+    weaponSrc.includes('/images/weapons/'),
+    false,
+    'WeaponTooltip must not render broken weapon image box',
+  );
+
+  const noPenaltiesMatches = weaponSrc.match(/pantheon\.weaponStat\.noPenalties/g) ?? [];
+
+  assert.equal(
+    noPenaltiesMatches.length,
+    1,
+    'WeaponTooltip must render noPenalties strictly once',
+  );
+
+  const passiveMapMatches = weaponSrc.match(/passiveLines\.map/g) ?? [];
+
+  assert.equal(
+    passiveMapMatches.length,
+    1,
+    'WeaponTooltip must render passiveLines strictly once',
+  );
+
+  assert.equal(
+    bodySrc.includes('readableHPFormula'),
+    false,
+    'BruteBodyAndStats must not expose readableHPFormula',
+  );
+  assert.equal(
+    bodySrc.includes('computeBruteHpBreakdown'),
+    true,
+    'BruteBodyAndStats must render player-friendly HP summary breakdown',
+  );
 });
