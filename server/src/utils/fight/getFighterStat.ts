@@ -1,9 +1,35 @@
 import {
   BASE_FIGHTER_STATS, FighterStat,
-  FightStat, getSkillScaledStat, getWeaponScaledStat, WeaponType,
+  FightStat, getSkillScaledStat, getWeaponScaledStat,
+  getPantheonWeaponRarityId,
+  scalePantheonWeaponStatModifier,
+  WeaponType,
 } from '@labrute/core';
 import { SkillName } from '@labrute/prisma';
 import { DetailedFighter } from './generateFight.js';
+
+const getPantheonWeaponStat = (
+  chaos: boolean,
+  fighter: DetailedFighter,
+  stat: FighterStat,
+  precision?: number,
+): number => {
+  if (!fighter.activeWeapon) {
+    return 0;
+  }
+
+  const raw = getWeaponScaledStat(chaos, fighter.activeWeapon, stat, precision);
+
+  // Only scale negative weapon penalties in Pantheon Combat 2.0 (preserving legacy hashes).
+  if (!fighter.pantheonWeaponItems || stat === 'tempo') {
+    return raw;
+  }
+
+  const meta = fighter.pantheonWeaponItems[fighter.activeWeapon.name];
+  const rarity = meta?.rarity ?? getPantheonWeaponRarityId(fighter.activeWeapon.name);
+
+  return scalePantheonWeaponStatModifier(raw, rarity);
+};
 
 export const getFighterStat = (
   chaos: boolean,
@@ -18,7 +44,7 @@ export const getFighterStat = (
     }
 
     if (fighter.activeWeapon) {
-      const weaponStat = getWeaponScaledStat(chaos, fighter.activeWeapon, stat);
+      const weaponStat = getPantheonWeaponStat(chaos, fighter, stat);
 
       // BODYBUILDER
       if (fighter.bodybuilder && fighter.activeWeapon.types.includes(WeaponType.HEAVY)) {
@@ -45,7 +71,7 @@ export const getFighterStat = (
 
   if (onlyStat !== 'fighter') {
     if (fighter.activeWeapon) {
-      total += getWeaponScaledStat(chaos, fighter.activeWeapon, stat, 2);
+      total += getPantheonWeaponStat(chaos, fighter, stat, 2);
     } else if (stat !== FightStat.CRITICAL_DAMAGE && stat !== FightStat.CRITICAL_CHANCE) {
       // Ignore crit stats are they are already handled in getFighters
       let baseStat = 0;

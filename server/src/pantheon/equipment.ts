@@ -1,5 +1,6 @@
 import {
   BruteEquipmentItemDTO,
+  canBruteEquipRarity,
   ExpectedError,
   getEquipmentTemplateByKey,
   InvalidAPIUseError,
@@ -10,7 +11,7 @@ import {
   parseEquipmentBonusStats,
 } from '@labrute/core';
 import {
-  EquipmentSlot, PrismaClient,
+  EquipmentSlot, ItemRarity, PrismaClient,
 } from '@labrute/prisma';
 import type { Request, Response } from 'express';
 import { auth } from '../utils/auth.js';
@@ -28,6 +29,7 @@ const isEquipmentSlot = (value: unknown): value is EquipmentSlot => (
 export const toEquipmentStatInputs = (
   rows: readonly {
     templateKey: string;
+    rarity?: ItemRarity;
     equipped: boolean;
     bonusStats: unknown;
   }[] | undefined,
@@ -38,6 +40,7 @@ export const toEquipmentStatInputs = (
 
   return rows.map((row) => ({
     equipped: row.equipped,
+    rarity: row.rarity,
     stats: parseEquipmentBonusStats(row.templateKey, row.bonusStats),
   }));
 };
@@ -152,7 +155,12 @@ export const PantheonEquipment = {
       }
 
       await prisma.$transaction(async (tx) => {
-        const brute = await lock.OwnedBrute(tx, authed.id, bruteName, ['level']);
+        const brute = await lock.OwnedBrute(
+          tx,
+          authed.id,
+          bruteName,
+          ['level', 'isGodState', 'isFallenGod'],
+        );
 
         if (!brute) {
           throw new NotFoundError(translate('bruteNotFound', authed));
@@ -168,11 +176,23 @@ export const PantheonEquipment = {
             select: {
               id: true,
               templateKey: true,
+              rarity: true,
             },
           });
 
           if (!item || !getEquipmentTemplateByKey(item.templateKey)) {
             throw new NotFoundError('Equipment item not found for this slot');
+          }
+
+          const lockCheck = canBruteEquipRarity(item.rarity, brute);
+
+          if (!lockCheck.allowed) {
+            throw new InvalidAPIUseError(
+              authed,
+              lockCheck.requiresGodState
+                ? 'Requires active God State to equip Mythic gear'
+                : `Requires level ${lockCheck.requiredLevel} to equip this rarity`,
+            );
           }
         }
 

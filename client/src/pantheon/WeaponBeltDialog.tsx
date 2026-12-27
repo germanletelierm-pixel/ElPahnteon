@@ -1,14 +1,17 @@
 import {
+  canBruteEquipRarity,
+  getPantheonWeaponRarity,
   normalizePantheonWeaponBelt,
   PANTHEON_MAX_BELT_WEAPONS,
 } from '@labrute/core';
 import { WeaponName } from '@labrute/prisma';
 import {
-  Add, ArrowDownward, ArrowUpward, Close, DragIndicator, Hardware, RestartAlt,
+  Add, ArrowDownward, ArrowUpward, Close, DragIndicator, Hardware, Lock, RestartAlt,
 } from '@mui/icons-material';
 import {
   Box,
   Button,
+  Chip,
   Dialog,
   DialogActions,
   DialogContent,
@@ -20,6 +23,7 @@ import {
 import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useAlert } from '../hooks/useAlert';
+import { useBrute } from '../hooks/useBrute';
 import { useServer } from '../hooks/useServer';
 import { catchError } from '../utils/catchError';
 import { PANTHEON_COLORS, PANTHEON_UI } from './pantheonUiTheme';
@@ -44,8 +48,29 @@ export const WeaponBeltDialog = ({
   const { t } = useTranslation();
   const Alert = useAlert();
   const Server = useServer();
+  const { brute } = useBrute();
 
   const [draftBelt, setDraftBelt] = useState<WeaponName[]>([]);
+
+  const getWeaponLock = (weapon: WeaponName) => {
+    const itemMeta = brute?.weaponItems?.find((entry) => entry.weapon === weapon);
+    const rarity = getPantheonWeaponRarity(weapon, itemMeta?.rarity);
+
+    if (!brute) {
+      return {
+        rarity,
+        allowed: true,
+        requiredLevel: 1,
+        requiresGodState: false,
+      };
+    }
+
+    return {
+      rarity,
+      ...canBruteEquipRarity(rarity.id, brute),
+    };
+  };
+
   const [dragIndex, setDragIndex] = useState<number | null>(null);
   const [dragOverIndex, setDragOverIndex] = useState<number | null>(null);
   const [saving, setSaving] = useState(false);
@@ -125,7 +150,9 @@ export const WeaponBeltDialog = ({
   };
 
   const autoFill = () => {
-    setDraftBelt(ownedWeapons.slice(0, PANTHEON_MAX_BELT_WEAPONS));
+    const eligible = ownedWeapons.filter((w) => getWeaponLock(w).allowed);
+
+    setDraftBelt(eligible.slice(0, PANTHEON_MAX_BELT_WEAPONS));
   };
 
   const handleSave = async () => {
@@ -462,65 +489,92 @@ export const WeaponBeltDialog = ({
                   pr: 0.5,
                 }}
               >
-                {availableWeapons.map((weapon) => (
-                  <Box
-                    key={weapon}
-                    sx={{
-                      ...PANTHEON_UI.cardEquipped,
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'space-between',
-                      gap: 1,
-                      px: 1.25,
-                      py: 0.75,
-                    }}
-                  >
-                    <Box sx={{
-                      display: 'flex',
-                      alignItems: 'center',
-                      gap: 1,
-                      minWidth: 0,
-                    }}>
-                      <Box
-                        component="img"
-                        src={`/images/weapons/${weapon}.png`}
-                        alt={weapon}
-                        sx={{
-                          width: 36,
-                          height: 36,
-                          objectFit: 'contain',
-                          flexShrink: 0,
-                          filter: 'drop-shadow(1px 1px 0 rgba(43, 24, 14, 0.35))',
-                        }}
-                      />
-                      <Typography
-                        noWrap
-                        sx={{
-                          color: PANTHEON_COLORS.textPrimary,
-                          fontWeight: 700,
-                          fontSize: 14,
-                        }}
-                      >
-                        {t(weapon)}
-                      </Typography>
-                    </Box>
-                    <Button
-                      size="small"
-                      startIcon={<Add />}
-                      disabled={isFull}
-                      onClick={() => addItem(weapon)}
+                {availableWeapons.map((weapon) => {
+                  const lockInfo = getWeaponLock(weapon);
+
+                  return (
+                    <Box
+                      key={weapon}
                       sx={{
-                        ...PANTHEON_UI.primaryOrangeBtn,
+                        ...PANTHEON_UI.cardEquipped,
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'space-between',
+                        gap: 1,
                         px: 1.25,
-                        py: 0.25,
-                        fontSize: 12,
-                        flexShrink: 0,
+                        py: 0.75,
+                        opacity: lockInfo.allowed ? 1 : 0.78,
                       }}
                     >
-                      {t('pantheon.weaponBeltEquip')}
-                    </Button>
-                  </Box>
-                ))}
+                      <Box sx={{
+                        display: 'flex',
+                        alignItems: 'center',
+                        gap: 1,
+                        minWidth: 0,
+                      }}>
+                        <Box
+                          component="img"
+                          src={`/images/weapons/${weapon}.png`}
+                          alt={weapon}
+                          sx={{
+                            width: 36,
+                            height: 36,
+                            objectFit: 'contain',
+                            flexShrink: 0,
+                            filter: 'drop-shadow(1px 1px 0 rgba(43, 24, 14, 0.35))',
+                          }}
+                        />
+                        <Box sx={{ minWidth: 0 }}>
+                          <Typography
+                            noWrap
+                            sx={{
+                              color: PANTHEON_COLORS.textPrimary,
+                              fontWeight: 700,
+                              fontSize: 14,
+                            }}
+                          >
+                            {t(weapon)}
+                          </Typography>
+                          {!lockInfo.allowed && (
+                            <Chip
+                              size="small"
+                              icon={<Lock sx={{
+                                fontSize: '12px !important',
+                                color: '#7F1D1D !important',
+                              }} />}
+                              label={lockInfo.requiresGodState
+                                ? t('pantheon.rarityLock.godState')
+                                : t('pantheon.rarityLock.level', { level: lockInfo.requiredLevel })}
+                              sx={{
+                                height: 18,
+                                fontSize: 10,
+                                fontWeight: 800,
+                                bgcolor: '#FEE2E2',
+                                color: '#7F1D1D',
+                                border: '1px solid #DC2626',
+                              }}
+                            />
+                          )}
+                        </Box>
+                      </Box>
+                      <Button
+                        size="small"
+                        startIcon={lockInfo.allowed ? <Add /> : <Lock />}
+                        disabled={isFull || !lockInfo.allowed}
+                        onClick={() => addItem(weapon)}
+                        sx={{
+                          ...PANTHEON_UI.primaryOrangeBtn,
+                          px: 1.25,
+                          py: 0.25,
+                          fontSize: 12,
+                          flexShrink: 0,
+                        }}
+                      >
+                        {t('pantheon.weaponBeltEquip')}
+                      </Button>
+                    </Box>
+                  );
+                })}
               </Stack>
             )}
           </Grid>

@@ -210,8 +210,20 @@ test('F4-6: 5 official rarities & +1..+10 forging scale weapon damage strictly u
     });
 
     const opp = baseFighter(undefined);
-    const attackerNormal = baseFighter({ sword: { rarity: 'normal', forgeLevel: 0 } });
-    const attackerMythic10 = baseFighter({ sword: { rarity: 'mythic', forgeLevel: 10 } });
+
+    const attackerNormal = baseFighter({
+      sword: {
+        rarity: 'normal',
+        forgeLevel: 0,
+      },
+    });
+
+    const attackerMythic10 = baseFighter({
+      sword: {
+        rarity: 'mythic',
+        forgeLevel: 10,
+      },
+    });
 
     // Legacy mode (pantheonEnabled = false) MUST ignore rarity/forge completely.
     const legacyNormal = getDamage(false, attackerNormal, opp, undefined, false).damage;
@@ -283,7 +295,10 @@ test('F4-6 & F4-7 DB: forge +1..+10 ledger/protection and 3-slot equipment stats
   const f1 = await callHandler(
     PantheonForging.forge(db),
     makeReq({
-      params: { name: bruteName, weapon: WeaponName.sword },
+      params: {
+        name: bruteName,
+        weapon: WeaponName.sword,
+      },
       body: { protectWithDiamonds: false },
       session,
     }),
@@ -296,7 +311,12 @@ test('F4-6 & F4-7 DB: forge +1..+10 ledger/protection and 3-slot equipment stats
 
   // Force failure on +5 -> +6 without protection -> downgrades to +4.
   await db.bruteWeaponItem.update({
-    where: { bruteId_weapon: { bruteId, weapon: WeaponName.sword } },
+    where: {
+      bruteId_weapon: {
+        bruteId,
+        weapon: WeaponName.sword,
+      },
+    },
     data: { forgeLevel: 5 },
   });
 
@@ -308,7 +328,10 @@ test('F4-6 & F4-7 DB: forge +1..+10 ledger/protection and 3-slot equipment stats
     const failUnprotected = await callHandler(
       PantheonForging.forge(db),
       makeReq({
-        params: { name: bruteName, weapon: WeaponName.sword },
+        params: {
+          name: bruteName,
+          weapon: WeaponName.sword,
+        },
         body: { protectWithDiamonds: false },
         session,
       }),
@@ -321,14 +344,22 @@ test('F4-6 & F4-7 DB: forge +1..+10 ledger/protection and 3-slot equipment stats
 
     // Force failure on +5 -> +6 WITH Diamond protection -> stays at +5, deducts 15 Diamonds.
     await db.bruteWeaponItem.update({
-      where: { bruteId_weapon: { bruteId, weapon: WeaponName.sword } },
+      where: {
+        bruteId_weapon: {
+          bruteId,
+          weapon: WeaponName.sword,
+        },
+      },
       data: { forgeLevel: 5 },
     });
 
     const failProtected = await callHandler(
       PantheonForging.forge(db),
       makeReq({
-        params: { name: bruteName, weapon: WeaponName.sword },
+        params: {
+          name: bruteName,
+          weapon: WeaponName.sword,
+        },
         body: { protectWithDiamonds: true },
         session,
       }),
@@ -365,10 +396,34 @@ test('F4-6 & F4-7 DB: forge +1..+10 ledger/protection and 3-slot equipment stats
     },
   });
 
+  // VP-3: Lv. 100 brute can hold Legendary gear in inventory, but cannot equip it yet (HTTP 400).
+  const lockedEqRes = await callHandler(
+    PantheonEquipment.equipSlot(db),
+    makeReq({
+      params: {
+        name: bruteName,
+        slot: EquipmentSlot.armor,
+      },
+      body: { itemId: armorB.id },
+      session,
+    }),
+  );
+
+  assert.equal(lockedEqRes.statusCode, 400);
+
+  // Advance brute to Lv. 500 so Legendary equipment unlocks cleanly.
+  await db.brute.update({
+    where: { id: bruteId },
+    data: { level: 500 },
+  });
+
   const eqRes = await callHandler(
     PantheonEquipment.equipSlot(db),
     makeReq({
-      params: { name: bruteName, slot: EquipmentSlot.armor },
+      params: {
+        name: bruteName,
+        slot: EquipmentSlot.armor,
+      },
       body: { itemId: armorB.id },
       session,
     }),
@@ -377,7 +432,10 @@ test('F4-6 & F4-7 DB: forge +1..+10 ledger/protection and 3-slot equipment stats
   assert.equal(eqRes.statusCode, 200);
 
   const dbArmors = await db.bruteEquipmentItem.findMany({
-    where: { bruteId, slot: EquipmentSlot.armor },
+    where: {
+      bruteId,
+      slot: EquipmentSlot.armor,
+    },
   });
 
   assert.equal(dbArmors.find((a) => a.id === armorA.id).equipped, false);
@@ -397,8 +455,20 @@ test('F4-6 & F4-7 DB: forge +1..+10 ledger/protection and 3-slot equipment stats
   assert.equal(calculated.hpValue, 1060);
 
   const fighters = getFighters({
-    team1: { brutes: [calculated], backups: [], bosses: [] },
-    team2: { brutes: [getCalculatedBrute({ ...rawBrute, id: 'opp', equipmentItems: [] }, {})], backups: [], bosses: [] },
+    team1: {
+      brutes: [calculated],
+      backups: [],
+      bosses: [],
+    },
+    team2: {
+      brutes: [getCalculatedBrute({
+        ...rawBrute,
+        id: 'opp',
+        equipmentItems: [],
+      }, {})],
+      backups: [],
+      bosses: [],
+    },
     modifiers: {},
     pantheon: {
       enabled: true,

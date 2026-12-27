@@ -1,9 +1,13 @@
 import {
   BARE_HANDS_DAMAGE,
   BASE_FIGHTER_STATS,
+  canBruteEquipRarity,
+  formatWeaponRarityPassiveLines,
   getPantheonWeaponRarity,
   getScaledWeaponBaseDamage,
+  getWeaponRarityPassiveBonuses,
   getWeaponScaledStat,
+  scalePantheonWeaponStatModifier,
   Weapon,
 } from '@labrute/core';
 import {
@@ -67,25 +71,52 @@ export const WeaponTooltip = ({
     return getScaledWeaponBaseDamage(raw, weaponItemMeta.rarity, weaponItemMeta.forgeLevel);
   }, [chaos, tieredWeapon, weapon, weaponItemMeta]);
 
+  const rarity = useMemo(() => (weapon
+    ? getPantheonWeaponRarity(weapon.name, weaponItemMeta?.rarity)
+    : null), [weapon, weaponItemMeta?.rarity]);
+
   const evasionPct = useMemo(() => {
     const raw = tieredWeapon
       ? getWeaponScaledStat(chaos, tieredWeapon, 'evasion', 2)
       : BASE_FIGHTER_STATS.evasion;
 
-    return Math.round(raw * 100);
-  }, [chaos, tieredWeapon]);
+    const scaled = rarity ? scalePantheonWeaponStatModifier(raw, rarity.id) : raw;
+
+    return Math.round(scaled * 100);
+  }, [chaos, rarity, tieredWeapon]);
 
   const blockPct = useMemo(() => {
     const raw = tieredWeapon
       ? getWeaponScaledStat(chaos, tieredWeapon, 'block', 2)
       : BASE_FIGHTER_STATS.block;
 
-    return Math.round(raw * 100);
-  }, [chaos, tieredWeapon]);
+    const scaled = rarity ? scalePantheonWeaponStatModifier(raw, rarity.id) : raw;
 
-  const rarity = useMemo(() => (weapon
-    ? getPantheonWeaponRarity(weapon.name, weaponItemMeta?.rarity)
-    : null), [weapon, weaponItemMeta?.rarity]);
+    return Math.round(scaled * 100);
+  }, [chaos, rarity, tieredWeapon]);
+
+  const passiveLines = useMemo(() => {
+    if (!weapon || !rarity) {
+      return [];
+    }
+
+    return formatWeaponRarityPassiveLines(
+      getWeaponRarityPassiveBonuses(weapon.name, rarity.id),
+      localeKey,
+    );
+  }, [localeKey, rarity, weapon]);
+
+  const equipCheck = useMemo(() => {
+    if (!rarity || !brute) {
+      return {
+        allowed: true,
+        requiredLevel: 1,
+        requiresGodState: false,
+      };
+    }
+
+    return canBruteEquipRarity(rarity.id, brute);
+  }, [brute, rarity]);
 
   return (
     <Tooltip
@@ -124,7 +155,68 @@ export const WeaponTooltip = ({
                     : ''}`
                   : t('bareHands')}
               </Text>
-              {ascended && (
+              {passiveLines.length > 0 && (
+            <Box sx={{
+              mt: 0.65,
+              px: 0.75,
+              py: 0.45,
+              borderRadius: 1,
+              bgcolor: '#FBF1D6',
+              border: `1px solid ${rarity?.border ?? '#8C6239'}`,
+              textAlign: 'center',
+            }}>
+              {passiveLines.map((line) => (
+                <Text
+                  key={line}
+                  sx={{
+                    display: 'block',
+                    fontSize: 10.5,
+                    fontWeight: 800,
+                    color: rarity?.text ?? '#2B180E',
+                  }}
+                >
+                  {`✦ ${line}`}
+                </Text>
+              ))}
+            </Box>
+              )}
+
+          {rarity && rarity.penaltyMultiplier === 0 && (
+            <Text sx={{
+              display: 'block',
+              color: '#14532D',
+              fontSize: 10,
+              fontWeight: 800,
+              pt: 0.45,
+              textAlign: 'center',
+            }}>
+              {t('pantheon.weaponStat.noPenalties')}
+            </Text>
+          )}
+
+          {!equipCheck.allowed && (
+            <Box sx={{
+              mt: 0.5,
+              px: 0.75,
+              py: 0.35,
+              borderRadius: 1,
+              bgcolor: '#FEE2E2',
+              border: '1px solid #DC2626',
+              textAlign: 'center',
+            }}>
+              <Text sx={{
+                fontSize: 10.5,
+                fontWeight: 900,
+                color: '#7F1D1D',
+              }}>
+                {equipCheck.requiresGodState
+                  ? t('pantheon.rarityLock.godState')
+                  : t('pantheon.rarityLock.level', { level: equipCheck.requiredLevel })}
+              </Text>
+            </Box>
+          )}
+
+          {ascended && (
                 <Box
                   component="img"
                   src="/images/ear.gif"
@@ -133,7 +225,7 @@ export const WeaponTooltip = ({
                     height: 16,
                   }}
                 />
-              )}
+          )}
             </Box>
             {rarity && (
               <Chip
@@ -254,6 +346,67 @@ export const WeaponTooltip = ({
               </Text>
             </Box>
           </Box>
+
+          {passiveLines.length > 0 && (
+            <Box sx={{
+              mt: 0.65,
+              px: 0.75,
+              py: 0.45,
+              borderRadius: 1,
+              bgcolor: '#FBF1D6',
+              border: `1px solid ${rarity?.border ?? '#8C6239'}`,
+              textAlign: 'center',
+            }}>
+              {passiveLines.map((line) => (
+                <Text
+                  key={line}
+                  sx={{
+                    display: 'block',
+                    fontSize: 10.5,
+                    fontWeight: 800,
+                    color: rarity?.text ?? '#2B180E',
+                  }}
+                >
+                  {`✦ ${line}`}
+                </Text>
+              ))}
+            </Box>
+          )}
+
+          {rarity && rarity.penaltyMultiplier === 0 && (
+            <Text sx={{
+              display: 'block',
+              color: '#14532D',
+              fontSize: 10,
+              fontWeight: 800,
+              pt: 0.45,
+              textAlign: 'center',
+            }}>
+              {t('pantheon.weaponStat.noPenalties')}
+            </Text>
+          )}
+
+          {!equipCheck.allowed && (
+            <Box sx={{
+              mt: 0.5,
+              px: 0.75,
+              py: 0.35,
+              borderRadius: 1,
+              bgcolor: '#FEE2E2',
+              border: '1px solid #DC2626',
+              textAlign: 'center',
+            }}>
+              <Text sx={{
+                fontSize: 10.5,
+                fontWeight: 900,
+                color: '#7F1D1D',
+              }}>
+                {equipCheck.requiresGodState
+                  ? t('pantheon.rarityLock.godState')
+                  : t('pantheon.rarityLock.level', { level: equipCheck.requiredLevel })}
+              </Text>
+            </Box>
+          )}
 
           {ascended && (
             <Text sx={{

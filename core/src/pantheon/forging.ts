@@ -19,6 +19,14 @@ export type PantheonItemRarityDefinition = {
   id: ItemRarity;
   order: number;
   damageBonusPct: number;
+  minLevel: number;
+  requiresGodState: boolean;
+  /** Multiplier applied to negative weapon stat penalties (1.0 = full, 0 = none). */
+  penaltyMultiplier: number;
+  /** Number of deterministic passive stat bonuses granted by this rarity tier. */
+  passiveBonusCount: number;
+  /** Percentage value of each passive bonus granted by this rarity tier. */
+  passiveBonusPct: number;
   label: PantheonLocalizedText;
   color: string;
   bg: string;
@@ -27,14 +35,23 @@ export type PantheonItemRarityDefinition = {
 };
 
 /**
- * Official Phase 4 5-tier rarity palette & damage scaling:
- * Normal (Green) +0% · Rare (Blue) +8% · Epic (Purple) +16% · Legendary (Yellow) +26% · Mythic (Red) +38%.
+ * Official 5-tier rarity scale with equip locks, penalty reduction, and passive bonuses:
+ * - Normal (Green): Lv 1, +0%, 100% penalties
+ * - Rare (Blue): Lv 50, +8%, -25% penalties
+ * - Epic (Purple): Lv 250, +16%, -50% penalties, 1 passive +1%
+ * - Legendary (Yellow): Lv 500, +26%, 0 penalties, 1 passive +2%
+ * - Mythic (Red): God State, +38%, 0 penalties, 2 passives +3%
  */
 export const PANTHEON_ITEM_RARITIES: Record<ItemRarity, PantheonItemRarityDefinition> = {
   normal: {
     id: 'normal',
     order: 1,
     damageBonusPct: 0,
+    minLevel: 1,
+    requiresGodState: false,
+    penaltyMultiplier: 1,
+    passiveBonusCount: 0,
+    passiveBonusPct: 0,
     label: {
       es: 'Normal',
       en: 'Normal',
@@ -48,6 +65,11 @@ export const PANTHEON_ITEM_RARITIES: Record<ItemRarity, PantheonItemRarityDefini
     id: 'rare',
     order: 2,
     damageBonusPct: 8,
+    minLevel: 50,
+    requiresGodState: false,
+    penaltyMultiplier: 0.75,
+    passiveBonusCount: 0,
+    passiveBonusPct: 0,
     label: {
       es: 'Raro',
       en: 'Rare',
@@ -61,6 +83,11 @@ export const PANTHEON_ITEM_RARITIES: Record<ItemRarity, PantheonItemRarityDefini
     id: 'epic',
     order: 3,
     damageBonusPct: 16,
+    minLevel: 250,
+    requiresGodState: false,
+    penaltyMultiplier: 0.5,
+    passiveBonusCount: 1,
+    passiveBonusPct: 1,
     label: {
       es: 'Épico',
       en: 'Epic',
@@ -74,6 +101,11 @@ export const PANTHEON_ITEM_RARITIES: Record<ItemRarity, PantheonItemRarityDefini
     id: 'legendary',
     order: 4,
     damageBonusPct: 26,
+    minLevel: 500,
+    requiresGodState: false,
+    penaltyMultiplier: 0,
+    passiveBonusCount: 1,
+    passiveBonusPct: 2,
     label: {
       es: 'Legendario',
       en: 'Legendary',
@@ -87,6 +119,11 @@ export const PANTHEON_ITEM_RARITIES: Record<ItemRarity, PantheonItemRarityDefini
     id: 'mythic',
     order: 5,
     damageBonusPct: 38,
+    minLevel: 1000,
+    requiresGodState: true,
+    penaltyMultiplier: 0,
+    passiveBonusCount: 2,
+    passiveBonusPct: 3,
     label: {
       es: 'Mítico',
       en: 'Mythic',
@@ -96,6 +133,168 @@ export const PANTHEON_ITEM_RARITIES: Record<ItemRarity, PantheonItemRarityDefini
     border: '#EF4444',
     text: '#7F1D1D',
   },
+};
+
+export type PantheonRarityLockSubject = {
+  level: number;
+  isGodState?: boolean | null;
+  isFallenGod?: boolean | null;
+};
+
+export type PantheonRarityEquipCheck = {
+  allowed: boolean;
+  requiredLevel: number;
+  requiresGodState: boolean;
+};
+
+export const canBruteEquipRarity = (
+  rarity: ItemRarity | null | undefined,
+  brute: PantheonRarityLockSubject,
+): PantheonRarityEquipCheck => {
+  const safeRarity: ItemRarity = rarity && rarity in PANTHEON_ITEM_RARITIES
+    ? rarity
+    : 'normal';
+
+  const def = PANTHEON_ITEM_RARITIES[safeRarity];
+
+  if (def.requiresGodState) {
+    return {
+      allowed: Boolean(brute.isGodState && !brute.isFallenGod),
+      requiredLevel: def.minLevel,
+      requiresGodState: true,
+    };
+  }
+
+  return {
+    allowed: brute.level >= def.minLevel,
+    requiredLevel: def.minLevel,
+    requiresGodState: false,
+  };
+};
+
+/**
+ * Scales negative weapon modifiers by rarity penalty multiplier.
+ * Positive bonuses are never reduced.
+ */
+export const scalePantheonWeaponStatModifier = (
+  rawValue: number,
+  rarity: ItemRarity | null | undefined,
+): number => {
+  if (rawValue >= 0) {
+    return rawValue;
+  }
+
+  const safeRarity: ItemRarity = rarity && rarity in PANTHEON_ITEM_RARITIES
+    ? rarity
+    : 'normal';
+
+  const mult = PANTHEON_ITEM_RARITIES[safeRarity].penaltyMultiplier;
+
+  if (mult <= 0) {
+    return 0;
+  }
+
+  return Number((rawValue * mult).toFixed(4));
+};
+
+export type PantheonWeaponPassiveBonusKey =
+  | 'hpPct'
+  | 'strengthPct'
+  | 'agilityPct'
+  | 'armorPct'
+  | 'healingPct';
+
+const PASSIVE_BONUS_POOL: readonly PantheonWeaponPassiveBonusKey[] = [
+  'hpPct',
+  'strengthPct',
+  'agilityPct',
+  'armorPct',
+  'healingPct',
+] as const;
+
+const PASSIVE_BONUS_LABELS: Record<PantheonWeaponPassiveBonusKey, PantheonLocalizedText> = {
+  hpPct: {
+    es: 'Vida',
+    en: 'HP',
+  },
+  strengthPct: {
+    es: 'Fuerza',
+    en: 'Strength',
+  },
+  agilityPct: {
+    es: 'Agilidad',
+    en: 'Agility',
+  },
+  armorPct: {
+    es: 'Armadura',
+    en: 'Armor',
+  },
+  healingPct: {
+    es: 'Curación',
+    en: 'Healing',
+  },
+};
+
+const hashKey = (key: string): number => {
+  let hash = 2166136261;
+
+  for (let i = 0; i < key.length; i += 1) {
+    hash ^= key.charCodeAt(i);
+    hash = Math.imul(hash, 16777619);
+  }
+
+  return Math.abs(hash >>> 0);
+};
+
+export const getItemRarityPassiveBonuses = (
+  itemKey: string,
+  rarity: ItemRarity | null | undefined,
+): Partial<Record<PantheonWeaponPassiveBonusKey, number>> => {
+  const safeRarity: ItemRarity = rarity && rarity in PANTHEON_ITEM_RARITIES
+    ? rarity
+    : 'normal';
+
+  const def = PANTHEON_ITEM_RARITIES[safeRarity];
+
+  if (def.passiveBonusCount <= 0 || def.passiveBonusPct <= 0) {
+    return {};
+  }
+
+  const baseIdx = hashKey(itemKey) % PASSIVE_BONUS_POOL.length;
+  const result: Partial<Record<PantheonWeaponPassiveBonusKey, number>> = {};
+
+  for (let i = 0; i < def.passiveBonusCount; i += 1) {
+    const pickIdx = (baseIdx + (i * 2)) % PASSIVE_BONUS_POOL.length;
+    const key = PASSIVE_BONUS_POOL[pickIdx] as PantheonWeaponPassiveBonusKey;
+
+    result[key] = def.passiveBonusPct;
+  }
+
+  return result;
+};
+
+export const getWeaponRarityPassiveBonuses = (
+  weaponName: WeaponName,
+  rarity: ItemRarity | null | undefined,
+): Partial<Record<PantheonWeaponPassiveBonusKey, number>> => (
+  getItemRarityPassiveBonuses(`weapon:${weaponName}`, rarity)
+);
+
+export const formatWeaponRarityPassiveLines = (
+  bonuses: Partial<Record<PantheonWeaponPassiveBonusKey, number>>,
+  locale: 'es' | 'en',
+): string[] => {
+  const lines: string[] = [];
+
+  for (const key of PASSIVE_BONUS_POOL) {
+    const value = bonuses[key];
+
+    if (value && value > 0) {
+      lines.push(`+${value}% ${PASSIVE_BONUS_LABELS[key][locale]}`);
+    }
+  }
+
+  return lines;
 };
 
 export type PantheonForgeStepDefinition = {

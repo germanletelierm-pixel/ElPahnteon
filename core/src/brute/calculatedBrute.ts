@@ -7,10 +7,15 @@ import {
 import {
   type BruteGodProgressDTO,
   type BruteSkillProgressDTO,
+  type BruteWeaponItemDTO,
+  canBruteEquipRarity,
   clampSkillLevel,
   computePantheonBruteStats,
+  getPantheonWeaponRarityId,
+  normalizePantheonWeaponBelt,
   type PantheonBaseStatsSnapshot,
   type PantheonEquipmentStatInput,
+  type PantheonWeaponPassiveInput,
 } from '../pantheon/index.js';
 import { getTempWeapon } from './getTempWeapon.js';
 import { getTempSkill } from './getTempSkill.js';
@@ -184,7 +189,33 @@ export const getCalculatedBrute = <T extends Pick<Brute, 'id' | 'weapons' | 'ski
     supremeSkill?: string | null;
     equippedTitle?: string | null;
     equipmentItems?: readonly PantheonEquipmentStatInput[] | null;
+    weaponBelt?: readonly WeaponName[] | null;
+    weaponItems?: readonly BruteWeaponItemDTO[] | null;
   };
+
+  const lockSubject = {
+    level: calculatedBrute.level,
+    isGodState: pantheonBrute.isGodState,
+    isFallenGod: pantheonBrute.isFallenGod,
+  };
+
+  const weaponRarityMap = new Map<WeaponName, BruteWeaponItemDTO['rarity']>(
+    (pantheonBrute.weaponItems ?? []).map((entry) => [entry.weapon, entry.rarity]),
+  );
+
+  const ownedWeaponsList = brute.weapons.filter((w) => (
+    canBruteEquipRarity(weaponRarityMap.get(w) ?? getPantheonWeaponRarityId(w), lockSubject).allowed
+  ));
+
+  const effectiveBelt = normalizePantheonWeaponBelt(
+    ownedWeaponsList,
+    pantheonBrute.weaponBelt ?? undefined,
+  );
+
+  const weaponBeltItems: PantheonWeaponPassiveInput[] = effectiveBelt.map((weapon) => ({
+    weapon,
+    rarity: weaponRarityMap.get(weapon) ?? getPantheonWeaponRarityId(weapon),
+  }));
 
   const baseSnapshot: PantheonBaseStatsSnapshot = {
     hpValue: calculatedBrute.hpValue,
@@ -202,6 +233,8 @@ export const getCalculatedBrute = <T extends Pick<Brute, 'id' | 'weapons' | 'ski
     supremeSkill: pantheonBrute.supremeSkill,
     equippedTitle: pantheonBrute.equippedTitle,
     equipmentItems: pantheonBrute.equipmentItems,
+    level: calculatedBrute.level,
+    weaponBeltItems,
   });
 
   if (computed.hasPantheonBonuses) {

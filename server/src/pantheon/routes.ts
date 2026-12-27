@@ -1,8 +1,10 @@
 import {
   BrutePetProgress,
+  canBruteEquipRarity,
   clampPetLevel,
   getCalculatedBrute,
   getPantheonRankedDivision,
+  getPantheonWeaponRarityId,
   InvalidAPIUseError,
   NotFoundError,
   PANTHEON_FIGHT_COOLDOWN_MS,
@@ -342,7 +344,7 @@ export const initPantheonRoutes = (
             tx,
             user.id,
             bruteName,
-            ['weapons', 'weaponBelt'],
+            ['weapons', 'weaponBelt', 'level', 'isGodState', 'isFallenGod'],
           );
 
           if (!lockedBrute) {
@@ -353,6 +355,37 @@ export const initPantheonRoutes = (
           const normalizedBelt = parsedBelt.length === 0
             ? []
             : normalizeWeaponBelt(lockedBrute.weapons, parsedBelt);
+
+          if (normalizedBelt.length > 0) {
+            const itemRows = await tx.bruteWeaponItem.findMany({
+              where: {
+                bruteId: lockedBrute.id,
+                weapon: { in: normalizedBelt },
+              },
+              select: {
+                weapon: true,
+                rarity: true,
+              },
+            });
+
+            const rarityByWeapon = new Map(itemRows.map((row) => [row.weapon, row.rarity]));
+
+            for (const weaponName of normalizedBelt) {
+              const effectiveRarity = rarityByWeapon.get(weaponName)
+                ?? getPantheonWeaponRarityId(weaponName);
+
+              const check = canBruteEquipRarity(effectiveRarity, lockedBrute);
+
+              if (!check.allowed) {
+                throw new InvalidAPIUseError(
+                  user,
+                  check.requiresGodState
+                    ? `Weapon ${weaponName} requires active God State`
+                    : `Weapon ${weaponName} requires level ${check.requiredLevel}`,
+                );
+              }
+            }
+          }
 
           await traced('pantheon.weaponBelt.update', () => tx.brute.update({
             where: { id: lockedBrute.id },

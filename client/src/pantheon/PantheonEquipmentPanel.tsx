@@ -1,5 +1,6 @@
 import {
   BruteEquipmentItemDTO,
+  canBruteEquipRarity,
   formatEquipmentStatLines,
   getEquipmentTemplateByKey,
   PANTHEON_CRAFTING_MATERIALS,
@@ -9,7 +10,7 @@ import {
 } from '@labrute/core';
 import type { EquipmentSlot } from '@labrute/prisma';
 import {
-  AutoAwesome, CheckCircle, Diamond, Inventory2, Shield,
+  AutoAwesome, CheckCircle, Diamond, Inventory2, Lock, Shield,
 } from '@mui/icons-material';
 import {
   Box, Chip, CircularProgress, Stack, Typography,
@@ -19,6 +20,7 @@ import React, {
 } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useAlert } from '../hooks/useAlert';
+import { useBrute } from '../hooks/useBrute';
 import { useServer } from '../hooks/useServer';
 import { catchError } from '../utils/catchError';
 import { BrutePlaqueButton } from './BrutePlaqueButton';
@@ -52,6 +54,7 @@ export const PantheonEquipmentPanel = ({
   const { t } = useTranslation();
   const Server = useServer();
   const Alert = useAlert();
+  const { brute } = useBrute();
 
   const [items, setItems] = useState<BruteEquipmentItemDTO[]>([]);
   const [materials, setMaterials] = useState<UserCraftingMaterialDTO[]>([]);
@@ -270,6 +273,14 @@ export const PantheonEquipmentPanel = ({
                 const tpl = getEquipmentTemplateByKey(spare.templateKey);
                 const rarity = PANTHEON_ITEM_RARITIES[spare.rarity];
 
+                const lockCheck = brute
+                  ? canBruteEquipRarity(spare.rarity, brute)
+                  : {
+                    allowed: true,
+                    requiredLevel: 1,
+                    requiresGodState: false,
+                  };
+
                 return (
                   <Box
                     key={spare.id}
@@ -282,6 +293,7 @@ export const PantheonEquipmentPanel = ({
                       justifyContent: 'space-between',
                       alignItems: 'center',
                       gap: 1,
+                      opacity: lockCheck.allowed ? 1 : 0.78,
                     }}
                   >
                     <Box sx={{ minWidth: 0 }}>
@@ -299,12 +311,33 @@ export const PantheonEquipmentPanel = ({
                       }}>
                         {formatEquipmentStatLines(spare.stats, localeKey).join(' · ')}
                       </Typography>
+                      {!lockCheck.allowed && (
+                        <Chip
+                          size="small"
+                          icon={<Lock sx={{
+                            fontSize: '11px !important',
+                            color: '#7F1D1D !important',
+                          }} />}
+                          label={lockCheck.requiresGodState
+                            ? t('pantheon.rarityLock.godState')
+                            : t('pantheon.rarityLock.level', { level: lockCheck.requiredLevel })}
+                          sx={{
+                            mt: 0.4,
+                            height: 17,
+                            fontSize: 9.5,
+                            fontWeight: 800,
+                            bgcolor: '#FEE2E2',
+                            color: '#7F1D1D',
+                            border: '1px solid #DC2626',
+                          }}
+                        />
+                      )}
                     </Box>
                     {isOwner && (
                       <BrutePlaqueButton
                         variant="divine"
                         size="sm"
-                        disabled={busySlot === slot}
+                        disabled={busySlot === slot || !lockCheck.allowed}
                         onClick={() => {
                           void handleEquip(slot, spare.id);
                         }}

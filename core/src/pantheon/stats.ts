@@ -1,6 +1,14 @@
-import type { GodName } from '@labrute/prisma';
+import type {
+  GodName, ItemRarity, WeaponName,
+} from '@labrute/prisma';
 import { getValidatedEquippedAura, PANTHEON_DIVINE_AURAS } from './auras.js';
 import { parseEquipmentBonusStats } from './equipment.js';
+import {
+  canBruteEquipRarity,
+  getWeaponRarityPassiveBonuses,
+  type PantheonRarityLockSubject,
+} from './forging.js';
+import { getPantheonWeaponRarityId } from './weaponRarity.js';
 import {
   aggregatePantheonGodBonuses,
   type BruteGodProgressDTO,
@@ -42,8 +50,14 @@ export type PantheonGearBonusSummary = {
 export type PantheonEquipmentStatInput = {
   equipped?: boolean;
   templateKey?: string;
+  rarity?: ItemRarity;
   bonusStats?: unknown;
   stats?: Partial<PantheonGearBonusSummary> | null;
+};
+
+export type PantheonWeaponPassiveInput = {
+  weapon: WeaponName;
+  rarity?: ItemRarity | null;
 };
 
 export type PantheonBruteStatsContext = {
@@ -55,6 +69,8 @@ export type PantheonBruteStatsContext = {
   supremeSkill?: string | null;
   equippedTitle?: string | null;
   equipmentItems?: readonly PantheonEquipmentStatInput[] | null;
+  level?: number;
+  weaponBeltItems?: readonly PantheonWeaponPassiveInput[] | null;
 };
 
 export type PantheonComputedBruteStats = {
@@ -96,6 +112,7 @@ export const emptyGearBonusSummary = (): PantheonGearBonusSummary => ({
 
 export const aggregateEquippedGearBonuses = (
   items?: readonly PantheonEquipmentStatInput[] | null,
+  bruteLock?: PantheonRarityLockSubject,
 ): PantheonGearBonusSummary => {
   const total = emptyGearBonusSummary();
 
@@ -105,6 +122,10 @@ export const aggregateEquippedGearBonuses = (
 
   for (const item of items) {
     if (!item.equipped) {
+      continue;
+    }
+
+    if (bruteLock && item.rarity && !canBruteEquipRarity(item.rarity, bruteLock).allowed) {
       continue;
     }
 
@@ -152,7 +173,35 @@ export const computePantheonBruteStats = (
   const godStateActive = Boolean(context.isGodState && !context.isFallenGod);
   const auraGod = getValidatedEquippedAura(context.equippedAura, godLevels);
   const titleDef = getPantheonTitleById(context.equippedTitle);
-  const gear = aggregateEquippedGearBonuses(context.equipmentItems);
+
+  const lockSubject: PantheonRarityLockSubject | undefined = context.level !== undefined
+    ? {
+      level: context.level,
+      isGodState: context.isGodState,
+      isFallenGod: context.isFallenGod,
+    }
+    : undefined;
+
+  const gear = aggregateEquippedGearBonuses(context.equipmentItems, lockSubject);
+
+  // Add passive stat bonuses from eligible equipped belt weapons.
+  if (context.weaponBeltItems && context.weaponBeltItems.length > 0) {
+    for (const entry of context.weaponBeltItems) {
+      const effectiveRarity = entry.rarity ?? getPantheonWeaponRarityId(entry.weapon);
+
+      if (lockSubject && !canBruteEquipRarity(effectiveRarity, lockSubject).allowed) {
+        continue;
+      }
+
+      const passives = getWeaponRarityPassiveBonuses(entry.weapon, effectiveRarity);
+
+      gear.hpPct += passives.hpPct ?? 0;
+      gear.strengthPct += passives.strengthPct ?? 0;
+      gear.agilityPct += passives.agilityPct ?? 0;
+      gear.armorPct += passives.armorPct ?? 0;
+      gear.healingPct += passives.healingPct ?? 0;
+    }
+  }
 
   const hasGear = (
     gear.hpFlat !== 0

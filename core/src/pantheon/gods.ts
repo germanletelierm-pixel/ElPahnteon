@@ -232,6 +232,7 @@ export type BrutePantheonCombatProfile = {
   isFallenGod: boolean;
   equipmentItems?: readonly {
     equipped?: boolean;
+    rarity?: import('@labrute/prisma').ItemRarity;
     stats?: {
       hpFlat?: number;
       strengthFlat?: number;

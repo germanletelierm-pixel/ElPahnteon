@@ -1,6 +1,7 @@
 import {
   BruteEquipmentItemDTO,
   BruteWeaponItemDTO,
+  canBruteEquipRarity,
   getPantheonWeaponRarity,
   normalizePantheonWeaponBelt,
   PANTHEON_MAX_BELT_WEAPONS,
@@ -9,7 +10,8 @@ import {
 } from '@labrute/core';
 import type { WeaponName } from '@labrute/prisma';
 import {
-  Add, ArrowDownward, ArrowUpward, AutoAwesome, AutoFixHigh, Close, GridView, Hardware, Shield,
+  Add, ArrowDownward, ArrowUpward, AutoAwesome, AutoFixHigh, Close, GridView, Hardware, Lock,
+  Shield,
 } from '@mui/icons-material';
 import {
   Box, Button, Chip, IconButton, Stack, Typography,
@@ -17,6 +19,7 @@ import {
 import React, { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useAlert } from '../hooks/useAlert';
+import { useBrute } from '../hooks/useBrute';
 import { useServer } from '../hooks/useServer';
 import { catchError } from '../utils/catchError';
 import { PantheonEquipmentPanel } from './PantheonEquipmentPanel';
@@ -47,6 +50,7 @@ export const PantheonWeaponsTab = ({
   const { t } = useTranslation();
   const Server = useServer();
   const Alert = useAlert();
+  const { brute } = useBrute();
 
   const [viewMode, setViewMode] = useState<'belt' | 'forge' | 'equipment' | 'catalog'>('belt');
   const [saving, setSaving] = useState(false);
@@ -98,7 +102,18 @@ export const PantheonWeaponsTab = ({
   };
 
   const autoFill = () => {
-    setBelt(normalizePantheonWeaponBelt(ownedWeapons, belt));
+    const eligible = ownedWeapons.filter((weaponName) => {
+      if (!brute) {
+        return true;
+      }
+
+      const meta = brute.weaponItems?.find((entry) => entry.weapon === weaponName);
+      const rarity = getPantheonWeaponRarity(weaponName, meta?.rarity);
+
+      return canBruteEquipRarity(rarity.id, brute).allowed;
+    });
+
+    setBelt(normalizePantheonWeaponBelt(eligible, belt));
   };
 
   const saveBelt = async () => {
@@ -424,7 +439,16 @@ export const PantheonWeaponsTab = ({
             ) : (
               <Stack spacing={0.75}>
                 {unequippedOwned.map((weaponName) => {
-                  const rarity = getPantheonWeaponRarity(weaponName);
+                  const meta = brute?.weaponItems?.find((entry) => entry.weapon === weaponName);
+                  const rarity = getPantheonWeaponRarity(weaponName, meta?.rarity);
+
+                  const lockCheck = brute
+                    ? canBruteEquipRarity(rarity.id, brute)
+                    : {
+                      allowed: true,
+                      requiredLevel: 1,
+                      requiresGodState: false,
+                    };
 
                   return (
                     <Box
@@ -438,6 +462,7 @@ export const PantheonWeaponsTab = ({
                         borderRadius: 1.25,
                         bgcolor: PANTHEON_COLORS.slotBg,
                         border: `1.5px solid ${rarity.border}`,
+                        opacity: lockCheck.allowed ? 1 : 0.78,
                       }}
                     >
                       <Stack direction="row" spacing={1} alignItems="center">
@@ -459,25 +484,49 @@ export const PantheonWeaponsTab = ({
                           }}>
                             {t(weaponName)}
                           </Typography>
-                          <Chip
-                            size="small"
-                            label={rarity.label[localeKey]}
-                            sx={{
-                              height: 17,
-                              bgcolor: rarity.bg,
-                              border: `1px solid ${rarity.border}`,
-                              color: rarity.text,
-                              fontSize: 9.5,
-                              fontWeight: 800,
-                            }}
-                          />
+                          <Stack direction="row" spacing={0.5} flexWrap="wrap" useFlexGap>
+                            <Chip
+                              size="small"
+                              label={rarity.label[localeKey]}
+                              sx={{
+                                height: 17,
+                                bgcolor: rarity.bg,
+                                border: `1px solid ${rarity.border}`,
+                                color: rarity.text,
+                                fontSize: 9.5,
+                                fontWeight: 800,
+                              }}
+                            />
+                            {!lockCheck.allowed && (
+                              <Chip
+                                size="small"
+                                icon={<Lock sx={{
+                                  fontSize: '11px !important',
+                                  color: '#7F1D1D !important',
+                                }} />}
+                                label={lockCheck.requiresGodState
+                                  ? t('pantheon.rarityLock.godState')
+                                  : t('pantheon.rarityLock.level', {
+                                    level: lockCheck.requiredLevel,
+                                  })}
+                                sx={{
+                                  height: 17,
+                                  bgcolor: '#FEE2E2',
+                                  border: '1px solid #DC2626',
+                                  color: '#7F1D1D',
+                                  fontSize: 9.5,
+                                  fontWeight: 800,
+                                }}
+                              />
+                            )}
+                          </Stack>
                         </Box>
                       </Stack>
                       {isOwner && (
                         <Button
                           size="small"
-                          startIcon={<Add />}
-                          disabled={belt.length >= PANTHEON_MAX_BELT_WEAPONS}
+                          startIcon={lockCheck.allowed ? <Add /> : <Lock />}
+                          disabled={belt.length >= PANTHEON_MAX_BELT_WEAPONS || !lockCheck.allowed}
                           onClick={() => addWeapon(weaponName)}
                           sx={PANTHEON_UI.primaryGreenBtn}
                         >

@@ -3,9 +3,10 @@ import {
   BASE_FIGHTER_STATS,
   BruteRanking,
   CalculatedBrute,
+  canBruteEquipRarity,
   entries,
   ExtraTieredSkillData,
-  FightStat, getBruteHP, getPetScaledStat,
+  FightStat, getBruteHP, getPantheonWeaponRarityId, getPetScaledStat,
   getScaledStat,
   keys,
   Modifiers,
@@ -246,12 +247,28 @@ export const getFighters = ({
       > | undefined;
 
       if (pantheon?.enabled) {
+        weaponItemsMap = pantheon.weaponItemsByBruteId?.[brute.id];
+
+        const godProfile = pantheon.godsByBruteId?.[brute.id];
+
+        const lockSubject = {
+          level: brute.level,
+          isGodState: godProfile?.isGodState ?? false,
+          isFallenGod: godProfile?.isFallenGod ?? false,
+        };
+
+        const eligibleWeapons = keys(brute.weapons).filter((weaponName) => {
+          const rarity = weaponItemsMap?.[weaponName]?.rarity
+            ?? getPantheonWeaponRarityId(weaponName);
+
+          return canBruteEquipRarity(rarity, lockSubject).allowed;
+        });
+
         weaponBeltOrder = normalizeWeaponBelt(
-          keys(brute.weapons),
+          eligibleWeapons,
           pantheon.beltByBruteId?.[brute.id],
         );
         tieredWeapons = filterWeaponsToBelt(tieredWeapons, weaponBeltOrder);
-        weaponItemsMap = pantheon.weaponItemsByBruteId?.[brute.id];
       }
 
       // Brute stats: read raw pre-Pantheon base snapshot when present so God/Aura/Title/Gear

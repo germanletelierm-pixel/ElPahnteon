@@ -3,7 +3,10 @@ import {
   aggregatePantheonGodBonuses,
   applyPantheonUniversalDamageReduction,
   BrutePantheonCombatProfile,
+  canBruteEquipRarity,
+  getPantheonWeaponRarityId,
   getValidatedEquippedAura,
+  getWeaponRarityPassiveBonuses,
   PANTHEON_APOLLO_SOLAR_BEAM_DAMAGE_MULT,
   PANTHEON_DIVINE_AURAS,
   PANTHEON_MAX_ARMOR_CAP,
@@ -103,7 +106,34 @@ export const applyDivinePreCombatToBrute = (
   const bonus = aggregated.bruteBonusesPct;
   const auraGod = getValidatedEquippedAura(profile.equippedAura, profile.godLevels);
   const auraBonus = auraGod ? PANTHEON_DIVINE_AURAS[auraGod].bonusesPct : {};
-  const gear = aggregateEquippedGearBonuses(profile.equipmentItems);
+
+  const lockSubject = {
+    level: fighter.level,
+    isGodState: profile.isGodState,
+    isFallenGod: profile.isFallenGod,
+  };
+
+  const gear = aggregateEquippedGearBonuses(profile.equipmentItems, lockSubject);
+
+  // Add passive bonuses from eligible weapons in the brute's active tactical belt.
+  if (fighter.weaponBeltOrder && fighter.weaponBeltOrder.length > 0) {
+    for (const weaponName of fighter.weaponBeltOrder) {
+      const meta = fighter.pantheonWeaponItems?.[weaponName];
+      const effectiveRarity = meta?.rarity ?? getPantheonWeaponRarityId(weaponName);
+
+      if (!canBruteEquipRarity(effectiveRarity, lockSubject).allowed) {
+        continue;
+      }
+
+      const passives = getWeaponRarityPassiveBonuses(weaponName, effectiveRarity);
+
+      gear.hpPct += passives.hpPct ?? 0;
+      gear.strengthPct += passives.strengthPct ?? 0;
+      gear.agilityPct += passives.agilityPct ?? 0;
+      gear.armorPct += passives.armorPct ?? 0;
+      gear.healingPct += passives.healingPct ?? 0;
+    }
+  }
 
   fighter.divineProfile = profile;
   fighter.unlockedDivineSkillIds = new Set(aggregated.unlockedSkillIds);
