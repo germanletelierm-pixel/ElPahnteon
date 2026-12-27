@@ -1,5 +1,10 @@
 import type { SkillName } from '@labrute/prisma';
-import { skills } from '../brute/skills.js';
+import {
+  type FightStat,
+  type SkillModifier,
+  SkillModifiers,
+  skills,
+} from '../brute/skills.js';
 import type { ServerHookBrute } from '../types.js';
 
 export const PANTHEON_SKILL_MIN_LEVEL = 1;
@@ -312,8 +317,8 @@ export const getPantheonExtraSkillBonusLine = (
 
   if (bonus.critChanceReductionPct && bonus.critDamageReductionPct) {
     parts.push(locale === 'es'
-      ? `-${bonus.critChanceReductionPct}% Prob. crítico · -${bonus.critDamageReductionPct}% Daño crítico`
-      : `-${bonus.critChanceReductionPct}% Crit chance · -${bonus.critDamageReductionPct}% Crit damage`);
+      ? `+${bonus.critChanceReductionPct}% Resist. prob. crítico · +${bonus.critDamageReductionPct}% Resist. daño crítico`
+      : `+${bonus.critChanceReductionPct}% Crit chance resist · +${bonus.critDamageReductionPct}% Crit damage resist`);
   }
 
   if (bonus.poisonPct) {
@@ -323,4 +328,82 @@ export const getPantheonExtraSkillBonusLine = (
   }
 
   return parts.length > 0 ? parts.join(' · ') : null;
+};
+
+/**
+ * Returns skill modifiers with all negative self-penalties stripped for Pantheon mode,
+ * while preserving positive bonuses and opponent-targeting reductions (`opponent: true`).
+ * Legacy combat (`!pantheon?.enabled`) continues reading raw `SkillModifiers` untouched.
+ */
+export const getPantheonPositiveSkillModifiers = (
+  skillName: SkillName,
+): Partial<Record<FightStat, SkillModifier>> => {
+  const rawModifiers = SkillModifiers[skillName];
+  const filtered: Partial<Record<FightStat, SkillModifier>> = {};
+
+  for (const [unsafeStat, modifier] of Object.entries(rawModifiers)) {
+    const stat = unsafeStat as FightStat;
+
+    if (!modifier) {
+      continue;
+    }
+
+    if (modifier.opponent) {
+      filtered[stat] = modifier;
+      continue;
+    }
+
+    const nextModifier: SkillModifier = {
+      ...(modifier.weaponType !== undefined ? { weaponType: modifier.weaponType } : {}),
+      ...(modifier.details ? { details: modifier.details } : {}),
+    };
+
+    if (modifier.flat && modifier.flat.some((v) => v > 0)) {
+      nextModifier.flat = [
+        Math.max(0, modifier.flat[0] ?? 0),
+        Math.max(0, modifier.flat[1] ?? 0),
+        Math.max(0, modifier.flat[2] ?? 0),
+      ];
+    }
+
+    if (modifier.percent && modifier.percent.some((v) => v > 0)) {
+      nextModifier.percent = [
+        Math.max(0, modifier.percent[0] ?? 0),
+        Math.max(0, modifier.percent[1] ?? 0),
+        Math.max(0, modifier.percent[2] ?? 0),
+      ];
+    }
+
+    if (nextModifier.flat || nextModifier.percent) {
+      filtered[stat] = nextModifier;
+    }
+  }
+
+  return filtered;
+};
+
+/**
+ * Expected baseline stat modifier (>= 1) counting only positive skill percentage bonuses.
+ * Used to neutralize inherited negative modifiers (e.g. Immortality -25%, Armor -15%).
+ */
+export const getExpectedPositiveBaseStatModifier = (
+  skillsMap: Partial<Record<SkillName, number>>,
+  stat: 'strength' | 'agility' | 'speed',
+): number => {
+  let modifier = 1;
+
+  for (const [unsafeSkill, rawTier] of Object.entries(skillsMap)) {
+    if (!rawTier || rawTier <= 0) {
+      continue;
+    }
+
+    const tier = clampSkillLevel(rawTier);
+    const positive = getPantheonPositiveSkillModifiers(unsafeSkill as SkillName)[stat];
+
+    if (positive?.percent) {
+      modifier += Math.max(0, positive.percent[tier - 1] ?? 0);
+    }
+  }
+
+  return Number(modifier.toFixed(4));
 };

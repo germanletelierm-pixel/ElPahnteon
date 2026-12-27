@@ -4,11 +4,11 @@ import {
   ExtraTieredSkillData,
   FightStat,
   getPantheonExtraSkillBonusLine,
+  getPantheonPositiveSkillModifiers,
   getScaledStat,
   getSkillUpgradeGoldCost,
   PANTHEON_SKILL_MAX_LEVEL,
   Skill,
-  SkillModifiers,
 } from '@labrute/core';
 import {
   Box, Chip, Divider, Tooltip, TooltipProps, Typography,
@@ -210,7 +210,7 @@ export const SkillTooltip = ({
           }}>
             {t(`${skill.name}.desc`)}
           </Text>
-          {entries(SkillModifiers[skill.name]).map(([stat, modifier]) => (
+          {entries(getPantheonPositiveSkillModifiers(skill.name)).map(([stat, modifier]) => (
             <Fragment key={stat}>
               {!!modifier.flat && (
                 <Text bold subtitle2 sx={{

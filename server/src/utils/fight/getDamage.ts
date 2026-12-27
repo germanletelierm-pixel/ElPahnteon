@@ -76,6 +76,14 @@ export const getDamage = (
       continue;
     }
 
+    // Ignore negative self-damage penalties (e.g. Shield -25%) under Pantheon mode.
+    const fighterTier = (fighter.skills[modifier.skill]?.tier ?? 1) - 1;
+    const rawPct = modifier.percent?.[fighterTier] ?? 0;
+
+    if (pantheonEnabled && rawPct < 0) {
+      continue;
+    }
+
     // Damage specific to weapon type
     if (typeof modifier.weaponType !== 'undefined') {
       // If weapon type is null, it means the modifier applies to empty hands (or mug)

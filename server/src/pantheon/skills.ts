@@ -3,6 +3,7 @@ import {
   clampSkillLevel,
   FightStat,
   getBruteHP,
+  getPantheonPositiveSkillModifiers,
   getSkillUpgradeGoldCost,
   InvalidAPIUseError,
   LimitError,
@@ -12,7 +13,6 @@ import {
   PANTHEON_SKILLS_RESET_GOLD_COST,
   PantheonResetSkillsResponse,
   PantheonUpgradeSkillResponse,
-  SkillModifiers,
   skills,
 } from '@labrute/core';
 import {
@@ -91,7 +91,7 @@ const revertSkillModifiersToLv1 = (
     return;
   }
 
-  Object.entries(SkillModifiers[skillName]).forEach(([unsafeStat, modifier]) => {
+  Object.entries(getPantheonPositiveSkillModifiers(skillName)).forEach(([unsafeStat, modifier]) => {
     const stat = unsafeStat as FightStat;
 
     if (

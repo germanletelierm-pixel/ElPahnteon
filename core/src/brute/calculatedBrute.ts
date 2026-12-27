@@ -11,6 +11,8 @@ import {
   canBruteEquipRarity,
   clampSkillLevel,
   computePantheonBruteStats,
+  getExpectedPositiveBaseStatModifier,
+  getPantheonPositiveSkillModifiers,
   getPantheonWeaponRarityId,
   normalizePantheonWeaponBelt,
   type PantheonBaseStatsSnapshot,
@@ -20,7 +22,7 @@ import {
 import { getTempWeapon } from './getTempWeapon.js';
 import { getTempSkill } from './getTempSkill.js';
 import { entries } from '../utils/index.js';
-import { FightStat, SkillModifiers } from './skills.js';
+import { FightStat } from './skills.js';
 import { getScaledStat } from './scaledStat.js';
 import { getBruteHP } from './getHP.js';
 import { applySkillModifiers } from './applySkillModifiers.js';
@@ -134,7 +136,7 @@ export const getCalculatedBrute = <T extends Pick<Brute, 'id' | 'weapons' | 'ski
   ] as const) {
     if (modifiers[FightModifier.chaos]) {
       for (const [skillName, tier] of skillsList) {
-        const modifier = SkillModifiers[skillName][stat];
+        const modifier = getPantheonPositiveSkillModifiers(skillName)[stat];
 
         if (!modifier) {
           continue;
@@ -170,6 +172,16 @@ export const getCalculatedBrute = <T extends Pick<Brute, 'id' | 'weapons' | 'ski
         calculatedBrute[`${stat}Value`] = getBruteHP(calculatedBrute);
       } else {
         calculatedBrute[`${stat}Value`] = Math.floor(calculatedBrute[`${stat}Stat`] * calculatedBrute[`${stat}Modifier`]);
+      }
+    } else if (stat !== FightStat.HP) {
+      // Neutralize any inherited negative self-penalty modifiers (e.g. Immortality/Armor/Deity)
+      const minPositiveMod = getExpectedPositiveBaseStatModifier(calculatedBrute.skills, stat);
+
+      if (calculatedBrute[`${stat}Modifier`] + 1e-6 < minPositiveMod) {
+        calculatedBrute[`${stat}Modifier`] = minPositiveMod;
+        calculatedBrute[`${stat}Value`] = Math.floor(
+          calculatedBrute[`${stat}Stat`] * calculatedBrute[`${stat}Modifier`],
+        );
       }
     }
 

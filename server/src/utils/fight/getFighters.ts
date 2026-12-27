@@ -6,7 +6,8 @@ import {
   canBruteEquipRarity,
   entries,
   ExtraTieredSkillData,
-  FightStat, getBruteHP, getPantheonWeaponRarityId, getPetScaledStat,
+  FightStat, getBruteHP, getPantheonPositiveSkillModifiers, getPantheonWeaponRarityId,
+  getPetScaledStat,
   getScaledStat,
   keys,
   Modifiers,
@@ -49,10 +50,15 @@ type Team = {
 const handleSkills = (
   chaos: boolean,
   fighter: DetailedFighter,
+  pantheonEnabled = false,
 ) => {
   Object.values(fighter.skills).forEach((skill) => {
+    const activeModifiers = pantheonEnabled
+      ? getPantheonPositiveSkillModifiers(skill.name)
+      : SkillModifiers[skill.name];
+
     // Stat changes
-    for (const [unsafeStat, modifier] of Object.entries(SkillModifiers[skill.name])) {
+    for (const [unsafeStat, modifier] of Object.entries(activeModifiers)) {
       const stat = unsafeStat as FightStat;
 
       // Ignore conditional modifiers
@@ -338,7 +344,7 @@ export const getFighters = ({
         pantheonWeaponItems: weaponItemsMap,
       };
 
-      handleSkills(chaos, fighter);
+      handleSkills(chaos, fighter, Boolean(pantheon?.enabled));
 
       if (pantheon?.enabled) {
         applyPantheonExtraSkillScaling(fighter);

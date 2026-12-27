@@ -1,5 +1,6 @@
 import { Brute, SkillName } from '@labrute/prisma';
-import { FightStat, SkillModifiers } from './skills.js';
+import { getPantheonPositiveSkillModifiers } from '../pantheon/skillLevels.js';
+import { FightStat } from './skills.js';
 import { TieredPerks } from '../types.js';
 import { getBruteHP } from './getHP.js';
 
@@ -11,7 +12,7 @@ export const applySkillModifiers = (
   skillTier = 1,
   removePreviousTier = true,
 ) => {
-  Object.entries(SkillModifiers[skillName]).forEach(([unsafeStat, modifier]) => {
+  Object.entries(getPantheonPositiveSkillModifiers(skillName)).forEach(([unsafeStat, modifier]) => {
     const stat = unsafeStat as FightStat;
 
     // Ignore every stat but hp, strength, agility, and speed
