@@ -254,7 +254,7 @@ export const PantheonAurasTab = ({
                   height: 296,
                   minHeight: 296,
                   pt: 4,
-                  pb: '46px',
+                  pb: '28px',
                   borderRadius: '10px',
                   border: `2.5px solid ${isEquipped ? auraDef.accentColor : PANTHEON_COLORS.wood}`,
                   overflow: 'hidden',
@@ -269,7 +269,7 @@ export const PantheonAurasTab = ({
                   aria-hidden="true"
                   sx={{
                     position: 'absolute',
-                    bottom: 30,
+                    bottom: 36,
                     left: '50%',
                     transform: 'translateX(-50%)',
                     width: 128,
@@ -287,6 +287,7 @@ export const PantheonAurasTab = ({
                       position: 'relative',
                       zIndex: 2,
                       width: 74,
+                      transform: 'translateX(-10.5%)',
                     }}
                   >
                     <BruteRender brute={brute} />

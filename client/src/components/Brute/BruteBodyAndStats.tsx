@@ -59,7 +59,7 @@ export const BruteBodyAndStats = ({
             minHeight: 294,
             px: 1,
             pt: 4,
-            pb: '46px',
+            pb: '28px',
             display: 'flex',
             alignItems: 'flex-end',
             justifyContent: 'center',
@@ -77,7 +77,7 @@ export const BruteBodyAndStats = ({
             aria-hidden="true"
             sx={{
               position: 'absolute',
-              bottom: 30,
+              bottom: 36,
               left: '50%',
               transform: 'translateX(-50%)',
               width: 128,
@@ -92,12 +92,14 @@ export const BruteBodyAndStats = ({
             aura={brute.equippedAura ?? null}
             shiningArmor={Boolean(brute.isGodState && !brute.isFallenGod)}
           />
+          {/* BruteRender's looking="right" body/foot axis sits at ~60.5% of box width */}
           <Box
             sx={{
               position: 'relative',
               zIndex: 2,
               width: 78,
               mx: 'auto',
+              transform: 'translateX(-10.5%)',
             }}
           >
             <BruteRender brute={brute} />

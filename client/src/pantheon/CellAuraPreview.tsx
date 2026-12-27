@@ -20,7 +20,7 @@ type CellAuraPreviewProps = {
 };
 
 const AURA_BASE_HEIGHT_PCT = 84;
-const FOOT_BASELINE_PX = 46;
+const FOOT_BASELINE_PX = 50;
 
 /**
  * Renders all 7 official animated WebP aura spritesheets via GPU-composited steps()

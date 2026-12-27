@@ -671,7 +671,8 @@ export const attachShiningDivineAura = (
     const signX = fighter.animation.container.scale.x < 0 ? -1 : 1;
 
     animSprite.x = (spriteSpec.centerOffsetX / 100) * spriteSpec.frameWidth * scaleMag * signX;
-    animSprite.y = 0;
+    // Matches labrute-pixi-fighter brute shadowSprite center (-0.02 * baseHeight)
+    animSprite.y = -0.02 * fighter.animation.baseHeight;
     animSprite.scale.set(scaleMag * signX, scaleMag);
   };
 
