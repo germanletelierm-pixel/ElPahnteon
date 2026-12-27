@@ -6,14 +6,11 @@ import {
 import type { AnimationFighter } from '../utils/fight/utils/findFighter';
 import { getFightClock } from '../utils/fight/utils/FightClock';
 import { tween } from '../utils/fight/utils/tween';
-import {
-  getPantheonAuraSprite,
-  PantheonSpriteSheetGod,
-} from './auraSprites';
+import { getPantheonAuraSprite } from './auraSprites';
 
-const auraFramesCache = new Map<PantheonSpriteSheetGod, Promise<Texture[] | null>>();
+const auraFramesCache = new Map<GodName, Promise<Texture[] | null>>();
 
-export const loadAuraSpriteFrames = (god: PantheonSpriteSheetGod): Promise<Texture[] | null> => {
+export const loadAuraSpriteFrames = (god: GodName): Promise<Texture[] | null> => {
   const existing = auraFramesCache.get(god);
 
   if (existing) {
@@ -663,7 +660,7 @@ export const attachShiningDivineAura = (
 
     animSprite.gotoAndStop(frameIdx);
 
-    const targetHeight = Math.max(122, fighter.animation.baseHeight * (shining ? 1.72 : 1.62));
+    const targetHeight = Math.max(152, fighter.animation.baseHeight * (shining ? 2.15 : 2.025));
     const scaleMag = targetHeight / spriteSpec.frameHeight;
     const signX = fighter.animation.container.scale.x < 0 ? -1 : 1;
 

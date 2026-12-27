@@ -100,8 +100,8 @@ test('getGodAuraStyle returns unique motifs and palettes for all 7 gods', () => 
   assert.equal(primaries.size, 7);
 });
 
-test('F4.2-1/F4.2-3: 6 aura spritesheets exist within WebGL 4096px limit and Apollo uses clean halo', () => {
-  const spriteGods = ['zeus', 'ares', 'gaia', 'hades', 'athena', 'poseidon'];
+test('VP-1: all 7 god aura spritesheets exist within WebGL 4096px limit', () => {
+  const spriteGods = ['zeus', 'ares', 'gaia', 'apollo', 'hades', 'athena', 'poseidon'];
 
   for (const god of spriteGods) {
     const spec = auraSprites.getPantheonAuraSprite(god);
@@ -116,7 +116,6 @@ test('F4.2-1/F4.2-3: 6 aura spritesheets exist within WebGL 4096px limit and Apo
     assert.ok(fs.existsSync(diskPath), `Missing WebP asset on disk: ${diskPath}`);
   }
 
-  assert.equal(auraSprites.getPantheonAuraSprite('apollo'), null);
   assert.equal(auraSprites.getPantheonAuraSprite(null), null);
 });
 

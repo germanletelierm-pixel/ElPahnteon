@@ -35,23 +35,23 @@ export const BruteBodyAndStats = ({
       justifyContent={isMd ? 'center' : 'space-between'}
       {...rest}
     >
-      {/* BRUTE INSIDE FRAMED ARENA/TEMPLE PEDESTAL (full-body, zero head clipping) */}
+      {/* BRUTE INSIDE FRAMED ARENA/TEMPLE PEDESTAL (full-body, +25% aura headroom) */}
       <Box
         flexGrow={centered ? 0 : 1}
         display="flex"
         justifyContent="center"
         sx={{
-          minWidth: 146,
+          minWidth: 184,
           mt: 1,
         }}
       >
         <Box
           sx={{
             position: 'relative',
-            width: 146,
-            minHeight: 212,
+            width: 184,
+            minHeight: 266,
             px: 1,
-            pt: 3,
+            pt: 5,
             pb: 2,
             display: 'flex',
             alignItems: 'flex-end',
@@ -69,11 +69,11 @@ export const BruteBodyAndStats = ({
             aria-hidden="true"
             sx={{
               position: 'absolute',
-              bottom: 8,
+              bottom: 10,
               left: '50%',
               transform: 'translateX(-50%)',
-              width: 102,
-              height: 24,
+              width: 124,
+              height: 28,
               borderRadius: '50%',
               background: 'radial-gradient(ellipse, #7A5838 0%, #3E2A19 65%, rgba(21,14,9,0) 100%)',
               border: '1px solid rgba(196, 154, 69, 0.32)',
@@ -88,7 +88,7 @@ export const BruteBodyAndStats = ({
             sx={{
               position: 'relative',
               zIndex: 2,
-              width: 74,
+              width: 78,
               mx: 'auto',
             }}
           >

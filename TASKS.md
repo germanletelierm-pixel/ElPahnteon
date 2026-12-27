@@ -101,3 +101,12 @@ Checklist atómico. Tras cada tarea: `pnpm compile`, check de `client`, ESLint e
 - [x] **F4.2-3**: Integrar `PIXI.AnimatedSprite` con caché de texturas en `divineVfx.ts` (pausa, `x1/x2/x3`, `seek`/`rewind`, liberación en `unmount`) + restaurar halo solar limpio de Apolo en PixiJS.
 - [x] **F4.2-4**: Sistema autoritativo y permanente para resetear niveles de habilidades (`POST /api/pantheon/brute/:name/skills/reset`, individual o global, gratis en dev / Oro configurable en prod con `CurrencyTransaction`) + UI artesanal en `CellSkills.tsx` y `SkillUpgradeDialog.tsx`.
 - [x] **F4.2-5**: Tests de manifiesto/limpieza VFX y de reset individual/global de habilidades, builds, ESLint `0/0`, `i18n:check` `0/0/0`, `fight-determinism` `6/6`, caché Vite limpia, `pnpm dev` en `3001` y verificación en navegador vivo con 0 errores de consola.
+
+## Fase 4.2 — Pulido Visual, UX y Rebalanceo (`VP-1` a `VP-6`)
+
+- [x] **VP-1**: Procesar e integrar auras animadas `apolo_aura.webp` y `poseidon_aura.webp` en `auraSprites.ts`, `CellAuraPreview.tsx` y `divineVfx.ts`, y escalar todas las auras `+25%` con mayor aire superior manteniendo ancla exacta en los pies.
+- [ ] **VP-2**: Unificar banner superior (`rank_banner_wood.png`, `recruit_clan_plaque.png` sin hueco crema ni solapamiento del referido) y agregar selector de skins de paneles (`classic_wood` y `olympus_marble`) persistido en `User.activePanelSkin` y aplicado a Celda y Arena.
+- [ ] **VP-3**: Escala oficial de 5 rarezas con candados de nivel / Estado de Dios (inventario libre, equipar bloqueado en servidor y UI) y armas Míticas con 0 penalizaciones + bonos pasivos (`epic` `1×+1%`, `legendary` `1×+2%`, `mythic` `2×+3%`).
+- [ ] **VP-4**: Ampliar `EquipmentSlot` a 4 ranuras (`armor`, `helmet`, `amulet`, `ring`) con migración Prisma limpia, plantillas/backfill de yelmos y cableado end-to-end en Hub, perfil y combate.
+- [ ] **VP-5**: Rebalancear mascotas (`1★–20★`) con escalado aditivo/acotado vs. Estado de Dios (`Perro 20–25% PV / ~1.15x vel`, `Pantera 30–35% PV / ~1.25x vel`, `Oso 55–65% PV / ~0.75x vel`) y reforzar Bendición de Ascensión Divina (`+40% PV`, `+35% Fue/Agi/Vel`, `+25%` potencia en ataques divinos).
+- [ ] **VP-6**: Actualizar/crear tests de `VP-1`..`VP-5`, ejecutar suite completa (`compile`, `build`, ESLint `0/0`, `i18n:check` `0/0/0`, `git diff --check`, `fight-determinism` `6/6`, servidor/cliente), limpiar caché Vite, reiniciar `pnpm dev` en `3001` y verificar `/` y `/ZeusDios1000/cell` con 0 errores de consola.

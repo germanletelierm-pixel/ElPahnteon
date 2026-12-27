@@ -247,14 +247,14 @@ export const PantheonAurasTab = ({
                 />
               </Stack>
 
-              {/* Dark Temple/Arena live Aura preview (full-body, zero head clipping) */}
+              {/* Dark Temple/Arena live Aura preview (full-body, +25% aura headroom) */}
               <Box
                 sx={{
                   position: 'relative',
-                  height: 224,
-                  minHeight: 224,
-                  pt: 3,
-                  pb: 1.75,
+                  height: 276,
+                  minHeight: 276,
+                  pt: 5,
+                  pb: 2,
                   borderRadius: '10px',
                   border: `2.5px solid ${isEquipped ? auraDef.accentColor : PANTHEON_COLORS.wood}`,
                   overflow: 'hidden',
@@ -272,8 +272,8 @@ export const PantheonAurasTab = ({
                     bottom: 10,
                     left: '50%',
                     transform: 'translateX(-50%)',
-                    width: 112,
-                    height: 26,
+                    width: 128,
+                    height: 28,
                     borderRadius: '50%',
                     background: 'radial-gradient(ellipse, #7A5838 0%, #3E2A19 65%, rgba(19,12,7,0) 100%)',
                     border: '1px solid rgba(196, 154, 69, 0.35)',
