@@ -56,10 +56,10 @@ export const BruteBodyAndStats = ({
           sx={{
             position: 'relative',
             width: 184,
-            minHeight: 274,
+            minHeight: 294,
             px: 1,
-            pt: 5,
-            pb: '18px',
+            pt: 4,
+            pb: '46px',
             display: 'flex',
             alignItems: 'flex-end',
             justifyContent: 'center',
@@ -77,7 +77,7 @@ export const BruteBodyAndStats = ({
             aria-hidden="true"
             sx={{
               position: 'absolute',
-              bottom: 10,
+              bottom: 30,
               left: '50%',
               transform: 'translateX(-50%)',
               width: 128,

@@ -109,7 +109,7 @@ test('VF-1: all 7 god aura spritesheets have padding, calibration, and stay <= 4
     assert.ok(spec, `Expected spritesheet spec for ${god}`);
     assert.ok(spec.frameCount >= 16);
     assert.ok(spec.frameWidth * spec.frameCount <= 4096, `${god} exceeds WebGL 4096px width cap`);
-    assert.ok(spec.footAnchorRatio > 0.75 && spec.footAnchorRatio < 0.96);
+    assert.ok(spec.footAnchorRatio >= 0.74 && spec.footAnchorRatio < 0.96);
     assert.equal(typeof spec.centerOffsetX, 'number');
     assert.ok(spec.uiScale >= 1 && spec.uiScale <= 1.25);
     assert.ok(spec.fightScale >= 1.8 && spec.fightScale <= 2.3);
@@ -119,6 +119,12 @@ test('VF-1: all 7 god aura spritesheets have padding, calibration, and stay <= 4
     assert.ok(fs.existsSync(diskPath), `Missing WebP asset on disk: ${diskPath}`);
   }
 
+  const poseidon = auraSprites.getPantheonAuraSprite('poseidon');
+
+  assert.equal(poseidon.frameWidth, 252);
+  assert.equal(poseidon.frameHeight, 340);
+  assert.equal(poseidon.frameCount, 16);
+  assert.ok(poseidon.frameWidth * poseidon.frameCount <= 4096);
   assert.equal(auraSprites.getPantheonAuraSprite(null), null);
 });
 

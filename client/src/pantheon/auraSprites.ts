@@ -103,15 +103,15 @@ export const PANTHEON_AURA_SPRITES: Record<GodName, PantheonAuraSpriteSpec> = {
   poseidon: {
     god: 'poseidon',
     src: '/images/auras/poseidon_aura.webp',
-    frameWidth: 240,
+    frameWidth: 252,
     frameHeight: 340,
     frameCount: 16,
     fps: 10,
-    footAnchorY: 273,
-    footAnchorRatio: 273 / 340,
-    centerOffsetX: 0.2,
-    uiScale: 1.1,
-    fightScale: 2.04,
+    footAnchorY: 256,
+    footAnchorRatio: 256 / 340,
+    centerOffsetX: 0,
+    uiScale: 1.06,
+    fightScale: 2.08,
   },
 };
 

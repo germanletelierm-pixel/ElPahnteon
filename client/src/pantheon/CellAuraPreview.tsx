@@ -19,7 +19,8 @@ type CellAuraPreviewProps = {
   shiningArmor?: boolean;
 };
 
-const AURA_BASE_HEIGHT_PCT = 96;
+const AURA_BASE_HEIGHT_PCT = 84;
+const FOOT_BASELINE_PX = 46;
 
 /**
  * Renders all 7 official animated WebP aura spritesheets via GPU-composited steps()
@@ -75,7 +76,7 @@ export const CellAuraPreview = ({
           sx={{
             position: 'absolute',
             left: `calc(50% + ${spriteSpec.centerOffsetX}%)`,
-            bottom: `calc(18px - ${bottomOffsetPct.toFixed(2)}%)`,
+            bottom: `calc(${FOOT_BASELINE_PX}px - ${bottomOffsetPct.toFixed(2)}%)`,
             height: `${AURA_BASE_HEIGHT_PCT}%`,
             maxWidth: 'none',
             aspectRatio: `${spriteSpec.frameWidth} / ${spriteSpec.frameHeight}`,
