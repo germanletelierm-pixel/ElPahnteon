@@ -42,6 +42,7 @@ model User {
   loginStreak             Int                      @default(0)
   lastStreakClaimDate     String?                  @db.VarChar(16)
   activeCellTheme         String                   @default("classic_colosseum") @db.VarChar(64)
+  activePanelSkin         String                   @default("classic_wood") @db.VarChar(64)
   unlockedCellThemes      String[]                 @default(["classic_colosseum", "sunset_arena"])
   fightSpeed              Int                      @default(2)
   backgroundMusic         Boolean                  @default(true)

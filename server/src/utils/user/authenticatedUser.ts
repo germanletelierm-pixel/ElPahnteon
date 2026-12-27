@@ -13,6 +13,7 @@ export const authenticatedUserSelect = {
   loginStreak: true,
   lastStreakClaimDate: true,
   activeCellTheme: true,
+  activePanelSkin: true,
   unlockedCellThemes: true,
   fightSpeed: true,
   backgroundMusic: true,

@@ -56,6 +56,7 @@ import {
   PantheonTitanFightResponse,
   PantheonTitanStateResponse,
   PantheonTrainingDummyResponse,
+  PantheonUpdatePanelSkinResponse,
   PantheonUpdateThemeResponse,
   PantheonUpdateTitleResponse,
   PantheonUpdateWeaponBeltResponse,
@@ -560,6 +561,11 @@ export const Server = {
       '/api/pantheon/user/theme/unlock',
       { themeId },
       'POST',
+    ),
+    setPanelSkin: (skinId: string) => Fetch<PantheonUpdatePanelSkinResponse>(
+      '/api/pantheon/user/panel-skin',
+      { skinId },
+      'PUT',
     ),
     getRankedLeaderboard: (division?: string) => Fetch<PantheonRankedLeaderboardResponse>(
       division

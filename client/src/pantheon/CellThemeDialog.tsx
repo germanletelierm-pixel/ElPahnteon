@@ -1,7 +1,10 @@
 import {
+  getPantheonPanelSkin,
   PANTHEON_CELL_THEMES,
   PANTHEON_FREE_CELL_THEMES,
+  PANTHEON_PANEL_SKINS,
   PantheonCellThemeId,
+  PantheonPanelSkinId,
 } from '@labrute/core';
 import {
   CheckCircle, Close, Diamond, Lock, Palette, Visibility,
@@ -53,6 +56,11 @@ export const CellThemeDialog = ({
   const Server = useServer();
   const Alert = useAlert();
   const [busyTheme, setBusyTheme] = useState<PantheonCellThemeId | null>(null);
+  const [busySkin, setBusySkin] = useState<PantheonPanelSkinId | null>(null);
+
+  const activePanelSkin = getPantheonPanelSkin(
+    user?.activePanelSkin ?? brute?.user?.activePanelSkin,
+  );
 
   const unlockedSet = new Set<string>([
     ...PANTHEON_FREE_CELL_THEMES,
@@ -133,6 +141,41 @@ export const CellThemeDialog = ({
     setBusyTheme(null);
   };
 
+  const handleSelectPanelSkin = async (skinId: PantheonPanelSkinId) => {
+    if (!user) {
+      openAuthDialog('login');
+
+      return;
+    }
+
+    setBusySkin(skinId);
+
+    try {
+      const res = await Server.Pantheon.setPanelSkin(skinId);
+
+      updateData((prev) => (prev ? {
+        ...prev,
+        activePanelSkin: res.activePanelSkin,
+      } : null));
+
+      if (brute?.user && brute.userId === user.id) {
+        updateBrute((prev) => (prev && prev.user ? {
+          ...prev,
+          user: {
+            ...prev.user,
+            activePanelSkin: res.activePanelSkin,
+          },
+        } : prev));
+      }
+
+      Alert.open('success', t('pantheon.themes.panelSkinActivated'));
+    } catch (error) {
+      catchError(Alert, error);
+    }
+
+    setBusySkin(null);
+  };
+
   return (
     <Dialog
       open={open}
@@ -171,6 +214,123 @@ export const CellThemeDialog = ({
       </Box>
 
       <DialogContent sx={{ p: 2.5 }}>
+        {/* Panel Skin Selector (Wood vs Olympus Marble) */}
+        <Typography
+          sx={{
+            color: PANTHEON_COLORS.textPrimary,
+            fontWeight: 900,
+            fontSize: 14,
+            mb: 1,
+            textTransform: 'uppercase',
+            letterSpacing: '0.03em',
+          }}
+        >
+          {t('pantheon.themes.panelSkinsTitle')}
+        </Typography>
+        <Grid container spacing={1.5} sx={{ mb: 2.5 }}>
+          {PANTHEON_PANEL_SKINS.map((skinDef) => {
+            const isSkinActive = activePanelSkin.id === skinDef.id;
+            const isSkinBusy = busySkin === skinDef.id;
+
+            return (
+              <Grid item xs={12} sm={6} key={skinDef.id}>
+                <Box
+                  sx={{
+                    ...PANTHEON_UI.cardEquipped,
+                    p: 1.25,
+                    borderColor: isSkinActive ? '#2E7D32' : PANTHEON_COLORS.woodBorder,
+                    borderWidth: isSkinActive ? 2.5 : 1.5,
+                  }}
+                >
+                  <Box
+                    sx={{
+                      height: 44,
+                      borderRadius: 1,
+                      mb: 0.75,
+                      border: `2px solid ${skinDef.palette.outerBorder}`,
+                      backgroundImage: `url(${skinDef.headerFriezeImage})`,
+                      backgroundSize: 'cover',
+                      backgroundPosition: 'center',
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'space-between',
+                      px: 1,
+                    }}
+                  >
+                    <Chip
+                      size="small"
+                      label={skinDef.name[localeKey]}
+                      sx={{
+                        height: 20,
+                        fontSize: 10.5,
+                        fontWeight: 800,
+                        bgcolor: skinDef.palette.headerBannerBg,
+                        color: skinDef.palette.headerTitleColor,
+                        border: `1px solid ${skinDef.palette.headerBannerBorder}`,
+                      }}
+                    />
+                    {isSkinActive && (
+                      <Chip
+                        size="small"
+                        icon={<CheckCircle sx={{
+                          fontSize: '13px !important',
+                          color: '#FFFFFF !important',
+                        }} />}
+                        label={t('pantheon.themes.activeBadge')}
+                        sx={{
+                          height: 20,
+                          fontSize: 10,
+                          fontWeight: 800,
+                          bgcolor: '#1B5E20',
+                          color: '#FFFFFF',
+                        }}
+                      />
+                    )}
+                  </Box>
+                  <Typography
+                    sx={{
+                      color: PANTHEON_COLORS.textSecondary,
+                      fontSize: 11.5,
+                      mb: 1,
+                      minHeight: 30,
+                    }}
+                  >
+                    {skinDef.description[localeKey]}
+                  </Typography>
+                  <Button
+                    size="small"
+                    fullWidth
+                    disabled={isSkinActive || isSkinBusy}
+                    onClick={() => {
+                      void handleSelectPanelSkin(skinDef.id);
+                    }}
+                    sx={{
+                      ...PANTHEON_UI.primaryGreenBtn,
+                      fontSize: 11.5,
+                    }}
+                  >
+                    {isSkinActive
+                      ? t('pantheon.themes.activeBadge')
+                      : t('pantheon.themes.activate')}
+                  </Button>
+                </Box>
+              </Grid>
+            );
+          })}
+        </Grid>
+
+        <Typography
+          sx={{
+            color: PANTHEON_COLORS.textPrimary,
+            fontWeight: 900,
+            fontSize: 14,
+            mb: 0.5,
+            textTransform: 'uppercase',
+            letterSpacing: '0.03em',
+          }}
+        >
+          {t('pantheon.themes.backgroundsTitle')}
+        </Typography>
         <Typography
           variant="body2"
           sx={{

@@ -194,6 +194,46 @@ test('cell themes enforce lock checks and idempotent atomic diamond unlocks', {
 
   assert.equal(ledger.length, 1);
   assert.equal(ledger[0].amount, -150);
+
+  // Panel skin switcher persists classic_wood <-> olympus_marble and rejects invalid IDs
+  const skinMarble = await invoke(
+    PantheonThemes.setPanelSkin(db),
+    makeReq({
+      body: { skinId: 'olympus_marble' },
+      session,
+    }),
+  );
+
+  assert.equal(skinMarble.statusCode, 200);
+  assert.equal(skinMarble.body.activePanelSkin, 'olympus_marble');
+
+  const storedAfterMarble = await db.user.findUnique({
+    where: { id: userId },
+    select: { activePanelSkin: true },
+  });
+
+  assert.equal(storedAfterMarble.activePanelSkin, 'olympus_marble');
+
+  const skinInvalid = await invoke(
+    PantheonThemes.setPanelSkin(db),
+    makeReq({
+      body: { skinId: 'invalid_skin' },
+      session,
+    }),
+  );
+
+  assert.equal(skinInvalid.statusCode, 400);
+
+  const skinWood = await invoke(
+    PantheonThemes.setPanelSkin(db),
+    makeReq({
+      body: { skinId: 'classic_wood' },
+      session,
+    }),
+  );
+
+  assert.equal(skinWood.statusCode, 200);
+  assert.equal(skinWood.body.activePanelSkin, 'classic_wood');
 });
 
 test('weekly titan fight reduces global BigInt HP, unlocks title, caps 3/day, claims atomically', {

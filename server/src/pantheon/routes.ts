@@ -158,9 +158,10 @@ export const initPantheonRoutes = (
   app.post('/api/pantheon/brute/:name/skills/:skill/upgrade', PantheonSkills.upgrade(prisma));
   app.post('/api/pantheon/brute/:name/skills/reset', PantheonSkills.reset(prisma));
 
-  // Interchangeable Cell backdrop themes (free & Diamond unlocks).
+  // Interchangeable Cell backdrop themes (free & Diamond unlocks) and UI panel skins.
   app.put('/api/pantheon/user/theme', PantheonThemes.setActive(prisma));
   app.post('/api/pantheon/user/theme/unlock', PantheonThemes.unlock(prisma));
+  app.put('/api/pantheon/user/panel-skin', PantheonThemes.setPanelSkin(prisma));
 
   // Ranked 1v1 matchmaking, leaderboard, and stat-boosting Titles.
   app.get('/api/pantheon/ranked/leaderboard', PantheonRanked.leaderboard(prisma));

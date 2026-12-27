@@ -2,6 +2,7 @@ import {
   BrutesGetOpponentsResponse,
   getCalculatedBrute,
   getFightsLeft,
+  getPantheonPanelSkin,
   getPantheonRankedDivision,
   getXPNeeded,
   PANTHEON_FIGHT_COOLDOWN_MS,
@@ -62,6 +63,11 @@ export const ArenaView = () => {
   );
 
   const isEventBrute = Boolean(brute?.eventId);
+
+  const panelSkin = useMemo(
+    () => getPantheonPanelSkin(user?.activePanelSkin ?? brute?.user?.activePanelSkin),
+    [brute?.user?.activePanelSkin, user?.activePanelSkin],
+  );
 
   const {
     isCoolingDown,
@@ -253,28 +259,96 @@ export const ArenaView = () => {
   return brute && (
     <Page headerUrl={`/${brute.name}/cell`}>
       <Paper sx={{
-        mx: 4,
+        mx: 3,
+        px: 2.5,
+        py: 1.25,
         display: 'flex',
         justifyContent: 'center',
         alignItems: 'center',
         flexWrap: 'wrap',
+        gap: 1.5,
+        borderRadius: 2,
+        backgroundImage: `url(${panelSkin.headerFriezeImage})`,
+        backgroundSize: 'auto 100%',
+        backgroundRepeat: 'repeat-x',
+        bgcolor: panelSkin.palette.headerBannerBg,
+        border: `3px solid ${panelSkin.palette.outerBorder}`,
+        boxShadow: '0 6px 14px rgba(0, 0, 0, 0.30)',
+        position: 'relative',
+        zIndex: 3,
       }}
       >
-        <Text h3 bold upperCase typo="handwritten" sx={{ mr: 2 }}>{t('title')}</Text>
+        <Text
+          h3
+          bold
+          upperCase
+          typo="handwritten"
+          sx={{
+            px: 2,
+            py: 0.25,
+            borderRadius: 1,
+            bgcolor: panelSkin.palette.headerBannerBg,
+            color: panelSkin.palette.headerTitleColor,
+            border: `2px solid ${panelSkin.palette.headerBannerBorder}`,
+            textShadow: panelSkin.palette.headerTitleShadow,
+          }}
+        >
+          {t('title')}
+        </Text>
         {isEventBrute ? (
-          <Text bold color="secondary">{fightsLeft > 1 ? t('fightsLeft', { value: getFightsLeft(brute) }) : t('fightLeft')}</Text>
+          <Text
+            bold
+            sx={{
+              px: 1.25,
+              py: 0.3,
+              borderRadius: 1,
+              bgcolor: '#8B1E1E',
+              color: '#FFFFFF',
+              border: '1.5px solid #4A0E0E',
+            }}
+          >
+            {fightsLeft > 1 ? t('fightsLeft', { value: getFightsLeft(brute) }) : t('fightLeft')}
+          </Text>
         ) : (
-          <Text bold color="success.main">{t('pantheon.unlimitedArena')}</Text>
+          <Text
+            bold
+            sx={{
+              px: 1.25,
+              py: 0.3,
+              borderRadius: 1,
+              bgcolor: panelSkin.palette.arenaBadgeBg,
+              color: panelSkin.palette.arenaBadgeColor,
+              border: `1.5px solid ${panelSkin.palette.arenaBadgeBorder}`,
+            }}
+          >
+            {t('pantheon.unlimitedArena')}
+          </Text>
         )}
         {isCoolingDown && (
-          <Text bold color="warning.main" sx={{ ml: 2 }}>
+          <Text
+            bold
+            sx={{
+              px: 1.25,
+              py: 0.3,
+              borderRadius: 1,
+              bgcolor: '#D85A1A',
+              color: '#FFFFFF',
+              border: '1.5px solid #5C2408',
+            }}
+          >
             {t('pantheon.cooldownCountdown', { seconds: remainingSeconds })}
           </Text>
         )}
       </Paper>
       <Paper sx={{
-        bgcolor: 'background.paperLight',
-        mt: -2,
+        bgcolor: panelSkin.palette.panelBg,
+        backgroundImage: `url(${panelSkin.frameTextureImage})`,
+        backgroundSize: '512px 256px',
+        border: `3px solid ${panelSkin.palette.outerBorder}`,
+        borderRadius: 2,
+        pt: 3,
+        mt: -1.5,
+        boxShadow: '0 10px 24px rgba(20, 10, 4, 0.36)',
       }}>
         {brute && loading ? <Loader height={420} /> : (
           <>
@@ -324,9 +398,17 @@ export const ArenaView = () => {
                         <Grid item key={opponent.name} xs={12} sm={6}>
                           <Box sx={{
                             position: 'relative',
-                            width: 185,
+                            width: 192,
                             mx: 'auto',
                             height: 1,
+                            p: 0.4,
+                            borderRadius: 1.5,
+                            bgcolor: panelSkin.palette.cardBg,
+                            border: `2px solid ${panelSkin.palette.cardBorder}`,
+                            transition: 'border-color 0.15s ease',
+                            '&:hover': {
+                              borderColor: panelSkin.palette.cardHoverBorder,
+                            },
                           }}>
                             <BruteButton
                               brute={opponent}

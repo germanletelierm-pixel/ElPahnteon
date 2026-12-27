@@ -261,6 +261,7 @@ export const Brutes = {
               name: true,
               lastSeen: true,
               activeCellTheme: true,
+              activePanelSkin: true,
             },
           },
           tournaments: {

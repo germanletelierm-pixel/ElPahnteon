@@ -1,4 +1,5 @@
 import {
+  getPantheonPanelSkin,
   getPantheonRankedDivision,
   getPantheonTitleById,
 } from '@labrute/core';
@@ -109,16 +110,20 @@ export const CellSocials = ({
     ? getPantheonTitleById(brute?.equippedTitle)
     : null;
 
+  const panelSkin = getPantheonPanelSkin(user?.activePanelSkin ?? brute?.user?.activePanelSkin);
+
   return brute && (
     <Paper sx={{
       position: 'relative',
       overflow: 'visible',
-      p: division ? 1.5 : undefined,
-      background: division ? division.headerGradient : undefined,
-      border: division ? `2.5px solid ${division.frameBorder}` : undefined,
-      boxShadow: division
-        ? `0 6px 18px ${division.accentGlow}, inset 0 1px 0 rgba(255,255,255,0.18)`
-        : undefined,
+      p: 1.5,
+      borderRadius: 1.5,
+      backgroundImage: `url(${panelSkin.headerBannerImage})`,
+      backgroundSize: 'cover',
+      backgroundPosition: 'center',
+      bgcolor: panelSkin.palette.headerBannerBg,
+      border: `2.5px solid ${panelSkin.palette.headerBannerBorder}`,
+      boxShadow: '0 6px 14px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255,255,255,0.2)',
       ...sx,
     }} {...rest}>
       <Grid container spacing={1.25} alignItems="center">
@@ -126,17 +131,30 @@ export const CellSocials = ({
           <Stack direction="row" spacing={1.25} alignItems="center">
             {division && (
               <Box
-                component="img"
-                src={division.shieldImage}
-                alt={division.name[localeKey]}
                 sx={{
-                  width: smallScreen ? 52 : 66,
-                  height: smallScreen ? 52 : 66,
-                  objectFit: 'contain',
+                  width: smallScreen ? 58 : 74,
+                  height: smallScreen ? 58 : 74,
+                  borderRadius: '50%',
                   flexShrink: 0,
-                  filter: `drop-shadow(0 4px 10px ${division.accentGlow})`,
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  bgcolor: panelSkin.palette.headerAccentBg,
+                  border: `3px solid ${panelSkin.palette.headerStatBorder}`,
+                  boxShadow: `0 4px 10px ${division.accentGlow}`,
                 }}
-              />
+              >
+                <Box
+                  component="img"
+                  src={division.shieldImage}
+                  alt={division.name[localeKey]}
+                  sx={{
+                    width: smallScreen ? 46 : 58,
+                    height: smallScreen ? 46 : 58,
+                    objectFit: 'contain',
+                  }}
+                />
+              </Box>
             )}
             <Box sx={{ minWidth: 0 }}>
               <Stack direction="row" spacing={0.5} alignItems="center" flexWrap="wrap">
@@ -171,9 +189,14 @@ export const CellSocials = ({
                   smallCaps
                   sx={{
                     display: 'inline-block',
-                    color: division ? '#FFF8E7' : undefined,
-                    textShadow: division ? '0 2px 4px rgba(0,0,0,0.65)' : undefined,
-                    lineHeight: 1.05,
+                    px: 1,
+                    py: 0.15,
+                    borderRadius: 0.75,
+                    bgcolor: panelSkin.palette.headerBannerBg,
+                    color: panelSkin.palette.headerTitleColor,
+                    border: `1.5px solid ${panelSkin.palette.headerBannerBorder}`,
+                    textShadow: panelSkin.palette.headerTitleShadow,
+                    lineHeight: 1.08,
                   }}
                 >
                   {brute.name}
@@ -240,15 +263,18 @@ export const CellSocials = ({
                       size="small"
                       startIcon={<Person fontSize="small" />}
                       sx={{
-                        p: 0.25,
-                        color: division ? '#F6E7C1' : 'secondary.main',
+                        px: 0.65,
+                        py: 0.2,
+                        bgcolor: panelSkin.palette.headerAccentBg,
+                        color: panelSkin.palette.headerAccentColor,
+                        border: `1px solid ${panelSkin.palette.headerBannerBorder}`,
                         textTransform: 'none',
                       }}
                     >
                       <Text
                         smallCaps
                         subtitle2
-                        sx={{ color: division ? '#F6E7C1' : undefined }}
+                        sx={{ color: panelSkin.palette.headerAccentColor }}
                       >
                         {brute.user.name}
                       </Text>
@@ -271,24 +297,24 @@ export const CellSocials = ({
           <Grid container spacing={0.65}>
             {!!brute.master && (
               <Grid item xs={6}>
-                <Box sx={division ? {
+                <Box sx={{
                   px: 0.85,
                   py: 0.4,
                   borderRadius: 1,
-                  bgcolor: 'rgba(15, 10, 5, 0.48)',
-                  border: '1px solid rgba(255, 224, 130, 0.28)',
-                } : undefined}>
+                  bgcolor: panelSkin.palette.headerStatBg,
+                  border: `1.5px solid ${panelSkin.palette.headerStatBorder}`,
+                }}>
                   <Text
                     bold
                     component="span"
-                    sx={{ color: division ? '#FFE082' : 'secondary.main' }}
+                    sx={{ color: panelSkin.palette.headerStatLabel }}
                   >
                     {t('master')}:{' '}
                   </Text>
                   <Text bold component="span">
                     <Link
                       to={`/${brute.master.name}/cell`}
-                      sx={{ color: division ? '#FFF8E7' : undefined }}
+                      sx={{ color: panelSkin.palette.headerStatValue }}
                     >
                       {brute.master.name}
                     </Link>
@@ -298,22 +324,22 @@ export const CellSocials = ({
             )}
             <Grid item xs={6}>
               <Tooltip title={t('rankingUpdatedDaily')}>
-                <Box sx={division ? {
+                <Box sx={{
                   px: 0.85,
                   py: 0.4,
                   borderRadius: 1,
-                  bgcolor: 'rgba(15, 10, 5, 0.48)',
-                  border: '1px solid rgba(255, 224, 130, 0.28)',
-                } : undefined}>
+                  bgcolor: panelSkin.palette.headerStatBg,
+                  border: `1.5px solid ${panelSkin.palette.headerStatBorder}`,
+                }}>
                   <Link to={`/${brute.name}/ranking/${brute.eventId ? -1 : brute.ranking}`}>
                     <Text
                       bold
                       component="span"
-                      sx={{ color: division ? '#FFE082' : 'secondary.main' }}
+                      sx={{ color: panelSkin.palette.headerStatLabel }}
                     >
                       {t('ranking')}:{' '}
                     </Text>
-                    <Text bold component="span" sx={{ color: division ? '#FFF8E7' : undefined }}>
+                    <Text bold component="span" sx={{ color: panelSkin.palette.headerStatValue }}>
                       {ranking || 'NA'}
                     </Text>
                   </Link>
@@ -325,21 +351,21 @@ export const CellSocials = ({
                 wins: brute.victories,
                 losses: brute.losses,
               })}>
-                <Box sx={division ? {
+                <Box sx={{
                   px: 0.85,
                   py: 0.4,
                   borderRadius: 1,
-                  bgcolor: 'rgba(15, 10, 5, 0.48)',
-                  border: '1px solid rgba(255, 224, 130, 0.28)',
-                } : undefined}>
+                  bgcolor: panelSkin.palette.headerStatBg,
+                  border: `1.5px solid ${panelSkin.palette.headerStatBorder}`,
+                }}>
                   <Text
                     bold
                     component="span"
-                    sx={{ color: division ? '#FFE082' : 'secondary.main' }}
+                    sx={{ color: panelSkin.palette.headerStatLabel }}
                   >
                     {t('winrate')}:{' '}
                   </Text>
-                  <Text bold component="span" sx={{ color: division ? '#FFF8E7' : undefined }}>
+                  <Text bold component="span" sx={{ color: panelSkin.palette.headerStatValue }}>
                     {getBruteWinrate(brute)}
                   </Text>
                 </Box>
@@ -347,19 +373,19 @@ export const CellSocials = ({
             </Grid>
             <Grid item xs={6}>
               <Tooltip title={t('created', { date: dayjs.utc(brute.createdAt).format('LLL') })}>
-                <Box sx={division ? {
+                <Box sx={{
                   px: 0.85,
                   py: 0.4,
                   borderRadius: 1,
-                  bgcolor: 'rgba(15, 10, 5, 0.48)',
-                  border: '1px solid rgba(255, 224, 130, 0.28)',
-                } : undefined}>
-                  <Text bold component="span" sx={{ color: division ? '#FFF8E7' : undefined }}>
+                  bgcolor: panelSkin.palette.headerStatBg,
+                  border: `1.5px solid ${panelSkin.palette.headerStatBorder}`,
+                }}>
+                  <Text bold component="span" sx={{ color: panelSkin.palette.headerStatValue }}>
                     <Today sx={{
                       verticalAlign: 'middle',
                       mr: 0.5,
                       fontSize: 16,
-                      color: division ? '#FFE082' : 'secondary.main',
+                      color: panelSkin.palette.headerStatLabel,
                     }} />
                     {dayjs.utc(brute.createdAt).fromNow()}
                   </Text>
@@ -368,22 +394,22 @@ export const CellSocials = ({
             </Grid>
             {!!brute.pupilsCount && (
               <Grid item xs={6}>
-                <Box sx={division ? {
+                <Box sx={{
                   px: 0.85,
                   py: 0.4,
                   borderRadius: 1,
-                  bgcolor: 'rgba(15, 10, 5, 0.48)',
-                  border: '1px solid rgba(255, 224, 130, 0.28)',
-                } : undefined}>
+                  bgcolor: panelSkin.palette.headerStatBg,
+                  border: `1.5px solid ${panelSkin.palette.headerStatBorder}`,
+                }}>
                   <Link to={`/${brute.name}/dojo`}>
                     <Text
                       bold
                       component="span"
-                      sx={{ color: division ? '#FFE082' : 'secondary.main' }}
+                      sx={{ color: panelSkin.palette.headerStatLabel }}
                     >
                       {t('pupils')}:{' '}
                     </Text>
-                    <Text bold component="span" sx={{ color: division ? '#FFF8E7' : undefined }}>
+                    <Text bold component="span" sx={{ color: panelSkin.palette.headerStatValue }}>
                       {brute.pupilsCount}
                     </Text>
                     <DojoRankIcon pupilsCount={brute.pupilsCount} sx={{ ml: 0.5 }} />

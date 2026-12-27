@@ -137,6 +137,7 @@ exports.Prisma.UserScalarFieldEnum = {
   loginStreak: 'loginStreak',
   lastStreakClaimDate: 'lastStreakClaimDate',
   activeCellTheme: 'activeCellTheme',
+  activePanelSkin: 'activePanelSkin',
   unlockedCellThemes: 'unlockedCellThemes',
   fightSpeed: 'fightSpeed',
   backgroundMusic: 'backgroundMusic',

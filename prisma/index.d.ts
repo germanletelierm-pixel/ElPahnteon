@@ -7968,6 +7968,7 @@ export namespace Prisma {
     loginStreak: number | null
     lastStreakClaimDate: string | null
     activeCellTheme: string | null
+    activePanelSkin: string | null
     fightSpeed: number | null
     backgroundMusic: boolean | null
     dinorpgDone: Date | null
@@ -8000,6 +8001,7 @@ export namespace Prisma {
     loginStreak: number | null
     lastStreakClaimDate: string | null
     activeCellTheme: string | null
+    activePanelSkin: string | null
     fightSpeed: number | null
     backgroundMusic: boolean | null
     dinorpgDone: Date | null
@@ -8032,6 +8034,7 @@ export namespace Prisma {
     loginStreak: number
     lastStreakClaimDate: number
     activeCellTheme: number
+    activePanelSkin: number
     unlockedCellThemes: number
     fightSpeed: number
     backgroundMusic: number
@@ -8088,6 +8091,7 @@ export namespace Prisma {
     loginStreak?: true
     lastStreakClaimDate?: true
     activeCellTheme?: true
+    activePanelSkin?: true
     fightSpeed?: true
     backgroundMusic?: true
     dinorpgDone?: true
@@ -8120,6 +8124,7 @@ export namespace Prisma {
     loginStreak?: true
     lastStreakClaimDate?: true
     activeCellTheme?: true
+    activePanelSkin?: true
     fightSpeed?: true
     backgroundMusic?: true
     dinorpgDone?: true
@@ -8152,6 +8157,7 @@ export namespace Prisma {
     loginStreak?: true
     lastStreakClaimDate?: true
     activeCellTheme?: true
+    activePanelSkin?: true
     unlockedCellThemes?: true
     fightSpeed?: true
     backgroundMusic?: true
@@ -8275,6 +8281,7 @@ export namespace Prisma {
     loginStreak: number
     lastStreakClaimDate: string | null
     activeCellTheme: string
+    activePanelSkin: string
     unlockedCellThemes: string[]
     fightSpeed: number
     backgroundMusic: boolean
@@ -8330,6 +8337,7 @@ export namespace Prisma {
     loginStreak?: boolean
     lastStreakClaimDate?: boolean
     activeCellTheme?: boolean
+    activePanelSkin?: boolean
     unlockedCellThemes?: boolean
     fightSpeed?: boolean
     backgroundMusic?: boolean
@@ -8389,6 +8397,7 @@ export namespace Prisma {
     loginStreak?: boolean
     lastStreakClaimDate?: boolean
     activeCellTheme?: boolean
+    activePanelSkin?: boolean
     unlockedCellThemes?: boolean
     fightSpeed?: boolean
     backgroundMusic?: boolean
@@ -8426,6 +8435,7 @@ export namespace Prisma {
     loginStreak?: boolean
     lastStreakClaimDate?: boolean
     activeCellTheme?: boolean
+    activePanelSkin?: boolean
     unlockedCellThemes?: boolean
     fightSpeed?: boolean
     backgroundMusic?: boolean
@@ -8463,6 +8473,7 @@ export namespace Prisma {
     loginStreak?: boolean
     lastStreakClaimDate?: boolean
     activeCellTheme?: boolean
+    activePanelSkin?: boolean
     unlockedCellThemes?: boolean
     fightSpeed?: boolean
     backgroundMusic?: boolean
@@ -8483,7 +8494,7 @@ export namespace Prisma {
     sharedBrowserId?: boolean
   }
 
-  export type UserOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "appealReference" | "lang" | "name" | "username" | "email" | "passwordHash" | "admin" | "moderator" | "bruteLimit" | "gold" | "diamonds" | "loginStreak" | "lastStreakClaimDate" | "activeCellTheme" | "unlockedCellThemes" | "fightSpeed" | "backgroundMusic" | "dinorpgDone" | "ips" | "fingerprints" | "browserIds" | "createdAt" | "bannedAt" | "banReason" | "banAppealCode" | "displayVersusPage" | "alwaysDisplayScrubber" | "displayOpponentDetails" | "transferedBrutesCount" | "termsAccepted" | "lastSeen" | "sharedBrowserId", ExtArgs["result"]["user"]>
+  export type UserOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "appealReference" | "lang" | "name" | "username" | "email" | "passwordHash" | "admin" | "moderator" | "bruteLimit" | "gold" | "diamonds" | "loginStreak" | "lastStreakClaimDate" | "activeCellTheme" | "activePanelSkin" | "unlockedCellThemes" | "fightSpeed" | "backgroundMusic" | "dinorpgDone" | "ips" | "fingerprints" | "browserIds" | "createdAt" | "bannedAt" | "banReason" | "banAppealCode" | "displayVersusPage" | "alwaysDisplayScrubber" | "displayOpponentDetails" | "transferedBrutesCount" | "termsAccepted" | "lastSeen" | "sharedBrowserId", ExtArgs["result"]["user"]>
   export type UserInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     accountObservations?: boolean | User$accountObservationsArgs<ExtArgs>
     accountActivitySamples?: boolean | User$accountActivitySamplesArgs<ExtArgs>
@@ -8558,6 +8569,7 @@ export namespace Prisma {
       loginStreak: number
       lastStreakClaimDate: string | null
       activeCellTheme: string
+      activePanelSkin: string
       unlockedCellThemes: string[]
       fightSpeed: number
       backgroundMusic: boolean
@@ -9036,6 +9048,7 @@ export namespace Prisma {
     readonly loginStreak: FieldRef<"User", 'Int'>
     readonly lastStreakClaimDate: FieldRef<"User", 'String'>
     readonly activeCellTheme: FieldRef<"User", 'String'>
+    readonly activePanelSkin: FieldRef<"User", 'String'>
     readonly unlockedCellThemes: FieldRef<"User", 'String[]'>
     readonly fightSpeed: FieldRef<"User", 'Int'>
     readonly backgroundMusic: FieldRef<"User", 'Boolean'>
@@ -79179,6 +79192,7 @@ export namespace Prisma {
     loginStreak: 'loginStreak',
     lastStreakClaimDate: 'lastStreakClaimDate',
     activeCellTheme: 'activeCellTheme',
+    activePanelSkin: 'activePanelSkin',
     unlockedCellThemes: 'unlockedCellThemes',
     fightSpeed: 'fightSpeed',
     backgroundMusic: 'backgroundMusic',
@@ -80626,6 +80640,7 @@ export namespace Prisma {
     loginStreak?: IntFilter<"User"> | number
     lastStreakClaimDate?: StringNullableFilter<"User"> | string | null
     activeCellTheme?: StringFilter<"User"> | string
+    activePanelSkin?: StringFilter<"User"> | string
     unlockedCellThemes?: StringNullableListFilter<"User">
     fightSpeed?: IntFilter<"User"> | number
     backgroundMusic?: BoolFilter<"User"> | boolean
@@ -80684,6 +80699,7 @@ export namespace Prisma {
     loginStreak?: SortOrder
     lastStreakClaimDate?: SortOrderInput | SortOrder
     activeCellTheme?: SortOrder
+    activePanelSkin?: SortOrder
     unlockedCellThemes?: SortOrder
     fightSpeed?: SortOrder
     backgroundMusic?: SortOrder
@@ -80745,6 +80761,7 @@ export namespace Prisma {
     loginStreak?: IntFilter<"User"> | number
     lastStreakClaimDate?: StringNullableFilter<"User"> | string | null
     activeCellTheme?: StringFilter<"User"> | string
+    activePanelSkin?: StringFilter<"User"> | string
     unlockedCellThemes?: StringNullableListFilter<"User">
     fightSpeed?: IntFilter<"User"> | number
     backgroundMusic?: BoolFilter<"User"> | boolean
@@ -80803,6 +80820,7 @@ export namespace Prisma {
     loginStreak?: SortOrder
     lastStreakClaimDate?: SortOrderInput | SortOrder
     activeCellTheme?: SortOrder
+    activePanelSkin?: SortOrder
     unlockedCellThemes?: SortOrder
     fightSpeed?: SortOrder
     backgroundMusic?: SortOrder
@@ -80847,6 +80865,7 @@ export namespace Prisma {
     loginStreak?: IntWithAggregatesFilter<"User"> | number
     lastStreakClaimDate?: StringNullableWithAggregatesFilter<"User"> | string | null
     activeCellTheme?: StringWithAggregatesFilter<"User"> | string
+    activePanelSkin?: StringWithAggregatesFilter<"User"> | string
     unlockedCellThemes?: StringNullableListFilter<"User">
     fightSpeed?: IntWithAggregatesFilter<"User"> | number
     backgroundMusic?: BoolWithAggregatesFilter<"User"> | boolean
@@ -85440,6 +85459,7 @@ export namespace Prisma {
     loginStreak?: number
     lastStreakClaimDate?: string | null
     activeCellTheme?: string
+    activePanelSkin?: string
     unlockedCellThemes?: UserCreateunlockedCellThemesInput | string[]
     fightSpeed?: number
     backgroundMusic?: boolean
@@ -85497,6 +85517,7 @@ export namespace Prisma {
     loginStreak?: number
     lastStreakClaimDate?: string | null
     activeCellTheme?: string
+    activePanelSkin?: string
     unlockedCellThemes?: UserCreateunlockedCellThemesInput | string[]
     fightSpeed?: number
     backgroundMusic?: boolean
@@ -85554,6 +85575,7 @@ export namespace Prisma {
     loginStreak?: IntFieldUpdateOperationsInput | number
     lastStreakClaimDate?: NullableStringFieldUpdateOperationsInput | string | null
     activeCellTheme?: StringFieldUpdateOperationsInput | string
+    activePanelSkin?: StringFieldUpdateOperationsInput | string
     unlockedCellThemes?: UserUpdateunlockedCellThemesInput | string[]
     fightSpeed?: IntFieldUpdateOperationsInput | number
     backgroundMusic?: BoolFieldUpdateOperationsInput | boolean
@@ -85611,6 +85633,7 @@ export namespace Prisma {
     loginStreak?: IntFieldUpdateOperationsInput | number
     lastStreakClaimDate?: NullableStringFieldUpdateOperationsInput | string | null
     activeCellTheme?: StringFieldUpdateOperationsInput | string
+    activePanelSkin?: StringFieldUpdateOperationsInput | string
     unlockedCellThemes?: UserUpdateunlockedCellThemesInput | string[]
     fightSpeed?: IntFieldUpdateOperationsInput | number
     backgroundMusic?: BoolFieldUpdateOperationsInput | boolean
@@ -85668,6 +85691,7 @@ export namespace Prisma {
     loginStreak?: number
     lastStreakClaimDate?: string | null
     activeCellTheme?: string
+    activePanelSkin?: string
     unlockedCellThemes?: UserCreateunlockedCellThemesInput | string[]
     fightSpeed?: number
     backgroundMusic?: boolean
@@ -85704,6 +85728,7 @@ export namespace Prisma {
     loginStreak?: IntFieldUpdateOperationsInput | number
     lastStreakClaimDate?: NullableStringFieldUpdateOperationsInput | string | null
     activeCellTheme?: StringFieldUpdateOperationsInput | string
+    activePanelSkin?: StringFieldUpdateOperationsInput | string
     unlockedCellThemes?: UserUpdateunlockedCellThemesInput | string[]
     fightSpeed?: IntFieldUpdateOperationsInput | number
     backgroundMusic?: BoolFieldUpdateOperationsInput | boolean
@@ -85739,6 +85764,7 @@ export namespace Prisma {
     loginStreak?: IntFieldUpdateOperationsInput | number
     lastStreakClaimDate?: NullableStringFieldUpdateOperationsInput | string | null
     activeCellTheme?: StringFieldUpdateOperationsInput | string
+    activePanelSkin?: StringFieldUpdateOperationsInput | string
     unlockedCellThemes?: UserUpdateunlockedCellThemesInput | string[]
     fightSpeed?: IntFieldUpdateOperationsInput | number
     backgroundMusic?: BoolFieldUpdateOperationsInput | boolean
@@ -90937,6 +90963,7 @@ export namespace Prisma {
     loginStreak?: SortOrder
     lastStreakClaimDate?: SortOrder
     activeCellTheme?: SortOrder
+    activePanelSkin?: SortOrder
     unlockedCellThemes?: SortOrder
     fightSpeed?: SortOrder
     backgroundMusic?: SortOrder
@@ -90982,6 +91009,7 @@ export namespace Prisma {
     loginStreak?: SortOrder
     lastStreakClaimDate?: SortOrder
     activeCellTheme?: SortOrder
+    activePanelSkin?: SortOrder
     fightSpeed?: SortOrder
     backgroundMusic?: SortOrder
     dinorpgDone?: SortOrder
@@ -91014,6 +91042,7 @@ export namespace Prisma {
     loginStreak?: SortOrder
     lastStreakClaimDate?: SortOrder
     activeCellTheme?: SortOrder
+    activePanelSkin?: SortOrder
     fightSpeed?: SortOrder
     backgroundMusic?: SortOrder
     dinorpgDone?: SortOrder
@@ -102400,6 +102429,7 @@ export namespace Prisma {
     loginStreak?: number
     lastStreakClaimDate?: string | null
     activeCellTheme?: string
+    activePanelSkin?: string
     unlockedCellThemes?: UserCreateunlockedCellThemesInput | string[]
     fightSpeed?: number
     backgroundMusic?: boolean
@@ -102456,6 +102486,7 @@ export namespace Prisma {
     loginStreak?: number
     lastStreakClaimDate?: string | null
     activeCellTheme?: string
+    activePanelSkin?: string
     unlockedCellThemes?: UserCreateunlockedCellThemesInput | string[]
     fightSpeed?: number
     backgroundMusic?: boolean
@@ -102528,6 +102559,7 @@ export namespace Prisma {
     loginStreak?: IntFieldUpdateOperationsInput | number
     lastStreakClaimDate?: NullableStringFieldUpdateOperationsInput | string | null
     activeCellTheme?: StringFieldUpdateOperationsInput | string
+    activePanelSkin?: StringFieldUpdateOperationsInput | string
     unlockedCellThemes?: UserUpdateunlockedCellThemesInput | string[]
     fightSpeed?: IntFieldUpdateOperationsInput | number
     backgroundMusic?: BoolFieldUpdateOperationsInput | boolean
@@ -102584,6 +102616,7 @@ export namespace Prisma {
     loginStreak?: IntFieldUpdateOperationsInput | number
     lastStreakClaimDate?: NullableStringFieldUpdateOperationsInput | string | null
     activeCellTheme?: StringFieldUpdateOperationsInput | string
+    activePanelSkin?: StringFieldUpdateOperationsInput | string
     unlockedCellThemes?: UserUpdateunlockedCellThemesInput | string[]
     fightSpeed?: IntFieldUpdateOperationsInput | number
     backgroundMusic?: BoolFieldUpdateOperationsInput | boolean
@@ -102640,6 +102673,7 @@ export namespace Prisma {
     loginStreak?: number
     lastStreakClaimDate?: string | null
     activeCellTheme?: string
+    activePanelSkin?: string
     unlockedCellThemes?: UserCreateunlockedCellThemesInput | string[]
     fightSpeed?: number
     backgroundMusic?: boolean
@@ -102696,6 +102730,7 @@ export namespace Prisma {
     loginStreak?: number
     lastStreakClaimDate?: string | null
     activeCellTheme?: string
+    activePanelSkin?: string
     unlockedCellThemes?: UserCreateunlockedCellThemesInput | string[]
     fightSpeed?: number
     backgroundMusic?: boolean
@@ -102768,6 +102803,7 @@ export namespace Prisma {
     loginStreak?: IntFieldUpdateOperationsInput | number
     lastStreakClaimDate?: NullableStringFieldUpdateOperationsInput | string | null
     activeCellTheme?: StringFieldUpdateOperationsInput | string
+    activePanelSkin?: StringFieldUpdateOperationsInput | string
     unlockedCellThemes?: UserUpdateunlockedCellThemesInput | string[]
     fightSpeed?: IntFieldUpdateOperationsInput | number
     backgroundMusic?: BoolFieldUpdateOperationsInput | boolean
@@ -102824,6 +102860,7 @@ export namespace Prisma {
     loginStreak?: IntFieldUpdateOperationsInput | number
     lastStreakClaimDate?: NullableStringFieldUpdateOperationsInput | string | null
     activeCellTheme?: StringFieldUpdateOperationsInput | string
+    activePanelSkin?: StringFieldUpdateOperationsInput | string
     unlockedCellThemes?: UserUpdateunlockedCellThemesInput | string[]
     fightSpeed?: IntFieldUpdateOperationsInput | number
     backgroundMusic?: BoolFieldUpdateOperationsInput | boolean
@@ -102880,6 +102917,7 @@ export namespace Prisma {
     loginStreak?: number
     lastStreakClaimDate?: string | null
     activeCellTheme?: string
+    activePanelSkin?: string
     unlockedCellThemes?: UserCreateunlockedCellThemesInput | string[]
     fightSpeed?: number
     backgroundMusic?: boolean
@@ -102936,6 +102974,7 @@ export namespace Prisma {
     loginStreak?: number
     lastStreakClaimDate?: string | null
     activeCellTheme?: string
+    activePanelSkin?: string
     unlockedCellThemes?: UserCreateunlockedCellThemesInput | string[]
     fightSpeed?: number
     backgroundMusic?: boolean
@@ -103235,6 +103274,7 @@ export namespace Prisma {
     loginStreak?: IntFieldUpdateOperationsInput | number
     lastStreakClaimDate?: NullableStringFieldUpdateOperationsInput | string | null
     activeCellTheme?: StringFieldUpdateOperationsInput | string
+    activePanelSkin?: StringFieldUpdateOperationsInput | string
     unlockedCellThemes?: UserUpdateunlockedCellThemesInput | string[]
     fightSpeed?: IntFieldUpdateOperationsInput | number
     backgroundMusic?: BoolFieldUpdateOperationsInput | boolean
@@ -103291,6 +103331,7 @@ export namespace Prisma {
     loginStreak?: IntFieldUpdateOperationsInput | number
     lastStreakClaimDate?: NullableStringFieldUpdateOperationsInput | string | null
     activeCellTheme?: StringFieldUpdateOperationsInput | string
+    activePanelSkin?: StringFieldUpdateOperationsInput | string
     unlockedCellThemes?: UserUpdateunlockedCellThemesInput | string[]
     fightSpeed?: IntFieldUpdateOperationsInput | number
     backgroundMusic?: BoolFieldUpdateOperationsInput | boolean
@@ -103580,6 +103621,7 @@ export namespace Prisma {
     loginStreak?: number
     lastStreakClaimDate?: string | null
     activeCellTheme?: string
+    activePanelSkin?: string
     unlockedCellThemes?: UserCreateunlockedCellThemesInput | string[]
     fightSpeed?: number
     backgroundMusic?: boolean
@@ -103636,6 +103678,7 @@ export namespace Prisma {
     loginStreak?: number
     lastStreakClaimDate?: string | null
     activeCellTheme?: string
+    activePanelSkin?: string
     unlockedCellThemes?: UserCreateunlockedCellThemesInput | string[]
     fightSpeed?: number
     backgroundMusic?: boolean
@@ -105451,6 +105494,7 @@ export namespace Prisma {
     loginStreak?: number
     lastStreakClaimDate?: string | null
     activeCellTheme?: string
+    activePanelSkin?: string
     unlockedCellThemes?: UserCreateunlockedCellThemesInput | string[]
     fightSpeed?: number
     backgroundMusic?: boolean
@@ -105507,6 +105551,7 @@ export namespace Prisma {
     loginStreak?: number
     lastStreakClaimDate?: string | null
     activeCellTheme?: string
+    activePanelSkin?: string
     unlockedCellThemes?: UserCreateunlockedCellThemesInput | string[]
     fightSpeed?: number
     backgroundMusic?: boolean
@@ -105846,6 +105891,7 @@ export namespace Prisma {
     loginStreak?: IntFieldUpdateOperationsInput | number
     lastStreakClaimDate?: NullableStringFieldUpdateOperationsInput | string | null
     activeCellTheme?: StringFieldUpdateOperationsInput | string
+    activePanelSkin?: StringFieldUpdateOperationsInput | string
     unlockedCellThemes?: UserUpdateunlockedCellThemesInput | string[]
     fightSpeed?: IntFieldUpdateOperationsInput | number
     backgroundMusic?: BoolFieldUpdateOperationsInput | boolean
@@ -105902,6 +105948,7 @@ export namespace Prisma {
     loginStreak?: IntFieldUpdateOperationsInput | number
     lastStreakClaimDate?: NullableStringFieldUpdateOperationsInput | string | null
     activeCellTheme?: StringFieldUpdateOperationsInput | string
+    activePanelSkin?: StringFieldUpdateOperationsInput | string
     unlockedCellThemes?: UserUpdateunlockedCellThemesInput | string[]
     fightSpeed?: IntFieldUpdateOperationsInput | number
     backgroundMusic?: BoolFieldUpdateOperationsInput | boolean
@@ -106995,6 +107042,7 @@ export namespace Prisma {
     loginStreak?: IntFilter<"User"> | number
     lastStreakClaimDate?: StringNullableFilter<"User"> | string | null
     activeCellTheme?: StringFilter<"User"> | string
+    activePanelSkin?: StringFilter<"User"> | string
     unlockedCellThemes?: StringNullableListFilter<"User">
     fightSpeed?: IntFilter<"User"> | number
     backgroundMusic?: BoolFilter<"User"> | boolean
@@ -109650,6 +109698,7 @@ export namespace Prisma {
     loginStreak?: number
     lastStreakClaimDate?: string | null
     activeCellTheme?: string
+    activePanelSkin?: string
     unlockedCellThemes?: UserCreateunlockedCellThemesInput | string[]
     fightSpeed?: number
     backgroundMusic?: boolean
@@ -109706,6 +109755,7 @@ export namespace Prisma {
     loginStreak?: number
     lastStreakClaimDate?: string | null
     activeCellTheme?: string
+    activePanelSkin?: string
     unlockedCellThemes?: UserCreateunlockedCellThemesInput | string[]
     fightSpeed?: number
     backgroundMusic?: boolean
@@ -112130,6 +112180,7 @@ export namespace Prisma {
     loginStreak?: number
     lastStreakClaimDate?: string | null
     activeCellTheme?: string
+    activePanelSkin?: string
     unlockedCellThemes?: UserCreateunlockedCellThemesInput | string[]
     fightSpeed?: number
     backgroundMusic?: boolean
@@ -112186,6 +112237,7 @@ export namespace Prisma {
     loginStreak?: number
     lastStreakClaimDate?: string | null
     activeCellTheme?: string
+    activePanelSkin?: string
     unlockedCellThemes?: UserCreateunlockedCellThemesInput | string[]
     fightSpeed?: number
     backgroundMusic?: boolean
@@ -112491,6 +112543,7 @@ export namespace Prisma {
     loginStreak?: IntFieldUpdateOperationsInput | number
     lastStreakClaimDate?: NullableStringFieldUpdateOperationsInput | string | null
     activeCellTheme?: StringFieldUpdateOperationsInput | string
+    activePanelSkin?: StringFieldUpdateOperationsInput | string
     unlockedCellThemes?: UserUpdateunlockedCellThemesInput | string[]
     fightSpeed?: IntFieldUpdateOperationsInput | number
     backgroundMusic?: BoolFieldUpdateOperationsInput | boolean
@@ -112547,6 +112600,7 @@ export namespace Prisma {
     loginStreak?: IntFieldUpdateOperationsInput | number
     lastStreakClaimDate?: NullableStringFieldUpdateOperationsInput | string | null
     activeCellTheme?: StringFieldUpdateOperationsInput | string
+    activePanelSkin?: StringFieldUpdateOperationsInput | string
     unlockedCellThemes?: UserUpdateunlockedCellThemesInput | string[]
     fightSpeed?: IntFieldUpdateOperationsInput | number
     backgroundMusic?: BoolFieldUpdateOperationsInput | boolean
@@ -112603,6 +112657,7 @@ export namespace Prisma {
     loginStreak?: number
     lastStreakClaimDate?: string | null
     activeCellTheme?: string
+    activePanelSkin?: string
     unlockedCellThemes?: UserCreateunlockedCellThemesInput | string[]
     fightSpeed?: number
     backgroundMusic?: boolean
@@ -112659,6 +112714,7 @@ export namespace Prisma {
     loginStreak?: number
     lastStreakClaimDate?: string | null
     activeCellTheme?: string
+    activePanelSkin?: string
     unlockedCellThemes?: UserCreateunlockedCellThemesInput | string[]
     fightSpeed?: number
     backgroundMusic?: boolean
@@ -112731,6 +112787,7 @@ export namespace Prisma {
     loginStreak?: IntFieldUpdateOperationsInput | number
     lastStreakClaimDate?: NullableStringFieldUpdateOperationsInput | string | null
     activeCellTheme?: StringFieldUpdateOperationsInput | string
+    activePanelSkin?: StringFieldUpdateOperationsInput | string
     unlockedCellThemes?: UserUpdateunlockedCellThemesInput | string[]
     fightSpeed?: IntFieldUpdateOperationsInput | number
     backgroundMusic?: BoolFieldUpdateOperationsInput | boolean
@@ -112787,6 +112844,7 @@ export namespace Prisma {
     loginStreak?: IntFieldUpdateOperationsInput | number
     lastStreakClaimDate?: NullableStringFieldUpdateOperationsInput | string | null
     activeCellTheme?: StringFieldUpdateOperationsInput | string
+    activePanelSkin?: StringFieldUpdateOperationsInput | string
     unlockedCellThemes?: UserUpdateunlockedCellThemesInput | string[]
     fightSpeed?: IntFieldUpdateOperationsInput | number
     backgroundMusic?: BoolFieldUpdateOperationsInput | boolean
@@ -113763,6 +113821,7 @@ export namespace Prisma {
     loginStreak?: number
     lastStreakClaimDate?: string | null
     activeCellTheme?: string
+    activePanelSkin?: string
     unlockedCellThemes?: UserCreateunlockedCellThemesInput | string[]
     fightSpeed?: number
     backgroundMusic?: boolean
@@ -113819,6 +113878,7 @@ export namespace Prisma {
     loginStreak?: number
     lastStreakClaimDate?: string | null
     activeCellTheme?: string
+    activePanelSkin?: string
     unlockedCellThemes?: UserCreateunlockedCellThemesInput | string[]
     fightSpeed?: number
     backgroundMusic?: boolean
@@ -114118,6 +114178,7 @@ export namespace Prisma {
     loginStreak?: IntFieldUpdateOperationsInput | number
     lastStreakClaimDate?: NullableStringFieldUpdateOperationsInput | string | null
     activeCellTheme?: StringFieldUpdateOperationsInput | string
+    activePanelSkin?: StringFieldUpdateOperationsInput | string
     unlockedCellThemes?: UserUpdateunlockedCellThemesInput | string[]
     fightSpeed?: IntFieldUpdateOperationsInput | number
     backgroundMusic?: BoolFieldUpdateOperationsInput | boolean
@@ -114174,6 +114235,7 @@ export namespace Prisma {
     loginStreak?: IntFieldUpdateOperationsInput | number
     lastStreakClaimDate?: NullableStringFieldUpdateOperationsInput | string | null
     activeCellTheme?: StringFieldUpdateOperationsInput | string
+    activePanelSkin?: StringFieldUpdateOperationsInput | string
     unlockedCellThemes?: UserUpdateunlockedCellThemesInput | string[]
     fightSpeed?: IntFieldUpdateOperationsInput | number
     backgroundMusic?: BoolFieldUpdateOperationsInput | boolean
@@ -114690,6 +114752,7 @@ export namespace Prisma {
     loginStreak?: number
     lastStreakClaimDate?: string | null
     activeCellTheme?: string
+    activePanelSkin?: string
     unlockedCellThemes?: UserCreateunlockedCellThemesInput | string[]
     fightSpeed?: number
     backgroundMusic?: boolean
@@ -114746,6 +114809,7 @@ export namespace Prisma {
     loginStreak?: number
     lastStreakClaimDate?: string | null
     activeCellTheme?: string
+    activePanelSkin?: string
     unlockedCellThemes?: UserCreateunlockedCellThemesInput | string[]
     fightSpeed?: number
     backgroundMusic?: boolean
@@ -115051,6 +115115,7 @@ export namespace Prisma {
     loginStreak?: IntFieldUpdateOperationsInput | number
     lastStreakClaimDate?: NullableStringFieldUpdateOperationsInput | string | null
     activeCellTheme?: StringFieldUpdateOperationsInput | string
+    activePanelSkin?: StringFieldUpdateOperationsInput | string
     unlockedCellThemes?: UserUpdateunlockedCellThemesInput | string[]
     fightSpeed?: IntFieldUpdateOperationsInput | number
     backgroundMusic?: BoolFieldUpdateOperationsInput | boolean
@@ -115107,6 +115172,7 @@ export namespace Prisma {
     loginStreak?: IntFieldUpdateOperationsInput | number
     lastStreakClaimDate?: NullableStringFieldUpdateOperationsInput | string | null
     activeCellTheme?: StringFieldUpdateOperationsInput | string
+    activePanelSkin?: StringFieldUpdateOperationsInput | string
     unlockedCellThemes?: UserUpdateunlockedCellThemesInput | string[]
     fightSpeed?: IntFieldUpdateOperationsInput | number
     backgroundMusic?: BoolFieldUpdateOperationsInput | boolean
@@ -115390,6 +115456,7 @@ export namespace Prisma {
     loginStreak?: number
     lastStreakClaimDate?: string | null
     activeCellTheme?: string
+    activePanelSkin?: string
     unlockedCellThemes?: UserCreateunlockedCellThemesInput | string[]
     fightSpeed?: number
     backgroundMusic?: boolean
@@ -115446,6 +115513,7 @@ export namespace Prisma {
     loginStreak?: number
     lastStreakClaimDate?: string | null
     activeCellTheme?: string
+    activePanelSkin?: string
     unlockedCellThemes?: UserCreateunlockedCellThemesInput | string[]
     fightSpeed?: number
     backgroundMusic?: boolean
@@ -115507,6 +115575,7 @@ export namespace Prisma {
     loginStreak?: number
     lastStreakClaimDate?: string | null
     activeCellTheme?: string
+    activePanelSkin?: string
     unlockedCellThemes?: UserCreateunlockedCellThemesInput | string[]
     fightSpeed?: number
     backgroundMusic?: boolean
@@ -115563,6 +115632,7 @@ export namespace Prisma {
     loginStreak?: number
     lastStreakClaimDate?: string | null
     activeCellTheme?: string
+    activePanelSkin?: string
     unlockedCellThemes?: UserCreateunlockedCellThemesInput | string[]
     fightSpeed?: number
     backgroundMusic?: boolean
@@ -115884,6 +115954,7 @@ export namespace Prisma {
     loginStreak?: IntFieldUpdateOperationsInput | number
     lastStreakClaimDate?: NullableStringFieldUpdateOperationsInput | string | null
     activeCellTheme?: StringFieldUpdateOperationsInput | string
+    activePanelSkin?: StringFieldUpdateOperationsInput | string
     unlockedCellThemes?: UserUpdateunlockedCellThemesInput | string[]
     fightSpeed?: IntFieldUpdateOperationsInput | number
     backgroundMusic?: BoolFieldUpdateOperationsInput | boolean
@@ -115940,6 +116011,7 @@ export namespace Prisma {
     loginStreak?: IntFieldUpdateOperationsInput | number
     lastStreakClaimDate?: NullableStringFieldUpdateOperationsInput | string | null
     activeCellTheme?: StringFieldUpdateOperationsInput | string
+    activePanelSkin?: StringFieldUpdateOperationsInput | string
     unlockedCellThemes?: UserUpdateunlockedCellThemesInput | string[]
     fightSpeed?: IntFieldUpdateOperationsInput | number
     backgroundMusic?: BoolFieldUpdateOperationsInput | boolean
@@ -115996,6 +116068,7 @@ export namespace Prisma {
     loginStreak?: number
     lastStreakClaimDate?: string | null
     activeCellTheme?: string
+    activePanelSkin?: string
     unlockedCellThemes?: UserCreateunlockedCellThemesInput | string[]
     fightSpeed?: number
     backgroundMusic?: boolean
@@ -116052,6 +116125,7 @@ export namespace Prisma {
     loginStreak?: number
     lastStreakClaimDate?: string | null
     activeCellTheme?: string
+    activePanelSkin?: string
     unlockedCellThemes?: UserCreateunlockedCellThemesInput | string[]
     fightSpeed?: number
     backgroundMusic?: boolean
@@ -116193,6 +116267,7 @@ export namespace Prisma {
     loginStreak?: number
     lastStreakClaimDate?: string | null
     activeCellTheme?: string
+    activePanelSkin?: string
     unlockedCellThemes?: UserCreateunlockedCellThemesInput | string[]
     fightSpeed?: number
     backgroundMusic?: boolean
@@ -116249,6 +116324,7 @@ export namespace Prisma {
     loginStreak?: number
     lastStreakClaimDate?: string | null
     activeCellTheme?: string
+    activePanelSkin?: string
     unlockedCellThemes?: UserCreateunlockedCellThemesInput | string[]
     fightSpeed?: number
     backgroundMusic?: boolean
@@ -116346,6 +116422,7 @@ export namespace Prisma {
     loginStreak?: IntFieldUpdateOperationsInput | number
     lastStreakClaimDate?: NullableStringFieldUpdateOperationsInput | string | null
     activeCellTheme?: StringFieldUpdateOperationsInput | string
+    activePanelSkin?: StringFieldUpdateOperationsInput | string
     unlockedCellThemes?: UserUpdateunlockedCellThemesInput | string[]
     fightSpeed?: IntFieldUpdateOperationsInput | number
     backgroundMusic?: BoolFieldUpdateOperationsInput | boolean
@@ -116402,6 +116479,7 @@ export namespace Prisma {
     loginStreak?: IntFieldUpdateOperationsInput | number
     lastStreakClaimDate?: NullableStringFieldUpdateOperationsInput | string | null
     activeCellTheme?: StringFieldUpdateOperationsInput | string
+    activePanelSkin?: StringFieldUpdateOperationsInput | string
     unlockedCellThemes?: UserUpdateunlockedCellThemesInput | string[]
     fightSpeed?: IntFieldUpdateOperationsInput | number
     backgroundMusic?: BoolFieldUpdateOperationsInput | boolean
@@ -120975,6 +121053,7 @@ export namespace Prisma {
     loginStreak?: number
     lastStreakClaimDate?: string | null
     activeCellTheme?: string
+    activePanelSkin?: string
     unlockedCellThemes?: UserCreateunlockedCellThemesInput | string[]
     fightSpeed?: number
     backgroundMusic?: boolean
@@ -121031,6 +121110,7 @@ export namespace Prisma {
     loginStreak?: number
     lastStreakClaimDate?: string | null
     activeCellTheme?: string
+    activePanelSkin?: string
     unlockedCellThemes?: UserCreateunlockedCellThemesInput | string[]
     fightSpeed?: number
     backgroundMusic?: boolean
@@ -121336,6 +121416,7 @@ export namespace Prisma {
     loginStreak?: IntFieldUpdateOperationsInput | number
     lastStreakClaimDate?: NullableStringFieldUpdateOperationsInput | string | null
     activeCellTheme?: StringFieldUpdateOperationsInput | string
+    activePanelSkin?: StringFieldUpdateOperationsInput | string
     unlockedCellThemes?: UserUpdateunlockedCellThemesInput | string[]
     fightSpeed?: IntFieldUpdateOperationsInput | number
     backgroundMusic?: BoolFieldUpdateOperationsInput | boolean
@@ -121392,6 +121473,7 @@ export namespace Prisma {
     loginStreak?: IntFieldUpdateOperationsInput | number
     lastStreakClaimDate?: NullableStringFieldUpdateOperationsInput | string | null
     activeCellTheme?: StringFieldUpdateOperationsInput | string
+    activePanelSkin?: StringFieldUpdateOperationsInput | string
     unlockedCellThemes?: UserUpdateunlockedCellThemesInput | string[]
     fightSpeed?: IntFieldUpdateOperationsInput | number
     backgroundMusic?: BoolFieldUpdateOperationsInput | boolean
@@ -122208,6 +122290,7 @@ export namespace Prisma {
     loginStreak?: number
     lastStreakClaimDate?: string | null
     activeCellTheme?: string
+    activePanelSkin?: string
     unlockedCellThemes?: UserCreateunlockedCellThemesInput | string[]
     fightSpeed?: number
     backgroundMusic?: boolean
@@ -122264,6 +122347,7 @@ export namespace Prisma {
     loginStreak?: number
     lastStreakClaimDate?: string | null
     activeCellTheme?: string
+    activePanelSkin?: string
     unlockedCellThemes?: UserCreateunlockedCellThemesInput | string[]
     fightSpeed?: number
     backgroundMusic?: boolean
@@ -122336,6 +122420,7 @@ export namespace Prisma {
     loginStreak?: IntFieldUpdateOperationsInput | number
     lastStreakClaimDate?: NullableStringFieldUpdateOperationsInput | string | null
     activeCellTheme?: StringFieldUpdateOperationsInput | string
+    activePanelSkin?: StringFieldUpdateOperationsInput | string
     unlockedCellThemes?: UserUpdateunlockedCellThemesInput | string[]
     fightSpeed?: IntFieldUpdateOperationsInput | number
     backgroundMusic?: BoolFieldUpdateOperationsInput | boolean
@@ -122392,6 +122477,7 @@ export namespace Prisma {
     loginStreak?: IntFieldUpdateOperationsInput | number
     lastStreakClaimDate?: NullableStringFieldUpdateOperationsInput | string | null
     activeCellTheme?: StringFieldUpdateOperationsInput | string
+    activePanelSkin?: StringFieldUpdateOperationsInput | string
     unlockedCellThemes?: UserUpdateunlockedCellThemesInput | string[]
     fightSpeed?: IntFieldUpdateOperationsInput | number
     backgroundMusic?: BoolFieldUpdateOperationsInput | boolean
@@ -122792,6 +122878,7 @@ export namespace Prisma {
     loginStreak?: number
     lastStreakClaimDate?: string | null
     activeCellTheme?: string
+    activePanelSkin?: string
     unlockedCellThemes?: UserCreateunlockedCellThemesInput | string[]
     fightSpeed?: number
     backgroundMusic?: boolean
@@ -122848,6 +122935,7 @@ export namespace Prisma {
     loginStreak?: number
     lastStreakClaimDate?: string | null
     activeCellTheme?: string
+    activePanelSkin?: string
     unlockedCellThemes?: UserCreateunlockedCellThemesInput | string[]
     fightSpeed?: number
     backgroundMusic?: boolean
@@ -122920,6 +123008,7 @@ export namespace Prisma {
     loginStreak?: IntFieldUpdateOperationsInput | number
     lastStreakClaimDate?: NullableStringFieldUpdateOperationsInput | string | null
     activeCellTheme?: StringFieldUpdateOperationsInput | string
+    activePanelSkin?: StringFieldUpdateOperationsInput | string
     unlockedCellThemes?: UserUpdateunlockedCellThemesInput | string[]
     fightSpeed?: IntFieldUpdateOperationsInput | number
     backgroundMusic?: BoolFieldUpdateOperationsInput | boolean
@@ -122976,6 +123065,7 @@ export namespace Prisma {
     loginStreak?: IntFieldUpdateOperationsInput | number
     lastStreakClaimDate?: NullableStringFieldUpdateOperationsInput | string | null
     activeCellTheme?: StringFieldUpdateOperationsInput | string
+    activePanelSkin?: StringFieldUpdateOperationsInput | string
     unlockedCellThemes?: UserUpdateunlockedCellThemesInput | string[]
     fightSpeed?: IntFieldUpdateOperationsInput | number
     backgroundMusic?: BoolFieldUpdateOperationsInput | boolean
@@ -123492,6 +123582,7 @@ export namespace Prisma {
     loginStreak?: number
     lastStreakClaimDate?: string | null
     activeCellTheme?: string
+    activePanelSkin?: string
     unlockedCellThemes?: UserCreateunlockedCellThemesInput | string[]
     fightSpeed?: number
     backgroundMusic?: boolean
@@ -123548,6 +123639,7 @@ export namespace Prisma {
     loginStreak?: number
     lastStreakClaimDate?: string | null
     activeCellTheme?: string
+    activePanelSkin?: string
     unlockedCellThemes?: UserCreateunlockedCellThemesInput | string[]
     fightSpeed?: number
     backgroundMusic?: boolean
@@ -123620,6 +123712,7 @@ export namespace Prisma {
     loginStreak?: IntFieldUpdateOperationsInput | number
     lastStreakClaimDate?: NullableStringFieldUpdateOperationsInput | string | null
     activeCellTheme?: StringFieldUpdateOperationsInput | string
+    activePanelSkin?: StringFieldUpdateOperationsInput | string
     unlockedCellThemes?: UserUpdateunlockedCellThemesInput | string[]
     fightSpeed?: IntFieldUpdateOperationsInput | number
     backgroundMusic?: BoolFieldUpdateOperationsInput | boolean
@@ -123676,6 +123769,7 @@ export namespace Prisma {
     loginStreak?: IntFieldUpdateOperationsInput | number
     lastStreakClaimDate?: NullableStringFieldUpdateOperationsInput | string | null
     activeCellTheme?: StringFieldUpdateOperationsInput | string
+    activePanelSkin?: StringFieldUpdateOperationsInput | string
     unlockedCellThemes?: UserUpdateunlockedCellThemesInput | string[]
     fightSpeed?: IntFieldUpdateOperationsInput | number
     backgroundMusic?: BoolFieldUpdateOperationsInput | boolean
@@ -124192,6 +124286,7 @@ export namespace Prisma {
     loginStreak?: number
     lastStreakClaimDate?: string | null
     activeCellTheme?: string
+    activePanelSkin?: string
     unlockedCellThemes?: UserCreateunlockedCellThemesInput | string[]
     fightSpeed?: number
     backgroundMusic?: boolean
@@ -124248,6 +124343,7 @@ export namespace Prisma {
     loginStreak?: number
     lastStreakClaimDate?: string | null
     activeCellTheme?: string
+    activePanelSkin?: string
     unlockedCellThemes?: UserCreateunlockedCellThemesInput | string[]
     fightSpeed?: number
     backgroundMusic?: boolean
@@ -124320,6 +124416,7 @@ export namespace Prisma {
     loginStreak?: IntFieldUpdateOperationsInput | number
     lastStreakClaimDate?: NullableStringFieldUpdateOperationsInput | string | null
     activeCellTheme?: StringFieldUpdateOperationsInput | string
+    activePanelSkin?: StringFieldUpdateOperationsInput | string
     unlockedCellThemes?: UserUpdateunlockedCellThemesInput | string[]
     fightSpeed?: IntFieldUpdateOperationsInput | number
     backgroundMusic?: BoolFieldUpdateOperationsInput | boolean
@@ -124376,6 +124473,7 @@ export namespace Prisma {
     loginStreak?: IntFieldUpdateOperationsInput | number
     lastStreakClaimDate?: NullableStringFieldUpdateOperationsInput | string | null
     activeCellTheme?: StringFieldUpdateOperationsInput | string
+    activePanelSkin?: StringFieldUpdateOperationsInput | string
     unlockedCellThemes?: UserUpdateunlockedCellThemesInput | string[]
     fightSpeed?: IntFieldUpdateOperationsInput | number
     backgroundMusic?: BoolFieldUpdateOperationsInput | boolean
@@ -125352,6 +125450,7 @@ export namespace Prisma {
     loginStreak?: number
     lastStreakClaimDate?: string | null
     activeCellTheme?: string
+    activePanelSkin?: string
     unlockedCellThemes?: UserCreateunlockedCellThemesInput | string[]
     fightSpeed?: number
     backgroundMusic?: boolean
@@ -125408,6 +125507,7 @@ export namespace Prisma {
     loginStreak?: number
     lastStreakClaimDate?: string | null
     activeCellTheme?: string
+    activePanelSkin?: string
     unlockedCellThemes?: UserCreateunlockedCellThemesInput | string[]
     fightSpeed?: number
     backgroundMusic?: boolean
@@ -125480,6 +125580,7 @@ export namespace Prisma {
     loginStreak?: IntFieldUpdateOperationsInput | number
     lastStreakClaimDate?: NullableStringFieldUpdateOperationsInput | string | null
     activeCellTheme?: StringFieldUpdateOperationsInput | string
+    activePanelSkin?: StringFieldUpdateOperationsInput | string
     unlockedCellThemes?: UserUpdateunlockedCellThemesInput | string[]
     fightSpeed?: IntFieldUpdateOperationsInput | number
     backgroundMusic?: BoolFieldUpdateOperationsInput | boolean
@@ -125536,6 +125637,7 @@ export namespace Prisma {
     loginStreak?: IntFieldUpdateOperationsInput | number
     lastStreakClaimDate?: NullableStringFieldUpdateOperationsInput | string | null
     activeCellTheme?: StringFieldUpdateOperationsInput | string
+    activePanelSkin?: StringFieldUpdateOperationsInput | string
     unlockedCellThemes?: UserUpdateunlockedCellThemesInput | string[]
     fightSpeed?: IntFieldUpdateOperationsInput | number
     backgroundMusic?: BoolFieldUpdateOperationsInput | boolean
@@ -126225,6 +126327,7 @@ export namespace Prisma {
     loginStreak?: number
     lastStreakClaimDate?: string | null
     activeCellTheme?: string
+    activePanelSkin?: string
     unlockedCellThemes?: UserCreateunlockedCellThemesInput | string[]
     fightSpeed?: number
     backgroundMusic?: boolean
@@ -126281,6 +126384,7 @@ export namespace Prisma {
     loginStreak?: number
     lastStreakClaimDate?: string | null
     activeCellTheme?: string
+    activePanelSkin?: string
     unlockedCellThemes?: UserCreateunlockedCellThemesInput | string[]
     fightSpeed?: number
     backgroundMusic?: boolean
@@ -126388,6 +126492,7 @@ export namespace Prisma {
     loginStreak?: IntFieldUpdateOperationsInput | number
     lastStreakClaimDate?: NullableStringFieldUpdateOperationsInput | string | null
     activeCellTheme?: StringFieldUpdateOperationsInput | string
+    activePanelSkin?: StringFieldUpdateOperationsInput | string
     unlockedCellThemes?: UserUpdateunlockedCellThemesInput | string[]
     fightSpeed?: IntFieldUpdateOperationsInput | number
     backgroundMusic?: BoolFieldUpdateOperationsInput | boolean
@@ -126444,6 +126549,7 @@ export namespace Prisma {
     loginStreak?: IntFieldUpdateOperationsInput | number
     lastStreakClaimDate?: NullableStringFieldUpdateOperationsInput | string | null
     activeCellTheme?: StringFieldUpdateOperationsInput | string
+    activePanelSkin?: StringFieldUpdateOperationsInput | string
     unlockedCellThemes?: UserUpdateunlockedCellThemesInput | string[]
     fightSpeed?: IntFieldUpdateOperationsInput | number
     backgroundMusic?: BoolFieldUpdateOperationsInput | boolean
@@ -127880,6 +127986,7 @@ export namespace Prisma {
     loginStreak?: number
     lastStreakClaimDate?: string | null
     activeCellTheme?: string
+    activePanelSkin?: string
     unlockedCellThemes?: UserCreateunlockedCellThemesInput | string[]
     fightSpeed?: number
     backgroundMusic?: boolean
@@ -127936,6 +128043,7 @@ export namespace Prisma {
     loginStreak?: number
     lastStreakClaimDate?: string | null
     activeCellTheme?: string
+    activePanelSkin?: string
     unlockedCellThemes?: UserCreateunlockedCellThemesInput | string[]
     fightSpeed?: number
     backgroundMusic?: boolean
@@ -128008,6 +128116,7 @@ export namespace Prisma {
     loginStreak?: IntFieldUpdateOperationsInput | number
     lastStreakClaimDate?: NullableStringFieldUpdateOperationsInput | string | null
     activeCellTheme?: StringFieldUpdateOperationsInput | string
+    activePanelSkin?: StringFieldUpdateOperationsInput | string
     unlockedCellThemes?: UserUpdateunlockedCellThemesInput | string[]
     fightSpeed?: IntFieldUpdateOperationsInput | number
     backgroundMusic?: BoolFieldUpdateOperationsInput | boolean
@@ -128064,6 +128173,7 @@ export namespace Prisma {
     loginStreak?: IntFieldUpdateOperationsInput | number
     lastStreakClaimDate?: NullableStringFieldUpdateOperationsInput | string | null
     activeCellTheme?: StringFieldUpdateOperationsInput | string
+    activePanelSkin?: StringFieldUpdateOperationsInput | string
     unlockedCellThemes?: UserUpdateunlockedCellThemesInput | string[]
     fightSpeed?: IntFieldUpdateOperationsInput | number
     backgroundMusic?: BoolFieldUpdateOperationsInput | boolean
@@ -131489,6 +131599,7 @@ export namespace Prisma {
     loginStreak?: IntFieldUpdateOperationsInput | number
     lastStreakClaimDate?: NullableStringFieldUpdateOperationsInput | string | null
     activeCellTheme?: StringFieldUpdateOperationsInput | string
+    activePanelSkin?: StringFieldUpdateOperationsInput | string
     unlockedCellThemes?: UserUpdateunlockedCellThemesInput | string[]
     fightSpeed?: IntFieldUpdateOperationsInput | number
     backgroundMusic?: BoolFieldUpdateOperationsInput | boolean
@@ -131545,6 +131656,7 @@ export namespace Prisma {
     loginStreak?: IntFieldUpdateOperationsInput | number
     lastStreakClaimDate?: NullableStringFieldUpdateOperationsInput | string | null
     activeCellTheme?: StringFieldUpdateOperationsInput | string
+    activePanelSkin?: StringFieldUpdateOperationsInput | string
     unlockedCellThemes?: UserUpdateunlockedCellThemesInput | string[]
     fightSpeed?: IntFieldUpdateOperationsInput | number
     backgroundMusic?: BoolFieldUpdateOperationsInput | boolean
@@ -131601,6 +131713,7 @@ export namespace Prisma {
     loginStreak?: IntFieldUpdateOperationsInput | number
     lastStreakClaimDate?: NullableStringFieldUpdateOperationsInput | string | null
     activeCellTheme?: StringFieldUpdateOperationsInput | string
+    activePanelSkin?: StringFieldUpdateOperationsInput | string
     unlockedCellThemes?: UserUpdateunlockedCellThemesInput | string[]
     fightSpeed?: IntFieldUpdateOperationsInput | number
     backgroundMusic?: BoolFieldUpdateOperationsInput | boolean
@@ -131895,6 +132008,7 @@ export namespace Prisma {
     loginStreak?: IntFieldUpdateOperationsInput | number
     lastStreakClaimDate?: NullableStringFieldUpdateOperationsInput | string | null
     activeCellTheme?: StringFieldUpdateOperationsInput | string
+    activePanelSkin?: StringFieldUpdateOperationsInput | string
     unlockedCellThemes?: UserUpdateunlockedCellThemesInput | string[]
     fightSpeed?: IntFieldUpdateOperationsInput | number
     backgroundMusic?: BoolFieldUpdateOperationsInput | boolean
@@ -131951,6 +132065,7 @@ export namespace Prisma {
     loginStreak?: IntFieldUpdateOperationsInput | number
     lastStreakClaimDate?: NullableStringFieldUpdateOperationsInput | string | null
     activeCellTheme?: StringFieldUpdateOperationsInput | string
+    activePanelSkin?: StringFieldUpdateOperationsInput | string
     unlockedCellThemes?: UserUpdateunlockedCellThemesInput | string[]
     fightSpeed?: IntFieldUpdateOperationsInput | number
     backgroundMusic?: BoolFieldUpdateOperationsInput | boolean
@@ -132007,6 +132122,7 @@ export namespace Prisma {
     loginStreak?: IntFieldUpdateOperationsInput | number
     lastStreakClaimDate?: NullableStringFieldUpdateOperationsInput | string | null
     activeCellTheme?: StringFieldUpdateOperationsInput | string
+    activePanelSkin?: StringFieldUpdateOperationsInput | string
     unlockedCellThemes?: UserUpdateunlockedCellThemesInput | string[]
     fightSpeed?: IntFieldUpdateOperationsInput | number
     backgroundMusic?: BoolFieldUpdateOperationsInput | boolean
@@ -132469,6 +132585,7 @@ export namespace Prisma {
     loginStreak?: IntFieldUpdateOperationsInput | number
     lastStreakClaimDate?: NullableStringFieldUpdateOperationsInput | string | null
     activeCellTheme?: StringFieldUpdateOperationsInput | string
+    activePanelSkin?: StringFieldUpdateOperationsInput | string
     unlockedCellThemes?: UserUpdateunlockedCellThemesInput | string[]
     fightSpeed?: IntFieldUpdateOperationsInput | number
     backgroundMusic?: BoolFieldUpdateOperationsInput | boolean
@@ -132525,6 +132642,7 @@ export namespace Prisma {
     loginStreak?: IntFieldUpdateOperationsInput | number
     lastStreakClaimDate?: NullableStringFieldUpdateOperationsInput | string | null
     activeCellTheme?: StringFieldUpdateOperationsInput | string
+    activePanelSkin?: StringFieldUpdateOperationsInput | string
     unlockedCellThemes?: UserUpdateunlockedCellThemesInput | string[]
     fightSpeed?: IntFieldUpdateOperationsInput | number
     backgroundMusic?: BoolFieldUpdateOperationsInput | boolean
@@ -132581,6 +132699,7 @@ export namespace Prisma {
     loginStreak?: IntFieldUpdateOperationsInput | number
     lastStreakClaimDate?: NullableStringFieldUpdateOperationsInput | string | null
     activeCellTheme?: StringFieldUpdateOperationsInput | string
+    activePanelSkin?: StringFieldUpdateOperationsInput | string
     unlockedCellThemes?: UserUpdateunlockedCellThemesInput | string[]
     fightSpeed?: IntFieldUpdateOperationsInput | number
     backgroundMusic?: BoolFieldUpdateOperationsInput | boolean
@@ -132617,6 +132736,7 @@ export namespace Prisma {
     loginStreak?: number
     lastStreakClaimDate?: string | null
     activeCellTheme?: string
+    activePanelSkin?: string
     unlockedCellThemes?: UserCreateunlockedCellThemesInput | string[]
     fightSpeed?: number
     backgroundMusic?: boolean
@@ -132659,6 +132779,7 @@ export namespace Prisma {
     loginStreak?: IntFieldUpdateOperationsInput | number
     lastStreakClaimDate?: NullableStringFieldUpdateOperationsInput | string | null
     activeCellTheme?: StringFieldUpdateOperationsInput | string
+    activePanelSkin?: StringFieldUpdateOperationsInput | string
     unlockedCellThemes?: UserUpdateunlockedCellThemesInput | string[]
     fightSpeed?: IntFieldUpdateOperationsInput | number
     backgroundMusic?: BoolFieldUpdateOperationsInput | boolean
@@ -132715,6 +132836,7 @@ export namespace Prisma {
     loginStreak?: IntFieldUpdateOperationsInput | number
     lastStreakClaimDate?: NullableStringFieldUpdateOperationsInput | string | null
     activeCellTheme?: StringFieldUpdateOperationsInput | string
+    activePanelSkin?: StringFieldUpdateOperationsInput | string
     unlockedCellThemes?: UserUpdateunlockedCellThemesInput | string[]
     fightSpeed?: IntFieldUpdateOperationsInput | number
     backgroundMusic?: BoolFieldUpdateOperationsInput | boolean
@@ -132771,6 +132893,7 @@ export namespace Prisma {
     loginStreak?: IntFieldUpdateOperationsInput | number
     lastStreakClaimDate?: NullableStringFieldUpdateOperationsInput | string | null
     activeCellTheme?: StringFieldUpdateOperationsInput | string
+    activePanelSkin?: StringFieldUpdateOperationsInput | string
     unlockedCellThemes?: UserUpdateunlockedCellThemesInput | string[]
     fightSpeed?: IntFieldUpdateOperationsInput | number
     backgroundMusic?: BoolFieldUpdateOperationsInput | boolean

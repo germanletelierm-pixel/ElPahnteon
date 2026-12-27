@@ -4,6 +4,7 @@ import {
   BruteWeaponItemDTO,
   getBruteGoldValue,
   getCalculatedBrute,
+  getPantheonPanelSkin,
   getResetCost,
   keys,
   normalizePantheonWeaponBelt,
@@ -26,7 +27,6 @@ import { useTranslation } from 'react-i18next';
 import {
   useNavigate, useParams, Link as RouterLink,
 } from 'react-router';
-import { CellClan } from '../components/Cell/CellClan';
 import { CellLog } from '../components/Cell/CellLog';
 import { CellMain } from '../components/Cell/CellMain';
 import { CellPets } from '../components/Cell/CellPets';
@@ -49,6 +49,7 @@ import { catchError } from '../utils/catchError';
 import { WeaponBeltDialog } from '../pantheon/WeaponBeltDialog';
 import { TrainingDummyDialog } from '../pantheon/TrainingDummyDialog';
 import { CellDivineSkillsTray } from '../pantheon/CellDivineSkillsTray';
+import { CellRecruitClanPlaque } from '../pantheon/CellRecruitClanPlaque';
 import { PantheonAltarDialog, PantheonHubTab } from '../pantheon/PantheonAltarDialog';
 import { BrutePlaqueButton } from '../pantheon/BrutePlaqueButton';
 import {
@@ -86,6 +87,11 @@ export const CellView = () => {
   const [dummyDialogOpen, setDummyDialogOpen] = useState(false);
   const [altarDialogOpen, setAltarDialogOpen] = useState(false);
   const [hubInitialTab, setHubInitialTab] = useState<PantheonHubTab>('pantheon');
+
+  const panelSkin = useMemo(
+    () => getPantheonPanelSkin(user?.activePanelSkin ?? brute?.user?.activePanelSkin),
+    [brute?.user?.activePanelSkin, user?.activePanelSkin],
+  );
 
   const openHubTab = useCallback((tab: PantheonHubTab) => {
     setHubInitialTab(tab);
@@ -462,50 +468,59 @@ export const CellView = () => {
       >
         <WeekendEventBanner weekendEvent={colosseumSummary?.weekendEvent} />
         {previousBruteArrow}
-        <Box display="flex" zIndex={1}>
-          {/* BRUTE NAME + SOCIALS */}
+        <Box
+          display="flex"
+          alignItems="stretch"
+          gap={1.25}
+          sx={{
+            mx: 2,
+            mb: 1,
+            zIndex: 2,
+            position: 'relative',
+          }}
+        >
+          {/* UNIFIED BRUTE BANNER */}
           <CellSocials
             sx={{
-              borderTopLeftRadius: 0,
-              borderBottomLeftRadius: 0,
-              borderBottomRightRadius: 0,
-              ml: 3,
-              mr: 1,
               flexGrow: 1,
-              py: 0,
-              px: 1,
-              mb: '5px',
+              minWidth: 0,
+              m: 0,
             }}
           />
-          <Paper sx={{
-            borderTopLeftRadius: 0,
-            borderBottomLeftRadius: 0,
-            borderBottomRightRadius: 0,
-            borderBottom: 'none',
-            width: 270,
-            bgcolor: 'background.paperLight',
-            mb: 0,
-          }}
+          {/* UNIFIED RECRUIT + CLAN PLAQUE (eliminates blank cream gap & ref overlap) */}
+          <CellRecruitClanPlaque
+            brute={brute}
+            showClan={(Boolean(owner) || Boolean(brute.clanId)) && !brute.eventId}
+            skin={panelSkin}
           />
         </Box>
         <Paper sx={{
-          borderTopRightRadius: 0,
-          bgcolor: 'background.paperLight',
+          bgcolor: panelSkin.palette.panelBg,
+          backgroundImage: `url(${panelSkin.frameTextureImage})`,
+          backgroundSize: '512px 256px',
+          border: `3px solid ${panelSkin.palette.outerBorder}`,
+          borderRadius: 2,
+          overflow: 'hidden',
           zIndex: 2,
           position: 'relative',
           mt: 0,
-          '&::before': {
-            content: '""',
-            position: 'absolute',
-            top: -9,
-            right: 0,
-            width: 270,
-            height: '9px',
-            bgcolor: 'background.paperLight',
-          },
+          boxShadow: '0 8px 24px rgba(25, 14, 6, 0.36)',
         }}
         >
-          <Box display="flex">
+          {/* Subtle Greek-key frieze strip matching active panel skin */}
+          <Box
+            aria-hidden="true"
+            sx={{
+              height: 16,
+              width: '100%',
+              backgroundImage: `url(${panelSkin.headerFriezeImage})`,
+              backgroundSize: 'auto 100%',
+              backgroundRepeat: 'repeat-x',
+              borderBottom: `2px solid ${panelSkin.palette.outerBorder}`,
+              opacity: 0.92,
+            }}
+          />
+          <Box display="flex" sx={{ p: 1.25 }}>
             <Box sx={{
               display: 'flex',
               flexGrow: 1,
@@ -573,34 +588,16 @@ export const CellView = () => {
             <Box sx={{
               position: 'relative',
               width: 270,
-              mt: -7,
+              flexShrink: 0,
             }}
             >
-              {/* REF LINK */}
-              <Tooltip title={t('refLink')}>
-                <Paper sx={{
-                  p: 1,
-                  mr: 0,
-                  ml: 4,
-                  bgcolor: 'background.paperAccent',
-                  textAlign: 'center',
-                }}
-                >
-                  <Text bold sx={{ wordBreak: 'break-word' }}>{`${window.location.origin}?ref=${bruteName || ''}`}</Text>
-                </Paper>
-              </Tooltip>
-
-              {/* CLAN */}
-              {(owner || !!brute.clanId) && !brute.eventId && (
-                <CellClan brute={brute} sx={{ ml: 4 }} />
-              )}
               {/* PANTHEON INTERNAL BANNER */}
               <AdSlot
                 placement="cell"
                 sx={{
-                  mt: 2,
+                  mt: 0.5,
                   mb: 1,
-                  ml: 3.5,
+                  ml: 2,
                 }}
               />
               {/* LOGS */}

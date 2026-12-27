@@ -1,9 +1,12 @@
 import {
   ForbiddenError,
   getPantheonCellTheme,
+  getPantheonPanelSkin,
   InvalidAPIUseError,
   isPantheonCellThemeId,
+  isPantheonPanelSkinId,
   PANTHEON_FREE_CELL_THEMES,
+  PantheonUpdatePanelSkinResponse,
   PantheonUpdateThemeResponse,
 } from '@labrute/core';
 import type { PrismaClient } from '@labrute/prisma';
@@ -17,6 +20,10 @@ import { recordCurrencyDelta } from './currencyLedger.js';
 
 type ThemeRequestBody = {
   themeId?: unknown;
+};
+
+type PanelSkinRequestBody = {
+  skinId?: unknown;
 };
 
 const getEffectiveUnlockedThemes = (stored: readonly string[]): string[] => {
@@ -145,6 +152,44 @@ export const PantheonThemes = {
           activeCellTheme: theme.id,
           unlockedCellThemes: nextUnlocked,
           diamonds: ledgerResult.diamonds,
+        };
+      });
+
+      res.status(200).send(response);
+    } catch (error) {
+      sendError(res, error);
+    }
+  },
+
+  setPanelSkin: (prisma: PrismaClient) => async (
+    req: Request<never, unknown, PanelSkinRequestBody>,
+    res: Response<PantheonUpdatePanelSkinResponse>,
+  ) => {
+    try {
+      const user = await auth(prisma, req);
+      const { skinId } = req.body;
+
+      if (!isPantheonPanelSkinId(skinId)) {
+        throw new InvalidAPIUseError(user, translate('invalidParameters', user));
+      }
+
+      const skin = getPantheonPanelSkin(skinId);
+
+      const response = await prisma.$transaction(async (tx) => {
+        const lockedUser = await lock.User(tx, user.id, ['activePanelSkin']);
+
+        if (!lockedUser) {
+          throw new InvalidAPIUseError(user, translate('invalidParameters', user));
+        }
+
+        await traced('pantheon.themes.setPanelSkin', () => tx.user.update({
+          where: { id: lockedUser.id },
+          data: { activePanelSkin: skin.id },
+          select: { id: true },
+        }));
+
+        return {
+          activePanelSkin: skin.id,
         };
       });
 

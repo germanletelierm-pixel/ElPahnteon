@@ -169,3 +169,155 @@ export type PantheonUpdateThemeResponse = {
   unlockedCellThemes: string[];
   diamonds: number;
 };
+
+export type PantheonPanelSkinId = 'classic_wood' | 'olympus_marble';
+
+export type PantheonPanelSkinDefinition = {
+  id: PantheonPanelSkinId;
+  name: PantheonLocalizedText;
+  description: PantheonLocalizedText;
+  swatchColor: string;
+  headerBannerImage: string;
+  recruitPlaqueImage: string;
+  frameTextureImage: string;
+  headerFriezeImage: string;
+  palette: {
+    outerBorder: string;
+    outerFrameBg: string;
+    panelBg: string;
+    panelText: string;
+    panelTextSecondary: string;
+    cardBg: string;
+    cardBorder: string;
+    cardHoverBorder: string;
+    headerBannerBg: string;
+    headerBannerBorder: string;
+    headerTitleColor: string;
+    headerTitleShadow: string;
+    headerAccentBg: string;
+    headerAccentColor: string;
+    headerStatBg: string;
+    headerStatBorder: string;
+    headerStatLabel: string;
+    headerStatValue: string;
+    recruitTitleBg: string;
+    recruitTitleColor: string;
+    recruitBoxBg: string;
+    recruitBoxBorder: string;
+    recruitBoxText: string;
+    arenaBadgeBg: string;
+    arenaBadgeColor: string;
+    arenaBadgeBorder: string;
+  };
+};
+
+export const PANTHEON_DEFAULT_PANEL_SKIN: PantheonPanelSkinId = 'classic_wood';
+
+export const PANTHEON_PANEL_SKINS: readonly PantheonPanelSkinDefinition[] = [
+  {
+    id: 'classic_wood',
+    name: {
+      es: 'Madera Clásica',
+      en: 'Classic Wood',
+    },
+    description: {
+      es: 'Tablones de madera claveteada, friso tallado y pergamino cálido tradicional.',
+      en: 'Riveted wooden planks, carved stone frieze, and classic warm parchment.',
+    },
+    swatchColor: '#8B5A2B',
+    headerBannerImage: '/images/panels/rank_banner_wood.png',
+    recruitPlaqueImage: '/images/panels/recruit_clan_plaque.png',
+    frameTextureImage: '/images/panels/classic_wood_frame.png',
+    headerFriezeImage: '/images/panels/classic_wood_header.png',
+    palette: {
+      outerBorder: '#4A2C14',
+      outerFrameBg: '#8E6239',
+      panelBg: '#EEDAB1',
+      panelText: '#2B180E',
+      panelTextSecondary: '#5A3E28',
+      cardBg: '#F6E6C2',
+      cardBorder: '#8C6239',
+      cardHoverBorder: '#D85A1A',
+      headerBannerBg: '#6B4323',
+      headerBannerBorder: '#3B2311',
+      headerTitleColor: '#FFF8E7',
+      headerTitleShadow: '0 2px 4px rgba(0, 0, 0, 0.72)',
+      headerAccentBg: '#4A2E17',
+      headerAccentColor: '#FFE082',
+      headerStatBg: 'rgba(246, 231, 193, 0.94)',
+      headerStatBorder: '#5C3A21',
+      headerStatLabel: '#5A3E28',
+      headerStatValue: '#2B180E',
+      recruitTitleBg: '#5C3A21',
+      recruitTitleColor: '#FFF8E7',
+      recruitBoxBg: '#F6E7C1',
+      recruitBoxBorder: '#6E4B2A',
+      recruitBoxText: '#2B180E',
+      arenaBadgeBg: '#2E7D32',
+      arenaBadgeColor: '#FFFFFF',
+      arenaBadgeBorder: '#1B4B1E',
+    },
+  },
+  {
+    id: 'olympus_marble',
+    name: {
+      es: 'Mármol del Olimpo',
+      en: 'Olympus Marble',
+    },
+    description: {
+      es: 'Mármol blanco vetado, filigrana dorada y acentos azul real de los dioses.',
+      en: 'Veined white marble, gold filigree, and royal blue accents of the gods.',
+    },
+    swatchColor: '#1E62A8',
+    headerBannerImage: '/images/panels/olympus_marble_header.png',
+    recruitPlaqueImage: '/images/panels/olympus_marble_frame.png',
+    frameTextureImage: '/images/panels/olympus_marble_frame.png',
+    headerFriezeImage: '/images/panels/olympus_marble_header.png',
+    palette: {
+      outerBorder: '#B08A2E',
+      outerFrameBg: '#E6DEC9',
+      panelBg: '#F7F3E9',
+      panelText: '#1F2A38',
+      panelTextSecondary: '#4A5668',
+      cardBg: '#FFFFFF',
+      cardBorder: '#C9A23F',
+      cardHoverBorder: '#1E62A8',
+      headerBannerBg: '#1C3F6E',
+      headerBannerBorder: '#C9A23F',
+      headerTitleColor: '#FFFDF5',
+      headerTitleShadow: '0 2px 4px rgba(10, 22, 42, 0.72)',
+      headerAccentBg: '#102B50',
+      headerAccentColor: '#FFE082',
+      headerStatBg: 'rgba(255, 252, 244, 0.96)',
+      headerStatBorder: '#C9A23F',
+      headerStatLabel: '#4A5668',
+      headerStatValue: '#132B4C',
+      recruitTitleBg: '#1E62A8',
+      recruitTitleColor: '#FFFFFF',
+      recruitBoxBg: '#FFFDF7',
+      recruitBoxBorder: '#C9A23F',
+      recruitBoxText: '#1F2A38',
+      arenaBadgeBg: '#1E62A8',
+      arenaBadgeColor: '#FFFFFF',
+      arenaBadgeBorder: '#C9A23F',
+    },
+  },
+];
+
+const PANEL_SKIN_ID_SET = new Set<string>(PANTHEON_PANEL_SKINS.map((skin) => skin.id));
+
+export const isPantheonPanelSkinId = (value: unknown): value is PantheonPanelSkinId => (
+  typeof value === 'string' && PANEL_SKIN_ID_SET.has(value)
+);
+
+export const getPantheonPanelSkin = (
+  skinId: string | null | undefined,
+): PantheonPanelSkinDefinition => {
+  const matched = PANTHEON_PANEL_SKINS.find((skin) => skin.id === skinId);
+
+  return matched ?? PANTHEON_PANEL_SKINS[0] as PantheonPanelSkinDefinition;
+};
+
+export type PantheonUpdatePanelSkinResponse = {
+  activePanelSkin: PantheonPanelSkinId;
+};
