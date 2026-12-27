@@ -200,6 +200,7 @@ export type PantheonRankedEntryDTO = {
   gender: string;
   body: string;
   colors: string;
+  heroAppearance?: unknown;
   rankedRating: number;
   rankedWins: number;
   rankedLosses: number;

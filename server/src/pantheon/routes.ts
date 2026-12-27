@@ -25,6 +25,7 @@ import { sendError } from '../utils/sendError.js';
 import { ServerState } from '../utils/ServerState.js';
 import { traced } from '../utils/trace.js';
 import { translate } from '../utils/translate.js';
+import { PantheonAppearance } from './appearance.js';
 import { PantheonAuth } from './auth.js';
 import { PantheonEquipment } from './equipment.js';
 import { pantheonArenaCooldown } from './fightCooldown.js';
@@ -131,6 +132,9 @@ export const initPantheonRoutes = (
   app.post('/api/pantheon/auth/register', PantheonAuth.register(prisma));
   app.post('/api/pantheon/auth/login', PantheonAuth.login(prisma));
   app.post('/api/pantheon/auth/logout', PantheonAuth.logout(prisma));
+
+  // Pantheon modular hero appearance & helmet visibility toggle.
+  app.put('/api/pantheon/brute/:name/appearance', PantheonAppearance.update(prisma));
 
   // Level-up 2.0 (3 persistent choices, no repeated weapons, gold/diamond rerolls).
   app.get('/api/pantheon/brute/:name/level-up', PantheonLevelUp.getOffer(prisma));

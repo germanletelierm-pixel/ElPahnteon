@@ -358,6 +358,7 @@ const createTitanCombatBrute = (
     isFallenGod: false,
     fallenGodRitualWins: 0,
     lastActiveAt: new Date(0),
+    heroAppearance: null,
   };
 };
 

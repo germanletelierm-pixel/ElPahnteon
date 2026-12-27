@@ -13711,6 +13711,7 @@ export namespace Prisma {
     userId: number
     body: number
     colors: number
+    heroAppearance: number
     weapons: number
     weaponBelt: number
     skills: number
@@ -13987,6 +13988,7 @@ export namespace Prisma {
     userId?: true
     body?: true
     colors?: true
+    heroAppearance?: true
     weapons?: true
     weaponBelt?: true
     skills?: true
@@ -14150,6 +14152,7 @@ export namespace Prisma {
     userId: string | null
     body: string
     colors: string
+    heroAppearance: JsonValue | null
     weapons: $Enums.WeaponName[]
     weaponBelt: $Enums.WeaponName[]
     skills: $Enums.SkillName[]
@@ -14245,6 +14248,7 @@ export namespace Prisma {
     userId?: boolean
     body?: boolean
     colors?: boolean
+    heroAppearance?: boolean
     weapons?: boolean
     weaponBelt?: boolean
     skills?: boolean
@@ -14364,6 +14368,7 @@ export namespace Prisma {
     userId?: boolean
     body?: boolean
     colors?: boolean
+    heroAppearance?: boolean
     weapons?: boolean
     weaponBelt?: boolean
     skills?: boolean
@@ -14446,6 +14451,7 @@ export namespace Prisma {
     userId?: boolean
     body?: boolean
     colors?: boolean
+    heroAppearance?: boolean
     weapons?: boolean
     weaponBelt?: boolean
     skills?: boolean
@@ -14528,6 +14534,7 @@ export namespace Prisma {
     userId?: boolean
     body?: boolean
     colors?: boolean
+    heroAppearance?: boolean
     weapons?: boolean
     weaponBelt?: boolean
     skills?: boolean
@@ -14575,7 +14582,7 @@ export namespace Prisma {
     clanRoleId?: boolean
   }
 
-  export type BruteOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "nameLower" | "deletedAt" | "createdAt" | "willBeDeletedAt" | "deletionReason" | "destinyPath" | "previousDestinyPath" | "level" | "xp" | "hpStat" | "hpModifier" | "hpValue" | "strengthStat" | "strengthModifier" | "strengthValue" | "agilityStat" | "agilityModifier" | "agilityValue" | "speedStat" | "speedModifier" | "speedValue" | "ranking" | "gender" | "userId" | "body" | "colors" | "weapons" | "weaponBelt" | "skills" | "pets" | "activeGod" | "equippedAura" | "supremeSkill" | "isGodState" | "isFallenGod" | "fallenGodRitualWins" | "lastActiveAt" | "ascensions" | "ascendedWeapons" | "ascendedSkills" | "ascendedPets" | "masterId" | "pupilsCount" | "clanId" | "registeredForTournament" | "nextTournamentDate" | "currentTournamentDate" | "currentTournamentStepWatched" | "globalTournamentWatchedDate" | "globalTournamentRoundWatched" | "eventTournamentWatchedDate" | "eventTournamentRoundWatched" | "lastFight" | "lastFightAt" | "fightsLeft" | "victories" | "losses" | "rankedRating" | "rankedWins" | "rankedLosses" | "rankedPeakRating" | "equippedTitle" | "unlockedTitles" | "opponentsGeneratedAt" | "canRankUpSince" | "favorite" | "wantToJoinClanId" | "tournamentWins" | "eventId" | "resets" | "clanRoleId", ExtArgs["result"]["brute"]>
+  export type BruteOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "nameLower" | "deletedAt" | "createdAt" | "willBeDeletedAt" | "deletionReason" | "destinyPath" | "previousDestinyPath" | "level" | "xp" | "hpStat" | "hpModifier" | "hpValue" | "strengthStat" | "strengthModifier" | "strengthValue" | "agilityStat" | "agilityModifier" | "agilityValue" | "speedStat" | "speedModifier" | "speedValue" | "ranking" | "gender" | "userId" | "body" | "colors" | "heroAppearance" | "weapons" | "weaponBelt" | "skills" | "pets" | "activeGod" | "equippedAura" | "supremeSkill" | "isGodState" | "isFallenGod" | "fallenGodRitualWins" | "lastActiveAt" | "ascensions" | "ascendedWeapons" | "ascendedSkills" | "ascendedPets" | "masterId" | "pupilsCount" | "clanId" | "registeredForTournament" | "nextTournamentDate" | "currentTournamentDate" | "currentTournamentStepWatched" | "globalTournamentWatchedDate" | "globalTournamentRoundWatched" | "eventTournamentWatchedDate" | "eventTournamentRoundWatched" | "lastFight" | "lastFightAt" | "fightsLeft" | "victories" | "losses" | "rankedRating" | "rankedWins" | "rankedLosses" | "rankedPeakRating" | "equippedTitle" | "unlockedTitles" | "opponentsGeneratedAt" | "canRankUpSince" | "favorite" | "wantToJoinClanId" | "tournamentWins" | "eventId" | "resets" | "clanRoleId", ExtArgs["result"]["brute"]>
   export type BruteInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     user?: boolean | Brute$userArgs<ExtArgs>
     brutePets?: boolean | Brute$brutePetsArgs<ExtArgs>
@@ -14713,6 +14720,7 @@ export namespace Prisma {
       userId: string | null
       body: string
       colors: string
+      heroAppearance: Prisma.JsonValue | null
       weapons: $Enums.WeaponName[]
       weaponBelt: $Enums.WeaponName[]
       skills: $Enums.SkillName[]
@@ -15251,6 +15259,7 @@ export namespace Prisma {
     readonly userId: FieldRef<"Brute", 'String'>
     readonly body: FieldRef<"Brute", 'String'>
     readonly colors: FieldRef<"Brute", 'String'>
+    readonly heroAppearance: FieldRef<"Brute", 'Json'>
     readonly weapons: FieldRef<"Brute", 'WeaponName[]'>
     readonly weaponBelt: FieldRef<"Brute", 'WeaponName[]'>
     readonly skills: FieldRef<"Brute", 'SkillName[]'>
@@ -79298,6 +79307,7 @@ export namespace Prisma {
     userId: 'userId',
     body: 'body',
     colors: 'colors',
+    heroAppearance: 'heroAppearance',
     weapons: 'weapons',
     weaponBelt: 'weaponBelt',
     skills: 'skills',
@@ -80242,6 +80252,20 @@ export namespace Prisma {
 
 
   /**
+   * Reference to a field of type 'Json'
+   */
+  export type JsonFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Json'>
+    
+
+
+  /**
+   * Reference to a field of type 'QueryMode'
+   */
+  export type EnumQueryModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'QueryMode'>
+    
+
+
+  /**
    * Reference to a field of type 'WeaponName[]'
    */
   export type ListEnumWeaponNameFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'WeaponName[]'>
@@ -80406,20 +80430,6 @@ export namespace Prisma {
    * Reference to a field of type 'BruteReportStatus[]'
    */
   export type ListEnumBruteReportStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'BruteReportStatus[]'>
-    
-
-
-  /**
-   * Reference to a field of type 'Json'
-   */
-  export type JsonFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Json'>
-    
-
-
-  /**
-   * Reference to a field of type 'QueryMode'
-   */
-  export type EnumQueryModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'QueryMode'>
     
 
 
@@ -81146,6 +81156,7 @@ export namespace Prisma {
     userId?: UuidNullableFilter<"Brute"> | string | null
     body?: StringFilter<"Brute"> | string
     colors?: StringFilter<"Brute"> | string
+    heroAppearance?: JsonNullableFilter<"Brute">
     weapons?: EnumWeaponNameNullableListFilter<"Brute">
     weaponBelt?: EnumWeaponNameNullableListFilter<"Brute">
     skills?: EnumSkillNameNullableListFilter<"Brute">
@@ -81264,6 +81275,7 @@ export namespace Prisma {
     userId?: SortOrderInput | SortOrder
     body?: SortOrder
     colors?: SortOrder
+    heroAppearance?: SortOrderInput | SortOrder
     weapons?: SortOrder
     weaponBelt?: SortOrder
     skills?: SortOrder
@@ -81385,6 +81397,7 @@ export namespace Prisma {
     userId?: UuidNullableFilter<"Brute"> | string | null
     body?: StringFilter<"Brute"> | string
     colors?: StringFilter<"Brute"> | string
+    heroAppearance?: JsonNullableFilter<"Brute">
     weapons?: EnumWeaponNameNullableListFilter<"Brute">
     weaponBelt?: EnumWeaponNameNullableListFilter<"Brute">
     skills?: EnumSkillNameNullableListFilter<"Brute">
@@ -81503,6 +81516,7 @@ export namespace Prisma {
     userId?: SortOrderInput | SortOrder
     body?: SortOrder
     colors?: SortOrder
+    heroAppearance?: SortOrderInput | SortOrder
     weapons?: SortOrder
     weaponBelt?: SortOrder
     skills?: SortOrder
@@ -81587,6 +81601,7 @@ export namespace Prisma {
     userId?: UuidNullableWithAggregatesFilter<"Brute"> | string | null
     body?: StringWithAggregatesFilter<"Brute"> | string
     colors?: StringWithAggregatesFilter<"Brute"> | string
+    heroAppearance?: JsonNullableWithAggregatesFilter<"Brute">
     weapons?: EnumWeaponNameNullableListFilter<"Brute">
     weaponBelt?: EnumWeaponNameNullableListFilter<"Brute">
     skills?: EnumSkillNameNullableListFilter<"Brute">
@@ -86055,6 +86070,7 @@ export namespace Prisma {
     gender: $Enums.Gender
     body?: string
     colors?: string
+    heroAppearance?: NullableJsonNullValueInput | InputJsonValue
     weapons?: BruteCreateweaponsInput | $Enums.WeaponName[]
     weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
@@ -86168,6 +86184,7 @@ export namespace Prisma {
     userId?: string | null
     body?: string
     colors?: string
+    heroAppearance?: NullableJsonNullValueInput | InputJsonValue
     weapons?: BruteCreateweaponsInput | $Enums.WeaponName[]
     weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
@@ -86279,6 +86296,7 @@ export namespace Prisma {
     gender?: EnumGenderFieldUpdateOperationsInput | $Enums.Gender
     body?: StringFieldUpdateOperationsInput | string
     colors?: StringFieldUpdateOperationsInput | string
+    heroAppearance?: NullableJsonNullValueInput | InputJsonValue
     weapons?: BruteUpdateweaponsInput | $Enums.WeaponName[]
     weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
@@ -86392,6 +86410,7 @@ export namespace Prisma {
     userId?: NullableStringFieldUpdateOperationsInput | string | null
     body?: StringFieldUpdateOperationsInput | string
     colors?: StringFieldUpdateOperationsInput | string
+    heroAppearance?: NullableJsonNullValueInput | InputJsonValue
     weapons?: BruteUpdateweaponsInput | $Enums.WeaponName[]
     weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
@@ -86504,6 +86523,7 @@ export namespace Prisma {
     userId?: string | null
     body?: string
     colors?: string
+    heroAppearance?: NullableJsonNullValueInput | InputJsonValue
     weapons?: BruteCreateweaponsInput | $Enums.WeaponName[]
     weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
@@ -86579,6 +86599,7 @@ export namespace Prisma {
     gender?: EnumGenderFieldUpdateOperationsInput | $Enums.Gender
     body?: StringFieldUpdateOperationsInput | string
     colors?: StringFieldUpdateOperationsInput | string
+    heroAppearance?: NullableJsonNullValueInput | InputJsonValue
     weapons?: BruteUpdateweaponsInput | $Enums.WeaponName[]
     weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
@@ -86650,6 +86671,7 @@ export namespace Prisma {
     userId?: NullableStringFieldUpdateOperationsInput | string | null
     body?: StringFieldUpdateOperationsInput | string
     colors?: StringFieldUpdateOperationsInput | string
+    heroAppearance?: NullableJsonNullValueInput | InputJsonValue
     weapons?: BruteUpdateweaponsInput | $Enums.WeaponName[]
     weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
@@ -91402,6 +91424,29 @@ export namespace Prisma {
     notIn?: $Enums.Gender[] | ListEnumGenderFieldRefInput<$PrismaModel>
     not?: NestedEnumGenderFilter<$PrismaModel> | $Enums.Gender
   }
+  export type JsonNullableFilter<$PrismaModel = never> =
+    | PatchUndefined<
+        Either<Required<JsonNullableFilterBase<$PrismaModel>>, Exclude<keyof Required<JsonNullableFilterBase<$PrismaModel>>, 'path'>>,
+        Required<JsonNullableFilterBase<$PrismaModel>>
+      >
+    | OptionalFlat<Omit<Required<JsonNullableFilterBase<$PrismaModel>>, 'path'>>
+
+  export type JsonNullableFilterBase<$PrismaModel = never> = {
+    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+    path?: string[]
+    mode?: QueryMode | EnumQueryModeFieldRefInput<$PrismaModel>
+    string_contains?: string | StringFieldRefInput<$PrismaModel>
+    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
+    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
+    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    lt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    lte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+  }
 
   export type EnumWeaponNameNullableListFilter<$PrismaModel = never> = {
     equals?: $Enums.WeaponName[] | ListEnumWeaponNameFieldRefInput<$PrismaModel> | null
@@ -91698,6 +91743,7 @@ export namespace Prisma {
     userId?: SortOrder
     body?: SortOrder
     colors?: SortOrder
+    heroAppearance?: SortOrder
     weapons?: SortOrder
     weaponBelt?: SortOrder
     skills?: SortOrder
@@ -91967,6 +92013,32 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumGenderFilter<$PrismaModel>
     _max?: NestedEnumGenderFilter<$PrismaModel>
+  }
+  export type JsonNullableWithAggregatesFilter<$PrismaModel = never> =
+    | PatchUndefined<
+        Either<Required<JsonNullableWithAggregatesFilterBase<$PrismaModel>>, Exclude<keyof Required<JsonNullableWithAggregatesFilterBase<$PrismaModel>>, 'path'>>,
+        Required<JsonNullableWithAggregatesFilterBase<$PrismaModel>>
+      >
+    | OptionalFlat<Omit<Required<JsonNullableWithAggregatesFilterBase<$PrismaModel>>, 'path'>>
+
+  export type JsonNullableWithAggregatesFilterBase<$PrismaModel = never> = {
+    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+    path?: string[]
+    mode?: QueryMode | EnumQueryModeFieldRefInput<$PrismaModel>
+    string_contains?: string | StringFieldRefInput<$PrismaModel>
+    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
+    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
+    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    lt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    lte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedJsonNullableFilter<$PrismaModel>
+    _max?: NestedJsonNullableFilter<$PrismaModel>
   }
 
   export type EnumGodNameNullableWithAggregatesFilter<$PrismaModel = never> = {
@@ -93054,29 +93126,6 @@ export namespace Prisma {
   export type BannedBrowserMinOrderByAggregateInput = {
     id?: SortOrder
   }
-  export type JsonNullableFilter<$PrismaModel = never> =
-    | PatchUndefined<
-        Either<Required<JsonNullableFilterBase<$PrismaModel>>, Exclude<keyof Required<JsonNullableFilterBase<$PrismaModel>>, 'path'>>,
-        Required<JsonNullableFilterBase<$PrismaModel>>
-      >
-    | OptionalFlat<Omit<Required<JsonNullableFilterBase<$PrismaModel>>, 'path'>>
-
-  export type JsonNullableFilterBase<$PrismaModel = never> = {
-    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
-    path?: string[]
-    mode?: QueryMode | EnumQueryModeFieldRefInput<$PrismaModel>
-    string_contains?: string | StringFieldRefInput<$PrismaModel>
-    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
-    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
-    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
-    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
-    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
-    lt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    lte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
-  }
   export type JsonFilter<$PrismaModel = never> =
     | PatchUndefined<
         Either<Required<JsonFilterBase<$PrismaModel>>, Exclude<keyof Required<JsonFilterBase<$PrismaModel>>, 'path'>>,
@@ -93207,32 +93256,6 @@ export namespace Prisma {
     threshold?: SortOrder
     excludedCount?: SortOrder
     revision?: SortOrder
-  }
-  export type JsonNullableWithAggregatesFilter<$PrismaModel = never> =
-    | PatchUndefined<
-        Either<Required<JsonNullableWithAggregatesFilterBase<$PrismaModel>>, Exclude<keyof Required<JsonNullableWithAggregatesFilterBase<$PrismaModel>>, 'path'>>,
-        Required<JsonNullableWithAggregatesFilterBase<$PrismaModel>>
-      >
-    | OptionalFlat<Omit<Required<JsonNullableWithAggregatesFilterBase<$PrismaModel>>, 'path'>>
-
-  export type JsonNullableWithAggregatesFilterBase<$PrismaModel = never> = {
-    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
-    path?: string[]
-    mode?: QueryMode | EnumQueryModeFieldRefInput<$PrismaModel>
-    string_contains?: string | StringFieldRefInput<$PrismaModel>
-    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
-    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
-    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
-    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
-    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
-    lt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    lte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
-    _count?: NestedIntNullableFilter<$PrismaModel>
-    _min?: NestedJsonNullableFilter<$PrismaModel>
-    _max?: NestedJsonNullableFilter<$PrismaModel>
   }
   export type JsonWithAggregatesFilter<$PrismaModel = never> =
     | PatchUndefined<
@@ -100136,6 +100159,29 @@ export namespace Prisma {
     _min?: NestedEnumGenderFilter<$PrismaModel>
     _max?: NestedEnumGenderFilter<$PrismaModel>
   }
+  export type NestedJsonNullableFilter<$PrismaModel = never> =
+    | PatchUndefined<
+        Either<Required<NestedJsonNullableFilterBase<$PrismaModel>>, Exclude<keyof Required<NestedJsonNullableFilterBase<$PrismaModel>>, 'path'>>,
+        Required<NestedJsonNullableFilterBase<$PrismaModel>>
+      >
+    | OptionalFlat<Omit<Required<NestedJsonNullableFilterBase<$PrismaModel>>, 'path'>>
+
+  export type NestedJsonNullableFilterBase<$PrismaModel = never> = {
+    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+    path?: string[]
+    mode?: QueryMode | EnumQueryModeFieldRefInput<$PrismaModel>
+    string_contains?: string | StringFieldRefInput<$PrismaModel>
+    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
+    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
+    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    lt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    lte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+  }
 
   export type NestedEnumGodNameNullableWithAggregatesFilter<$PrismaModel = never> = {
     equals?: $Enums.GodName | EnumGodNameFieldRefInput<$PrismaModel> | null
@@ -100349,29 +100395,6 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumBruteReportStatusFilter<$PrismaModel>
     _max?: NestedEnumBruteReportStatusFilter<$PrismaModel>
-  }
-  export type NestedJsonNullableFilter<$PrismaModel = never> =
-    | PatchUndefined<
-        Either<Required<NestedJsonNullableFilterBase<$PrismaModel>>, Exclude<keyof Required<NestedJsonNullableFilterBase<$PrismaModel>>, 'path'>>,
-        Required<NestedJsonNullableFilterBase<$PrismaModel>>
-      >
-    | OptionalFlat<Omit<Required<NestedJsonNullableFilterBase<$PrismaModel>>, 'path'>>
-
-  export type NestedJsonNullableFilterBase<$PrismaModel = never> = {
-    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
-    path?: string[]
-    mode?: QueryMode | EnumQueryModeFieldRefInput<$PrismaModel>
-    string_contains?: string | StringFieldRefInput<$PrismaModel>
-    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
-    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
-    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
-    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
-    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
-    lt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    lte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
   }
   export type NestedJsonFilter<$PrismaModel = never> =
     | PatchUndefined<
@@ -100778,6 +100801,7 @@ export namespace Prisma {
     gender: $Enums.Gender
     body?: string
     colors?: string
+    heroAppearance?: NullableJsonNullValueInput | InputJsonValue
     weapons?: BruteCreateweaponsInput | $Enums.WeaponName[]
     weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
@@ -100889,6 +100913,7 @@ export namespace Prisma {
     gender: $Enums.Gender
     body?: string
     colors?: string
+    heroAppearance?: NullableJsonNullValueInput | InputJsonValue
     weapons?: BruteCreateweaponsInput | $Enums.WeaponName[]
     weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
@@ -101214,6 +101239,7 @@ export namespace Prisma {
     gender: $Enums.Gender
     body?: string
     colors?: string
+    heroAppearance?: NullableJsonNullValueInput | InputJsonValue
     weapons?: BruteCreateweaponsInput | $Enums.WeaponName[]
     weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
@@ -101326,6 +101352,7 @@ export namespace Prisma {
     userId?: string | null
     body?: string
     colors?: string
+    heroAppearance?: NullableJsonNullValueInput | InputJsonValue
     weapons?: BruteCreateweaponsInput | $Enums.WeaponName[]
     weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
@@ -101855,6 +101882,7 @@ export namespace Prisma {
     userId?: UuidNullableFilter<"Brute"> | string | null
     body?: StringFilter<"Brute"> | string
     colors?: StringFilter<"Brute"> | string
+    heroAppearance?: JsonNullableFilter<"Brute">
     weapons?: EnumWeaponNameNullableListFilter<"Brute">
     weaponBelt?: EnumWeaponNameNullableListFilter<"Brute">
     skills?: EnumSkillNameNullableListFilter<"Brute">
@@ -103049,6 +103077,7 @@ export namespace Prisma {
     gender: $Enums.Gender
     body?: string
     colors?: string
+    heroAppearance?: NullableJsonNullValueInput | InputJsonValue
     weapons?: BruteCreateweaponsInput | $Enums.WeaponName[]
     weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
@@ -103161,6 +103190,7 @@ export namespace Prisma {
     userId?: string | null
     body?: string
     colors?: string
+    heroAppearance?: NullableJsonNullValueInput | InputJsonValue
     weapons?: BruteCreateweaponsInput | $Enums.WeaponName[]
     weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
@@ -103412,6 +103442,7 @@ export namespace Prisma {
     gender?: EnumGenderFieldUpdateOperationsInput | $Enums.Gender
     body?: StringFieldUpdateOperationsInput | string
     colors?: StringFieldUpdateOperationsInput | string
+    heroAppearance?: NullableJsonNullValueInput | InputJsonValue
     weapons?: BruteUpdateweaponsInput | $Enums.WeaponName[]
     weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
@@ -103524,6 +103555,7 @@ export namespace Prisma {
     userId?: NullableStringFieldUpdateOperationsInput | string | null
     body?: StringFieldUpdateOperationsInput | string
     colors?: StringFieldUpdateOperationsInput | string
+    heroAppearance?: NullableJsonNullValueInput | InputJsonValue
     weapons?: BruteUpdateweaponsInput | $Enums.WeaponName[]
     weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
@@ -103897,6 +103929,7 @@ export namespace Prisma {
     gender: $Enums.Gender
     body?: string
     colors?: string
+    heroAppearance?: NullableJsonNullValueInput | InputJsonValue
     weapons?: BruteCreateweaponsInput | $Enums.WeaponName[]
     weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
@@ -104009,6 +104042,7 @@ export namespace Prisma {
     userId?: string | null
     body?: string
     colors?: string
+    heroAppearance?: NullableJsonNullValueInput | InputJsonValue
     weapons?: BruteCreateweaponsInput | $Enums.WeaponName[]
     weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
@@ -104124,6 +104158,7 @@ export namespace Prisma {
     gender: $Enums.Gender
     body?: string
     colors?: string
+    heroAppearance?: NullableJsonNullValueInput | InputJsonValue
     weapons?: BruteCreateweaponsInput | $Enums.WeaponName[]
     weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
@@ -104236,6 +104271,7 @@ export namespace Prisma {
     userId?: string | null
     body?: string
     colors?: string
+    heroAppearance?: NullableJsonNullValueInput | InputJsonValue
     weapons?: BruteCreateweaponsInput | $Enums.WeaponName[]
     weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
@@ -104698,6 +104734,7 @@ export namespace Prisma {
     gender: $Enums.Gender
     body?: string
     colors?: string
+    heroAppearance?: NullableJsonNullValueInput | InputJsonValue
     weapons?: BruteCreateweaponsInput | $Enums.WeaponName[]
     weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
@@ -104810,6 +104847,7 @@ export namespace Prisma {
     userId?: string | null
     body?: string
     colors?: string
+    heroAppearance?: NullableJsonNullValueInput | InputJsonValue
     weapons?: BruteCreateweaponsInput | $Enums.WeaponName[]
     weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
@@ -104925,6 +104963,7 @@ export namespace Prisma {
     gender: $Enums.Gender
     body?: string
     colors?: string
+    heroAppearance?: NullableJsonNullValueInput | InputJsonValue
     weapons?: BruteCreateweaponsInput | $Enums.WeaponName[]
     weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
@@ -105037,6 +105076,7 @@ export namespace Prisma {
     userId?: string | null
     body?: string
     colors?: string
+    heroAppearance?: NullableJsonNullValueInput | InputJsonValue
     weapons?: BruteCreateweaponsInput | $Enums.WeaponName[]
     weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
@@ -106176,6 +106216,7 @@ export namespace Prisma {
     gender?: EnumGenderFieldUpdateOperationsInput | $Enums.Gender
     body?: StringFieldUpdateOperationsInput | string
     colors?: StringFieldUpdateOperationsInput | string
+    heroAppearance?: NullableJsonNullValueInput | InputJsonValue
     weapons?: BruteUpdateweaponsInput | $Enums.WeaponName[]
     weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
@@ -106288,6 +106329,7 @@ export namespace Prisma {
     userId?: NullableStringFieldUpdateOperationsInput | string | null
     body?: StringFieldUpdateOperationsInput | string
     colors?: StringFieldUpdateOperationsInput | string
+    heroAppearance?: NullableJsonNullValueInput | InputJsonValue
     weapons?: BruteUpdateweaponsInput | $Enums.WeaponName[]
     weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
@@ -107358,6 +107400,7 @@ export namespace Prisma {
     gender: $Enums.Gender
     body?: string
     colors?: string
+    heroAppearance?: NullableJsonNullValueInput | InputJsonValue
     weapons?: BruteCreateweaponsInput | $Enums.WeaponName[]
     weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
@@ -107470,6 +107513,7 @@ export namespace Prisma {
     userId?: string | null
     body?: string
     colors?: string
+    heroAppearance?: NullableJsonNullValueInput | InputJsonValue
     weapons?: BruteCreateweaponsInput | $Enums.WeaponName[]
     weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
@@ -107596,6 +107640,7 @@ export namespace Prisma {
     gender?: EnumGenderFieldUpdateOperationsInput | $Enums.Gender
     body?: StringFieldUpdateOperationsInput | string
     colors?: StringFieldUpdateOperationsInput | string
+    heroAppearance?: NullableJsonNullValueInput | InputJsonValue
     weapons?: BruteUpdateweaponsInput | $Enums.WeaponName[]
     weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
@@ -107708,6 +107753,7 @@ export namespace Prisma {
     userId?: NullableStringFieldUpdateOperationsInput | string | null
     body?: StringFieldUpdateOperationsInput | string
     colors?: StringFieldUpdateOperationsInput | string
+    heroAppearance?: NullableJsonNullValueInput | InputJsonValue
     weapons?: BruteUpdateweaponsInput | $Enums.WeaponName[]
     weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
@@ -107818,6 +107864,7 @@ export namespace Prisma {
     gender: $Enums.Gender
     body?: string
     colors?: string
+    heroAppearance?: NullableJsonNullValueInput | InputJsonValue
     weapons?: BruteCreateweaponsInput | $Enums.WeaponName[]
     weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
@@ -107930,6 +107977,7 @@ export namespace Prisma {
     userId?: string | null
     body?: string
     colors?: string
+    heroAppearance?: NullableJsonNullValueInput | InputJsonValue
     weapons?: BruteCreateweaponsInput | $Enums.WeaponName[]
     weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
@@ -108056,6 +108104,7 @@ export namespace Prisma {
     gender?: EnumGenderFieldUpdateOperationsInput | $Enums.Gender
     body?: StringFieldUpdateOperationsInput | string
     colors?: StringFieldUpdateOperationsInput | string
+    heroAppearance?: NullableJsonNullValueInput | InputJsonValue
     weapons?: BruteUpdateweaponsInput | $Enums.WeaponName[]
     weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
@@ -108168,6 +108217,7 @@ export namespace Prisma {
     userId?: NullableStringFieldUpdateOperationsInput | string | null
     body?: StringFieldUpdateOperationsInput | string
     colors?: StringFieldUpdateOperationsInput | string
+    heroAppearance?: NullableJsonNullValueInput | InputJsonValue
     weapons?: BruteUpdateweaponsInput | $Enums.WeaponName[]
     weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
@@ -108278,6 +108328,7 @@ export namespace Prisma {
     gender: $Enums.Gender
     body?: string
     colors?: string
+    heroAppearance?: NullableJsonNullValueInput | InputJsonValue
     weapons?: BruteCreateweaponsInput | $Enums.WeaponName[]
     weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
@@ -108390,6 +108441,7 @@ export namespace Prisma {
     userId?: string | null
     body?: string
     colors?: string
+    heroAppearance?: NullableJsonNullValueInput | InputJsonValue
     weapons?: BruteCreateweaponsInput | $Enums.WeaponName[]
     weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
@@ -108516,6 +108568,7 @@ export namespace Prisma {
     gender?: EnumGenderFieldUpdateOperationsInput | $Enums.Gender
     body?: StringFieldUpdateOperationsInput | string
     colors?: StringFieldUpdateOperationsInput | string
+    heroAppearance?: NullableJsonNullValueInput | InputJsonValue
     weapons?: BruteUpdateweaponsInput | $Enums.WeaponName[]
     weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
@@ -108628,6 +108681,7 @@ export namespace Prisma {
     userId?: NullableStringFieldUpdateOperationsInput | string | null
     body?: StringFieldUpdateOperationsInput | string
     colors?: StringFieldUpdateOperationsInput | string
+    heroAppearance?: NullableJsonNullValueInput | InputJsonValue
     weapons?: BruteUpdateweaponsInput | $Enums.WeaponName[]
     weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
@@ -108738,6 +108792,7 @@ export namespace Prisma {
     gender: $Enums.Gender
     body?: string
     colors?: string
+    heroAppearance?: NullableJsonNullValueInput | InputJsonValue
     weapons?: BruteCreateweaponsInput | $Enums.WeaponName[]
     weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
@@ -108850,6 +108905,7 @@ export namespace Prisma {
     userId?: string | null
     body?: string
     colors?: string
+    heroAppearance?: NullableJsonNullValueInput | InputJsonValue
     weapons?: BruteCreateweaponsInput | $Enums.WeaponName[]
     weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
@@ -108976,6 +109032,7 @@ export namespace Prisma {
     gender?: EnumGenderFieldUpdateOperationsInput | $Enums.Gender
     body?: StringFieldUpdateOperationsInput | string
     colors?: StringFieldUpdateOperationsInput | string
+    heroAppearance?: NullableJsonNullValueInput | InputJsonValue
     weapons?: BruteUpdateweaponsInput | $Enums.WeaponName[]
     weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
@@ -109088,6 +109145,7 @@ export namespace Prisma {
     userId?: NullableStringFieldUpdateOperationsInput | string | null
     body?: StringFieldUpdateOperationsInput | string
     colors?: StringFieldUpdateOperationsInput | string
+    heroAppearance?: NullableJsonNullValueInput | InputJsonValue
     weapons?: BruteUpdateweaponsInput | $Enums.WeaponName[]
     weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
@@ -109198,6 +109256,7 @@ export namespace Prisma {
     gender: $Enums.Gender
     body?: string
     colors?: string
+    heroAppearance?: NullableJsonNullValueInput | InputJsonValue
     weapons?: BruteCreateweaponsInput | $Enums.WeaponName[]
     weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
@@ -109310,6 +109369,7 @@ export namespace Prisma {
     userId?: string | null
     body?: string
     colors?: string
+    heroAppearance?: NullableJsonNullValueInput | InputJsonValue
     weapons?: BruteCreateweaponsInput | $Enums.WeaponName[]
     weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
@@ -109425,6 +109485,7 @@ export namespace Prisma {
     gender: $Enums.Gender
     body?: string
     colors?: string
+    heroAppearance?: NullableJsonNullValueInput | InputJsonValue
     weapons?: BruteCreateweaponsInput | $Enums.WeaponName[]
     weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
@@ -109537,6 +109598,7 @@ export namespace Prisma {
     userId?: string | null
     body?: string
     colors?: string
+    heroAppearance?: NullableJsonNullValueInput | InputJsonValue
     weapons?: BruteCreateweaponsInput | $Enums.WeaponName[]
     weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
@@ -109878,6 +109940,7 @@ export namespace Prisma {
     gender?: EnumGenderFieldUpdateOperationsInput | $Enums.Gender
     body?: StringFieldUpdateOperationsInput | string
     colors?: StringFieldUpdateOperationsInput | string
+    heroAppearance?: NullableJsonNullValueInput | InputJsonValue
     weapons?: BruteUpdateweaponsInput | $Enums.WeaponName[]
     weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
@@ -109990,6 +110053,7 @@ export namespace Prisma {
     userId?: NullableStringFieldUpdateOperationsInput | string | null
     body?: StringFieldUpdateOperationsInput | string
     colors?: StringFieldUpdateOperationsInput | string
+    heroAppearance?: NullableJsonNullValueInput | InputJsonValue
     weapons?: BruteUpdateweaponsInput | $Enums.WeaponName[]
     weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
@@ -110111,6 +110175,7 @@ export namespace Prisma {
     gender?: EnumGenderFieldUpdateOperationsInput | $Enums.Gender
     body?: StringFieldUpdateOperationsInput | string
     colors?: StringFieldUpdateOperationsInput | string
+    heroAppearance?: NullableJsonNullValueInput | InputJsonValue
     weapons?: BruteUpdateweaponsInput | $Enums.WeaponName[]
     weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
@@ -110223,6 +110288,7 @@ export namespace Prisma {
     userId?: NullableStringFieldUpdateOperationsInput | string | null
     body?: StringFieldUpdateOperationsInput | string
     colors?: StringFieldUpdateOperationsInput | string
+    heroAppearance?: NullableJsonNullValueInput | InputJsonValue
     weapons?: BruteUpdateweaponsInput | $Enums.WeaponName[]
     weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
@@ -110437,6 +110503,7 @@ export namespace Prisma {
     gender: $Enums.Gender
     body?: string
     colors?: string
+    heroAppearance?: NullableJsonNullValueInput | InputJsonValue
     weapons?: BruteCreateweaponsInput | $Enums.WeaponName[]
     weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
@@ -110549,6 +110616,7 @@ export namespace Prisma {
     userId?: string | null
     body?: string
     colors?: string
+    heroAppearance?: NullableJsonNullValueInput | InputJsonValue
     weapons?: BruteCreateweaponsInput | $Enums.WeaponName[]
     weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
@@ -110759,6 +110827,7 @@ export namespace Prisma {
     gender?: EnumGenderFieldUpdateOperationsInput | $Enums.Gender
     body?: StringFieldUpdateOperationsInput | string
     colors?: StringFieldUpdateOperationsInput | string
+    heroAppearance?: NullableJsonNullValueInput | InputJsonValue
     weapons?: BruteUpdateweaponsInput | $Enums.WeaponName[]
     weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
@@ -110871,6 +110940,7 @@ export namespace Prisma {
     userId?: NullableStringFieldUpdateOperationsInput | string | null
     body?: StringFieldUpdateOperationsInput | string
     colors?: StringFieldUpdateOperationsInput | string
+    heroAppearance?: NullableJsonNullValueInput | InputJsonValue
     weapons?: BruteUpdateweaponsInput | $Enums.WeaponName[]
     weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
@@ -111077,6 +111147,7 @@ export namespace Prisma {
     gender: $Enums.Gender
     body?: string
     colors?: string
+    heroAppearance?: NullableJsonNullValueInput | InputJsonValue
     weapons?: BruteCreateweaponsInput | $Enums.WeaponName[]
     weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
@@ -111189,6 +111260,7 @@ export namespace Prisma {
     userId?: string | null
     body?: string
     colors?: string
+    heroAppearance?: NullableJsonNullValueInput | InputJsonValue
     weapons?: BruteCreateweaponsInput | $Enums.WeaponName[]
     weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
@@ -111351,6 +111423,7 @@ export namespace Prisma {
     gender?: EnumGenderFieldUpdateOperationsInput | $Enums.Gender
     body?: StringFieldUpdateOperationsInput | string
     colors?: StringFieldUpdateOperationsInput | string
+    heroAppearance?: NullableJsonNullValueInput | InputJsonValue
     weapons?: BruteUpdateweaponsInput | $Enums.WeaponName[]
     weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
@@ -111463,6 +111536,7 @@ export namespace Prisma {
     userId?: NullableStringFieldUpdateOperationsInput | string | null
     body?: StringFieldUpdateOperationsInput | string
     colors?: StringFieldUpdateOperationsInput | string
+    heroAppearance?: NullableJsonNullValueInput | InputJsonValue
     weapons?: BruteUpdateweaponsInput | $Enums.WeaponName[]
     weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
@@ -111589,6 +111663,7 @@ export namespace Prisma {
     gender: $Enums.Gender
     body?: string
     colors?: string
+    heroAppearance?: NullableJsonNullValueInput | InputJsonValue
     weapons?: BruteCreateweaponsInput | $Enums.WeaponName[]
     weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
@@ -111701,6 +111776,7 @@ export namespace Prisma {
     userId?: string | null
     body?: string
     colors?: string
+    heroAppearance?: NullableJsonNullValueInput | InputJsonValue
     weapons?: BruteCreateweaponsInput | $Enums.WeaponName[]
     weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
@@ -111966,6 +112042,7 @@ export namespace Prisma {
     gender: $Enums.Gender
     body?: string
     colors?: string
+    heroAppearance?: NullableJsonNullValueInput | InputJsonValue
     weapons?: BruteCreateweaponsInput | $Enums.WeaponName[]
     weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
@@ -112078,6 +112155,7 @@ export namespace Prisma {
     userId?: string | null
     body?: string
     colors?: string
+    heroAppearance?: NullableJsonNullValueInput | InputJsonValue
     weapons?: BruteCreateweaponsInput | $Enums.WeaponName[]
     weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
@@ -112323,6 +112401,7 @@ export namespace Prisma {
     gender?: EnumGenderFieldUpdateOperationsInput | $Enums.Gender
     body?: StringFieldUpdateOperationsInput | string
     colors?: StringFieldUpdateOperationsInput | string
+    heroAppearance?: NullableJsonNullValueInput | InputJsonValue
     weapons?: BruteUpdateweaponsInput | $Enums.WeaponName[]
     weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
@@ -112435,6 +112514,7 @@ export namespace Prisma {
     userId?: NullableStringFieldUpdateOperationsInput | string | null
     body?: StringFieldUpdateOperationsInput | string
     colors?: StringFieldUpdateOperationsInput | string
+    heroAppearance?: NullableJsonNullValueInput | InputJsonValue
     weapons?: BruteUpdateweaponsInput | $Enums.WeaponName[]
     weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
@@ -112914,6 +112994,7 @@ export namespace Prisma {
     gender: $Enums.Gender
     body?: string
     colors?: string
+    heroAppearance?: NullableJsonNullValueInput | InputJsonValue
     weapons?: BruteCreateweaponsInput | $Enums.WeaponName[]
     weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
@@ -113026,6 +113107,7 @@ export namespace Prisma {
     userId?: string | null
     body?: string
     colors?: string
+    heroAppearance?: NullableJsonNullValueInput | InputJsonValue
     weapons?: BruteCreateweaponsInput | $Enums.WeaponName[]
     weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
@@ -113152,6 +113234,7 @@ export namespace Prisma {
     gender?: EnumGenderFieldUpdateOperationsInput | $Enums.Gender
     body?: StringFieldUpdateOperationsInput | string
     colors?: StringFieldUpdateOperationsInput | string
+    heroAppearance?: NullableJsonNullValueInput | InputJsonValue
     weapons?: BruteUpdateweaponsInput | $Enums.WeaponName[]
     weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
@@ -113264,6 +113347,7 @@ export namespace Prisma {
     userId?: NullableStringFieldUpdateOperationsInput | string | null
     body?: StringFieldUpdateOperationsInput | string
     colors?: StringFieldUpdateOperationsInput | string
+    heroAppearance?: NullableJsonNullValueInput | InputJsonValue
     weapons?: BruteUpdateweaponsInput | $Enums.WeaponName[]
     weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
@@ -113374,6 +113458,7 @@ export namespace Prisma {
     gender: $Enums.Gender
     body?: string
     colors?: string
+    heroAppearance?: NullableJsonNullValueInput | InputJsonValue
     weapons?: BruteCreateweaponsInput | $Enums.WeaponName[]
     weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
@@ -113486,6 +113571,7 @@ export namespace Prisma {
     userId?: string | null
     body?: string
     colors?: string
+    heroAppearance?: NullableJsonNullValueInput | InputJsonValue
     weapons?: BruteCreateweaponsInput | $Enums.WeaponName[]
     weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
@@ -113612,6 +113698,7 @@ export namespace Prisma {
     gender?: EnumGenderFieldUpdateOperationsInput | $Enums.Gender
     body?: StringFieldUpdateOperationsInput | string
     colors?: StringFieldUpdateOperationsInput | string
+    heroAppearance?: NullableJsonNullValueInput | InputJsonValue
     weapons?: BruteUpdateweaponsInput | $Enums.WeaponName[]
     weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
@@ -113724,6 +113811,7 @@ export namespace Prisma {
     userId?: NullableStringFieldUpdateOperationsInput | string | null
     body?: StringFieldUpdateOperationsInput | string
     colors?: StringFieldUpdateOperationsInput | string
+    heroAppearance?: NullableJsonNullValueInput | InputJsonValue
     weapons?: BruteUpdateweaponsInput | $Enums.WeaponName[]
     weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
@@ -113953,6 +114041,7 @@ export namespace Prisma {
     gender: $Enums.Gender
     body?: string
     colors?: string
+    heroAppearance?: NullableJsonNullValueInput | InputJsonValue
     weapons?: BruteCreateweaponsInput | $Enums.WeaponName[]
     weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
@@ -114065,6 +114154,7 @@ export namespace Prisma {
     userId?: string | null
     body?: string
     colors?: string
+    heroAppearance?: NullableJsonNullValueInput | InputJsonValue
     weapons?: BruteCreateweaponsInput | $Enums.WeaponName[]
     weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
@@ -114316,6 +114406,7 @@ export namespace Prisma {
     gender?: EnumGenderFieldUpdateOperationsInput | $Enums.Gender
     body?: StringFieldUpdateOperationsInput | string
     colors?: StringFieldUpdateOperationsInput | string
+    heroAppearance?: NullableJsonNullValueInput | InputJsonValue
     weapons?: BruteUpdateweaponsInput | $Enums.WeaponName[]
     weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
@@ -114428,6 +114519,7 @@ export namespace Prisma {
     userId?: NullableStringFieldUpdateOperationsInput | string | null
     body?: StringFieldUpdateOperationsInput | string
     colors?: StringFieldUpdateOperationsInput | string
+    heroAppearance?: NullableJsonNullValueInput | InputJsonValue
     weapons?: BruteUpdateweaponsInput | $Enums.WeaponName[]
     weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
@@ -114538,6 +114630,7 @@ export namespace Prisma {
     gender: $Enums.Gender
     body?: string
     colors?: string
+    heroAppearance?: NullableJsonNullValueInput | InputJsonValue
     weapons?: BruteCreateweaponsInput | $Enums.WeaponName[]
     weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
@@ -114650,6 +114743,7 @@ export namespace Prisma {
     userId?: string | null
     body?: string
     colors?: string
+    heroAppearance?: NullableJsonNullValueInput | InputJsonValue
     weapons?: BruteCreateweaponsInput | $Enums.WeaponName[]
     weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
@@ -114895,6 +114989,7 @@ export namespace Prisma {
     gender?: EnumGenderFieldUpdateOperationsInput | $Enums.Gender
     body?: StringFieldUpdateOperationsInput | string
     colors?: StringFieldUpdateOperationsInput | string
+    heroAppearance?: NullableJsonNullValueInput | InputJsonValue
     weapons?: BruteUpdateweaponsInput | $Enums.WeaponName[]
     weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
@@ -115007,6 +115102,7 @@ export namespace Prisma {
     userId?: NullableStringFieldUpdateOperationsInput | string | null
     body?: StringFieldUpdateOperationsInput | string
     colors?: StringFieldUpdateOperationsInput | string
+    heroAppearance?: NullableJsonNullValueInput | InputJsonValue
     weapons?: BruteUpdateweaponsInput | $Enums.WeaponName[]
     weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
@@ -115242,6 +115338,7 @@ export namespace Prisma {
     gender: $Enums.Gender
     body?: string
     colors?: string
+    heroAppearance?: NullableJsonNullValueInput | InputJsonValue
     weapons?: BruteCreateweaponsInput | $Enums.WeaponName[]
     weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
@@ -115354,6 +115451,7 @@ export namespace Prisma {
     userId?: string | null
     body?: string
     colors?: string
+    heroAppearance?: NullableJsonNullValueInput | InputJsonValue
     weapons?: BruteCreateweaponsInput | $Enums.WeaponName[]
     weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
@@ -115718,6 +115816,7 @@ export namespace Prisma {
     gender?: EnumGenderFieldUpdateOperationsInput | $Enums.Gender
     body?: StringFieldUpdateOperationsInput | string
     colors?: StringFieldUpdateOperationsInput | string
+    heroAppearance?: NullableJsonNullValueInput | InputJsonValue
     weapons?: BruteUpdateweaponsInput | $Enums.WeaponName[]
     weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
@@ -115830,6 +115929,7 @@ export namespace Prisma {
     userId?: NullableStringFieldUpdateOperationsInput | string | null
     body?: StringFieldUpdateOperationsInput | string
     colors?: StringFieldUpdateOperationsInput | string
+    heroAppearance?: NullableJsonNullValueInput | InputJsonValue
     weapons?: BruteUpdateweaponsInput | $Enums.WeaponName[]
     weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
@@ -116914,6 +117014,7 @@ export namespace Prisma {
     gender: $Enums.Gender
     body?: string
     colors?: string
+    heroAppearance?: NullableJsonNullValueInput | InputJsonValue
     weapons?: BruteCreateweaponsInput | $Enums.WeaponName[]
     weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
@@ -117026,6 +117127,7 @@ export namespace Prisma {
     userId?: string | null
     body?: string
     colors?: string
+    heroAppearance?: NullableJsonNullValueInput | InputJsonValue
     weapons?: BruteCreateweaponsInput | $Enums.WeaponName[]
     weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
@@ -117141,6 +117243,7 @@ export namespace Prisma {
     gender: $Enums.Gender
     body?: string
     colors?: string
+    heroAppearance?: NullableJsonNullValueInput | InputJsonValue
     weapons?: BruteCreateweaponsInput | $Enums.WeaponName[]
     weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
@@ -117253,6 +117356,7 @@ export namespace Prisma {
     userId?: string | null
     body?: string
     colors?: string
+    heroAppearance?: NullableJsonNullValueInput | InputJsonValue
     weapons?: BruteCreateweaponsInput | $Enums.WeaponName[]
     weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
@@ -117373,6 +117477,7 @@ export namespace Prisma {
     gender: $Enums.Gender
     body?: string
     colors?: string
+    heroAppearance?: NullableJsonNullValueInput | InputJsonValue
     weapons?: BruteCreateweaponsInput | $Enums.WeaponName[]
     weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
@@ -117485,6 +117590,7 @@ export namespace Prisma {
     userId?: string | null
     body?: string
     colors?: string
+    heroAppearance?: NullableJsonNullValueInput | InputJsonValue
     weapons?: BruteCreateweaponsInput | $Enums.WeaponName[]
     weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
@@ -117824,6 +117930,7 @@ export namespace Prisma {
     gender?: EnumGenderFieldUpdateOperationsInput | $Enums.Gender
     body?: StringFieldUpdateOperationsInput | string
     colors?: StringFieldUpdateOperationsInput | string
+    heroAppearance?: NullableJsonNullValueInput | InputJsonValue
     weapons?: BruteUpdateweaponsInput | $Enums.WeaponName[]
     weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
@@ -117936,6 +118043,7 @@ export namespace Prisma {
     userId?: NullableStringFieldUpdateOperationsInput | string | null
     body?: StringFieldUpdateOperationsInput | string
     colors?: StringFieldUpdateOperationsInput | string
+    heroAppearance?: NullableJsonNullValueInput | InputJsonValue
     weapons?: BruteUpdateweaponsInput | $Enums.WeaponName[]
     weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
@@ -118248,6 +118356,7 @@ export namespace Prisma {
     gender: $Enums.Gender
     body?: string
     colors?: string
+    heroAppearance?: NullableJsonNullValueInput | InputJsonValue
     weapons?: BruteCreateweaponsInput | $Enums.WeaponName[]
     weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
@@ -118360,6 +118469,7 @@ export namespace Prisma {
     userId?: string | null
     body?: string
     colors?: string
+    heroAppearance?: NullableJsonNullValueInput | InputJsonValue
     weapons?: BruteCreateweaponsInput | $Enums.WeaponName[]
     weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
@@ -118561,6 +118671,7 @@ export namespace Prisma {
     gender?: EnumGenderFieldUpdateOperationsInput | $Enums.Gender
     body?: StringFieldUpdateOperationsInput | string
     colors?: StringFieldUpdateOperationsInput | string
+    heroAppearance?: NullableJsonNullValueInput | InputJsonValue
     weapons?: BruteUpdateweaponsInput | $Enums.WeaponName[]
     weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
@@ -118673,6 +118784,7 @@ export namespace Prisma {
     userId?: NullableStringFieldUpdateOperationsInput | string | null
     body?: StringFieldUpdateOperationsInput | string
     colors?: StringFieldUpdateOperationsInput | string
+    heroAppearance?: NullableJsonNullValueInput | InputJsonValue
     weapons?: BruteUpdateweaponsInput | $Enums.WeaponName[]
     weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
@@ -118828,6 +118940,7 @@ export namespace Prisma {
     gender: $Enums.Gender
     body?: string
     colors?: string
+    heroAppearance?: NullableJsonNullValueInput | InputJsonValue
     weapons?: BruteCreateweaponsInput | $Enums.WeaponName[]
     weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
@@ -118940,6 +119053,7 @@ export namespace Prisma {
     userId?: string | null
     body?: string
     colors?: string
+    heroAppearance?: NullableJsonNullValueInput | InputJsonValue
     weapons?: BruteCreateweaponsInput | $Enums.WeaponName[]
     weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
@@ -119101,6 +119215,7 @@ export namespace Prisma {
     gender?: EnumGenderFieldUpdateOperationsInput | $Enums.Gender
     body?: StringFieldUpdateOperationsInput | string
     colors?: StringFieldUpdateOperationsInput | string
+    heroAppearance?: NullableJsonNullValueInput | InputJsonValue
     weapons?: BruteUpdateweaponsInput | $Enums.WeaponName[]
     weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
@@ -119213,6 +119328,7 @@ export namespace Prisma {
     userId?: NullableStringFieldUpdateOperationsInput | string | null
     body?: StringFieldUpdateOperationsInput | string
     colors?: StringFieldUpdateOperationsInput | string
+    heroAppearance?: NullableJsonNullValueInput | InputJsonValue
     weapons?: BruteUpdateweaponsInput | $Enums.WeaponName[]
     weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
@@ -119323,6 +119439,7 @@ export namespace Prisma {
     gender: $Enums.Gender
     body?: string
     colors?: string
+    heroAppearance?: NullableJsonNullValueInput | InputJsonValue
     weapons?: BruteCreateweaponsInput | $Enums.WeaponName[]
     weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
@@ -119435,6 +119552,7 @@ export namespace Prisma {
     userId?: string | null
     body?: string
     colors?: string
+    heroAppearance?: NullableJsonNullValueInput | InputJsonValue
     weapons?: BruteCreateweaponsInput | $Enums.WeaponName[]
     weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
@@ -119606,6 +119724,7 @@ export namespace Prisma {
     gender?: EnumGenderFieldUpdateOperationsInput | $Enums.Gender
     body?: StringFieldUpdateOperationsInput | string
     colors?: StringFieldUpdateOperationsInput | string
+    heroAppearance?: NullableJsonNullValueInput | InputJsonValue
     weapons?: BruteUpdateweaponsInput | $Enums.WeaponName[]
     weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
@@ -119718,6 +119837,7 @@ export namespace Prisma {
     userId?: NullableStringFieldUpdateOperationsInput | string | null
     body?: StringFieldUpdateOperationsInput | string
     colors?: StringFieldUpdateOperationsInput | string
+    heroAppearance?: NullableJsonNullValueInput | InputJsonValue
     weapons?: BruteUpdateweaponsInput | $Enums.WeaponName[]
     weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
@@ -120310,6 +120430,7 @@ export namespace Prisma {
     gender: $Enums.Gender
     body?: string
     colors?: string
+    heroAppearance?: NullableJsonNullValueInput | InputJsonValue
     weapons?: BruteCreateweaponsInput | $Enums.WeaponName[]
     weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
@@ -120422,6 +120543,7 @@ export namespace Prisma {
     userId?: string | null
     body?: string
     colors?: string
+    heroAppearance?: NullableJsonNullValueInput | InputJsonValue
     weapons?: BruteCreateweaponsInput | $Enums.WeaponName[]
     weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
@@ -120537,6 +120659,7 @@ export namespace Prisma {
     gender: $Enums.Gender
     body?: string
     colors?: string
+    heroAppearance?: NullableJsonNullValueInput | InputJsonValue
     weapons?: BruteCreateweaponsInput | $Enums.WeaponName[]
     weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
@@ -120649,6 +120772,7 @@ export namespace Prisma {
     userId?: string | null
     body?: string
     colors?: string
+    heroAppearance?: NullableJsonNullValueInput | InputJsonValue
     weapons?: BruteCreateweaponsInput | $Enums.WeaponName[]
     weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
@@ -120839,6 +120963,7 @@ export namespace Prisma {
     gender: $Enums.Gender
     body?: string
     colors?: string
+    heroAppearance?: NullableJsonNullValueInput | InputJsonValue
     weapons?: BruteCreateweaponsInput | $Enums.WeaponName[]
     weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
@@ -120951,6 +121076,7 @@ export namespace Prisma {
     userId?: string | null
     body?: string
     colors?: string
+    heroAppearance?: NullableJsonNullValueInput | InputJsonValue
     weapons?: BruteCreateweaponsInput | $Enums.WeaponName[]
     weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
@@ -121196,6 +121322,7 @@ export namespace Prisma {
     gender?: EnumGenderFieldUpdateOperationsInput | $Enums.Gender
     body?: StringFieldUpdateOperationsInput | string
     colors?: StringFieldUpdateOperationsInput | string
+    heroAppearance?: NullableJsonNullValueInput | InputJsonValue
     weapons?: BruteUpdateweaponsInput | $Enums.WeaponName[]
     weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
@@ -121308,6 +121435,7 @@ export namespace Prisma {
     userId?: NullableStringFieldUpdateOperationsInput | string | null
     body?: StringFieldUpdateOperationsInput | string
     colors?: StringFieldUpdateOperationsInput | string
+    heroAppearance?: NullableJsonNullValueInput | InputJsonValue
     weapons?: BruteUpdateweaponsInput | $Enums.WeaponName[]
     weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
@@ -121543,6 +121671,7 @@ export namespace Prisma {
     gender: $Enums.Gender
     body?: string
     colors?: string
+    heroAppearance?: NullableJsonNullValueInput | InputJsonValue
     weapons?: BruteCreateweaponsInput | $Enums.WeaponName[]
     weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
@@ -121655,6 +121784,7 @@ export namespace Prisma {
     userId?: string | null
     body?: string
     colors?: string
+    heroAppearance?: NullableJsonNullValueInput | InputJsonValue
     weapons?: BruteCreateweaponsInput | $Enums.WeaponName[]
     weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
@@ -121798,6 +121928,7 @@ export namespace Prisma {
     gender: $Enums.Gender
     body?: string
     colors?: string
+    heroAppearance?: NullableJsonNullValueInput | InputJsonValue
     weapons?: BruteCreateweaponsInput | $Enums.WeaponName[]
     weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
@@ -121910,6 +122041,7 @@ export namespace Prisma {
     userId?: string | null
     body?: string
     colors?: string
+    heroAppearance?: NullableJsonNullValueInput | InputJsonValue
     weapons?: BruteCreateweaponsInput | $Enums.WeaponName[]
     weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
@@ -122081,6 +122213,7 @@ export namespace Prisma {
     gender?: EnumGenderFieldUpdateOperationsInput | $Enums.Gender
     body?: StringFieldUpdateOperationsInput | string
     colors?: StringFieldUpdateOperationsInput | string
+    heroAppearance?: NullableJsonNullValueInput | InputJsonValue
     weapons?: BruteUpdateweaponsInput | $Enums.WeaponName[]
     weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
@@ -122193,6 +122326,7 @@ export namespace Prisma {
     userId?: NullableStringFieldUpdateOperationsInput | string | null
     body?: StringFieldUpdateOperationsInput | string
     colors?: StringFieldUpdateOperationsInput | string
+    heroAppearance?: NullableJsonNullValueInput | InputJsonValue
     weapons?: BruteUpdateweaponsInput | $Enums.WeaponName[]
     weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
@@ -122592,6 +122726,7 @@ export namespace Prisma {
     gender: $Enums.Gender
     body?: string
     colors?: string
+    heroAppearance?: NullableJsonNullValueInput | InputJsonValue
     weapons?: BruteCreateweaponsInput | $Enums.WeaponName[]
     weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
@@ -122704,6 +122839,7 @@ export namespace Prisma {
     userId?: string | null
     body?: string
     colors?: string
+    heroAppearance?: NullableJsonNullValueInput | InputJsonValue
     weapons?: BruteCreateweaponsInput | $Enums.WeaponName[]
     weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
@@ -123135,6 +123271,7 @@ export namespace Prisma {
     gender: $Enums.Gender
     body?: string
     colors?: string
+    heroAppearance?: NullableJsonNullValueInput | InputJsonValue
     weapons?: BruteCreateweaponsInput | $Enums.WeaponName[]
     weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
@@ -123247,6 +123384,7 @@ export namespace Prisma {
     userId?: string | null
     body?: string
     colors?: string
+    heroAppearance?: NullableJsonNullValueInput | InputJsonValue
     weapons?: BruteCreateweaponsInput | $Enums.WeaponName[]
     weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
@@ -123373,6 +123511,7 @@ export namespace Prisma {
     gender?: EnumGenderFieldUpdateOperationsInput | $Enums.Gender
     body?: StringFieldUpdateOperationsInput | string
     colors?: StringFieldUpdateOperationsInput | string
+    heroAppearance?: NullableJsonNullValueInput | InputJsonValue
     weapons?: BruteUpdateweaponsInput | $Enums.WeaponName[]
     weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
@@ -123485,6 +123624,7 @@ export namespace Prisma {
     userId?: NullableStringFieldUpdateOperationsInput | string | null
     body?: StringFieldUpdateOperationsInput | string
     colors?: StringFieldUpdateOperationsInput | string
+    heroAppearance?: NullableJsonNullValueInput | InputJsonValue
     weapons?: BruteUpdateweaponsInput | $Enums.WeaponName[]
     weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
@@ -123839,6 +123979,7 @@ export namespace Prisma {
     gender: $Enums.Gender
     body?: string
     colors?: string
+    heroAppearance?: NullableJsonNullValueInput | InputJsonValue
     weapons?: BruteCreateweaponsInput | $Enums.WeaponName[]
     weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
@@ -123951,6 +124092,7 @@ export namespace Prisma {
     userId?: string | null
     body?: string
     colors?: string
+    heroAppearance?: NullableJsonNullValueInput | InputJsonValue
     weapons?: BruteCreateweaponsInput | $Enums.WeaponName[]
     weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
@@ -124077,6 +124219,7 @@ export namespace Prisma {
     gender?: EnumGenderFieldUpdateOperationsInput | $Enums.Gender
     body?: StringFieldUpdateOperationsInput | string
     colors?: StringFieldUpdateOperationsInput | string
+    heroAppearance?: NullableJsonNullValueInput | InputJsonValue
     weapons?: BruteUpdateweaponsInput | $Enums.WeaponName[]
     weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
@@ -124189,6 +124332,7 @@ export namespace Prisma {
     userId?: NullableStringFieldUpdateOperationsInput | string | null
     body?: StringFieldUpdateOperationsInput | string
     colors?: StringFieldUpdateOperationsInput | string
+    heroAppearance?: NullableJsonNullValueInput | InputJsonValue
     weapons?: BruteUpdateweaponsInput | $Enums.WeaponName[]
     weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
@@ -124543,6 +124687,7 @@ export namespace Prisma {
     gender: $Enums.Gender
     body?: string
     colors?: string
+    heroAppearance?: NullableJsonNullValueInput | InputJsonValue
     weapons?: BruteCreateweaponsInput | $Enums.WeaponName[]
     weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
@@ -124655,6 +124800,7 @@ export namespace Prisma {
     userId?: string | null
     body?: string
     colors?: string
+    heroAppearance?: NullableJsonNullValueInput | InputJsonValue
     weapons?: BruteCreateweaponsInput | $Enums.WeaponName[]
     weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
@@ -124781,6 +124927,7 @@ export namespace Prisma {
     gender?: EnumGenderFieldUpdateOperationsInput | $Enums.Gender
     body?: StringFieldUpdateOperationsInput | string
     colors?: StringFieldUpdateOperationsInput | string
+    heroAppearance?: NullableJsonNullValueInput | InputJsonValue
     weapons?: BruteUpdateweaponsInput | $Enums.WeaponName[]
     weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
@@ -124893,6 +125040,7 @@ export namespace Prisma {
     userId?: NullableStringFieldUpdateOperationsInput | string | null
     body?: StringFieldUpdateOperationsInput | string
     colors?: StringFieldUpdateOperationsInput | string
+    heroAppearance?: NullableJsonNullValueInput | InputJsonValue
     weapons?: BruteUpdateweaponsInput | $Enums.WeaponName[]
     weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
@@ -125003,6 +125151,7 @@ export namespace Prisma {
     gender: $Enums.Gender
     body?: string
     colors?: string
+    heroAppearance?: NullableJsonNullValueInput | InputJsonValue
     weapons?: BruteCreateweaponsInput | $Enums.WeaponName[]
     weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
@@ -125115,6 +125264,7 @@ export namespace Prisma {
     userId?: string | null
     body?: string
     colors?: string
+    heroAppearance?: NullableJsonNullValueInput | InputJsonValue
     weapons?: BruteCreateweaponsInput | $Enums.WeaponName[]
     weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
@@ -125241,6 +125391,7 @@ export namespace Prisma {
     gender?: EnumGenderFieldUpdateOperationsInput | $Enums.Gender
     body?: StringFieldUpdateOperationsInput | string
     colors?: StringFieldUpdateOperationsInput | string
+    heroAppearance?: NullableJsonNullValueInput | InputJsonValue
     weapons?: BruteUpdateweaponsInput | $Enums.WeaponName[]
     weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
@@ -125353,6 +125504,7 @@ export namespace Prisma {
     userId?: NullableStringFieldUpdateOperationsInput | string | null
     body?: StringFieldUpdateOperationsInput | string
     colors?: StringFieldUpdateOperationsInput | string
+    heroAppearance?: NullableJsonNullValueInput | InputJsonValue
     weapons?: BruteUpdateweaponsInput | $Enums.WeaponName[]
     weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
@@ -125816,6 +125968,7 @@ export namespace Prisma {
     gender: $Enums.Gender
     body?: string
     colors?: string
+    heroAppearance?: NullableJsonNullValueInput | InputJsonValue
     weapons?: BruteCreateweaponsInput | $Enums.WeaponName[]
     weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
@@ -125928,6 +126081,7 @@ export namespace Prisma {
     userId?: string | null
     body?: string
     colors?: string
+    heroAppearance?: NullableJsonNullValueInput | InputJsonValue
     weapons?: BruteCreateweaponsInput | $Enums.WeaponName[]
     weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
@@ -126089,6 +126243,7 @@ export namespace Prisma {
     gender?: EnumGenderFieldUpdateOperationsInput | $Enums.Gender
     body?: StringFieldUpdateOperationsInput | string
     colors?: StringFieldUpdateOperationsInput | string
+    heroAppearance?: NullableJsonNullValueInput | InputJsonValue
     weapons?: BruteUpdateweaponsInput | $Enums.WeaponName[]
     weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
@@ -126201,6 +126356,7 @@ export namespace Prisma {
     userId?: NullableStringFieldUpdateOperationsInput | string | null
     body?: StringFieldUpdateOperationsInput | string
     colors?: StringFieldUpdateOperationsInput | string
+    heroAppearance?: NullableJsonNullValueInput | InputJsonValue
     weapons?: BruteUpdateweaponsInput | $Enums.WeaponName[]
     weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
@@ -126619,6 +126775,7 @@ export namespace Prisma {
     gender: $Enums.Gender
     body?: string
     colors?: string
+    heroAppearance?: NullableJsonNullValueInput | InputJsonValue
     weapons?: BruteCreateweaponsInput | $Enums.WeaponName[]
     weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
@@ -126731,6 +126888,7 @@ export namespace Prisma {
     userId?: string | null
     body?: string
     colors?: string
+    heroAppearance?: NullableJsonNullValueInput | InputJsonValue
     weapons?: BruteCreateweaponsInput | $Enums.WeaponName[]
     weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
@@ -126857,6 +127015,7 @@ export namespace Prisma {
     gender?: EnumGenderFieldUpdateOperationsInput | $Enums.Gender
     body?: StringFieldUpdateOperationsInput | string
     colors?: StringFieldUpdateOperationsInput | string
+    heroAppearance?: NullableJsonNullValueInput | InputJsonValue
     weapons?: BruteUpdateweaponsInput | $Enums.WeaponName[]
     weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
@@ -126969,6 +127128,7 @@ export namespace Prisma {
     userId?: NullableStringFieldUpdateOperationsInput | string | null
     body?: StringFieldUpdateOperationsInput | string
     colors?: StringFieldUpdateOperationsInput | string
+    heroAppearance?: NullableJsonNullValueInput | InputJsonValue
     weapons?: BruteUpdateweaponsInput | $Enums.WeaponName[]
     weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
@@ -127079,6 +127239,7 @@ export namespace Prisma {
     gender: $Enums.Gender
     body?: string
     colors?: string
+    heroAppearance?: NullableJsonNullValueInput | InputJsonValue
     weapons?: BruteCreateweaponsInput | $Enums.WeaponName[]
     weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
@@ -127191,6 +127352,7 @@ export namespace Prisma {
     userId?: string | null
     body?: string
     colors?: string
+    heroAppearance?: NullableJsonNullValueInput | InputJsonValue
     weapons?: BruteCreateweaponsInput | $Enums.WeaponName[]
     weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
@@ -127317,6 +127479,7 @@ export namespace Prisma {
     gender?: EnumGenderFieldUpdateOperationsInput | $Enums.Gender
     body?: StringFieldUpdateOperationsInput | string
     colors?: StringFieldUpdateOperationsInput | string
+    heroAppearance?: NullableJsonNullValueInput | InputJsonValue
     weapons?: BruteUpdateweaponsInput | $Enums.WeaponName[]
     weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
@@ -127429,6 +127592,7 @@ export namespace Prisma {
     userId?: NullableStringFieldUpdateOperationsInput | string | null
     body?: StringFieldUpdateOperationsInput | string
     colors?: StringFieldUpdateOperationsInput | string
+    heroAppearance?: NullableJsonNullValueInput | InputJsonValue
     weapons?: BruteUpdateweaponsInput | $Enums.WeaponName[]
     weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
@@ -127539,6 +127703,7 @@ export namespace Prisma {
     gender: $Enums.Gender
     body?: string
     colors?: string
+    heroAppearance?: NullableJsonNullValueInput | InputJsonValue
     weapons?: BruteCreateweaponsInput | $Enums.WeaponName[]
     weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
@@ -127651,6 +127816,7 @@ export namespace Prisma {
     userId?: string | null
     body?: string
     colors?: string
+    heroAppearance?: NullableJsonNullValueInput | InputJsonValue
     weapons?: BruteCreateweaponsInput | $Enums.WeaponName[]
     weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
@@ -127777,6 +127943,7 @@ export namespace Prisma {
     gender?: EnumGenderFieldUpdateOperationsInput | $Enums.Gender
     body?: StringFieldUpdateOperationsInput | string
     colors?: StringFieldUpdateOperationsInput | string
+    heroAppearance?: NullableJsonNullValueInput | InputJsonValue
     weapons?: BruteUpdateweaponsInput | $Enums.WeaponName[]
     weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
@@ -127889,6 +128056,7 @@ export namespace Prisma {
     userId?: NullableStringFieldUpdateOperationsInput | string | null
     body?: StringFieldUpdateOperationsInput | string
     colors?: StringFieldUpdateOperationsInput | string
+    heroAppearance?: NullableJsonNullValueInput | InputJsonValue
     weapons?: BruteUpdateweaponsInput | $Enums.WeaponName[]
     weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
@@ -128272,6 +128440,7 @@ export namespace Prisma {
     gender: $Enums.Gender
     body?: string
     colors?: string
+    heroAppearance?: NullableJsonNullValueInput | InputJsonValue
     weapons?: BruteCreateweaponsInput | $Enums.WeaponName[]
     weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
@@ -128571,6 +128740,7 @@ export namespace Prisma {
     gender?: EnumGenderFieldUpdateOperationsInput | $Enums.Gender
     body?: StringFieldUpdateOperationsInput | string
     colors?: StringFieldUpdateOperationsInput | string
+    heroAppearance?: NullableJsonNullValueInput | InputJsonValue
     weapons?: BruteUpdateweaponsInput | $Enums.WeaponName[]
     weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
@@ -128682,6 +128852,7 @@ export namespace Prisma {
     gender?: EnumGenderFieldUpdateOperationsInput | $Enums.Gender
     body?: StringFieldUpdateOperationsInput | string
     colors?: StringFieldUpdateOperationsInput | string
+    heroAppearance?: NullableJsonNullValueInput | InputJsonValue
     weapons?: BruteUpdateweaponsInput | $Enums.WeaponName[]
     weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
@@ -128793,6 +128964,7 @@ export namespace Prisma {
     gender?: EnumGenderFieldUpdateOperationsInput | $Enums.Gender
     body?: StringFieldUpdateOperationsInput | string
     colors?: StringFieldUpdateOperationsInput | string
+    heroAppearance?: NullableJsonNullValueInput | InputJsonValue
     weapons?: BruteUpdateweaponsInput | $Enums.WeaponName[]
     weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
@@ -129083,6 +129255,7 @@ export namespace Prisma {
     gender?: EnumGenderFieldUpdateOperationsInput | $Enums.Gender
     body?: StringFieldUpdateOperationsInput | string
     colors?: StringFieldUpdateOperationsInput | string
+    heroAppearance?: NullableJsonNullValueInput | InputJsonValue
     weapons?: BruteUpdateweaponsInput | $Enums.WeaponName[]
     weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
@@ -129195,6 +129368,7 @@ export namespace Prisma {
     userId?: NullableStringFieldUpdateOperationsInput | string | null
     body?: StringFieldUpdateOperationsInput | string
     colors?: StringFieldUpdateOperationsInput | string
+    heroAppearance?: NullableJsonNullValueInput | InputJsonValue
     weapons?: BruteUpdateweaponsInput | $Enums.WeaponName[]
     weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
@@ -129306,6 +129480,7 @@ export namespace Prisma {
     userId?: NullableStringFieldUpdateOperationsInput | string | null
     body?: StringFieldUpdateOperationsInput | string
     colors?: StringFieldUpdateOperationsInput | string
+    heroAppearance?: NullableJsonNullValueInput | InputJsonValue
     weapons?: BruteUpdateweaponsInput | $Enums.WeaponName[]
     weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
@@ -129722,6 +129897,7 @@ export namespace Prisma {
     userId?: string | null
     body?: string
     colors?: string
+    heroAppearance?: NullableJsonNullValueInput | InputJsonValue
     weapons?: BruteCreateweaponsInput | $Enums.WeaponName[]
     weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
@@ -130163,6 +130339,7 @@ export namespace Prisma {
     gender?: EnumGenderFieldUpdateOperationsInput | $Enums.Gender
     body?: StringFieldUpdateOperationsInput | string
     colors?: StringFieldUpdateOperationsInput | string
+    heroAppearance?: NullableJsonNullValueInput | InputJsonValue
     weapons?: BruteUpdateweaponsInput | $Enums.WeaponName[]
     weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
@@ -130275,6 +130452,7 @@ export namespace Prisma {
     userId?: NullableStringFieldUpdateOperationsInput | string | null
     body?: StringFieldUpdateOperationsInput | string
     colors?: StringFieldUpdateOperationsInput | string
+    heroAppearance?: NullableJsonNullValueInput | InputJsonValue
     weapons?: BruteUpdateweaponsInput | $Enums.WeaponName[]
     weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
@@ -130386,6 +130564,7 @@ export namespace Prisma {
     userId?: NullableStringFieldUpdateOperationsInput | string | null
     body?: StringFieldUpdateOperationsInput | string
     colors?: StringFieldUpdateOperationsInput | string
+    heroAppearance?: NullableJsonNullValueInput | InputJsonValue
     weapons?: BruteUpdateweaponsInput | $Enums.WeaponName[]
     weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
@@ -130787,6 +130966,7 @@ export namespace Prisma {
     gender?: EnumGenderFieldUpdateOperationsInput | $Enums.Gender
     body?: StringFieldUpdateOperationsInput | string
     colors?: StringFieldUpdateOperationsInput | string
+    heroAppearance?: NullableJsonNullValueInput | InputJsonValue
     weapons?: BruteUpdateweaponsInput | $Enums.WeaponName[]
     weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
@@ -130899,6 +131079,7 @@ export namespace Prisma {
     userId?: NullableStringFieldUpdateOperationsInput | string | null
     body?: StringFieldUpdateOperationsInput | string
     colors?: StringFieldUpdateOperationsInput | string
+    heroAppearance?: NullableJsonNullValueInput | InputJsonValue
     weapons?: BruteUpdateweaponsInput | $Enums.WeaponName[]
     weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
@@ -131010,6 +131191,7 @@ export namespace Prisma {
     userId?: NullableStringFieldUpdateOperationsInput | string | null
     body?: StringFieldUpdateOperationsInput | string
     colors?: StringFieldUpdateOperationsInput | string
+    heroAppearance?: NullableJsonNullValueInput | InputJsonValue
     weapons?: BruteUpdateweaponsInput | $Enums.WeaponName[]
     weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
@@ -131085,6 +131267,7 @@ export namespace Prisma {
     gender?: EnumGenderFieldUpdateOperationsInput | $Enums.Gender
     body?: StringFieldUpdateOperationsInput | string
     colors?: StringFieldUpdateOperationsInput | string
+    heroAppearance?: NullableJsonNullValueInput | InputJsonValue
     weapons?: BruteUpdateweaponsInput | $Enums.WeaponName[]
     weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
@@ -131197,6 +131380,7 @@ export namespace Prisma {
     userId?: NullableStringFieldUpdateOperationsInput | string | null
     body?: StringFieldUpdateOperationsInput | string
     colors?: StringFieldUpdateOperationsInput | string
+    heroAppearance?: NullableJsonNullValueInput | InputJsonValue
     weapons?: BruteUpdateweaponsInput | $Enums.WeaponName[]
     weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
@@ -131308,6 +131492,7 @@ export namespace Prisma {
     userId?: NullableStringFieldUpdateOperationsInput | string | null
     body?: StringFieldUpdateOperationsInput | string
     colors?: StringFieldUpdateOperationsInput | string
+    heroAppearance?: NullableJsonNullValueInput | InputJsonValue
     weapons?: BruteUpdateweaponsInput | $Enums.WeaponName[]
     weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
@@ -132242,6 +132427,7 @@ export namespace Prisma {
     gender?: EnumGenderFieldUpdateOperationsInput | $Enums.Gender
     body?: StringFieldUpdateOperationsInput | string
     colors?: StringFieldUpdateOperationsInput | string
+    heroAppearance?: NullableJsonNullValueInput | InputJsonValue
     weapons?: BruteUpdateweaponsInput | $Enums.WeaponName[]
     weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
@@ -132354,6 +132540,7 @@ export namespace Prisma {
     userId?: NullableStringFieldUpdateOperationsInput | string | null
     body?: StringFieldUpdateOperationsInput | string
     colors?: StringFieldUpdateOperationsInput | string
+    heroAppearance?: NullableJsonNullValueInput | InputJsonValue
     weapons?: BruteUpdateweaponsInput | $Enums.WeaponName[]
     weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
@@ -132465,6 +132652,7 @@ export namespace Prisma {
     userId?: NullableStringFieldUpdateOperationsInput | string | null
     body?: StringFieldUpdateOperationsInput | string
     colors?: StringFieldUpdateOperationsInput | string
+    heroAppearance?: NullableJsonNullValueInput | InputJsonValue
     weapons?: BruteUpdateweaponsInput | $Enums.WeaponName[]
     weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
@@ -133040,6 +133228,7 @@ export namespace Prisma {
     userId?: string | null
     body?: string
     colors?: string
+    heroAppearance?: NullableJsonNullValueInput | InputJsonValue
     weapons?: BruteCreateweaponsInput | $Enums.WeaponName[]
     weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
@@ -133115,6 +133304,7 @@ export namespace Prisma {
     userId?: string | null
     body?: string
     colors?: string
+    heroAppearance?: NullableJsonNullValueInput | InputJsonValue
     weapons?: BruteCreateweaponsInput | $Enums.WeaponName[]
     weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
@@ -133255,6 +133445,7 @@ export namespace Prisma {
     gender?: EnumGenderFieldUpdateOperationsInput | $Enums.Gender
     body?: StringFieldUpdateOperationsInput | string
     colors?: StringFieldUpdateOperationsInput | string
+    heroAppearance?: NullableJsonNullValueInput | InputJsonValue
     weapons?: BruteUpdateweaponsInput | $Enums.WeaponName[]
     weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
@@ -133367,6 +133558,7 @@ export namespace Prisma {
     userId?: NullableStringFieldUpdateOperationsInput | string | null
     body?: StringFieldUpdateOperationsInput | string
     colors?: StringFieldUpdateOperationsInput | string
+    heroAppearance?: NullableJsonNullValueInput | InputJsonValue
     weapons?: BruteUpdateweaponsInput | $Enums.WeaponName[]
     weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
@@ -133478,6 +133670,7 @@ export namespace Prisma {
     userId?: NullableStringFieldUpdateOperationsInput | string | null
     body?: StringFieldUpdateOperationsInput | string
     colors?: StringFieldUpdateOperationsInput | string
+    heroAppearance?: NullableJsonNullValueInput | InputJsonValue
     weapons?: BruteUpdateweaponsInput | $Enums.WeaponName[]
     weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
@@ -133552,6 +133745,7 @@ export namespace Prisma {
     gender?: EnumGenderFieldUpdateOperationsInput | $Enums.Gender
     body?: StringFieldUpdateOperationsInput | string
     colors?: StringFieldUpdateOperationsInput | string
+    heroAppearance?: NullableJsonNullValueInput | InputJsonValue
     weapons?: BruteUpdateweaponsInput | $Enums.WeaponName[]
     weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
@@ -133664,6 +133858,7 @@ export namespace Prisma {
     userId?: NullableStringFieldUpdateOperationsInput | string | null
     body?: StringFieldUpdateOperationsInput | string
     colors?: StringFieldUpdateOperationsInput | string
+    heroAppearance?: NullableJsonNullValueInput | InputJsonValue
     weapons?: BruteUpdateweaponsInput | $Enums.WeaponName[]
     weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
@@ -133775,6 +133970,7 @@ export namespace Prisma {
     userId?: NullableStringFieldUpdateOperationsInput | string | null
     body?: StringFieldUpdateOperationsInput | string
     colors?: StringFieldUpdateOperationsInput | string
+    heroAppearance?: NullableJsonNullValueInput | InputJsonValue
     weapons?: BruteUpdateweaponsInput | $Enums.WeaponName[]
     weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
@@ -134191,6 +134387,7 @@ export namespace Prisma {
     gender?: EnumGenderFieldUpdateOperationsInput | $Enums.Gender
     body?: StringFieldUpdateOperationsInput | string
     colors?: StringFieldUpdateOperationsInput | string
+    heroAppearance?: NullableJsonNullValueInput | InputJsonValue
     weapons?: BruteUpdateweaponsInput | $Enums.WeaponName[]
     weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
@@ -134303,6 +134500,7 @@ export namespace Prisma {
     userId?: NullableStringFieldUpdateOperationsInput | string | null
     body?: StringFieldUpdateOperationsInput | string
     colors?: StringFieldUpdateOperationsInput | string
+    heroAppearance?: NullableJsonNullValueInput | InputJsonValue
     weapons?: BruteUpdateweaponsInput | $Enums.WeaponName[]
     weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
@@ -134414,6 +134612,7 @@ export namespace Prisma {
     userId?: NullableStringFieldUpdateOperationsInput | string | null
     body?: StringFieldUpdateOperationsInput | string
     colors?: StringFieldUpdateOperationsInput | string
+    heroAppearance?: NullableJsonNullValueInput | InputJsonValue
     weapons?: BruteUpdateweaponsInput | $Enums.WeaponName[]
     weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
@@ -134489,6 +134688,7 @@ export namespace Prisma {
     gender?: EnumGenderFieldUpdateOperationsInput | $Enums.Gender
     body?: StringFieldUpdateOperationsInput | string
     colors?: StringFieldUpdateOperationsInput | string
+    heroAppearance?: NullableJsonNullValueInput | InputJsonValue
     weapons?: BruteUpdateweaponsInput | $Enums.WeaponName[]
     weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
@@ -134601,6 +134801,7 @@ export namespace Prisma {
     userId?: NullableStringFieldUpdateOperationsInput | string | null
     body?: StringFieldUpdateOperationsInput | string
     colors?: StringFieldUpdateOperationsInput | string
+    heroAppearance?: NullableJsonNullValueInput | InputJsonValue
     weapons?: BruteUpdateweaponsInput | $Enums.WeaponName[]
     weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
@@ -134712,6 +134913,7 @@ export namespace Prisma {
     userId?: NullableStringFieldUpdateOperationsInput | string | null
     body?: StringFieldUpdateOperationsInput | string
     colors?: StringFieldUpdateOperationsInput | string
+    heroAppearance?: NullableJsonNullValueInput | InputJsonValue
     weapons?: BruteUpdateweaponsInput | $Enums.WeaponName[]
     weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
@@ -134788,6 +134990,7 @@ export namespace Prisma {
     userId?: string | null
     body?: string
     colors?: string
+    heroAppearance?: NullableJsonNullValueInput | InputJsonValue
     weapons?: BruteCreateweaponsInput | $Enums.WeaponName[]
     weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
@@ -134862,6 +135065,7 @@ export namespace Prisma {
     gender?: EnumGenderFieldUpdateOperationsInput | $Enums.Gender
     body?: StringFieldUpdateOperationsInput | string
     colors?: StringFieldUpdateOperationsInput | string
+    heroAppearance?: NullableJsonNullValueInput | InputJsonValue
     weapons?: BruteUpdateweaponsInput | $Enums.WeaponName[]
     weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
@@ -134974,6 +135178,7 @@ export namespace Prisma {
     userId?: NullableStringFieldUpdateOperationsInput | string | null
     body?: StringFieldUpdateOperationsInput | string
     colors?: StringFieldUpdateOperationsInput | string
+    heroAppearance?: NullableJsonNullValueInput | InputJsonValue
     weapons?: BruteUpdateweaponsInput | $Enums.WeaponName[]
     weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
@@ -135085,6 +135290,7 @@ export namespace Prisma {
     userId?: NullableStringFieldUpdateOperationsInput | string | null
     body?: StringFieldUpdateOperationsInput | string
     colors?: StringFieldUpdateOperationsInput | string
+    heroAppearance?: NullableJsonNullValueInput | InputJsonValue
     weapons?: BruteUpdateweaponsInput | $Enums.WeaponName[]
     weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
@@ -135160,6 +135366,7 @@ export namespace Prisma {
     userId?: string | null
     body?: string
     colors?: string
+    heroAppearance?: NullableJsonNullValueInput | InputJsonValue
     weapons?: BruteCreateweaponsInput | $Enums.WeaponName[]
     weaponBelt?: BruteCreateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteCreateskillsInput | $Enums.SkillName[]
@@ -135234,6 +135441,7 @@ export namespace Prisma {
     gender?: EnumGenderFieldUpdateOperationsInput | $Enums.Gender
     body?: StringFieldUpdateOperationsInput | string
     colors?: StringFieldUpdateOperationsInput | string
+    heroAppearance?: NullableJsonNullValueInput | InputJsonValue
     weapons?: BruteUpdateweaponsInput | $Enums.WeaponName[]
     weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
@@ -135346,6 +135554,7 @@ export namespace Prisma {
     userId?: NullableStringFieldUpdateOperationsInput | string | null
     body?: StringFieldUpdateOperationsInput | string
     colors?: StringFieldUpdateOperationsInput | string
+    heroAppearance?: NullableJsonNullValueInput | InputJsonValue
     weapons?: BruteUpdateweaponsInput | $Enums.WeaponName[]
     weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]
@@ -135457,6 +135666,7 @@ export namespace Prisma {
     userId?: NullableStringFieldUpdateOperationsInput | string | null
     body?: StringFieldUpdateOperationsInput | string
     colors?: StringFieldUpdateOperationsInput | string
+    heroAppearance?: NullableJsonNullValueInput | InputJsonValue
     weapons?: BruteUpdateweaponsInput | $Enums.WeaponName[]
     weaponBelt?: BruteUpdateweaponBeltInput | $Enums.WeaponName[]
     skills?: BruteUpdateskillsInput | $Enums.SkillName[]

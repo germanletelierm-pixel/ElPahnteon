@@ -5,6 +5,7 @@ export * from './combat.js';
 export * from './equipment.js';
 export * from './forging.js';
 export * from './gods.js';
+export * from './heroAppearance.js';
 export * from './levelUp.js';
 export * from './missions.js';
 export * from './pets.js';

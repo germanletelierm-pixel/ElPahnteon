@@ -563,6 +563,7 @@ export const Users = {
               agilityValue: true,
               body: true,
               colors: true,
+              heroAppearance: true,
               ranking: true,
               skills: true,
               weapons: true,

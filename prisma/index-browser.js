@@ -227,6 +227,7 @@ exports.Prisma.BruteScalarFieldEnum = {
   userId: 'userId',
   body: 'body',
   colors: 'colors',
+  heroAppearance: 'heroAppearance',
   weapons: 'weapons',
   weaponBelt: 'weaponBelt',
   skills: 'skills',

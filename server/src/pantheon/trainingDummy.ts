@@ -118,6 +118,7 @@ export const createTrainingDummyBrute = (referenceLevel: number): CalculatedBrut
     isFallenGod: false,
     fallenGodRitualWins: 0,
     lastActiveAt: new Date(0),
+    heroAppearance: null,
   };
 };
 
@@ -218,6 +219,10 @@ const serializeFighter = (fighter: DetailedFighter): Fighter => {
 
   if (divine) {
     serialized.divine = divine;
+  }
+
+  if (fighter.type === 'brute' && fighter.pantheonHero) {
+    serialized.pantheonHero = fighter.pantheonHero;
   }
 
   return serialized;

@@ -52,6 +52,7 @@ const brutePortraitSelect = {
   gender: true,
   body: true,
   colors: true,
+  heroAppearance: true,
 } satisfies Prisma.BruteSelect;
 
 const clanBruteCardSelect = {
@@ -72,7 +73,11 @@ const clanMemberSelect = {
       permissions: true,
     },
   },
-} satisfies { [Field in keyof ClanMemberResponse]-?: NonNullable<Prisma.BruteSelect[Field]> };
+} satisfies {
+  [Field in keyof Omit<ClanMemberResponse, 'equippedVisuals' | 'equipmentItems'>]-?: NonNullable<
+    Prisma.BruteSelect[Field]
+  >;
+};
 
 const getClanRoleActors = async (tx: Prisma.TransactionClient, id: string, user: Pick<User, 'id' | 'lang'>) => {
   const clan = await lock.Clan(tx, id, ['masterId']);

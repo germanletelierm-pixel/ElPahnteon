@@ -15,8 +15,14 @@ import {
 } from './brute/weapons.js';
 import { BruteRanking } from './constants.js';
 import type { BrutePetProgress } from './pantheon/combat.js';
+import type { BruteEquipmentItemDTO } from './pantheon/equipment.js';
 import type { BruteWeaponItemDTO } from './pantheon/forging.js';
 import type { BruteGodProgressDTO, PantheonDivineVfx } from './pantheon/gods.js';
+import type {
+  PantheonHeroAppearance,
+  PantheonHeroCombatMeta,
+  PantheonHeroEquippedVisuals,
+} from './pantheon/heroAppearance.js';
 import type { BruteSkillProgressDTO } from './pantheon/skillLevels.js';
 import type {
   PantheonBaseStatsSnapshot,
@@ -81,6 +87,7 @@ export type Fighter = {
     shiningArmor?: boolean;
     supremeSkill?: string;
   };
+  pantheonHero?: PantheonHeroCombatMeta;
 }
 
 export enum StepType {
@@ -611,13 +618,27 @@ export type BruteReportWithNames = BruteReport & {
 export type ParamsWithBruteName = {
   name: string;
 };
-export type BruteForRender = Pick<Brute, 'id' | 'gender' | 'name' | 'body' | 'colors'>;
+export type PantheonUpdateHeroAppearanceRequest = {
+  appearance?: Partial<PantheonHeroAppearance>;
+  showHelmet?: boolean;
+};
+export type PantheonUpdateHeroAppearanceResponse = {
+  heroAppearance: PantheonHeroAppearance;
+  gender: Gender;
+};
+export type BruteForRender = Pick<Brute, 'id' | 'gender' | 'name' | 'body' | 'colors'> & {
+  heroAppearance?: PantheonHeroAppearance | Brute['heroAppearance'] | null;
+  equippedVisuals?: PantheonHeroEquippedVisuals | null;
+  equipmentItems?: readonly PantheonEquipmentStatInput[];
+};
 export type BrutesGetForRankRequest = {
   name: string;
   rank: string;
 };
 export type BrutesGetForRankResponse = {
-  topBrutes: Pick<Brute, 'id' | 'name' | 'body' | 'colors' | 'gender' | 'ranking' | 'level' | 'pupilsCount' | 'ascensions'>[],
+  topBrutes: (Pick<Brute, 'id' | 'name' | 'body' | 'colors' | 'gender' | 'ranking' | 'level' | 'pupilsCount' | 'ascensions'> & {
+    heroAppearance?: Brute['heroAppearance'];
+  })[],
   total: number,
   bruteInTop: boolean,
 };
@@ -626,14 +647,22 @@ export type BrutesGetNeighborsForRankRequest = {
   rank: string;
 };
 export type BrutesGetNeighborsForRankResponse = {
-  nearbyBrutes: Pick<Brute, 'id' | 'name' | 'body' | 'colors' | 'gender' | 'ranking' | 'level' | 'pupilsCount' | 'ascensions'>[],
+  nearbyBrutes: (Pick<Brute, 'id' | 'name' | 'body' | 'colors' | 'gender' | 'ranking' | 'level' | 'pupilsCount' | 'ascensions'> & {
+    heroAppearance?: Brute['heroAppearance'];
+  })[],
   position: number,
 };
 export type BrutesGetRankingResponse = {
   ranking: number,
 };
-export type BrutesGetForVersusResponse = Pick<Brute, 'id' | 'name' | 'body' | 'colors' | 'gender' | 'level'>;
-export type BrutesGetOpponentsResponse = Pick<Brute,
+export type BrutesGetForVersusResponse = Pick<Brute, 'id' | 'name' | 'body' | 'colors' | 'gender' | 'level' | 'heroAppearance'> & {
+  equippedVisuals?: PantheonHeroEquippedVisuals | null;
+  equipmentItems?: readonly (Pick<
+    BruteEquipmentItemDTO,
+    'slot' | 'templateKey' | 'rarity' | 'forgeLevel' | 'equipped'
+  >)[];
+};
+export type BrutesGetOpponentsResponse = (Pick<Brute,
   'id' | 'xp' | 'name' | 'ranking' | 'gender' | 'level' | 'pupilsCount' | 'deletedAt' |
   'hpStat' |
   'hpModifier' |
@@ -648,7 +677,12 @@ export type BrutesGetOpponentsResponse = Pick<Brute,
   'speedModifier' |
   'speedValue' | 'body' | 'colors' | 'skills' | 'weapons' | 'pets' | 'eventId' |
   'rankedRating' | 'activeGod' | 'equippedAura' | 'equippedTitle' |
-  'isGodState' | 'isFallenGod' | 'supremeSkill'>[];
+  'isGodState' | 'isFallenGod' | 'supremeSkill' | 'heroAppearance'> & {
+    equipmentItems?: readonly (Pick<
+      BruteEquipmentItemDTO,
+      'slot' | 'templateKey' | 'rarity' | 'forgeLevel' | 'equipped'
+    >)[];
+  })[];
 export type BrutesExistsResponse = {
   exists: false
 } | {
@@ -974,6 +1008,7 @@ export type UserGetProfileResponse = Pick<User, 'id' | 'name' | 'gold' | 'lang' 
     'ranking' |
     'body' |
     'colors' |
+    'heroAppearance' |
     'skills' |
     'weapons' |
     'pets' |

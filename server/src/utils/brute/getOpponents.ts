@@ -138,6 +138,24 @@ export const getOpponents = async (
       b."deletedAt",
       b.body,
       b.colors,
+      b."heroAppearance",
+      (
+        SELECT COALESCE(
+          json_agg(
+            json_build_object(
+              'slot', ei.slot::text,
+              'templateKey', ei."templateKey",
+              'rarity', ei.rarity::text,
+              'forgeLevel', ei."forgeLevel",
+              'equipped', ei.equipped
+            )
+          ),
+          '[]'::json
+        )
+        FROM "BruteEquipmentItem" AS ei
+        WHERE ei."bruteId" = b.id
+          AND ei.equipped = true
+      ) AS "equipmentItems",
       b.skills::text[] AS skills,
       b.weapons::text[] AS weapons,
       b.pets::text[] AS pets,

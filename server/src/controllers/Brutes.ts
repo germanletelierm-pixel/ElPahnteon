@@ -55,6 +55,7 @@ import {
   BrutesAddBannedWordRequest,
   BrutesGetPupilsResponse,
   BruteResetResponse,
+  validateHeroAppearance,
 } from '@labrute/core';
 import {
   Brute, DestinyChoiceSide, DestinyChoiceType, EventStatus, Gender,
@@ -91,7 +92,7 @@ import { evaluateGodInactivity } from '../pantheon/gods.js';
 
 // In-memory cache for top 15 brutes per rank (calculated daily)
 type RankCache = {
-  brutes: Pick<Brute, 'id' | 'name' | 'body' | 'colors' | 'gender' | 'ranking' | 'level' | 'pupilsCount' | 'ascensions'>[];
+  brutes: Pick<Brute, 'id' | 'name' | 'body' | 'colors' | 'heroAppearance' | 'gender' | 'ranking' | 'level' | 'pupilsCount' | 'ascensions'>[];
   total: number;
   updatedAt: string; // YYYY-MM-DD
 };
@@ -159,6 +160,7 @@ const getTop15AndTotalForRank = async (prisma: PrismaClient, rank: RankSelector)
           name: true,
           body: true,
           colors: true,
+          heroAppearance: true,
           gender: true,
           ranking: true,
           level: true,
@@ -216,8 +218,19 @@ export const Brutes = {
           name: true,
           body: true,
           colors: true,
+          heroAppearance: true,
           gender: true,
           level: true,
+          equipmentItems: {
+            where: { equipped: true },
+            select: {
+              slot: true,
+              templateKey: true,
+              rarity: true,
+              forgeLevel: true,
+              equipped: true,
+            },
+          },
         },
       }));
 
@@ -435,6 +448,7 @@ export const Brutes = {
       colors: string,
       master: string | null,
       eventId: string | null,
+      heroAppearance?: unknown,
     }>,
     res: Response<BrutesCreateResponse>,
   ) => {
@@ -466,6 +480,21 @@ export const Brutes = {
 
       // Check body validity
       checkBody(authed, req.body.gender, req.body.body);
+
+      const validatedHeroAppearance = req.body.heroAppearance !== undefined
+        ? validateHeroAppearance(
+          req.body.heroAppearance,
+          req.body.gender === Gender.female ? 'female' : 'male',
+        )
+        : undefined;
+
+      let effectiveGender: Gender = req.body.gender;
+
+      if (validatedHeroAppearance) {
+        effectiveGender = validatedHeroAppearance.gender === 'female'
+          ? Gender.female
+          : Gender.male;
+      }
 
       // Check name for banned words
       const banned: { count: bigint }[] = await traced('brutes.create.checkBannedWords', () => prisma.$queryRaw`SELECT COUNT(*) FROM "BannedWord" WHERE ${req.body.name.toLowerCase()} LIKE CONCAT('%', word, '%')`);
@@ -581,10 +610,13 @@ export const Brutes = {
             name: req.body.name,
             ...bruteStats,
             id: undefined,
-            gender: req.body.gender,
+            gender: effectiveGender,
             user: { connect: { id: user.id } },
             body: req.body.body,
             colors: req.body.colors,
+            ...(validatedHeroAppearance ? {
+              heroAppearance: validatedHeroAppearance as unknown as Prisma.InputJsonValue,
+            } : {}),
             master: master ? { connect: { id: master.id } } : undefined,
             event: eventId ? { connect: { id: eventId } } : undefined,
           },
@@ -1024,6 +1056,17 @@ export const Brutes = {
               deletedAt: true,
               body: true,
               colors: true,
+              heroAppearance: true,
+              equipmentItems: {
+                where: { equipped: true },
+                select: {
+                  slot: true,
+                  templateKey: true,
+                  rarity: true,
+                  forgeLevel: true,
+                  equipped: true,
+                },
+              },
               skills: true,
               weapons: true,
               pets: true,
@@ -1048,7 +1091,9 @@ export const Brutes = {
       }
 
       // Handle deleted opponents
-      let opponents = brute.opponents.filter((o) => o.deletedAt === null);
+      let opponents: BrutesGetOpponentsResponse = brute.opponents.filter(
+        (o) => o.deletedAt === null,
+      );
 
       // If never generated today or not enough opponents, reset opponents
       if (!brute.opponentsGeneratedAt || dayjs.utc(brute.opponentsGeneratedAt).isBefore(dayjs.utc().startOf('day')) || opponents.length < ARENA_OPPONENTS_COUNT) {
@@ -1288,6 +1333,7 @@ export const Brutes = {
               name: true,
               body: true,
               colors: true,
+              heroAppearance: true,
               gender: true,
               ranking: true,
               level: true,
@@ -1334,6 +1380,7 @@ export const Brutes = {
               name: true,
               body: true,
               colors: true,
+              heroAppearance: true,
               gender: true,
               ranking: true,
               level: true,
@@ -2748,6 +2795,7 @@ export const Brutes = {
               gender: true,
               body: true,
               colors: true,
+              heroAppearance: true,
             },
             orderBy: [
               { ascensions: 'desc' },

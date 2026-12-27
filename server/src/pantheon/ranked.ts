@@ -77,6 +77,7 @@ type RankedBruteRow = {
   gender: string;
   body: string;
   colors: string;
+  heroAppearance?: unknown;
   rankedRating: number;
   rankedWins: number;
   rankedLosses: number;
@@ -92,6 +93,7 @@ const toRankedEntryDTO = (row: RankedBruteRow): PantheonRankedEntryDTO => ({
   gender: row.gender,
   body: row.body,
   colors: row.colors,
+  heroAppearance: row.heroAppearance,
   rankedRating: row.rankedRating,
   rankedWins: row.rankedWins,
   rankedLosses: row.rankedLosses,
@@ -205,6 +207,7 @@ export const PantheonRanked = {
           gender: true,
           body: true,
           colors: true,
+          heroAppearance: true,
           rankedRating: true,
           rankedWins: true,
           rankedLosses: true,
@@ -254,6 +257,7 @@ export const PantheonRanked = {
           gender: true,
           body: true,
           colors: true,
+          heroAppearance: true,
           victories: true,
           pets: true,
           rankedRating: true,
@@ -292,6 +296,7 @@ export const PantheonRanked = {
           gender: true,
           body: true,
           colors: true,
+          heroAppearance: true,
           rankedRating: true,
           rankedWins: true,
           rankedLosses: true,

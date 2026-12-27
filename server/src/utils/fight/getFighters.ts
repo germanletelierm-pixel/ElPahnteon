@@ -5,6 +5,7 @@ import {
   CalculatedBrute,
   canBruteEquipRarity,
   entries,
+  extractHeroEquippedVisuals,
   ExtraTieredSkillData,
   FightStat, getBruteHP, getPantheonPositiveSkillModifiers, getPantheonWeaponRarityId,
   getPetScaledStat,
@@ -13,7 +14,9 @@ import {
   Modifiers,
   PantheonFightOptions,
   pets,
-  randomBetween, Skill,
+  randomBetween,
+  resolveBruteHeroAppearance,
+  Skill,
   SkillModifiers,
   skills,
   Tiered,
@@ -350,6 +353,24 @@ export const getFighters = ({
         applyPantheonExtraSkillScaling(fighter);
         applyDivinePreCombatToBrute(fighter, pantheon.godsByBruteId?.[brute.id]);
         applyTitlePreCombatToBrute(fighter, pantheon.titlesByBruteId?.[brute.id]);
+
+        const rawAppearance = 'heroAppearance' in brute
+          ? brute.heroAppearance
+          : undefined;
+
+        const equippedVisuals = extractHeroEquippedVisuals(
+          pantheon.godsByBruteId?.[brute.id]?.equipmentItems ?? brute.equipmentItems,
+        );
+
+        fighter.pantheonHero = {
+          appearance: resolveBruteHeroAppearance({
+            id: brute.id,
+            name: brute.name,
+            gender: brute.gender,
+            heroAppearance: rawAppearance,
+          }),
+          ...(equippedVisuals ? { equippedVisuals } : {}),
+        };
       }
 
       fighters.push(fighter);

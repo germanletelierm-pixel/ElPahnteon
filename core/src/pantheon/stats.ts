@@ -1,5 +1,5 @@
 import type {
-  GodName, ItemRarity, WeaponName,
+  EquipmentSlot, GodName, ItemRarity, WeaponName,
 } from '@labrute/prisma';
 import { getValidatedEquippedAura, PANTHEON_DIVINE_AURAS } from './auras.js';
 import { parseEquipmentBonusStats } from './equipment.js';
@@ -52,8 +52,10 @@ export type PantheonGearBonusSummary = {
 
 export type PantheonEquipmentStatInput = {
   equipped?: boolean;
+  slot?: EquipmentSlot;
   templateKey?: string;
   rarity?: ItemRarity;
+  forgeLevel?: number;
   bonusStats?: unknown;
   stats?: Partial<PantheonGearBonusSummary> | null;
 };

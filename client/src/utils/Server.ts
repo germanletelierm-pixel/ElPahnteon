@@ -43,6 +43,7 @@ import {
   PantheonEquipmentStateResponse,
   PantheonForgeWeaponResponse,
   PantheonGodsStateResponse,
+  PantheonHeroAppearance,
   PantheonWeaponForgeListResponse,
   PantheonLevelUpChooseResponse,
   PantheonLevelUpOfferResponse,
@@ -56,6 +57,8 @@ import {
   PantheonTitanFightResponse,
   PantheonTitanStateResponse,
   PantheonTrainingDummyResponse,
+  PantheonUpdateHeroAppearanceRequest,
+  PantheonUpdateHeroAppearanceResponse,
   PantheonUpdatePanelSkinResponse,
   PantheonUpdateThemeResponse,
   PantheonUpdateTitleResponse,
@@ -208,6 +211,7 @@ export const Server = {
       colors: string,
       master: string | null,
       eventId: string | null,
+      heroAppearance?: PantheonHeroAppearance,
     ) => Fetch<BrutesCreateResponse>('/api/brute', {
       name,
       user,
@@ -216,6 +220,7 @@ export const Server = {
       colors,
       master,
       eventId,
+      ...(heroAppearance ? { heroAppearance } : {}),
     }, 'PUT'),
     getLevelUpChoices: (name: string) => Fetch<BrutesGetLevelUpChoicesResponse>(`/api/brute/${name}/level-up-choices`),
     levelUp: (name: string, choiceId: string) => Fetch<Brute>(`/api/brute/${name}/level-up`, { choiceId }, 'PATCH'),
@@ -551,6 +556,14 @@ export const Server = {
       `/api/pantheon/brute/${encodeURIComponent(name)}/skills/reset`,
       skill ? { skill } : {},
       'POST',
+    ),
+    updateAppearance: (
+      name: string,
+      payload: PantheonUpdateHeroAppearanceRequest,
+    ) => Fetch<PantheonUpdateHeroAppearanceResponse>(
+      `/api/pantheon/brute/${encodeURIComponent(name)}/appearance`,
+      payload,
+      'PUT',
     ),
     setTheme: (themeId: string) => Fetch<PantheonUpdateThemeResponse>(
       '/api/pantheon/user/theme',

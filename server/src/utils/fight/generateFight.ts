@@ -8,7 +8,13 @@ import {
   ExpectedError,
   FightStep,
   FightWeapon,
-  Fighter, ForbiddenError, Modifiers, PantheonFightOptions, Skill, SkillByName,
+  Fighter,
+  ForbiddenError,
+  Modifiers,
+  PantheonFightOptions,
+  PantheonHeroCombatMeta,
+  Skill,
+  SkillByName,
   SkillId,
   StepType, Tiered, WeaponByName,
   WeaponId,
@@ -164,6 +170,7 @@ export type DetailedFighter = {
   athenaShieldCooldown?: number;
   hadesWeakenedTurns?: number;
   gaiaRootedTurns?: number;
+  pantheonHero?: PantheonHeroCombatMeta;
 }
 
 export type DetailedFight = {
@@ -580,6 +587,10 @@ export const generateFight = async ({
 
       if (divine) {
         object.divine = divine;
+      }
+
+      if (fighter.type === 'brute' && fighter.pantheonHero) {
+        object.pantheonHero = fighter.pantheonHero;
       }
     }
 
