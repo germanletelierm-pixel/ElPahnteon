@@ -380,14 +380,14 @@ type NodeLayoutSpec = {
   milestoneRequiredCount?: number;
 };
 
-// Symmetrical 20-node radial layout: 2 tactical branches (A vs B) converging at Lv 7, 14, and 20.
+// Symmetrical 20-node radial layout: 2 well-spaced tactical branches (A vs B) converging at Lv 7, 14, and 20.
 const NODE_LAYOUT_SPECS: readonly NodeLayoutSpec[] = [
   {
     suffix: 'a1',
     level: 1,
     kind: 'minor',
     branch: 'A',
-    angleOffsetDeg: -10.5,
+    angleOffsetDeg: -13.0,
     radiusNorm: 0.30,
     edges: [],
   },
@@ -396,8 +396,8 @@ const NODE_LAYOUT_SPECS: readonly NodeLayoutSpec[] = [
     level: 2,
     kind: 'minor',
     branch: 'A',
-    angleOffsetDeg: -13.5,
-    radiusNorm: 0.38,
+    angleOffsetDeg: -16.8,
+    radiusNorm: 0.39,
     edges: ['a1'],
   },
   {
@@ -405,8 +405,8 @@ const NODE_LAYOUT_SPECS: readonly NodeLayoutSpec[] = [
     level: 3,
     kind: 'notable',
     branch: 'A',
-    angleOffsetDeg: -11.5,
-    radiusNorm: 0.46,
+    angleOffsetDeg: -13.5,
+    radiusNorm: 0.48,
     edges: ['a2'],
   },
   {
@@ -414,7 +414,7 @@ const NODE_LAYOUT_SPECS: readonly NodeLayoutSpec[] = [
     level: 4,
     kind: 'minor',
     branch: 'B',
-    angleOffsetDeg: 10.5,
+    angleOffsetDeg: 13.0,
     radiusNorm: 0.30,
     edges: [],
   },
@@ -423,8 +423,8 @@ const NODE_LAYOUT_SPECS: readonly NodeLayoutSpec[] = [
     level: 5,
     kind: 'minor',
     branch: 'B',
-    angleOffsetDeg: 13.5,
-    radiusNorm: 0.38,
+    angleOffsetDeg: 16.8,
+    radiusNorm: 0.39,
     edges: ['b1'],
   },
   {
@@ -432,8 +432,8 @@ const NODE_LAYOUT_SPECS: readonly NodeLayoutSpec[] = [
     level: 6,
     kind: 'notable',
     branch: 'B',
-    angleOffsetDeg: 11.5,
-    radiusNorm: 0.46,
+    angleOffsetDeg: 13.5,
+    radiusNorm: 0.48,
     edges: ['b2'],
   },
   {
@@ -451,7 +451,7 @@ const NODE_LAYOUT_SPECS: readonly NodeLayoutSpec[] = [
     level: 8,
     kind: 'minor',
     branch: 'A',
-    angleOffsetDeg: -11.0,
+    angleOffsetDeg: -12.8,
     radiusNorm: 0.57,
     edges: ['m7'],
   },
@@ -460,8 +460,8 @@ const NODE_LAYOUT_SPECS: readonly NodeLayoutSpec[] = [
     level: 9,
     kind: 'minor',
     branch: 'A',
-    angleOffsetDeg: -14.5,
-    radiusNorm: 0.64,
+    angleOffsetDeg: -16.8,
+    radiusNorm: 0.65,
     edges: ['a4'],
   },
   {
@@ -469,8 +469,8 @@ const NODE_LAYOUT_SPECS: readonly NodeLayoutSpec[] = [
     level: 10,
     kind: 'notable',
     branch: 'A',
-    angleOffsetDeg: -11.0,
-    radiusNorm: 0.71,
+    angleOffsetDeg: -12.8,
+    radiusNorm: 0.73,
     edges: ['a5'],
   },
   {
@@ -478,7 +478,7 @@ const NODE_LAYOUT_SPECS: readonly NodeLayoutSpec[] = [
     level: 11,
     kind: 'minor',
     branch: 'B',
-    angleOffsetDeg: 11.0,
+    angleOffsetDeg: 12.8,
     radiusNorm: 0.57,
     edges: ['m7'],
   },
@@ -487,8 +487,8 @@ const NODE_LAYOUT_SPECS: readonly NodeLayoutSpec[] = [
     level: 12,
     kind: 'minor',
     branch: 'B',
-    angleOffsetDeg: 14.5,
-    radiusNorm: 0.64,
+    angleOffsetDeg: 16.8,
+    radiusNorm: 0.65,
     edges: ['b4'],
   },
   {
@@ -496,8 +496,8 @@ const NODE_LAYOUT_SPECS: readonly NodeLayoutSpec[] = [
     level: 13,
     kind: 'notable',
     branch: 'B',
-    angleOffsetDeg: 11.0,
-    radiusNorm: 0.71,
+    angleOffsetDeg: 12.8,
+    radiusNorm: 0.73,
     edges: ['b5'],
   },
   {
@@ -506,7 +506,7 @@ const NODE_LAYOUT_SPECS: readonly NodeLayoutSpec[] = [
     kind: 'red',
     branch: 'core',
     angleOffsetDeg: 0,
-    radiusNorm: 0.73,
+    radiusNorm: 0.74,
     edges: ['a6', 'b6'],
     milestoneRequiredCount: 13,
   },
@@ -515,8 +515,8 @@ const NODE_LAYOUT_SPECS: readonly NodeLayoutSpec[] = [
     level: 15,
     kind: 'minor',
     branch: 'A',
-    angleOffsetDeg: -10.5,
-    radiusNorm: 0.75,
+    angleOffsetDeg: -11.0,
+    radiusNorm: 0.80,
     edges: ['m14'],
   },
   {
@@ -524,8 +524,8 @@ const NODE_LAYOUT_SPECS: readonly NodeLayoutSpec[] = [
     level: 16,
     kind: 'notable',
     branch: 'A',
-    angleOffsetDeg: -10.0,
-    radiusNorm: 0.80,
+    angleOffsetDeg: -10.2,
+    radiusNorm: 0.87,
     edges: ['a7'],
   },
   {
@@ -533,8 +533,8 @@ const NODE_LAYOUT_SPECS: readonly NodeLayoutSpec[] = [
     level: 17,
     kind: 'minor',
     branch: 'B',
-    angleOffsetDeg: 10.5,
-    radiusNorm: 0.75,
+    angleOffsetDeg: 11.0,
+    radiusNorm: 0.80,
     edges: ['m14'],
   },
   {
@@ -542,8 +542,8 @@ const NODE_LAYOUT_SPECS: readonly NodeLayoutSpec[] = [
     level: 18,
     kind: 'notable',
     branch: 'B',
-    angleOffsetDeg: 10.0,
-    radiusNorm: 0.80,
+    angleOffsetDeg: 10.2,
+    radiusNorm: 0.87,
     edges: ['b7'],
   },
   {
@@ -552,7 +552,7 @@ const NODE_LAYOUT_SPECS: readonly NodeLayoutSpec[] = [
     kind: 'notable',
     branch: 'core',
     angleOffsetDeg: 0,
-    radiusNorm: 0.83,
+    radiusNorm: 0.87,
     edges: ['a8', 'b8'],
   },
   {

@@ -27,14 +27,14 @@ import { useTranslation } from 'react-i18next';
 import { PantheonGodSeal } from './PantheonGodEmblems';
 import { PANTHEON_COLORS, PANTHEON_UI } from './pantheonUiTheme';
 
-const CANVAS_SIZE = 1380;
+const CANVAS_SIZE = 1660;
 const CENTER = CANVAS_SIZE / 2;
-const CENTER_RING_RADIUS = 104;
-const TREE_INNER_RADIUS = 152;
-const TREE_SPAN = 330;
-const PORTRAIT_RADIUS = 602;
+const CENTER_RING_RADIUS = 102;
+const TREE_INNER_RADIUS = 148;
+const TREE_SPAN = 450;
+const PORTRAIT_RADIUS = 716;
 
-const MIN_ZOOM = 0.48;
+const MIN_ZOOM = 0.42;
 const MAX_ZOOM = 2.0;
 
 const degToRad = (deg: number) => (deg * Math.PI) / 180;
@@ -127,7 +127,7 @@ export const PantheonRadialTreeTab = ({
     originY: 0,
   });
 
-  const [zoom, setZoom] = useState(0.68);
+  const [zoom, setZoom] = useState(0.58);
 
   const [pan, setPan] = useState({
     x: 0,
@@ -287,7 +287,7 @@ export const PantheonRadialTreeTab = ({
   }, []);
 
   const resetView = useCallback(() => {
-    setZoom(0.68);
+    setZoom(0.58);
     setPan({
       x: 0,
       y: 0,
@@ -419,7 +419,7 @@ export const PantheonRadialTreeTab = ({
             <circle
               cx={CENTER}
               cy={CENTER}
-              r={664}
+              r={796}
               fill="#2B231C"
               stroke="#7A5C38"
               strokeWidth={10}
@@ -427,7 +427,7 @@ export const PantheonRadialTreeTab = ({
             <circle
               cx={CENTER}
               cy={CENTER}
-              r={628}
+              r={758}
               fill="#332921"
               stroke="#5A4329"
               strokeWidth={3}
@@ -435,7 +435,7 @@ export const PantheonRadialTreeTab = ({
             <circle
               cx={CENTER}
               cy={CENTER}
-              r={482}
+              r={598}
               fill="none"
               stroke="#7A5C38"
               strokeWidth={2.5}
@@ -444,7 +444,7 @@ export const PantheonRadialTreeTab = ({
             <circle
               cx={CENTER}
               cy={CENTER}
-              r={324}
+              r={392}
               fill="none"
               stroke="#7A5C38"
               strokeWidth={2.5}
@@ -453,7 +453,7 @@ export const PantheonRadialTreeTab = ({
             <circle
               cx={CENTER}
               cy={CENTER}
-              r={156}
+              r={152}
               fill="none"
               stroke="#7A5C38"
               strokeWidth={3}
@@ -473,8 +473,8 @@ export const PantheonRadialTreeTab = ({
               const angle = degToRad(PANTHEON_GOD_SECTOR_ANGLES_DEG[god] + 25.714);
               const x1 = CENTER + (Math.cos(angle) * (CENTER_RING_RADIUS + 14));
               const y1 = CENTER + (Math.sin(angle) * (CENTER_RING_RADIUS + 14));
-              const x2 = CENTER + (Math.cos(angle) * 625);
-              const y2 = CENTER + (Math.sin(angle) * 625);
+              const x2 = CENTER + (Math.cos(angle) * 754);
+              const y2 = CENTER + (Math.sin(angle) * 754);
 
               return (
                 <line
